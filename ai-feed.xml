@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tube Media — AI News Wire</title>
+    <link>https://youtubemedia.com/tools/ai-analyzer.html#ai-news</link>
+    <atom:link href="https://youtubemedia.com/ai-feed.xml" rel="self" type="application/rss+xml"/>
+    <description>AI tools, AI video generation and AI features on YouTube, TikTok and Instagram, refreshed automatically.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>AI video tools are changing how creators test thumbnails and titles</title>
+      <link>https://techcrunch.com/category/artificial-intelligence/</link>
+      <guid isPermaLink="true">https://techcrunch.com/category/artificial-intelligence/</guid>
+      <pubDate>Sat, 28 Nov 2026 10:00:00 GMT</pubDate>
+      <description>Creators are using image models to mock up thumbnails and title options before they shoot, then testing which one earns the click.</description>
+    </item>
+    <item>
+      <title>YouTube and TikTok add more AI tools for creators</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence</link>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <description>New features for captions, dubbing and clip selection are rolling out to more accounts, most of them free.</description>
+    </item>
+    <item>
+      <title>AI video generation gets cheaper for short-form creators</title>
+      <link>https://venturebeat.com/category/ai/</link>
+      <guid isPermaLink="true">https://venturebeat.com/category/ai/</guid>
+      <pubDate>Thu, 26 Nov 2026 09:30:00 GMT</pubDate>
+      <description>Faster models and lower prices make AI clips a realistic part of a weekly posting mix rather than a novelty.</description>
+    </item>
+    <item>
+      <title>Google expands AI tools in YouTube Studio for creators</title>
+      <link>https://blog.youtube/</link>
+      <guid isPermaLink="true">https://blog.youtube/</guid>
+      <pubDate>Tue, 24 Nov 2026 15:00:00 GMT</pubDate>
+      <description>Idea generation, title suggestions and thumbnail concepts are moving into the Studio app for more channels.</description>
+    </item>
+  </channel>
+</rss>
