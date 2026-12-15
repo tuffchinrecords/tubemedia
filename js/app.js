@@ -969,6 +969,96 @@
     }
   };
 
+  /* ---------------- language: Google Translate, loaded on demand ---------------- */
+  const initTranslate = () => {
+    const KEY = 'tm_lang';
+    const LANGS = [
+      ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português'],
+      ['ht', 'Kreyòl Ayisyen'], ['ar', 'العربية'], ['de', 'Deutsch'], ['it', 'Italiano'],
+      ['nl', 'Nederlands'], ['hi', 'हिन्दी'], ['ja', '日本語'], ['zh-CN', '中文'], ['ko', '한국어']
+    ];
+    let saved = 'en';
+    try { saved = localStorage.getItem(KEY) || 'en'; } catch (e) { /* ignore */ }
+
+    const ensureHost = () => {
+      if ($('#google_translate_element')) return;
+      const d = document.createElement('div');
+      d.id = 'google_translate_element';
+      d.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(d);
+    };
+
+    const setCookie = (lang) => {
+      const v = lang === 'en' ? '' : '/en/' + lang;
+      document.cookie = 'googtrans=' + v + '; path=/';
+      document.cookie = 'googtrans=' + v + '; domain=' + location.hostname + '; path=/';
+    };
+
+    const loadWidget = () => new Promise((resolve) => {
+      if (window.google && window.google.translate) { ensureHost(); resolve(); return; }
+      let done = false;
+      const finish = () => { if (done) return; done = true; ensureHost(); resolve(); };
+      window.googleTranslateElementInit = () => {
+        try {
+          ensureHost();
+          new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+        } catch (e) { /* ignore */ }
+        finish();
+      };
+      if (!$('script[data-gt]')) {
+        const s = document.createElement('script');
+        s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        s.async = true;
+        s.dataset.gt = '';
+        s.onerror = finish;
+        document.body.appendChild(s);
+      }
+      setTimeout(finish, 7000);
+    });
+
+    const applyLang = (lang) => {
+      try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
+      document.documentElement.lang = lang;
+      setCookie(lang);
+      if (lang === 'en') { location.reload(); return; }
+      loadWidget().then(() => {
+        let tries = 0;
+        const pick = () => {
+          const combo = document.querySelector('.goog-te-combo');
+          if (combo) {
+            combo.value = lang;
+            combo.dispatchEvent(new Event('change'));
+            return;
+          }
+          tries += 1;
+          if (tries < 45) setTimeout(pick, 150);
+        };
+        pick();
+      });
+    };
+
+    const sel = document.createElement('select');
+    sel.className = 'lang-select';
+    sel.setAttribute('aria-label', 'Language');
+    LANGS.forEach(([code, label]) => {
+      const o = document.createElement('option');
+      o.value = code;
+      o.textContent = label;
+      if (code === saved) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', () => applyLang(sel.value));
+
+    const header = $('.header-inner');
+    if (header) header.insertBefore(sel, header.querySelector('.nav-toggle'));
+
+    if (saved && saved !== 'en') {
+      document.documentElement.lang = saved;
+      setCookie(saved);
+      loadWidget();
+    }
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   if (page === 'earnings') initEarnings();
@@ -980,5 +1070,6 @@
   initCopy();
   initSiteLinks();
   initAds();
+  initTranslate();
   initChannel();
 })();
