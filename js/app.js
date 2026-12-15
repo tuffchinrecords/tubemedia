@@ -684,14 +684,22 @@
     });
   };
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides)\//.test(location.pathname);
+    const inSub = /\/(tools|guides|academy)\//.test(location.pathname);
     $$('#site-nav').forEach((nav) => {
-      if (nav.querySelector('a[href$="ai-analyzer.html"]')) return;
-      const a = document.createElement('a');
-      a.href = (inSub ? '' : 'tools/') + 'ai-analyzer.html';
-      a.textContent = 'AI';
-      const eng = Array.from(nav.querySelectorAll('a')).find((x) => /engagement-calculator\.html$/.test(x.getAttribute('href') || ''));
-      if (eng) eng.after(a); else nav.appendChild(a);
+      if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
+        const a = document.createElement('a');
+        a.href = (inSub ? '' : 'tools/') + 'ai-analyzer.html';
+        a.textContent = 'AI';
+        const eng = Array.from(nav.querySelectorAll('a')).find((x) => /engagement-calculator\.html$/.test(x.getAttribute('href') || ''));
+        if (eng) eng.after(a); else nav.appendChild(a);
+      }
+      if (!nav.querySelector('a[href$="academy.html"]')) {
+        const a = document.createElement('a');
+        a.href = (inSub ? '' : '') + 'academy.html';
+        a.textContent = 'University';
+        const g = Array.from(nav.querySelectorAll('a')).find((x) => /guides\.html$/.test(x.getAttribute('href') || ''));
+        if (g) g.before(a); else nav.appendChild(a);
+      }
     });
     $$('.footer-col[aria-label="Site"]').forEach((col) => {
       const prefix = inSub ? '../' : '';
@@ -706,6 +714,108 @@
       add('answers.html', 'Answers');
       add('resources.html', 'Resources');
     });
+    $$('.footer-col[aria-label="Guides"]').forEach((col) => {
+      if (col.querySelector('a[href$="academy.html"]')) return;
+      const a = document.createElement('a');
+      a.href = (inSub ? '../' : '') + 'academy.html';
+      a.textContent = 'University';
+      col.insertBefore(a, col.firstChild);
+    });
+  };
+
+  /* ---------------- university workflow builder ---------------- */
+  const initWorkflow = () => {
+    const form = $('#wf-form');
+    if (!form) return;
+    const out = $('#wf-table');
+    const note = $('#wf-note');
+    const prompt = $('#wf-prompt');
+    const title = $('#wf-title');
+    if (!out) return;
+
+    const NICHE = {
+      entertainment: 'entertainment & vlogs', gaming: 'gaming', tech: 'tech & reviews',
+      education: 'education & how-to', finance: 'finance & business', beauty: 'beauty & fashion',
+      music: 'music & dance', fitness: 'fitness & health', food: 'food & cooking',
+      travel: 'travel', kids: 'kids & family', auto: 'cars & auto'
+    };
+    const GOAL = {
+      views: 'more views on my long videos', deals: 'my first paid brand deals',
+      product: 'launch a product or service', shorts: 'grow Shorts / Reels reach'
+    };
+
+    const build = () => {
+      const niche = $('#wf-niche').value;
+      const goal = $('#wf-goal').value;
+      const hours = parseInt($('#wf-hours').value, 10) || 10;
+      const platforms = $('#wf-platforms').value;
+      const yt = platforms.includes('youtube');
+      const tt = platforms.includes('tiktok');
+      const ig = platforms.includes('instagram');
+      const short = tt || ig;
+      const rows = [];
+      const add = (day, block, task) => rows.push([day, block, task]);
+
+      if (hours <= 6) {
+        add('Mon', 'Plan · 20 min', 'Pick 1 title + write the three-line hook for the next post.');
+        add('Wed', 'Shoot + edit · 2 h', 'Record and cut one ' + (yt ? 'long video' : 'video') + ' in one sitting.');
+        add(yt ? 'Thu' : 'Wed', 'Publish', yt ? 'Publish the long video, then cut 1 Short.' : 'Publish the video and write one caption.');
+        if (short) add('Sat', 'Repurpose · 40 min', tt && ig ? 'Post a different cut on TikTok and on Reels.' : tt ? 'Post one Short or clip on TikTok.' : 'Post one Reel from the same shoot.');
+        add('Sun', 'Review · 15 min', 'Read CTR, average view duration and RPM; write one thing to keep.');
+      } else if (hours <= 10) {
+        add('Mon', 'Plan · 40 min', 'Choose the next 2 titles, write both three-line hooks, outline the long video.');
+        add('Tue', 'Shoot · 2–3 h', 'Record the long video and the clips for Shorts / Reels back to back.');
+        add('Wed', 'Edit · 2 h', 'Cut the long video, make the thumbnail, write the description + chapters.');
+        add(yt ? 'Thu' : 'Thu', 'Publish', yt ? 'Publish the long video; cut 2 Shorts from it.' : 'Publish the video; cut 2 clips.');
+        if (short) add('Fri', 'Publish short', tt ? 'Post one clip on TikTok.' : 'Post one Reel from the shoot.');
+        if (short) add('Sat', 'Publish short', ig ? 'Post a different Reel on Instagram.' : 'Post the second clip on TikTok.');
+        add('Sun', 'Review · 20 min', 'Read CTR, average view duration and RPM; pick next week\'s two titles.');
+      } else {
+        add('Mon', 'Plan · 45 min', 'Choose 2–3 titles, write the hooks, outline the next ' + (hours >= 20 ? '3' : '2') + ' videos.');
+        add('Tue', 'Shoot · 3–4 h', 'One batch day: record every video on the list back to back.');
+        add('Wed', 'Edit · 2–3 h', 'Cut video 1, thumbnail + description + chapters; make the Shorts clips.');
+        add('Thu', 'Edit · 2–3 h', 'Cut video 2 and its thumbnail; schedule the week\'s posts.');
+        add('Fri', yt ? 'Publish long + Short' : 'Publish', yt ? 'Publish the long video and the first Short.' : 'Publish the video and the first clip.');
+        if (short || ig) add('Sat', 'Repurpose', (tt ? 'Post a clip on TikTok' : 'Post a Reel') + (ig ? ' and a different Reel on Instagram.' : '.'));
+        add('Sun', 'Review + buffer · 45 min', 'Read the three numbers, write one cut, and start or add to the 2-video buffer.');
+      }
+
+      const body = document.createDocumentFragment();
+      rows.forEach(([d, b, t]) => {
+        const tr = document.createElement('tr');
+        [d, b, t].forEach((txt) => {
+          const td = document.createElement('td');
+          td.textContent = txt;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      out.textContent = '';
+      out.appendChild(body);
+
+      if (note) {
+        note.textContent = 'Built for ' + NICHE[niche] + ', about ' + hours + ' hours a week, posting on ' +
+          [yt ? 'YouTube' : '', tt ? 'TikTok' : '', ig ? 'Instagram' : ''].filter(Boolean).join(' + ') +
+          '. Goal: ' + GOAL[goal] + '. Change any answer and the plan updates — nothing is stored.';
+      }
+      if (title) title.textContent = 'Your ' + hours + '-hour week';
+
+      if (prompt) {
+        prompt.value =
+          'You are my creator workflow coach. This is my weekly plan.\n\n' +
+          'Niche: ' + NICHE[niche] + '\n' +
+          'Platforms: ' + [yt ? 'YouTube' : '', tt ? 'TikTok' : '', ig ? 'Instagram' : ''].filter(Boolean).join(', ') + '\n' +
+          'Hours per week: ' + hours + '\n' +
+          'My 90-day goal: ' + GOAL[goal] + '\n\n' +
+          'My week:\n' + rows.map((r) => '- ' + r[0] + ' · ' + r[1] + ' · ' + r[2]).join('\n') + '\n\n' +
+          'Give me: 1) the three titles I should plan this week for this goal, 2) a three-line hook for the first one, ' +
+          '3) the one task in this plan to cut first, and 4) the three numbers I should read on Sunday.';
+      }
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); build(); });
+    form.addEventListener('change', build);
+    build();
   };
 
   /* ---------------- AI video analyzer ---------------- */
@@ -1071,5 +1181,6 @@
   initSiteLinks();
   initAds();
   initTranslate();
+  initWorkflow();
   initChannel();
 })();
