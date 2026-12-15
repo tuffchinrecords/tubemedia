@@ -878,36 +878,95 @@
   };
 
   /* ---------------------------------------------------------
-     AdSense — paste two values here and every ad slot goes live.
-     ADSENSE_CLIENT: your publisher ID, like 'ca-pub-1234567890123456'
-     ADSENSE_SLOT:   a display ad unit ID from AdSense, like '1234567890'
-     Leave empty and the slots stay as plain placeholders.
-     Also update ads.txt at the repo root with the same pub- id.
+     AdSense — publisher ID and the two ad units created in AdSense.
+     ADSENSE_SLOT:      responsive display unit (in-page boxes)
+     ADSENSE_INARTICLE: fluid in-article unit (between paragraphs)
+     The AdSense loader is already in every page's <head>; this file
+     only builds a unit when its slot nears the screen, so no ad
+     costs a thing on first paint.
      --------------------------------------------------------- */
   const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
-  const ADSENSE_SLOT = '';
+  const ADSENSE_SLOT = '6135921987';
+  const ADSENSE_INARTICLE = '8071965976';
 
   const initAds = () => {
-    const slots = $$('.ad-slot');
-    if (!slots.length) return;
-    if (!/^ca-pub-\d{10,20}$/.test(ADSENSE_CLIENT) || !/^\d{6,20}$/.test(ADSENSE_SLOT)) return;
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
-    s.crossOrigin = 'anonymous';
-    document.head.appendChild(s);
-    slots.forEach((slot) => {
-      slot.textContent = '';
+    const clientOk = /^ca-pub-\d{10,20}$/.test(ADSENSE_CLIENT);
+    const slotOk = /^\d{6,20}$/.test(ADSENSE_SLOT);
+    const inArtOk = /^\d{6,20}$/.test(ADSENSE_INARTICLE);
+    if (!clientOk) return;
+
+    const build = (host, slot, inArticle) => {
+      if (!host || !slot) return;
+      host.textContent = '';
+      host.classList.add('ad-slot--live');
       const ins = document.createElement('ins');
       ins.className = 'adsbygoogle';
       ins.style.display = 'block';
       ins.dataset.adClient = ADSENSE_CLIENT;
-      ins.dataset.adSlot = ADSENSE_SLOT;
-      ins.dataset.adFormat = 'auto';
-      ins.dataset.fullWidthResponsive = 'true';
-      slot.appendChild(ins);
+      ins.dataset.adSlot = slot;
+      if (inArticle) {
+        ins.style.textAlign = 'center';
+        ins.dataset.adLayout = 'in-article';
+        ins.dataset.adFormat = 'fluid';
+      } else {
+        ins.dataset.adFormat = 'auto';
+        ins.dataset.fullWidthResponsive = 'true';
+      }
+      host.appendChild(ins);
       (window.adsbygoogle = window.adsbygoogle || []).push({});
+    };
+
+    const watch = (host, slot, inArticle) => {
+      if (!host || !slot) return;
+      let done = false;
+      const go = () => { if (done) return; done = true; build(host, slot, inArticle); };
+      if (!('IntersectionObserver' in window)) { go(); return; }
+      const io = new IntersectionObserver((entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); go(); }
+      }, { rootMargin: '250px 0px', threshold: 0.01 });
+      io.observe(host);
+    };
+
+    /* 1. every ad box already in the page */
+    $$('.ad-slot').forEach((box) => {
+      const inArticle = box.dataset.adLayout === 'in-article';
+      watch(box, inArticle ? ADSENSE_INARTICLE : ADSENSE_SLOT, inArticle);
     });
+
+    /* 2. inside articles: an in-article unit two paragraphs in, plus
+       one end unit on long pages that don't already carry a box.
+       No ads on privacy, terms or contact. */
+    const page = document.body.dataset.page || '';
+    const art = $('.article');
+    if (!art || page === 'privacy' || page === 'terms' || page === 'contact') return;
+    const paras = Array.from(art.children).filter((el) => el.tagName === 'P');
+    const hasBox = !!$('.ad-slot');
+
+    if (inArtOk && paras.length >= 4) {
+      const box = document.createElement('aside');
+      box.className = 'ad-slot';
+      box.dataset.adLayout = 'in-article';
+      box.setAttribute('aria-label', 'Advertisement');
+      paras[1].after(box);
+      watch(box, ADSENSE_INARTICLE, true);
+    }
+    if (slotOk && !hasBox && paras.length >= 3) {
+      const box = document.createElement('aside');
+      box.className = 'ad-slot';
+      box.setAttribute('aria-label', 'Advertisement');
+      art.appendChild(box);
+      watch(box, ADSENSE_SLOT, false);
+    }
+
+    /* 3. the guides hub: one responsive unit above the CTA band */
+    const band = $('.cta-band');
+    if (slotOk && band && band.parentNode && !hasBox) {
+      const box = document.createElement('aside');
+      box.className = 'ad-slot';
+      box.setAttribute('aria-label', 'Advertisement');
+      band.parentNode.insertBefore(box, band);
+      watch(box, ADSENSE_SLOT, false);
+    }
   };
 
   /* ---------------- run ---------------- */
