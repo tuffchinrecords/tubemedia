@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology 101 — Tube Media World University</title>
+<style>
+  :root {
+    --ink: #17211b;
+    --muted: #4e5d53;
+    --green: #123f2f;
+    --ochre: #b47a1f;
+    --clay: #9b3d2e;
+    --line: #d8d2c4;
+    --soft: #eef3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body { font-family: Georgia, "Times New Roman", "Noto Serif", serif; font-size: 10.4pt; line-height: 1.52; -webkit-font-smoothing: antialiased; }
+  .page { min-height: 225mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .page + .page { break-before: page; page-break-before: always; }
+  .topline { display: flex; align-items: center; justify-content: space-between; gap: 12pt; border-bottom: 1.6pt solid var(--green); padding-bottom: 4pt; margin-bottom: 12pt; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+  .topline span:last-child { color: var(--ochre); letter-spacing: .08em; }
+  .content { flex: 1; }
+  .folio { display: flex; align-items: center; justify-content: space-between; border-top: .8pt solid var(--line); padding-top: 5pt; margin-top: 12pt; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 7.5pt; letter-spacing: .04em; color: var(--muted); }
+  .folio strong { color: var(--green); }
+  .lesson-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 8.3pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); margin: 0 0 5pt; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", "Noto Serif", serif; }
+  h2 { font-size: 29pt; line-height: 1.06; letter-spacing: -.015em; margin: 0 0 7pt; color: var(--green); }
+  h3 { font-size: 13pt; line-height: 1.25; margin: 11pt 0 4pt; color: var(--green); }
+  p { margin: 0 0 7pt; }
+  .deck { font-size: 11.6pt; line-height: 1.45; color: #2f4036; margin: 0 0 10pt; font-style: italic; }
+  strong { color: #101a14; }
+  .rule { width: 58pt; height: 3pt; background: var(--ochre); margin: 0 0 10pt; }
+  ul, ol { margin: 4pt 0 8pt 17pt; padding: 0; }
+  li { margin: 0 0 3pt; }
+  .callout { background: var(--soft); border-left: 3.5pt solid var(--green); padding: 8pt 10pt; margin: 9pt 0 0; font-size: 9.6pt; line-height: 1.45; }
+  .callout .label { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--green); margin-bottom: 3pt; }
+  .callout p { margin: 0; }
+  .activity { border: 1pt solid #cdbfa5; background: #fffaf0; padding: 8pt 10pt; margin-top: 9pt; font-size: 9.5pt; line-height: 1.45; }
+  .activity .label { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--clay); margin-bottom: 3pt; }
+  .activity p { margin: 0; }
+  .cover { justify-content: flex-start; }
+  .cover .cover-bar { height: 9pt; background: var(--green); margin: -6pt 0 0; }
+  .cover .kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre); font-weight: 800; margin: 0 0 22pt; }
+  .cover h1 { font-size: 62pt; line-height: .94; letter-spacing: -.035em; color: var(--green); margin: 0 0 18pt; }
+  .cover .sub { font-size: 18pt; line-height: 1.3; color: #2e4438; margin: 0 0 28pt; max-width: 430pt; font-style: italic; }
+  .cover .line { width: 96pt; height: 4pt; background: var(--clay); margin: 0 0 23pt; }
+  .cover .meta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.6; color: var(--muted); margin-top: auto; padding-top: 40pt; }
+  .cover .meta strong { color: var(--green); }
+  .cover .seal { width: 58pt; height: 58pt; border: 2pt solid var(--ochre); border-radius: 50%; display: grid; place-items: center; font-size: 26pt; color: var(--green); margin-bottom: 18pt; }
+  .lead { font-size: 13pt; line-height: 1.46; color: #24372c; margin-bottom: 10pt; }
+  .contents-list { margin-top: 8pt; }
+  .contents-item { display: flex; align-items: baseline; gap: 8pt; padding: 7pt 0; border-bottom: .7pt solid var(--line); font-size: 10.9pt; }
+  .contents-item .n { width: 22pt; flex: 0 0 22pt; color: var(--ochre); font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9pt; }
+  .contents-item .t { flex: 1; }
+  .contents-item .p { color: var(--muted); font-size: 9.5pt; }
+  .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt 15pt; margin-top: 8pt; }
+  .term { font-size: 8.5pt; line-height: 1.36; }
+  .term strong { display: block; color: var(--green); font-size: 9pt; margin-bottom: 1pt; }
+  .questions { columns: 2; column-gap: 20pt; margin-top: 10pt; }
+  .questions li { break-inside: avoid; margin-bottom: 9pt; font-size: 9.8pt; line-height: 1.4; }
+  .activity-list li { margin-bottom: 5pt; font-size: 9.7pt; }
+  .reading { font-size: 8.1pt; line-height: 1.28; }
+  .reading h3 { font-size: 9.5pt; margin: 6pt 0 2pt; }
+  .reading p { margin: 0 0 2pt; }
+  .endnote { font-size: 7.6pt; color: var(--muted); border-top: .7pt solid var(--line); padding-top: 5pt; margin-top: 6pt; }
+  @media print { .page { min-height: 225mm; } }
+</style>
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  /* Tube Media · World University — University Edition */
+  html { background: var(--bg); }
+  body[data-page="world-university"] { background-color: var(--bg); background-image: radial-gradient(1100px 560px at 88% -8%, rgba(123,92,255,.20), transparent 60%), radial-gradient(820px 480px at -12% 6%, rgba(255,46,136,.15), transparent 60%); color: var(--ink); font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; }
+  .tm-university { padding: 0 0 3.5rem; }
+  .tm-toolbar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; padding: 1.15rem 0 .3rem; }
+  .tm-toolbar .crumbs { margin-bottom: 0; }
+  .page { width: min(calc(100% - 2rem), 920px); margin: 1.25rem auto; min-height: 0; display: block; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: clamp(1.3rem, 4vw, 2.3rem); box-shadow: 6px 6px 0 var(--black); }
+  .page.cover { background: transparent; border: 0; box-shadow: none; padding: 2rem 0 3rem; }
+  .page.cover .cover-bar { height: 8px; background: var(--lime); margin: 0 0 2rem; }
+  .page.cover .seal { width: 64px; height: 64px; border: 3px solid var(--lime); color: var(--lime); border-radius: 16px; transform: rotate(-5deg); font-family: var(--font-display); box-shadow: 4px 4px 0 var(--pink); margin-bottom: 1.2rem; }
+  .page.cover .kicker { font-family: var(--font-body); font-size: .82rem; color: var(--pink); letter-spacing: .16em; margin-bottom: 1.1rem; }
+  .page.cover h1 { font-family: var(--font-display); font-size: clamp(3.3rem, 12vw, 6.4rem); line-height: .88; color: var(--ink); letter-spacing: .005em; text-transform: uppercase; margin: 0 0 1.1rem; }
+  .page.cover .sub { font-family: var(--font-body); font-size: clamp(1.15rem, 3vw, 1.45rem); color: var(--ink-2); font-style: normal; line-height: 1.45; max-width: 60ch; }
+  .page.cover .line { display: none; }
+  .page.cover .meta { margin-top: 2rem; padding-top: 1.2rem; border-top: 2px solid var(--line); color: var(--muted); font-family: var(--font-body); font-size: .95rem; line-height: 1.65; }
+  .page.cover .meta strong { color: var(--lime); }
+  .page .topline { font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; color: var(--muted); border-bottom-color: var(--line); margin-bottom: 1.1rem; }
+  .page .topline span:last-child { color: var(--pink); }
+  .lesson-label { font-family: var(--font-body); font-size: .72rem; letter-spacing: .16em; color: var(--cyan); margin-bottom: .5rem; }
+  .page h2 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.4rem); line-height: .9; letter-spacing: .005em; text-transform: uppercase; color: var(--ink); margin: 0 0 .9rem; }
+  .page h3 { font-family: var(--font-display); font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.05; text-transform: uppercase; color: var(--lime); margin: 1.4rem 0 .5rem; }
+  .page p { color: var(--ink-2); font-size: 1rem; line-height: 1.68; margin: 0 0 .9rem; }
+  .page strong { color: var(--ink); }
+  .page .lead { font-size: clamp(1.1rem, 2.6vw, 1.3rem); line-height: 1.55; color: var(--ink); }
+  .page .deck { font-family: var(--font-body); font-size: clamp(1.02rem, 2.2vw, 1.18rem); line-height: 1.5; font-style: normal; color: var(--lime); margin: 0 0 1.1rem; }
+  .page .rule { width: 58px; height: 5px; background: var(--pink); margin: 0 0 1.1rem; border-radius: 999px; }
+  .page .callout { background: var(--panel-2); border: 2px solid var(--line); border-left: 6px solid var(--cyan); border-radius: 0 14px 14px 0; padding: 1rem 1.15rem; margin: 1.2rem 0 0; font-size: .95rem; color: var(--ink-2); line-height: 1.6; }
+  .page .callout .label { color: var(--cyan); font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; margin-bottom: .4rem; }
+  .page .callout p { margin: 0; font-size: .95rem; color: var(--ink-2); line-height: 1.6; }
+  .page .activity { background: rgba(255,46,136,.08); border: 2px solid rgba(255,46,136,.45); border-left: 6px solid var(--pink); border-radius: 0 14px 14px 0; padding: 1rem 1.15rem; margin: 1.2rem 0 0; font-size: .95rem; line-height: 1.6; }
+  .page .activity .label { color: var(--pink); font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; margin-bottom: .4rem; }
+  .page .activity p { margin: 0; font-size: .95rem; }
+  .page .folio { border-top: 1px solid var(--line); color: var(--muted); font-family: var(--font-body); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding-top: .7rem; margin-top: 1.8rem; }
+  .page .folio strong { color: var(--lime); }
+  .contents-item { border-bottom-color: var(--line); color: var(--ink-2); font-family: var(--font-body); font-size: .98rem; }
+  .contents-item .n { color: var(--lime); font-family: var(--font-display); }
+  .contents-item .p { color: var(--muted); }
+  .glossary .term, .questions li, .activity-list li, .reading { font-family: var(--font-body); color: var(--ink-2); }
+  .glossary .term strong { color: var(--lime); }
+  .questions li::marker { color: var(--pink); font-weight: 700; }
+  .example { background: var(--bg-2); border: 2px solid var(--line); border-left: 6px solid var(--lime); border-radius: 0 14px 14px 0; padding: .95rem 1.1rem; color: var(--ink-2); font-family: var(--font-body); font-size: .95rem; line-height: 1.6; margin: 1rem 0 0; }
+  .example strong { color: var(--lime); }
+  .endnote { color: var(--muted); border-top-color: var(--line); font-family: var(--font-body); }
+  .tm-course-footer { margin-top: 2.5rem; }
+  @media print {
+    body[data-page="world-university"] { background: #fff !important; color: #111; }
+    .site-header, .site-footer, .tm-toolbar, .ticker { display: none !important; }
+    .page { width: auto; margin: 0; min-height: 0; background: #fff; border: 0; box-shadow: none; padding: 0; color: #111; }
+    .page + .page { break-before: page; page-break-before: always; }
+  }
+</style>
+</head>
+<body data-page="world-university">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/earnings-calculator.html">Earnings</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="../tools/engagement-calculator.html">Engagement</a>
+      <a href="../tools/ai-analyzer.html">AI</a>
+      <a href="../academy.html">University</a>
+      <a href="../world-university/index.html" aria-current="page">World University</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Free 101 · University Editions · African History · Mathematics · Biology · No login · PDF ·</span><span>Free 101 · University Editions · African History · Mathematics · Biology · No login · PDF ·</span></div></div>
+</header>
+<main class="tm-university" id="main">
+<div class="wrap tm-toolbar">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Tube Media</a> <span aria-hidden="true">/</span> <a href="index.html">World University</a> <span aria-hidden="true">/</span> <span>Biology 101</span></nav>
+  <div class="hero-actions" style="margin-top:0">
+    <a class="btn btn--sm" href="biology-101.pdf">Download PDF</a>
+    <a class="btn btn--ghost btn--sm" href="index.html#courses">All courses</a>
+  </div>
+</div>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="cover-bar" aria-hidden="true"></div>
+  <div style="padding-top: 26pt;">
+    <div class="seal" aria-hidden="true">W</div>
+    <p class="kicker">Tube Media · World University · 14 pages</p>
+    <h1>Biology<br>101</h1>
+    <div class="line" aria-hidden="true"></div>
+    <p class="sub">The science of life, grounded in African landscapes, African researchers and the shared inheritance of every living thing.</p>
+  </div>
+  <div class="meta">
+    <p><strong>Free, open, Africa-first education.</strong><br>No fee. No sign-up. No ads. No tracking. Read offline, print it, share it, teach from it.</p>
+    <p style="margin-top:10pt;">8 lessons · key terms · activities · reading list<br>Tube Media World University · 2026 edition</p>
+  </div>
+</section>
+
+<!-- 2 ABOUT -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Biology 101</span></div>
+  <div class="content">
+    <p class="lesson-label">Before you begin</p>
+    <h2>What this course is and who it is for</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">This is an introductory biology course for anyone who wants to understand life — from cells and heredity to crops, ecosystems and public health.</p>
+    <p>It is for learners of any age: secondary-school students, university students, teachers, farmers, health workers, self-taught readers and anyone who wants a clear, accurate account of living things. No prior qualification is assumed. Every technical term is explained where it first appears and again in the glossary.</p>
+    <p>Biology is a universal science, but it is not taught in a vacuum. This course begins with African landscapes and African researchers where they exist: the fossil record of human origins, the diversity of savanna, forest and wetland, indigenous crops such as teff, sorghum and cowpea, and the public-health struggles against malaria, tuberculosis and HIV. It also teaches the general science that belongs to all humanity.</p>
+    <h3>What “decolonial” means here</h3>
+    <p>It means refusing the false story that science is a European possession, and refusing the racial pseudoscience that once used biology to justify colonialism. Human genetic variation is real, but “race” is not a biological hierarchy. This course treats evidence as evidence and myth as myth.</p>
+    <div class="callout">
+      <span class="label">A note on health</span>
+      <p>This course is for education, not medical advice. It explains how bodies and diseases work, but it does not replace a qualified health worker. If you are ill, seek care.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Before lesson 1</span>
+      <p>Write down one living thing you see every day and one question you have about it. Keep the note. Return to it at the end of the course.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>2</span></div>
+</section>
+
+<!-- 3 CONTENTS -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Biology 101</span></div>
+  <div class="content">
+    <p class="lesson-label">Contents</p>
+    <h2>What you will study</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Eight lessons, each with one central idea, examples and a short activity. Read them in order or begin wherever your curiosity takes you.</p>
+    <div class="contents-list">
+      <div class="contents-item"><span class="n">01</span><span class="t">Life is a shared inheritance</span><span class="p">4</span></div>
+      <div class="contents-item"><span class="n">02</span><span class="t">Cells, molecules and the chemistry of life</span><span class="p">5</span></div>
+      <div class="contents-item"><span class="n">03</span><span class="t">Genetics and heredity</span><span class="p">6</span></div>
+      <div class="contents-item"><span class="n">04</span><span class="t">Evolution and biodiversity</span><span class="p">7</span></div>
+      <div class="contents-item"><span class="n">05</span><span class="t">Bodies, nutrition and immunity</span><span class="p">8</span></div>
+      <div class="contents-item"><span class="n">06</span><span class="t">Plants, agriculture and food sovereignty</span><span class="p">9</span></div>
+      <div class="contents-item"><span class="n">07</span><span class="t">Ecology, water and climate</span><span class="p">10</span></div>
+      <div class="contents-item"><span class="n">08</span><span class="t">Microbes, medicine and community</span><span class="p">11</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Key terms and glossary</span><span class="p">12</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Reflections and activities</span><span class="p">13</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Reading list</span><span class="p">14</span></div>
+    </div>
+    <div class="callout" style="margin-top: 14pt;">
+      <span class="label">A note on evidence</span>
+      <p>Biology is a science of evidence: observation, measurement, experiment and review. Where a question is still debated, this course says so. Where a claim is contradicted by evidence — such as racial hierarchy — it is named as false.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>3</span></div>
+</section>
+
+<!-- 4 LESSON 1 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 01</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 01</p>
+    <h2>Life is a shared inheritance</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Every living thing — from a baobab to a bacterium, from a whale to a weaver bird — shares a common chemistry and a common ancestry.</p>
+    <p>Biology is the study of life. Living things share several features: they are made of <strong>cells</strong>, they use energy, they respond to their surroundings, they grow and develop, they reproduce and they evolve. These features are not a checklist that separates “higher” from “lower” life. A bacterium and a human are both highly successful solutions to the problem of staying alive.</p>
+    <p><strong>One tree, many branches.</strong> All known life uses DNA to store inherited information, uses similar molecules for energy and builds proteins from the same set of amino acids. This common chemistry is strong evidence that living things share a common ancestry. The tree of life has many branches, and humans are one small twig, not the goal of the tree.</p>
+    <p><strong>Africa’s living world.</strong> Africa holds a remarkable range of life: the Congo basin’s rainforests, the Sahel’s drylands, the savannas of East and southern Africa, the wetlands of the Niger delta, the coral reefs of the Red Sea and the fynbos of the Cape. African scientists and communities have studied and protected these ecosystems for generations. Biology in Africa is not a copy of biology elsewhere; it is work in the places where some of the world’s most important diversity lives.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Biodiversity is not a luxury. It is the living library on which food, medicine, clean water and climate stability depend.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>List five living things you can see from where you are sitting or standing. For each, write one thing it needs to survive.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>4</span></div>
+</section>
+
+<!-- 5 LESSON 2 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 02</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 02</p>
+    <h2>Cells, molecules and the chemistry of life</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">The cell is the basic unit of life. Inside it, molecules carry out the work of living.</p>
+    <p>All living things are made of cells. Some organisms are single cells; others, like humans, are communities of trillions of cells. A typical animal cell has a <strong>cell membrane</strong> that controls what enters and leaves, a <strong>nucleus</strong> that holds DNA, and <strong>cytoplasm</strong> where many chemical reactions take place. Plant cells also have a <strong>cell wall</strong> and <strong>chloroplasts</strong>, which capture sunlight for photosynthesis.</p>
+    <p><strong>The chemistry of life.</strong> Living things are built from four main kinds of large molecules: <strong>carbohydrates</strong> for energy and structure, <strong>lipids</strong> for energy storage and membranes, <strong>proteins</strong> for structure and chemical work, and <strong>nucleic acids</strong> (DNA and RNA) for information. <strong>Enzymes</strong> are proteins that speed up chemical reactions. Without enzymes, the reactions of life would be far too slow.</p>
+    <p><strong>Energy and matter.</strong> Plants and some microbes use <strong>photosynthesis</strong> to capture sunlight and build sugars from carbon dioxide and water. Almost all other life, including humans, obtains energy by breaking down those sugars in <strong>cellular respiration</strong>. Energy flows through living systems; matter is recycled. This is why the health of plants, soils and water is inseparable from human health.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>A cell is not a tiny bag. It is a crowded, organised city of chemical work, with membranes, signals and thousands of reactions happening at once.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Make a simple drawing of a plant cell and an animal cell. Label three parts they share and two parts that only the plant cell has.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>5</span></div>
+</section>
+
+<!-- 6 LESSON 3 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 03</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 03</p>
+    <h2>Genetics and heredity</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">DNA carries the instructions for life. We inherit half our nuclear DNA from each parent, and all of our mitochondria from our mother.</p>
+    <p>DNA is a long molecule made of four bases — A, T, C and G — arranged in a sequence. A <strong>gene</strong> is a segment of DNA that carries instructions for making a protein or controlling other genes. In humans, DNA is packaged into 23 pairs of <strong>chromosomes</strong> in the nucleus. We inherit one chromosome of each pair from each parent. Mitochondria also contain a small amount of DNA, inherited from the mother.</p>
+    <p><strong>Mendelian inheritance.</strong> Some traits are controlled by a single gene with two versions, called <strong>alleles</strong>. If a child inherits two different alleles, one may be <strong>dominant</strong> and show in the child; the other is <strong>recessive</strong>. Many traits, however, are influenced by many genes and by environment. “Genes for height” or “genes for intelligence” are not simple switches.</p>
+    <div class="callout">
+      <span class="label">Race is not biology</span>
+      <p>Human genetic variation is real, but it is mostly within populations, not between them. There is no scientific basis for dividing humans into biological “races” arranged in a hierarchy. Race is a social and political category, not a genetic one.</p>
+    </div>
+    <p><strong>Africa and human variation.</strong> The earliest known members of our species lived in Africa, and African populations hold much of the world’s human genetic diversity. Sickle-cell trait is more common in malaria-endemic regions because carrying one copy of the sickle-cell allele gives some protection against severe malaria. This is an example of evolution in action, not a “racial” defect.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Ask two or three people about a trait that runs in their family. Draw a simple family diagram. What pattern do you see? What else might explain it?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>6</span></div>
+</section>
+
+<!-- 7 LESSON 4 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 04</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 04</p>
+    <h2>Evolution and biodiversity</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Life changes over time. Evolution by natural selection explains both the unity and the astonishing diversity of living things.</p>
+    <p><strong>How evolution works.</strong> Populations vary. Some variations are inherited. In a given environment, some individuals leave more offspring than others. If a useful variation is inherited, it tends to become more common in later generations. This is <strong>natural selection</strong>. It is not a conscious striving, and it is not “survival of the fittest” in the sense of a contest of strength. “Fitness” means reproductive success in a particular environment.</p>
+    <p><strong>The evidence.</strong> Evolution is supported by the fossil record, comparative anatomy, embryology, DNA and the geographical distribution of species. The African fossil record is central to understanding human evolution, with early hominin fossils from sites in Ethiopia, Kenya, Tanzania, South Africa and Chad. These fossils do not form a neat ladder; they show a branching family tree.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Evolution does not say that humans evolved from modern apes. It says that humans and modern apes share common ancestors. That is a different, and better-supported, claim.</p>
+    </div>
+    <p><strong>Biodiversity.</strong> Biodiversity includes genetic variation, species diversity and the variety of ecosystems. Africa is home to iconic and endangered species — mountain gorillas, black rhinos, African penguins, baobabs, cycads and countless insects and fungi. Biodiversity is threatened by habitat loss, overexploitation, pollution and climate change. Conservation that respects the rights and knowledge of local communities is more effective than conservation that treats people as intruders.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Choose a local plant or animal. Describe one adaptation that helps it survive, and one threat it faces. What could be done about the threat?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>7</span></div>
+</section>
+
+<!-- 8 LESSON 5 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 05</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 05</p>
+    <h2>Bodies, nutrition and immunity</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">The human body is a set of cooperating systems. Food, water, sleep and immunity keep it working; stigma and misinformation harm it.</p>
+    <p><strong>Organ systems.</strong> The <strong>digestive system</strong> breaks food into molecules the body can absorb. The <strong>circulatory system</strong> carries oxygen, nutrients and hormones. The <strong>respiratory system</strong> exchanges oxygen and carbon dioxide. The <strong>immune system</strong> defends the body against pathogens. These systems are not separate; they depend on one another.</p>
+    <p><strong>Nutrition.</strong> A balanced diet provides energy, protein, fats, vitamins, minerals and fibre. Malnutrition includes both undernutrition and overnutrition. Breastfeeding, clean water, sanitation and a varied diet are among the most effective public-health measures known. No single “superfood” can replace a varied diet.</p>
+    <div class="callout">
+      <span class="label">Immunity and vaccines</span>
+      <p>The immune system learns to recognise pathogens. Vaccines train it to remember a pathogen without causing the disease. Vaccines are among the safest and most effective tools in medicine. They work best when access is universal and confidence is earned through honest communication.</p>
+    </div>
+    <p><strong>Health in Africa.</strong> Malaria, tuberculosis and HIV have caused immense suffering. African health workers, researchers and communities have fought them through mosquito nets, testing, treatment, public education and vaccine campaigns. These diseases are biological, but their toll is shaped by poverty, inequality and health systems. Stigma against people living with HIV or other conditions is not a public-health measure; it drives people away from care.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>List one food you eat that gives energy, one that gives protein and one that gives vitamins or minerals. Where does each come from?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>8</span></div>
+</section>
+
+<!-- 9 LESSON 6 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 06</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 06</p>
+    <h2>Plants, agriculture and food sovereignty</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Plants capture sunlight and turn it into food. Agriculture is the human relationship with that process — and it can be liberating or extractive.</p>
+    <p><strong>Photosynthesis.</strong> In the presence of light, plants use chlorophyll to convert carbon dioxide and water into sugars, releasing oxygen. This process is the basis of almost all food webs and the source of the oxygen we breathe. Plants also need nitrogen, phosphorus, potassium and other nutrients from the soil. Healthy soil is alive with microbes, fungi, roots and small animals.</p>
+    <p><strong>African crops.</strong> Africa has a rich heritage of cultivated plants: <strong>teff</strong> in the Horn, <strong>sorghum</strong> and <strong>pearl millet</strong> in the Sahel, <strong>finger millet</strong> in East Africa, <strong>cowpea</strong> and <strong>bambara groundnut</strong> in West Africa, <strong>lablab</strong>, <strong>enset</strong> and <strong>yams</strong>. These crops are often drought-tolerant and nutritious. Colonial agriculture often favoured export crops such as cotton, cocoa and coffee, sometimes at the expense of local food production.</p>
+    <div class="callout">
+      <span class="label">Food sovereignty</span>
+      <p>Food sovereignty means that people have the right to define their own food and farming systems. It includes access to land, water, seeds and markets, and the freedom to save and exchange seeds. It is not opposition to science; it is a demand that science serve the community.</p>
+    </div>
+    <p><strong>Agroecology.</strong> Agroecology applies ecological principles to farming: mixing crops, protecting soil, using natural predators against pests and recycling nutrients. It can reduce dependence on expensive inputs and improve resilience to drought. No single method works everywhere; farmers’ knowledge and local conditions must shape the choice.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Name three crops grown in your area. For each, find out whether the seed is saved locally or bought, and what it needs to grow.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>9</span></div>
+</section>
+
+<!-- 10 LESSON 7 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 07</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 07</p>
+    <h2>Ecology, water and climate</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">No living thing exists alone. Ecosystems connect plants, animals, microbes, water, soil and atmosphere.</p>
+    <p>An <strong>ecosystem</strong> is a community of living things interacting with their physical environment. A <strong>food web</strong> shows how energy moves from producers (plants) to consumers (herbivores and predators) and to decomposers (fungi and bacteria). Removing one species can affect many others, sometimes in unexpected ways.</p>
+    <p><strong>Africa’s landscapes.</strong> Africa’s ecosystems include the Congo rainforest, the savannas, the Sahel, the Kalahari, the Ethiopian highlands, the wetlands of the Nile and Niger, and the coastal mangroves and coral reefs. These landscapes are not empty “wilderness”. They are inhabited, used and shaped by people, often for centuries. Conservation that ignores this history often fails.</p>
+    <div class="callout">
+      <span class="label">Water and climate</span>
+      <p>Water cycles through evaporation, condensation, precipitation and runoff. Climate change is altering rainfall, raising temperatures and increasing droughts and floods. Africa contributes least to global greenhouse-gas emissions but faces some of the greatest risks. Adaptation — resilient crops, water storage, early warning — is urgent.</p>
+    </div>
+    <p><strong>Land and rights.</strong> Many African communities hold land collectively and manage common resources such as forests, pastures and water. Secure land rights can support conservation and food security. “Fortress conservation”, which excludes local people, has sometimes caused displacement and conflict. Effective conservation often works with communities, not against them.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Draw a food web with at least five living things from your area. Remove one. What changes? What does this tell you about interdependence?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>10</span></div>
+</section>
+
+<!-- 11 LESSON 8 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 08</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 08</p>
+    <h2>Microbes, medicine and community</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Most microbes are harmless or helpful; a few cause disease. Science and community action can protect people without stigmatising them.</p>
+    <p>Microbes include bacteria, viruses, fungi and protists. Most are not harmful; many are essential. The human gut, skin and mouth host communities of microbes, and microbes recycle nutrients in soil and water. A <strong>pathogen</strong> is a microbe that causes disease. Pathogens spread through air, water, food, sexual contact, mosquitoes and other routes.</p>
+    <p><strong>Medicine and resistance.</strong> Antibiotics treat bacterial infections, not viruses. Their overuse in humans and animals has contributed to <strong>antibiotic resistance</strong>. Vaccines train the immune system. Antimalarial medicines treat malaria, but resistance is a serious challenge. Clean water, sanitation, handwashing and insecticide-treated bed nets prevent disease at the population level.</p>
+    <div class="callout">
+      <span class="label">Ethics and community</span>
+      <p>Medical research must be honest, transparent and accountable to the communities it studies. Informed consent, fair access to results and respect for dignity are not optional extras. Stigma is a barrier to diagnosis and treatment, especially for HIV, tuberculosis and mental illness.</p>
+    </div>
+    <p><strong>Biology in service of community.</strong> Biology can serve communities through better seeds, safer water, effective vaccines and health education. It can also be misused. Decolonising biology means asking who sets the research agenda, who benefits and who is left out. Science is a public resource, not a private possession.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Choose one infectious disease relevant to your area. List one biological fact about it, one social factor and one community action that would help.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>11</span></div>
+</section>
+
+<!-- 12 GLOSSARY -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Key terms</span></div>
+  <div class="content">
+    <p class="lesson-label">Reference</p>
+    <h2>Key terms and glossary</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="glossary">
+      <div class="term"><strong>Cell</strong>The basic unit of life; all living things are made of one or more cells.</div>
+      <div class="term"><strong>DNA</strong>The molecule that stores inherited information in almost all living things.</div>
+      <div class="term"><strong>Gene</strong>A segment of DNA carrying instructions for a protein or controlling other genes.</div>
+      <div class="term"><strong>Chromosome</strong>A package of DNA and proteins; humans have 23 pairs in most body cells.</div>
+      <div class="term"><strong>Allele</strong>One of two or more versions of a gene.</div>
+      <div class="term"><strong>Genome</strong>The complete set of genetic information of an organism.</div>
+      <div class="term"><strong>Evolution</strong>Change in the inherited characteristics of populations over generations.</div>
+      <div class="term"><strong>Natural selection</strong>The process by which inherited traits that improve survival or reproduction become more common.</div>
+      <div class="term"><strong>Species</strong>A group of organisms that can interbreed and produce fertile offspring in nature.</div>
+      <div class="term"><strong>Biodiversity</strong>The variety of genes, species and ecosystems in a place or on Earth.</div>
+      <div class="term"><strong>Ecosystem</strong>A community of living things interacting with each other and their physical environment.</div>
+      <div class="term"><strong>Photosynthesis</strong>The process by which plants and some microbes use light to make sugars from carbon dioxide and water.</div>
+      <div class="term"><strong>Cellular respiration</strong>The release of energy from sugars in cells, producing carbon dioxide and water.</div>
+      <div class="term"><strong>Enzyme</strong>A protein that speeds up a chemical reaction in a living thing.</div>
+      <div class="term"><strong>Pathogen</strong>A microbe or other agent that causes disease.</div>
+      <div class="term"><strong>Vaccine</strong>A preparation that trains the immune system to recognise a pathogen without causing disease.</div>
+      <div class="term"><strong>Antibiotic</strong>A medicine that kills or slows bacteria; it does not treat viral infections.</div>
+      <div class="term"><strong>Antibiotic resistance</strong>The ability of bacteria to survive medicines that once killed them.</div>
+      <div class="term"><strong>Malnutrition</strong>Poor nutrition, including undernutrition and overnutrition.</div>
+      <div class="term"><strong>Food sovereignty</strong>The right of peoples to define their own food and farming systems.</div>
+      <div class="term"><strong>Agroecology</strong>Farming that applies ecological principles to produce food sustainably.</div>
+      <div class="term"><strong>Climate change</strong>Long-term changes in temperature, rainfall and weather patterns, largely driven by human greenhouse-gas emissions.</div>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>12</span></div>
+</section>
+
+<!-- 13 REFLECTIONS -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Reflections</span></div>
+  <div class="content">
+    <p class="lesson-label">Review and practice</p>
+    <h2>Reflections and activities</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">There is no examination and nobody will mark these. The questions are for thinking; the activities are for doing.</p>
+    <h3>Questions for reflection</h3>
+    <ol class="questions">
+      <li>What is one thing you learned about life that surprised you?</li>
+      <li>Why is it wrong to say that humans evolved from modern apes?</li>
+      <li>Why is “race” not a valid biological category?</li>
+      <li>How do cells get energy, and why does this matter for food and health?</li>
+      <li>Why is biodiversity important for medicine and agriculture?</li>
+      <li>What is food sovereignty, and why does it matter?</li>
+      <li>How does climate change affect living things in your area?</li>
+      <li>Why is stigma a public-health problem?</li>
+    </ol>
+    <h3>Activities</h3>
+    <ul class="activity-list">
+      <li><strong>Local survey.</strong> Record five plants and five animals you see in a week. Are any of them endangered or important for food?</li>
+      <li><strong>Cell model.</strong> Make a simple model of a cell using local materials. Label three parts and explain what each does.</li>
+      <li><strong>Water walk.</strong> Trace where your household’s water comes from and where waste water goes. Identify one way to protect it.</li>
+      <li><strong>Teach it back.</strong> Explain natural selection or vaccination to a friend in five minutes, using one example and no jargon.</li>
+    </ul>
+    <div class="callout">
+      <span class="label">Return to your first note</span>
+      <p>Look again at the question you wrote before Lesson 1. Can you answer it now? What new question do you have?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>13</span></div>
+</section>
+
+<!-- 14 READING -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Reading</span></div>
+  <div class="content">
+    <p class="lesson-label">Go further</p>
+    <h2>Reading list</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Read widely and critically. These works are starting points, not a canon. Check editions and availability in your local library.</p>
+    <div class="reading">
+      <h3>African life, land and science</h3>
+      <p><strong>Wangari Maathai</strong>, <em>Unbowed: A Memoir</em>. The Kenyan Nobel laureate on trees, women, democracy and the Green Belt Movement.</p>
+      <p><strong>Wangari Maathai</strong>, <em>The Green Belt Movement: Sharing the Approach and the Experience</em>. A practical account of community-led reforestation and women’s organising.</p>
+      <p><strong>Richard Leakey</strong>, <em>The Origin of Humankind</em>. A Kenyan paleoanthropologist on the African fossil record and human origins.</p>
+      <p><strong>John Reader</strong>, <em>Africa: A Biography of the Continent</em>. A broad history of the continent’s landscapes, peoples and ecology.</p>
+      <p><strong>National Academies of Sciences, Engineering, and Medicine</strong>, <em>Lost Crops of Africa</em> (several volumes). Practical guides to indigenous African cereals, vegetables, fruits and legumes.</p>
+      <p><strong>Wangari Maathai</strong>, <em>The Challenge for Africa</em>. Essays on environment, governance and development.</p>
+
+      <h3>General biology and ecology</h3>
+      <p><strong>Richard Dawkins</strong>, <em>The Ancestor’s Tale</em>. A journey back through evolution, with clear explanations of common ancestry.</p>
+      <p><strong>Neil Shubin</strong>, <em>Your Inner Fish</em>. How human anatomy carries the history of distant ancestors.</p>
+      <p><strong>E. O. Wilson</strong>, <em>The Diversity of Life</em>. A classic argument for the value and fragility of biodiversity.</p>
+      <p><strong>Elizabeth Kolbert</strong>, <em>The Sixth Extinction</em>. Reported science on mass extinction and the human role in it.</p>
+      <p><strong>Robin Wall Kimmerer</strong>, <em>Braiding Sweetgrass</em>. Indigenous knowledge, plants and reciprocity; a model for respectful ecological writing.</p>
+      <p><strong>David Quammen</strong>, <em>The Tangled Tree</em>. How horizontal gene transfer and microbiology have reshaped our picture of life.</p>
+      <p><strong>Chris Stringer</strong>, <em>The Origin of Our Species</em>. A clear account of human evolution and the African fossil record.</p>
+
+      <h3>Health, ethics and the body</h3>
+      <p><strong>Siddhartha Mukherjee</strong>, <em>The Song of the Cell</em>. A readable history of cell biology and medicine.</p>
+      <p><strong>Sonia Shah</strong>, <em>The Fever: How Malaria Has Ruled Humankind for 500,000 Years</em>. A global history of malaria, science and politics.</p>
+      <p><strong>Tracy Kidder</strong>, <em>Mountains Beyond Mountains</em>. A portrait of Paul Farmer and the struggle for health care in Haiti and beyond.</p>
+      <p><strong>Rebecca Skloot</strong>, <em>The Immortal Life of Henrietta Lacks</em>. A story about cells, consent and medical ethics.</p>
+      <p><strong>Adam Rutherford</strong>, <em>How to Argue With a Racist</em>. A direct scientific refutation of racial pseudoscience.</p>
+      <p><strong>Robert Wald Sussman</strong>, <em>The Myth of Race</em>. A history of the false idea of biological race and its political uses.</p>
+    </div>
+    <div class="endnote">
+      World University courses are original writing. Sources are cited for further reading, not copied. This reading list is deliberately broad; no single book should be treated as the final word. If a title is not available locally, ask a library or a study group to help you find it.
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Biology 101</span><span>14</span></div>
+</section>
+
+</main>
+<footer class="site-footer tm-course-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+      <p class="footer-blurb">Tube Media World University — full university editions and free 101 courses, Africa-first and open to everyone.</p>
+    </div>
+    <nav class="footer-col" aria-label="World University courses">
+      <h2 class="footer-title">University editions</h2>
+      <a href="african-history-101.pdf">African History 101</a>
+      <a href="mathematics-101.pdf">Mathematics 101</a>
+      <a href="biology-101.pdf">Biology 101</a>
+      <a href="index.html#courses">All 19 subjects</a>
+    </nav>
+    <nav class="footer-col" aria-label="Tube Media">
+      <h2 class="footer-title">Tube Media</h2>
+      <a href="../index.html">Home</a>
+      <a href="../academy.html">Creator University</a>
+      <a href="../tools/earnings-calculator.html">Earnings calculator</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal"><p>© <span data-year>2026</span> Tube Media. World University is free open study, not an accredited institution and not a qualification. University Editions are original writing with cited reading lists; they are not a diploma.</p></div>
+</footer>
+<script src="../js/app.js" defer></script>
+</body>
+</html>

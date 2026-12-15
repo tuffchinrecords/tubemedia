@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 101 — Tube Media World University</title>
+<style>
+  :root {
+    --ink: #17211b;
+    --muted: #4e5d53;
+    --green: #123f2f;
+    --ochre: #b47a1f;
+    --clay: #9b3d2e;
+    --line: #d8d2c4;
+    --soft: #eef3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body { font-family: Georgia, "Times New Roman", "Noto Serif", serif; font-size: 10.4pt; line-height: 1.52; -webkit-font-smoothing: antialiased; }
+  .page { min-height: 225mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .page + .page { break-before: page; page-break-before: always; }
+  .topline { display: flex; align-items: center; justify-content: space-between; gap: 12pt; border-bottom: 1.6pt solid var(--green); padding-bottom: 4pt; margin-bottom: 12pt; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+  .topline span:last-child { color: var(--ochre); letter-spacing: .08em; }
+  .content { flex: 1; }
+  .folio { display: flex; align-items: center; justify-content: space-between; border-top: .8pt solid var(--line); padding-top: 5pt; margin-top: 12pt; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 7.5pt; letter-spacing: .04em; color: var(--muted); }
+  .folio strong { color: var(--green); }
+  .lesson-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 8.3pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--clay); margin: 0 0 5pt; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", "Noto Serif", serif; }
+  h2 { font-size: 29pt; line-height: 1.06; letter-spacing: -.015em; margin: 0 0 7pt; color: var(--green); }
+  h3 { font-size: 13pt; line-height: 1.25; margin: 11pt 0 4pt; color: var(--green); }
+  p { margin: 0 0 7pt; }
+  .deck { font-size: 11.6pt; line-height: 1.45; color: #2f4036; margin: 0 0 10pt; font-style: italic; }
+  strong { color: #101a14; }
+  .rule { width: 58pt; height: 3pt; background: var(--ochre); margin: 0 0 10pt; }
+  ul, ol { margin: 4pt 0 8pt 17pt; padding: 0; }
+  li { margin: 0 0 3pt; }
+  .callout { background: var(--soft); border-left: 3.5pt solid var(--green); padding: 8pt 10pt; margin: 9pt 0 0; font-size: 9.6pt; line-height: 1.45; }
+  .callout .label { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--green); margin-bottom: 3pt; }
+  .callout p { margin: 0; }
+  .activity { border: 1pt solid #cdbfa5; background: #fffaf0; padding: 8pt 10pt; margin-top: 9pt; font-size: 9.5pt; line-height: 1.45; }
+  .activity .label { display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--clay); margin-bottom: 3pt; }
+  .activity p { margin: 0; }
+  .example { background: #fff; border: .8pt solid var(--line); padding: 7pt 9pt; margin: 7pt 0 0; font-size: 9.7pt; line-height: 1.45; }
+  .example strong { color: var(--green); }
+  .cover { justify-content: flex-start; }
+  .cover .cover-bar { height: 9pt; background: var(--green); margin: -6pt 0 0; }
+  .cover .kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre); font-weight: 800; margin: 0 0 22pt; }
+  .cover h1 { font-size: 62pt; line-height: .94; letter-spacing: -.035em; color: var(--green); margin: 0 0 18pt; }
+  .cover .sub { font-size: 18pt; line-height: 1.3; color: #2e4438; margin: 0 0 28pt; max-width: 430pt; font-style: italic; }
+  .cover .line { width: 96pt; height: 4pt; background: var(--clay); margin: 0 0 23pt; }
+  .cover .meta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.6; color: var(--muted); margin-top: auto; padding-top: 40pt; }
+  .cover .meta strong { color: var(--green); }
+  .cover .seal { width: 58pt; height: 58pt; border: 2pt solid var(--ochre); border-radius: 50%; display: grid; place-items: center; font-size: 26pt; color: var(--green); margin-bottom: 18pt; }
+  .lead { font-size: 13pt; line-height: 1.46; color: #24372c; margin-bottom: 10pt; }
+  .contents-list { margin-top: 8pt; }
+  .contents-item { display: flex; align-items: baseline; gap: 8pt; padding: 7pt 0; border-bottom: .7pt solid var(--line); font-size: 10.9pt; }
+  .contents-item .n { width: 22pt; flex: 0 0 22pt; color: var(--ochre); font-weight: 700; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 9pt; }
+  .contents-item .t { flex: 1; }
+  .contents-item .p { color: var(--muted); font-size: 9.5pt; }
+  .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt 15pt; margin-top: 8pt; }
+  .term { font-size: 8.5pt; line-height: 1.36; }
+  .term strong { display: block; color: var(--green); font-size: 9pt; margin-bottom: 1pt; }
+  .questions { columns: 2; column-gap: 20pt; margin-top: 10pt; }
+  .questions li { break-inside: avoid; margin-bottom: 9pt; font-size: 9.8pt; line-height: 1.4; }
+  .activity-list li { margin-bottom: 5pt; font-size: 9.7pt; }
+  .reading { font-size: 8.1pt; line-height: 1.28; }
+  .reading h3 { font-size: 9.5pt; margin: 6pt 0 2pt; }
+  .reading p { margin: 0 0 2pt; }
+  .endnote { font-size: 7.6pt; color: var(--muted); border-top: .7pt solid var(--line); padding-top: 5pt; margin-top: 6pt; }
+  @media print { .page { min-height: 225mm; } }
+</style>
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  /* Tube Media · World University — University Edition */
+  html { background: var(--bg); }
+  body[data-page="world-university"] { background-color: var(--bg); background-image: radial-gradient(1100px 560px at 88% -8%, rgba(123,92,255,.20), transparent 60%), radial-gradient(820px 480px at -12% 6%, rgba(255,46,136,.15), transparent 60%); color: var(--ink); font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; }
+  .tm-university { padding: 0 0 3.5rem; }
+  .tm-toolbar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; padding: 1.15rem 0 .3rem; }
+  .tm-toolbar .crumbs { margin-bottom: 0; }
+  .page { width: min(calc(100% - 2rem), 920px); margin: 1.25rem auto; min-height: 0; display: block; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: clamp(1.3rem, 4vw, 2.3rem); box-shadow: 6px 6px 0 var(--black); }
+  .page.cover { background: transparent; border: 0; box-shadow: none; padding: 2rem 0 3rem; }
+  .page.cover .cover-bar { height: 8px; background: var(--lime); margin: 0 0 2rem; }
+  .page.cover .seal { width: 64px; height: 64px; border: 3px solid var(--lime); color: var(--lime); border-radius: 16px; transform: rotate(-5deg); font-family: var(--font-display); box-shadow: 4px 4px 0 var(--pink); margin-bottom: 1.2rem; }
+  .page.cover .kicker { font-family: var(--font-body); font-size: .82rem; color: var(--pink); letter-spacing: .16em; margin-bottom: 1.1rem; }
+  .page.cover h1 { font-family: var(--font-display); font-size: clamp(3.3rem, 12vw, 6.4rem); line-height: .88; color: var(--ink); letter-spacing: .005em; text-transform: uppercase; margin: 0 0 1.1rem; }
+  .page.cover .sub { font-family: var(--font-body); font-size: clamp(1.15rem, 3vw, 1.45rem); color: var(--ink-2); font-style: normal; line-height: 1.45; max-width: 60ch; }
+  .page.cover .line { display: none; }
+  .page.cover .meta { margin-top: 2rem; padding-top: 1.2rem; border-top: 2px solid var(--line); color: var(--muted); font-family: var(--font-body); font-size: .95rem; line-height: 1.65; }
+  .page.cover .meta strong { color: var(--lime); }
+  .page .topline { font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; color: var(--muted); border-bottom-color: var(--line); margin-bottom: 1.1rem; }
+  .page .topline span:last-child { color: var(--pink); }
+  .lesson-label { font-family: var(--font-body); font-size: .72rem; letter-spacing: .16em; color: var(--cyan); margin-bottom: .5rem; }
+  .page h2 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.4rem); line-height: .9; letter-spacing: .005em; text-transform: uppercase; color: var(--ink); margin: 0 0 .9rem; }
+  .page h3 { font-family: var(--font-display); font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.05; text-transform: uppercase; color: var(--lime); margin: 1.4rem 0 .5rem; }
+  .page p { color: var(--ink-2); font-size: 1rem; line-height: 1.68; margin: 0 0 .9rem; }
+  .page strong { color: var(--ink); }
+  .page .lead { font-size: clamp(1.1rem, 2.6vw, 1.3rem); line-height: 1.55; color: var(--ink); }
+  .page .deck { font-family: var(--font-body); font-size: clamp(1.02rem, 2.2vw, 1.18rem); line-height: 1.5; font-style: normal; color: var(--lime); margin: 0 0 1.1rem; }
+  .page .rule { width: 58px; height: 5px; background: var(--pink); margin: 0 0 1.1rem; border-radius: 999px; }
+  .page .callout { background: var(--panel-2); border: 2px solid var(--line); border-left: 6px solid var(--cyan); border-radius: 0 14px 14px 0; padding: 1rem 1.15rem; margin: 1.2rem 0 0; font-size: .95rem; color: var(--ink-2); line-height: 1.6; }
+  .page .callout .label { color: var(--cyan); font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; margin-bottom: .4rem; }
+  .page .callout p { margin: 0; font-size: .95rem; color: var(--ink-2); line-height: 1.6; }
+  .page .activity { background: rgba(255,46,136,.08); border: 2px solid rgba(255,46,136,.45); border-left: 6px solid var(--pink); border-radius: 0 14px 14px 0; padding: 1rem 1.15rem; margin: 1.2rem 0 0; font-size: .95rem; line-height: 1.6; }
+  .page .activity .label { color: var(--pink); font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; margin-bottom: .4rem; }
+  .page .activity p { margin: 0; font-size: .95rem; }
+  .page .folio { border-top: 1px solid var(--line); color: var(--muted); font-family: var(--font-body); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding-top: .7rem; margin-top: 1.8rem; }
+  .page .folio strong { color: var(--lime); }
+  .contents-item { border-bottom-color: var(--line); color: var(--ink-2); font-family: var(--font-body); font-size: .98rem; }
+  .contents-item .n { color: var(--lime); font-family: var(--font-display); }
+  .contents-item .p { color: var(--muted); }
+  .glossary .term, .questions li, .activity-list li, .reading { font-family: var(--font-body); color: var(--ink-2); }
+  .glossary .term strong { color: var(--lime); }
+  .questions li::marker { color: var(--pink); font-weight: 700; }
+  .example { background: var(--bg-2); border: 2px solid var(--line); border-left: 6px solid var(--lime); border-radius: 0 14px 14px 0; padding: .95rem 1.1rem; color: var(--ink-2); font-family: var(--font-body); font-size: .95rem; line-height: 1.6; margin: 1rem 0 0; }
+  .example strong { color: var(--lime); }
+  .endnote { color: var(--muted); border-top-color: var(--line); font-family: var(--font-body); }
+  .tm-course-footer { margin-top: 2.5rem; }
+  @media print {
+    body[data-page="world-university"] { background: #fff !important; color: #111; }
+    .site-header, .site-footer, .tm-toolbar, .ticker { display: none !important; }
+    .page { width: auto; margin: 0; min-height: 0; background: #fff; border: 0; box-shadow: none; padding: 0; color: #111; }
+    .page + .page { break-before: page; page-break-before: always; }
+  }
+</style>
+</head>
+<body data-page="world-university">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/earnings-calculator.html">Earnings</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="../tools/engagement-calculator.html">Engagement</a>
+      <a href="../tools/ai-analyzer.html">AI</a>
+      <a href="../academy.html">University</a>
+      <a href="../world-university/index.html" aria-current="page">World University</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Free 101 · University Editions · African History · Mathematics · Biology · No login · PDF ·</span><span>Free 101 · University Editions · African History · Mathematics · Biology · No login · PDF ·</span></div></div>
+</header>
+<main class="tm-university" id="main">
+<div class="wrap tm-toolbar">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Tube Media</a> <span aria-hidden="true">/</span> <a href="index.html">World University</a> <span aria-hidden="true">/</span> <span>Mathematics 101</span></nav>
+  <div class="hero-actions" style="margin-top:0">
+    <a class="btn btn--sm" href="mathematics-101.pdf">Download PDF</a>
+    <a class="btn btn--ghost btn--sm" href="index.html#courses">All courses</a>
+  </div>
+</div>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="cover-bar" aria-hidden="true"></div>
+  <div style="padding-top: 26pt;">
+    <div class="seal" aria-hidden="true">W</div>
+    <p class="kicker">Tube Media · World University · 14 pages</p>
+    <h1>Mathematics<br>101</h1>
+    <div class="line" aria-hidden="true"></div>
+    <p class="sub">Numbers, patterns, proof and power — mathematics as a human birthright, not a foreign language.</p>
+  </div>
+  <div class="meta">
+    <p><strong>Free, open, Africa-first education.</strong><br>No fee. No sign-up. No ads. No tracking. Read offline, print it, share it, teach from it.</p>
+    <p style="margin-top:10pt;">8 lessons · key terms · activities · reading list<br>Tube Media World University · 2026 edition</p>
+  </div>
+</section>
+
+<!-- 2 ABOUT -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Mathematics 101</span></div>
+  <div class="content">
+    <p class="lesson-label">Before you begin</p>
+    <h2>What this course is and who it is for</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">This is an introductory mathematics course for anyone who was told that mathematics is not for them.</p>
+    <p>It is for learners of any age: school students, university students, teachers, parents, traders, farmers, self-taught readers and anyone who wants to understand the mathematics behind everyday life. No prior qualification is assumed. We begin with counting and build up to data, money and proof.</p>
+    <p>Mathematics is not a European invention. Counting, measuring, pattern-making and logical argument are human achievements found across the world. This course gives African examples a central place where they exist — the Ishango and Lebombo tallies, Egyptian fractions, West African pattern and geometry, Timbuktu manuscripts — and teaches universal mathematics without pretending that Europe is the default author of the subject.</p>
+    <h3>What “decolonial” means here</h3>
+    <p>It does not mean lowering standards or inventing claims. It means refusing the false story that mathematics began in Greece and was handed down to everyone else. It means asking who counted, who measured, who built, and whose knowledge was left out of the textbook. The mathematics itself is universal; the history of who is credited for it is not.</p>
+    <div class="callout">
+      <span class="label">How to use this course</span>
+      <p>Read with a pencil. Work every example yourself. Mathematics is not a spectator sport: understanding grows by doing, making mistakes and trying again. The activities can be done alone or in a study group.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Before lesson 1</span>
+      <p>Write down one thing you were told about mathematics that made you feel unwelcome. Keep it. At the end of the course, return to it.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>2</span></div>
+</section>
+
+<!-- 3 CONTENTS -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Mathematics 101</span></div>
+  <div class="content">
+    <p class="lesson-label">Contents</p>
+    <h2>What you will study</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Eight lessons, each with one central idea, worked examples and a short activity. Read them in order or begin wherever your curiosity takes you.</p>
+    <div class="contents-list">
+      <div class="contents-item"><span class="n">01</span><span class="t">Mathematics is a human birthright</span><span class="p">4</span></div>
+      <div class="contents-item"><span class="n">02</span><span class="t">Numbers, place value and zero</span><span class="p">5</span></div>
+      <div class="contents-item"><span class="n">03</span><span class="t">Fractions, ratios and fair sharing</span><span class="p">6</span></div>
+      <div class="contents-item"><span class="n">04</span><span class="t">Patterns and algebra</span><span class="p">7</span></div>
+      <div class="contents-item"><span class="n">05</span><span class="t">Geometry and measurement</span><span class="p">8</span></div>
+      <div class="contents-item"><span class="n">06</span><span class="t">Data, probability and risk</span><span class="p">9</span></div>
+      <div class="contents-item"><span class="n">07</span><span class="t">Money, interest and cooperation</span><span class="p">10</span></div>
+      <div class="contents-item"><span class="n">08</span><span class="t">Proof, algorithms and liberation</span><span class="p">11</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Key terms and glossary</span><span class="p">12</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Reflections and activities</span><span class="p">13</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Reading list</span><span class="p">14</span></div>
+    </div>
+    <div class="callout" style="margin-top: 14pt;">
+      <span class="label">A note on examples</span>
+      <p>African examples are used where they genuinely illuminate the mathematics. They are not decorations, and they are not treated as exotic curiosities. Where a mathematical idea appears in many cultures, the course says so and teaches the idea in its general form.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>3</span></div>
+</section>
+
+<!-- 4 LESSON 1 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 01</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 01</p>
+    <h2>Mathematics is a human birthright</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Long before written numerals, people counted, measured, built and reasoned. Mathematics grew from human life — including African life.</p>
+    <p>Mathematics is often presented as a foreign subject, invented in Europe and handed to everyone else. That story is false. Counting and measuring are among the oldest human activities. The <strong>Lebombo bone</strong>, found in southern Africa and dated to roughly 44,000 years ago, is a notched baboon fibula often interpreted as a tally. The <strong>Ishango bone</strong>, from the Democratic Republic of the Congo and roughly 20,000 years old, has groups of notches that some scholars read as counting or number patterns. These objects do not prove “advanced mathematics”; they show that careful counting is ancient and African.</p>
+    <p><strong>Mathematics is more than arithmetic.</strong> It includes spotting patterns, measuring land, comparing quantities, designing buildings, predicting seasons, keeping accounts and arguing logically. A market trader calculating change, a farmer planning planting dates, a weaver creating a repeating design and a child sharing sweets equally are all doing mathematics.</p>
+    <p><strong>Why the false story matters.</strong> When mathematics is taught as a European possession, many learners conclude that they do not belong in it. That conclusion is a product of history, not of ability. Decolonising mathematics means putting the subject back where it belongs: in the hands of every human community.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Mathematics is not a tribe, a race or a continent. It is a way of thinking that people everywhere have developed. Africa is part of that story.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Find one example of counting, measuring or pattern in your home, market or community. Describe the mathematics in it in two sentences.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>4</span></div>
+</section>
+
+<!-- 5 LESSON 2 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 02</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 02</p>
+    <h2>Numbers, place value and zero</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">A number is more than a symbol. Place value lets us write any size of number with a small set of digits.</p>
+    <p>Ancient Egypt used a system of numerals based on repeated symbols for powers of ten — a stroke for one, a heel bone for ten, a coil of rope for a hundred. It was practical but did not use place value. Other systems, including Babylonian base-60 and Indian decimal place value, developed different solutions. In many West African languages, counting is vigesimal — built on twenties — as in Yoruba. This is not “primitive”; it is a different, coherent way of organising number.</p>
+    <p><strong>Place value.</strong> In our usual decimal system, the digits in <strong>3,405</strong> mean <strong>3 × 1000 + 4 × 100 + 0 × 10 + 5 × 1</strong>. The value of a digit depends on its position. Zero is the placeholder that makes this possible: without zero, 305 and 35 would look the same. The modern zero developed in Indian mathematics and reached Europe through Arabic-language scholarship; it is one of the most powerful ideas in the history of mathematics.</p>
+    <div class="example"><strong>Example.</strong> Write 7,208 in expanded form: <strong>7 × 1000 + 2 × 100 + 0 × 10 + 8 × 1</strong>. Zero tells us there are no tens. It is not “nothing”; it is a precise instruction about position.</div>
+    <p><strong>Bases and computers.</strong> Not every system uses base ten. Babylonian astronomy used base sixty; computers use base two. In binary, 1011 means <strong>1 × 8 + 0 × 4 + 1 × 2 + 1 × 1 = 11</strong>. Learning place value in other bases makes the idea — not just the ritual — visible.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Write today’s date in expanded decimal form. Then count from 1 to 10 in a language you know that uses a different pattern. What is being counted, and how is it grouped?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>5</span></div>
+</section>
+
+<!-- 6 LESSON 3 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 03</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 03</p>
+    <h2>Fractions, ratios and fair sharing</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">A fraction is a way of speaking about parts of a whole. Sharing fairly is one of the oldest mathematical problems.</p>
+    <p>Long before decimal fractions, Egyptian scribes worked with <strong>unit fractions</strong> — fractions with numerator 1, such as 1/2, 1/3 and 1/4. The Rhind Mathematical Papyrus, copied around 1550 BCE, contains tables and problems for working with them. Egyptian fractions were not a primitive stage on the way to “real” fractions; they were a powerful system with its own rules and applications.</p>
+    <p><strong>Ratios and proportion.</strong> A ratio compares two quantities, such as 3 cups of millet to 2 cups of water. A proportion says two ratios are equal: <strong>3/2 = 6/4</strong>. If a recipe for 4 people needs 3 cups of grain, then for 8 people it needs 6 cups. This is direct proportion. Not every relationship is direct: if more workers build a wall, the time needed may go down — inverse proportion.</p>
+    <div class="example"><strong>Example.</strong> Share 12 mangoes between 3 children in the ratio 2 : 1. Total parts = 3. One part = 12 ÷ 3 = 4. The first child gets 2 × 4 = 8; the second gets 1 × 4 = 4.</div>
+    <p><strong>Percentages.</strong> A percentage is simply a fraction out of 100. <strong>25% = 25/100 = 1/4</strong>. If 40 out of 200 farmers use improved seed, the percentage is <strong>40/200 × 100 = 20%</strong>. Percentages make comparison easier, but they can also mislead when the base is hidden: “20% more” means little unless we know 20% of what.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Always ask: a fraction of what? A ratio between which quantities? A percentage of which base? Precision about the whole is the beginning of mathematical honesty.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Find a recipe or a market price that uses a ratio. Double it, then halve it. What stays the same and what changes?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>6</span></div>
+</section>
+
+<!-- 7 LESSON 4 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 04</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 04</p>
+    <h2>Patterns and algebra</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Algebra begins with a simple question: what stays the same when something changes? A letter is just a name for a number we do not yet know.</p>
+    <p>Patterns are everywhere: in woven cloth, carved roofs, drum rhythms, market prices and the seasons. A <strong>variable</strong> is a symbol — often <em>x</em> or <em>y</em> — that stands for a number. An <strong>expression</strong> combines numbers and variables, such as <strong>3x + 5</strong>. An <strong>equation</strong> says two expressions are equal, such as <strong>3x + 5 = 20</strong>.</p>
+    <p><strong>Solving a linear equation.</strong> To solve <strong>3x + 5 = 20</strong>, subtract 5 from both sides: <strong>3x = 15</strong>. Divide both sides by 3: <strong>x = 5</strong>. The logic is balance: whatever you do to one side, do to the other. This is not a magic trick; it is a sequence of justified steps.</p>
+    <div class="example"><strong>Example.</strong> A tailor charges a fixed 200 naira for a garment plus 50 naira for each metre of cloth. For <em>m</em> metres, the cost is <strong>C = 50m + 200</strong>. For 4 metres, <strong>C = 50 × 4 + 200 = 400</strong> naira.</div>
+    <p><strong>Patterns in design.</strong> Repeating patterns in kente, adire, bogolan and other African textile traditions use symmetry, repetition and variation. Algebra can describe such patterns: if each new row adds 3 motifs, the total after <em>n</em> rows is <strong>3n</strong>. The point is not to reduce the art to a formula, but to see the mathematical thinking already present in the craft.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>A formula is a sentence about relationships. Learn to read it in words: “cost equals fifty times metres plus two hundred.” Then the symbols make sense.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Write a formula for the cost of <em>x</em> items if each costs 150 and there is a 100 delivery fee. Use it to find the cost of 6 items.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>7</span></div>
+</section>
+
+<!-- 8 LESSON 5 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 05</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 05</p>
+    <h2>Geometry and measurement</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Geometry began with land, water, buildings and the sky. Measuring a field or a wall is still the quickest way to understand it.</p>
+    <p>Ancient Egyptians developed practical geometry for surveying land along the Nile, re-establishing boundaries after floods, and constructing temples and pyramids. The word “geometry” comes from Greek for “earth measurement”, but land measurement was practised in many places. The <strong>3–4–5 right triangle</strong> — a triangle with sides 3, 4 and 5 has a right angle — was used by builders and surveyors in several ancient cultures, including Egypt, much earlier than the Greek philosopher Pythagoras. The theorem is named after him in European tradition, but the relationship was known more widely.</p>
+    <p><strong>Perimeter and area.</strong> The <strong>perimeter</strong> of a rectangle is the distance around it: <strong>P = 2(l + w)</strong>. Its <strong>area</strong> is the space inside: <strong>A = l × w</strong>. For a circle, the circumference is <strong>C = 2πr</strong> and the area is <strong>A = πr²</strong>, where π is approximately 3.14159. Units matter: a field might be 20 m by 30 m, so its area is <strong>600 m²</strong>, not 600 “metres”.</p>
+    <div class="example"><strong>Example.</strong> A room is 4 m long and 3 m wide. Its perimeter is <strong>2(4 + 3) = 14 m</strong>. Its area is <strong>4 × 3 = 12 m²</strong>. A 3 m × 4 m floor has a diagonal of 5 m, because <strong>3² + 4² = 9 + 16 = 25 = 5²</strong>.</div>
+    <p><strong>Scale and design.</strong> Builders use scale drawings to plan. A scale of 1 : 100 means 1 cm on the drawing represents 100 cm in real life. Great Zimbabwe’s dry-stone walls and the rock-hewn churches of Ethiopia show sophisticated practical geometry and engineering; geometry is not only found in books.</p>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Measure a table or a room. Calculate its perimeter and area. Draw a rough plan to scale.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>8</span></div>
+</section>
+
+<!-- 9 LESSON 6 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 06</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 06</p>
+    <h2>Data, probability and risk</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Data can inform or mislead. Learning to read it is a form of self-defence.</p>
+    <p><strong>Collecting and summarising.</strong> Data are observations: rainfall records, market prices, clinic visits, school results. The <strong>mean</strong> is the sum divided by the count. The <strong>median</strong> is the middle value when the data are ordered. If five farmers harvest 2, 3, 3, 4 and 100 sacks, the mean is 22.4, but the median is 3. The mean is pulled up by the outlier; the median describes the typical farmer better.</p>
+    <p><strong>Graphs can lie.</strong> A bar chart that starts its vertical axis at 90 instead of 0 can make a small change look huge. A “percentage” without a base is meaningless. A line graph with a cleverly chosen time range can suggest a trend that is not there. Always ask: where does the axis start? What is the base? What is missing?</p>
+    <div class="example"><strong>Example.</strong> A bag has 4 red and 6 blue beads. The probability of drawing red is <strong>4/10 = 40%</strong>. If you replace the bead each time, the probability stays 40% on every draw. If you do not replace it, the probability changes after each draw.</div>
+    <p><strong>Risk and the future.</strong> Probability is not certainty. A 30% chance of rain does not mean it will rain on 30% of the day; it means that, under similar conditions, about 30 out of 100 forecasts are expected to be followed by rain. Farmers, health workers and planners use such estimates to prepare, not to predict with certainty.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>A number without a source, a base or a method is not information. Ask how it was collected and what it leaves out.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Find a graph in a newspaper or online. Identify its base, its scale and one thing it does not tell you.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>9</span></div>
+</section>
+
+<!-- 10 LESSON 7 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 07</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 07</p>
+    <h2>Money, interest and cooperation</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Interest is a price for time. Understanding it can protect a household; misunderstanding it can trap one.</p>
+    <p><strong>Simple interest.</strong> If you save <em>P</em> at a yearly rate <em>r</em> for <em>t</em> years, simple interest is <strong>I = P × r × t</strong>. For example, 10,000 saved at 5% for 2 years earns <strong>10,000 × 0.05 × 2 = 1,000</strong>. <strong>Compound interest</strong> adds interest to the principal, so the next year earns interest on a larger amount: <strong>A = P(1 + r)^t</strong>. At 5% for 2 years, 10,000 becomes <strong>10,000 × 1.05² = 11,025</strong>.</p>
+    <div class="example"><strong>Example.</strong> A loan of 20,000 at 10% simple interest for 1 year costs <strong>20,000 × 0.10 × 1 = 2,000</strong> in interest, so you repay 22,000. If the loan is repaid in instalments, ask whether interest is calculated on the original amount or the declining balance.</div>
+    <p><strong>Savings groups.</strong> Across Africa, people pool money in rotating savings groups known by many names: <em>susu</em> in parts of West Africa, <em>tontine</em> in parts of West and Central Africa, <em>chama</em> in East Africa, <em>stokvel</em> in South Africa. These are not all identical. They can provide credit and mutual support, but they also carry social risk and, sometimes, fraud. Cooperatives and credit unions can offer formal alternatives, with stronger rules and shared ownership.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Compare the total cost, not just the weekly payment. A small payment over a long time can cost much more than the thing you bought.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Find a real loan or savings offer. Calculate the total amount repaid. Is the interest simple or compound? What is the annual rate?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>10</span></div>
+</section>
+
+<!-- 11 LESSON 8 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 08</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 08</p>
+    <h2>Proof, algorithms and liberation</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">A proof is a chain of reasons, not a claim of authority. An algorithm is a set of steps. Both are tools of independent thought.</p>
+    <p><strong>Why proof matters.</strong> In mathematics, a statement is accepted when it follows from definitions and previously established results. A single counterexample can disprove a false claim. For example, “all primes are odd” is false, because 2 is prime and even. Learning to demand reasons — and to give them — is practice in thinking for oneself.</p>
+    <p><strong>Algorithms.</strong> An algorithm is a finite sequence of clear steps for solving a problem: sorting a list, finding the largest number, calculating a sum. Computers use binary — the base-2 system from Lesson 2 — but algorithms are not machines. A cooking recipe, a farming calendar and a voting procedure are algorithms too. They can be fair or unfair, efficient or wasteful, transparent or hidden.</p>
+    <div class="example"><strong>Example: finding the largest number.</strong> Start with the first number as the “largest so far”. Compare it with each number in turn. If a number is larger, replace “largest so far” with it. When the list ends, the largest so far is the answer. This works for any list.</div>
+    <p><strong>Mathematics and liberation.</strong> Budgets, tax, debt, land measurement, health statistics and election results are mathematical questions. People who can read them are harder to mislead. Decolonising mathematics does not mean rejecting the subject; it means claiming the subject — its proofs, its tools and its possibilities — for the community.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Do not ask only “what is the answer?” Ask “how do we know?” and “who benefits?” These are mathematical questions as well as political ones.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Write an algorithm for sharing a set of objects equally among a group, including what to do with the remainder. Test it with 17 objects and 5 people.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>11</span></div>
+</section>
+
+<!-- 12 GLOSSARY -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Key terms</span></div>
+  <div class="content">
+    <p class="lesson-label">Reference</p>
+    <h2>Key terms and glossary</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="glossary">
+      <div class="term"><strong>Ishango bone</strong>A notched bone from the Congo basin, about 20,000 years old, often interpreted as a counting aid or tally.</div>
+      <div class="term"><strong>Lebombo bone</strong>A notched bone from southern Africa, roughly 44,000 years old, often interpreted as a tally.</div>
+      <div class="term"><strong>Place value</strong>A number system in which the value of a digit depends on its position.</div>
+      <div class="term"><strong>Base</strong>The number of digits used in a place-value system; base ten uses 0–9, base two uses 0–1.</div>
+      <div class="term"><strong>Zero</strong>The placeholder and number that makes place value possible; it records “none of this place”.</div>
+      <div class="term"><strong>Fraction</strong>A number written as one integer divided by another, such as 3/4; it names part of a whole.</div>
+      <div class="term"><strong>Unit fraction</strong>A fraction with numerator 1, such as 1/2, 1/3 or 1/7; central to Egyptian fraction methods.</div>
+      <div class="term"><strong>Ratio</strong>A comparison of two quantities, such as 3 : 2 or 3/2.</div>
+      <div class="term"><strong>Proportion</strong>An equation saying two ratios are equal, such as 3/2 = 6/4.</div>
+      <div class="term"><strong>Percentage</strong>A fraction expressed out of 100; “20%” means 20/100.</div>
+      <div class="term"><strong>Variable</strong>A letter or symbol standing for a number or quantity that may change.</div>
+      <div class="term"><strong>Equation</strong>A statement that two expressions are equal; solving it means finding the value of the variable.</div>
+      <div class="term"><strong>Perimeter</strong>The distance around a closed shape.</div>
+      <div class="term"><strong>Area</strong>The amount of surface inside a closed shape, measured in square units.</div>
+      <div class="term"><strong>Right triangle</strong>A triangle with one right angle; its sides satisfy the Pythagorean relationship a² + b² = c².</div>
+      <div class="term"><strong>Mean</strong>The sum of a set of values divided by the number of values; the arithmetic average.</div>
+      <div class="term"><strong>Median</strong>The middle value of an ordered data set; less affected by extreme values than the mean.</div>
+      <div class="term"><strong>Probability</strong>A measure of how likely an event is, from 0 (impossible) to 1 (certain).</div>
+      <div class="term"><strong>Simple interest</strong>Interest calculated only on the original principal: I = P × r × t.</div>
+      <div class="term"><strong>Compound interest</strong>Interest calculated on the principal and previously added interest: A = P(1 + r)^t.</div>
+      <div class="term"><strong>Algorithm</strong>A finite, ordered set of clear steps for solving a problem.</div>
+      <div class="term"><strong>Proof</strong>A logical argument showing that a statement follows from accepted definitions and results.</div>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>12</span></div>
+</section>
+
+<!-- 13 REFLECTIONS -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Reflections</span></div>
+  <div class="content">
+    <p class="lesson-label">Review and practice</p>
+    <h2>Reflections and activities</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">There is no examination and nobody will mark these. The questions are for thinking; the activities are for doing.</p>
+    <h3>Questions for reflection</h3>
+    <ol class="questions">
+      <li>What did you believe about mathematics before this course? Has it changed?</li>
+      <li>Why is it misleading to say that mathematics was invented in Europe?</li>
+      <li>How does place value make large numbers easier to write and calculate?</li>
+      <li>Why can the median be more useful than the mean? Give an example.</li>
+      <li>How can a graph tell the truth and still create a false impression?</li>
+      <li>What is the difference between simple and compound interest?</li>
+      <li>Why is a proof more than an opinion?</li>
+      <li>How can mathematics help a community protect itself from misinformation?</li>
+    </ol>
+    <h3>Activities</h3>
+    <ul class="activity-list">
+      <li><strong>Market maths.</strong> Visit a market or shop. Record five prices. Calculate the mean, median and range. Which best describes a typical price?</li>
+      <li><strong>Pattern study.</strong> Copy a repeating pattern from cloth, tiles, basketwork or architecture. Describe its rule in words and in symbols.</li>
+      <li><strong>Budget.</strong> Make a simple monthly budget for a household of four. Identify one fixed cost, one variable cost and one saving.</li>
+      <li><strong>Teach it back.</strong> Explain place value or the Pythagorean relationship to a friend using a drawing and one example. What helped them understand?</li>
+    </ul>
+    <div class="callout">
+      <span class="label">Return to your first note</span>
+      <p>Look again at the note you wrote before Lesson 1. What would you say now to the person who made you feel unwelcome in mathematics?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>13</span></div>
+</section>
+
+<!-- 14 READING -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Reading</span></div>
+  <div class="content">
+    <p class="lesson-label">Go further</p>
+    <h2>Reading list</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Read widely and critically. These works are starting points, not a canon. Check editions and availability in your local library.</p>
+    <div class="reading">
+      <h3>African and non-European mathematics</h3>
+      <p><strong>George Gheverghese Joseph</strong>, <em>The Crest of the Peacock: Non-European Roots of Mathematics</em>. A wide-ranging corrective to the Europe-only story; excellent for context.</p>
+      <p><strong>Claudia Zaslavsky</strong>, <em>Africa Counts: Number and Pattern in African Cultures</em>. A classic introduction to counting, games and pattern in African societies; read with awareness of its period.</p>
+      <p><strong>Paulus Gerdes</strong>, <em>Geometry from Africa: Mathematical and Educational Explorations</em>. A Mozambican mathematician’s practical work on geometry in African design and craft.</p>
+      <p><strong>Ron Eglash</strong>, <em>African Fractals: Modern Computing and Indigenous Design</em>. A controversial but influential study of fractal patterns in African architecture and art; read critically.</p>
+      <p><strong>Annette Imhausen</strong>, <em>Mathematics in Ancient Egypt: A Contextual History</em>. A careful scholarly account of Egyptian mathematical practice.</p>
+      <p><strong>Shamil Jeppie and Souleymane Bachir Diagne</strong>, eds., <em>The Meanings of Timbuktu</em>. Essays on the manuscript tradition, including mathematical and astronomical learning.</p>
+      <p><strong>Victor J. Katz</strong>, ed., <em>The Mathematics of Egypt, Mesopotamia, China, India, and Islam: A Sourcebook</em>. A sourcebook for reading primary mathematical texts.</p>
+
+      <h3>Learning and teaching mathematics</h3>
+      <p><strong>Francis Su</strong>, <em>Mathematics for Human Flourishing</em>. A humane argument for mathematics as a practice of truth, beauty and community.</p>
+      <p><strong>Steven Strogatz</strong>, <em>The Joy of x</em>. A clear, enjoyable tour of school and beyond-school mathematics.</p>
+      <p><strong>Jordan Ellenberg</strong>, <em>How Not to Be Wrong: The Power of Mathematical Thinking</em>. On probability, statistics and reasoning in public life.</p>
+      <p><strong>Cathy O’Neil</strong>, <em>Weapons of Math Destruction</em>. How mathematical models can reinforce inequality; useful for Lesson 6 and Lesson 8.</p>
+      <p><strong>Morris Kline</strong>, <em>Mathematics for the Nonmathematician</em>. A classic accessible account of what mathematics is and why it matters.</p>
+      <p><strong>Hans Magnus Enzensberger</strong>, <em>The Number Devil</em>. A playful introduction for younger readers and anyone who wants to rediscover the pleasure of number.</p>
+    </div>
+    <div class="endnote">
+      World University courses are original writing. Sources are cited for further reading, not copied. This reading list is deliberately broad; no single book should be treated as the final word. If a title is not available locally, ask a library or a study group to help you find it.
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · Mathematics 101</span><span>14</span></div>
+</section>
+
+</main>
+<footer class="site-footer tm-course-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+      <p class="footer-blurb">Tube Media World University — full university editions and free 101 courses, Africa-first and open to everyone.</p>
+    </div>
+    <nav class="footer-col" aria-label="World University courses">
+      <h2 class="footer-title">University editions</h2>
+      <a href="african-history-101.pdf">African History 101</a>
+      <a href="mathematics-101.pdf">Mathematics 101</a>
+      <a href="biology-101.pdf">Biology 101</a>
+      <a href="index.html#courses">All 19 subjects</a>
+    </nav>
+    <nav class="footer-col" aria-label="Tube Media">
+      <h2 class="footer-title">Tube Media</h2>
+      <a href="../index.html">Home</a>
+      <a href="../academy.html">Creator University</a>
+      <a href="../tools/earnings-calculator.html">Earnings calculator</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal"><p>© <span data-year>2026</span> Tube Media. World University is free open study, not an accredited institution and not a qualification. University Editions are original writing with cited reading lists; they are not a diploma.</p></div>
+</footer>
+<script src="../js/app.js" defer></script>
+</body>
+</html>

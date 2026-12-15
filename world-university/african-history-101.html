@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>African History 101 — Tube Media World University</title>
+<style>
+  :root {
+    --ink: #17211b;
+    --muted: #4e5d53;
+    --green: #123f2f;
+    --green-2: #245c46;
+    --ochre: #b47a1f;
+    --clay: #9b3d2e;
+    --cream: #fbf8f1;
+    --line: #d8d2c4;
+    --soft: #eef3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body {
+    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+    font-size: 10.4pt;
+    line-height: 1.52;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    min-height: 225mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .page + .page { break-before: page; page-break-before: always; }
+  .topline {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12pt; border-bottom: 1.6pt solid var(--green);
+    padding-bottom: 4pt; margin-bottom: 12pt;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--green);
+    font-weight: 700;
+  }
+  .topline span:last-child { color: var(--ochre); letter-spacing: .08em; }
+  .content { flex: 1; }
+  .folio {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: .8pt solid var(--line); padding-top: 5pt; margin-top: 12pt;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 7.5pt; letter-spacing: .04em; color: var(--muted);
+  }
+  .folio strong { color: var(--green); }
+  .lesson-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 8.3pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--clay); margin: 0 0 5pt;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", "Noto Serif", serif; }
+  h2 { font-size: 29pt; line-height: 1.06; letter-spacing: -.015em; margin: 0 0 7pt; color: var(--green); }
+  h3 { font-size: 13pt; line-height: 1.25; margin: 11pt 0 4pt; color: var(--green); }
+  p { margin: 0 0 7pt; }
+  .deck { font-size: 11.6pt; line-height: 1.45; color: #2f4036; margin: 0 0 10pt; font-style: italic; }
+  strong { color: #101a14; }
+  .rule { width: 58pt; height: 3pt; background: var(--ochre); margin: 0 0 10pt; }
+  ul, ol { margin: 4pt 0 8pt 17pt; padding: 0; }
+  li { margin: 0 0 3pt; }
+  .callout {
+    background: var(--soft); border-left: 3.5pt solid var(--green);
+    padding: 8pt 10pt; margin: 9pt 0 0;
+    font-size: 9.6pt; line-height: 1.45;
+  }
+  .callout .label {
+    display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 800;
+    color: var(--green); margin-bottom: 3pt;
+  }
+  .callout p { margin: 0; }
+  .activity {
+    border: 1pt solid #cdbfa5; background: #fffaf0; padding: 8pt 10pt; margin-top: 9pt;
+    font-size: 9.5pt; line-height: 1.45;
+  }
+  .activity .label {
+    display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 800;
+    color: var(--clay); margin-bottom: 3pt;
+  }
+  .activity p { margin: 0; }
+
+  /* Cover */
+  .cover { justify-content: flex-start; }
+  .cover .cover-bar { height: 9pt; background: var(--green); margin: -6pt 0 0; }
+  .cover .kicker {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre);
+    font-weight: 800; margin: 0 0 22pt;
+  }
+  .cover h1 { font-size: 62pt; line-height: .94; letter-spacing: -.035em; color: var(--green); margin: 0 0 18pt; }
+  .cover .sub { font-size: 18pt; line-height: 1.3; color: #2e4438; margin: 0 0 28pt; max-width: 430pt; font-style: italic; }
+  .cover .line { width: 96pt; height: 4pt; background: var(--clay); margin: 0 0 23pt; }
+  .cover .meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt; line-height: 1.6; color: var(--muted); margin-top: auto; padding-top: 40pt;
+  }
+  .cover .meta strong { color: var(--green); }
+  .cover .seal {
+    width: 58pt; height: 58pt; border: 2pt solid var(--ochre); border-radius: 50%;
+    display: grid; place-items: center; font-size: 26pt; color: var(--green);
+    margin-bottom: 18pt;
+  }
+
+  /* About and contents */
+  .lead { font-size: 13pt; line-height: 1.46; color: #24372c; margin-bottom: 10pt; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt; }
+  .small { font-size: 9.4pt; line-height: 1.45; }
+  .note { font-size: 8.8pt; color: var(--muted); }
+  .contents-list { margin-top: 8pt; }
+  .contents-item {
+    display: flex; align-items: baseline; gap: 8pt; padding: 6pt 0;
+    border-bottom: .7pt solid var(--line); font-size: 10.7pt;
+  }
+  .contents-item .n {
+    width: 22pt; flex: 0 0 22pt; color: var(--ochre); font-weight: 700;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9pt;
+  }
+  .contents-item .t { flex: 1; }
+  .contents-item .p { color: var(--muted); font-size: 9.5pt; }
+
+  /* Glossary */
+  .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt 15pt; margin-top: 8pt; }
+  .term { font-size: 8.5pt; line-height: 1.36; }
+  .term strong { display: block; color: var(--green); font-size: 9pt; margin-bottom: 1pt; }
+
+  /* Questions */
+  .questions { columns: 2; column-gap: 20pt; margin-top: 10pt; }
+  .questions li { break-inside: avoid; margin-bottom: 10pt; font-size: 10pt; line-height: 1.4; }
+  .activity-list li { margin-bottom: 5pt; font-size: 9.8pt; }
+
+  /* Reading */
+  .reading { font-size: 8.1pt; line-height: 1.28; }
+  .reading h3 { font-size: 9.5pt; margin: 6pt 0 2pt; }
+  .reading p { margin: 0 0 2pt; }
+  .reading .cite { color: var(--muted); }
+  .endnote { font-size: 7.6pt; color: var(--muted); border-top: .7pt solid var(--line); padding-top: 5pt; margin-top: 6pt; }
+
+  @media print {
+    .page { min-height: 225mm; }
+  }
+</style>
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  /* Tube Media · World University — University Edition */
+  html { background: var(--bg); }
+  body[data-page="world-university"] { background-color: var(--bg); background-image: radial-gradient(1100px 560px at 88% -8%, rgba(123,92,255,.20), transparent 60%), radial-gradient(820px 480px at -12% 6%, rgba(255,46,136,.15), transparent 60%); color: var(--ink); font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; }
+  .tm-university { padding: 0 0 3.5rem; }
+  .tm-toolbar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; padding: 1.15rem 0 .3rem; }
+  .tm-toolbar .crumbs { margin-bottom: 0; }
+  .page { width: min(calc(100% - 2rem), 920px); margin: 1.25rem auto; min-height: 0; display: block; background: var(--panel); border: 2px solid var(--line); border-radius: var(--r); padding: clamp(1.3rem, 4vw, 2.3rem); box-shadow: 6px 6px 0 var(--black); }
+  .page.cover { background: transparent; border: 0; box-shadow: none; padding: 2rem 0 3rem; }
+  .page.cover .cover-bar { height: 8px; background: var(--lime); margin: 0 0 2rem; }
+  .page.cover .seal { width: 64px; height: 64px; border: 3px solid var(--lime); color: var(--lime); border-radius: 16px; transform: rotate(-5deg); font-family: var(--font-display); box-shadow: 4px 4px 0 var(--pink); margin-bottom: 1.2rem; }
+  .page.cover .kicker { font-family: var(--font-body); font-size: .82rem; color: var(--pink); letter-spacing: .16em; margin-bottom: 1.1rem; }
+  .page.cover h1 { font-family: var(--font-display); font-size: clamp(3.3rem, 12vw, 6.4rem); line-height: .88; color: var(--ink); letter-spacing: .005em; text-transform: uppercase; margin: 0 0 1.1rem; }
+  .page.cover .sub { font-family: var(--font-body); font-size: clamp(1.15rem, 3vw, 1.45rem); color: var(--ink-2); font-style: normal; line-height: 1.45; max-width: 60ch; }
+  .page.cover .line { display: none; }
+  .page.cover .meta { margin-top: 2rem; padding-top: 1.2rem; border-top: 2px solid var(--line); color: var(--muted); font-family: var(--font-body); font-size: .95rem; line-height: 1.65; }
+  .page.cover .meta strong { color: var(--lime); }
+  .page .topline { font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; color: var(--muted); border-bottom-color: var(--line); margin-bottom: 1.1rem; }
+  .page .topline span:last-child { color: var(--pink); }
+  .lesson-label { font-family: var(--font-body); font-size: .72rem; letter-spacing: .16em; color: var(--cyan); margin-bottom: .5rem; }
+  .page h2 { font-family: var(--font-display); font-size: clamp(2rem, 6vw, 3.4rem); line-height: .9; letter-spacing: .005em; text-transform: uppercase; color: var(--ink); margin: 0 0 .9rem; }
+  .page h3 { font-family: var(--font-display); font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.05; text-transform: uppercase; color: var(--lime); margin: 1.4rem 0 .5rem; }
+  .page p { color: var(--ink-2); font-size: 1rem; line-height: 1.68; margin: 0 0 .9rem; }
+  .page strong { color: var(--ink); }
+  .page .lead { font-size: clamp(1.1rem, 2.6vw, 1.3rem); line-height: 1.55; color: var(--ink); }
+  .page .deck { font-family: var(--font-body); font-size: clamp(1.02rem, 2.2vw, 1.18rem); line-height: 1.5; font-style: normal; color: var(--lime); margin: 0 0 1.1rem; }
+  .page .rule { width: 58px; height: 5px; background: var(--pink); margin: 0 0 1.1rem; border-radius: 999px; }
+  .page .callout { background: var(--panel-2); border: 2px solid var(--line); border-left: 6px solid var(--cyan); border-radius: 0 14px 14px 0; padding: 1rem 1.15rem; margin: 1.2rem 0 0; font-size: .95rem; color: var(--ink-2); line-height: 1.6; }
+  .page .callout .label { color: var(--cyan); font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; margin-bottom: .4rem; }
+  .page .callout p { margin: 0; font-size: .95rem; color: var(--ink-2); line-height: 1.6; }
+  .page .activity { background: rgba(255,46,136,.08); border: 2px solid rgba(255,46,136,.45); border-left: 6px solid var(--pink); border-radius: 0 14px 14px 0; padding: 1rem 1.15rem; margin: 1.2rem 0 0; font-size: .95rem; line-height: 1.6; }
+  .page .activity .label { color: var(--pink); font-family: var(--font-body); font-size: .68rem; letter-spacing: .14em; margin-bottom: .4rem; }
+  .page .activity p { margin: 0; font-size: .95rem; }
+  .page .folio { border-top: 1px solid var(--line); color: var(--muted); font-family: var(--font-body); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; padding-top: .7rem; margin-top: 1.8rem; }
+  .page .folio strong { color: var(--lime); }
+  .contents-item { border-bottom-color: var(--line); color: var(--ink-2); font-family: var(--font-body); font-size: .98rem; }
+  .contents-item .n { color: var(--lime); font-family: var(--font-display); }
+  .contents-item .p { color: var(--muted); }
+  .glossary .term, .questions li, .activity-list li, .reading { font-family: var(--font-body); color: var(--ink-2); }
+  .glossary .term strong { color: var(--lime); }
+  .questions li::marker { color: var(--pink); font-weight: 700; }
+  .example { background: var(--bg-2); border: 2px solid var(--line); border-left: 6px solid var(--lime); border-radius: 0 14px 14px 0; padding: .95rem 1.1rem; color: var(--ink-2); font-family: var(--font-body); font-size: .95rem; line-height: 1.6; margin: 1rem 0 0; }
+  .example strong { color: var(--lime); }
+  .endnote { color: var(--muted); border-top-color: var(--line); font-family: var(--font-body); }
+  .tm-course-footer { margin-top: 2.5rem; }
+  @media print {
+    body[data-page="world-university"] { background: #fff !important; color: #111; }
+    .site-header, .site-footer, .tm-toolbar, .ticker { display: none !important; }
+    .page { width: auto; margin: 0; min-height: 0; background: #fff; border: 0; box-shadow: none; padding: 0; color: #111; }
+    .page + .page { break-before: page; page-break-before: always; }
+  }
+</style>
+</head>
+<body data-page="world-university">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/earnings-calculator.html">Earnings</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="../tools/engagement-calculator.html">Engagement</a>
+      <a href="../tools/ai-analyzer.html">AI</a>
+      <a href="../academy.html">University</a>
+      <a href="../world-university/index.html" aria-current="page">World University</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Free 101 · University Editions · African History · Mathematics · Biology · No login · PDF ·</span><span>Free 101 · University Editions · African History · Mathematics · Biology · No login · PDF ·</span></div></div>
+</header>
+<main class="tm-university" id="main">
+<div class="wrap tm-toolbar">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Tube Media</a> <span aria-hidden="true">/</span> <a href="index.html">World University</a> <span aria-hidden="true">/</span> <span>African History 101</span></nav>
+  <div class="hero-actions" style="margin-top:0">
+    <a class="btn btn--sm" href="african-history-101.pdf">Download PDF</a>
+    <a class="btn btn--ghost btn--sm" href="index.html#courses">All courses</a>
+  </div>
+</div>
+
+<!-- PAGE 1: COVER -->
+<section class="page cover">
+  <div class="cover-bar" aria-hidden="true"></div>
+  <div style="padding-top: 26pt;">
+    <div class="seal" aria-hidden="true">W</div>
+    <p class="kicker">Tube Media · World University · 16 pages</p>
+    <h1>African<br>History 101</h1>
+    <div class="line" aria-hidden="true"></div>
+    <p class="sub">Africa at the centre of its own story — from the first communities to the unfinished work of liberation.</p>
+  </div>
+  <div class="meta">
+    <p><strong>Free, open, Africa-first education.</strong><br>
+    No fee. No sign-up. No ads. No tracking. Read offline, print it, share it, teach from it.</p>
+    <p style="margin-top:10pt;">10 lessons · key terms · activities · reading list<br>Tube Media World University · 2026 edition</p>
+  </div>
+</section>
+
+<!-- PAGE 2: WHAT THIS COURSE IS -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>African History 101</span></div>
+  <div class="content">
+    <p class="lesson-label">Before you begin</p>
+    <h2>What this course is and who it is for</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">This is an introductory history of Africa for anyone who was taught that Africa had no history, or was only taught the parts that concerned outsiders.</p>
+    <p>It is written for learners of any age: secondary-school students, university students, teachers, self-taught readers, people in the diaspora, and anyone who wants a clear, Africa-centred account of a vast continent. No prior qualification is assumed. Every term is explained where it first appears and again in the glossary.</p>
+    <p>The course takes Africa as its point of departure. That means African places, languages, sources and scholars come first where they exist. It does not mean that Africa is treated as a single country or a single culture. Africa is home to thousands of languages, many political traditions, and a history longer than any other inhabited continent. Generality is the enemy of honesty here: when we say “Africa”, we will say which region we mean whenever it matters.</p>
+    <h3>What “decolonial” means in this course</h3>
+    <p>It means refusing the old storyline in which Africa is empty, timeless or waiting to be “discovered”, and in which progress is assumed to arrive from outside. Colonialism was a real historical system with real consequences. It was not a gift, and it did not create African history. African people made history before colonial rule, during it, and after it.</p>
+    <div class="callout">
+      <span class="label">A warning about the sources</span>
+      <p>Much written history was produced by colonial officials, missionaries and travellers who had their own purposes. We read such sources critically, not reverently. Oral traditions, archaeology, linguistics and African-authored scholarship are central to this course, not decorative additions.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Before lesson 1</span>
+      <p>Write down one thing you were taught about Africa and one thing you were never taught. Keep the note. At the end of the course, return to it.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>2</span></div>
+</section>
+
+<!-- PAGE 3: CONTENTS -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>African History 101</span></div>
+  <div class="content">
+    <p class="lesson-label">Contents</p>
+    <h2>What you will study</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Ten lessons, each with one central idea, examples and a short activity. Read them in order or begin wherever your curiosity takes you.</p>
+    <div class="contents-list">
+      <div class="contents-item"><span class="n">01</span><span class="t">History begins in Africa</span><span class="p">4</span></div>
+      <div class="contents-item"><span class="n">02</span><span class="t">Deep time and the first communities</span><span class="p">5</span></div>
+      <div class="contents-item"><span class="n">03</span><span class="t">The Nile valley: Kemet, Kush and Punt</span><span class="p">6</span></div>
+      <div class="contents-item"><span class="n">04</span><span class="t">Bantu-speaking expansions</span><span class="p">7</span></div>
+      <div class="contents-item"><span class="n">05</span><span class="t">West African cities, trade and empires</span><span class="p">8</span></div>
+      <div class="contents-item"><span class="n">06</span><span class="t">The Swahili coast and the Indian Ocean world</span><span class="p">9</span></div>
+      <div class="contents-item"><span class="n">07</span><span class="t">Great Zimbabwe and southern African states</span><span class="p">10</span></div>
+      <div class="contents-item"><span class="n">08</span><span class="t">Slavery, resistance and the Black Atlantic</span><span class="p">11</span></div>
+      <div class="contents-item"><span class="n">09</span><span class="t">Colonial conquest and the making of modern Africa</span><span class="p">12</span></div>
+      <div class="contents-item"><span class="n">10</span><span class="t">Liberation, independence and the unfinished project</span><span class="p">13</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Key terms and glossary</span><span class="p">14</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Reflections and activities</span><span class="p">15</span></div>
+      <div class="contents-item"><span class="n">—</span><span class="t">Reading list</span><span class="p">16</span></div>
+    </div>
+    <div class="callout" style="margin-top:14pt;">
+      <span class="label">A note on names</span>
+      <p>Where a place has an African name and a colonial name, this course generally uses the African name and gives the other in brackets on first use. “Kemet” is used alongside “ancient Egypt”; “Kush” alongside “Nubia”; “Great Zimbabwe” is never reduced to a foreign origin story.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>3</span></div>
+</section>
+
+<!-- PAGE 4: LESSON 1 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 01</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 01</p>
+    <h2>History begins in Africa</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">The oldest human story is an African story. But “Africa” is not one story, and history is more than a list of kings and battles.</p>
+    <p>Human history begins in Africa because the earliest known members of our species lived there. That fact is important, but it is not the whole point. The point is that African societies made their own history long before outsiders arrived, and they continued to make it under conquest. To see that, we need better sources and better questions.</p>
+    <p><strong>What counts as a source?</strong> Historians use many kinds of evidence. <em>Oral traditions</em> are accounts passed on by word of mouth: genealogies, epics, songs, praise poetry and testimonies. They are not “primitive history”. They are forms of historical knowledge that must be read carefully, like any other source. <em>Archaeology</em> studies the material remains of the past: pots, tools, walls, seeds, bones and graves. <em>Linguistics</em> compares languages to trace movement and contact over centuries. <em>Written records</em> include inscriptions, manuscripts, letters, court records and newspapers — and, later, the archives of colonial states, which must be read against the grain.</p>
+    <p><strong>The colonial myth.</strong> In the nineteenth century, European writers such as G. W. F. Hegel claimed that Africa had no history. This was not an innocent mistake. It helped justify conquest: if Africa had no history, it could be treated as empty land. The claim was false, and African scholars have spent more than a century demonstrating why.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Africa is not a country. It is a continent of enormous diversity. A history of the Swahili coast is not a history of the Sahel; a history of Kemet is not a history of the Kalahari. Always ask: which place, which people, which period?</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Choose a historical event you know from your own family or community. What kind of source is it — oral, written, an object, a photograph? What would a historian need to check before trusting it?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>4</span></div>
+</section>
+
+<!-- PAGE 5: LESSON 2 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 02</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 02</p>
+    <h2>Deep time and the first communities</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">For hundreds of thousands of years, Africa was home to toolmakers, artists, gatherers and the earliest known members of our species.</p>
+    <p>The African past does not begin with written documents. It begins with the material record of human life: stone tools, fire, shelters, pigments, burial and rock art. Sites across the continent — from Sterkfontein in South Africa to the Omo valley in Ethiopia, Jebel Irhoud in Morocco and Blombos Cave on the southern coast — show a long, varied human story. The earliest known fossils of <em>Homo sapiens</em> are African, and the earliest known symbolic art includes engraved ochre and shell beads from southern Africa.</p>
+    <p><strong>Foraging societies.</strong> For most of the human past, people lived by hunting, fishing, gathering and, in some places, early forms of herding and planting. These societies were not “primitive” leftovers. They developed detailed knowledge of plants, animals, seasons and landscapes. Their rock art — in the Sahara, southern Africa, the Horn and elsewhere — is part of the oldest visual record of human thought. A community’s relationship to land was not a stage on the way to “civilisation”; it was a way of life with its own logic.</p>
+    <p><strong>Mobility and migration.</strong> Africa was not isolated. People moved within the continent and out of it. The spread of <em>Homo sapiens</em> beyond Africa is part of the human story, but it is not the end of Africa’s story. The continent remained a centre of innovation, population and culture long after the first migrations.</p>
+    <div class="callout">
+      <span class="label">Watch the words</span>
+      <p>“Prehistoric” can be useful, but it can also suggest that history only begins with writing. In this course, “deep history” means the long human past before written records, studied through archaeology and related sciences.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Why might a community without writing still have a sophisticated grasp of history and law? List two ways knowledge could be stored and passed on without books.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>5</span></div>
+</section>
+
+<!-- PAGE 6: LESSON 3 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 03</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 03</p>
+    <h2>The Nile valley: Kemet, Kush and Punt</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Along the Nile, African societies built states, writing systems, cities and monumental architecture that shaped the ancient world.</p>
+    <p>Ancient Egypt — called <em>Kemet</em>, “the Black Land”, by many of its own people — was an African civilisation of the Nile valley. Its population drew on indigenous northeast African roots, and its culture was deeply connected to the peoples of the Nile and the wider continent. This is not a claim that “Egypt was black” in the modern racial sense; it is a refusal of the old attempt to detach Kemet from Africa and hand it to Europe.</p>
+    <p><strong>Kush and Nubia.</strong> Upstream from Kemet, the kingdoms of Kush (Nubia) were centres of power in their own right. At Kerma, Meroë and Napata, Kushite rulers built cities, temples and pyramids. In the eighth century BCE, Kushite kings of the Twenty-fifth Dynasty ruled Kemet, and their monuments are part of African history, not a foreign interruption. Meroë developed its own writing, agriculture and ironworking traditions, and remained a major power for centuries.</p>
+    <p><strong>Punt and the wider world.</strong> The land of Punt, probably in the Horn of Africa, was a trading partner of Kemet. Hatshepsut’s expedition to Punt is commemorated in temple reliefs showing the transport of myrrh, ebony and other goods. The Nile valley was connected by trade to the Red Sea, the Horn, the Sahara and central Africa. It was never a sealed-off civilisation.</p>
+    <div class="callout">
+      <span class="label">Read carefully</span>
+      <p>Colonial-era writers often claimed that Kemet’s achievements came from “foreign” peoples. Modern scholarship rejects that claim. The evidence points to a civilisation rooted in the Nile valley and northeast Africa, with many influences from within and beyond the continent.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Why do you think some writers were so determined to separate ancient Egypt from Africa? Who benefits from that separation?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>6</span></div>
+</section>
+
+<!-- PAGE 7: LESSON 4 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 04</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 04</p>
+    <h2>Bantu-speaking expansions</h2>
+    <div class="rule"></div>
+    <p class="deck">Over thousands of years, farming and iron-using communities spread across much of central, eastern and southern Africa, carrying languages that share a common ancestor.</p>
+    <p>“Bantu” is first and foremost a language family, not a race. The word refers to the hundreds of closely related languages spoken across much of sub-Saharan Africa, from Cameroon and the Congo basin to Kenya, Mozambique and South Africa. The spread of these languages is one of the largest and longest movements in human history, and it is central to understanding the peopling of the continent.</p>
+    <p><strong>How do we know?</strong> Linguists reconstruct an ancestral language, often called Proto-Bantu, and trace its branches. Archaeologists follow the spread of farming, pottery and ironworking. Geneticists study patterns of human variation. No single source gives the whole picture, and the evidence shows a gradual, uneven spread over many centuries — not a single army or a single migration.</p>
+    <p><strong>Farming, iron and community.</strong> Bantu-speaking communities brought new ways of living: cultivation of crops, herding of cattle, pottery and increasingly sophisticated ironworking. Their settlements varied greatly. Some were small villages; others grew into large chiefdoms. They interacted with existing populations — including Khoisan-speaking and other communities — through trade, marriage, exchange and conflict. The result was not one culture but a wide range of societies.</p>
+    <div class="callout">
+      <span class="label">A caution</span>
+      <p>Do not imagine “waves” of identical people conquering empty land. The evidence points to long interaction, adaptation and mixture. Language spread does not always mean that people replaced one another.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Listen to the names of languages you know. Can you think of words that sound similar across different languages? What might that tell you about shared roots or contact?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>7</span></div>
+</section>
+
+<!-- PAGE 8: LESSON 5 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 05</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 05</p>
+    <h2>West African cities, trade and empires</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Ghana, Mali and Songhai grew wealthy on gold, salt and books. Their cities were centres of learning, law and long-distance trade.</p>
+    <p>For centuries, the western Sudan — the Sahel and the savanna south of the Sahara — was home to some of the world’s great cities and states. The empire of Ghana (not the modern country) flourished from around the eighth to the eleventh century. It controlled trade routes between the goldfields of the south and the salt deposits of the Sahara. Gold, salt, copper and manufactured goods moved along these routes, and with them came people, ideas and religious traditions.</p>
+    <p><strong>Mali and Mansa Musa.</strong> The empire of Mali rose in the thirteenth century and became famous in the wider world. Mansa Musa, who ruled in the early fourteenth century, was a Muslim ruler whose pilgrimage to Mecca was reported as a spectacular display of wealth. But the deeper story is the building of a state that connected the Senegal and Niger rivers, fostered trade and supported Islamic scholarship. Timbuktu and Djenné became centres of learning and commerce, with libraries, universities and merchant networks.</p>
+    <p><strong>Songhai and the wider Sahel.</strong> The Songhai empire, centred on Gao, expanded in the fifteenth and sixteenth centuries and built on the trade and scholarship of the region. Its cities were part of a connected world that reached the Mediterranean, North Africa, the Middle East and, through the Sahara, the forest regions to the south. These societies were not isolated “tribes”. They were part of long-distance networks of exchange.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Trade is not just about goods. It moves people, languages, religions and technologies. The Sahel’s cities were powerful because they connected worlds.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Make a simple map in your notebook: the Niger River, the Sahara, and the gold and salt regions. Draw arrows for trade. What does the map help you see that a list of kings does not?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>8</span></div>
+</section>
+
+<!-- PAGE 9: LESSON 6 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 06</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 06</p>
+    <h2>The Swahili coast and the Indian Ocean world</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Kilwa, Mombasa, Zanzibar and Sofala were African cities with African languages, connected by trade to Arabia, Persia, India and beyond.</p>
+    <p>The Swahili coast stretches along the Indian Ocean from the Horn of Africa to Mozambique. For more than a thousand years, its ports were meeting places of African, Arabian, Persian, Indian and other peoples. The Swahili language — <em>Kiswahili</em> — is a Bantu language with many loanwords from Arabic and other languages. It is not a “mixed” language that belongs to nobody; it is an African language that grew in a cosmopolitan world.</p>
+    <p><strong>The stone towns.</strong> Kilwa Kisiwani, in present-day Tanzania, was one of the most important ports on the coast. Its Great Mosque and palace show a sophisticated urban culture. Mombasa, Lamu, Zanzibar and other towns were centres of trade, craftsmanship and Islamic learning. Gold from the interior, ivory, timber and, later, enslaved people were exchanged for cloth, beads, porcelain and metal goods. Merchants from the interior — including the Shona goldfields — connected their trade to coastal ports.</p>
+    <p><strong>Who ruled the coast?</strong> Coastal cities were not colonies of Arabia. They had their own ruling families, their own African populations and their own political interests. Islam was adopted by many coastal communities, but that did not make them “Arab”. Later, the Omani sultanate established a powerful presence in Zanzibar, especially in the nineteenth century, and the slave trade became a major part of the coast’s economy. That history must be faced honestly.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>“Swahili” is not a foreign label. It comes from the Arabic word for “coast”, but the people and the language are African. The coast was a place of exchange, not a place of European discovery.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Why might a coastal city be more cosmopolitan than an inland village? Name two advantages and one danger of living at a crossroads of trade.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>9</span></div>
+</section>
+
+<!-- PAGE 10: LESSON 7 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 07</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 07</p>
+    <h2>Great Zimbabwe and southern African states</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Stone walls, gold trade and cattle wealth: the states of the southern African interior were built by African societies, not by foreigners.</p>
+    <p>Great Zimbabwe is the largest stone complex in sub-Saharan Africa. Its name means “houses of stone” in Shona. The site was built and occupied between roughly the eleventh and fifteenth centuries. Its walls, enclosures and towers were constructed from granite blocks without mortar, and its population may have numbered in the thousands. It was the centre of a state that controlled cattle, gold and trade with the Swahili coast.</p>
+    <p><strong>Ancestral connections.</strong> Archaeological and historical evidence links Great Zimbabwe to the ancestors of the Shona and related communities. The site is not a mystery, and it was not built by Phoenicians, Arabs or Europeans. Colonial writers insisted otherwise because they could not accept that Africans had built it. This is one of the clearest examples of how racism distorts history: the evidence was dismissed to protect a false racial hierarchy.</p>
+    <p><strong>Other states.</strong> Great Zimbabwe was not alone. Mapungubwe, further south, was an earlier centre of power and trade. Khami rose after Great Zimbabwe’s decline. Further north and east, states such as Mutapa and Rozvi built on the region’s gold and cattle wealth. These societies were connected to the Indian Ocean through trade, but they had their own political and cultural life.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>When a monumental African site is explained as the work of outsiders, ask who benefits from that explanation. The stones of Great Zimbabwe are evidence of African statecraft, not a riddle for outsiders to solve.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Find one sentence from a colonial-era description of Great Zimbabwe. What assumptions are hidden in its choice of words? Rewrite the sentence using what archaeology has shown.</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>10</span></div>
+</section>
+
+<!-- PAGE 11: LESSON 8 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 08</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 08</p>
+    <h2>Slavery, resistance and the Black Atlantic</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Enslavement was a global system with African victims and African resistors. The struggle against it is part of African history, not a footnote to European history.</p>
+    <p>Slavery existed in many forms before the Atlantic trade: in the Mediterranean world, across the Sahara, along the Indian Ocean coast and within African societies. The Atlantic slave trade, however, was a system of industrial scale. From the sixteenth to the nineteenth century, millions of Africans were transported across the Atlantic. The trade was organised by European and American merchants and shipowners, but it depended on African polities, elites and intermediaries who supplied captives. That complexity must be named without blaming the victims.</p>
+    <p><strong>Resistance.</strong> Enslaved Africans resisted in every way they could: on the ships, on the plantations, in the courts, by running away and by building communities of freedom. <em>Maroon</em> settlements — communities of escaped enslaved people — formed in Jamaica, Suriname, Brazil and elsewhere. In Saint-Domingue, the revolution of 1791 led to the founding of Haiti in 1804, the first modern state created by a successful slave revolution. The Haitian revolution is a turning point in world history.</p>
+    <p><strong>Voices and legacies.</strong> Olaudah Equiano’s autobiography, published in 1789, was one of the most influential testimonies of the trade. In Sierra Leone and Liberia, freed and formerly enslaved people founded new communities, but these projects were also entangled with colonial and settler interests. The Black Atlantic — the world made by forced migration and its aftermath — shaped music, religion, politics and thought across the Americas, the Caribbean, Europe and Africa.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Africans were not passive victims. They were captives, survivors, rebels, abolitionists and state-builders. Any account that leaves out their resistance is not history; it is propaganda.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Why is it important to distinguish between the atlantic slave trade and earlier forms of slavery? What changes when you do?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>11</span></div>
+</section>
+
+<!-- PAGE 12: LESSON 9 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 09</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 09</p>
+    <h2>Colonial conquest and the making of modern Africa</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">In less than a century, European powers seized most of the continent. They did not find empty land. They found societies that fought back.</p>
+    <p>The partition of Africa is often dated to the Berlin Conference of 1884–85, where European powers laid down rules for claiming territory. But the conference did not create the conquest by itself. Conquest was a long, violent process that varied from place to place. By the early twentieth century, almost the entire continent was under European rule, with Ethiopia and Liberia as the notable exceptions. Colonial borders cut through communities, separated families and grouped strangers under single administrations. Many of those borders still exist today.</p>
+    <p><strong>Resistance.</strong> Africans resisted conquest in many ways: battles, guerrilla campaigns, diplomatic manoeuvres, migration and religious movements. The Maji Maji rebellion in German East Africa (1905–07) was a mass uprising against forced labour and colonial rule. In Namibia, the Herero and Nama peoples were subjected to genocide by German forces (1904–08). In Kenya, the Mau Mau struggle against British rule in the 1950s was met with mass detention and violence. These are not minor episodes; they are central to the history of the colonial state.</p>
+    <p><strong>How colonial rule worked.</strong> Colonies existed to extract wealth: land, minerals, labour and agricultural produce. Colonial governments imposed taxes, forced people into cash-crop production and built railways to move goods to ports. “Indirect rule” in British colonies often relied on invented or strengthened “tribal” authorities, hardening ethnic identities for administrative convenience. Colonialism did not bring development; it reorganised economies to serve outsiders.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Colonialism was not a short interruption before “real” history resumed. It reshaped land, law, language, education and identity, and its consequences are still with us.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Look at a map of Africa. Find a border that cuts through a community you know of. What might have been lost when that border was drawn?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>12</span></div>
+</section>
+
+<!-- PAGE 13: LESSON 10 -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Lesson 10</span></div>
+  <div class="content">
+    <p class="lesson-label">Lesson 10</p>
+    <h2>Liberation, independence and the unfinished project</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Independence was won by organised people, not granted by generous empires. The task of building free and equal societies remains unfinished.</p>
+    <p>After the Second World War, anti-colonial movements across Africa demanded independence. Ghana became independent in 1957 under Kwame Nkrumah, and in 1960 seventeen countries gained independence — the “Year of Africa”. Kenya became independent in 1963 after years of struggle; Algeria in 1962 after a brutal war of liberation. Portugal’s colonies — Angola, Mozambique, Guinea-Bissau, Cape Verde and São Tomé and Príncipe — won independence in 1975. Zimbabwe became independent in 1980. In South Africa, the apartheid system ended through a long popular struggle, and Nelson Mandela was elected president in 1994.</p>
+    <p><strong>Pan-Africanism.</strong> The Organisation of African Unity (OAU), founded in 1963, was a sign of African states’ determination to act together. It was replaced by the African Union in 2002. Pan-Africanism has many strands: cultural, political and economic. Nkrumah argued for continental unity; Julius Nyerere in Tanzania wrote about self-reliance and ujamaa; Thomas Sankara in Burkina Faso championed women’s rights, anti-imperialism and public health. These projects were imperfect, but they were attempts to imagine a different future.</p>
+    <p><strong>The unfinished project.</strong> Independence did not end inequality. Colonial economies remained dependent on exporting raw materials and importing manufactured goods. Debt, structural adjustment programmes and foreign investment shaped post-colonial states. Movements for democracy, land reform, workers’ rights and women’s rights continue. Africa is not a story of failure. It is a story of ongoing struggle, invention and hope.</p>
+    <div class="callout">
+      <span class="label">Key idea</span>
+      <p>Decolonisation is not only the removal of foreign flags. It is also the work of changing economies, curricula, languages and ways of seeing the world. That work is still going on.</p>
+    </div>
+    <div class="activity">
+      <span class="label">Think and do</span>
+      <p>Choose one African independence leader. What did they achieve? What did they fail to achieve? What can be learned from both?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>13</span></div>
+</section>
+
+<!-- PAGE 14: GLOSSARY -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Key terms</span></div>
+  <div class="content">
+    <p class="lesson-label">Reference</p>
+    <h2>Key terms and glossary</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="glossary">
+      <div class="term"><strong>Oral tradition</strong>Knowledge, accounts and law passed from generation to generation by speech, song, ritual and performance.</div>
+      <div class="term"><strong>Archaeology</strong>The study of past societies through their material remains: tools, buildings, food remains, bones and art.</div>
+      <div class="term"><strong>Primary source</strong>Evidence produced at the time being studied, such as a letter, inscription, object or testimony — not a later textbook.</div>
+      <div class="term"><strong>Kemet</strong>An ancient African name for the Nile valley civilisation often called ancient Egypt; “the Black Land”.</div>
+      <div class="term"><strong>Kush</strong>Ancient Nubia, a civilisation of the Nile upstream from Kemet, with major centres at Kerma, Napata and Meroë.</div>
+      <div class="term"><strong>Punt</strong>A trading partner of Kemet, probably in the Horn of Africa, known from Egyptian records and reliefs.</div>
+      <div class="term"><strong>Bantu languages</strong>A large family of related African languages, including Swahili, Zulu, Shona, Kikuyu and many others; not a “race”.</div>
+      <div class="term"><strong>Sahel</strong>The semi-arid belt south of the Sahara, a historic corridor of trade, farming and state formation.</div>
+      <div class="term"><strong>Trans-Saharan trade</strong>Long-distance exchange across the Sahara, moving gold, salt, livestock, books, people and ideas.</div>
+      <div class="term"><strong>Swahili</strong>An African Bantu language spoken along the east coast and beyond; also describes the coastal civilisations that developed it.</div>
+      <div class="term"><strong>Great Zimbabwe</strong>A large stone-built state and trading centre in the southern African interior, eleventh to fifteenth centuries.</div>
+      <div class="term"><strong>Mapungubwe</strong>An earlier southern African state and trading centre, associated with gold and ivory trade.</div>
+      <div class="term"><strong>Diaspora</strong>A people living outside their original homeland, often through forced migration or dispersal; here, the African diaspora.</div>
+      <div class="term"><strong>Maroon</strong>A community of escaped enslaved Africans and their descendants, especially in the Americas and Caribbean.</div>
+      <div class="term"><strong>Colonialism</strong>A system in which one state rules another people and reorganises its economy and society for the ruler’s benefit.</div>
+      <div class="term"><strong>Indirect rule</strong>A colonial method of governing through existing or invented local authorities, used especially by Britain.</div>
+      <div class="term"><strong>Pan-Africanism</strong>The idea and movement that African peoples across the continent and diaspora share a common cause and should unite.</div>
+      <div class="term"><strong>Apartheid</strong>The system of racial segregation and white minority rule in South Africa, formally in force from 1948 to the early 1990s.</div>
+      <div class="term"><strong>African Union</strong>The continental organisation founded in 2002, succeeding the Organisation of African Unity (1963).</div>
+      <div class="term"><strong>Decolonisation</strong>The ending of colonial rule, and also the deeper work of challenging colonial ways of thinking and structuring society.</div>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>14</span></div>
+</section>
+
+<!-- PAGE 15: REFLECTIONS -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Reflections</span></div>
+  <div class="content">
+    <p class="lesson-label">Review and practice</p>
+    <h2>Reflections and activities</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">There is no examination and nobody will mark these. The questions are for thinking; the activities are for doing.</p>
+    <h3>Questions for reflection</h3>
+    <ol class="questions">
+      <li>What is one thing in this course that surprised you? What did you believe before?</li>
+      <li>Why is it misleading to describe Africa as a single country or culture?</li>
+      <li>What kinds of evidence does a historian use, and what are the strengths of each?</li>
+      <li>How did the colonial claim that Africa had “no history” help justify conquest?</li>
+      <li>Why is Kemet sometimes separated from Africa? Who benefits from that separation?</li>
+      <li>What does the evidence suggest about the Bantu-speaking expansions? What does it not settle?</li>
+      <li>How were the Swahili coast cities African and cosmopolitan at the same time?</li>
+      <li>Why did colonial writers deny that Africans built Great Zimbabwe?</li>
+      <li>What forms of resistance to slavery and colonialism do you find most powerful? Why?</li>
+      <li>What does decolonisation mean for your own education?</li>
+    </ol>
+    <h3>Activities</h3>
+    <ul class="activity-list">
+      <li><strong>Source exercise.</strong> Find a short extract from a colonial-era travel account. Underline every assumption about Africa. Write a paragraph explaining what the source leaves out.</li>
+      <li><strong>Local history.</strong> Interview an elder or relative about a place name or event in your community. Record what they say. Note one fact you can check and one you cannot.</li>
+      <li><strong>Map work.</strong> Draw the African continent from memory, then compare it with a map. Mark one site from each lesson. What does the distribution tell you?</li>
+      <li><strong>Teach it back.</strong> Explain one lesson to a friend or younger student in five minutes, without reading. What did you find hardest to explain?</li>
+    </ul>
+    <div class="callout">
+      <span class="label">Return to your first note</span>
+      <p>Look again at the note you wrote before Lesson 1. Has anything changed? What would you add now?</p>
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>15</span></div>
+</section>
+
+<!-- PAGE 16: READING LIST -->
+<section class="page">
+  <div class="topline"><span>World University</span><span>Reading</span></div>
+  <div class="content">
+    <p class="lesson-label">Go further</p>
+    <h2>Reading list</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="deck">Read widely and critically. These works are starting points, not a canon. Check editions and availability in your local library.</p>
+    <div class="reading">
+      <h3>Core surveys and reference</h3>
+      <p><strong>UNESCO General History of Africa</strong>, multiple volumes, edited by J. Ki-Zerbo, A. Adu Boahen, A. A. Mazrui and others. The most comprehensive collective African-authored survey; a good first stop for any lesson.</p>
+      <p><strong>John Iliffe</strong>, <em>Africans: The History of a Continent</em>. A readable single-volume history with a strong sense of the long term.</p>
+      <p><strong>Basil Davidson</strong>, <em>Africa in History</em> and <em>The Black Man’s Burden</em>. Classic accessible writing; read with awareness of its period.</p>
+      <p><strong>A. Adu Boahen</strong>, <em>Topics in West African History</em>. A clear introduction to the western Sudan, forest states and colonial rule.</p>
+      <p><strong>Frederick Cooper</strong>, <em>Africa Since 1940: The Past of the Present</em>. Especially useful for decolonisation and post-colonial economies.</p>
+
+      <h3>Sources, oral tradition and method</h3>
+      <p><strong>Jan Vansina</strong>, <em>Oral Tradition as History</em>. A foundational work on how to read oral sources seriously.</p>
+      <p><strong>D. T. Niane</strong>, <em>Sundiata: An Epic of Old Mali</em>. A literary and historical rendering of the Mali epic; read alongside discussion of its sources.</p>
+      <p><strong>Olaudah Equiano</strong>, <em>The Interesting Narrative of the Life of Olaudah Equiano</em>. A primary testimony of enslavement, trade and abolition.</p>
+
+      <h3>Kemet, Kush, the Swahili coast and Great Zimbabwe</h3>
+      <p><strong>Cheikh Anta Diop</strong>, <em>The African Origin of Civilization: Myth or Reality</em>. Influential and contested; read critically and alongside other scholarship.</p>
+      <p><strong>Derek Nurse and Thomas Spear</strong>, <em>The Swahili: Reconstructing the History and Language of an African Society</em>. Language and history on the coast.</p>
+      <p><strong>Graham Connah</strong>, <em>African Civilizations: An Archaeological Perspective</em>. Archaeology of cities and states, including Great Zimbabwe and the Nile valley.</p>
+      <p><strong>David Beach</strong>, <em>The Shona and Zimbabwe, 900–1850</em>. A detailed study of the southern African interior.</p>
+
+      <h3>Slavery, colonialism and liberation</h3>
+      <p><strong>Walter Rodney</strong>, <em>How Europe Underdeveloped Africa</em>. A classic argument about colonial extraction; read with its critics.</p>
+      <p><strong>C. L. R. James</strong>, <em>The Black Jacobins</em>. The Haitian revolution and the struggle against slavery.</p>
+      <p><strong>Frantz Fanon</strong>, <em>The Wretched of the Earth</em>. A foundational anti-colonial text on violence, nation-building and psychology.</p>
+      <p><strong>Kwame Nkrumah</strong>, <em>Africa Must Unite</em>. The case for pan-African political unity.</p>
+      <p><strong>Ngũgĩ wa Thiong’o</strong>, <em>Decolonising the Mind</em>. Language, culture and colonial education.</p>
+      <p><strong>Mahmood Mamdani</strong>, <em>Citizen and Subject</em>. How colonial rule shaped states and ethnic identity.</p>
+      <p><strong>Chinua Achebe</strong>, <em>Things Fall Apart</em>. A novel, not a history book, but an enduring account of the impact of colonial rule on one community.</p>
+    </div>
+    <div class="endnote">
+      World University courses are original writing. Sources are cited for further reading, not copied. This reading list is deliberately broad; no single book should be treated as the final word. If a title is not available locally, ask a library or a study group to help you find it.
+    </div>
+  </div>
+  <div class="folio"><span><strong>World University</strong> · African History 101</span><span>16</span></div>
+</section>
+
+</main>
+<footer class="site-footer tm-course-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+      <p class="footer-blurb">Tube Media World University — full university editions and free 101 courses, Africa-first and open to everyone.</p>
+    </div>
+    <nav class="footer-col" aria-label="World University courses">
+      <h2 class="footer-title">University editions</h2>
+      <a href="african-history-101.pdf">African History 101</a>
+      <a href="mathematics-101.pdf">Mathematics 101</a>
+      <a href="biology-101.pdf">Biology 101</a>
+      <a href="index.html#courses">All 19 subjects</a>
+    </nav>
+    <nav class="footer-col" aria-label="Tube Media">
+      <h2 class="footer-title">Tube Media</h2>
+      <a href="../index.html">Home</a>
+      <a href="../academy.html">Creator University</a>
+      <a href="../tools/earnings-calculator.html">Earnings calculator</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal"><p>© <span data-year>2026</span> Tube Media. World University is free open study, not an accredited institution and not a qualification. University Editions are original writing with cited reading lists; they are not a diploma.</p></div>
+</footer>
+<script src="../js/app.js" defer></script>
+</body>
+</html>

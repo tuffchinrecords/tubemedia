@@ -684,7 +684,7 @@
     });
   };
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides|academy)\//.test(location.pathname);
+    const inSub = /\/(tools|guides|academy|world-university)\//.test(location.pathname);
     $$('#site-nav').forEach((nav) => {
       if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
         const a = document.createElement('a');
@@ -700,6 +700,13 @@
         const g = Array.from(nav.querySelectorAll('a')).find((x) => /guides\.html$/.test(x.getAttribute('href') || ''));
         if (g) g.before(a); else nav.appendChild(a);
       }
+      if (!nav.querySelector('a[href$="world-university/index.html"]')) {
+        const a = document.createElement('a');
+        a.href = (inSub ? '../' : '') + 'world-university/index.html';
+        a.textContent = 'World University';
+        const u = Array.from(nav.querySelectorAll('a')).find((x) => /academy\.html$/.test(x.getAttribute('href') || ''));
+        if (u) u.after(a); else nav.appendChild(a);
+      }
     });
     $$('.footer-col[aria-label="Site"]').forEach((col) => {
       const prefix = inSub ? '../' : '';
@@ -713,6 +720,7 @@
       };
       add('answers.html', 'Answers');
       add('resources.html', 'Resources');
+      add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
       const prefix = inSub ? '../' : '';
@@ -1176,6 +1184,72 @@
     }
   };
 
+  /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
+  const initAnalytics = () => {
+    /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
+    const GA_ID = 'G-0XVHSC1TF9';
+    if (!/^G-[A-Za-z0-9]{6,}$/.test(GA_ID)) return;
+
+    const send = (name, params) => {
+      if (typeof window.gtag !== 'function') return;
+      try { window.gtag('event', name, params || {}); } catch (e) { /* ignore */ }
+    };
+
+    const wire = () => {
+      $$('form.calc-form').forEach((form) => {
+        if (form.dataset.gaWired) return;
+        form.dataset.gaWired = '1';
+        form.addEventListener('submit', () => {
+          send('tool_use', {
+            tool: String(form.id || '').replace(/-form$/, '') || (document.body.dataset.page || 'tool'),
+            page_path: location.pathname
+          });
+        });
+      });
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+        const a = t.closest ? t.closest('a[href]') : null;
+        if (a) {
+          const href = a.getAttribute('href') || '';
+          if (/\.pdf($|[?#])/i.test(href)) {
+            send('file_download', { file: href.split('/').pop().replace(/[?#].*$/, ''), page_path: location.pathname });
+          } else if (/^https?:/i.test(href)) {
+            let host = '';
+            try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { host = ''; }
+            if (host && host !== 'youtubemedia.com' && !/\.youtubemedia\.com$/i.test(host)) {
+              const kind = /youtube\.com|youtu\.be/i.test(host) ? 'youtube_subscribe'
+                : /tiktok\.com|instagram\.com/i.test(host) ? 'social_click'
+                : 'outbound_click';
+              send(kind, { link_host: host, page_path: location.pathname });
+            }
+          }
+        }
+        const copy = t.closest ? t.closest('[data-copy]') : null;
+        if (copy) send('copy_template', { page_path: location.pathname });
+      }, true);
+      send('page_ready', { page: document.body.dataset.page || 'page' });
+    };
+
+    const load = () => {
+      if (window.__tmGa) return;
+      window.__tmGa = true;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID, { anonymize_ip: true });
+      wire();
+    };
+
+    /* never compete with the first paint: analytics loads when the page is idle */
+    if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 4000 });
+    else setTimeout(load, 1600);
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   if (page === 'earnings') initEarnings();
@@ -1190,4 +1264,5 @@
   initTranslate();
   initWorkflow();
   initChannel();
+  initAnalytics();
 })();
