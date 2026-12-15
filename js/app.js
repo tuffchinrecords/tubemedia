@@ -884,7 +884,7 @@
      Leave empty and the slots stay as plain placeholders.
      Also update ads.txt at the repo root with the same pub- id.
      --------------------------------------------------------- */
-  const ADSENSE_CLIENT = '';
+  const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
   const ADSENSE_SLOT = '';
 
   const initAds = () => {
