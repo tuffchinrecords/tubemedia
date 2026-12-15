@@ -715,11 +715,18 @@
       add('resources.html', 'Resources');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
-      if (col.querySelector('a[href$="academy.html"]')) return;
-      const a = document.createElement('a');
-      a.href = (inSub ? '../' : '') + 'academy.html';
-      a.textContent = 'University';
-      col.insertBefore(a, col.firstChild);
+      const prefix = inSub ? '../' : '';
+      const addTop = (href, label) => {
+        if (col.querySelector('a[href$="' + href + '"]')) return;
+        const a = document.createElement('a');
+        a.href = prefix + href;
+        a.textContent = label;
+        col.insertBefore(a, col.firstChild);
+      };
+      addTop('case-studies.html', 'Worked examples');
+      addTop('methodology.html', 'Methodology');
+      addTop('reports/creator-pay-report-2026.html', 'Pay report 2026');
+      addTop('academy.html', 'University');
     });
   };
 
