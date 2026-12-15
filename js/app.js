@@ -695,7 +695,7 @@
       }
       if (!nav.querySelector('a[href$="academy.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '' : '') + 'academy.html';
+        a.href = (inSub ? '../' : '') + 'academy.html';
         a.textContent = 'University';
         const g = Array.from(nav.querySelectorAll('a')).find((x) => /guides\.html$/.test(x.getAttribute('href') || ''));
         if (g) g.before(a); else nav.appendChild(a);
