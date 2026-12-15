@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Deal Calculator — Sponsored Post Rates for YouTube, TikTok &amp; Instagram | Tube Media</title>
+<meta name="description" content="Free brand deal calculator. Estimate what a sponsored YouTube video, Short, TikTok video, Instagram post, Reel or Story should pay based on followers, views, niche and audience.">
+<meta name="keywords" content="brand deal calculator, sponsored post rates, youtube sponsorship calculator, youtube brand deal rates, tiktok brand deal calculator, tiktok sponsored video rate, instagram brand deal rates, instagram sponsored post calculator, influencer rate calculator, creator sponsorship rates 2026">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brand Deal Calculator — Sponsored post rates for YouTube, TikTok &amp; Instagram">
+<meta name="twitter:description" content="Price a sponsored video, post, Reel, Short or Story before the brand does.">
+<link rel="canonical" href="https://youtubemedia.com/tools/sponsorship-calculator.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Brand Deal Calculator — Tube Media">
+<meta property="og:description" content="Price your next sponsored post before the brand does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/tools/sponsorship-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="sponsorship">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="earnings-calculator.html">Earnings</a>
+      <a href="sponsorship-calculator.html" aria-current="page">Brand deals</a>
+      <a href="engagement-calculator.html">Engagement</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <span>Brand deal calculator</span>
+      </nav>
+      <span class="kicker">Tool 02</span>
+      <h1>Brand deal <span class="hl-lime">calculator</span></h1>
+      <p class="lead">Put a price on your next sponsored video, post, Reel, Story or Short before the brand names a number — and see what the same deal means each month.</p>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <form class="card calc-form" id="sponsorship-form" novalidate>
+        <h2 class="form-title">Your numbers</h2>
+
+        <div class="tabs" role="tablist" aria-label="Platform">
+          <button type="button" class="tab tab--yt" role="tab" data-platform-option="youtube" aria-selected="true">YouTube</button>
+          <button type="button" class="tab tab--tt" role="tab" data-platform-option="tiktok" aria-selected="false">TikTok</button>
+          <button type="button" class="tab tab--ig" role="tab" data-platform-option="instagram" aria-selected="false">Instagram</button>
+        </div>
+        <input type="hidden" id="platform" name="platform" value="youtube">
+
+        <div class="field">
+          <label for="followers">Followers / subscribers</label>
+          <input id="followers" name="followers" type="number" inputmode="numeric" min="0" step="1000" placeholder="50000" value="50000">
+        </div>
+
+        <div class="field">
+          <label for="views">Average views per post</label>
+          <input id="views" name="views" type="number" inputmode="numeric" min="0" step="1000" placeholder="15000" value="15000">
+        </div>
+
+        <div class="field">
+          <label for="format">Deal format</label>
+          <select id="format" name="format" data-dependent-select>
+            <option value="dedicated" data-platforms="youtube">Dedicated video</option>
+            <option value="integration" data-platforms="youtube">60–90 second integration</option>
+            <option value="shorts" data-platforms="youtube">YouTube Short</option>
+            <option value="video" data-platforms="tiktok">TikTok video</option>
+            <option value="live" data-platforms="tiktok">TikTok LIVE</option>
+            <option value="post" data-platforms="instagram">Instagram post</option>
+            <option value="reel" data-platforms="instagram">Instagram Reel</option>
+            <option value="story" data-platforms="instagram">Instagram Story</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="deals">Brand deals / month</label>
+          <input id="deals" name="deals" type="number" inputmode="numeric" min="0" max="30" step="1" value="2">
+        </div>
+
+        <div class="field">
+          <label for="niche">Your niche</label>
+          <select id="niche" name="niche">
+            <option value="entertainment">Entertainment &amp; vlogs</option>
+            <option value="gaming">Gaming</option>
+            <option value="tech">Tech &amp; reviews</option>
+            <option value="education">Education &amp; how-to</option>
+            <option value="finance">Finance &amp; business</option>
+            <option value="beauty">Beauty &amp; fashion</option>
+            <option value="music">Music &amp; dance</option>
+            <option value="fitness">Fitness &amp; health</option>
+            <option value="food">Food &amp; cooking</option>
+            <option value="travel">Travel</option>
+            <option value="kids">Kids &amp; family</option>
+            <option value="auto">Cars &amp; auto</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="region">Where your audience is</label>
+          <select id="region" name="region">
+            <option value="tier1">US, UK, Canada, Australia</option>
+            <option value="eu">Western Europe</option>
+            <option value="gulf">Middle East &amp; Gulf</option>
+            <option value="ee">Eastern Europe</option>
+            <option value="latam">Latin America</option>
+            <option value="asia">East &amp; Southeast Asia</option>
+            <option value="africa">Africa</option>
+            <option value="india">India &amp; South Asia</option>
+          </select>
+        </div>
+
+        <p class="live-result" id="live-result" aria-live="polite">Add your numbers to price a deal</p>
+
+        <button class="btn" type="submit">Price my deal</button>
+        <p class="form-note">Nothing you type leaves your browser. No account, no email, no storage.</p>
+      </form>
+
+      <div class="results-panel">
+        <div class="results" aria-live="polite">
+          <div class="result-card result-card--main">
+            <span class="result-label" id="res-deal-label">Per sponsored deal</span>
+            <strong class="result-num" id="res-deal">$0</strong>
+            <span class="result-sub" id="res-deal-sub">add your numbers above</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-month-label">Deals / month</span>
+            <strong class="result-num" id="res-month">$0</strong>
+            <span class="result-sub" id="res-month-sub">2 deals a month</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-year-label">Deals / year</span>
+            <strong class="result-num" id="res-year">$0</strong>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-unit-label">Rate per 1,000</span>
+            <strong class="result-num" id="res-unit">$0</strong>
+            <span class="result-sub" id="res-unit-sub">based on your averages</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-goal-label">Deals to hit $1,000/mo</span>
+            <strong class="result-num" id="res-goal">—</strong>
+          </div>
+        </div>
+        <p class="result-note" id="res-note">Estimates only. Rate ranges vary with format, exclusivity, usage rights and the brand's budget.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <!-- AdSense: paste your ad unit code here once approved -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>How to price a sponsored deal</h2>
+        <p>Brand deals are negotiated, not published, so there's no single public rate — but creators, agencies and influencer-marketing platforms describe consistent ranges. The usual rules of thumb: <strong>YouTube integrations</strong> run around $20–$50 per 1,000 average views, <strong>TikTok videos</strong> around $5 per 1,000 average views (or $10 per 1,000 followers for small accounts), and <strong>Instagram posts</strong> around $10 per 1,000 followers, with Reels and Stories priced lower per unit.</p>
+        <p>Those numbers move a lot with the format, the exclusivity and the usage rights. A brand that wants category exclusivity for 90 days, whitelisting rights or paid ad spend on your content is buying more than a shout-out — and should pay more for it.</p>
+
+        <h2>What to put in the quote</h2>
+        <ul>
+          <li><strong>The deliverable</strong> — a dedicated video, a 60–90 second integration, a post or a Reel. Say how long the brand's message gets.</li>
+          <li><strong>Usage rights</strong> — organic only, paid ads, whitelisting or all of the above. Paid media rights are worth significantly more.</li>
+          <li><strong>Exclusivity</strong> — naming a competitor, a time window, and whether it blocks future deals in the same category.</li>
+          <li><strong>Timing</strong> — link in the description, pinned comment, story mention, or a follow-up post for a set number of days.</li>
+          <li><strong>Payment terms</strong> — a deposit before the shoot, a net-30 invoice, or a platform's marketplace with a protection fee.</li>
+        </ul>
+
+        <h2>What brands actually check</h2>
+        <p>Brands and agencies look at <strong>average views</strong>, not follower count, before they pay big. A 200K-follower account that averages 8K views per post gets offered less than a 40K account averaging 30K views. They also check engagement — usually likes plus comments over followers — because a small, loud audience is worth more than a big, quiet one.</p>
+        <p>Before you quote, run both numbers: the <a href="engagement-calculator.html">engagement calculator</a> and the <a href="earnings-calculator.html">earnings calculator</a> so you know what your time and reach are worth from every angle.</p>
+
+        <h2>Related guides</h2>
+        <ul class="link-grid">
+          <li><a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a></li>
+          <li><a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a></li>
+          <li><a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a></li>
+          <li><a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a></li>
+        </ul>
+
+        <h2>Brand deal questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How much should I charge for a sponsored YouTube video?</summary>
+            <p>Typical 2026 rates for a dedicated video are <strong>$20–$50 per 1,000 average views</strong>; a 60–90 second integration is about $15–$35 per 1,000 average views. Pick your format above and the calculator applies your niche and audience country.</p>
+          </details>
+          <details>
+            <summary>How much does a sponsored Instagram post pay?</summary>
+            <p>A feed post is typically <strong>$5–$15 per 1,000 followers</strong>, a Reel $6–$15 per 1,000 average views, and a Story $2–$6 per 1,000 followers. A 30K-follower account at 7% engagement usually gets more than a 100K account at 1.5%.</p>
+          </details>
+          <details>
+            <summary>What should a TikTok brand deal pay?</summary>
+            <p>A sponsored TikTok video is usually <strong>$3–$10 per 1,000 average views</strong> — around $5 per 1,000 views is the common rule of thumb. TikTok brand deals are priced on views, not followers, because reach in the feed varies so much.</p>
+          </details>
+          <details>
+            <summary>Do I charge more for usage rights and exclusivity?</summary>
+            <p>Yes. Paid ad usage or whitelisting often adds <strong>1.5–3×</strong> the base rate, and category exclusivity for 30–90 days usually adds 25–50%. Name the rights in writing: organic only, paid ads, whitelisting, territory and how long.</p>
+          </details>
+          <details>
+            <summary>How do I ask for a rate without scaring a brand off?</summary>
+            <p>Open with a number for a named set of deliverables: "Based on my last 10 videos averaging X views, my rate for a dedicated video with 30-day organic rights is $Y." Give a range and say what changes it — that's easier for a brand to accept than a bare price.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="earnings-calculator.html">Earnings calculator</a>
+      <a href="sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="engagement-calculator.html">Engagement rate</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Estimates only, not financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should I charge for a sponsored YouTube video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Typical 2026 rates for a dedicated video are $20 to $50 per 1,000 average views; a 60 to 90 second integration is about $15 to $35 per 1,000 average views. Pick your format in the calculator and it applies your niche and audience country." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a sponsored Instagram post pay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A feed post is typically $5 to $15 per 1,000 followers, a Reel $6 to $15 per 1,000 average views, and a Story $2 to $6 per 1,000 followers. A 30K follower account at 7% engagement usually gets more than a 100K account at 1.5%." }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a TikTok brand deal pay?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A sponsored TikTok video is usually $3 to $10 per 1,000 average views, with about $5 per 1,000 views as the common rule of thumb. TikTok brand deals are priced on views, not followers, because reach in the feed varies so much." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I charge more for usage rights and exclusivity?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paid ad usage or whitelisting often adds 1.5 to 3 times the base rate, and category exclusivity for 30 to 90 days usually adds 25 to 50 percent. Name the rights in writing: organic only, paid ads, whitelisting, territory and how long." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I ask for a rate without scaring a brand off?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Open with a number for a named set of deliverables: based on my last 10 videos averaging X views, my rate for a dedicated video with 30-day organic rights is $Y. Give a range and say what changes it." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Brand deal calculator", "item": "https://youtubemedia.com/tools/sponsorship-calculator.html" }
+  ]
+}
+</script>
+<script src="../js/app.js" defer></script>
+</body>
+</html>

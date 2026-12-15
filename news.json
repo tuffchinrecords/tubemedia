@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "note": "Sample items shown until the GitHub Action (scripts/fetch-news.mjs) first runs and overwrites this file.",
+  "items": [
+    {
+      "title": "YouTube updates how Shorts payouts are pooled for smaller channels",
+      "link": "https://www.tubefilter.com/",
+      "source": "Tubefilter",
+      "category": "youtube",
+      "date": "2026-11-28T09:15:00Z",
+      "excerpt": "Creators report changes in monthly Shorts payouts as the pooled creator fund is recalculated, with smaller channels seeing larger swings month to month."
+    },
+    {
+      "title": "TikTok expands Creator Rewards payments to more markets",
+      "link": "https://www.socialmediatoday.com/",
+      "source": "Social Media Today",
+      "category": "tiktok",
+      "date": "2026-11-27T15:30:00Z",
+      "excerpt": "The long-video rewards programme moves into additional countries, with the same 10,000 follower and 100,000 view thresholds in each new market."
+    },
+    {
+      "title": "Instagram tests clearer branded-content labels for Reels",
+      "link": "https://techcrunch.com/",
+      "source": "TechCrunch",
+      "category": "instagram",
+      "date": "2026-11-26T11:10:00Z",
+      "excerpt": "New labels aim to make paid partnerships easier to spot and give creators clearer data on how branded Reels are distributed."
+    },
+    {
+      "title": "What creators actually keep after platform fees in 2026",
+      "link": "https://www.searchenginejournal.com/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "2026-11-25T08:00:00Z",
+      "excerpt": "A breakdown of the revenue splits across YouTube, TikTok and Instagram — and why RPM, not CPM, is the number that ends up in a creator's account."
+    },
+    {
+      "title": "Brand-deal rates rise for finance and tech creators",
+      "link": "https://blog.youtube/",
+      "source": "Creator Economy Wire",
+      "category": "creator",
+      "date": "2026-11-24T13:45:00Z",
+      "excerpt": "Agency rate cards show sponsored integration pricing up year-on-year in finance, tech and business niches, while entertainment rates stay flat."
+    },
+    {
+      "title": "YouTube adds more analytics for Shorts watch time",
+      "link": "https://blog.youtube/",
+      "source": "YouTube Official Blog",
+      "category": "youtube",
+      "date": "2026-11-22T16:20:00Z",
+      "excerpt": "Smarter analytics make it easier to see where in a Short viewers swiped away, and how that compares with how the Short was recommended."
+    },
+    {
+      "title": "AI video tools are changing how creators test thumbnails and titles",
+      "link": "https://techcrunch.com/category/artificial-intelligence/",
+      "source": "TechCrunch",
+      "category": "ai",
+      "date": "2026-11-28T10:00:00Z",
+      "excerpt": "Creators are using image models to mock up thumbnails and title options before they shoot, then testing which one earns the click."
+    },
+    {
+      "title": "YouTube and TikTok add more AI tools for creators",
+      "link": "https://www.theverge.com/ai-artificial-intelligence",
+      "source": "The Verge",
+      "category": "ai",
+      "date": "2026-11-27T12:00:00Z",
+      "excerpt": "New features for captions, dubbing and clip selection are rolling out to more accounts, most of them free."
+    },
+    {
+      "title": "AI video generation gets cheaper for short-form creators",
+      "link": "https://venturebeat.com/category/ai/",
+      "source": "VentureBeat",
+      "category": "ai",
+      "date": "2026-11-26T09:30:00Z",
+      "excerpt": "Faster models and lower prices make AI clips a realistic part of a weekly posting mix rather than a novelty."
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator News Wire — YouTube, TikTok &amp; Instagram News | Tube Media</title>
+<meta name="description" content="Creator economy news wire: YouTube, TikTok and Instagram monetisation headlines from across the web, refreshed automatically several times a day.">
+<meta name="keywords" content="creator economy news, youtube monetisation news, youtube partner program news, tiktok creator rewards news, tiktok payouts news, instagram creator news, creator payouts news, influencer marketing news">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creator News Wire — YouTube, TikTok &amp; Instagram | Tube Media">
+<meta name="twitter:description" content="Latest creator monetisation headlines, refreshed automatically every few hours.">
+<link rel="alternate" type="application/rss+xml" title="Tube Media creator news wire" href="feed.xml">
+<link rel="canonical" href="https://youtubemedia.com/news.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Creator News Wire — Tube Media">
+<meta property="og:description" content="Latest monetisation news for YouTube, TikTok and Instagram creators, pulled in automatically.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/news.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="news">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="tools/earnings-calculator.html">Earnings</a>
+      <a href="tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="tools/engagement-calculator.html">Engagement</a>
+      <a href="guides.html">Guides</a>
+      <a href="news.html" aria-current="page">News</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>News</span>
+      </nav>
+      <span class="kicker">The wire</span>
+      <h1>Creator news, <span class="hl-lime">pulled fresh</span></h1>
+      <p class="lead">Headlines about monetisation on YouTube, TikTok and Instagram, pulled from publishers across the web and refreshed automatically several times a day. Every card links to the original story.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="news-tools">
+        <div class="news-filters" id="news-filters" role="group" aria-label="Filter by platform">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip chip--yt" data-filter="youtube" aria-pressed="false">YouTube</button>
+          <button type="button" class="chip chip--tt" data-filter="tiktok" aria-pressed="false">TikTok</button>
+          <button type="button" class="chip chip--ig" data-filter="instagram" aria-pressed="false">Instagram</button>
+          <button type="button" class="chip" data-filter="creator" aria-pressed="false">Creator economy</button>
+          <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI</button>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="news-search">Search headlines</label>
+          <input id="news-search" type="search" placeholder="Search headlines…">
+        </div>
+      </div>
+
+      <div class="news-list" id="news-list" aria-live="polite"></div>
+
+      <p class="news-note">Feed updates automatically via a scheduled GitHub Action that pulls public RSS feeds and rewrites <code>news.json</code>. Headlines belong to their publishers; Tube Media republishes title and a short excerpt with a link back to the source.</p>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <!-- AdSense: paste your ad unit code here once approved -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>What's on the wire</h2>
+        <p>The feed tracks the parts of the creator economy that change what creators get paid: platform payout program rule changes, ad revenue splits, new monetisation tools, creator fund updates and the brand-deal market. Sources include creator-industry publishers and Google News topic feeds for creator monetisation.</p>
+        <p>Stories are pulled as headlines and short excerpts only, and each one links to the original publisher. Nothing is rewritten or scraped in full. If a publisher's feed blocks the request, that source is skipped for the run.</p>
+
+        <h2>How the feed updates</h2>
+        <p>The feed is a static <code>news.json</code> file in the site's repository. A GitHub Action runs on a schedule, fetches the public RSS feeds, sorts the newest first, de-duplicates, and commits the file. The site reads it in the browser — no server, no database. That means the page is fast and cache-friendly, and the content stays fresh for search and for AdSense.</p>
+
+        <h2>Related</h2>
+        <ul class="link-grid">
+          <li><a href="tools/earnings-calculator.html">Earnings calculator</a></li>
+          <li><a href="guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a></li>
+          <li><a href="guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a></li>
+          <li><a href="guides.html">All guides</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="tools/earnings-calculator.html">Earnings calculator</a>
+      <a href="tools/sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="tools/engagement-calculator.html">Engagement rate</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Estimates only, not financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>

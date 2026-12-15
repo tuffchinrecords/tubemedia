@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earnings Calculator — YouTube, TikTok &amp; Instagram Ad Revenue | Tube Media</title>
+<meta name="description" content="Free creator earnings calculator. Estimate what your monthly views pay on YouTube long-form, Shorts or TikTok Creator Rewards, and what brand deals mean on Instagram. No sign-up.">
+<meta name="keywords" content="youtube earnings calculator, youtube money calculator, how much does youtube pay per 1000 views, youtube rpm calculator, youtube shorts payout calculator, tiktok creator rewards calculator, tiktok earnings calculator, instagram earnings calculator, ad revenue estimator, creator earnings calculator 2026">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Earnings Calculator — YouTube, TikTok &amp; Instagram ad revenue">
+<meta name="twitter:description" content="Estimate what your views pay per month on YouTube, TikTok and Instagram.">
+<link rel="canonical" href="https://youtubemedia.com/tools/earnings-calculator.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Earnings Calculator — Tube Media">
+<meta property="og:description" content="Estimate your creator ad revenue per month and year on YouTube, TikTok and Instagram.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/tools/earnings-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="earnings">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="earnings-calculator.html" aria-current="page">Earnings</a>
+      <a href="sponsorship-calculator.html">Brand deals</a>
+      <a href="engagement-calculator.html">Engagement</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <span>Earnings calculator</span>
+      </nav>
+      <span class="kicker">Tool 01</span>
+      <h1>Earnings <span class="hl-lime">calculator</span></h1>
+      <p class="lead">What do your views actually pay? Pick a platform, drop in your monthly views and see a realistic 2026 range for ad revenue — plus what brand deals could add on Instagram.</p>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <form class="card calc-form" id="earnings-form" novalidate>
+        <h2 class="form-title">Your numbers</h2>
+
+        <div class="tabs" role="tablist" aria-label="Platform">
+          <button type="button" class="tab tab--yt" role="tab" data-platform-option="youtube" aria-selected="true">YouTube</button>
+          <button type="button" class="tab tab--tt" role="tab" data-platform-option="tiktok" aria-selected="false">TikTok</button>
+          <button type="button" class="tab tab--ig" role="tab" data-platform-option="instagram" aria-selected="false">Instagram</button>
+        </div>
+        <input type="hidden" id="platform" name="platform" value="youtube">
+
+        <div class="field">
+          <label for="views">Monthly views (all videos)</label>
+          <input id="views" name="views" type="number" inputmode="numeric" min="0" step="1000" placeholder="250000" value="250000">
+        </div>
+
+        <div class="field" data-show-for="instagram">
+          <label for="followers">Followers</label>
+          <input id="followers" name="followers" type="number" inputmode="numeric" min="0" step="1000" placeholder="25000" value="25000">
+        </div>
+
+        <div class="field" data-show-for="instagram">
+          <label for="posts">Sponsored posts / month</label>
+          <input id="posts" name="posts" type="number" inputmode="numeric" min="1" max="60" step="1" value="2">
+        </div>
+
+        <div class="field" data-show-for="youtube">
+          <label for="format">Content type</label>
+          <select id="format" name="format" data-dependent-select>
+            <option value="long" data-platforms="youtube">Long-form (8+ min)</option>
+            <option value="shorts" data-platforms="youtube">Shorts</option>
+            <option value="mixed" data-platforms="youtube">Mixed (50/50)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="niche">Your niche</label>
+          <select id="niche" name="niche">
+            <option value="entertainment">Entertainment &amp; vlogs</option>
+            <option value="gaming">Gaming</option>
+            <option value="tech">Tech &amp; reviews</option>
+            <option value="education">Education &amp; how-to</option>
+            <option value="finance">Finance &amp; business</option>
+            <option value="beauty">Beauty &amp; fashion</option>
+            <option value="music">Music &amp; dance</option>
+            <option value="fitness">Fitness &amp; health</option>
+            <option value="food">Food &amp; cooking</option>
+            <option value="travel">Travel</option>
+            <option value="kids">Kids &amp; family</option>
+            <option value="auto">Cars &amp; auto</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="region">Where your audience is</label>
+          <select id="region" name="region">
+            <option value="tier1">US, UK, Canada, Australia</option>
+            <option value="eu">Western Europe</option>
+            <option value="gulf">Middle East &amp; Gulf</option>
+            <option value="ee">Eastern Europe</option>
+            <option value="latam">Latin America</option>
+            <option value="asia">East &amp; Southeast Asia</option>
+            <option value="africa">Africa</option>
+            <option value="india">India &amp; South Asia</option>
+          </select>
+        </div>
+
+        <p class="live-result" id="live-result" aria-live="polite">Add your views to see a range</p>
+
+        <button class="btn" type="submit">Calculate earnings</button>
+        <p class="form-note">Nothing you type leaves your browser. No account, no email, no storage.</p>
+      </form>
+
+      <div class="results-panel">
+        <div class="results" id="earnings-results" aria-live="polite">
+          <div class="result-card result-card--main">
+            <span class="result-label" id="res-month-label">Ad revenue / month</span>
+            <strong class="result-num" id="res-month">$0</strong>
+            <span class="result-sub" id="res-month-sub">add your views above</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-year-label">Ad revenue / year</span>
+            <strong class="result-num" id="res-year">$0</strong>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-unit-label">Effective RPM</span>
+            <strong class="result-num" id="res-unit">$0</strong>
+            <span class="result-sub" id="res-unit-sub">per 1,000 views</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label" id="res-goal-label">Views to hit $1,000/mo</span>
+            <strong class="result-num" id="res-goal">—</strong>
+          </div>
+        </div>
+        <p class="result-note" id="res-note">Ranges are based on 2026 industry estimates and vary with watch time, ad rates and audience country.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <!-- AdSense: paste your ad unit code here once approved -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>How this estimate works</h2>
+        <p>Creators don't get paid for views directly — they get paid a share of the ad revenue those views generate, and that share is measured as <strong>RPM</strong> (revenue per mille, or per 1,000 views). We start with a public RPM range for your niche and audience region, then multiply it by your monthly views.</p>
+        <p>YouTube long-form is the simplest: creators keep <strong>55%</strong> of the ad revenue on their videos. Shorts work differently — the money goes into a pooled creator fund and your cut depends on how your short performed against everyone else's, which is why the per-view rate is so much lower. TikTok's Creator Rewards program pays on qualified views (videos over one minute, original content, 10K followers), and publisher reports put it at roughly $0.30–$0.80 per 1,000 qualified views, more in finance, tech and education.</p>
+        <p>Instagram is the odd one out. There is no per-view ad share for most creators, so the Instagram version of this tool estimates <strong>brand-deal income</strong> from your follower count, niche and a typical posting cadence instead of pretending your views pay.</p>
+
+        <h2>What moves the number</h2>
+        <ul>
+          <li><strong>Watch time and video length.</strong> Longer videos carry more mid-roll ads, so an 8–12 minute video usually earns more per view than a 3-minute one.</li>
+          <li><strong>Audience country.</strong> Advertisers pay the most in the US, UK, Canada and Australia, less across much of Asia, Latin America and Africa. A channel with the same views can earn three times more with a Tier 1 audience.</li>
+          <li><strong>Niche.</strong> Finance, business and tech content sits at the top of the range because financial advertisers bid higher. Entertainment, vlogs and music sit at the bottom.</li>
+          <li><strong>Season.</strong> Q4 ad spend lifts RPM noticeably; January and summer usually drop.</li>
+        </ul>
+
+        <h2>RPM vs CPM — the number that matters</h2>
+        <p>CPM is what an advertiser pays for 1,000 impressions. RPM is what <em>you</em> keep per 1,000 views, after the platform's cut and after counting every revenue stream. Always compare your RPM, not your CPM — it's the only one that ends up in your bank account.</p>
+
+        <h2>Check the rules for your platform</h2>
+        <ul class="link-grid">
+          <li><a href="sponsorship-calculator.html">Price a brand deal</a></li>
+          <li><a href="engagement-calculator.html">Check engagement</a></li>
+          <li><a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a></li>
+          <li><a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a></li>
+        </ul>
+
+        <h2>Creator earnings questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How many views do I need to make $1,000 a month?</summary>
+            <p>At an average RPM of $2 that's about 500,000 views a month. At $5 it's about 200,000. Put your views in the calculator above and read the <strong>Views to hit $1,000/mo</strong> card for the figure for your niche and audience country.</p>
+          </details>
+          <details>
+            <summary>How much does YouTube pay for 1,000 views?</summary>
+            <p>Long-form videos typically pay creators about <strong>$0.60 to $12</strong> per 1,000 monetised views, depending on niche and where the viewers are. Shorts pay much less — around $0.03 to $0.15 per 1,000 views — because Shorts pay out of a pooled creator fund.</p>
+          </details>
+          <details>
+            <summary>How much does TikTok pay for 1,000 views?</summary>
+            <p>TikTok Creator Rewards typically pays about <strong>$0.30 to $0.80</strong> per 1,000 qualified views, higher in finance, tech and education. Qualified views are not raw views — TikTok counts views that pass a watch-time threshold on original videos over one minute.</p>
+          </details>
+          <details>
+            <summary>Does Instagram pay for views?</summary>
+            <p>For most creators, no — Instagram does not share ad revenue per view. Switch this calculator to Instagram and it prices brand deals from your follower count, niche and audience instead.</p>
+          </details>
+          <details>
+            <summary>Why do my actual earnings look lower than the estimate?</summary>
+            <p>The estimate is a range based on public rate reports. Real payouts move with watch time, season, the countries your viewers are in and whether your videos are advertiser-friendly. If your real RPM sits below the low end, check your audience countries and average view duration in your analytics.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="earnings-calculator.html">Earnings calculator</a>
+      <a href="sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="engagement-calculator.html">Engagement rate</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Estimates only, not financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many views do I need to make $1,000 a month?",
+      "acceptedAnswer": { "@type": "Answer", "text": "At an average RPM of $2 that is about 500,000 views a month; at $5 it is about 200,000. The calculator's Views to hit $1,000/mo card gives the figure for your niche and audience country." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does YouTube pay for 1,000 views?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Long-form videos typically pay creators about $0.60 to $12 per 1,000 monetised views depending on niche and audience country. Shorts pay about $0.03 to $0.15 per 1,000 views because they draw from a pooled creator fund." }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does TikTok pay for 1,000 views?",
+      "acceptedAnswer": { "@type": "Answer", "text": "TikTok Creator Rewards typically pays about $0.30 to $0.80 per 1,000 qualified views, higher in finance, tech and education. Qualified views are not raw views — TikTok counts views that pass a watch-time threshold on original videos over one minute." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Instagram pay for views?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For most creators, no. Instagram does not share ad revenue per view. The Instagram side of the calculator prices brand deals from your follower count, niche and audience instead." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do my actual earnings look lower than the estimate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Real payouts move with watch time, season, the countries your viewers are in and whether videos are advertiser-friendly. If your real RPM sits below the low end, check your audience countries and average view duration in analytics." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Earnings calculator", "item": "https://youtubemedia.com/tools/earnings-calculator.html" }
+  ]
+}
+</script>
+<script src="../js/app.js" defer></script>
+</body>
+</html>

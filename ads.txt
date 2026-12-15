@@ -1,0 +1,10 @@
+# AdSense ads.txt for youtubemedia.com
+#
+# 1. Copy your publisher ID from AdSense (it looks like pub-1234567890123456).
+# 2. Paste it into the ADSENSE_CLIENT line in js/app.js as 'ca-pub-1234567890123456'.
+# 3. Replace the placeholder below with the same pub- id and remove the '#'.
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# Keep this file reachable at https://youtubemedia.com/ads.txt once the domain
+# points at the site.

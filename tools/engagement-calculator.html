@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engagement Rate Calculator — YouTube, TikTok &amp; Instagram Benchmarks | Tube Media</title>
+<meta name="description" content="Free engagement rate calculator for creators. Likes plus comments over followers, compared to 2026 benchmarks by platform and follower tier, with a clear verdict.">
+<meta name="keywords" content="engagement rate calculator, youtube engagement rate, tiktok engagement rate, instagram engagement rate, influencer engagement rate calculator, engagement rate benchmark 2026, likes plus comments over followers, creator engagement checker">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engagement Rate Calculator — YouTube, TikTok &amp; Instagram benchmarks">
+<meta name="twitter:description" content="Check whether your engagement is actually good against 2026 benchmarks.">
+<link rel="canonical" href="https://youtubemedia.com/tools/engagement-calculator.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta property="og:title" content="Engagement Rate Calculator — Tube Media">
+<meta property="og:description" content="Check whether your engagement is actually good against real 2026 benchmarks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/tools/engagement-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="engagement">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="earnings-calculator.html">Earnings</a>
+      <a href="sponsorship-calculator.html">Brand deals</a>
+      <a href="engagement-calculator.html" aria-current="page">Engagement</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <span>Engagement calculator</span>
+      </nav>
+      <span class="kicker">Tool 03</span>
+      <h1>Engagement <span class="hl-lime">calculator</span></h1>
+      <p class="lead">Likes plus comments over followers, checked against real benchmarks by platform and follower tier. Find out whether your audience is loud or just big.</p>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <form class="card calc-form" id="engagement-form" novalidate>
+        <h2 class="form-title">Your numbers</h2>
+
+        <div class="tabs" role="tablist" aria-label="Platform">
+          <button type="button" class="tab tab--yt" role="tab" data-platform-option="youtube" aria-selected="true">YouTube</button>
+          <button type="button" class="tab tab--tt" role="tab" data-platform-option="tiktok" aria-selected="false">TikTok</button>
+          <button type="button" class="tab tab--ig" role="tab" data-platform-option="instagram" aria-selected="false">Instagram</button>
+        </div>
+        <input type="hidden" id="platform" name="platform" value="youtube">
+
+        <div class="field">
+          <label for="followers">Followers / subscribers</label>
+          <input id="followers" name="followers" type="number" inputmode="numeric" min="0" step="1000" placeholder="25000" value="25000">
+        </div>
+
+        <div class="field">
+          <label for="likes">Average likes per post</label>
+          <input id="likes" name="likes" type="number" inputmode="numeric" min="0" step="10" placeholder="1200" value="1200">
+        </div>
+
+        <div class="field">
+          <label for="comments">Average comments per post</label>
+          <input id="comments" name="comments" type="number" inputmode="numeric" min="0" step="10" placeholder="90" value="90">
+        </div>
+
+        <p class="live-result" id="live-result" aria-live="polite">Add followers, likes and comments</p>
+
+        <button class="btn" type="submit">Check engagement</button>
+        <p class="form-note">Nothing you type leaves your browser. No account, no email, no storage.</p>
+      </form>
+
+      <div class="results-panel">
+        <div class="results" aria-live="polite">
+          <div class="result-card result-card--main">
+            <span class="result-label">Engagement rate</span>
+            <strong class="result-num" id="res-rate">—</strong>
+            <span class="result-sub" id="res-interactions">—</span>
+          </div>
+          <div class="result-card" id="res-verdict-card">
+            <span class="result-label">Verdict</span>
+            <strong class="result-num" id="res-verdict">Add your numbers</strong>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Benchmark for your size</span>
+            <strong class="result-num" id="res-bench">—</strong>
+            <span class="result-sub">likes + comments ÷ followers</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Follower tier</span>
+            <strong class="result-num" id="res-tier">—</strong>
+          </div>
+        </div>
+        <p class="result-note" id="res-note">Benchmarks are industry ranges by follower tier and platform; your own numbers can sit outside them and still be healthy.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <!-- AdSense: paste your ad unit code here once approved -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>What engagement rate means</h2>
+        <p>Engagement rate is the share of your audience that actually reacts to a post. The simplest version — and the one brand agencies ask for most — is <strong>(likes + comments) ÷ followers × 100</strong>. It doesn't measure lurkers, viewers who watched but didn't react, or saves and shares, but it's the number you can compare across creators quickly.</p>
+        <p>The catch: big accounts have lower engagement rates than small ones almost by definition, because a million followers is a longer list of people who followed for one video. That's why benchmarks are split by <strong>follower tier</strong>, not one flat number. A 3% rate at 2,000 followers is average; at 400,000 followers it's strong.</p>
+
+        <h2>Why brands care</h2>
+        <p>Brands use engagement to spot a loud audience and to predict how many people will actually see their message. A 30K-follower account with 7% engagement often gets a better offer than a 100K-follower account at 1.5%, because the second one's reach is mostly people who don't click. If your rate is above benchmark, lead with it in your media kit — especially into the <a href="sponsorship-calculator.html">brand deal calculator</a>.</p>
+        <p>If it's below benchmark, look before you panic: the fix is rarely "post more". It's usually format — raised posts, weekly Q&amp;As, polls, replying with video, or asking one clear question at the end of a caption.</p>
+
+        <h2>Benchmarks by platform (2026 ranges)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Follower tier</th><th>Instagram</th><th>TikTok</th><th>YouTube (subs)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Under 1K (nano)</td><td>4–8%</td><td>9–15%</td><td>4–10%</td></tr>
+              <tr><td>1K–10K (nano)</td><td>4–8%</td><td>9–15%</td><td>4–10%</td></tr>
+              <tr><td>10K–100K (micro)</td><td>2.5–5%</td><td>6–10%</td><td>3–8%</td></tr>
+              <tr><td>100K–1M (mid)</td><td>1.5–3%</td><td>4–8%</td><td>2–5%</td></tr>
+              <tr><td>1M+ (macro/mega)</td><td>1–2%</td><td>2–5%</td><td>1–3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These are ranges compiled from agency benchmarks and creator surveys; rates differ by niche, format and how often you post. TikTok runs higher because its feed rewards quick reactions and its benchmark follows followers against a video's likes and comments.</p>
+
+        <h2>What else moves the number</h2>
+        <ul>
+          <li><strong>Reach rate.</strong> Average views divided by followers. A rate of 20%+ means the feed is pushing your posts to non-followers; 5% means you're mostly reaching your own base.</li>
+          <li><strong>Format.</strong> Reels and Shorts usually pull far more likes and comments per follower than a static post or a long video.</li>
+          <li><strong>Niche.</strong> Fitness, finance and gaming audiences tend to be more loud than lifestyle or brand-news accounts.</li>
+          <li><strong>Posting cadence.</strong> A quiet account with 5% is not the same as an account posting daily at 5%.</li>
+        </ul>
+
+        <h2>Related</h2>
+        <ul class="link-grid">
+          <li><a href="earnings-calculator.html">Earnings calculator</a></li>
+          <li><a href="sponsorship-calculator.html">Brand deal calculator</a></li>
+          <li><a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a></li>
+          <li><a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a></li>
+        </ul>
+
+        <h2>Engagement rate questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What is a good engagement rate?</summary>
+            <p>It depends on size and platform. For Instagram, roughly <strong>4–8%</strong> is strong under 10K followers and 1–2% is strong above 1M. TikTok runs higher (about 9–15% nano, 2–5% mega), and YouTube sits around 4–10% for small channels and 1–3% for large ones. The calculator above shows the range for your tier.</p>
+          </details>
+          <details>
+            <summary>How do I calculate engagement rate?</summary>
+            <p><strong>(likes + comments) ÷ followers × 100</strong>. Add your average likes and comments per post and your follower count above — the rate updates as you type, and the verdict tells you whether it's above, inside or below the benchmark.</p>
+          </details>
+          <details>
+            <summary>What is a good TikTok engagement rate?</summary>
+            <p>TikTok benchmarks are higher than other platforms: about <strong>9–15%</strong> for 1K–10K followers, 6–10% for 10K–100K, 4–8% for 100K–1M and 2–5% above 1M. TikTok's feed rewards quick reactions, so rates run hot.</p>
+          </details>
+          <details>
+            <summary>What is a good Instagram engagement rate?</summary>
+            <p>Around <strong>4–8%</strong> for nano accounts (under 10K), 2.5–5% for micro (10K–100K), 1.5–3% for mid (100K–1M) and 1–2% above 1M. Big accounts score lower almost by definition, so compare within your tier.</p>
+          </details>
+          <details>
+            <summary>What is a good YouTube engagement rate?</summary>
+            <p>Using (likes + comments) ÷ subscribers, roughly <strong>4–10%</strong> is strong under 10K subscribers, 3–8% for 10K–100K, 2–5% for 100K–1M and 1–3% above 1M. Check average view duration too — retention pays more than likes.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="earnings-calculator.html">Earnings calculator</a>
+      <a href="sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="engagement-calculator.html">Engagement rate</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Estimates only, not financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good engagement rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on size and platform. For Instagram, roughly 4 to 8 percent is strong under 10K followers and 1 to 2 percent is strong above 1M. TikTok runs higher, about 9 to 15 percent for nano and 2 to 5 percent for mega. YouTube sits around 4 to 10 percent for small channels and 1 to 3 percent for large ones." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate engagement rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Likes plus comments, divided by followers, times 100. Add your average likes and comments per post and your follower count to the calculator — the rate updates as you type and the verdict tells you whether it is above, inside or below the benchmark." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good TikTok engagement rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "TikTok benchmarks are higher than other platforms: about 9 to 15 percent for 1K to 10K followers, 6 to 10 percent for 10K to 100K, 4 to 8 percent for 100K to 1M and 2 to 5 percent above 1M." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good Instagram engagement rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Around 4 to 8 percent for nano accounts under 10K, 2.5 to 5 percent for micro accounts of 10K to 100K, 1.5 to 3 percent for mid accounts of 100K to 1M and 1 to 2 percent above 1M." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good YouTube engagement rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Using likes plus comments divided by subscribers, roughly 4 to 10 percent is strong under 10K subscribers, 3 to 8 percent for 10K to 100K, 2 to 5 percent for 100K to 1M and 1 to 3 percent above 1M." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Engagement calculator", "item": "https://youtubemedia.com/tools/engagement-calculator.html" }
+  ]
+}
+</script>
+<script src="../js/app.js" defer></script>
+</body>
+</html>

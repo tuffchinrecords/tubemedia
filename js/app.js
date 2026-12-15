@@ -1,0 +1,925 @@
+/* Tube Media — interactivity. No deps, no trackers, no storage. */
+(() => {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     YouTube channel embed — the only line you need to edit.
+     Paste a channel ID (UC...) or a single video ID (11 chars).
+     Leave empty and an instruction card shows instead.
+     --------------------------------------------------------- */
+  const YT_EMBED = 'UCWKPa5305u5R4SwO9fX9Oxg'; // TuffChin — @TuffChinofficial
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------------- helpers ---------------- */
+  const toNum = (el, fb = 0) => {
+    if (!el) return fb;
+    const raw = String(el.value ?? '').replace(/[^0-9.\-]/g, '');
+    if (!raw || raw === '.' || raw === '-') return fb;
+    const v = parseFloat(raw);
+    return Number.isFinite(v) && v >= 0 ? v : fb;
+  };
+  const money = (n) => !Number.isFinite(n) || n <= 0 ? '$0' : n >= 100 ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(2);
+  const moneyRange = (lo, hi) => Number.isFinite(hi) && hi > 0 ? money(lo) + ' – ' + money(hi) : '$0';
+  const rate = (n) => '$' + (n < 10 ? n.toFixed(2) : n.toFixed(1));
+  const rateRange = (lo, hi) => rate(lo) + ' – ' + rate(hi);
+  const compact = (n) => {
+    if (!Number.isFinite(n) || n <= 0) return '0';
+    if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e4) return Math.round(n / 1e3).toLocaleString('en-US') + 'K';
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+    return String(Math.round(n));
+  };
+  const pct = (n) => !Number.isFinite(n) || n <= 0 ? '0%' : n.toFixed(2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + '%';
+  const timeAgo = (iso) => {
+    const t = Date.parse(iso);
+    if (!Number.isFinite(t)) return '';
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago';
+    if (s < 86400) return Math.round(s / 3600) + 'h ago';
+    if (s < 86400 * 14) return Math.round(s / 86400) + 'd ago';
+    return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+
+  /* ---------------- 2026 rate model ---------------- */
+  const REGION_AD = { tier1: 1, eu: 0.85, gulf: 0.8, ee: 0.6, latam: 0.55, asia: 0.55, africa: 0.4, india: 0.35 };
+  const REGION_TT = { tier1: 1, eu: 0.9, gulf: 0.7, ee: 0.6, latam: 0.7, asia: 0.7, africa: 0.5, india: 0.4 };
+  const REGION_BRAND = REGION_AD;
+
+  const YT_LONG_RPM = {
+    entertainment: [0.6, 2.0], gaming: [1.0, 3.0], tech: [3.0, 7.0], education: [2.5, 6.0],
+    finance: [4.0, 12.0], beauty: [1.5, 4.0], music: [0.4, 1.2], fitness: [2.0, 5.5],
+    food: [1.5, 4.0], travel: [1.5, 4.5], kids: [1.0, 3.0], auto: [3.0, 8.0]
+  };
+  const YT_SHORTS_BASE = [0.03, 0.10];
+  const YT_SHORTS_MULT = {
+    entertainment: 0.7, gaming: 0.9, tech: 1.6, education: 1.3, finance: 2.0, beauty: 0.9,
+    music: 0.6, fitness: 1.2, food: 1.0, travel: 0.9, kids: 0.7, auto: 1.5
+  };
+  const TT_BASE = [0.30, 0.80];
+  const TT_MULT = {
+    entertainment: 0.9, gaming: 0.9, tech: 1.3, education: 1.2, finance: 1.6, beauty: 1.2,
+    music: 0.8, fitness: 1.1, food: 1.0, travel: 1.0, kids: 0.7, auto: 1.2
+  };
+  const BRAND_MULT = {
+    entertainment: 0.8, gaming: 1.0, tech: 1.4, education: 1.1, finance: 1.6, beauty: 1.4,
+    music: 0.8, fitness: 1.2, food: 1.1, travel: 1.2, kids: 0.9, auto: 1.2
+  };
+  const DEALS = {
+    'youtube:dedicated':   { basis: 'views',     range: [20, 50] },
+    'youtube:integration': { basis: 'views',     range: [15, 35] },
+    'youtube:shorts':      { basis: 'views',     range: [2, 8] },
+    'tiktok:video':        { basis: 'views',     range: [3, 10] },
+    'tiktok:live':         { basis: 'views',     range: [0.5, 2] },
+    'instagram:post':      { basis: 'followers', range: [5, 15] },
+    'instagram:reel':      { basis: 'views',     range: [6, 15] },
+    'instagram:story':     { basis: 'followers', range: [2, 6] }
+  };
+  const DEFAULT_FORMAT = { youtube: 'dedicated', tiktok: 'video', instagram: 'post' };
+  const FORMAT_LABEL = {
+    'youtube:dedicated': 'dedicated YouTube video', 'youtube:integration': 'YouTube integration',
+    'youtube:shorts': 'YouTube Short', 'tiktok:video': 'TikTok video', 'tiktok:live': 'TikTok LIVE',
+    'instagram:post': 'Instagram post', 'instagram:reel': 'Instagram Reel', 'instagram:story': 'Instagram Story'
+  };
+
+  const ytLongRpm = (niche, region) => {
+    const [lo, hi] = YT_LONG_RPM[niche] || YT_LONG_RPM.entertainment;
+    const m = REGION_AD[region] ?? 1;
+    return [lo * m, hi * m];
+  };
+  const ytShortsRpm = (niche, region) => {
+    const m = (YT_SHORTS_MULT[niche] ?? 1) * (REGION_AD[region] ?? 1);
+    return [YT_SHORTS_BASE[0] * m, YT_SHORTS_BASE[1] * m];
+  };
+  const ttRpm = (niche, region) => {
+    const m = (TT_MULT[niche] ?? 1) * (REGION_TT[region] ?? 1);
+    return [TT_BASE[0] * m, TT_BASE[1] * m];
+  };
+
+  const BENCHMARKS = {
+    youtube: [{ lo: 4, hi: 10 }, { lo: 3, hi: 8 }, { lo: 2, hi: 5 }, { lo: 1, hi: 3 }],
+    tiktok: [{ lo: 9, hi: 15 }, { lo: 6, hi: 10 }, { lo: 4, hi: 8 }, { lo: 2, hi: 5 }],
+    instagram: [{ lo: 4, hi: 8 }, { lo: 2.5, hi: 5 }, { lo: 1.5, hi: 3 }, { lo: 1, hi: 2 }]
+  };
+  const benchFor = (platform, followers) => {
+    const t = BENCHMARKS[platform] || BENCHMARKS.instagram;
+    return followers < 1e4 ? t[0] : followers < 1e5 ? t[1] : followers < 1e6 ? t[2] : t[3];
+  };
+  const tierFor = (f) => f < 1e3 ? ['Nano', 'under 1K'] : f < 1e4 ? ['Nano', '1K–10K'] : f < 1e5 ? ['Micro', '10K–100K'] : f < 1e6 ? ['Mid', '100K–1M'] : f < 5e6 ? ['Macro', '1M–5M'] : ['Mega', '5M+'];
+
+  /* ---------------- nav + year ---------------- */
+  const navToggle = $('.nav-toggle');
+  const siteNav = $('#site-nav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      siteNav.classList.toggle('is-open', !open);
+    });
+    $$('a', siteNav).forEach((a) => a.addEventListener('click', () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      siteNav.classList.remove('is-open');
+    }));
+  }
+  $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
+  /* ---------------- platform tabs ---------------- */
+  const syncDependent = (select, platform) => {
+    if (!select || !select.options.length) return;
+    const options = Array.from(select.options);
+    if (!options.some((o) => o.dataset.platforms)) return;
+    options.forEach((o) => {
+      const ok = (o.dataset.platforms || '').split(/\s+/).includes(platform);
+      o.disabled = !ok;
+      o.style.display = ok ? '' : 'none';
+    });
+    const cur = select.options[select.selectedIndex];
+    if (!cur || cur.disabled) {
+      const first = options.find((o) => !o.disabled);
+      if (first) select.value = first.value;
+    }
+  };
+  const wireTabs = (form, onChange) => {
+    if (!form) return;
+    const hidden = $('#platform', form);
+    const apply = (platform) => {
+      $$('[data-platform-option]', form).forEach((b) => {
+        const on = b.dataset.platformOption === platform;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (hidden) hidden.value = platform;
+      $$('[data-show-for]', form).forEach((el) => {
+        el.hidden = !el.dataset.showFor.split(/\s+/).includes(platform);
+      });
+      $$('select[data-dependent-select]', form).forEach((s) => syncDependent(s, platform));
+      if (onChange) onChange();
+    };
+    $$('[data-platform-option]', form).forEach((b) => b.addEventListener('click', () => apply(b.dataset.platformOption)));
+    apply(hidden && hidden.value ? hidden.value : 'youtube');
+  };
+
+  /* ---------------- tool 1: earnings ---------------- */
+  const initEarnings = () => {
+    const form = $('#earnings-form');
+    if (!form) return;
+    const id = (x) => $('#' + x);
+    const els = {
+      platform: $('#platform', form), views: $('#views', form), followers: $('#followers', form),
+      format: $('#format', form), posts: $('#posts', form), niche: $('#niche', form), region: $('#region', form),
+      monthLabel: id('res-month-label'), month: id('res-month'), monthSub: id('res-month-sub'),
+      yearLabel: id('res-year-label'), year: id('res-year'),
+      unitLabel: id('res-unit-label'), unit: id('res-unit'), unitSub: id('res-unit-sub'),
+      goalLabel: id('res-goal-label'), goal: id('res-goal'), note: id('res-note')
+    };
+    const calc = () => {
+      const platform = els.platform ? els.platform.value : 'youtube';
+      const views = toNum(els.views);
+      const followers = toNum(els.followers);
+      const niche = els.niche ? els.niche.value : 'entertainment';
+      const region = els.region ? els.region.value : 'tier1';
+      const format = els.format ? els.format.value : 'long';
+      const posts = Math.max(1, Math.round(toNum(els.posts, 2) || 2));
+
+      if (platform === 'instagram') {
+        const m = (BRAND_MULT[niche] ?? 1) * (REGION_BRAND[region] ?? 1);
+        const base = DEALS['instagram:post'].range;
+        const ppLo = followers / 1000 * base[0] * m;
+        const ppHi = followers / 1000 * base[1] * m;
+        const lo = ppLo * posts;
+        const hi = ppHi * posts;
+        const mid = (lo + hi) / 2 / posts;
+        els.monthLabel.textContent = 'Brand deals / month';
+        els.month.textContent = moneyRange(lo, hi);
+        els.monthSub.textContent = followers > 0 ? posts + ' sponsored post' + (posts === 1 ? '' : 's') + ' · ' + compact(followers) + ' followers' : 'add your followers above';
+        els.yearLabel.textContent = 'Brand deals / year';
+        els.year.textContent = moneyRange(lo * 12, hi * 12);
+        els.unitLabel.textContent = 'Per sponsored post';
+        els.unit.textContent = moneyRange(ppLo, ppHi);
+        els.unitSub.textContent = 'rough rate for one post or Reel';
+        els.goalLabel.textContent = 'Posts to hit $1,000/mo';
+        els.goal.textContent = mid > 0 ? Math.max(1, Math.ceil(1000 / mid)) + ' posts' : '—';
+        els.note.textContent = 'Instagram does not share ad revenue per view with most creators, so this estimate is built from sponsored-post rates for your follower size, niche and audience. Your views figure is not used here.';
+        const live = $('#live-result');
+        if (live) live.textContent = followers > 0 ? moneyRange(lo, hi) + ' / month' : 'Add your followers above';
+        return;
+      }
+
+      let lo = 0, hi = 0, rpmLo = 0, rpmHi = 0;
+      if (platform === 'youtube') {
+        const [lLo, lHi] = ytLongRpm(niche, region);
+        const [sLo, sHi] = ytShortsRpm(niche, region);
+        if (format === 'shorts') {
+          lo = views / 1000 * sLo; hi = views / 1000 * sHi; rpmLo = sLo; rpmHi = sHi;
+        } else if (format === 'mixed') {
+          const k = views / 2000;
+          lo = k * (lLo + sLo); hi = k * (lHi + sHi);
+          rpmLo = (lLo + sLo) / 2; rpmHi = (lHi + sHi) / 2;
+        } else {
+          lo = views / 1000 * lLo; hi = views / 1000 * lHi; rpmLo = lLo; rpmHi = lHi;
+        }
+        els.note.textContent = 'Estimates assume you are in the YouTube Partner Program (1,000 subscribers plus 4,000 public watch hours in 12 months, or 10M public Shorts views in 90 days). Creators keep 55% of long-form ad revenue; Shorts pay out of a pooled 45% creator fund, which is why the Shorts rate is far lower.';
+      } else {
+        const [tLo, tHi] = ttRpm(niche, region);
+        rpmLo = tLo; rpmHi = tHi;
+        lo = views / 1000 * tLo; hi = views / 1000 * tHi;
+        els.note.textContent = 'TikTok Creator Rewards pays for qualified views on original videos over one minute: 10,000 followers, 100,000 views in the last 30 days and age 18+. The program runs in selected countries and pays a share of ad revenue, so a viral video can pay very differently to the next one.';
+      }
+      const mid = (rpmLo + rpmHi) / 2;
+      els.monthLabel.textContent = 'Ad revenue / month';
+      els.month.textContent = moneyRange(lo, hi);
+      els.monthSub.textContent = views > 0 ? 'at ' + compact(views) + ' monthly views' : 'add your views above';
+      els.yearLabel.textContent = 'Ad revenue / year';
+      els.year.textContent = moneyRange(lo * 12, hi * 12);
+      els.unitLabel.textContent = 'Effective RPM';
+      els.unit.textContent = rpmHi > 0 ? rateRange(rpmLo, rpmHi) : '$0';
+      els.unitSub.textContent = 'per 1,000 views · your share';
+      els.goalLabel.textContent = 'Views to hit $1,000/mo';
+      els.goal.textContent = mid > 0 ? compact(1000 / mid * 1000) + ' views' : '—';
+      const live = $('#live-result');
+      if (live) live.textContent = views > 0 ? moneyRange(lo, hi) + ' / month · ' + rateRange(rpmLo, rpmHi) + ' RPM' : 'Add your views above';
+    };
+    wireTabs(form, calc);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calc();
+      const panel = $('.results-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    calc();
+  };
+
+  /* ---------------- tool 2: brand deals ---------------- */
+  const initSponsorship = () => {
+    const form = $('#sponsorship-form');
+    if (!form) return;
+    const id = (x) => $('#' + x);
+    const els = {
+      platform: $('#platform', form), format: $('#format', form), followers: $('#followers', form),
+      views: $('#views', form), niche: $('#niche', form), region: $('#region', form), deals: $('#deals', form),
+      dealLabel: id('res-deal-label'), deal: id('res-deal'), dealSub: id('res-deal-sub'),
+      monthLabel: id('res-month-label'), month: id('res-month'), monthSub: id('res-month-sub'),
+      yearLabel: id('res-year-label'), year: id('res-year'),
+      unitLabel: id('res-unit-label'), unit: id('res-unit'), unitSub: id('res-unit-sub'),
+      goalLabel: id('res-goal-label'), goal: id('res-goal'), note: id('res-note')
+    };
+    const calc = () => {
+      const platform = els.platform ? els.platform.value : 'youtube';
+      const followers = toNum(els.followers);
+      const views = toNum(els.views);
+      const niche = els.niche ? els.niche.value : 'entertainment';
+      const region = els.region ? els.region.value : 'tier1';
+      const deals = Math.max(0, Math.round(toNum(els.deals, 2)));
+      const fb = DEFAULT_FORMAT[platform] || 'dedicated';
+      let format = els.format ? els.format.value : fb;
+      if (!DEALS[platform + ':' + format]) format = fb;
+      const deal = DEALS[platform + ':' + format];
+      const m = (BRAND_MULT[niche] ?? 1) * (REGION_BRAND[region] ?? 1);
+      const uLo = deal.range[0] * m;
+      const uHi = deal.range[1] * m;
+      const basis = deal.basis === 'views' ? views : followers;
+      const dLo = basis / 1000 * uLo;
+      const dHi = basis / 1000 * uHi;
+      const mid = (dLo + dHi) / 2;
+      els.dealLabel.textContent = 'Per sponsored deal';
+      els.deal.textContent = moneyRange(dLo, dHi);
+      els.dealSub.textContent = basis > 0 ? 'based on ' + compact(basis) + (deal.basis === 'views' ? ' average views' : ' followers') : 'add your numbers above';
+      els.monthLabel.textContent = 'Deals / month';
+      els.month.textContent = moneyRange(dLo * deals, dHi * deals);
+      els.monthSub.textContent = deals + ' deal' + (deals === 1 ? '' : 's') + ' a month';
+      els.yearLabel.textContent = 'Deals / year';
+      els.year.textContent = moneyRange(dLo * deals * 12, dHi * deals * 12);
+      els.unitLabel.textContent = 'Rate per 1,000';
+      els.unit.textContent = rateRange(uLo, uHi);
+      els.unitSub.textContent = deal.basis === 'views' ? 'per 1,000 average views' : 'per 1,000 followers';
+      els.goalLabel.textContent = 'Deals to hit $1,000/mo';
+      els.goal.textContent = mid > 0 ? Math.max(1, Math.ceil(1000 / mid)) + ' deals' : '—';
+      els.note.textContent = 'Brand deal rates move with format, exclusivity, usage rights and how well the brand knows you. Use this as the opening number in the conversation, not the final one — ' + (FORMAT_LABEL[platform + ':' + format] || 'sponsored') + ' rates are pegged to ' + (deal.basis === 'views' ? 'per 1,000 average views' : 'per 1,000 followers') + '.';
+      const live = $('#live-result');
+      if (live) live.textContent = basis > 0 ? moneyRange(dLo, dHi) + ' per deal · ' + deals + ' / month' : 'Add your numbers above';
+    };
+    wireTabs(form, calc);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calc();
+      const panel = $('.results-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    calc();
+  };
+
+  /* ---------------- tool 3: engagement ---------------- */
+  const initEngagement = () => {
+    const form = $('#engagement-form');
+    if (!form) return;
+    const id = (x) => $('#' + x);
+    const els = {
+      platform: $('#platform', form), followers: $('#followers', form), likes: $('#likes', form), comments: $('#comments', form),
+      rate: id('res-rate'), bench: id('res-bench'), tier: id('res-tier'),
+      verdict: id('res-verdict'), interactions: id('res-interactions'),
+      verdictCard: id('res-verdict-card'), note: id('res-note')
+    };
+    const calc = () => {
+      const platform = els.platform ? els.platform.value : 'instagram';
+      const followers = toNum(els.followers);
+      const interactions = toNum(els.likes) + toNum(els.comments);
+      const er = followers > 0 ? interactions / followers * 100 : 0;
+      const bench = benchFor(platform, followers);
+      const tier = tierFor(followers);
+      els.rate.textContent = followers > 0 ? pct(er) : '—';
+      els.bench.textContent = pct(bench.lo) + ' – ' + pct(bench.hi);
+      els.tier.textContent = followers > 0 ? tier[0] + ' (' + tier[1] + ')' : '—';
+      els.interactions.textContent = followers > 0 ? compact(interactions) : '—';
+      let verdict = 'Add your numbers', tone = '';
+      if (followers > 0) {
+        if (er >= bench.hi) { verdict = 'Above benchmark'; tone = 'good'; }
+        else if (er >= bench.lo) { verdict = 'Inside the benchmark'; tone = 'mid'; }
+        else { verdict = 'Below benchmark'; tone = 'warn'; }
+      }
+      els.verdict.textContent = verdict;
+      if (els.verdictCard) {
+        els.verdictCard.classList.remove('result-card--good', 'result-card--warn', 'result-card--mid');
+        if (tone) els.verdictCard.classList.add('result-card--' + tone);
+      }
+      els.note.textContent = platform === 'youtube'
+        ? 'Engagement here is (likes + comments) ÷ subscribers. YouTube average is roughly 2–6%, and brands happily pay more for a small channel with a loud audience than a big quiet one.'
+        : platform === 'tiktok'
+          ? 'Engagement here is (likes + comments) ÷ followers. TikTok averages are higher than other platforms (roughly 3–10%), so a below-benchmark TikTok still looks healthy anywhere else.'
+          : 'Engagement here is (likes + comments) ÷ followers. Instagram benchmark sits around 1–5% depending on size, and nano and micro creators usually sit at the top of that range.';
+      const live = $('#live-result');
+      if (live) live.textContent = followers > 0 ? pct(er) + ' · ' + verdict : 'Add followers, likes and comments';
+      if (followers > 0 && er > 100) els.note.textContent = 'Likes + comments are higher than your followers, so this rate is over 100% — check you entered average likes per post, not total likes. ' + els.note.textContent;
+    };
+    wireTabs(form, calc);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calc();
+      const panel = $('.results-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    calc();
+  };
+
+  /* ---------------- news wire (creator + AI) ---------------- */
+  const FALLBACK_NEWS = [
+    { title: 'YouTube tweaks how Shorts payouts are pooled for smaller channels', link: 'https://www.tubefilter.com/', source: 'Tubefilter', category: 'youtube', date: '2026-11-18T09:00:00Z', excerpt: 'A look at the changes creators are reporting in monthly payout statements.' },
+    { title: 'TikTok expands its Creator Rewards program to more markets', link: 'https://www.socialmediatoday.com/', source: 'Social Media Today', category: 'tiktok', date: '2026-11-17T15:30:00Z', excerpt: 'Eligibility rules, rate ranges and what the expansion means for small creators.' },
+    { title: 'Instagram is testing new branded content tools for Reels', link: 'https://techcrunch.com/', source: 'TechCrunch', category: 'instagram', date: '2026-11-16T11:15:00Z', excerpt: 'Brands get clearer labels and creators get new payout options.' }
+  ];
+  const FALLBACK_AI = [
+    { title: 'AI video tools are changing how creators test thumbnails and titles', link: 'https://techcrunch.com/category/artificial-intelligence/', source: 'TechCrunch', category: 'ai', date: '2026-11-18T10:00:00Z', excerpt: 'Creators are using image models to mock up thumbnails before they shoot.' },
+    { title: 'YouTube and TikTok add more AI tools for creators', link: 'https://www.theverge.com/ai-artificial-intelligence', source: 'The Verge', category: 'ai', date: '2026-11-17T12:00:00Z', excerpt: 'New features for captions, dubbing and clip selection are rolling out to more accounts.' },
+    { title: 'AI video generation gets cheaper for short-form creators', link: 'https://venturebeat.com/category/ai/', source: 'VentureBeat', category: 'ai', date: '2026-11-16T09:30:00Z', excerpt: 'Faster models and lower prices make AI clips a realistic part of a weekly posting mix.' }
+  ];
+  const newsRoot = () => (/\/(tools|guides)\//.test(location.pathname) ? '../' : '');
+  const loadNewsFile = async (file, fallback) => {
+    try {
+      const res = await fetch(newsRoot() + file, { cache: 'no-store', priority: 'low' });
+      if (!res.ok) throw new Error('no news');
+      const data = await res.json();
+      return Array.isArray(data.items) && data.items.length ? data.items : fallback;
+    } catch (e) { return fallback; }
+  };
+  const loadNews = () => loadNewsFile('news.json', FALLBACK_NEWS);
+  const loadAiNews = () => loadNewsFile('ai-news.json', FALLBACK_AI);
+  const newsCard = (item) => {
+    const card = document.createElement('article');
+    card.className = 'news-card';
+    const meta = document.createElement('div');
+    meta.className = 'news-meta';
+    const src = document.createElement('span');
+    src.className = 'news-source';
+    src.textContent = item.source || 'Wire';
+    meta.appendChild(src);
+    if (item.date) {
+      const t = document.createElement('span');
+      t.textContent = timeAgo(item.date);
+      meta.appendChild(t);
+    }
+    card.appendChild(meta);
+    const h = document.createElement('h3');
+    const a = document.createElement('a');
+    a.href = item.link || '#';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = item.title || 'Untitled story';
+    h.appendChild(a);
+    card.appendChild(h);
+    if (item.excerpt) {
+      const p = document.createElement('p');
+      p.className = 'news-excerpt';
+      p.textContent = item.excerpt;
+      card.appendChild(p);
+    }
+    const more = document.createElement('a');
+    more.className = 'news-more';
+    more.href = item.link || '#';
+    more.target = '_blank';
+    more.rel = 'noopener noreferrer';
+    more.textContent = 'Read at source ↗';
+    card.appendChild(more);
+    return card;
+  };
+  const initNews = () => {
+    const list = $('#news-list'), filters = $('#news-filters'), search = $('#news-search');
+    if (!list) return;
+    let items = [];
+    const render = () => {
+      const btn = filters ? filters.querySelector('[aria-pressed="true"]') : null;
+      const active = btn ? btn.dataset.filter || 'all' : 'all';
+      const q = search ? search.value.trim().toLowerCase() : '';
+      const visible = items.filter((it) => {
+        if (active !== 'all' && (it.category || 'creator') !== active) return false;
+        if (!q) return true;
+        return ((it.title || '') + ' ' + (it.excerpt || '') + ' ' + (it.source || '')).toLowerCase().includes(q);
+      });
+      list.textContent = '';
+      if (!visible.length) {
+        const empty = document.createElement('p');
+        empty.className = 'news-note';
+        empty.textContent = 'No stories match that filter yet. Try another category or clear the search.';
+        list.appendChild(empty);
+        return;
+      }
+      visible.slice(0, 48).forEach((it) => list.appendChild(newsCard(it)));
+    };
+    if (filters) {
+      $$('[data-filter]', filters).forEach((b) => b.addEventListener('click', () => {
+        $$('[data-filter]', filters).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        render();
+      }));
+    }
+    if (search) search.addEventListener('input', render);
+    loadNews().then((loaded) => { items = loaded; render(); });
+  };
+  const whenIdle = (fn) => {
+    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2500 });
+    else setTimeout(fn, 250);
+  };
+  const initHomeNews = () => {
+    const list = $('#home-news-list');
+    if (!list) return;
+    whenIdle(() => loadNews().then((items) => {
+      list.textContent = '';
+      items.slice(0, 3).forEach((it) => list.appendChild(newsCard(it)));
+    }));
+  };
+  const initAiNews = () => {
+    const list = $('#ai-news-list');
+    if (!list) return;
+    whenIdle(() => loadAiNews().then((items) => {
+      list.textContent = '';
+      items.slice(0, 6).forEach((it) => list.appendChild(newsCard(it)));
+    }));
+  };
+
+  /* ---------------- YouTube channel embed (autoplay, muted) ---------------- */
+  const initChannel = () => {
+    const src = (() => {
+      const v = String(YT_EMBED || '').trim();
+      if (/^UC[\w-]{20,}$/.test(v)) {
+        return 'https://www.youtube-nocookie.com/embed/videoseries?list=UU' + v.slice(2) + '&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
+      }
+      if (/^[\w-]{11}$/.test(v)) {
+        return 'https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&mute=1&loop=1&playlist=' + v + '&playsinline=1&rel=0&enablejsapi=1';
+      }
+      return '';
+    })();
+
+    let host = $('[data-channel-host]');
+    let bar = null;
+    if (!host) {
+      const footer = $('.site-footer');
+      if (!footer || !footer.parentNode) return;
+      const section = document.createElement('section');
+      section.className = 'section section--channel';
+      section.id = 'channel';
+      section.innerHTML = '<div class="wrap wrap--narrow"><div class="section-head"><span class="kicker">On YouTube</span><h2>Latest from <span class="hl-lime">TuffChin</span></h2><p>Dancehall and reggae out of Jamaica — new uploads autoplay muted, tap Unmute above the player to hear it.</p></div><div class="channel-bar" hidden><span>Autoplays muted.</span><button class="channel-mute" type="button" aria-pressed="false">Unmute</button></div><div class="channel" data-channel-host></div><div class="section-foot"><a class="btn btn--ghost" href="https://www.youtube.com/@TuffChinofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a></div></div>';
+      footer.parentNode.insertBefore(section, footer);
+      host = section.querySelector('[data-channel-host]');
+    }
+    if (!host) return;
+    bar = host.previousElementSibling && host.previousElementSibling.classList.contains('channel-bar') ? host.previousElementSibling : null;
+    if (bar) bar.hidden = true;
+
+    if (!src) {
+      host.innerHTML = '<div class="channel-empty">YouTube channel embed — add your channel ID (UC…) or a video ID to the YT_EMBED setting in js/app.js and your latest videos appear here.</div>';
+      return;
+    }
+
+    host.innerHTML = '<div class="channel-empty">Loading TuffChin videos…</div>';
+
+    const raw = String(YT_EMBED || '').trim();
+    const isChannelId = /^UC[\w-]{20,}$/.test(raw);
+    const listId = isChannelId ? 'UU' + raw.slice(2) : '';
+    const videoId = isChannelId ? '' : raw;
+
+    const start = () => {
+      host.textContent = '';
+      const mount = document.createElement('div');
+      mount.className = 'channel-mount';
+      host.appendChild(mount);
+
+      const btn = bar ? bar.querySelector('.channel-mute') : null;
+      let muted = true;
+      if (bar) bar.hidden = false;
+      const syncBtn = () => {
+        if (!btn) return;
+        btn.textContent = muted ? 'Unmute' : 'Mute';
+        btn.setAttribute('aria-pressed', String(!muted));
+      };
+      syncBtn();
+
+      let player = null;
+      const nudge = () => {
+        if (!player || !player.getPlayerState) return;
+        try { if (player.getPlayerState() !== 1) player.playVideo(); } catch (e) { /* ignore */ }
+      };
+
+      const plain = () => {
+        const target = mount.isConnected ? mount : host;
+        target.textContent = '';
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = 'TuffChin — latest videos, autoplaying muted';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        target.appendChild(iframe);
+        if (btn) {
+          btn.onclick = () => {
+            try {
+              iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: muted ? 'unMute' : 'mute', args: [] }), '*');
+              muted = !muted;
+              syncBtn();
+            } catch (e) { /* ignore */ }
+          };
+        }
+        iframe.addEventListener('load', () => {
+          try { iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*'); } catch (e) { /* ignore */ }
+        });
+      };
+
+      const wirePlayer = () => {
+        if (!player) return;
+        if (btn) {
+          btn.onclick = () => {
+            try {
+              if (muted) { player.unMute(); player.playVideo(); } else { player.mute(); }
+              muted = !muted;
+              syncBtn();
+            } catch (e) { /* ignore */ }
+          };
+        }
+        [300, 900, 2000, 4000].forEach((ms) => setTimeout(nudge, ms));
+      };
+
+      const loadApi = () => new Promise((resolve) => {
+        if (window.YT && window.YT.Player) { resolve(true); return; }
+        let tries = 0;
+        const timer = setInterval(() => {
+          tries += 1;
+          if (window.YT && window.YT.Player) { clearInterval(timer); resolve(true); }
+          else if (tries > 80) { clearInterval(timer); resolve(false); }
+        }, 100);
+        window.onYouTubeIframeAPIReady = () => { clearInterval(timer); resolve(true); };
+        if (!$('script[data-yt-api]')) {
+          const s = document.createElement('script');
+          s.src = 'https://www.youtube.com/iframe_api';
+          s.async = true;
+          s.dataset.ytApi = '';
+          s.onerror = () => { clearInterval(timer); resolve(false); };
+          document.head.appendChild(s);
+        }
+      });
+
+      loadApi().then((ok) => {
+        if (!ok || !window.YT || !window.YT.Player) { plain(); return; }
+        try {
+          player = new window.YT.Player(mount, {
+            host: 'https://www.youtube-nocookie.com',
+            width: '100%',
+            height: '100%',
+            videoId: videoId || undefined,
+            playerVars: Object.assign(
+              { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin },
+              listId ? { list: listId, listType: 'playlist' } : {}
+            ),
+            events: {
+              onReady: (e) => {
+                player = e.target;
+                try { player.mute(); } catch (err) { /* ignore */ }
+                try { player.playVideo(); } catch (err) { /* ignore */ }
+                wirePlayer();
+              },
+              onStateChange: (e) => {
+                if (e.data === 2) setTimeout(nudge, 250); // paused -> try again
+              }
+            }
+          });
+          try { player.addEventListener('onError', () => plain()); } catch (e) { /* ignore */ }
+        } catch (e) {
+          plain();
+        }
+      });
+
+      document.addEventListener('pointerdown', nudge, { once: true, passive: true });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) nudge(); });
+    };
+
+    /* YouTube's player terms: autoplay may only start once the player is
+       at least half visible on screen — so the player is built when it is. */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); start(); }
+      }, { threshold: 0.5 });
+      io.observe(host);
+    } else {
+      start();
+    }
+  };
+
+  /* ---------------- copy buttons, footer + nav links ---------------- */
+  const legacyCopy = (text) => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  };
+  const copyText = (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  };
+  const initCopy = () => {
+    $$('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = $(btn.dataset.copy);
+        if (!target) return;
+        const text = 'value' in target ? target.value : target.textContent;
+        copyText(text).then((ok) => {
+          const old = btn.textContent;
+          btn.textContent = ok ? 'Copied' : 'Select and copy';
+          setTimeout(() => { btn.textContent = old; }, 1600);
+          if (!ok && target.select) { target.focus(); target.select(); }
+        });
+      });
+    });
+  };
+  const initSiteLinks = () => {
+    const inSub = /\/(tools|guides)\//.test(location.pathname);
+    $$('#site-nav').forEach((nav) => {
+      if (nav.querySelector('a[href$="ai-analyzer.html"]')) return;
+      const a = document.createElement('a');
+      a.href = (inSub ? '' : 'tools/') + 'ai-analyzer.html';
+      a.textContent = 'AI';
+      const eng = Array.from(nav.querySelectorAll('a')).find((x) => /engagement-calculator\.html$/.test(x.getAttribute('href') || ''));
+      if (eng) eng.after(a); else nav.appendChild(a);
+    });
+    $$('.footer-col[aria-label="Site"]').forEach((col) => {
+      const prefix = inSub ? '../' : '';
+      const terms = col.querySelector('a[href$="terms.html"]');
+      const add = (href, label) => {
+        if (col.querySelector('a[href$="' + href + '"]')) return;
+        const a = document.createElement('a');
+        a.href = prefix + href;
+        a.textContent = label;
+        if (terms) col.insertBefore(a, terms); else col.appendChild(a);
+      };
+      add('answers.html', 'Answers');
+      add('resources.html', 'Resources');
+    });
+  };
+
+  /* ---------------- AI video analyzer ---------------- */
+  const initAi = () => {
+    const form = $('#ai-form');
+    if (!form) return;
+    const gate = $('#ai-gate');
+    const app = $('#ai-app');
+    const KEY = 'tm_ai_unlocked';
+    const hasKey = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+    const showApp = () => { if (gate) gate.hidden = true; if (app) app.hidden = false; };
+    if (gate) {
+      const btn = $('#ai-unlock');
+      if (btn) btn.addEventListener('click', () => {
+        try { localStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
+        showApp();
+      });
+    }
+    if (hasKey()) showApp();
+
+    const el = (x) => document.getElementById(x);
+    const out = {
+      results: el('ai-results'), title: el('ai-video-title'), meta: el('ai-video-meta'),
+      score: el('ai-score'), scoreNote: el('ai-score-note'), earn: el('ai-earn'),
+      earnSub: el('ai-earn-sub'), rpm: el('ai-rpm'), points: el('ai-points'),
+      ideas: el('ai-ideas'), prompt: el('ai-prompt'), card: el('ai-video-card'),
+      url: el('ai-url'), niche: el('ai-niche'), region: el('ai-region')
+    };
+
+    const STOP = /^(the|a|an|and|or|of|to|in|on|for|with|my|your|how|why|what|is|are|i|this|that|it|at|by|from|you|we|best|new|top|vs|me|get|got|do|does|did|can|will|not|no|so|but|if)$/i;
+    const POWER = /\b(secret|free|best|worst|honest|actually|tested|stop|mistake|mistakes|proven|easy|fast|quick|truth|real|never|must|ultimate|complete|guide|review|how|why|money|first|last|new|2026|2025)\b|\$|\d/i;
+
+    const parseId = (v) => {
+      const s = String(v || '').trim();
+      const m = s.match(/(?:v=|\/shorts\/|youtu\.be\/|\/embed\/|\/live\/)([\w-]{11})/) || s.match(/^([\w-]{11})$/);
+      return m ? m[1] : '';
+    };
+
+    const scoreTitle = (t) => {
+      const s = String(t || '').trim();
+      const len = s.length;
+      const notes = [];
+      let score = 40;
+      if (len >= 35 && len <= 65) { score += 20; notes.push('Length: ' + len + ' characters — good, it fits a phone without being cut off.'); }
+      else if (len < 35) { score -= 5; notes.push('Length: ' + len + ' characters — short. Add the specific result or a number.'); }
+      else { score -= 10; notes.push('Length: ' + len + ' characters — long. The end gets cut off on phones; aim for 40–65.'); }
+      if (/\d/.test(s)) { score += 12; notes.push('Has a number — numbers set expectations and lift click-through.'); }
+      else notes.push('No number — add one (days, steps, dollars, a year).');
+      if (POWER.test(s)) { score += 10; notes.push('Uses a power word or hook — good.'); }
+      else notes.push('No power word — try: how, actually, tested, honest, worst, $ or a year.');
+      if (/[([|]/.test(s) || /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(s)) { score += 8; notes.push('Uses brackets or an emoji — breaks the pattern in the feed.'); }
+      if (/^[A-Z0-9\s!?.$&%]{14,}$/.test(s)) { score -= 10; notes.push('Mostly ALL CAPS — reads like spam and gets cut off.'); }
+      if (/\b(how|why|what|stop|never|actually|tested)\b/i.test(s)) { score += 6; notes.push('Opens with a hook word — good for search and the feed.'); }
+      if (/\?$/.test(s)) { score -= 4; notes.push('Ends in a question mark — a statement usually out-clicks a question.'); }
+      score = Math.max(0, Math.min(100, score));
+      return { score, notes };
+    };
+
+    const keywordsOf = (t) => {
+      const words = String(t || '').replace(/[^\w\s$']/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.test(w));
+      return words.slice(0, 4).join(' ').trim() || 'your topic';
+    };
+
+    const safeTitle = (v) => String(v || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 140).trim();
+
+    const loadMeta = (url) => new Promise((resolve) => {
+      const cb = 'tmMeta' + Math.random().toString(36).slice(2);
+      let done = false;
+      const finish = (data) => {
+        if (done) return;
+        done = true;
+        try { delete window[cb]; } catch (e) { /* ignore */ }
+        resolve(data || null);
+      };
+      window[cb] = (data) => finish(data);
+      const s = document.createElement('script');
+      s.src = 'https://noembed.com/embed?url=' + encodeURIComponent(url) + '&callback=' + cb;
+      s.async = true;
+      s.onerror = () => finish(null);
+      document.head.appendChild(s);
+      setTimeout(() => finish(null), 6000);
+    });
+
+    const analyze = async () => {
+      const raw = out.url ? out.url.value.trim() : '';
+      const id = parseId(raw);
+      const niche = out.niche ? out.niche.value : 'entertainment';
+      const region = out.region ? out.region.value : 'tier1';
+      const link = id ? 'https://www.youtube.com/watch?v=' + id : raw;
+
+      if (out.results) out.results.hidden = false;
+      if (!id && !raw) {
+        if (out.title) out.title.textContent = 'Paste a YouTube link first';
+        if (out.meta) out.meta.textContent = 'Example: https://www.youtube.com/watch?v=… — a full link, a Shorts link or just the 11-character video ID.';
+        if (out.score) out.score.textContent = '—';
+        if (out.earn) out.earn.textContent = '—';
+        if (out.rpm) out.rpm.textContent = '—';
+        if (out.points) out.points.textContent = '';
+        if (out.ideas) out.ideas.textContent = '';
+        if (out.prompt) out.prompt.value = '';
+        return;
+      }
+
+      const data = raw ? await loadMeta(link) : null;
+      const title = data ? safeTitle(data.title) : '';
+      const channel = data ? safeTitle(data.author_name) : '';
+
+      if (out.title) out.title.textContent = title || (id ? 'Video ' + id : 'Video');
+      if (out.meta) out.meta.textContent = channel
+        ? channel + (title ? ' · public title read' : ' · title unavailable')
+        : (title ? 'Public title read' : 'Title unavailable — private, age-restricted or the lookup timed out. The earnings range below still works.');
+
+      const t = scoreTitle(title || 'Video');
+      if (out.score) out.score.textContent = t.score + '/100';
+      if (out.scoreNote) out.scoreNote.textContent = title
+        ? (t.score >= 75 ? 'strong packaging' : t.score >= 55 ? 'solid — a couple of fixes' : 'needs work before you post')
+        : 'title could not be read — earnings range only';
+      if (out.card) out.card.classList.remove('result-card--good', 'result-card--warn', 'result-card--mid');
+
+      const isShort = /\/shorts\//.test(raw) || /#shorts/i.test(title);
+      const [rLo, rHi] = isShort ? ytShortsRpm(niche, region) : ytLongRpm(niche, region);
+      const earnLo = rLo * 100;
+      const earnHi = rHi * 100;
+      if (out.earn) out.earn.textContent = moneyRange(earnLo, earnHi);
+      if (out.earnSub) out.earnSub.textContent = 'at 100,000 views · ' + (isShort ? 'Shorts' : 'long-form') + ' · 2026 rates';
+      if (out.rpm) out.rpm.textContent = rateRange(rLo, rHi);
+
+      if (out.points) {
+        out.points.textContent = '';
+        t.notes.forEach((n) => {
+          const li = document.createElement('li');
+          li.textContent = n;
+          out.points.appendChild(li);
+        });
+      }
+
+      const kw = keywordsOf(title);
+      const ideas = [
+        'I tested ' + kw + ' for 30 days — here is what happened',
+        kw + ': the honest 2026 guide',
+        '3 ' + kw + ' mistakes costing you views',
+        'How much ' + kw + ' actually pays in 2026'
+      ];
+      if (out.ideas) {
+        out.ideas.textContent = '';
+        ideas.forEach((idea) => {
+          const li = document.createElement('li');
+          li.textContent = idea;
+          out.ideas.appendChild(li);
+        });
+      }
+
+      if (out.prompt) {
+        out.prompt.value =
+          'You are a YouTube growth editor. Analyse this video and give specific, practical notes.\n\n' +
+          'Video: ' + link + '\n' +
+          'Title: ' + (title || '(could not read)') + '\n' +
+          'Channel: ' + (channel || '(unknown)') + '\n' +
+          'Niche: ' + niche + ' · Main audience region: ' + region + '\n' +
+          'Estimated RPM range: ' + rateRange(rLo, rHi) + ' · at 100,000 views: ' + moneyRange(earnLo, earnHi) + '\n\n' +
+          '1. Was this title as good as it could be? Give 3 rewrites that keep the promise and add a specific number or result.\n' +
+          '2. What should the thumbnail show to earn the click this title did not get? Describe it in one sentence.\n' +
+          '3. What should the first 30 seconds do, in order, to keep people watching?\n' +
+          '4. Name the one thing in the video description that is most likely to be missing.\n' +
+          '5. What follow-up video should be made next, and what title should it have?\n';
+      }
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); analyze(); });
+  };
+
+  /* ---------------------------------------------------------
+     AdSense — paste two values here and every ad slot goes live.
+     ADSENSE_CLIENT: your publisher ID, like 'ca-pub-1234567890123456'
+     ADSENSE_SLOT:   a display ad unit ID from AdSense, like '1234567890'
+     Leave empty and the slots stay as plain placeholders.
+     Also update ads.txt at the repo root with the same pub- id.
+     --------------------------------------------------------- */
+  const ADSENSE_CLIENT = '';
+  const ADSENSE_SLOT = '';
+
+  const initAds = () => {
+    const slots = $$('.ad-slot');
+    if (!slots.length) return;
+    if (!/^ca-pub-\d{10,20}$/.test(ADSENSE_CLIENT) || !/^\d{6,20}$/.test(ADSENSE_SLOT)) return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
+    slots.forEach((slot) => {
+      slot.textContent = '';
+      const ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.dataset.adClient = ADSENSE_CLIENT;
+      ins.dataset.adSlot = ADSENSE_SLOT;
+      ins.dataset.adFormat = 'auto';
+      ins.dataset.fullWidthResponsive = 'true';
+      slot.appendChild(ins);
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    });
+  };
+
+  /* ---------------- run ---------------- */
+  const page = document.body.dataset.page || '';
+  if (page === 'earnings') initEarnings();
+  if (page === 'sponsorship') initSponsorship();
+  if (page === 'engagement') initEngagement();
+  if (page === 'ai') { initAi(); initAiNews(); }
+  if (page === 'news') initNews();
+  if (page === 'home') initHomeNews();
+  initCopy();
+  initSiteLinks();
+  initAds();
+  initChannel();
+})();
