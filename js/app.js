@@ -684,7 +684,7 @@
     });
   };
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides|academy|world-university)\//.test(location.pathname);
+    const inSub = /\/(tools|guides|academy|world-university|reports)\//.test(location.pathname);
     $$('#site-nav').forEach((nav) => {
       if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
         const a = document.createElement('a');
@@ -716,7 +716,7 @@
       }
     });
     $$('.footer-col[aria-label="Site"]').forEach((col) => {
-      const prefix = inSub ? '../' : '';
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : (inSub ? '../' : '');
       const terms = col.querySelector('a[href$="terms.html"]');
       const add = (href, label) => {
         if (col.querySelector('a[href$="' + href + '"]')) return;
@@ -731,7 +731,7 @@
       add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
-      const prefix = inSub ? '../' : '';
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : (inSub ? '../' : '');
       const addTop = (href, label) => {
         if (col.querySelector('a[href$="' + href + '"]')) return;
         const a = document.createElement('a');
@@ -1150,7 +1150,17 @@
     });
 
     const applyLang = (lang, remember) => {
-      if (remember) { try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ } }
+      if (remember) {
+        try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
+        try {
+          const p = new URLSearchParams(location.search);
+          if (p.has('lang')) {
+            p.delete('lang');
+            const q = p.toString();
+            history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+          }
+        } catch (e) { /* ignore */ }
+      }
       document.documentElement.lang = lang;
       setCookie(lang);
       if (lang === 'en') { location.reload(); return; }
@@ -1183,12 +1193,10 @@
       return byBase ? byBase[0] : '';
     };
     const detectLang = () => {
+      /* only the browser's first language counts — a second one is not a preference */
       const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-      for (let i = 0; i < list.length; i += 1) {
-        const hit = normalize(list[i]);
-        if (hit && hit !== 'en') return hit;
-      }
-      return '';
+      const hit = normalize(list[0]);
+      return hit && hit !== 'en' ? hit : '';
     };
     let query = '';
     try { query = normalize(new URLSearchParams(location.search).get('lang') || ''); } catch (e) { query = ''; }
