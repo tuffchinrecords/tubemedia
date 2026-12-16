@@ -123,7 +123,7 @@
       <div class="section-head" style="margin-bottom:1.2rem">
         <span class="kicker">Heat map · Live</span>
         <h2>Stocks <span class="hl-lime">today</span></h2>
-        <p>Every tile is a company, grouped by sector, sized by market cap and coloured by today's move: green for a gain, pink for a fall. Tap or hover a tile for its price, change and market cap.</p>
+        <p>Every tile is a company, grouped by sector, sized by market cap and coloured by today's move: green for a gain, pink for a fall. Hover or tap a tile for its price, change and market cap — click it (or double-tap on a phone) to load that stock's chart above.</p>
       </div>
       <div class="card">
         <div class="mk-stage mk-stage--heat" id="mh-stage">
@@ -145,7 +145,7 @@
           <canvas id="mp-canvas" tabindex="0" aria-label="Horizontal bar chart of each sector's market-cap weighted one-day performance, from the biggest gain to the biggest fall."></canvas>
         </div>
         <p class="mk-status" id="mp-status" aria-live="polite">Loading sector performance…</p>
-        <p class="form-note">Each sector's move is the market-cap weighted average of its companies' one-day changes, the same way an index moves with its biggest members. Bars run right from 0% for a gain and left for a fall; the biggest mover sets the scale.</p>
+        <p class="form-note">Each sector's move is the market-cap weighted average of its companies' one-day changes, the same way an index moves with its biggest members. Bars run right from 0% for a gain and left for a fall; the biggest mover sets the scale. Hover or tap a bar to highlight that sector's tiles in the heat map.</p>
       </div>
     </div>
   </section>
@@ -167,8 +167,8 @@
           <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: green above the previous candle's close, pink below. The dashed line is the previous session's close, the bars at the bottom are volume, and the tag on the right is the last price.</li>
           <li><strong>Ranges</strong> — “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles, “1 month” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
           <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a crosshair and the open, high, low, close and volume of that candle.</li>
-          <li><strong>Stock heat map</strong> — every tile is a company, grouped by sector, sized by market cap and coloured by today's move: greener for a gain, pinker for a fall, brighter for a bigger move (3% or more is full strength). Tap a tile for its symbol, name, price, change and market cap. The universe is the most active and large-cap US stocks Yahoo Finance screens ($5 billion and up) — a live sample of the market, not all 500 S&amp;P members.</li>
-          <li><strong>1 day performance by sector</strong> — a horizontal bar chart of each sector's market-cap weighted one-day move, sorted from the biggest gain to the biggest fall, with the scale on the 0% line. It is the same idea as an index moving with its biggest members.</li>
+          <li><strong>Stock heat map</strong> — every tile is a company, grouped by sector, sized by market cap and coloured by today's move: greener for a gain, pinker for a fall, brighter for a bigger move (3% or more is full strength). Hover or tap a tile for its symbol, name, price, change and market cap; click it (or double-tap) to load that stock's chart above, whatever its ticker. The universe is the most active, large-cap and big-mover US stocks Yahoo Finance screens ($5 billion and up) — a live sample of the market, not all 500 S&amp;P members.</li>
+          <li><strong>1 day performance by sector</strong> — a horizontal bar chart of each sector's market-cap weighted one-day move, sorted from the biggest gain to the biggest fall, with the scale on the 0% line. It is the same idea as an index moving with its biggest members. Hover or tap a bar to highlight that sector's tiles in the heat map.</li>
         </ul>
 
         <h2>What it will not do</h2>
@@ -191,7 +191,7 @@
           </details>
           <details>
             <summary>What does the stock heat map show?</summary>
-            <p>Each tile is one company, grouped by its sector and sized by market cap, so the biggest companies take the biggest blocks. The colour is today's percentage move: green for a gain, pink for a fall, and brighter for a bigger move. Tap or hover a tile for the symbol, company name, price, change and market cap. The companies are the most active and large-cap US-listed stocks Yahoo Finance screens ($5 billion and up) — a live sample of the market, not the full S&amp;P 500 list. The bar chart under it is each sector's market-cap weighted one-day performance.</p>
+            <p>Each tile is one company, grouped by its sector and sized by market cap, so the biggest companies take the biggest blocks. The colour is today's percentage move: green for a gain, pink for a fall, and brighter for a bigger move. Hover or tap a tile for the symbol, company name, price, change and market cap; click it (or double-tap on a phone) to load that stock's chart above. The companies are the most active, large-cap and big-mover US-listed stocks Yahoo Finance screens ($5 billion and up) — a live sample of the market, not the full S&amp;P 500 list. The bar chart under it is each sector's market-cap weighted one-day performance; hover or tap a bar to highlight that sector's tiles.</p>
           </details>
           <details>
             <summary>Which tickers are on the watchlist?</summary>

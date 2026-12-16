@@ -31,12 +31,22 @@
   const stamp = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const tone = (n) => (Number(n) > 0 ? 'mk-up' : Number(n) < 0 ? 'mk-down' : '');
 
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   const getMarket = async (qs) => {
-    const res = await fetch('/api/market' + (qs ? '?' + qs : ''), { cache: 'no-store', headers: { accept: 'application/json' } });
-    let data = null;
-    try { data = await res.json(); } catch (e) { data = null; }
-    if (!res.ok) throw new Error(data && data.error ? data.error : 'The market feed did not answer right now.');
-    return data;
+    let last = null;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (attempt) await pause(attempt * 1200);
+      try {
+        const res = await fetch('/api/market' + (qs ? '?' + qs : ''), { cache: 'no-store', headers: { accept: 'application/json' } });
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (res.ok && data) return data;
+        last = data && data.error ? new Error(data.error) : new Error('The market feed did not answer right now.');
+      } catch (e) {
+        last = new Error('The market feed did not answer right now.');
+      }
+    }
+    throw last || new Error('The market feed did not answer right now.');
   };
 
   /* ---------------- home page widget ---------------- */
@@ -130,6 +140,7 @@
     let updated = 0;
     let busy = false;
     let timer = 0;
+    let retryTimer = 0;
     let hover = null;
     let W = 0, H = 0;
     const cache = new Map();
@@ -423,6 +434,11 @@
       }
     };
 
+    const retrySoon = () => {
+      if (retryTimer || document.hidden) return;
+      retryTimer = window.setTimeout(() => { retryTimer = 0; refreshAll(); }, 8000);
+    };
+
     const loadList = async () => {
       try {
         const data = await getMarket('');
@@ -437,6 +453,7 @@
         return true;
       } catch (e) {
         if (!items.length) setStatus(e && e.message ? e.message : 'The market feed did not answer right now.');
+        retrySoon();
         return false;
       }
     };
@@ -474,13 +491,13 @@
       try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (e) { /* ignore */ }
     };
 
-    const pick = (symbol) => {
+    const pick = (symbol, pre) => {
       if (!symbol) return;
       sel = symbol;
       hover = null;
       renderList();
       renderFacts();
-      setHead(detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel));
+      setHead(pre || (detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel)));
       detail = null;
       draw();
       shareUrl();
@@ -495,7 +512,9 @@
       if (ok) {
         await loadDetail(true);
         const t = updated || Date.now();
-        setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds');
+        setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds' + (sel && !items.some((x) => x.symbol === sel) ? ' · chart: ' + sel : ''));
+        window.clearTimeout(retryTimer);
+        retryTimer = 0;
       } else if (items.length) {
         setStatus('Showing the last prices · the feed did not answer just now');
       }
@@ -529,6 +548,14 @@
         else if (row && row.dataset.sym) track('market');
       });
     }
+
+    /* a tile on the heat map was picked: load that stock's chart */
+    document.addEventListener('tm-market-pick', (e) => {
+      const d = e && e.detail;
+      if (!d || !d.symbol) return;
+      pick(d.symbol, d);
+      if (stage && stage.scrollIntoView) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     RANGE_BTNS.forEach((b) => {
       b.addEventListener('click', () => {
@@ -649,8 +676,13 @@
     let failed = false;
     let tiles = [];
     let hover = -1;
+    let hotSector = '';
+    let secBoxes = [];
+    let bars = [];
+    let tapIdx = -1, tapAt = 0;
     let HW = 0, HH = 0, BW = 0, BH = 0;
     let timer = 0, busy = false;
+    let retryTimer = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -673,6 +705,7 @@
       hctx.fillStyle = '#0a0d14';
       hctx.fillRect(0, 0, HW, HH);
       tiles = [];
+      secBoxes = [];
       const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       if (!data || !Array.isArray(data.stocks) || !data.stocks.length) {
         hctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
@@ -691,31 +724,32 @@
       });
       const sectors = Array.from(secMap.values()).sort((a, b) => b.v - a.v);
       const boxes = squarify(sectors, 0, 0, HW, HH);
-      const head = 15;
+      const head = 13;
       boxes.forEach((b) => {
         const g = b.it;
         const pct = g.v ? g.wsum / g.v : 0;
-        const sh = Math.min(head, b.h * 0.3);
+        const sh = Math.min(head, Math.max(0, b.h * 0.3));
+        if (b.w > 2 && b.h > 2) secBoxes.push({ x: b.x, y: b.y, w: b.w, h: b.h, name: g.n });
         hctx.fillStyle = 'rgba(8,12,20,.92)';
         hctx.fillRect(b.x, b.y, b.w, sh);
         hctx.font = '700 9px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
         hctx.textAlign = 'left';
         hctx.fillStyle = 'rgba(240,244,255,.85)';
-        hctx.fillText(g.n.toUpperCase(), b.x + 4, b.y + sh - 3.5, Math.max(0, b.w - (b.w > 96 ? 46 : 8)));
+        hctx.fillText(g.n.toUpperCase(), b.x + 4, b.y + sh - 3, Math.max(0, b.w - (b.w > 96 ? 46 : 8)));
         if (b.w > 96) {
           hctx.textAlign = 'right';
           hctx.fillStyle = pct > 0 ? '#c8ff2e' : pct < 0 ? '#ff2e88' : 'rgba(220,230,245,.7)';
-          hctx.fillText((pct > 0 ? '+' : '') + pct.toFixed(2) + '%', b.x + b.w - 4, b.y + sh - 3.5);
+          hctx.fillText((pct > 0 ? '+' : '') + pct.toFixed(2) + '%', b.x + b.w - 4, b.y + sh - 3);
         }
         const leaves = squarify(g.list, b.x, b.y + sh, b.w, Math.max(0, b.h - sh));
         leaves.forEach((t) => {
           const st = t.it.st;
-          const x = t.x + 0.5, y = t.y + 0.5, w = Math.max(0, t.w - 1), h = Math.max(0, t.h - 1);
-          if (w < 1 || h < 1) return;
+          const x = t.x + 0.4, y = t.y + 0.4, w = Math.max(0, t.w - 0.8), h = Math.max(0, t.h - 0.8);
+          if (w < 0.8 || h < 0.8) return;
           const col = heatColor(st.c);
           hctx.fillStyle = col.fill;
           hctx.fillRect(x, y, w, h);
-          tiles.push({ x: x, y: y, w: w, h: h, st: st });
+          tiles.push({ x: x, y: y, w: w, h: h, st: st, sec: st.sec });
           if (w < 22 || h < 11) return;
           const fs = clamp(Math.round(Math.min(w / 3.2, h / 2.2)), 8, 15);
           hctx.textAlign = 'center';
@@ -732,6 +766,20 @@
           }
         });
       });
+      if (hotSector) {
+        tiles.forEach((t) => {
+          if (t.sec !== hotSector) {
+            hctx.fillStyle = 'rgba(6,8,14,.66)';
+            hctx.fillRect(t.x, t.y, t.w, t.h);
+          }
+        });
+        const box = secBoxes.find((s) => s.name === hotSector);
+        if (box) {
+          hctx.strokeStyle = '#c8ff2e';
+          hctx.lineWidth = 2;
+          hctx.strokeRect(box.x + 1, box.y + 1, box.w - 2, box.h - 2);
+        }
+      }
       if (hover >= 0 && hover < tiles.length) {
         const t = tiles[hover];
         const st = t.st;
@@ -767,6 +815,7 @@
       bctx.clearRect(0, 0, BW, BH);
       bctx.fillStyle = '#070b12';
       bctx.fillRect(0, 0, BW, BH);
+      bars = [];
       const list = data && Array.isArray(data.sectors) ? data.sectors : [];
       const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       if (!list.length) {
@@ -815,6 +864,11 @@
       list.forEach((s, i) => {
         const y = top + i * rh;
         const cy = y + rh / 2;
+        bars.push({ name: s.name, y: y, h: rh });
+        if (hotSector === s.name) {
+          bctx.fillStyle = 'rgba(200,255,46,.1)';
+          bctx.fillRect(0, y, BW, rh);
+        }
         bctx.font = '600 ' + fsz + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
         bctx.textAlign = 'right';
         bctx.fillStyle = 'rgba(240,244,255,.88)';
@@ -845,12 +899,12 @@
       if (busy) return;
       busy = true;
       try {
-        const res = await fetch('/api/market?heat=1', { cache: 'no-store', headers: { accept: 'application/json' } });
-        let d = null;
-        try { d = await res.json(); } catch (e) { d = null; }
-        if (!res.ok || !d || !Array.isArray(d.stocks)) throw new Error(d && d.error ? d.error : 'The heat map did not answer right now.');
+        const d = await getMarket('heat=1');
+        if (!d || !Array.isArray(d.stocks)) throw new Error(d && d.error ? d.error : 'The heat map did not answer right now.');
         data = d;
         failed = false;
+        window.clearTimeout(retryTimer);
+        retryTimer = 0;
         if (bs) {
           bs.style.height = Math.max(210, data.sectors.length * 30 + 44) + 'px';
           resize();
@@ -859,14 +913,17 @@
         drawHeat();
         drawBars();
         if (hstatus) hstatus.textContent = 'Live · Yahoo Finance · ' + data.count + ' companies · updated ' + stamp(d.updated || Date.now()) + ' · every 60 seconds';
-        if (bstatus) bstatus.textContent = 'Market-cap weighted move by sector · ' + data.sectors.length + ' sectors · tap a tile above for one stock';
-        if (note) note.textContent = 'Universe: the most active and large-cap US-listed companies Yahoo Finance screens (worth $5 billion or more) — ' + data.count + ' of them today, a live sample of the market, not the full S&P 500 list. Sizes are market cap; colours are today’s % change.';
+        if (bstatus) bstatus.textContent = 'Market-cap weighted move by sector · ' + data.sectors.length + ' sectors · hover or tap a bar to highlight it above';
+        if (note) note.textContent = 'Universe: the most active, large-cap and big movers among US-listed companies that Yahoo Finance screens (worth $5 billion or more) — ' + data.count + ' of them today, a live sample of the market, not the full S&P 500 list. Sizes are market cap; colours are today’s % change. Click (or double-tap) a tile to load its chart above.';
       } catch (e) {
         failed = true;
         if (hstatus) hstatus.textContent = e && e.message ? e.message : 'The heat map did not answer right now.';
         if (bstatus) bstatus.textContent = 'Sector performance will come back when the feed answers.';
         drawHeat();
         drawBars();
+        if (!retryTimer && !document.hidden) {
+          retryTimer = window.setTimeout(() => { retryTimer = 0; load(); }, 8000);
+        }
       }
       busy = false;
     };
@@ -886,6 +943,14 @@
       }
       return -1;
     };
+    const pickSymbol = (st) => {
+      if (!st) return;
+      const ch = Math.round(st.p * st.c) / 100;
+      document.dispatchEvent(new CustomEvent('tm-market-pick', { detail: {
+        symbol: st.s, name: st.n, label: st.n + ' · ' + st.sec, exchange: st.sec, currency: 'USD',
+        price: st.p, change: ch, changePct: st.c, prev: Math.round((st.p - ch) * 100) / 100
+      } }));
+    };
     hc.addEventListener('pointermove', (e) => {
       const i = tileAt(e);
       if (i !== hover) { hover = i; drawHeat(); }
@@ -894,10 +959,45 @@
       const i = tileAt(e);
       hover = i;
       drawHeat();
+      if (i < 0) return;
+      const now = Date.now();
+      if (e.pointerType !== 'touch' || (tapIdx === i && now - tapAt < 900)) {
+        tapIdx = -1;
+        pickSymbol(tiles[i].st);
+      } else {
+        tapIdx = i;
+        tapAt = now;
+      }
     });
     hc.addEventListener('pointerleave', () => {
       if (hover !== -1) { hover = -1; drawHeat(); }
     });
+
+    const barAt = (e) => {
+      if (!bc) return '';
+      const rect = bc.getBoundingClientRect();
+      const y = e.clientY - rect.top;
+      for (let i = 0; i < bars.length; i += 1) {
+        if (y >= bars[i].y && y < bars[i].y + bars[i].h) return bars[i].name;
+      }
+      return '';
+    };
+    if (bc) {
+      bc.addEventListener('pointermove', (e) => {
+        const s = barAt(e);
+        if (s !== hotSector) { hotSector = s; drawHeat(); drawBars(); }
+      });
+      bc.addEventListener('pointerdown', (e) => {
+        const s = barAt(e);
+        hotSector = hotSector === s ? '' : s;
+        drawHeat();
+        drawBars();
+      });
+      bc.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch') return;
+        if (hotSector) { hotSector = ''; drawHeat(); drawBars(); }
+      });
+    }
 
     window.addEventListener('resize', () => { resize(); drawHeat(); drawBars(); });
     document.addEventListener('visibilitychange', () => {

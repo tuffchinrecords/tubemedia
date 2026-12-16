@@ -642,7 +642,7 @@ const MARKET_ROWS = [
 ];
 const MARKET_RANGES = { '1d': '5m', '5d': '30m', '1mo': '1d' };
 const MARKET_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
-const HEAT_SCREENERS = ['most_actives', 'undervalued_large_caps'];
+const HEAT_SCREENERS = [['most_actives', 100], ['undervalued_large_caps', 100], ['day_gainers', 40], ['day_losers', 40]];
 const HEAT_MIN_CAP = 5000000000;
 
 function sendMarket(res, body, status) {
@@ -655,7 +655,7 @@ function sendMarket(res, body, status) {
 }
 
 async function marketChart(symbol, range, withPoints) {
-  const row = MARKET_ROWS.find((s) => s[0] === symbol) || [symbol, symbol, 'creator'];
+  const known = MARKET_ROWS.find((s) => s[0] === symbol);
   const interval = MARKET_RANGES[range] || MARKET_RANGES['1d'];
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 8000);
@@ -674,6 +674,7 @@ async function marketChart(symbol, range, withPoints) {
   const result = data && data.chart && Array.isArray(data.chart.result) ? data.chart.result[0] : null;
   if (!result || !result.meta) return null;
   const meta = result.meta;
+  const row = known || [symbol, String(meta.shortName || meta.longName || symbol), 'stock'];
   const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
   const ts = Array.isArray(result.timestamp) ? result.timestamp : [];
   const close = Array.isArray(quote.close) ? quote.close : [];
@@ -753,8 +754,8 @@ async function marketScreener(id, count) {
 }
 
 async function marketHeat() {
-  const pages = await Promise.all(HEAT_SCREENERS.map(async (id) => {
-    try { return await marketScreener(id, 100); } catch (e) { return null; }
+  const pages = await Promise.all(HEAT_SCREENERS.map(async (pair) => {
+    try { return await marketScreener(pair[0], pair[1]); } catch (e) { return null; }
   }));
   const rows = [];
   pages.forEach((p) => { if (p) p.forEach((r) => rows.push(r)); });
@@ -806,8 +807,9 @@ async function marketRoute(req, res, url) {
     return;
   }
   if (wanted) {
-    if (!MARKET_ROWS.some((s) => s[0] === wanted)) {
-      sendMarket(res, { error: 'Unknown symbol. Try GOOGL, META, SNAP, PINS, RDDT, RUM, NFLX, SPOT, ^GSPC, ^IXIC or ^DJI.' }, 400);
+    const okSym = MARKET_ROWS.some((s) => s[0] === wanted) || /^\^?[A-Z][A-Z0-9.\-]{0,7}$/.test(wanted);
+    if (!okSym) {
+      sendMarket(res, { error: 'That is not a ticker. Try GOOGL, META, SNAP, PINS, RDDT, RUM, NFLX, SPOT, ^GSPC, ^IXIC, ^DJI — or any US ticker like AAPL.' }, 400);
       return;
     }
     try {
@@ -819,12 +821,36 @@ async function marketRoute(req, res, url) {
     }
     return;
   }
-  const results = await Promise.all(MARKET_ROWS.map(async (row) => {
-    try { return await marketChart(row[0], '1d', false); } catch (e) { return null; }
-  }));
-  const items = results.filter(Boolean);
-  if (!items.length) { sendMarket(res, { error: 'The market feed did not answer just now. Try again in a minute.' }, 502); return; }
-  sendMarket(res, { updated: Date.now(), source: 'Yahoo Finance', range: '1d', items: items });
+  const items = [];
+  for (let i = 0; i < MARKET_ROWS.length; i += 4) {
+    const part = await Promise.all(MARKET_ROWS.slice(i, i + 4).map(async (row) => {
+      try { return await marketChart(row[0], '1d', false); } catch (e) { return null; }
+    }));
+    part.forEach((it) => { if (it) items.push(it); });
+  }
+  if (items.length) {
+    sendMarket(res, { updated: Date.now(), source: 'Yahoo Finance', range: '1d', partial: items.length < MARKET_ROWS.length, items: items });
+    return;
+  }
+  try {
+    const rows = (await marketScreener('most_actives', 100)).concat(await marketScreener('undervalued_large_caps', 100));
+    const by = new Map();
+    rows.forEach((r) => { if (r.symbol && !by.has(r.symbol)) by.set(r.symbol, r); });
+    MARKET_ROWS.forEach((row) => {
+      const r = by.get(row[0]);
+      if (!r || !Number.isFinite(r.price) || !Number.isFinite(r.pct)) return;
+      items.push({
+        symbol: row[0], name: row[1], group: row[2], label: r.name || row[1], currency: 'USD', exchange: '',
+        price: Math.round(r.price * 100) / 100, prev: null, change: 0, changePct: Math.round(r.pct * 100) / 100,
+        time: Date.now(), dayHigh: null, dayLow: null, w52High: null, w52Low: null, volume: null, points: []
+      });
+    });
+    if (items.length) {
+      sendMarket(res, { updated: Date.now(), source: 'Yahoo Finance', range: '1d', partial: true, fallback: true, items: items });
+      return;
+    }
+  } catch (e) { /* fall through */ }
+  sendMarket(res, { error: 'The market feed did not answer just now. Try again in a minute.' }, 502);
 }
 
 /* ------------------------- static files ------------------------- */
