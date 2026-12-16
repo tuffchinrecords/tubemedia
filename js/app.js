@@ -1123,8 +1123,18 @@
 
     const setCookie = (lang) => {
       const v = lang === 'en' ? '' : '/en/' + lang;
+      const host = location.hostname;
+      const bits = host.split('.');
+      const domains = [host];
+      if (bits.length > 2) domains.push('.' + bits.slice(-2).join('.'));
       document.cookie = 'googtrans=' + v + '; path=/';
-      document.cookie = 'googtrans=' + v + '; domain=' + location.hostname + '; path=/';
+      domains.forEach((d) => {
+        document.cookie = 'googtrans=' + v + '; domain=' + d + '; path=/';
+        /* switching back to English: also expire any Google Translate cookie left on these domains */
+        if (lang === 'en') {
+          document.cookie = 'googtrans=; domain=' + d + '; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0';
+        }
+      });
     };
 
     const loadWidget = () => new Promise((resolve) => {
@@ -1202,24 +1212,73 @@
     try { query = normalize(new URLSearchParams(location.search).get('lang') || ''); } catch (e) { query = ''; }
     const target = query || saved || detectLang() || 'en';
 
-    const sel = document.createElement('select');
-    sel.className = 'lang-select';
-    sel.setAttribute('aria-label', 'Language');
+    /* a visible Translate button in the header, with the languages in a menu */
+    const wrap = document.createElement('div');
+    wrap.className = 'lang';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lang-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'lang-menu');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.8 4 6 4 9s-1.4 6.2-4 9c-2.6-2.8-4-6-4-9s1.4-6.2 4-9z"/></svg><span>Translate</span>';
+    const menu = document.createElement('div');
+    menu.className = 'lang-menu';
+    menu.id = 'lang-menu';
+    menu.hidden = true;
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'Translate this page');
+    const mark = (code) => {
+      Array.from(menu.querySelectorAll('[data-lang]')).forEach((b) => {
+        b.setAttribute('aria-checked', String(b.getAttribute('data-lang') === code));
+      });
+    };
     LANGS.forEach(([code, label]) => {
-      const o = document.createElement('option');
-      o.value = code;
-      o.textContent = label;
-      if (code === target) o.selected = true;
-      sel.appendChild(o);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lang-opt notranslate';
+      b.setAttribute('translate', 'no');
+      b.setAttribute('role', 'menuitemradio');
+      b.setAttribute('data-lang', code);
+      b.setAttribute('aria-checked', String(code === target));
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        mark(code);
+        applyLang(code, true);
+      });
+      menu.appendChild(b);
     });
-    sel.addEventListener('change', () => applyLang(sel.value, true));
+    btn.addEventListener('click', () => {
+      const showing = menu.hidden;
+      menu.hidden = !showing;
+      btn.setAttribute('aria-expanded', String(showing));
+      if (showing) {
+        const cur = menu.querySelector('[aria-checked="true"]') || menu.querySelector('[data-lang]');
+        if (cur) cur.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.hidden) return;
+      if (wrap.contains(e.target)) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
 
     const header = $('.header-inner');
-    if (header) header.insertBefore(sel, header.querySelector('.nav-toggle'));
+    if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
 
     /* auto: show the page in the visitor's own language on their first visit */
     if (target && target !== 'en') {
-      if (sel.value !== target) sel.value = target;
       applyLang(target, !!query);
     } else if (query === 'en' || saved === 'en') {
       try { localStorage.setItem(KEY, 'en'); } catch (e) { /* ignore */ }
