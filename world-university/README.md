@@ -4,10 +4,10 @@ World University is part of Tube Media: a free, Africa-first 101 library for Afr
 
 ## Available now
 
-- 14 full 101 PDFs in the catalogue.
+- 19 full 101 PDFs in the catalogue — every subject is ready.
 - 3 **University Editions** — African History, Mathematics and Biology.
-- 11 short 101 guides.
-- 5 subjects still in preparation: Health and Medicine, Agriculture and Food Systems, Arts and Music, Literature and Oral Traditions, and Education and Learning.
+- 16 short 101 guides, including the two money-skills courses (Financial Literacy, Business and Entrepreneurship).
+- The last five added: Health and Medicine, Agriculture and Food Systems, Arts and Music, Literature and Oral Traditions, and Education and Learning.
 
 ### University Editions
 
