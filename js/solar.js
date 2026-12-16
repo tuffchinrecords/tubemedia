@@ -150,9 +150,9 @@
     const F_PHYS = $('#ss-phys');
     const ANNOUNCE = $('#ss-announce');
 
-    const view = { yaw: -0.7, pitch: 1.0, dist: 420, sel: 'earth', target: { x: 0, y: 0, z: 0 } };
+    const view = { yaw: -0.7, pitch: 1.0, dist: 300, sel: 'earth', target: { x: 0, y: 0, z: 0 } };
     let W = 0, H = 0, focal = 400;
-    let speed = SPEED_IN ? clamp(Number(SPEED_IN.value) || 0, -60, 60) : 4;
+    let speed = SPEED_IN ? clamp(Number(SPEED_IN.value) || 0, -20, 20) : 0.25;
     let orbitsOn = !ORBITS_IN || ORBITS_IN.checked;
     let moonsOn = !MOONS_IN || MOONS_IN.checked;
     let labelsOn = !LABELS_IN || LABELS_IN.checked;
@@ -209,19 +209,47 @@
       if (b.key === 'jupiter') {
         /* the Great Red Spot: 22° south, drifting round with the planet */
         list.push({ lat: rad(-22), lon: 1.1, r: 0.3, a: 0, c: 'rgba(196,86,52,.6)' });
-      } else if (b.kind === 'rocky') {
+      } else if (b.kind === 'rocky' && b.key !== 'earth') {
         for (let i = 0; i < 9; i += 1) {
           list.push({
             lat: (rnd() - 0.5) * 2.2,
             lon: rnd() * Math.PI * 2,
             r: 0.12 + rnd() * 0.3,
             a: rnd() * Math.PI,
-            c: b.key === 'earth' ? (rnd() > 0.35 ? 'rgba(70,140,70,.75)' : 'rgba(160,140,90,.7)') : 'rgba(0,0,0,.18)'
+            c: 'rgba(0,0,0,.18)'
           });
         }
       }
       spots[b.key] = list;
     });
+
+    /* Earth's continents: soft blobs at real latitudes and longitudes so the
+       land turns with the planet — Africa, the Americas, Europe, Asia, Australia.
+       rx and ry are half-widths in degrees. */
+    const LAND = [
+      { lon: 12, lat: 26, rx: 18, ry: 8, c: 'sand' }, { lon: -4, lat: 10, rx: 12, ry: 8 },
+      { lon: 20, lat: 0, rx: 12, ry: 11 }, { lon: 38, lat: -2, rx: 7, ry: 12 }, { lon: 24, lat: -25, rx: 9, ry: 8 },
+      { lon: 47, lat: -20, rx: 2.5, ry: 5 },
+      { lon: 8, lat: 49, rx: 12, ry: 6 }, { lon: 16, lat: 63, rx: 5, ry: 6 }, { lon: -4, lat: 40, rx: 4, ry: 3.5 },
+      { lon: 14, lat: 42, rx: 4, ry: 3 }, { lon: -2, lat: 54, rx: 2, ry: 3 }, { lon: 30, lat: 52, rx: 12, ry: 7 },
+      { lon: 50, lat: 40, rx: 12, ry: 8 }, { lon: 45, lat: 27, rx: 9, ry: 8 }, { lon: 78, lat: 21, rx: 7, ry: 9 },
+      { lon: 75, lat: 48, rx: 18, ry: 8 }, { lon: 100, lat: 62, rx: 30, ry: 9 }, { lon: 105, lat: 32, rx: 14, ry: 10 },
+      { lon: 104, lat: 14, rx: 7, ry: 8 }, { lon: 138, lat: 36, rx: 2, ry: 5 }, { lon: 118, lat: -2, rx: 12, ry: 3 },
+      { lon: -105, lat: 58, rx: 22, ry: 8 }, { lon: -98, lat: 40, rx: 18, ry: 9 }, { lon: -150, lat: 63, rx: 8, ry: 5 },
+      { lon: -102, lat: 22, rx: 6, ry: 5 }, { lon: -42, lat: 72, rx: 7, ry: 5 }, { lon: -86, lat: 14, rx: 5, ry: 3 },
+      { lon: -81, lat: 27, rx: 2, ry: 4 },
+      { lon: -65, lat: 2, rx: 11, ry: 8 }, { lon: -48, lat: -14, rx: 13, ry: 10 }, { lon: -70, lat: -28, rx: 4, ry: 14 },
+      { lon: -64, lat: -36, rx: 6, ry: 6 },
+      { lon: 133, lat: -25, rx: 14, ry: 7, c: 'sand' }, { lon: 147, lat: -25, rx: 4, ry: 6 }, { lon: 173, lat: -42, rx: 2, ry: 4 },
+      { lon: 142, lat: -5, rx: 4, ry: 2.5 }
+    ];
+    /* band palettes for the gas and ice giants, north to south */
+    const BAND_COLORS = {
+      jupiter: ['rgba(255,240,214,.22)', 'rgba(122,74,42,.28)', 'rgba(250,214,168,.18)', 'rgba(150,90,54,.22)', 'rgba(255,232,196,.16)', 'rgba(96,60,36,.24)'],
+      saturn: ['rgba(255,248,214,.18)', 'rgba(206,172,110,.16)', 'rgba(250,230,180,.14)', 'rgba(170,140,86,.14)'],
+      uranus: ['rgba(220,255,255,.12)', 'rgba(70,160,180,.14)', 'rgba(200,245,250,.10)'],
+      neptune: ['rgba(190,215,255,.12)', 'rgba(40,74,170,.16)', 'rgba(160,190,240,.10)']
+    };
 
     /* ---------- maths ---------- */
     const kepler = (M, e) => {
@@ -487,12 +515,12 @@
       const planet = PLANETS.find((p) => p.key === parts[0]);
       if (trueScale) {
         view.dist = clamp(bodyUnits(view.sel) * 16, minDist(), maxDist());
-      } else if (parts.length > 1) view.dist = 140;
+      } else if (parts.length > 1) view.dist = 120;
       else if (planet) {
         const a = planet.el.a;
-        view.dist = clamp(scaleFor(a) * a * 3 + 150, 260, 2200);
+        view.dist = clamp(scaleFor(a) * a * 2 + 90, 180, 2200);
       } else {
-        view.dist = 560;
+        view.dist = 520;
       }
       renderFacts(true);
       buildChips();
@@ -563,13 +591,33 @@
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.clip();
         if (bands) {
-          for (let k = -4; k <= 4; k += 1) {
-            const yy = y + k * r * 0.21;
-            ctx.fillStyle = k % 2 === 0 ? 'rgba(255,255,255,.07)' : 'rgba(66,38,12,.13)';
+          const pal = BAND_COLORS[key] || BAND_COLORS.saturn;
+          for (let k = -6; k <= 6; k += 1) {
+            const yy = y + k * r * 0.16;
+            ctx.fillStyle = pal[(k + 6) % pal.length];
             ctx.beginPath();
-            ctx.ellipse(x, yy, r * 1.1, r * 0.11, 0, 0, Math.PI * 2);
+            ctx.ellipse(x, yy, r * 1.12, r * 0.085, 0, 0, Math.PI * 2);
             ctx.fill();
           }
+        }
+        if (key === 'earth' && r > 7) {
+          LAND.forEach((b) => {
+            const lon = rad(b.lon) + spin;
+            const lat = rad(b.lat);
+            const cl = Math.cos(lat);
+            const X = Math.cos(lon) * cl;
+            const Z = Math.sin(lon) * cl;
+            if (Z < 0.08) return;
+            const Y = Math.sin(lat);
+            const px = x + X * r * 0.94;
+            const py = y - Y * r * 0.94;
+            ctx.fillStyle = b.c === 'sand'
+              ? 'rgba(200,168,104,' + (0.34 + 0.42 * Z) + ')'
+              : 'rgba(46,124,60,' + (0.42 + 0.46 * Z) + ')';
+            ctx.beginPath();
+            ctx.ellipse(px, py, r * Math.sin(rad(b.rx)) * (0.35 + 0.65 * Z), r * Math.sin(rad(b.ry)) * (0.5 + 0.5 * Z), -X * 0.9, 0, Math.PI * 2);
+            ctx.fill();
+          });
         }
         /* surface features sit on a spinning sphere: each has a latitude and
            a longitude, and turns with the planet's real sidereal rotation */
@@ -630,6 +678,7 @@
 
     const drawSun = (p) => {
       const r = Math.max(trueScale ? 1.6 : 5, sunUnits() * p.s);
+      const now = performance.now() / 1000;
       const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 7);
       halo.addColorStop(0, 'rgba(255,244,200,.55)');
       halo.addColorStop(0.12, 'rgba(255,205,100,.24)');
@@ -639,6 +688,27 @@
       ctx.beginPath();
       ctx.arc(p.x, p.y, r * 7, 0, Math.PI * 2);
       ctx.fill();
+      /* slow, faint corona streamers so the Sun feels alive */
+      if (r > 6) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(now / 26);
+        for (let k = 0; k < 4; k += 1) {
+          ctx.rotate(Math.PI / 2);
+          const len = r * (3.4 + 0.5 * Math.sin(now * 0.7 + k * 1.7));
+          const g2 = ctx.createLinearGradient(0, 0, len, 0);
+          g2.addColorStop(0, 'rgba(255,214,120,.14)');
+          g2.addColorStop(1, 'rgba(255,150,40,0)');
+          ctx.fillStyle = g2;
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.34);
+          ctx.lineTo(len, 0);
+          ctx.lineTo(0, r * 0.34);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
       const g = ctx.createRadialGradient(p.x - r * 0.15, p.y - r * 0.15, r * 0.1, p.x, p.y, r);
       g.addColorStop(0, '#fffdf0');
       g.addColorStop(0.55, '#ffd65e');
@@ -867,26 +937,27 @@
               ctx.fill();
             }
             if (b.ring) {
-              /* the ring sits in the planet's equatorial plane (26.73° here) and
-                 spans the real C-to-F ring radii, 1.24 to 2.33 Saturn radii */
+              /* C, B, Cassini gap, A and F rings at the real radii, 1.24–2.33
+                 Saturn radii, all in Saturn's own 26.73° equatorial plane */
               const tilt = b.obliq;
               drawShadow(p.x, p.y + r * 0.12, r);
-              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 1.24, tilt);
-              ctx.strokeStyle = 'rgba(255,236,186,.1)';
-              ctx.lineWidth = Math.max(1.6, r * 0.52);
-              ctx.stroke();
-              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 1.95, tilt);
-              ctx.strokeStyle = 'rgba(238,214,164,.55)';
-              ctx.lineWidth = Math.max(1, r * 0.3);
-              ctx.stroke();
-              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 2.03, tilt);
-              ctx.strokeStyle = 'rgba(255,244,214,.42)';
-              ctx.lineWidth = Math.max(0.8, r * 0.2);
-              ctx.stroke();
-              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 2.27, tilt);
-              ctx.strokeStyle = 'rgba(214,192,148,.22)';
-              ctx.lineWidth = Math.max(0.6, r * 0.14);
-              ctx.stroke();
+              const rings = [
+                [1.24, 'rgba(190,170,136,.16)', 0.40],
+                [1.52, 'rgba(238,214,164,.34)', 0.46],
+                [1.75, 'rgba(255,244,214,.52)', 0.40],
+                [1.86, 'rgba(226,198,146,.42)', 0.28],
+                [1.95, 'rgba(120,98,64,.20)', 0.10],
+                [2.03, 'rgba(250,236,200,.44)', 0.30],
+                [2.15, 'rgba(232,206,158,.34)', 0.24],
+                [2.27, 'rgba(196,172,128,.22)', 0.14],
+                [2.33, 'rgba(255,250,232,.16)', 0.05]
+              ];
+              rings.forEach((ring) => {
+                ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * ring[0], tilt);
+                ctx.strokeStyle = ring[1];
+                ctx.lineWidth = Math.max(0.6, r * ring[2]);
+                ctx.stroke();
+              });
             }
             const spinDays = b.rotH / 24;
             const spin = spinDays ? 2 * Math.PI * ((tDays / spinDays) % 1) : 0;
@@ -956,6 +1027,21 @@
         ctx.shadowBlur = 0;
       }
 
+      /* a small badge that says which scale is on */
+      {
+        ctx.font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.textAlign = 'left';
+        const badge = trueScale ? '1:1 scale · real distances and sizes' : 'Compressed view · bodies enlarged';
+        const bw = Math.min(W - 24, ctx.measureText(badge).width + 16);
+        ctx.fillStyle = 'rgba(8,10,18,.74)';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(12, H - 30, bw, 20, 10);
+        else ctx.rect(12, H - 30, bw, 20);
+        ctx.fill();
+        ctx.fillStyle = trueScale ? 'rgba(25,231,255,.85)' : 'rgba(200,255,46,.85)';
+        ctx.fillText(badge, 20, H - 16);
+      }
+
       raf = window.requestAnimationFrame(draw);
     };
 
@@ -976,12 +1062,25 @@
     window.setInterval(syncDate, 1000);
     syncDate();
 
+    const fmtSpeed = (v) => {
+      if (v === 0) return 'Paused';
+      const a = Math.abs(v);
+      let txt;
+      if (a < 1) {
+        const hrs = Math.round(a * 24 * 10) / 10;
+        txt = hrs + (hrs === 1 ? ' hour / second' : ' hours / second');
+      } else {
+        const days = Math.round(a * 10) / 10;
+        txt = days + (days === 1 ? ' day / second' : ' days / second');
+      }
+      return txt + (v < 0 ? ' (backwards)' : '');
+    };
     if (SPEED_IN) {
       SPEED_IN.addEventListener('input', () => {
-        speed = clamp(Number(SPEED_IN.value) || 0, -60, 60);
-        if (SPEED_OUT) SPEED_OUT.textContent = speed === 0 ? 'Paused' : Math.abs(speed) + (Math.abs(speed) === 1 ? ' day / second' : ' days / second') + (speed < 0 ? ' (backwards)' : '');
+        speed = clamp(Number(SPEED_IN.value) || 0, -20, 20);
+        if (SPEED_OUT) SPEED_OUT.textContent = fmtSpeed(speed);
       });
-      if (SPEED_OUT) SPEED_OUT.textContent = speed === 0 ? 'Paused' : speed + (Math.abs(speed) === 1 ? ' day / second' : ' days / second');
+      if (SPEED_OUT) SPEED_OUT.textContent = fmtSpeed(speed);
     }
     if (NOW_BTN) {
       NOW_BTN.addEventListener('click', () => {
@@ -1007,7 +1106,7 @@
     if (SCALE_IN) {
       SCALE_IN.addEventListener('change', () => {
         trueScale = !!SCALE_IN.checked;
-        view.dist = trueScale ? 900 : 420;
+        view.dist = trueScale ? 900 : 300;
         view.target = { x: 0, y: 0, z: 0 };
         renderFacts();
         buildChips();
@@ -1017,7 +1116,7 @@
       RESET_BTN.addEventListener('click', () => {
         view.yaw = -0.7;
         view.pitch = 1.0;
-        view.dist = trueScale ? 900 : 420;
+        view.dist = trueScale ? 900 : 300;
         view.target = { x: 0, y: 0, z: 0 };
         if (trueScale) {
           view.sel = 'earth';
