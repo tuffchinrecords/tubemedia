@@ -507,7 +507,6 @@
     const LOCATE = $('#fr-locate');
     const ZIN = $('#fr-zoom-in');
     const ZOUT = $('#fr-zoom-out');
-    const DEMO = $('#fr-demo');
     const D_NAME = $('#fr-name');
     const D_META = $('#fr-meta');
     const D_LIST = $('#fr-dlist');
@@ -907,9 +906,6 @@
       ctx.restore();
     };
 
-    /* demo aircraft use the same dead-reckoning helper as live ones */
-    void 0;
-
     const draw = (t) => {
       raf = 0;
       if (!running || document.hidden) return;
@@ -1224,7 +1220,6 @@
         state.z = zFor(p[4]);
         state.sel = '';
         state.error = '';
-        state.demo = false;
         showDetail();
         setStatus();
         dirty = true;
@@ -1246,7 +1241,6 @@
           state.lon = pos.coords.longitude;
           state.z = zFor(120);
           state.sel = '';
-          state.demo = false;
           showDetail();
           dirty = true;
           track('flight-radar');
@@ -1290,8 +1284,7 @@
     }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stop();
-      else if (!state.demo) { start(); scheduleFetch(0); }
-      else start();
+      else { start(); scheduleFetch(0); }
     });
     window.setInterval(tick, 1000);
     scheduleFetch(0);

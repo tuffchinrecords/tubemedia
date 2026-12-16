@@ -142,7 +142,7 @@
       if (chosen.size < 2) { if (live) live.textContent = 'Pick at least two interests so matchmaking has something to work with.'; return; }
       state.profile = { name: name, age: Math.round(age), city: city, looking: looking, bio: bio, interests: Array.from(chosen) };
       save();
-      if (live) live.textContent = 'Saved to your account. Open Discover to see your matches.';
+      if (live) live.textContent = localOnly ? 'Saved in this browser. Open Discover to see your matches.' : 'Saved to your account. Open Discover to see your matches.';
       status();
       showTab('discover');
       track('love');
@@ -195,7 +195,7 @@
         h.className = 'form-title';
         h.textContent = 'That is everyone for now';
         const p = document.createElement('p');
-        p.textContent = 'You have seen all ' + PROFILES.length + ' people in this demo. Reset the demo in the Profile tab to start again.';
+        p.textContent = 'You have seen all ' + PROFILES.length + ' sample people. Tap “Reset my Love data” in the Profile tab to start again.';
         card.appendChild(h);
         card.appendChild(p);
         return;

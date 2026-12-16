@@ -276,7 +276,6 @@ td strong{color:var(--ink)}
 .sky-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin:0 0 .8rem}
 .sky-stat{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0}
 .sky-stat strong{color:var(--lime);font-family:var(--font-display);font-size:1rem}
-.sky-demo{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#000;background:var(--yellow);border:2px solid var(--black);border-radius:999px;padding:.2rem .6rem}
 .sky-panel{display:grid;gap:1rem;margin-top:1.1rem}
 @media (min-width:860px){.sky-panel{grid-template-columns:1.05fr .95fr;align-items:start}}
 .sky-controls input[type="range"]{width:100%;accent-color:var(--lime)}
