@@ -161,6 +161,38 @@
     apply(hidden && hidden.value ? hidden.value : 'youtube');
   };
 
+  /* Shareable results: keep a tool's inputs in the address bar, so an estimate
+     can be sent to someone as a link and the same numbers load for them. */
+  const wireShare = (form) => {
+    if (!form) return;
+    const fields = $$('input[id], select[id], textarea[id]', form).filter((el) => el.type !== 'submit' && el.type !== 'button');
+    const defaults = fields.map((el) => el.value);
+    const params = new URLSearchParams(location.search);
+    fields.forEach((el) => {
+      if (!params.has(el.id)) return;
+      const v = params.get(el.id);
+      if (v == null) return;
+      if (el.tagName === 'SELECT') {
+        if (Array.from(el.options).some((o) => o.value === v)) el.value = v;
+      } else {
+        el.value = v;
+      }
+    });
+    const sync = () => {
+      const q = new URLSearchParams();
+      fields.forEach((el, i) => {
+        if (el.value !== '' && el.value !== defaults[i]) q.set(el.id, el.value);
+      });
+      const qs = q.toString();
+      try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* ignore */ }
+    };
+    form.addEventListener('input', sync);
+    form.addEventListener('change', sync);
+    form.addEventListener('click', () => { setTimeout(sync, 0); });
+    sync();
+    setTimeout(sync, 0);
+  };
+
   /* ---------------- tool 1: earnings ---------------- */
   const initEarnings = () => {
     const form = $('#earnings-form');
@@ -241,6 +273,7 @@
       const live = $('#live-result');
       if (live) live.textContent = views > 0 ? moneyRange(lo, hi) + ' / month · ' + rateRange(rpmLo, rpmHi) + ' RPM' : 'Add your views above';
     };
+    wireShare(form);
     wireTabs(form, calc);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -302,6 +335,7 @@
       const live = $('#live-result');
       if (live) live.textContent = basis > 0 ? moneyRange(dLo, dHi) + ' per deal · ' + deals + ' / month' : 'Add your numbers above';
     };
+    wireShare(form);
     wireTabs(form, calc);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -356,6 +390,7 @@
       if (live) live.textContent = followers > 0 ? pct(er) + ' · ' + verdict : 'Add followers, likes and comments';
       if (followers > 0 && er > 100) els.note.textContent = 'Likes + comments are higher than your followers, so this rate is over 100% — check you entered average likes per post, not total likes. ' + els.note.textContent;
     };
+    wireShare(form);
     wireTabs(form, calc);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
