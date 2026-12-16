@@ -94,50 +94,68 @@ function parse(symbol, data, withPoints) {
   };
 }
 
+const YAHOO_HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
+
 async function chart(symbol, range, withPoints) {
   const interval = RANGES[range] || RANGES['1d'];
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    const res = await fetch('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) +
-      '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
-      signal: ctrl.signal,
-      headers: { 'user-agent': UA, accept: 'application/json' }
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    return parse(symbol, data, withPoints);
-  } finally {
-    clearTimeout(timer);
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const res = await fetch('https://' + host + '/v8/finance/chart/' + encodeURIComponent(symbol) +
+        '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
+        signal: ctrl.signal,
+        headers: { 'user-agent': UA, accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const item = parse(symbol, data, withPoints);
+      if (item) return item;
+      throw new Error('no data');
+    } catch (e) {
+      lastErr = e;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastErr || new Error('failed');
 }
 
 /* One Yahoo screener page of quotes, with sector and market cap for the heat map */
 async function screener(id, count) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  try {
-    const res = await fetch('https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=' + encodeURIComponent(id) +
-      '&count=' + count + '&fields=symbol,shortName,sector,industry,marketCap,regularMarketPrice,regularMarketChangePercent', {
-      signal: ctrl.signal,
-      headers: { 'user-agent': UA, accept: 'application/json' }
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    const list = data && data.finance && Array.isArray(data.finance.result) && data.finance.result[0] && Array.isArray(data.finance.result[0].quotes)
-      ? data.finance.result[0].quotes : [];
-    return list.map((q) => ({
-      symbol: String(q.symbol || '').trim(),
-      name: String(q.shortName || q.longName || q.symbol || '').trim(),
-      sector: String(q.sector || '').trim(),
-      industry: String(q.industry || '').trim(),
-      cap: Number(q.marketCap),
-      price: Number(q.regularMarketPrice),
-      pct: Number(q.regularMarketChangePercent)
-    }));
-  } finally {
-    clearTimeout(timer);
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const res = await fetch('https://' + host + '/v1/finance/screener/predefined/saved?scrIds=' + encodeURIComponent(id) +
+        '&count=' + count + '&fields=symbol,shortName,sector,industry,marketCap,regularMarketPrice,regularMarketChangePercent', {
+        signal: ctrl.signal,
+        headers: { 'user-agent': UA, accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const list = data && data.finance && Array.isArray(data.finance.result) && data.finance.result[0] && Array.isArray(data.finance.result[0].quotes)
+        ? data.finance.result[0].quotes : [];
+      return list.map((q) => ({
+        symbol: String(q.symbol || '').trim(),
+        name: String(q.shortName || q.longName || q.symbol || '').trim(),
+        sector: String(q.sector || '').trim(),
+        industry: String(q.industry || '').trim(),
+        cap: Number(q.marketCap),
+        price: Number(q.regularMarketPrice),
+        pct: Number(q.regularMarketChangePercent)
+      }));
+    } catch (e) {
+      lastErr = e;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastErr || new Error('failed');
 }
 
 /* The heat map: large-cap stocks grouped by sector, sized by market cap, coloured by

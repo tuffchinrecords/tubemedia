@@ -1,10 +1,13 @@
 // Minifies the site's CSS and JS with esbuild and points every HTML page at the
-// minified files. Runs in GitHub Actions (.github/workflows/minify.yml) after any
-// change to js/ or css/. The readable files in css/ and js/ stay the source of truth;
-// the .min files and the HTML references are written back by the workflow.
+// minified files, with a content hash in the address (?v=…) so a new build is
+// fetched at once and old cached files are never shown. Runs in GitHub Actions
+// (.github/workflows/minify.yml) after any change to js/ or css/. The readable
+// files in css/ and js/ stay the source of truth; the .min files and the HTML
+// references are written back by the workflow.
 //
 // Usage: node scripts/minify.mjs   (needs network the first time, for npx esbuild)
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +39,14 @@ for (const p of pairs) {
   console.log(p.src + ' → ' + p.out + ': ' + Math.round(a / 1024) + ' KB → ' + Math.round(b / 1024) + ' KB');
 }
 
+/* one short content hash per minified file: the HTML reference gets ?v=<hash>, so
+   the browser caches it for a year and a new build is a new address at once */
+const versions = new Map();
+for (const p of pairs) {
+  const buf = await readFile(path.join(ROOT, p.out));
+  versions.set(p, createHash('sha256').update(buf).digest('hex').slice(0, 10));
+}
+
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 async function htmlFiles(dir) {
@@ -55,10 +66,12 @@ function rewrite(html) {
   let out = html;
   if (out.indexOf(AD_SCRIPT) > -1) out = out.split(AD_SCRIPT).join(AD_LAZY);
   for (const p of pairs) {
-    const name = path.basename(p.src);
+    const ext = path.extname(p.src);
+    const base = path.basename(p.src).replace(/\.(css|js)$/, '');
     const minName = path.basename(p.out);
-    const re = new RegExp('(["\'])([^"\']*/)?' + escapeRe(name) + '(["\'#?])', 'g');
-    out = out.replace(re, (m, q1, pre, q3) => q1 + (pre || '') + minName + q3);
+    const ver = versions.get(p);
+    const re = new RegExp('(["\'])([^"\']*/)?' + escapeRe(base) + '(\\.min)?' + escapeRe(ext) + '(?:\\?[^"\']*)?(["\'])', 'g');
+    out = out.replace(re, (m, q1, pre, q3) => q1 + (pre || '') + minName + '?v=' + ver + q3);
   }
   return out;
 }

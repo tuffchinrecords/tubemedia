@@ -654,23 +654,34 @@ function sendMarket(res, body, status) {
   res.end(JSON.stringify(body));
 }
 
+const MARKET_HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
+async function yahooJson(pathname, ms) {
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const host = MARKET_HOSTS[attempt % MARKET_HOSTS.length];
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms || 6000);
+    try {
+      const r = await fetch('https://' + host + pathname, {
+        signal: ctrl.signal,
+        headers: { 'user-agent': MARKET_UA, accept: 'application/json' }
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } catch (e) {
+      lastErr = e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastErr || new Error('failed');
+}
+
 async function marketChart(symbol, range, withPoints) {
   const known = MARKET_ROWS.find((s) => s[0] === symbol);
   const interval = MARKET_RANGES[range] || MARKET_RANGES['1d'];
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  let data;
-  try {
-    const r = await fetch('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) +
-      '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
-      signal: ctrl.signal,
-      headers: { 'user-agent': MARKET_UA, accept: 'application/json' }
-    });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    data = await r.json();
-  } finally {
-    clearTimeout(timer);
-  }
+  const data = await yahooJson('/v8/finance/chart/' + encodeURIComponent(symbol) +
+    '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', 6000);
   const result = data && data.chart && Array.isArray(data.chart.result) ? data.chart.result[0] : null;
   if (!result || !result.meta) return null;
   const meta = result.meta;
@@ -726,20 +737,8 @@ async function marketChart(symbol, range, withPoints) {
 }
 
 async function marketScreener(id, count) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 8000);
-  let data;
-  try {
-    const r = await fetch('https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=' + encodeURIComponent(id) +
-      '&count=' + count + '&fields=symbol,shortName,sector,industry,marketCap,regularMarketPrice,regularMarketChangePercent', {
-      signal: ctrl.signal,
-      headers: { 'user-agent': MARKET_UA, accept: 'application/json' }
-    });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    data = await r.json();
-  } finally {
-    clearTimeout(timer);
-  }
+  const data = await yahooJson('/v1/finance/screener/predefined/saved?scrIds=' + encodeURIComponent(id) +
+    '&count=' + count + '&fields=symbol,shortName,sector,industry,marketCap,regularMarketPrice,regularMarketChangePercent', 6000);
   const first = data && data.finance && Array.isArray(data.finance.result) && data.finance.result[0] ? data.finance.result[0] : null;
   const list = first && Array.isArray(first.quotes) ? first.quotes : [];
   return list.map((q) => ({
