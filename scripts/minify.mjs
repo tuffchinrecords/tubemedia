@@ -1,0 +1,76 @@
+// Minifies the site's CSS and JS with esbuild and points every HTML page at the
+// minified files. Runs in GitHub Actions (.github/workflows/minify.yml) after any
+// change to js/ or css/. The readable files in css/ and js/ stay the source of truth;
+// the .min files and the HTML references are written back by the workflow.
+//
+// Usage: node scripts/minify.mjs   (needs network the first time, for npx esbuild)
+import { execFileSync } from 'node:child_process';
+import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ESBUILD = ['--yes', 'esbuild@0.24.0'];
+
+const AD_SCRIPT = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064" crossorigin="anonymous"></script>';
+/* the AdSense loader loads when the page is idle (at most 2.5 s later), like GA4:
+   it no longer competes with the first paint. The meta verification tag and ads.txt stay. */
+const AD_LAZY = '<script>(function(){var go=function(){var s=document.createElement(\'script\');s.async=true;s.src=\'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064\';s.crossOrigin=\'anonymous\';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>';
+
+const run = (args) => execFileSync('npx', ESBUILD.concat(args), { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'] });
+
+const pairs = [];
+for (const dir of ['css', 'js']) {
+  let names = [];
+  try { names = await readdir(path.join(ROOT, dir)); } catch (e) { continue; }
+  for (const name of names.sort()) {
+    if (!/\.(css|js)$/.test(name) || /\.min\.(css|js)$/.test(name)) continue;
+    pairs.push({ src: dir + '/' + name, out: dir + '/' + name.replace(/\.(css|js)$/, '.min.$1') });
+  }
+}
+
+for (const p of pairs) {
+  run([p.src, '--minify', '--legal-comments=none', '--outfile=' + p.out]);
+  const a = (await stat(path.join(ROOT, p.src))).size;
+  const b = (await stat(path.join(ROOT, p.out))).size;
+  console.log(p.src + ' → ' + p.out + ': ' + Math.round(a / 1024) + ' KB → ' + Math.round(b / 1024) + ' KB');
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+async function htmlFiles(dir) {
+  const out = [];
+  let entries = [];
+  try { entries = await readdir(dir, { withFileTypes: true }); } catch (e) { return out; }
+  for (const ent of entries) {
+    if (ent.name === '.git' || ent.name === 'node_modules' || ent.name === 'data') continue;
+    const full = path.join(dir, ent.name);
+    if (ent.isDirectory()) out.push(...await htmlFiles(full));
+    else if (/\.html$/.test(ent.name)) out.push(full);
+  }
+  return out;
+}
+
+function rewrite(html) {
+  let out = html;
+  if (out.indexOf(AD_SCRIPT) > -1) out = out.split(AD_SCRIPT).join(AD_LAZY);
+  for (const p of pairs) {
+    const name = path.basename(p.src);
+    const minName = path.basename(p.out);
+    const re = new RegExp('(["\'])([^"\']*/)?' + escapeRe(name) + '(["\'#?])', 'g');
+    out = out.replace(re, (m, q1, pre, q3) => q1 + (pre || '') + minName + q3);
+  }
+  return out;
+}
+
+let changed = 0;
+const files = await htmlFiles(ROOT);
+for (const file of files) {
+  const before = await readFile(file, 'utf8');
+  const after = rewrite(before);
+  if (after !== before) {
+    await writeFile(file, after);
+    changed += 1;
+  }
+}
+console.log('Updated ' + changed + ' of ' + files.length + ' HTML pages.');

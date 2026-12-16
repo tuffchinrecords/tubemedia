@@ -1,0 +1,42 @@
+name: Minify CSS and JS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'js/**'
+      - 'css/**'
+      - 'scripts/minify.mjs'
+      - '.github/workflows/minify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Minify CSS and JS and point the pages at the minified files
+        run: node scripts/minify.mjs
+
+      - name: Commit the minified files and updated pages
+        run: |
+          git config user.name "tubemedia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add css js '*.html' '*/*.html' '*/*/*.html' 2>/dev/null || true
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to minify."
+          else
+            git commit -m "Minify CSS and JS, load AdSense on idle [skip ci]"
+            git push
+          fi
