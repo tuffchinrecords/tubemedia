@@ -7,7 +7,7 @@ import path from 'node:path';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8080;
@@ -39,15 +39,15 @@ const TYPES = {
 };
 const CACHE = {
   '.html': 'public, max-age=0, must-revalidate',
-  '.css': 'public, max-age=0, must-revalidate',
-  '.js': 'public, max-age=0, must-revalidate',
+  '.css': 'public, max-age=3600, stale-while-revalidate=604800',
+  '.js': 'public, max-age=3600, stale-while-revalidate=604800',
   '.json': 'public, max-age=300',
   '.xml': 'public, max-age=600',
   '.txt': 'public, max-age=3600',
-  '.pdf': 'public, max-age=86400',
-  '.png': 'public, max-age=604800',
-  '.svg': 'public, max-age=604800',
-  '.jpg': 'public, max-age=604800'
+  '.pdf': 'public, max-age=2592000, stale-while-revalidate=604800',
+  '.png': 'public, max-age=2592000, stale-while-revalidate=604800',
+  '.svg': 'public, max-age=2592000, stale-while-revalidate=604800',
+  '.jpg': 'public, max-age=2592000, stale-while-revalidate=604800'
 };
 const GZIP = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.md', '.svg']);
 
@@ -667,30 +667,71 @@ async function resolve(urlPath) {
   return null;
 }
 
-function serveFile(req, res, file, s, ext) {
+/* Compressed text bodies are made once per file version and kept in memory:
+   brotli first (smallest), gzip as the fallback, and both are reused. */
+const COMPRESSED = new Map();
+
+function packBody(file, s, accept) {
+  const wantsBr = /\bbr\b/.test(accept);
+  const wantsGz = /\bgzip\b/.test(accept);
+  if (!wantsBr && !wantsGz) return Promise.resolve(null);
+  const key = file + ':' + s.size + ':' + Math.round(s.mtimeMs);
+  const hit = COMPRESSED.get(key);
+  if (hit && (!wantsBr || hit.br) && (!wantsGz || hit.gz)) return Promise.resolve(hit);
+  return readFile(file).then((raw) => {
+    const out = hit || { br: null, gz: null };
+    if (wantsBr && !out.br) {
+      out.br = brotliCompressSync(raw, { params: {
+        [zlibConstants.BROTLI_PARAM_QUALITY]: 9,
+        [zlibConstants.BROTLI_PARAM_SIZE_HINT]: raw.length
+      } });
+    }
+    if (wantsGz && !out.gz) out.gz = gzipSync(raw, { level: 9 });
+    if (COMPRESSED.size > 400) COMPRESSED.clear();
+    COMPRESSED.set(key, out);
+    return out;
+  });
+}
+
+async function serveFile(req, res, file, s, ext) {
   const head = req.method === 'HEAD';
   const type = TYPES[ext] || 'application/octet-stream';
+  const etag = 'W/"' + s.size.toString(16) + '-' + Math.round(s.mtimeMs).toString(16) + '"';
   const headers = {
     ...SECURITY,
     'content-type': type,
     'cache-control': CACHE[ext] || 'public, max-age=0, must-revalidate',
-    'content-length': String(s.size),
+    etag: etag,
+    vary: 'Accept-Encoding',
     'last-modified': s.mtime.toUTCString()
   };
-  const gz = GZIP.has(ext) && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
-  if (gz) {
-    headers['content-encoding'] = 'gzip';
-    delete headers['content-length'];
+  const inm = String(req.headers['if-none-match'] || '');
+  if (inm && inm.split(/\s*,\s*/).indexOf(etag) > -1) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
   }
-  res.writeHead(200, headers);
-  if (head) { res.end(); return; }
-  if (!gz) {
+  if (head || !GZIP.has(ext)) {
+    headers['content-length'] = String(s.size);
+    res.writeHead(200, headers);
+    if (head) { res.end(); return; }
     createReadStream(file).pipe(res);
     return;
   }
-  readFile(file).then((buf) => {
-    res.end(gzipSync(buf));
-  }).catch(() => { res.end(); });
+  try {
+    const packed = await packBody(file, s, String(req.headers['accept-encoding'] || ''));
+    const body = packed && packed.br ? packed.br : packed && packed.gz ? packed.gz : null;
+    if (body) {
+      headers['content-encoding'] = packed.br ? 'br' : 'gzip';
+      headers['content-length'] = String(body.length);
+      res.writeHead(200, headers);
+      res.end(body);
+      return;
+    }
+  } catch (e) { /* send the plain file if compression fails */ }
+  headers['content-length'] = String(s.size);
+  res.writeHead(200, headers);
+  createReadStream(file).pipe(res);
 }
 
 function send404(req, res) {

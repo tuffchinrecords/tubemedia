@@ -5,28 +5,32 @@
   X-DNS-Prefetch-Control: on
 
 /*.html
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
+  Link: <https://pagead2.googlesyndication.com>; rel=preconnect, <https://www.googletagmanager.com>; rel=preconnect, <https://googleads.g.doubleclick.net>; rel=preconnect
 
 /css/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800
 
 /js/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800
 
 /*.pdf
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
 
 /*.png
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
 
 /*.svg
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
+
+/*.woff2
+  Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
 
 /*.json
   Cache-Control: public, max-age=300
 
 /*.xml
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=600, s-maxage=600
 
 /*.txt
   Cache-Control: public, max-age=3600
