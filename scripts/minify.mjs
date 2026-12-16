@@ -70,20 +70,33 @@ function rewrite(html) {
     const base = path.basename(p.src).replace(/\.(css|js)$/, '');
     const minName = path.basename(p.out);
     const ver = versions.get(p);
-    const re = new RegExp('(["\'])([^"\']*/)?' + escapeRe(base) + '(\\.min)?' + escapeRe(ext) + '(?:\\?[^"\']*)?(["\'])', 'g');
-    out = out.replace(re, (m, q1, pre, q3) => q1 + (pre || '') + minName + '?v=' + ver + q3);
+    /* one reference only: its opening quote, an optional path ending in /, the
+       file name (with or without .min), an optional ?v=… query and the same
+       closing quote (backreference \1). Nothing may cross a line break, a > or
+       the other kind of quote, and the closing quote is always kept — dropping
+       it was the bug that mangled the pages. */
+    const re = new RegExp('(["\'])([^"\'\\s<>]*/)?' + escapeRe(base) + '(\\.min)?' + escapeRe(ext) + '(?:\\?[^"\'\\s<>]*)?\\1', 'g');
+    out = out.replace(re, (m, q1, pre, min) => q1 + (pre || '') + minName + '?v=' + ver + q1);
   }
   return out;
 }
 
-let changed = 0;
+/* the rewrite must never damage a page: every ?v=… must be followed by its
+   closing quote, and the number of <script> tags and line breaks must not change */
+function safeHtml(before, after, file) {
+  const bad = /\?v=[0-9a-f]{10}(?!["'])/.test(after)
+    || (after.match(/<script/g) || []).length !== (before.match(/<script/g) || []).length
+    || (after.match(/\n/g) || []).length !== (before.match(/\n/g) || []).length;
+  if (bad) throw new Error('Refusing to write ' + path.relative(ROOT, file) + ': the HTML rewrite broke a link or a tag.');
+  return after;
+}
+
+const updates = [];
 const files = await htmlFiles(ROOT);
 for (const file of files) {
   const before = await readFile(file, 'utf8');
   const after = rewrite(before);
-  if (after !== before) {
-    await writeFile(file, after);
-    changed += 1;
-  }
+  if (after !== before) updates.push({ file, after: safeHtml(before, after, file) });
 }
-console.log('Updated ' + changed + ' of ' + files.length + ' HTML pages.');
+for (const u of updates) await writeFile(u.file, u.after);
+console.log('Updated ' + updates.length + ' of ' + files.length + ' HTML pages.');
