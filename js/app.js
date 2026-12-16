@@ -1034,7 +1034,9 @@
      ADSENSE_INARTICLE: fluid in-article unit (between paragraphs)
      The AdSense loader is already in every page's <head>; this file
      only builds a unit when its slot nears the screen, so no ad
-     costs a thing on first paint.
+     costs a thing on first paint. On desktop the adaptive unit is
+     also placed in two 160×600 side rails (.ad-rail) when the
+     window is wide enough for them beside the content column.
      --------------------------------------------------------- */
   const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
   const ADSENSE_SLOT = '6135921987';
@@ -1084,10 +1086,35 @@
       watch(box, inArticle ? ADSENSE_INARTICLE : ADSENSE_SLOT, inArticle);
     });
 
-    /* 2. inside articles: an in-article unit two paragraphs in, plus
+    /* 2. desktop side rails: two 160×600 units in the empty margins
+       beside the 1140px column. Only built when the window is wide
+       enough to hold them without covering content, and never on
+       screens with no publisher content (sign-in, legal, 404). */
+    const page = document.body.dataset.page || '';
+    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love'];
+    if (slotOk && !NO_RAIL.includes(page) && window.matchMedia) {
+      const wide = window.matchMedia('(min-width: 1520px) and (min-height: 650px)');
+      let built = false;
+      const addRails = () => {
+        if (built) return;
+        built = true;
+        ['left', 'right'].forEach((side) => {
+          const box = document.createElement('aside');
+          box.className = 'ad-rail ad-rail--' + side;
+          box.setAttribute('aria-label', 'Advertisement');
+          box.textContent = 'Advertisement';
+          document.body.appendChild(box);
+          watch(box, ADSENSE_SLOT, false);
+        });
+      };
+      if (wide.matches) addRails();
+      else if (wide.addEventListener) wide.addEventListener('change', addRails);
+      else if (wide.addListener) wide.addListener(addRails);
+    }
+
+    /* 3. inside articles: an in-article unit two paragraphs in, plus
        one end unit on long pages that don't already carry a box.
        No ads on privacy, terms or contact. */
-    const page = document.body.dataset.page || '';
     const art = $('.article');
     if (!art || page === 'privacy' || page === 'terms' || page === 'contact') return;
     const paras = Array.from(art.children).filter((el) => el.tagName === 'P');
@@ -1109,7 +1136,7 @@
       watch(box, ADSENSE_SLOT, false);
     }
 
-    /* 3. the guides hub: one responsive unit above the CTA band */
+    /* 4. the guides hub: one responsive unit above the CTA band */
     const band = $('.cta-band');
     if (slotOk && band && band.parentNode && !hasBox) {
       const box = document.createElement('aside');
