@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tube Media Love — a Dating Social Network With an AI Wingman</title>
+<meta name="description" content="Tube Media Love: a free dating social network in your browser. AI matchmaking scores shared interests and the right sentence for your first message or reply. No account, nothing sent.">
+<meta name="keywords" content="dating social network, ai matchmaking, dating app free, ai wingman, what to say on a dating app, dating opener generator, dating conversation helper, online dating tips">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064" crossorigin="anonymous"></script>
+<meta property="og:title" content="Tube Media Love — dating social network with an AI wingman">
+<meta property="og:description" content="AI matchmaking and the right sentence for your first message or reply. Free, no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/love/app.html">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tube Media Love — Dating App With AI Matchmaking &amp; Wingman</title>
+<link rel="canonical" href="https://youtubemedia.com/love/app.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="love">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/earnings-calculator.html">Earnings</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="../tools/engagement-calculator.html">Engagement</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Love ✦ AI matchmaking ✦ The right sentence ✦ Say hi properly ✦ Respect ✦ Safety first ✦ Free ✦</span>
+      <span>Love ✦ AI matchmaking ✦ The right sentence ✦ Say hi properly ✦ Respect ✦ Safety first ✦ Free ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="index.html">Love</a> <span aria-hidden="true">/</span> <span>App</span>
+      </nav>
+      <span class="kicker">Love · Free · 18+ · No account</span>
+      <h1>Tube Media <span class="hl-lime">Love</span></h1>
+      <p class="lead">A dating social network that runs in your browser. Make a profile, let the matchmaking score who fits you, then let the AI wingman write the right sentence — the opener, the reply, and a check before you send.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <p class="sky-stat" id="lv-status" aria-live="polite" style="margin-bottom:.9rem"></p>
+
+      <div class="tabs" role="tablist" aria-label="Love app">
+        <button type="button" class="tab" role="tab" id="lv-tab-profile" data-lv-tab="profile" aria-selected="true">Profile</button>
+        <button type="button" class="tab" role="tab" id="lv-tab-discover" data-lv-tab="discover" aria-selected="false">Discover</button>
+        <button type="button" class="tab" role="tab" id="lv-tab-matches" data-lv-tab="matches" aria-selected="false">Matches &amp; chat</button>
+      </div>
+
+      <section id="lv-profile" class="calc-grid" aria-label="Your profile">
+        <form class="card calc-form" id="lv-form" novalidate>
+          <h2 class="form-title">Your profile</h2>
+          <div class="field">
+            <label for="lv-name">First name</label>
+            <input id="lv-name" name="lv-name" type="text" maxlength="24" placeholder="e.g. Sam" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="lv-age">Age (18+)</label>
+            <input id="lv-age" name="lv-age" type="number" inputmode="numeric" min="18" max="99" placeholder="27">
+          </div>
+          <div class="field">
+            <label for="lv-city">Your city</label>
+            <select id="lv-city"></select>
+          </div>
+          <div class="field">
+            <label for="lv-looking">What you are looking for</label>
+            <select id="lv-looking">
+              <option value="chat">Someone to talk to first</option>
+              <option value="serious">Something serious</option>
+              <option value="fun">Someone to go out with</option>
+              <option value="friends">New friends</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lv-bio">About you (one line)</label>
+            <input id="lv-bio" name="lv-bio" type="text" maxlength="140" placeholder="I cook far too much and read far too late." autocomplete="off">
+          </div>
+          <p class="field" style="margin-bottom:0"><span class="field-label" style="font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Your interests — pick 2 to 8</span></p>
+          <div class="chips" id="lv-interests" role="group" aria-label="Your interests" style="margin-top:.6rem"></div>
+          <p class="live-result" id="lv-live" aria-live="polite"></p>
+          <button class="btn" type="submit">Save profile</button>
+          <p class="form-note">Everything here is stored only in this browser (localStorage). No account, no email, no password, nothing sent to a server. You must be 18 or over.</p>
+          <div class="sky-row">
+            <button class="sky-btn" type="button" id="lv-reset">Reset the demo</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <span class="guide-tag">Matchmaking</span>
+          <h3>How the matchmaking scores it</h3>
+          <ul class="pts">
+            <li><strong>Shared interests:</strong> the biggest factor. The more you both picked, the higher the score.</li>
+            <li><strong>Same city:</strong> you can actually meet.</li>
+            <li><strong>Close in age:</strong> within three years counts more than six.</li>
+            <li><strong>Same goal:</strong> both looking for something serious, or both happy to talk first.</li>
+          </ul>
+          <p class="form-note">The score is a matching aid, not a verdict — and the people in this demo are samples, not real users. The AI wingman is rule-based and runs in your browser: it is not a language model.</p>
+        </div>
+      </section>
+
+      <section id="lv-discover" class="calc-grid" aria-label="Discover people" hidden>
+        <div class="card lv-card" id="lv-card" aria-live="polite"></div>
+        <div class="card">
+          <span class="guide-tag">AI matchmaking</span>
+          <h3>Why this order</h3>
+          <p>The people you see first are the people with the highest match score: shared interests, same city, close in age and the same goal. The list is recomputed every time you save your profile or pass someone.</p>
+          <p class="result-note" id="lv-notice" hidden></p>
+          <p class="form-note">If someone likes you back, they move to Matches &amp; chat, and the wingman writes your opener.</p>
+        </div>
+      </section>
+
+      <section id="lv-matches" class="calc-grid" aria-label="Matches and chat" hidden>
+        <div class="card">
+          <h2 class="form-title">Matches</h2>
+          <div class="chips" id="lv-matches-list" role="group" aria-label="Your matches"></div>
+          <p class="form-note" id="lv-match-empty">No matches yet. Like someone in Discover who likes you back and they appear here.</p>
+          <div id="lv-chat" hidden>
+            <p class="sky-stat" id="lv-chat-who" style="margin-top:1rem"></p>
+            <div class="lv-msg" id="lv-thread" aria-live="polite"></div>
+            <div class="field">
+              <label for="lv-msg-input">Your message</label>
+              <input id="lv-msg-input" type="text" maxlength="240" placeholder="Say something specific and kind…" autocomplete="off">
+            </div>
+            <div class="sky-row">
+              <button class="sky-btn" type="button" id="lv-send">Send</button>
+              <button class="sky-btn" type="button" id="lv-check">Check my sentence</button>
+              <button class="sky-btn" type="button" id="lv-block">Block</button>
+            </div>
+            <p class="result-note" id="lv-feedback" hidden></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="guide-tag">AI wingman</span>
+          <h3>Say the right thing</h3>
+          <div class="field">
+            <label for="lv-tone">Tone</label>
+            <select id="lv-tone">
+              <option value="warm">Warm</option>
+              <option value="playful">Playful</option>
+              <option value="direct">Direct</option>
+              <option value="gentle">Gentle</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lv-goal">What do you want to say? (optional)</label>
+            <input id="lv-goal" type="text" maxlength="120" placeholder="e.g. ask her for coffee on Friday" autocomplete="off">
+          </div>
+          <div class="sky-row">
+            <button class="sky-btn" type="button" id="lv-suggest">Give me the right sentence</button>
+          </div>
+          <ul class="pts" id="lv-suggestions" aria-live="polite"></ul>
+          <p class="form-note">The wingman reads the shared interests, the last message and the tone you pick, then writes sentences from a set of templates and simple language checks. It is rule-based, runs in your browser, and is not a language model. “Check my sentence” warns you about the classic mistakes: “hey” with nothing else, all caps, love bombing, money talk, requests for private details, and messages that end the conversation before it starts.</p>
+        </div>
+      </section>
+
+      <div class="note-box" style="margin-top:1.4rem"><strong>Stay safe.</strong> Never send money, gift cards or codes to a match — no matter the story. Keep your address, workplace, PIN and OTP to yourself. Meet first in a public place, tell a friend where you are going, and video chat before a first date. If someone pressures you, report them on the platform you met and use Block here. If it feels wrong, it is wrong — leave.</div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>What Tube Media Love is</h2>
+        <p>Tube Media Love is a free dating social network that runs entirely in your browser. You fill in a short profile — a name, your age, your city, what you are looking for, a line about you and the interests that matter to you — and the page works from there. In this demo the people you see are sample profiles, not real accounts, and your profile, likes, matches and chats are stored only in this browser's localStorage.</p>
+        <p>Two things make it different: <strong>AI matchmaking</strong> that explains every match with reasons instead of a mysterious order, and an <strong>AI wingman</strong> that writes the sentence you actually send — the opener, the reply, and a check on what you typed before you send it.</p>
+        <h2>The right sentence, not just a message</h2>
+        <p>Most conversations on dating apps die in the first line. “Hey” gives the other person nothing to answer; “you are beautiful” gets forgotten; “send me your bank card” ends everything. The wingman flips that around: it looks at what you share, uses the other person's name once, says one specific thing about them and asks one easy question. It stays light, honest and short — and it never pressures anyone.</p>
+        <ul>
+          <li><strong>Opener:</strong> the first line after a match, built from a shared interest and one question.</li>
+          <li><strong>Reply:</strong> built from the last message — the topic they mentioned, a question back, and your tone.</li>
+          <li><strong>Check my sentence:</strong> flags the classic mistakes and suggests a better line before you send.</li>
+        </ul>
+        <h2>Safety and respect are part of the design</h2>
+        <p>Love is for adults only. Never send money or codes, never ask for an address or a PIN, and meet in a public place. The block button hides someone and removes the chat from your browser. If anything feels wrong, trust that feeling and report the person on the platform you met them on.</p>
+        <ul class="link-grid">
+          <li><a href="index.html">Love hub</a></li>
+          <li><a href="../tools/earnings-calculator.html">Earnings calculator</a></li>
+          <li><a href="../world-university/index.html">World University</a></li>
+          <li><a href="../privacy.html">Privacy — what is stored</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools, plain-English guides, the free World University library, Sky and Love.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="../tools/earnings-calculator.html">Earnings calculator</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="../tools/engagement-calculator.html">Engagement rate</a>
+      <a href="../tools/ai-analyzer.html">AI video analyzer</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../academy.html">University</a>
+      <a href="../world-university/index.html">World University</a>
+      <a href="../sky/index.html">Sky</a>
+      <a href="index.html">Love</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Tube Media Love is a browser demo: the sample profiles are not real people, the AI wingman is rule-based, and everything stays in your browser. 18+ only. Never send money to a match. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Love", "item": "https://youtubemedia.com/love/index.html" },
+    { "@type": "ListItem", "position": 3, "name": "Love app", "item": "https://youtubemedia.com/love/app.html" }
+  ]
+}
+</script>
+<script src="../js/app.js" defer></script>
+<script src="../js/love.js" defer></script>
+</body>
+</html>

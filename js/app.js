@@ -684,7 +684,7 @@
     });
   };
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides|academy|world-university|reports|sky)\//.test(location.pathname);
+    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love)\//.test(location.pathname);
     $$('#site-nav').forEach((nav) => {
       if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
         const a = document.createElement('a');
@@ -707,6 +707,14 @@
         if (/\/sky\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
         const dl = Array.from(nav.querySelectorAll('a')).find((x) => /media-downloader\.html$/.test(x.getAttribute('href') || ''));
         if (dl) dl.after(a); else nav.appendChild(a);
+      }
+      if (!nav.querySelector('a[href$="love/index.html"]')) {
+        const a = document.createElement('a');
+        a.href = (inSub ? '../' : '') + 'love/index.html';
+        a.textContent = 'Love';
+        if (/\/love\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
+        const sky = Array.from(nav.querySelectorAll('a')).find((x) => /sky\/index\.html$/.test(x.getAttribute('href') || ''));
+        if (sky) sky.after(a); else nav.appendChild(a);
       }
       if (!nav.querySelector('a[href$="academy.html"]')) {
         const a = document.createElement('a');
@@ -737,6 +745,7 @@
       add('resources.html', 'Resources');
       add('tools/media-downloader.html', 'Media downloader');
       add('sky/index.html', 'Sky');
+      add('love/index.html', 'Love');
       add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {

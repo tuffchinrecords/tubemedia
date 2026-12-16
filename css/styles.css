@@ -290,6 +290,18 @@ td strong{color:var(--ink)}
 .sky-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--black);display:inline-block;background:currentColor}
 .sky-facts h3{font-size:1.5rem;line-height:1.05;margin:.35rem 0 .5rem}
 
+/* love: dating network + AI wingman */
+.lv-card{display:flex;flex-direction:column;gap:.6rem}
+.lv-head{display:flex;align-items:center;gap:.85rem}
+.lv-avatar{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:1.35rem;color:#000;border:2px solid var(--black);flex:none;box-shadow:3px 3px 0 var(--pink)}
+.lv-score{font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--lime)}
+.lv-pill{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.22rem .55rem;border:2px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.lv-msg{display:flex;flex-direction:column;gap:.55rem;max-height:320px;overflow:auto;margin:.8rem 0}
+.lv-bubble{max-width:86%;padding:.55rem .8rem;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-size:.92rem;line-height:1.45}
+.lv-bubble--me{margin-left:auto;background:var(--lime);color:#000;border-color:var(--black)}
+.lv-sug{display:flex;flex-direction:column;gap:.35rem;border-left:3px solid var(--lime);padding:.15rem 0 .15rem .7rem}
+.lv-sug p{margin:0;color:var(--ink-2);font-size:.92rem}
+
 /* footer */
 .site-footer{margin-top:clamp(2.5rem,7vw,4.5rem);border-top:2px solid var(--line);background:var(--bg-2);padding:2.2rem 0 1.4rem;content-visibility:auto;contain-intrinsic-size:auto 420px}
 .footer-grid{display:grid;gap:1.8rem}
