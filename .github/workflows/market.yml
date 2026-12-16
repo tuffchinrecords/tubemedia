@@ -38,5 +38,6 @@ jobs:
             echo "No market snapshot changes to commit."
           else
             git commit -m "Save market snapshot"
+            git pull --rebase origin main || true
             git push
           fi

@@ -38,5 +38,6 @@ jobs:
             echo "Nothing to minify."
           else
             git commit -m "Minify CSS and JS, load AdSense on idle"
+            git pull --rebase origin main || true
             git push
           fi
