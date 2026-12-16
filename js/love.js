@@ -37,20 +37,43 @@
     ];
 
     const state = { profile: null, liked: [], passed: [], matched: [], chats: {}, active: '', tone: 'warm' };
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) {
-        const old = JSON.parse(raw);
-        if (old && typeof old === 'object') {
-          state.profile = old.profile || null;
-          state.liked = Array.isArray(old.liked) ? old.liked : [];
-          state.passed = Array.isArray(old.passed) ? old.passed : [];
-          state.matched = Array.isArray(old.matched) ? old.matched : [];
-          state.chats = old.chats && typeof old.chats === 'object' ? old.chats : {};
-        }
+    let signedIn = null;      // { email, name } while signed in to an account
+    let localOnly = false;    // true when there is no account server here (static host)
+    let saveTimer = 0;
+    const LOCAL_KEY = 'tm_love_local';
+
+    const save = () => {
+      if (localOnly) {
+        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+        return;
       }
-    } catch (e) { /* ignore */ }
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } };
+      if (!signedIn) return;
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveTimer = 0;
+        fetch('/api/love/state', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ state: state })
+        }).catch(() => { /* the next change will try again */ });
+      }, 350);
+    };
+
+    const applyState = (s) => {
+      state.profile = null;
+      state.liked = [];
+      state.passed = [];
+      state.matched = [];
+      state.chats = {};
+      state.active = '';
+      if (!s || typeof s !== 'object') return;
+      if (s.profile && typeof s.profile === 'object') state.profile = s.profile;
+      state.liked = Array.isArray(s.liked) ? s.liked : [];
+      state.passed = Array.isArray(s.passed) ? s.passed : [];
+      state.matched = Array.isArray(s.matched) ? s.matched : [];
+      state.chats = s.chats && typeof s.chats === 'object' ? s.chats : {};
+      state.active = typeof s.active === 'string' ? s.active : '';
+    };
     const byId = (id) => PROFILES.find((p) => p.id === id) || null;
     const first = (n) => String(n || '').split(' ')[0];
     const swatch = (name) => {
@@ -119,7 +142,7 @@
       if (chosen.size < 2) { if (live) live.textContent = 'Pick at least two interests so matchmaking has something to work with.'; return; }
       state.profile = { name: name, age: Math.round(age), city: city, looking: looking, bio: bio, interests: Array.from(chosen) };
       save();
-      if (live) live.textContent = 'Saved in this browser. Open Discover to see your matches.';
+      if (live) live.textContent = 'Saved to your account. Open Discover to see your matches.';
       status();
       showTab('discover');
       track('love');
@@ -594,20 +617,28 @@
     const status = () => {
       const el = $('#lv-status');
       if (!el) return;
-      if (!state.profile) { el.textContent = 'No profile yet — fill in your name, age and interests to start.'; return; }
-      el.textContent = 'Profile: ' + state.profile.name + ', ' + state.profile.age + ' · ' + state.matched.length + (state.matched.length === 1 ? ' match' : ' matches') + ' · AI runs in your browser, nothing is sent.';
+      const who = signedIn ? 'Signed in as ' + signedIn.email + ' · ' : '';
+      if (localOnly) {
+        el.textContent = who + (state.profile
+          ? 'Local only — ' + state.profile.name + ', ' + state.profile.age + ' · ' + state.matched.length + (state.matched.length === 1 ? ' match' : ' matches') + ' · saved in this browser only.'
+          : 'Local only — no account, nothing leaves this browser. Fill in your profile to start.');
+        return;
+      }
+      if (!state.profile) { el.textContent = who + 'No Love profile yet — fill in your name, age and interests to start.'; return; }
+      el.textContent = who + 'Profile: ' + state.profile.name + ', ' + state.profile.age + ' · ' + state.matched.length + (state.matched.length === 1 ? ' match' : ' matches') + ' · saved to your account · AI runs in your browser.';
     };
 
     if ($('#lv-reset')) {
       $('#lv-reset').addEventListener('click', () => {
-        try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+        try { localStorage.removeItem(KEY); localStorage.removeItem(LOCAL_KEY); } catch (e) { /* ignore */ }
         state.profile = null;
         state.liked = [];
         state.passed = [];
         state.matched = [];
         state.chats = {};
         state.active = '';
-        if (live) live.textContent = 'Demo reset. This browser has no Love data now.';
+        save();
+        if (live) live.textContent = 'Cleared. Your Love profile, matches and chats are gone from your account.';
         if (card) renderDiscover();
         if (thread) thread.textContent = '';
         if (chatBox) chatBox.hidden = true;
@@ -621,10 +652,182 @@
       });
     }
 
-    loadForm();
-    status();
-    showTab(state.profile ? 'discover' : 'profile');
-    if (state.profile && state.matched.length && !state.active) state.active = state.matched[0];
+    /* ---------- accounts: sign in with your email ---------- */
+    const AUTH = $('#lv-account');
+    const AUTH_FORM = $('#lv-auth-form');
+    const AUTH_TITLE = $('#lv-acct-title');
+    const AUTH_NOTE = $('#lv-acct-note');
+    const AUTH_SUBMIT = $('#lv-auth-submit');
+    const AUTH_SWITCH = $('#lv-auth-switch');
+    const AUTH_LIVE = $('#lv-auth-live');
+    const AUTH_NAME_FIELD = $('#lv-name-field');
+    const AUTH_LOCAL = $('#lv-local-continue');
+    const ACCT_WHO = $('#lv-acct-who');
+    const SIGNOUT = $('#lv-signout');
+    const TABS = $('.tabs');
+    let authMode = 'signin';
+
+    const setMode = (mode) => {
+      authMode = mode;
+      if (AUTH_TITLE) AUTH_TITLE.textContent = mode === 'signup' ? 'Create your account' : 'Sign in with your email';
+      if (AUTH_SUBMIT) AUTH_SUBMIT.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+      if (AUTH_NAME_FIELD) AUTH_NAME_FIELD.hidden = mode !== 'signup';
+      if (AUTH_SWITCH) AUTH_SWITCH.textContent = mode === 'signup' ? 'Sign in instead' : 'Create an account instead';
+      if (AUTH_NOTE) {
+        AUTH_NOTE.textContent = mode === 'signup'
+          ? 'An email address and a password of 8+ characters with at least one letter and one number. Only a scrypt hash of your password is kept on this site’s server — never the password itself, and no email is sent to you.'
+          : 'Use the email address and password you signed up with. Your Love profile, matches and chats are kept with your account on this site’s server.';
+      }
+      if ($('#lv-password')) $('#lv-password').setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+    };
+
+    const syncChips = () => {
+      const list = (state.profile && Array.isArray(state.profile.interests)) ? state.profile.interests : [];
+      chosen.clear();
+      list.forEach((x) => chosen.add(x));
+      if (interestBox) $$('button', interestBox).forEach((b) => b.setAttribute('aria-pressed', String(chosen.has(b.textContent))));
+    };
+
+    const gateOn = (allowLocal) => {
+      if (AUTH) AUTH.hidden = false;
+      if (TABS) TABS.hidden = true;
+      ['profile', 'discover', 'matches'].forEach((k) => { const el = $('#lv-' + k); if (el) el.hidden = true; });
+      if (AUTH_LOCAL) AUTH_LOCAL.hidden = !allowLocal;
+      if (SIGNOUT) SIGNOUT.hidden = true;
+      if (ACCT_WHO) ACCT_WHO.textContent = '';
+    };
+
+    const showApp = () => {
+      if (AUTH) AUTH.hidden = true;
+      if (TABS) TABS.hidden = false;
+      if (SIGNOUT) SIGNOUT.hidden = localOnly;
+      if (ACCT_WHO) ACCT_WHO.textContent = signedIn ? 'Signed in as ' + signedIn.email : (localOnly ? 'Local only — not signed in.' : '');
+      syncChips();
+      loadForm();
+      status();
+      showTab(state.profile ? 'discover' : 'profile');
+      if (state.profile && state.matched.length && !state.active) state.active = state.matched[0];
+    };
+
+    const loadState = async () => {
+      try {
+        const res = await fetch('/api/love/state', { cache: 'no-store', headers: { accept: 'application/json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        applyState(data && data.state);
+      } catch (e) { /* ignore: the page still works, just without the old data */ }
+    };
+
+    const checkMe = async () => {
+      try {
+        const res = await fetch('/api/auth/me', { cache: 'no-store', headers: { accept: 'application/json' } });
+        if (res.status === 401) return { api: true, user: null };
+        if (!res.ok) return { api: false, user: null };
+        const data = await res.json();
+        return { api: true, user: data && data.email ? data : null };
+      } catch (e) {
+        return { api: false, user: null };
+      }
+    };
+
+    if (AUTH_SWITCH) {
+      AUTH_SWITCH.addEventListener('click', () => {
+        setMode(authMode === 'signup' ? 'signin' : 'signup');
+        if (AUTH_LIVE) AUTH_LIVE.textContent = '';
+      });
+    }
+
+    if (AUTH_FORM) {
+      AUTH_FORM.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!AUTH_LIVE) return;
+        const email = ($('#lv-email') ? $('#lv-email').value : '').trim();
+        const password = $('#lv-password') ? $('#lv-password').value : '';
+        const name = $('#lv-account-name') ? $('#lv-account-name').value.trim() : '';
+        AUTH_LIVE.textContent = authMode === 'signup' ? 'Creating your account…' : 'Signing in…';
+        try {
+          const res = await fetch('/api/auth/' + (authMode === 'signup' ? 'signup' : 'signin'), {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(authMode === 'signup' ? { email: email, password: password, name: name } : { email: email, password: password })
+          });
+          let data = null;
+          try { data = await res.json(); } catch (err) { data = null; }
+          if (!res.ok) {
+            AUTH_LIVE.textContent = data && data.error ? String(data.error) : 'Something went wrong — try again.';
+            return;
+          }
+          signedIn = { email: data.email, name: data.name };
+          localOnly = false;
+          AUTH_LIVE.textContent = '';
+          if ($('#lv-password')) $('#lv-password').value = '';
+          await loadState();
+          if (!state.profile && $('#lv-name')) $('#lv-name').value = data.name || '';
+          showApp();
+          track('love');
+        } catch (err) {
+          AUTH_LIVE.textContent = 'The account server did not answer. Tap Run so the preview runs the site’s server, or check your connection and try again.';
+        }
+      });
+    }
+
+    if (AUTH_LOCAL) {
+      AUTH_LOCAL.addEventListener('click', () => {
+        localOnly = true;
+        if (AUTH) AUTH.hidden = true;
+        if (TABS) TABS.hidden = false;
+        try {
+          const raw = localStorage.getItem(LOCAL_KEY);
+          if (raw) applyState(JSON.parse(raw));
+        } catch (e) { /* ignore */ }
+        showApp();
+      });
+    }
+
+    if (SIGNOUT) {
+      SIGNOUT.addEventListener('click', async () => {
+        try {
+          await fetch('/api/auth/signout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+        } catch (e) { /* ignore */ }
+        signedIn = null;
+        state.profile = null;
+        state.liked = [];
+        state.passed = [];
+        state.matched = [];
+        state.chats = {};
+        state.active = '';
+        if (AUTH_FORM) AUTH_FORM.reset();
+        setMode('signin');
+        gateOn(false);
+        if (AUTH_LIVE) AUTH_LIVE.textContent = 'You are signed out.';
+        status();
+      });
+    }
+
+    const boot = async () => {
+      setMode('signin');
+      const r = await checkMe();
+      if (r.api) {
+        if (r.user) {
+          signedIn = r.user;
+          await loadState();
+          showApp();
+          return;
+        }
+        gateOn(false);
+        status();
+        return;
+      }
+      /* no account server on this host: offer the older local-only version */
+      localOnly = true;
+      gateOn(true);
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) applyState(JSON.parse(raw));
+      } catch (e) { /* ignore */ }
+      status();
+    };
+    boot();
   };
 
   if (document.body && document.body.dataset.page === 'love') initLove();

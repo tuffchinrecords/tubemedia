@@ -58,9 +58,9 @@
         <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
         <a href="index.html">Love</a> <span aria-hidden="true">/</span> <span>App</span>
       </nav>
-      <span class="kicker">Love · Free · 18+ · No account</span>
+      <span class="kicker">Love · Free · 18+ · Email account</span>
       <h1>Tube Media <span class="hl-lime">Love</span></h1>
-      <p class="lead">A dating social network that runs in your browser. Make a profile, let the matchmaking score who fits you, then let the AI wingman write the right sentence — the opener, the reply, and a check before you send.</p>
+      <p class="lead">A dating social network with real accounts. Sign up with your email and a password, make a profile, let the matchmaking score who fits you, then let the AI wingman write the right sentence — the opener, the reply, and a check before you send.</p>
     </div>
   </section>
 
@@ -68,7 +68,33 @@
     <div class="wrap">
       <p class="sky-stat" id="lv-status" aria-live="polite" style="margin-bottom:.9rem"></p>
 
-      <div class="tabs" role="tablist" aria-label="Love app">
+      <section class="card calc-form" id="lv-account" aria-label="Your account" hidden>
+        <span class="guide-tag">Your account</span>
+        <h2 class="form-title" id="lv-acct-title">Sign in with your email</h2>
+        <p class="form-note" id="lv-acct-note">Use the email address and password you signed up with. Your profile, matches and chats are kept with your account on this site’s server.</p>
+        <form id="lv-auth-form" novalidate>
+          <div class="field">
+            <label for="lv-email">Email</label>
+            <input id="lv-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="254">
+          </div>
+          <div class="field">
+            <label for="lv-password">Password</label>
+            <input id="lv-password" name="password" type="password" placeholder="8+ characters, a letter and a number" maxlength="200">
+          </div>
+          <div class="field" id="lv-name-field" hidden>
+            <label for="lv-account-name">Your name</label>
+            <input id="lv-account-name" name="name" type="text" maxlength="24" autocomplete="given-name" placeholder="e.g. Alex">
+          </div>
+          <p class="live-result" id="lv-auth-live" aria-live="polite"></p>
+          <button class="btn" type="submit" id="lv-auth-submit">Sign in</button>
+        </form>
+        <div class="sky-row">
+          <button class="sky-btn" type="button" id="lv-auth-switch">Create an account instead</button>
+          <button class="sky-btn" type="button" id="lv-local-continue" hidden>Continue locally</button>
+        </div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Love app" hidden>
         <button type="button" class="tab" role="tab" id="lv-tab-profile" data-lv-tab="profile" aria-selected="true">Profile</button>
         <button type="button" class="tab" role="tab" id="lv-tab-discover" data-lv-tab="discover" aria-selected="false">Discover</button>
         <button type="button" class="tab" role="tab" id="lv-tab-matches" data-lv-tab="matches" aria-selected="false">Matches &amp; chat</button>
@@ -106,10 +132,12 @@
           <div class="chips" id="lv-interests" role="group" aria-label="Your interests" style="margin-top:.6rem"></div>
           <p class="live-result" id="lv-live" aria-live="polite"></p>
           <button class="btn" type="submit">Save profile</button>
-          <p class="form-note">Everything here is stored only in this browser (localStorage). No account, no email, no password, nothing sent to a server. You must be 18 or over.</p>
+          <p class="form-note">Saved to your account on this site’s server, so your profile, matches and chats come back when you sign in on another device. Only a scrypt hash of your password is kept — never the password itself. You must be 18 or over.</p>
           <div class="sky-row">
-            <button class="sky-btn" type="button" id="lv-reset">Reset the demo</button>
+            <button class="sky-btn" type="button" id="lv-signout">Sign out</button>
+            <button class="sky-btn" type="button" id="lv-reset">Reset my Love data</button>
           </div>
+          <p class="form-note" id="lv-acct-who"></p>
         </form>
 
         <div class="card">
@@ -193,8 +221,8 @@
     <div class="wrap">
       <div class="article">
         <h2>What Tube Media Love is</h2>
-        <p>Tube Media Love is a free dating social network that runs entirely in your browser. You fill in a short profile — a name, your age, your city, what you are looking for, a line about you and the interests that matter to you — and the page works from there. In this demo the people you see are sample profiles, not real accounts, and your profile, likes, matches and chats are stored only in this browser's localStorage.</p>
-        <p>Two things make it different: <strong>AI matchmaking</strong> that explains every match with reasons instead of a mysterious order, and an <strong>AI wingman</strong> that writes the sentence you actually send — the opener, the reply, and a check on what you typed before you send it.</p>
+        <p>Tube Media Love is a free dating social network with real email accounts. You sign up with an email address and a password (stored only as a scrypt hash on the site's server, never as text), then fill in a short profile — a name, your age, your city, what you are looking for, a line about you and the interests that matter to you. Your profile, likes, matches and chats are kept with your account, so they come back when you sign in again — including on another device. The people you see in Discover are sample profiles, not real users.</p>
+        <p>Two things make it different: <strong>AI matchmaking</strong> that explains every match with reasons instead of a mysterious order, and an <strong>AI wingman</strong> that writes the sentence you actually send — the opener, the reply, and a check on what you typed before you send it. The AI runs in your browser and is rule-based.</p>
         <h2>The right sentence, not just a message</h2>
         <p>Most conversations on dating apps die in the first line. “Hey” gives the other person nothing to answer; “you are beautiful” gets forgotten; “send me your bank card” ends everything. The wingman flips that around: it looks at what you share, uses the other person's name once, says one specific thing about them and asks one easy question. It stays light, honest and short — and it never pressures anyone.</p>
         <ul>
@@ -203,7 +231,7 @@
           <li><strong>Check my sentence:</strong> flags the classic mistakes and suggests a better line before you send.</li>
         </ul>
         <h2>Safety and respect are part of the design</h2>
-        <p>Love is for adults only. Never send money or codes, never ask for an address or a PIN, and meet in a public place. The block button hides someone and removes the chat from your browser. If anything feels wrong, trust that feeling and report the person on the platform you met them on.</p>
+        <p>Love is for adults only. Never send money or codes, never ask for an address or a PIN, and meet in a public place. The block button hides someone and removes the chat from your account. If anything feels wrong, trust that feeling and report the person on the platform you met them on.</p>
         <ul class="link-grid">
           <li><a href="index.html">Love hub</a></li>
           <li><a href="../tools/earnings-calculator.html">Earnings calculator</a></li>
@@ -248,7 +276,7 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© <span data-year>2026</span> Tube Media. Tube Media Love is a browser demo: the sample profiles are not real people, the AI wingman is rule-based, and everything stays in your browser. 18+ only. Never send money to a match. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+    <p>© <span data-year>2026</span> Tube Media. Tube Media Love uses email accounts stored on this site's server: only a scrypt hash of your password is kept, and your profile, matches and chats are kept with your account. The sample profiles are not real people and the AI wingman is rule-based. 18+ only. Never send money to a match. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
   </div>
 </footer>
 
