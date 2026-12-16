@@ -68,7 +68,7 @@
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="sky-bar">
-        <p class="sky-stat"><strong id="fr-count">No aircraft</strong> <span class="sky-demo" id="fr-demo" hidden>Demo</span></p>
+        <p class="sky-stat"><strong id="fr-count">No aircraft</strong></p>
         <p class="sky-stat" id="fr-next"></p>
       </div>
       <div class="sky-stage" id="fr-stage">
@@ -96,7 +96,7 @@
             <li><span class="sky-dot" style="color:#ff2e88"></span>35,000 ft and above</li>
             <li><span class="sky-dot" style="color:#9c9cb0"></span>On the ground</li>
           </ul>
-          <p class="form-note">The radar asks for the flights within about 150 nautical miles (280 km) of the city you pick. Only the map centre and radius are sent to the flight feed — never your name, account or any other data.</p>
+          <p class="form-note">The radar asks for the flights within 250 nautical miles (about 460 km) of the city you pick — the most the public feed allows. Only the map centre and radius are sent to the flight feed — never your name, account or any other data.</p>
         </div>
 
         <div class="card" aria-live="polite">
@@ -113,8 +113,9 @@
     <div class="wrap">
       <div class="article">
         <h2>Where the flight data comes from</h2>
-        <p>The positions come from public ADS-B networks — <strong>adsb.lol</strong> first, with the <strong>OpenSky Network</strong> as a fallback. ADS-B is the radio signal aircraft broadcast with their position, altitude, speed and heading; volunteers with cheap receivers feed it to the network. That is why coverage is great near airports and cities, and thin over the ocean and remote land. Positions can lag a few seconds; some aircraft have no callsign or type in the feed.</p>
-        <p>The data is fetched by a small function on our site (a Cloudflare Pages function at <code>/api/flights</code>) so your browser never has to fight cross-origin limits, and nothing is stored. The aircraft list refreshes every 10 seconds while the page is in view, and stops refreshing when the tab is hidden.</p>
+        <p>The positions come from public ADS-B networks — <strong>adsb.lol</strong> first, with the <strong>OpenSky Network</strong> as a fallback. ADS-B is the radio signal aircraft broadcast with their position, altitude, speed, heading and vertical rate; volunteers with receivers feed it to the network. That is why coverage is great near airports and cities, and thin over the ocean and remote land. Positions can lag a few seconds; a fix older than 90 seconds is dropped rather than drawn as if it were current.</p>
+        <p>The flight's <strong>path</strong> has three parts: the <strong>trail</strong> of positions it flew between feeds, a <strong>heading line</strong> of two minutes at its ground speed, and — for the selected flight — a predicted <strong>path ahead</strong> of 8 minutes along the great circle of its heading. Its <strong>route</strong> (airline, origin and destination airports) comes from the public callsign database <strong>adsbdb.com</strong>, and the route is drawn as a dashed great circle between the two airports.</p>
+        <p>The feed is fetched through <code>/api/flights</code> on this site — a Cloudflare Pages function in production and the same route on the site's small Node server — so your browser never has to fight cross-origin limits, and nothing is stored. The list refreshes about every 6 seconds while the page is in view and stops when the tab is hidden. There are <strong>no sample or demo aircraft</strong>: if the feed cannot be reached, the radar says so and shows nothing fake.</p>
         <h2>How to read the radar</h2>
         <ul>
           <li><strong>Icons</strong> are rotated to the aircraft's heading (up is north). <strong>Colour</strong> is altitude: cyan below 10,000 ft, lime to 25,000 ft, yellow to 35,000 ft, pink above.</li>
@@ -140,8 +141,8 @@
             <p>Either there are none in the feed within the circle right now, or the crowd of receivers is thin there. Zoom out a little, tap “Use my location”, or try a city with a big airport.</p>
           </details>
           <details>
-            <summary>Why does it say “Demo” sometimes?</summary>
-            <p>On a preview host without the <code>/api/flights</code> function (or when the public feeds are down or rate-limited), the radar shows clearly-labelled sample aircraft so you can see how it works. The live feed runs on youtubemedia.com.</p>
+            <summary>What if the feed cannot be reached?</summary>
+            <p>The radar shows a clear message and <strong>no fake aircraft</strong> — there is no demo mode. On the preview, tap Run so the site runs with its small server (the Dockerfile) and <code>/api/flights</code> answers; on youtubemedia.com the Cloudflare Pages function answers the same route. If the public feeds are rate-limited, try again in a minute.</p>
           </details>
           <details>
             <summary>What does “Use my location” send?</summary>
@@ -198,7 +199,7 @@
     {
       "@type": "Question",
       "name": "Is the flight radar live?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It refreshes every 10 seconds from public ADS-B feeds (adsb.lol, with OpenSky as fallback). Positions can lag a few seconds and coverage depends on volunteer receivers nearby." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It refreshes about every 6 seconds from public ADS-B feeds (adsb.lol, with OpenSky as fallback) and moves each aircraft along its heading between fixes by dead reckoning. Positions can lag a few seconds and coverage depends on volunteer receivers nearby." }
     },
     {
       "@type": "Question",
@@ -207,8 +208,8 @@
     },
     {
       "@type": "Question",
-      "name": "Why does it show a Demo label sometimes?",
-      "acceptedAnswer": { "@type": "Answer", "text": "On a preview host without the /api/flights function, or when the public feeds are down or rate-limited, the radar shows clearly-labelled sample aircraft. The live feed runs on youtubemedia.com." }
+      "name": "What if the feed cannot be reached?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The radar says so and shows no fake aircraft: there is no demo mode. On the preview, tap Run so the site runs with its small server and /api/flights answers; on youtubemedia.com the Cloudflare Pages function answers the same route." }
     },
     {
       "@type": "Question",

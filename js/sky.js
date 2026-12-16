@@ -534,8 +534,11 @@
     const state = {
       lat: 17.98, lon: -76.80, z: 5.4,
       aircraft: [], source: '', updated: 0, sel: '', hover: '',
-      countdown: 0, busy: false, error: '', demo: false
+      countdown: 0, busy: false, error: '', route: null
     };
+    const trails = {};
+    const routeCache = new Map();
+    let routeTried = '';
     let W = 0, H = 0, running = false, raf = 0, lastT = 0, dirty = true, fetchTimer = 0;
     let frame = 0;
     const markers = [];
@@ -624,42 +627,96 @@
       return 3440.065 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     };
 
-    const demoList = () => {
-      const names = ['TUB101', 'SKY230', 'ATL447', 'KGN902', 'RAD31', 'SUN407', 'MAP590', 'JMA118', 'FLE902', 'CAR88', 'WVM77', 'KNG22'];
-      const out = [];
-      const rng = clamp(radiusOf(), 40, 150) / 60 * 0.7;
-      for (let i = 0; i < names.length; i += 1) {
-        const a = Math.random() * Math.PI * 2;
-        const d = Math.sqrt(Math.random()) * rng;
-        out.push({
-          id: 'demo-' + i,
-          callsign: names[i],
-          lat: state.lat + Math.sin(a) * d,
-          lon: state.lon + Math.cos(a) * d / Math.max(0.25, Math.cos(rad(state.lat))),
-          alt: Math.round(5000 + Math.random() * 34000),
-          gs: Math.round(260 + Math.random() * 300),
-          track: Math.round(Math.random() * 360),
-          vrate: Math.round((Math.random() - 0.5) * 1800),
-          squawk: '', type: '', reg: '', operator: '', ground: false, t: Date.now()
-        });
+    const gcPoint = (lat1, lon1, lat2, lon2, f) => {
+      const p1 = rad(lat1), l1 = rad(lon1), p2 = rad(lat2), l2 = rad(lon2);
+      const d = 2 * Math.asin(Math.sqrt(Math.pow(Math.sin((p2 - p1) / 2), 2) + Math.cos(p1) * Math.cos(p2) * Math.pow(Math.sin((l2 - l1) / 2), 2)));
+      if (!d) return { lat: lat1, lon: lon1 };
+      const A = Math.sin((1 - f) * d) / Math.sin(d);
+      const B = Math.sin(f * d) / Math.sin(d);
+      const x = A * Math.cos(p1) * Math.cos(l1) + B * Math.cos(p2) * Math.cos(l2);
+      const y = A * Math.cos(p1) * Math.sin(l1) + B * Math.cos(p2) * Math.sin(l2);
+      const z = A * Math.sin(p1) + B * Math.sin(p2);
+      return { lat: Math.atan2(z, Math.sqrt(x * x + y * y)) / D2R, lon: Math.atan2(y, x) / D2R };
+    };
+
+    const destPoint = (lat, lon, brgDeg, nm) => {
+      const d = Math.max(0, nm) / 3440.065;
+      const br = rad(brgDeg), p1 = rad(lat), l1 = rad(lon);
+      const p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(br));
+      const l2 = l1 + Math.atan2(Math.sin(br) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+      return { lat: p2 / D2R, lon: ((l2 / D2R + 540) % 360) - 180 };
+    };
+
+    /* a screen position that stays near the view even when the point wraps past the dateline */
+    const screenOf = (lat, lon) => {
+      const p = toScreen(lat, lon);
+      const ws = worldSize();
+      for (let i = 0; i < 3; i += 1) {
+        if (p.x - W / 2 > ws / 2) p.x -= ws;
+        else if (p.x - W / 2 < -ws / 2) p.x += ws;
       }
-      return out;
+      return p;
+    };
+
+    /* the route for a callsign from the public adsbdb database (airline, origin, destination) */
+    const loadRoute = async (callsign) => {
+      const cs = String(callsign || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!cs) {
+        routeTried = '';
+        state.route = null;
+        showDetail();
+        return;
+      }
+      if (routeTried === cs) return;
+      routeTried = cs;
+      state.route = null;
+      if (routeCache.has(cs)) {
+        state.route = routeCache.get(cs);
+        showDetail();
+        return;
+      }
+      const done = (r) => {
+        routeCache.set(cs, r);
+        if (routeTried === cs) {
+          state.route = r;
+          showDetail();
+          dirty = true;
+        }
+      };
+      try {
+        const res = await fetch('https://api.adsbdb.com/v0/callsign/' + encodeURIComponent(cs), { cache: 'no-store' });
+        if (res.ok) {
+          const j = await res.json();
+          const fr = j && j.response && j.response.flightroute ? j.response.flightroute : null;
+          if (fr && fr.origin && fr.destination) {
+            done({
+              callsign: fr.callsign || cs,
+              airline: fr.airline && fr.airline.name ? fr.airline.name : '',
+              o: { iata: fr.origin.iata_code, icao: fr.origin.icao_code, name: fr.origin.name, city: fr.origin.municipality, country: fr.origin.country_name, lat: Number(fr.origin.latitude), lon: Number(fr.origin.longitude) },
+              d: { iata: fr.destination.iata_code, icao: fr.destination.icao_code, name: fr.destination.name, city: fr.destination.municipality, country: fr.destination.country_name, lat: Number(fr.destination.latitude), lon: Number(fr.destination.longitude) }
+            });
+            return;
+          }
+        }
+      } catch (e) { /* the route lookup is optional */ }
+      done(null);
     };
 
     const setStatus = () => {
       const n = state.aircraft.length;
-      if (COUNT) COUNT.textContent = n ? n + (n === 1 ? ' aircraft' : ' aircraft') : 'No aircraft';
-      if (DEMO) DEMO.hidden = !state.demo;
+      if (COUNT) COUNT.textContent = n ? n + (n === 1 ? ' aircraft' : ' aircraft') : 'No aircraft in range';
       if (!STATUS) return;
-      if (state.demo) {
-        STATUS.textContent = 'Sample aircraft (demo) — the live feed runs on youtubemedia.com';
-      } else if (state.error) {
+      if (state.error) {
         STATUS.textContent = state.error;
-      } else {
-        const d = new Date(state.updated || Date.now());
-        const p2 = (x) => String(x).padStart(2, '0');
-        STATUS.textContent = 'Live · ' + (state.source === 'opensky' ? 'OpenSky Network' : 'adsb.lol') + ' · ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + ' · within ' + Math.round(radiusOf()) + ' nm';
+        return;
       }
+      if (!state.updated) {
+        STATUS.textContent = 'Asking the public flight feed…';
+        return;
+      }
+      const d = new Date(state.updated);
+      const p2 = (x) => String(x).padStart(2, '0');
+      STATUS.textContent = 'Live · ' + (state.source === 'opensky' ? 'OpenSky Network' : 'adsb.lol') + ' · updated ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + ' · within ' + Math.round(Math.min(250, radiusOf())) + ' nm · routes from adsbdb.com';
     };
 
     const showDetail = () => {
@@ -679,21 +736,32 @@
       if (!D_LIST) return;
       D_LIST.textContent = '';
       const alt = Number(a.alt) || 0;
-      const isDemo = String(a.id).indexOf('demo-') === 0;
-      const pos = isDemo ? { lat: Number(a.lat), lon: Number(a.lon) } : drift(a, Date.now());
+      loadRoute(a.callsign);
+      const pos = drift(a, Date.now());
       const dnm = nmBetween(state.lat, state.lon, pos.lat, pos.lon);
       const brg = bearing(state.lat, state.lon, pos.lat, pos.lon);
-      const age = isDemo ? 0 : Math.max(0, Math.round((Date.now() - (Number(a.t) || Date.now())) / 1000));
+      const age = Math.max(0, Math.round((Date.now() - (Number(a.t) || Date.now())) / 1000));
       const vr = Number(a.vrate) || 0;
+      const gs = Number(a.gs) || 0;
+      const rt = state.route;
+      const cs = String(a.callsign || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      let routeText = '—';
+      if (rt && rt.o && rt.d) routeText = rt.o.iata + ' → ' + rt.d.iata + ' · ' + rt.o.city + ', ' + rt.o.country + ' → ' + rt.d.city + ', ' + rt.d.country;
+      else if (cs && routeTried !== cs) routeText = 'Looking up…';
+      else if (cs) routeText = 'Not in the public callsign database';
+      const ahead = gs > 30 ? destPoint(pos.lat, pos.lon, Number(a.track) || 0, gs * 8 / 60) : null;
       const rows = [
         ['Altitude', a.ground ? 'On the ground' : Math.round(alt).toLocaleString('en-US') + ' ft · FL' + String(Math.round(alt / 100)).padStart(3, '0')],
         ['Trend', Math.abs(vr) < 50 ? 'Level' : (vr > 0 ? 'Climbing ' : 'Descending ') + Math.abs(Math.round(vr)).toLocaleString('en-US') + ' ft/min'],
-        ['Ground speed', Math.round(Number(a.gs) || 0) + ' kt · ' + Math.round((Number(a.gs) || 0) * 1.852) + ' km/h'],
+        ['Ground speed', Math.round(gs) + ' kt · ' + Math.round(gs * 1.852) + ' km/h'],
         ['Heading', Math.round(Number(a.track) || 0) + '° ' + wind(Number(a.track) || 0)],
+        ['Airline', rt && rt.airline ? rt.airline : '—'],
+        ['Route', routeText],
+        ['Path ahead (8 min)', ahead ? ahead.lat.toFixed(2) + ', ' + ahead.lon.toFixed(2) + ' · ' + Math.round(gs * 8 / 60) + ' nm' : '—'],
         ['From the map centre', Math.round(dnm) + ' nm at ' + Math.round(brg) + '° ' + wind(brg)],
         ['Squawk', a.squawk || '—'],
         ['Position', pos.lat.toFixed(3) + ', ' + pos.lon.toFixed(3)],
-        ['Position age', isDemo ? 'Demo aircraft' : age + ' s · advanced by dead reckoning from speed and heading']
+        ['Fix age', age + ' s · moved by dead reckoning from speed and heading since then']
       ];
       rows.forEach((row) => {
         const li = document.createElement('li');
@@ -710,30 +778,45 @@
       state.busy = true;
       const dist = Math.round(clamp(radiusOf(), 20, 250));
       let ok = false;
+      let message = '';
+      const old = new Map(state.aircraft.map((a) => [a.id, a]));
       try {
         const res = await fetch('/api/flights?lat=' + state.lat.toFixed(3) + '&lon=' + state.lon.toFixed(3) + '&dist=' + dist, { cache: 'no-store' });
         const type = res.headers.get('content-type') || '';
-        if (res.ok && type.indexOf('json') > -1) {
+        if (type.indexOf('json') > -1) {
           const data = await res.json();
-          if (data && Array.isArray(data.aircraft)) {
+          if (res.ok && data && Array.isArray(data.aircraft)) {
+            const now = Date.now();
+            data.aircraft.forEach((a) => {
+              const prev = old.get(a.id);
+              if (prev && Number.isFinite(Number(prev.lat))) {
+                const tr = trails[a.id] || (trails[a.id] = []);
+                tr.push({ lat: Number(prev.lat), lon: Number(prev.lon) });
+                if (tr.length > 12) tr.shift();
+              }
+              a.t = now;
+            });
+            const keep = {};
+            data.aircraft.forEach((a) => { if (trails[a.id]) keep[a.id] = trails[a.id]; });
+            Object.keys(trails).forEach((id) => { if (!keep[id]) delete trails[id]; });
             state.aircraft = data.aircraft;
             state.source = data.source || 'feed';
-            state.updated = data.updated || Date.now();
+            state.updated = data.updated || now;
             state.error = '';
-            state.demo = false;
             ok = true;
           } else if (data && data.error) {
-            state.error = String(data.error);
+            message = String(data.error);
           }
         }
-      } catch (e) { /* ignored: preview and static hosts have no /api/flights */ }
-      if (!ok) {
-        state.demo = true;
-        state.error = '';
-        state.aircraft = demoList();
-        if (!state.sel) state.sel = state.aircraft.length ? state.aircraft[0].id : '';
+      } catch (e) {
+        message = '';
       }
-      state.aircraft.forEach((a) => { if (!a.t) a.t = Date.now(); });
+      if (!ok) {
+        state.aircraft = [];
+        state.updated = 0;
+        Object.keys(trails).forEach((id) => { delete trails[id]; });
+        state.error = message || 'The live flight feed is not answering right now. Tap Run so the preview runs the site with its server, or try again in a minute.';
+      }
       state.busy = false;
       state.countdown = 6;
       setStatus();
@@ -834,14 +917,60 @@
       lastT = t;
       frame += 1;
       const now = Date.now();
-      const rng = clamp(radiusOf(), 30, 400);
+      const npix = nmPerPx();
+      const rng = Math.min(250, radiusOf());
 
       ctx.fillStyle = '#05060a';
       ctx.fillRect(0, 0, W, H);
       drawTiles();
 
+      /* trails: the path each aircraft has flown between feeds */
+      Object.keys(trails).forEach((id) => {
+        const tr = trails[id];
+        if (!tr || tr.length < 2) return;
+        const isSel = id === state.sel;
+        ctx.strokeStyle = isSel ? 'rgba(200,255,46,.6)' : 'rgba(220,232,255,.16)';
+        ctx.lineWidth = isSel ? 1.8 : 1;
+        ctx.beginPath();
+        tr.forEach((pt, i) => {
+          const q = screenOf(pt.lat, pt.lon);
+          if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+        });
+        ctx.stroke();
+      });
+
+      /* the selected flight's route: origin, destination and the great-circle path */
+      const rt = state.route;
+      if (rt && rt.o && rt.d && Number.isFinite(rt.o.lat) && Number.isFinite(rt.d.lat)) {
+        ctx.strokeStyle = 'rgba(25,231,255,.4)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 5]);
+        ctx.beginPath();
+        for (let k = 0; k <= 80; k += 1) {
+          const g = gcPoint(rt.o.lat, rt.o.lon, rt.d.lat, rt.d.lon, k / 80);
+          const q = screenOf(g.lat, g.lon);
+          if (k === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        [rt.o, rt.d].forEach((ap) => {
+          const q = screenOf(ap.lat, ap.lon);
+          ctx.fillStyle = '#19e7ff';
+          ctx.beginPath();
+          ctx.arc(q.x, q.y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(0,0,0,.8)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+          ctx.fillStyle = 'rgba(25,231,255,.95)';
+          ctx.textAlign = 'center';
+          ctx.fillText(ap.iata || ap.icao || '', q.x, q.y - 9);
+        });
+      }
+
       /* range ring with cardinal marks and its size */
-      const R = Math.min(W, H) / 2 - 8;
+      const R = rng / Math.max(0.01, npix);
       ctx.strokeStyle = 'rgba(200,255,46,.3)';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([6, 6]);
@@ -858,7 +987,7 @@
       ctx.fillStyle = 'rgba(200,255,46,.72)';
       ctx.textAlign = 'center';
       ctx.fillText('N', W / 2, Math.max(12, H / 2 - R + 16));
-      ctx.fillText('S', W / 2, Math.min(H - 8, H / 2 + R - 8));
+      ctx.fillText('S', W / 2, Math.min(H - 8, H / 2 + R - 26));
       ctx.fillText('E', Math.min(W - 12, W / 2 + R - 14), H / 2 + 4);
       ctx.fillText('W', Math.max(12, W / 2 - R + 14), H / 2 + 4);
       ctx.textAlign = 'left';
@@ -867,30 +996,18 @@
       markers.length = 0;
       const labelReqs = [];
       const z = state.z;
-      const npix = nmPerPx();
+      let selA = null;
       for (let i = 0; i < state.aircraft.length; i += 1) {
         const a = state.aircraft[i];
-        let lat = Number(a.lat);
-        let lon = Number(a.lon);
+        if (now - (Number(a.t) || now) > 90000) continue;
+        const d = drift(a, now);
+        const lat = d.lat;
+        const lon = d.lon;
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
-        if (state.demo) {
-          const d = advance(a, dt);
-          a.lat = d.lat;
-          a.lon = d.lon;
-          a.t = now;
-          lat = d.lat;
-          lon = d.lon;
-          const dx = (lon - state.lon) * Math.cos(rad(state.lat));
-          const dy = lat - state.lat;
-          if (Math.hypot(dx, dy) * 60 > rng) a.track = (Number(a.track) + 150 + Math.random() * 60) % 360;
-        } else {
-          const d = drift(a, now);
-          lat = d.lat;
-          lon = d.lon;
-        }
-        const p = toScreen(lat, lon);
+        const p = screenOf(lat, lon);
         if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20) continue;
         const sel = a.id === state.sel;
+        if (sel) selA = { a: a, pos: d };
         const col = altColor(a);
         const size = sel ? 8.4 : clamp(4.4 + (z - 4) * 0.9, 4.4, 8.6);
         /* a short heading line: two minutes of flight at this ground speed */
@@ -914,6 +1031,30 @@
           labelReqs.push({ text: a.callsign, x: p.x + 11, y: p.y - 10, c: sel ? '#c8ff2e' : 'rgba(230,238,252,.85)', force: sel, d: Number(a.alt) || 0 });
         }
         markers.push({ id: a.id, x: p.x, y: p.y, lat: lat, lon: lon });
+      }
+
+      /* the selected aircraft's path ahead: 8 minutes along its heading */
+      if (selA) {
+        const gs = Number(selA.a.gs) || 0;
+        if (!selA.a.ground && gs > 30) {
+          const ahead = destPoint(selA.pos.lat, selA.pos.lon, Number(selA.a.track) || 0, gs * 8 / 60);
+          ctx.strokeStyle = 'rgba(200,255,46,.55)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([5, 6]);
+          ctx.beginPath();
+          for (let k = 0; k <= 32; k += 1) {
+            const g = gcPoint(selA.pos.lat, selA.pos.lon, ahead.lat, ahead.lon, k / 32);
+            const q = screenOf(g.lat, g.lon);
+            if (k === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+          const ep = screenOf(ahead.lat, ahead.lon);
+          ctx.fillStyle = 'rgba(200,255,46,.9)';
+          ctx.beginPath();
+          ctx.arc(ep.x, ep.y, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       /* labels, far to near, without overlaps; the selected one always shows */
@@ -1119,7 +1260,7 @@
     const tick = () => {
       if (!running || state.busy) return;
       if (!NEXT) return;
-      if (state.demo) {
+      if (state.error) {
         NEXT.textContent = '';
         return;
       }
