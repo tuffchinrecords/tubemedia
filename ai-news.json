@@ -1,38 +1,277 @@
 {
-  "generatedAt": "2026-12-01T00:00:00Z",
-  "note": "Sample AI items shown until the GitHub Action (scripts/fetch-news.mjs) first runs and overwrites this file.",
+  "generatedAt": "2026-12-16T09:12:13.074Z",
   "items": [
     {
-      "title": "AI video tools are changing how creators test thumbnails and titles",
-      "link": "https://techcrunch.com/category/artificial-intelligence/",
-      "source": "TechCrunch",
+      "title": "Google Lyria 4 AI Music Generator Launches With Song Section Edits; Licensed Training Unconfirmed",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNU21teks1TDhiN05mQjdjXzhVYUVXckU3bm44bHluS1NUVFVlem9wN1hPRTVqN3h3ZzA0WnlXaWhQa2xWUVhoenJicm82RXdCREt3SjlscmZVNWtLcHUxZWJHcHpTbFhaOUtPSzhtZk41YVB5U2UzYlV0TVFqWVAzUlU4UlNLbUdDaGk0MlU5eTkybTZUN2ZLUGJGUVp3WFFURWhGTUdHYWtBaVF5UmpwWlg1djFzRnZJcER0T1pZcV9lRU5RZWpCd0ZGWUx6VkdJNG5IYUNhbXVveTI0aE1B?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
       "category": "ai",
-      "date": "2026-11-28T10:00:00Z",
-      "excerpt": "Creators are using image models to mock up thumbnails and title options before they shoot, then testing which one earns the click."
+      "date": "Wed, 16 Dec 2026 06:35:16 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMi3wFBVV95cUxNU21teks1TDhiN05mQjdjXzhVYUVXckU3bm44bHluS1NUVFVlem9wN1hPRTVqN3h3ZzA0WnlXaWhQa2xWUVhoenJicm82RXdCREt3SjlscmZVNWtLcHUxZWJHcHpTbFha…"
     },
     {
-      "title": "YouTube and TikTok add more AI tools for creators",
-      "link": "https://www.theverge.com/ai-artificial-intelligence",
-      "source": "The Verge",
+      "title": "I just discovered ChatGPT can make videos again — and you don’t need Sora",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPQ0gwMWRwRHBqYUF2bHVUcFk5aDczYnoyeDVua0tuQ2o2aGtIUHJQeEZGNkRXaV8tcFlCOFZGMmtTdWg1OGVLSEtwX0hZdXZXTkIwc0FxUVVObVcxVGVFV2N1WU1kOG1OTlJKNDc4aG9TaW8tQ3puX3JpOFJwRk5Xbkt4bkRyVDFYWV9waEhTb0dYeEVjS0NHRGwyaEVqYXplZlR2T2ktb0l6a28?oc=5",
+      "source": "Google News — AI video generation",
       "category": "ai",
-      "date": "2026-11-27T12:00:00Z",
-      "excerpt": "New features for captions, dubbing and clip selection are rolling out to more accounts, most of them free."
+      "date": "Wed, 16 Dec 2026 05:57:26 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxPQ0gwMWRwRHBqYUF2bHVUcFk5aDczYnoyeDVua0tuQ2o2aGtIUHJQeEZGNkRXaV8tcFlCOFZGMmtTdWg1OGVLSEtwX0hZdXZXTkIwc0FxUVVObVcxVGVFV2N1WU1kOG1O…"
     },
     {
-      "title": "AI video generation gets cheaper for short-form creators",
-      "link": "https://venturebeat.com/category/ai/",
-      "source": "VentureBeat",
+      "title": "Musician is Suing the RIAA, A2IM, Suno, YouTube, and Others",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZDZydGhSUXl3MDFoSkZzcnhmdkp5c2JWOG04Q0k1M01ERTMyRDFZYlVETEZhUTY4TjIwSXM4anNVVDVZXzBmMzl0T3VaVkFtLWtvdG15NmY2Y2ZNSGl2MFZEUjNMSFgyYUdhckY3enZmQUVva3VveG9FRWV1TmxGME9hamg5cERwamZ5Yg?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
       "category": "ai",
-      "date": "2026-11-26T09:30:00Z",
-      "excerpt": "Faster models and lower prices make AI clips a realistic part of a weekly posting mix rather than a novelty."
+      "date": "Wed, 16 Dec 2026 05:53:33 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMijAFBVV95cUxOZDZydGhSUXl3MDFoSkZzcnhmdkp5c2JWOG04Q0k1M01ERTMyRDFZYlVETEZhUTY4TjIwSXM4anNVVDVZXzBmMzl0T3VaVkFtLWtvdG15NmY2Y2ZNSGl2MFZEUjNMSFgy…"
     },
     {
-      "title": "Google expands AI tools in YouTube Studio for creators",
-      "link": "https://blog.youtube/",
-      "source": "YouTube Official Blog",
+      "title": "Best Free AI Video Generators 2026: Daily Credits Compared",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05R1VuQ3ZaMFdnZUJOZTVCc25ibHlfSWJIa0dfTHpabVlaVzdsUXVQeEhpY2VEQzd0b0pRV2dBQTFEUXB5MmVJemphaG1VWUFXY1VPblhOWlN1LUxZd0tn?oc=5",
+      "source": "Google News — AI video generation",
       "category": "ai",
-      "date": "2026-11-24T15:00:00Z",
-      "excerpt": "Idea generation, title suggestions and thumbnail concepts are moving into the Studio app for more channels."
+      "date": "Wed, 16 Dec 2026 05:32:55 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE05R1VuQ3ZaMFdnZUJOZTVCc25ibHlfSWJIa0dfTHpabVlaVzdsUXVQeEhpY2VEQzd0b0pRV2dBQTFEUXB5MmVJemphaG1VWUFXY1VPblhOWlN1LUxZd0tn?oc=5\"…"
+    },
+    {
+      "title": "YouTube cuts subscription payouts for fully AI-generated songs",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRkhtYVVIcE1YNGRINFBMdFVTNDF6T1JwZTVnQjNDYURSQ1poR2N5RzVPV0U0N3NDZUtmeUQwcnZzTlBsNDFacGRVLWJlMjNxRzgxdXBZZW5WRWh0RUJMcUd1REo0VzNzSktNQmk1NkpqME50cmo1Sk5sU002QmM4U2Jn?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 04:24:44 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxPRkhtYVVIcE1YNGRINFBMdFVTNDF6T1JwZTVnQjNDYURSQ1poR2N5RzVPV0U0N3NDZUtmeUQwcnZzTlBsNDFacGRVLWJlMjNxRzgxdXBZZW5WRWh0RUJMcUd1REo0VzNz…"
+    },
+    {
+      "title": "Meta brings Muse to India after forcing Instinct off WhatsApp",
+      "link": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 03:42:00 +0000",
+      "excerpt": "Muse app will be available only on iOS in India at launch"
+    },
+    {
+      "title": "Your timeline just got the best AI video editing tools of 2026",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB1eWtneUpyQ1ZqODBNYTYzMDNkX0ZDU2d0UHE4ZHE3N1hJTnU5VmtMYk1yUHVNSmNGcGh1b3FjRWl0N2VadUhfYzFVV3o4cDk3aWc0ZE1YZF9VSml6NTZ2YUx4ZmcwdUdsYmxob2UtVUZvcV9FaWJ3Vw?oc=5",
+      "source": "Google News — AI video generation",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 00:33:16 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMieEFVX3lxTFB1eWtneUpyQ1ZqODBNYTYzMDNkX0ZDU2d0UHE4ZHE3N1hJTnU5VmtMYk1yUHVNSmNGcGh1b3FjRWl0N2VadUhfYzFVV3o4cDk3aWc0ZE1YZF9VSml6NTZ2YUx4ZmcwdUds…"
+    },
+    {
+      "title": "No One Wants to Play Your AI Slop Game",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE4zSmlLenZEb3IxUGZTWGNsMEtQM1hiX19BSzhhRzA3OTgtVWJLdUwyV256NUJDSzZEa2Z2S0Etcmd4UQ?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 00:23:13 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiQkFVX3lxTE4zSmlLenZEb3IxUGZTWGNsMEtQM1hiX19BSzhhRzA3OTgtVWJLdUwyV256NUJDSzZEa2Z2S0Etcmd4UQ?oc=5\" target=\"_blank\">No One Wants to Play Your…"
+    },
+    {
+      "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+      "link": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 23:48:41 +0000",
+      "excerpt": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact."
+    },
+    {
+      "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
+      "link": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 23:35:00 +0000",
+      "excerpt": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates."
+    },
+    {
+      "title": "Gemini’s computer use is now free on Mac",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-15T18:20:39-05:00",
+      "excerpt": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app. It works in a background window, with…"
+    },
+    {
+      "title": "What Is Mirelo SFX 2.1?",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sMnJPbFk1RWhLUEI1UWVNaU1iQ1dLeG4zTF81ZEdFVWNnUjJtS21VY3BRUmNhRUpPUlI4NEppRTBlTm1xVHJ0TEljZjVNaUh4N195elpuSXhGQ29YLWc?oc=5",
+      "source": "Google News — AI video generation",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 23:19:19 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE1sMnJPbFk1RWhLUEI1UWVNaU1iQ1dLeG4zTF81ZEdFVWNnUjJtS21VY3BRUmNhRUpPUlI4NEppRTBlTm1xVHJ0TEljZjVNaUh4N195elpuSXhGQ29YLWc?oc=5\"…"
+    },
+    {
+      "title": "Google is reshaping AI referrals by citing (a lot) of smaller creators",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUGlQZFA0OHBDQ0gtbW4weEI1aWdKdW91VmdYVW92NHNGSjRyY1JybEZOcEUyZVY2bHc5WkhRcmRwaVNvX0ZKbjRfakpCQklWWjRFLTNnNmpxZW9wTWpBSGZ4V19ZSmh4R0wwREZROGhNSUk2LWZycUxvZ0JNWjk5aGtsOFVlYVYyeU9oRmxrOA?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 23:16:43 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxOUGlQZFA0OHBDQ0gtbW4weEI1aWdKdW91VmdYVW92NHNGSjRyY1JybEZOcEUyZVY2bHc5WkhRcmRwaVNvX0ZKbjRfakpCQklWWjRFLTNnNmpxZW9wTWpBSGZ4V19ZSmh4…"
+    },
+    {
+      "title": "The New York Times reaches AI licensing deal with Google",
+      "link": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-15T17:54:44-05:00",
+      "excerpt": "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday. Under the multiyear agreement, Google can train its AI models on the NYT's…"
+    },
+    {
+      "title": "Best AI Music Generators 2026: Ranked, Tested & Compared",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yaW1BVlR5QVh0SFVDYi12bkh3RWRKbGt3azg4NURoNWlwYmNLc1J3MkVmQmdEVkZ5Y0YtcWI5UkstN2hJenh3VFZmdnY1WGo0b19CazZqaXk?oc=5",
+      "source": "Google News — AI for creators",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 22:37:58 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yaW1BVlR5QVh0SFVDYi12bkh3RWRKbGt3azg4NURoNWlwYmNLc1J3MkVmQmdEVkZ5Y0YtcWI5UkstN2hJenh3VFZmdnY1WGo0b19CazZqaXk?oc=5\"…"
+    },
+    {
+      "title": "Nvidia is latest to challenge Jev with its first open weight decision model",
+      "link": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 21:34:10 +0000",
+      "excerpt": "While much of the world is still pondering the Nvidia CEO's fall from grace, its employees remain working away, shipping products, including its first decision model."
+    },
+    {
+      "title": "A new kind of cyberattack is targeting coding agents",
+      "link": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 20:49:47 +0000",
+      "excerpt": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session."
+    },
+    {
+      "title": "AI is getting smarter — and better at hiding what it’s up to",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-15T15:43:30-05:00",
+      "excerpt": "Recent advancements in AI are making agents not only smarter, but also better at concealing their actions. That's according to a new report from the AI safety research organization METR,…"
+    },
+    {
+      "title": "Will a cuter robot get physical AI into homes faster?",
+      "link": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 20:28:45 +0000",
+      "excerpt": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator."
+    },
+    {
+      "title": "Muse AI now has a Windows app",
+      "link": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-15T15:23:29-05:00",
+      "excerpt": "Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store. Meta initially promised in October that the Muse app for Windows…"
+    },
+    {
+      "title": "AI agents are running into a busywork problem",
+      "link": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 19:48:51 +0000",
+      "excerpt": "AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done."
+    },
+    {
+      "title": "The 10 Biggest AI Stories in Hollywood of 2026",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yUDBOcnVZZUFqQ1ZFelQwT1RWMjJGNlZOdEVGaWhoYjl6NzVGVXNISExPYlJXeXhOZFhTVTVMMzkwejE5YWVFajFYZkYyandvZXJ3NFpscy1FVHpadS1RUkZfdEYyOFpvcGh6WA?oc=5",
+      "source": "Google News — AI video generation",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 19:45:00 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMibEFVX3lxTE4yUDBOcnVZZUFqQ1ZFelQwT1RWMjJGNlZOdEVGaWhoYjl6NzVGVXNISExPYlJXeXhOZFhTVTVMMzkwejE5YWVFajFYZkYyandvZXJ3NFpscy1FVHpadS1RUkZfdEYyOFpv…"
+    },
+    {
+      "title": "Grace Bowers slams older musicians who use AI in their music after discovering deepfake videos: “It makes you look extremely out of touch with the younger generations”",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBKWE9uS1R4N2Fsbi1nU0dLTEtTZjVIbXNBb1ZGYjhqVTU3Tmc1NTBVNU90Qmgwd0xwQlV0QXhQejFmY3JpR2pxTXlFSE9IRkdGSXNqZ1NNNW5ZX2wtOTZpSU55LTVfbVNB?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 19:42:14 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiaEFVX3lxTFBKWE9uS1R4N2Fsbi1nU0dLTEtTZjVIbXNBb1ZGYjhqVTU3Tmc1NTBVNU90Qmgwd0xwQlV0QXhQejFmY3JpR2pxTXlFSE9IRkdGSXNqZ1NNNW5ZX2wtOTZpSU55LTVfbVNB…"
+    },
+    {
+      "title": "SendShort – AI Video Editor, Automated Clipping & Social Media Scheduling",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQajBvRWNoMFl1VWpxa1lLVDQ1NC1jZUdRa0V1cm91blFxNElabjlsb3lzOEUtTXo2bnAxb01Uc3N4VnBNWmNNQi1oRTAtM3VZc0stRFVoY0FjV1JKUkVHWjRrUG55X2dEWVhqbEFzMld2Y2ctOW1qM2xtdHFNOTZXbHNRUDVQZ2d2VXVfbEo1bXNhZDk0MlE?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 19:15:15 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMilgFBVV95cUxQajBvRWNoMFl1VWpxa1lLVDQ1NC1jZUdRa0V1cm91blFxNElabjlsb3lzOEUtTXo2bnAxb01Uc3N4VnBNWmNNQi1oRTAtM3VZc0stRFVoY0FjV1JKUkVHWjRrUG55X2dE…"
+    },
+    {
+      "title": "ScrollHaus AI – Website Template Library, Live Previews & Editable Source",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPV2xKZk1xMVV1TngyQnJEaVFzbzBxanFtSE9yNExVMlpUdWVhX0hacWZRYUhPdE9TRWlYR3VWZklaakM2X3V3VXlkckpUM0gzUmdyXzdDaU1XZnNpeVM2MFpjRXJIdHZIaExWeVJha29TWkdFQXp1UkhpM1BWU2JkYm9HLVdMQkRGRjRGUXNtdTBXYVlqdlE?oc=5",
+      "source": "Google News — AI for creators",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 19:05:56 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMilgFBVV95cUxPV2xKZk1xMVV1TngyQnJEaVFzbzBxanFtSE9yNExVMlpUdWVhX0hacWZRYUhPdE9TRWlYR3VWZklaakM2X3V3VXlkckpUM0gzUmdyXzdDaU1XZnNpeVM2MFpjRXJIdHZI…"
+    },
+    {
+      "title": "Kling 4.5 Preview makes 45-second AI videos with sound and a cheaper 480p Draft Mode: who can use it",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOaGRoNDBURTZsSFFoZlRWeDJsNmhIT21JRWJ2enRnMXVxSXRxZWhKak94Mzh3Z01oR1NISHdVc2lyZDNxTnhvRnhTQjJGaVNfOHRfRjFnQ2FkTlVtdFBIS2wyc1ZKUGVpelFOZ25SUDZzcFV6TjZIOWdnRUFEQU8tYk1CeWt4YnpvRUN2WC0xaVQyeUNDODlhVzVvVFVvcGlsdzNXZzZR?oc=5",
+      "source": "Google News — AI video generation",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 18:40:17 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxOaGRoNDBURTZsSFFoZlRWeDJsNmhIT21JRWJ2enRnMXVxSXRxZWhKak94Mzh3Z01oR1NISHdVc2lyZDNxTnhvRnhTQjJGaVNfOHRfRjFnQ2FkTlVtdFBIS2wyc1ZKUGVp…"
+    },
+    {
+      "title": "News: YouTube to Demonetize AI on Paid Subscription Tiers",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNeUFnX2pWbFdfdjlRRkp5eXZ2eXZLRXBCRGdQOTJRQ3UyVFo4Qmt3V25QaFd6d1hQU3J3X1pwRno4Z3hueGtOQlpWdGVCUmFDOXNvUVloaVVqWlo1LTZ3SjRoYXplUkhRQTNPaG8zdmhReUxPVWc3YlNTRExmdVZkelYxOWx4d3FnVlBBNW9udw?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 18:18:57 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxNeUFnX2pWbFdfdjlRRkp5eXZ2eXZLRXBCRGdQOTJRQ3UyVFo4Qmt3V25QaFd6d1hQU3J3X1pwRno4Z3hueGtOQlpWdGVCUmFDOXNvUVloaVVqWlo1LTZ3SjRoYXplUkhR…"
+    },
+    {
+      "title": "HitPaw VikPea V6.1.0 Update Introduces Four Advanced AI Enhancement Models and an Upgraded AI Enhancement Agent",
+      "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPUWZxSjNQdllTMDRaamZhcFoydUliaDI5bDdxS3lKdTc2Z1czcXR5cmpjem1VcnY5UzVmQkx3bzNqMC1BLUpoUWl2d3FtcmJ2eGpMU3lvTHN0RlBRbVpsU25nYkVqSXZlUG9HV1lMOG9XMmRkRmx6dXNPVUtXZGdSV01LRjhJcnRuMmRoT21TN3l5ZFpvSTJwdDF3ZWJXeE54MlE1REVOeWxaZWtSeVU4YzNNc2t6TkRDWnYzRmtVWTN2UFBaeURfdmhicGZUQWZTYk5qbEwtVjR0M1RuUG1QSDVCY2pmc0dDQ19STnBFdVhHcXFFN2NyVXEwMlZ3a2pvWnBjRXAyTGY?oc=5",
+      "source": "Google News — AI for creators",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 18:18:20 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiiAJBVV95cUxPUWZxSjNQdllTMDRaamZhcFoydUliaDI5bDdxS3lKdTc2Z1czcXR5cmpjem1VcnY5UzVmQkx3bzNqMC1BLUpoUWl2d3FtcmJ2eGpMU3lvTHN0RlBRbVpsU25nYkVqSXZl…"
+    },
+    {
+      "title": "Google’s Lyria 4 lays out a song’s structure before generating it",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-15T13:17:00-05:00",
+      "excerpt": "Lyria 4, the latest version of Google's music-making AI, will start with an outline before it generates songs, including \"sections from intro and build-up to verse, chorus, bridge, and…"
+    },
+    {
+      "title": "Best AI Video Generators in 2027: Top 10 Tools to Create Stunning AI Videos",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQclB5Nm50S3ZUYkFBb2ZRbVFDWGJ6YnVZQ2xBOTlDZVZfeG5qS1VpMXY4NDgzWGRBb29kSkRzZktuanRXUmlodS1HRmN4ZVBBcEh4YzVEdW9yakJmYlRFcVoyOGtOYXN3czBOSGU3S0xtdXg4NXVlQV9mMzE0b3AyUEt3?oc=5",
+      "source": "Google News — AI for creators",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 18:15:09 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiggFBVV95cUxQclB5Nm50S3ZUYkFBb2ZRbVFDWGJ6YnVZQ2xBOTlDZVZfeG5qS1VpMXY4NDgzWGRBb29kSkRzZktuanRXUmlodS1HRmN4ZVBBcEh4YzVEdW9yakJmYlRFcVoyOGtOYXN3…"
+    },
+    {
+      "title": "Anijam AI – AI Video Creation, Conversational Editing & Character Animation",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOdEdBbDN1WklpN1UxVUdRUEZSb3NFZmxmY1pMSW90dEdoUjU4MzVkNWN1UXF0ZG1URWFrd3ZZZkNsM2lPV0ZiaUlDOXZOdmZ4M3gyRDRnbTBqb3JOcEdKZTI0MHh0OHBmc2ZJWXZZTWJuUVgzV2dDYmptZ2ZxWnJYS010bGdLRmlMbll0cG9wZGt6R1VFY3NMag?oc=5",
+      "source": "Google News — AI for creators",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 17:53:46 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMimAFBVV95cUxOdEdBbDN1WklpN1UxVUdRUEZSb3NFZmxmY1pMSW90dEdoUjU4MzVkNWN1UXF0ZG1URWFrd3ZZZkNsM2lPV0ZiaUlDOXZOdmZ4M3gyRDRnbTBqb3JOcEdKZTI0MHh0OHBm…"
+    },
+    {
+      "title": "Simon Willison's AI Setup and the Future of Programming Languages",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE84c0xtWlY1SXN1emNHYkxlVDZGYXoyZ2YwYV84QnFIai1KQW54MU5oQlhFa1VpUXBybXgyM1U1N2RFZw?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 17:00:16 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiQkFVX3lxTE84c0xtWlY1SXN1emNHYkxlVDZGYXoyZ2YwYV84QnFIai1KQW54MU5oQlhFa1VpUXBybXgyM1U1N2RFZw?oc=5\" target=\"_blank\">Simon Willison's AI Setup…"
+    },
+    {
+      "title": "Wikimedia says its hardware costs have ‘tripled,’ and AI bot traffic isn’t helping",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-15T11:46:04-05:00",
+      "excerpt": "The Wikimedia Foundation, the nonprofit that hosts Wikipedia, said in a blog post that price hikes from the ongoing shortage of RAM and other components have tripled its hardware costs over…"
+    },
+    {
+      "title": "FormalGen: AI reasoning through through the deep mathematical structures of nature itself - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE04aS05MG9HT3lFQVhGYmM3bTVCcWlvTnJnOGo4OEdFV3lHM0RIRWIzZnRBRzhOMm9rTXFF?oc=5",
+      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "category": "ai",
+      "date": "Tue, 15 Dec 2026 16:38:48 GMT",
+      "excerpt": "<a href=\"https://news.google.com/rss/articles/CBMiO0FVX3lxTE04aS05MG9HT3lFQVhGYmM3bTVCcWlvTnJnOGo4OEdFV3lHM0RIRWIzZnRBRzhOMm9rTXFF?oc=5\" target=\"_blank\">FormalGen: AI reasoning through…"
     }
   ]
 }
