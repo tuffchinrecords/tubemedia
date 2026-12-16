@@ -591,6 +591,39 @@
 
     const wind = (track) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round((((track % 360) + 360) % 360) / 45) % 8];
 
+    const nmPerPx = () => 60 * Math.max(0.15, Math.cos(rad(state.lat))) * 360 / worldSize();
+
+    const advance = (a, sec) => {
+      const lat0 = clamp(Number(a.lat), -85, 85);
+      const lon0 = Number(a.lon);
+      const kt = Number(a.gs) || 0;
+      if (!kt || a.ground || !Number.isFinite(lat0) || !Number.isFinite(lon0)) return { lat: lat0, lon: lon0 };
+      const nm = kt * Math.max(0, sec) / 3600;
+      const hd = rad(Number(a.track) || 0);
+      const lat = clamp(lat0 + (nm * Math.cos(hd)) / 60, -85, 85);
+      const lon = ((lon0 + (nm * Math.sin(hd)) / (60 * Math.max(0.2, Math.cos(rad(lat)))) + 540) % 360) - 180;
+      return { lat: lat, lon: lon };
+    };
+
+    const drift = (a, now) => {
+      const sec = Math.min(25, Math.max(0, (now - (Number(a.t) || now)) / 1000));
+      return advance(a, sec);
+    };
+
+    const bearing = (lat1, lon1, lat2, lon2) => {
+      const p1 = rad(lat1), p2 = rad(lat2), dl = rad(lon2 - lon1);
+      const y = Math.sin(dl) * Math.cos(p2);
+      const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+      return ((Math.atan2(y, x) / D2R) + 360) % 360;
+    };
+
+    const nmBetween = (lat1, lon1, lat2, lon2) => {
+      const p1 = rad(lat1), p2 = rad(lat2);
+      const dp = rad(lat2 - lat1), dl = rad(lon2 - lon1);
+      const a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+      return 3440.065 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+
     const demoList = () => {
       const names = ['TUB101', 'SKY230', 'ATL447', 'KGN902', 'RAD31', 'SUN407', 'MAP590', 'JMA118', 'FLE902', 'CAR88', 'WVM77', 'KNG22'];
       const out = [];
@@ -607,7 +640,7 @@
           gs: Math.round(260 + Math.random() * 300),
           track: Math.round(Math.random() * 360),
           vrate: Math.round((Math.random() - 0.5) * 1800),
-          squawk: '', type: '', reg: '', operator: '', ground: false
+          squawk: '', type: '', reg: '', operator: '', ground: false, t: Date.now()
         });
       }
       return out;
@@ -646,13 +679,21 @@
       if (!D_LIST) return;
       D_LIST.textContent = '';
       const alt = Number(a.alt) || 0;
+      const isDemo = String(a.id).indexOf('demo-') === 0;
+      const pos = isDemo ? { lat: Number(a.lat), lon: Number(a.lon) } : drift(a, Date.now());
+      const dnm = nmBetween(state.lat, state.lon, pos.lat, pos.lon);
+      const brg = bearing(state.lat, state.lon, pos.lat, pos.lon);
+      const age = isDemo ? 0 : Math.max(0, Math.round((Date.now() - (Number(a.t) || Date.now())) / 1000));
+      const vr = Number(a.vrate) || 0;
       const rows = [
         ['Altitude', a.ground ? 'On the ground' : Math.round(alt).toLocaleString('en-US') + ' ft · FL' + String(Math.round(alt / 100)).padStart(3, '0')],
-        ['Ground speed', Math.round(Number(a.gs) || 0) + ' kt'],
+        ['Trend', Math.abs(vr) < 50 ? 'Level' : (vr > 0 ? 'Climbing ' : 'Descending ') + Math.abs(Math.round(vr)).toLocaleString('en-US') + ' ft/min'],
+        ['Ground speed', Math.round(Number(a.gs) || 0) + ' kt · ' + Math.round((Number(a.gs) || 0) * 1.852) + ' km/h'],
         ['Heading', Math.round(Number(a.track) || 0) + '° ' + wind(Number(a.track) || 0)],
-        ['Vertical rate', Math.round(Number(a.vrate) || 0) === 0 ? 'Level' : ((Number(a.vrate) > 0 ? '+' : '') + Math.round(Number(a.vrate)) + ' ft/min')],
+        ['From the map centre', Math.round(dnm) + ' nm at ' + Math.round(brg) + '° ' + wind(brg)],
         ['Squawk', a.squawk || '—'],
-        ['Position', Number(a.lat).toFixed(2) + ', ' + Number(a.lon).toFixed(2)]
+        ['Position', pos.lat.toFixed(3) + ', ' + pos.lon.toFixed(3)],
+        ['Position age', isDemo ? 'Demo aircraft' : age + ' s · advanced by dead reckoning from speed and heading']
       ];
       rows.forEach((row) => {
         const li = document.createElement('li');
@@ -692,8 +733,9 @@
         state.aircraft = demoList();
         if (!state.sel) state.sel = state.aircraft.length ? state.aircraft[0].id : '';
       }
+      state.aircraft.forEach((a) => { if (!a.t) a.t = Date.now(); });
       state.busy = false;
-      state.countdown = 10;
+      state.countdown = 6;
       setStatus();
       showDetail();
       dirty = true;
@@ -752,37 +794,38 @@
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(trackDeg * D2R);
+      const shape = () => {
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 1.15);
+        ctx.lineTo(size * 0.22, -size * 0.22);
+        ctx.lineTo(size * 0.96, size * 0.16);
+        ctx.lineTo(size * 0.96, size * 0.42);
+        ctx.lineTo(size * 0.22, size * 0.3);
+        ctx.lineTo(size * 0.28, size * 0.84);
+        ctx.lineTo(size * 0.64, size * 0.96);
+        ctx.lineTo(size * 0.64, size * 1.14);
+        ctx.lineTo(0, size * 1.02);
+        ctx.lineTo(-size * 0.64, size * 1.14);
+        ctx.lineTo(-size * 0.64, size * 0.96);
+        ctx.lineTo(-size * 0.28, size * 0.84);
+        ctx.lineTo(-size * 0.22, size * 0.3);
+        ctx.lineTo(-size * 0.96, size * 0.42);
+        ctx.lineTo(-size * 0.96, size * 0.16);
+        ctx.lineTo(-size * 0.22, -size * 0.22);
+        ctx.closePath();
+      };
+      shape();
+      ctx.strokeStyle = 'rgba(0,0,0,.78)';
+      ctx.lineWidth = 2.4;
+      ctx.lineJoin = 'round';
+      ctx.stroke();
       ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(0, -size);
-      ctx.lineTo(size * 0.72, size * 0.8);
-      ctx.lineTo(size * 0.16, size * 0.42);
-      ctx.lineTo(size * 0.16, size * 0.95);
-      ctx.lineTo(-size * 0.16, size * 0.95);
-      ctx.lineTo(-size * 0.16, size * 0.42);
-      ctx.lineTo(-size * 0.72, size * 0.8);
-      ctx.closePath();
       ctx.fill();
       ctx.restore();
     };
 
-    const moveDemo = (dt) => {
-      const rng = clamp(radiusOf(), 30, 400);
-      for (let i = 0; i < state.aircraft.length; i += 1) {
-        const a = state.aircraft[i];
-        if (!a || String(a.id).indexOf('demo-') !== 0) continue;
-        const kt = Number(a.gs) || 240;
-        const nm = kt * dt / 3600;
-        const hd = rad(Number(a.track) || 0);
-        a.lat += (nm * Math.cos(hd)) / 60;
-        a.lon += (nm * Math.sin(hd)) / (60 * Math.max(0.2, Math.cos(rad(a.lat))));
-        const dx = (a.lon - state.lon) * Math.cos(rad(state.lat));
-        const dy = a.lat - state.lat;
-        if (Math.hypot(dx, dy) * 60 > rng) {
-          a.track = (Number(a.track) + 180 + (Math.random() * 40 - 20)) % 360;
-        }
-      }
-    };
+    /* demo aircraft use the same dead-reckoning helper as live ones */
+    void 0;
 
     const draw = (t) => {
       raf = 0;
@@ -790,33 +833,75 @@
       const dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0;
       lastT = t;
       frame += 1;
-
-      if (state.demo) moveDemo(dt);
+      const now = Date.now();
+      const rng = clamp(radiusOf(), 30, 400);
 
       ctx.fillStyle = '#05060a';
       ctx.fillRect(0, 0, W, H);
       drawTiles();
 
-      /* range ring */
+      /* range ring with cardinal marks and its size */
       const R = Math.min(W, H) / 2 - 8;
-      ctx.strokeStyle = 'rgba(200,255,46,.35)';
+      ctx.strokeStyle = 'rgba(200,255,46,.3)';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([6, 6]);
       ctx.beginPath();
       ctx.arc(W / 2, H / 2, R, 0, Math.PI * 2);
+      for (let k = 0; k < 4; k += 1) {
+        const ang = k * Math.PI / 2;
+        ctx.moveTo(W / 2 + Math.cos(ang) * (R - 6), H / 2 + Math.sin(ang) * (R - 6));
+        ctx.lineTo(W / 2 + Math.cos(ang) * (R + 6), H / 2 + Math.sin(ang) * (R + 6));
+      }
       ctx.stroke();
       ctx.setLineDash([]);
+      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.fillStyle = 'rgba(200,255,46,.72)';
+      ctx.textAlign = 'center';
+      ctx.fillText('N', W / 2, Math.max(12, H / 2 - R + 16));
+      ctx.fillText('S', W / 2, Math.min(H - 8, H / 2 + R - 8));
+      ctx.fillText('E', Math.min(W - 12, W / 2 + R - 14), H / 2 + 4);
+      ctx.fillText('W', Math.max(12, W / 2 - R + 14), H / 2 + 4);
+      ctx.textAlign = 'left';
+      ctx.fillText('Range ring: ' + Math.round(rng) + ' nm', 8, 16);
 
       markers.length = 0;
+      const labelReqs = [];
+      const z = state.z;
+      const npix = nmPerPx();
       for (let i = 0; i < state.aircraft.length; i += 1) {
         const a = state.aircraft[i];
-        const lat = Number(a.lat), lon = Number(a.lon);
+        let lat = Number(a.lat);
+        let lon = Number(a.lon);
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+        if (state.demo) {
+          const d = advance(a, dt);
+          a.lat = d.lat;
+          a.lon = d.lon;
+          a.t = now;
+          lat = d.lat;
+          lon = d.lon;
+          const dx = (lon - state.lon) * Math.cos(rad(state.lat));
+          const dy = lat - state.lat;
+          if (Math.hypot(dx, dy) * 60 > rng) a.track = (Number(a.track) + 150 + Math.random() * 60) % 360;
+        } else {
+          const d = drift(a, now);
+          lat = d.lat;
+          lon = d.lon;
+        }
         const p = toScreen(lat, lon);
         if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20) continue;
         const sel = a.id === state.sel;
         const col = altColor(a);
-        const size = sel ? 8 : 6;
+        const size = sel ? 8.4 : clamp(4.4 + (z - 4) * 0.9, 4.4, 8.6);
+        /* a short heading line: two minutes of flight at this ground speed */
+        const hd = rad(Number(a.track) || 0);
+        const len = Math.min(34, ((Number(a.gs) || 0) * 2 / 60) / Math.max(0.05, npix));
+        ctx.strokeStyle = sel ? 'rgba(200,255,46,.85)' : 'rgba(220,232,255,.35)';
+        ctx.lineWidth = sel ? 2 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x + Math.sin(hd) * len, p.y - Math.cos(hd) * len);
+        ctx.stroke();
         if (sel) {
           ctx.strokeStyle = 'rgba(200,255,46,.95)';
           ctx.lineWidth = 2;
@@ -825,20 +910,58 @@
           ctx.stroke();
         }
         drawPlane(p.x, p.y, Number(a.track) || 0, col, size);
-        if (sel && a.callsign) {
-          ctx.font = '700 11px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-          ctx.fillStyle = '#c8ff2e';
-          ctx.textAlign = 'left';
-          ctx.fillText(a.callsign, p.x + 12, p.y - 9);
+        if (a.callsign && (sel || z >= 6.4)) {
+          labelReqs.push({ text: a.callsign, x: p.x + 11, y: p.y - 10, c: sel ? '#c8ff2e' : 'rgba(230,238,252,.85)', force: sel, d: Number(a.alt) || 0 });
         }
-        markers.push({ id: a.id, x: p.x, y: p.y });
+        markers.push({ id: a.id, x: p.x, y: p.y, lat: lat, lon: lon });
       }
+
+      /* labels, far to near, without overlaps; the selected one always shows */
+      const placed = [];
+      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.textAlign = 'left';
+      const put = (L) => {
+        const w = ctx.measureText(L.text).width;
+        const box = { x0: L.x - 3, x1: L.x + w + 3, y0: L.y - 10, y1: L.y + 3 };
+        for (let i = 0; i < placed.length; i += 1) {
+          const q = placed[i];
+          if (box.x0 < q.x1 && box.x1 > q.x0 && box.y0 < q.y1 && box.y1 > q.y0) return;
+        }
+        placed.push(box);
+        ctx.fillStyle = L.c;
+        ctx.fillText(L.text, L.x, L.y);
+      };
+      labelReqs.filter((L) => !L.force).sort((a, c) => c.d - a.d).forEach(put);
+      labelReqs.filter((L) => L.force).forEach(put);
+
+      /* scale bar in nautical miles, worked from the map centre's latitude */
+      const steps = [1, 2, 5, 10, 20, 50, 100, 200, 500];
+      let pickNm = steps[0];
+      steps.forEach((s) => { if (Math.abs(s / npix - 84) < Math.abs(pickNm / npix - 84)) pickNm = s; });
+      const barW = pickNm / npix;
+      const bx = 14, by = 46;
+      ctx.fillStyle = 'rgba(8,10,16,.72)';
+      ctx.fillRect(bx - 8, by - 20, barW + 16, 32);
+      ctx.strokeStyle = 'rgba(246,243,236,.8)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(bx, by - 3);
+      ctx.lineTo(bx, by + 3);
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + barW, by);
+      ctx.moveTo(bx + barW, by - 3);
+      ctx.lineTo(bx + barW, by + 3);
+      ctx.stroke();
+      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(246,243,236,.85)';
+      ctx.fillText(pickNm + ' nm', bx, by - 7);
 
       /* map credit */
       ctx.font = '10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       ctx.textAlign = 'right';
       ctx.fillStyle = 'rgba(246,243,236,.5)';
-      ctx.fillText('© Esri, HERE, Garmin, © OpenStreetMap contributors', W - 6, H - 8);
+      ctx.fillText('© Esri, HERE, Garmin, OSM', W - 6, H - 8);
 
       raf = window.requestAnimationFrame(draw);
     };

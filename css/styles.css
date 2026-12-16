@@ -289,6 +289,7 @@ td strong{color:var(--ink)}
 .sky-legend li{display:inline-flex;align-items:center;gap:.4rem}
 .sky-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--black);display:inline-block;background:currentColor}
 .sky-facts h3{font-size:1.5rem;line-height:1.05;margin:.35rem 0 .5rem}
+.ss-h{font-family:var(--font-body);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:1rem 0 .45rem}
 
 /* love: dating network + AI wingman */
 .lv-card{display:flex;flex-direction:column;gap:.6rem}

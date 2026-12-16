@@ -120,6 +120,7 @@
           <li><strong>Icons</strong> are rotated to the aircraft's heading (up is north). <strong>Colour</strong> is altitude: cyan below 10,000 ft, lime to 25,000 ft, yellow to 35,000 ft, pink above.</li>
           <li>Tap a plane (or the nearest one) to read its <strong>callsign, type, registration, altitude (and flight level), ground speed in knots, heading, vertical rate, squawk code and position</strong>.</li>
           <li><strong>Drag</strong> to pan the map, <strong>pinch or scroll</strong> to zoom, and pick a city to jump there — or tap “Use my location” and the radar will centre on you (your browser asks first).</li>
+          <li><strong>Between refreshes</strong> every aircraft is advanced along its heading at its ground speed (dead reckoning) from the last fix, so it keeps moving smoothly and stays closer to real time than the last feed — and the position age in the details shows you how old the fix is. The ring, the compass marks and the scale bar are true at the map centre's latitude.</li>
         </ul>
         <h2>What this radar is not</h2>
         <p>It is not for navigation, flight safety or airport operations: positions are delayed and incomplete, and the feed is rate-limited. Do not use it to make flight or safety decisions. It shows only what the public feed returns for the circle you are looking at — it is a good way to find out what is flying overhead, not a certified air traffic display.</p>
@@ -132,7 +133,7 @@
         <div class="faq">
           <details>
             <summary>Is the flight radar live?</summary>
-            <p>Yes — it refreshes every 10 seconds from public ADS-B feeds (adsb.lol, with OpenSky as fallback). Positions can lag by a few seconds, and coverage depends on volunteer receivers nearby.</p>
+            <p>Yes — it refreshes about every 6 seconds from public ADS-B feeds (adsb.lol, with OpenSky as fallback) and moves each aircraft along its heading between fixes by dead reckoning. Positions can still lag by a few seconds, and coverage depends on volunteer receivers nearby.</p>
           </details>
           <details>
             <summary>Why do I see no aircraft near my city?</summary>
