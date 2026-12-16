@@ -633,6 +633,121 @@ async function mediaRoute(req, res, url) {
   body.pipe(res);
 }
 
+/* ------------------------- market quotes proxy ------------------------- */
+const MARKET_ROWS = [
+  ['^GSPC', 'S&P 500', 'index'], ['^IXIC', 'Nasdaq Composite', 'index'], ['^DJI', 'Dow Jones', 'index'],
+  ['GOOGL', 'Alphabet · YouTube', 'creator'], ['META', 'Meta · Instagram', 'creator'], ['SNAP', 'Snap · Snapchat', 'creator'],
+  ['PINS', 'Pinterest', 'creator'], ['RDDT', 'Reddit', 'creator'], ['RUM', 'Rumble', 'creator'],
+  ['NFLX', 'Netflix', 'stream'], ['SPOT', 'Spotify', 'stream']
+];
+const MARKET_RANGES = { '1d': '5m', '5d': '30m', '1mo': '1d' };
+const MARKET_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+
+function sendMarket(res, body, status) {
+  res.writeHead(status || 200, {
+    ...SECURITY,
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': status && status !== 200 ? 'no-store' : 'public, max-age=30'
+  });
+  res.end(JSON.stringify(body));
+}
+
+async function marketChart(symbol, range, withPoints) {
+  const row = MARKET_ROWS.find((s) => s[0] === symbol) || [symbol, symbol, 'creator'];
+  const interval = MARKET_RANGES[range] || MARKET_RANGES['1d'];
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  let data;
+  try {
+    const r = await fetch('https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) +
+      '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
+      signal: ctrl.signal,
+      headers: { 'user-agent': MARKET_UA, accept: 'application/json' }
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    data = await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+  const result = data && data.chart && Array.isArray(data.chart.result) ? data.chart.result[0] : null;
+  if (!result || !result.meta) return null;
+  const meta = result.meta;
+  const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+  const ts = Array.isArray(result.timestamp) ? result.timestamp : [];
+  const close = Array.isArray(quote.close) ? quote.close : [];
+  const high = Array.isArray(quote.high) ? quote.high : [];
+  const low = Array.isArray(quote.low) ? quote.low : [];
+  const open = Array.isArray(quote.open) ? quote.open : [];
+  const vol = Array.isArray(quote.volume) ? quote.volume : [];
+  const points = [];
+  if (withPoints) {
+    for (let i = 0; i < ts.length; i += 1) {
+      const c = Number(close[i]);
+      if (!Number.isFinite(c)) continue;
+      points.push({
+        t: Number(ts[i]) * 1000,
+        o: Number.isFinite(Number(open[i])) ? Number(open[i]) : c,
+        h: Number.isFinite(Number(high[i])) ? Number(high[i]) : c,
+        l: Number.isFinite(Number(low[i])) ? Number(low[i]) : c,
+        c: c,
+        v: Number.isFinite(Number(vol[i])) ? Number(vol[i]) : 0
+      });
+    }
+  }
+  const last = points.length ? points[points.length - 1].c : Number(close[close.length - 1]);
+  const price = Number.isFinite(Number(meta.regularMarketPrice)) ? Number(meta.regularMarketPrice) : (Number.isFinite(last) ? last : null);
+  const prevRaw = meta.chartPreviousClose != null ? meta.chartPreviousClose : meta.previousClose;
+  const prev = Number.isFinite(Number(prevRaw)) ? Number(prevRaw) : null;
+  const change = price != null && prev ? price - prev : 0;
+  const r2 = (n) => (n == null ? null : Math.round(n * 100) / 100);
+  const pick = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+  return {
+    symbol: row[0],
+    name: row[1],
+    group: row[2],
+    label: String(meta.longName || meta.shortName || row[1]),
+    currency: String(meta.currency || 'USD'),
+    exchange: String(meta.fullExchangeName || meta.exchangeName || ''),
+    price: r2(price),
+    prev: r2(prev),
+    change: r2(change),
+    changePct: prev ? Math.round(change / prev * 10000) / 100 : 0,
+    time: meta.regularMarketTime ? Number(meta.regularMarketTime) * 1000 : Date.now(),
+    dayHigh: pick(meta.regularMarketDayHigh),
+    dayLow: pick(meta.regularMarketDayLow),
+    w52High: pick(meta.fiftyTwoWeekHigh),
+    w52Low: pick(meta.fiftyTwoWeekLow),
+    volume: pick(meta.regularMarketVolume),
+    points: points
+  };
+}
+
+async function marketRoute(req, res, url) {
+  const wanted = String(url.searchParams.get('symbol') || '').trim().toUpperCase();
+  const rawRange = String(url.searchParams.get('range') || '1d');
+  const range = MARKET_RANGES[rawRange] ? rawRange : '1d';
+  if (wanted) {
+    if (!MARKET_ROWS.some((s) => s[0] === wanted)) {
+      sendMarket(res, { error: 'Unknown symbol. Try GOOGL, META, SNAP, PINS, RDDT, RUM, NFLX, SPOT, ^GSPC, ^IXIC or ^DJI.' }, 400);
+      return;
+    }
+    try {
+      const item = await marketChart(wanted, range, true);
+      if (!item) { sendMarket(res, { error: 'That symbol did not answer.' }, 502); return; }
+      sendMarket(res, { updated: Date.now(), source: 'Yahoo Finance', range: range, item: item });
+    } catch (e) {
+      sendMarket(res, { error: 'The market feed did not answer just now. Try again in a minute.' }, 502);
+    }
+    return;
+  }
+  const results = await Promise.all(MARKET_ROWS.map(async (row) => {
+    try { return await marketChart(row[0], '1d', false); } catch (e) { return null; }
+  }));
+  const items = results.filter(Boolean);
+  if (!items.length) { sendMarket(res, { error: 'The market feed did not answer just now. Try again in a minute.' }, 502); return; }
+  sendMarket(res, { updated: Date.now(), source: 'Yahoo Finance', range: '1d', items: items });
+}
+
 /* ------------------------- static files ------------------------- */
 async function statFile(file) {
   try {
@@ -693,6 +808,12 @@ function packBody(file, s, accept) {
   });
 }
 
+function streamFile(file, res) {
+  const s = createReadStream(file);
+  s.on('error', () => { try { res.end(); } catch (e) { /* ignore */ } });
+  s.pipe(res);
+}
+
 async function serveFile(req, res, file, s, ext) {
   const head = req.method === 'HEAD';
   const type = TYPES[ext] || 'application/octet-stream';
@@ -715,7 +836,7 @@ async function serveFile(req, res, file, s, ext) {
     headers['content-length'] = String(s.size);
     res.writeHead(200, headers);
     if (head) { res.end(); return; }
-    createReadStream(file).pipe(res);
+    streamFile(file, res);
     return;
   }
   try {
@@ -731,7 +852,7 @@ async function serveFile(req, res, file, s, ext) {
   } catch (e) { /* send the plain file if compression fails */ }
   headers['content-length'] = String(s.size);
   res.writeHead(200, headers);
-  createReadStream(file).pipe(res);
+  streamFile(file, res);
 }
 
 function send404(req, res) {
@@ -750,7 +871,7 @@ function send404(req, res) {
       'content-length': String(s.size)
     });
     if (head) { res.end(); return; }
-    createReadStream(file).pipe(res);
+    streamFile(file, res);
   }).catch(() => {
     res.writeHead(404, { ...SECURITY, 'content-type': 'text/plain; charset=utf-8' });
     res.end(head ? undefined : 'Not found');
@@ -792,6 +913,11 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  if (url.pathname === '/api/market') {
+    if (req.method !== 'GET' && req.method !== 'HEAD') { sendMarket(res, { error: 'Use GET.' }, 405); return; }
+    marketRoute(req, res, url).catch(() => sendMarket(res, { error: 'The market feed failed to answer.' }, 502));
+    return;
+  }
   if (API.has(url.pathname)) {
     authRoute(req, res, url).then((handled) => {
       if (!handled) sendJson(res, { error: 'Not found.' }, 404);
@@ -811,6 +937,6 @@ const server = http.createServer((req, res) => {
 
 loadDb().then(() => {
   server.listen(PORT, HOST, () => {
-    console.log('Tube Media on http://' + HOST + ':' + PORT + ' — accounts at /api/auth, flights at /api/flights, media at /api/media');
+    console.log('Tube Media on http://' + HOST + ':' + PORT + ' — accounts at /api/auth, flights at /api/flights, media at /api/media, market at /api/market');
   });
 });

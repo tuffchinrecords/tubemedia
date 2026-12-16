@@ -1,0 +1,569 @@
+/* Tube Media Market — live creator-economy stocks and indices, with a candlestick chart.
+   No dependencies: canvas charts, quotes from this site's own /api/market proxy. */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const track = (tool) => {
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', 'tool_use', { tool: tool, page_path: location.pathname }); } catch (e) { /* ignore */ }
+    }
+  };
+
+  const money = (n, cur) => {
+    if (n == null || !Number.isFinite(Number(n))) return '—';
+    try {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur || 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n));
+    } catch (e) { return '$' + Number(n).toFixed(2); }
+  };
+  const pct = (n) => (Number(n) > 0 ? '+' : '') + (Number.isFinite(Number(n)) ? Number(n) : 0).toFixed(2) + '%';
+  const big = (n) => {
+    const v = Number(n);
+    if (n == null || !Number.isFinite(v)) return '—';
+    if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B';
+    if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M';
+    if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K';
+    return String(Math.round(v));
+  };
+  const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  const day = (ms) => new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+  const stamp = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const tone = (n) => (Number(n) > 0 ? 'mk-up' : Number(n) < 0 ? 'mk-down' : '');
+
+  const getMarket = async (qs) => {
+    const res = await fetch('/api/market' + (qs ? '?' + qs : ''), { cache: 'no-store', headers: { accept: 'application/json' } });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) throw new Error(data && data.error ? data.error : 'The market feed did not answer right now.');
+    return data;
+  };
+
+  /* ---------------- home page widget ---------------- */
+  const initHomeMarket = () => {
+    const box = $('#hm-market');
+    if (!box) return;
+    const grid = $('#hm-list');
+    const status = $('#hm-status');
+    let items = [];
+    let timer = 0;
+    let busy = false;
+
+    const setStatus = (t) => { if (status) status.textContent = t; };
+
+    const render = () => {
+      if (!grid) return;
+      grid.textContent = '';
+      items.forEach((it) => {
+        const a = document.createElement('a');
+        a.className = 'mk-tile';
+        a.href = 'market/index.html?symbol=' + encodeURIComponent(it.symbol);
+        const sym = document.createElement('b');
+        sym.textContent = it.symbol.replace(/^\^/, '');
+        const price = document.createElement('strong');
+        price.textContent = money(it.price, it.currency);
+        const ch = document.createElement('em');
+        ch.className = tone(it.changePct);
+        ch.textContent = pct(it.changePct);
+        const nm = document.createElement('span');
+        nm.textContent = it.name;
+        a.appendChild(sym);
+        a.appendChild(price);
+        a.appendChild(ch);
+        a.appendChild(nm);
+        a.addEventListener('click', () => track('market'));
+        grid.appendChild(a);
+      });
+    };
+
+    const load = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const data = await getMarket('');
+        if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error('The market feed did not answer right now.');
+        items = data.items;
+        render();
+        setStatus('Live · Yahoo Finance · updated ' + stamp(data.updated || Date.now()) + ' · refreshes every 60 seconds');
+      } catch (e) {
+        if (!items.length) setStatus('The market feed is not answering right now. Open the full market for the latest try.');
+        else setStatus('Showing the last prices · the feed did not answer just now');
+      }
+      busy = false;
+    };
+
+    const start = () => {
+      window.clearInterval(timer);
+      if (document.hidden) return;
+      timer = window.setInterval(load, 60000);
+    };
+
+    load();
+    start();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.clearInterval(timer);
+      else { load(); start(); }
+    });
+  };
+
+  /* ---------------- the full market page ---------------- */
+  const initMarket = () => {
+    const stage = $('#mk-stage');
+    const canvas = $('#mk-canvas');
+    if (!stage || !canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const LIST = $('#mk-list');
+    const TAPE = $('#mk-tape');
+    const STATUS = $('#mk-status');
+    const NAME = $('#mk-name');
+    const META = $('#mk-meta');
+    const PRICE = $('#mk-price');
+    const CHG = $('#mk-chg');
+    const FACTS = $('#mk-facts');
+    const RANGE_BTNS = $$('[data-mk-range]');
+    const REFRESH = $('#mk-refresh');
+
+    let items = [];
+    let sel = '^GSPC';
+    let range = '1d';
+    let detail = null;
+    let updated = 0;
+    let busy = false;
+    let timer = 0;
+    let hover = null;
+    let W = 0, H = 0;
+    const cache = new Map();
+
+    try {
+      const q = new URLSearchParams(location.search);
+      const s = String(q.get('symbol') || '').trim().toUpperCase();
+      if (s) sel = s;
+      const r = String(q.get('range') || '');
+      if (r === '1d' || r === '5d' || r === '1mo') range = r;
+    } catch (e) { /* ignore */ }
+
+    const padL = 10, padR = 60, padT = 14, padB = 22;
+
+    const setStatus = (t) => { if (STATUS) STATUS.textContent = t; };
+
+    const resize = () => {
+      W = stage.clientWidth || 320;
+      H = stage.clientHeight || 280;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(W * dpr));
+      canvas.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const current = () => detail || items.find((x) => x.symbol === sel) || null;
+
+    const setHead = (it) => {
+      if (!it) return;
+      if (NAME) NAME.textContent = it.name;
+      if (META) META.textContent = it.label + (it.exchange ? ' · ' + it.exchange : '') + ' · ' + (it.currency || 'USD');
+      if (PRICE) PRICE.textContent = money(it.price, it.currency);
+      if (CHG) {
+        if (it.price == null) {
+          CHG.textContent = '—';
+          CHG.className = 'mk-chg';
+        } else {
+          CHG.textContent = (it.change > 0 ? '▲ ' : it.change < 0 ? '▼ ' : '') + money(Math.abs(it.change), it.currency) + ' · ' + pct(it.changePct);
+          CHG.className = 'mk-chg ' + tone(it.changePct);
+        }
+      }
+    };
+
+    const barPos = (v, lo, hi) => {
+      if (v == null || lo == null || hi == null || !(hi > lo)) return null;
+      return clamp((v - lo) / (hi - lo) * 100, 0, 100);
+    };
+
+    const renderFacts = () => {
+      if (!FACTS) return;
+      FACTS.textContent = '';
+      const it = current();
+      if (!it) return;
+      const add = (k, v) => {
+        if (v == null || v === '') return;
+        const li = document.createElement('li');
+        const b = document.createElement('strong');
+        b.textContent = k + ': ';
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(v));
+        FACTS.appendChild(li);
+      };
+      add('Ticker', it.symbol + ' · ' + it.name);
+      add('Previous close', it.prev == null ? null : money(it.prev, it.currency));
+      add('Day range', it.dayLow != null && it.dayHigh != null ? money(it.dayLow, it.currency) + ' – ' + money(it.dayHigh, it.currency) : null);
+      add('52-week range', it.w52Low != null && it.w52High != null ? money(it.w52Low, it.currency) + ' – ' + money(it.w52High, it.currency) : null);
+      add('Volume', it.volume == null ? null : big(it.volume));
+      add('Market time', it.time ? new Date(it.time).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : null);
+      if (detail && Array.isArray(detail.points) && detail.points.length) {
+        add('Candles shown', detail.points.length + ' × ' + (range === '1d' ? '5-minute' : range === '5d' ? '30-minute' : 'daily') + ' from the latest session');
+      }
+    };
+
+    const renderList = () => {
+      if (!LIST) return;
+      LIST.textContent = '';
+      items.forEach((it) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'mk-row' + (it.symbol === sel ? ' mk-row--on' : '');
+        row.setAttribute('aria-pressed', String(it.symbol === sel));
+        row.dataset.sym = it.symbol;
+
+        const sym = document.createElement('span');
+        sym.className = 'mk-sym';
+        sym.textContent = it.symbol.replace(/^\^/, '');
+
+        const nm = document.createElement('span');
+        nm.className = 'mk-nm';
+        const n1 = document.createElement('strong');
+        n1.textContent = it.name;
+        nm.appendChild(n1);
+        const pos = barPos(it.price, it.dayLow, it.dayHigh);
+        if (pos != null) {
+          const bar = document.createElement('span');
+          bar.className = 'mk-bar';
+          bar.title = 'Today: ' + money(it.dayLow, it.currency) + ' – ' + money(it.dayHigh, it.currency);
+          const i = document.createElement('i');
+          i.style.left = 'calc(' + pos.toFixed(1) + '% - ' + (pos > 50 ? 3 : 0) + 'px)';
+          bar.appendChild(i);
+          nm.appendChild(bar);
+        }
+
+        const px = document.createElement('span');
+        px.className = 'mk-px';
+        const p1 = document.createElement('strong');
+        p1.textContent = money(it.price, it.currency);
+        const c1 = document.createElement('em');
+        c1.className = tone(it.changePct);
+        c1.textContent = pct(it.changePct);
+        px.appendChild(p1);
+        px.appendChild(c1);
+
+        row.appendChild(sym);
+        row.appendChild(nm);
+        row.appendChild(px);
+        LIST.appendChild(row);
+      });
+    };
+
+    const renderTape = () => {
+      if (!TAPE) return;
+      TAPE.textContent = '';
+      items.concat(items).forEach((it) => {
+        const s = document.createElement('span');
+        s.className = 'mk-tape-item';
+        const b = document.createElement('b');
+        b.textContent = it.symbol.replace(/^\^/, '');
+        const p = document.createElement('span');
+        p.textContent = money(it.price, it.currency);
+        const c = document.createElement('em');
+        c.className = tone(it.changePct);
+        c.textContent = pct(it.changePct);
+        s.appendChild(b);
+        s.appendChild(p);
+        s.appendChild(c);
+        TAPE.appendChild(s);
+      });
+    };
+
+    const draw = () => {
+      if (!W || !H) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#070b12';
+      ctx.fillRect(0, 0, W, H);
+      const cur = current();
+      const pts = detail && Array.isArray(detail.points) ? detail.points : [];
+      const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      if (!pts.length) {
+        ctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.fillStyle = 'rgba(220,230,245,.7)';
+        ctx.textAlign = 'center';
+        ctx.fillText(detail === null ? 'Loading the chart…' : 'No candles for this range.', W / 2, H / 2);
+        return;
+      }
+      const volH = Math.min(62, Math.round(H * 0.19));
+      const plotW = Math.max(10, W - padL - padR);
+      const priceTop = padT, priceBottom = H - padB - volH - 8;
+      const volTop = priceBottom + 10, volBottom = H - padB;
+      let lo = Infinity, hi = -Infinity, maxV = 0;
+      pts.forEach((p) => {
+        lo = Math.min(lo, p.l, p.c);
+        hi = Math.max(hi, p.h, p.c);
+        if (p.v > maxV) maxV = p.v;
+      });
+      if (detail && detail.prev) { lo = Math.min(lo, detail.prev); hi = Math.max(hi, detail.prev); }
+      if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = 0; hi = 1; }
+      if (hi <= lo) { hi = lo + Math.max(0.5, lo * 0.01); lo -= Math.max(0.5, lo * 0.01); }
+      const pad = (hi - lo) * 0.08;
+      lo -= pad; hi += pad;
+      const yOf = (v) => priceBottom - (v - lo) / (hi - lo) * (priceBottom - priceTop);
+      const n = pts.length;
+      const step = plotW / Math.max(1, n);
+      const xOf = (i) => padL + (i + 0.5) * step;
+      const cw = Math.max(1.4, Math.min(9, step * 0.62));
+
+      /* price grid and labels */
+      ctx.font = font;
+      ctx.textAlign = 'left';
+      for (let k = 0; k <= 4; k += 1) {
+        const v = lo + (hi - lo) * k / 4;
+        const y = yOf(v);
+        ctx.strokeStyle = 'rgba(200,215,240,.08)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(200,215,240,.55)';
+        ctx.fillText(money(v, cur && cur.currency), padL + plotW + 6, y + 3);
+      }
+
+      /* previous close line */
+      if (detail && detail.prev != null) {
+        const y = yOf(detail.prev);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(255,230,77,.5)';
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* volume bars */
+      if (maxV > 0 && volBottom - volTop > 8) {
+        pts.forEach((p, i) => {
+          const h = (p.v || 0) / maxV * (volBottom - volTop);
+          if (h <= 0.4) return;
+          ctx.fillStyle = p.c >= p.o ? 'rgba(200,255,46,.32)' : 'rgba(255,46,136,.32)';
+          ctx.fillRect(xOf(i) - cw / 2, volBottom - h, cw, h);
+        });
+      }
+
+      /* candlesticks */
+      pts.forEach((p, i) => {
+        const x = xOf(i);
+        const up = p.c >= p.o;
+        const col = up ? '#c8ff2e' : '#ff2e88';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x, yOf(p.h));
+        ctx.lineTo(x, yOf(p.l));
+        ctx.stroke();
+        const yO = yOf(p.o), yC = yOf(p.c);
+        const top = Math.min(yO, yC);
+        const bh = Math.max(1, Math.abs(yC - yO));
+        ctx.fillStyle = col;
+        ctx.fillRect(x - cw / 2, top, cw, bh);
+      });
+
+      /* time axis */
+      ctx.fillStyle = 'rgba(200,215,240,.55)';
+      ctx.textAlign = 'center';
+      ctx.font = font;
+      const marks = Math.min(4, n);
+      for (let k = 0; k < marks; k += 1) {
+        const i = Math.round(k * (n - 1) / Math.max(1, marks - 1));
+        const label = range === '1mo' ? day(pts[i].t) : (range === '5d' ? day(pts[i].t) + ' ' + clock(pts[i].t) : clock(pts[i].t));
+        const x = clamp(xOf(i), padL + 26, padL + plotW - 26);
+        ctx.fillText(label, x, H - 6);
+      }
+
+      /* last price tag */
+      const last = pts[n - 1];
+      const yL = clamp(yOf(last.c), priceTop + 8, priceBottom - 8);
+      ctx.fillStyle = last.c >= last.o ? '#c8ff2e' : '#ff2e88';
+      ctx.fillRect(padL + plotW + 2, yL - 8, Math.max(40, padR - 8), 16);
+      ctx.fillStyle = '#05070c';
+      ctx.textAlign = 'left';
+      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.fillText(money(last.c, cur && cur.currency), padL + plotW + 6, yL + 3);
+
+      /* crosshair and tooltip */
+      if (hover != null && hover >= 0 && hover < n) {
+        const p = pts[hover];
+        const x = xOf(hover), y = yOf(p.c);
+        ctx.strokeStyle = 'rgba(240,244,255,.32)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, priceTop);
+        ctx.lineTo(x, volBottom);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        const lines = [
+          (range === '1mo' ? day(p.t) : day(p.t) + ' ' + clock(p.t)),
+          'O ' + money(p.o, cur && cur.currency) + '  H ' + money(p.h, cur && cur.currency),
+          'L ' + money(p.l, cur && cur.currency) + '  C ' + money(p.c, cur && cur.currency),
+          'Volume ' + big(p.v)
+        ];
+        ctx.font = font;
+        const tw = Math.max.apply(null, lines.map((t) => ctx.measureText(t).width)) + 14;
+        const th = lines.length * 13 + 8;
+        const bx = clamp(x + 10, padL, Math.max(padL, padL + plotW - tw));
+        const by = clamp(y - th - 8, priceTop + 2, Math.max(priceTop + 2, priceBottom - th - 2));
+        ctx.fillStyle = 'rgba(8,10,18,.94)';
+        ctx.strokeStyle = 'rgba(200,215,240,.35)';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 8);
+        else ctx.rect(bx, by, tw, th);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(240,244,255,.92)';
+        ctx.textAlign = 'left';
+        lines.forEach((t, k) => ctx.fillText(t, bx + 7, by + 15 + k * 13));
+      }
+    };
+
+    const loadList = async () => {
+      try {
+        const data = await getMarket('');
+        if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error('The market feed did not answer right now.');
+        items = data.items;
+        updated = data.updated || Date.now();
+        if (!items.some((x) => x.symbol === sel)) sel = items[0].symbol;
+        renderList();
+        renderTape();
+        renderFacts();
+        setHead(items.find((x) => x.symbol === sel));
+        return true;
+      } catch (e) {
+        if (!items.length) setStatus(e && e.message ? e.message : 'The market feed did not answer right now.');
+        return false;
+      }
+    };
+
+    const loadDetail = async (force) => {
+      const key = range + '|' + sel;
+      const hit = cache.get(key);
+      if (!force && hit && Date.now() - hit.at < 25000) {
+        detail = hit.item;
+        setHead(detail);
+        renderFacts();
+        draw();
+        return;
+      }
+      hover = null;
+      try {
+        const data = await getMarket('symbol=' + encodeURIComponent(sel) + '&range=' + encodeURIComponent(range));
+        if (!data || !data.item) throw new Error('That symbol did not answer.');
+        detail = data.item;
+        cache.set(key, { at: Date.now(), item: detail });
+        setHead(detail);
+        renderFacts();
+        draw();
+      } catch (e) {
+        detail = null;
+        draw();
+        setStatus(e && e.message ? e.message : 'The chart did not answer just now.');
+      }
+    };
+
+    const shareUrl = () => {
+      const q = new URLSearchParams();
+      q.set('symbol', sel);
+      if (range !== '1d') q.set('range', range);
+      try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (e) { /* ignore */ }
+    };
+
+    const pick = (symbol) => {
+      if (!symbol) return;
+      sel = symbol;
+      hover = null;
+      renderList();
+      renderFacts();
+      setHead(detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel));
+      detail = null;
+      draw();
+      shareUrl();
+      loadDetail(false);
+      track('market');
+    };
+
+    const refreshAll = async () => {
+      if (busy) return;
+      busy = true;
+      const ok = await loadList();
+      if (ok) {
+        await loadDetail(true);
+        const t = updated || Date.now();
+        setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds');
+      } else if (items.length) {
+        setStatus('Showing the last prices · the feed did not answer just now');
+      }
+      busy = false;
+    };
+
+    const start = () => {
+      window.clearInterval(timer);
+      if (document.hidden) return;
+      timer = window.setInterval(refreshAll, 60000);
+    };
+
+    const ptIndex = (e) => {
+      const pts = detail && Array.isArray(detail.points) ? detail.points : [];
+      if (!pts.length) return null;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const plotW = Math.max(10, W - padL - padR);
+      const step = plotW / pts.length;
+      return clamp(Math.floor((x - padL) / step), 0, pts.length - 1);
+    };
+
+    canvas.addEventListener('pointermove', (e) => { const i = ptIndex(e); if (i !== hover) { hover = i; draw(); } });
+    canvas.addEventListener('pointerdown', (e) => { const i = ptIndex(e); if (i != null) { hover = i; draw(); } });
+    canvas.addEventListener('pointerleave', () => { if (hover != null) { hover = null; draw(); } });
+
+    if (LIST) {
+      LIST.addEventListener('click', (e) => {
+        const row = e.target && e.target.closest ? e.target.closest('button[data-sym]') : null;
+        if (row && row.dataset.sym && row.dataset.sym !== sel) pick(row.dataset.sym);
+        else if (row && row.dataset.sym) track('market');
+      });
+    }
+
+    RANGE_BTNS.forEach((b) => {
+      b.addEventListener('click', () => {
+        const r = b.dataset.mkRange;
+        if (!r || r === range) return;
+        range = r;
+        RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mkRange === range)));
+        hover = null;
+        detail = null;
+        draw();
+        shareUrl();
+        loadDetail(false);
+        track('market');
+      });
+    });
+
+    if (REFRESH) REFRESH.addEventListener('click', () => { refreshAll(); track('market'); });
+    window.addEventListener('resize', () => { resize(); draw(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.clearInterval(timer);
+      else { refreshAll(); start(); }
+    });
+
+    RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mkRange === range)));
+    resize();
+    draw();
+    setStatus('Loading the market…');
+    (async () => {
+      await refreshAll();
+      start();
+    })();
+  };
+
+  if (document.body && document.body.dataset.page === 'market') initMarket();
+  if (document.body && document.body.dataset.page === 'home') initHomeMarket();
+})();

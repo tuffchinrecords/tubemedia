@@ -719,7 +719,7 @@
     });
   };
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love)\//.test(location.pathname);
+    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love|market)\//.test(location.pathname);
     $$('#site-nav').forEach((nav) => {
       if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
         const a = document.createElement('a');
@@ -751,6 +751,14 @@
         const sky = Array.from(nav.querySelectorAll('a')).find((x) => /sky\/index\.html$/.test(x.getAttribute('href') || ''));
         if (sky) sky.after(a); else nav.appendChild(a);
       }
+      if (!nav.querySelector('a[href$="market/index.html"]')) {
+        const a = document.createElement('a');
+        a.href = (inSub ? '../' : '') + 'market/index.html';
+        a.textContent = 'Market';
+        if (/\/market\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
+        const love = Array.from(nav.querySelectorAll('a')).find((x) => /love\/index\.html$/.test(x.getAttribute('href') || ''));
+        if (love) love.after(a); else nav.appendChild(a);
+      }
       if (!nav.querySelector('a[href$="academy.html"]')) {
         const a = document.createElement('a');
         a.href = (inSub ? '../' : '') + 'academy.html';
@@ -781,6 +789,7 @@
       add('tools/media-downloader.html', 'Media downloader');
       add('sky/index.html', 'Sky');
       add('love/index.html', 'Love');
+      add('market/index.html', 'Market');
       add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
