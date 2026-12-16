@@ -54,10 +54,11 @@
     const render = () => {
       if (!grid) return;
       grid.textContent = '';
-      items.slice(0, 6).forEach((it) => {
+      items.forEach((it) => {
         const a = document.createElement('a');
-        a.className = 'mk-tile';
+        a.className = 'mk-tick';
         a.href = 'market/index.html?symbol=' + encodeURIComponent(it.symbol);
+        a.title = it.name;
         const sym = document.createElement('b');
         sym.textContent = it.symbol.replace(/^\^/, '');
         const price = document.createElement('strong');
@@ -65,12 +66,9 @@
         const ch = document.createElement('em');
         ch.className = tone(it.changePct);
         ch.textContent = pct(it.changePct);
-        const nm = document.createElement('span');
-        nm.textContent = it.name;
         a.appendChild(sym);
         a.appendChild(price);
         a.appendChild(ch);
-        a.appendChild(nm);
         a.addEventListener('click', () => track('market'));
         grid.appendChild(a);
       });
