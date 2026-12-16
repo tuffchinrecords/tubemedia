@@ -693,6 +693,13 @@
         const eng = Array.from(nav.querySelectorAll('a')).find((x) => /engagement-calculator\.html$/.test(x.getAttribute('href') || ''));
         if (eng) eng.after(a); else nav.appendChild(a);
       }
+      if (!nav.querySelector('a[href$="media-downloader.html"]')) {
+        const a = document.createElement('a');
+        a.href = (inSub ? '../' : '') + 'tools/media-downloader.html';
+        a.textContent = 'Downloader';
+        const ai = Array.from(nav.querySelectorAll('a')).find((x) => /ai-analyzer\.html$/.test(x.getAttribute('href') || ''));
+        if (ai) ai.after(a); else nav.appendChild(a);
+      }
       if (!nav.querySelector('a[href$="academy.html"]')) {
         const a = document.createElement('a');
         a.href = (inSub ? '../' : '') + 'academy.html';
@@ -720,6 +727,7 @@
       };
       add('answers.html', 'Answers');
       add('resources.html', 'Resources');
+      add('tools/media-downloader.html', 'Media downloader');
       add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
@@ -1102,8 +1110,8 @@
       ['ht', 'Kreyòl Ayisyen'], ['ar', 'العربية'], ['de', 'Deutsch'], ['it', 'Italiano'],
       ['nl', 'Nederlands'], ['hi', 'हिन्दी'], ['ja', '日本語'], ['zh-CN', '中文'], ['ko', '한국어']
     ];
-    let saved = 'en';
-    try { saved = localStorage.getItem(KEY) || 'en'; } catch (e) { /* ignore */ }
+    let saved = null;
+    try { saved = localStorage.getItem(KEY) || null; } catch (e) { /* ignore */ }
 
     const ensureHost = () => {
       if ($('#google_translate_element')) return;
@@ -1141,8 +1149,8 @@
       setTimeout(finish, 7000);
     });
 
-    const applyLang = (lang) => {
-      try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
+    const applyLang = (lang, remember) => {
+      if (remember) { try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ } }
       document.documentElement.lang = lang;
       setCookie(lang);
       if (lang === 'en') { location.reload(); return; }
@@ -1162,6 +1170,30 @@
       });
     };
 
+    /* match a browser language or ?lang=xx to one of the languages the site carries */
+    const normalize = (code) => {
+      const c = String(code || '').toLowerCase().replace('_', '-');
+      if (!c) return '';
+      if (c === 'en' || c.indexOf('en-') === 0) return 'en';
+      if (c.indexOf('zh') === 0) return 'zh-CN';
+      const exact = LANGS.find(([k]) => k.toLowerCase() === c);
+      if (exact) return exact[0];
+      const base = c.split('-')[0];
+      const byBase = LANGS.find(([k]) => k.toLowerCase().split('-')[0] === base);
+      return byBase ? byBase[0] : '';
+    };
+    const detectLang = () => {
+      const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      for (let i = 0; i < list.length; i += 1) {
+        const hit = normalize(list[i]);
+        if (hit && hit !== 'en') return hit;
+      }
+      return '';
+    };
+    let query = '';
+    try { query = normalize(new URLSearchParams(location.search).get('lang') || ''); } catch (e) { query = ''; }
+    const target = query || saved || detectLang() || 'en';
+
     const sel = document.createElement('select');
     sel.className = 'lang-select';
     sel.setAttribute('aria-label', 'Language');
@@ -1169,18 +1201,385 @@
       const o = document.createElement('option');
       o.value = code;
       o.textContent = label;
-      if (code === saved) o.selected = true;
+      if (code === target) o.selected = true;
       sel.appendChild(o);
     });
-    sel.addEventListener('change', () => applyLang(sel.value));
+    sel.addEventListener('change', () => applyLang(sel.value, true));
 
     const header = $('.header-inner');
     if (header) header.insertBefore(sel, header.querySelector('.nav-toggle'));
 
-    if (saved && saved !== 'en') {
-      document.documentElement.lang = saved;
-      setCookie(saved);
-      loadWidget();
+    /* auto: show the page in the visitor's own language on their first visit */
+    if (target && target !== 'en') {
+      if (sel.value !== target) sel.value = target;
+      applyLang(target, !!query);
+    } else if (query === 'en' || saved === 'en') {
+      try { localStorage.setItem(KEY, 'en'); } catch (e) { /* ignore */ }
+      setCookie('en');
+    }
+  };
+
+  /* ---------------- media downloader: the right download link from any link ---------------- */
+  const initDownloader = () => {
+    const form = $('#dl-form');
+    if (!form) return;
+    const input = $('#dl-url');
+    const live = $('#dl-live');
+    const panel = $('#dl-results');
+    const kindEl = $('#dl-kind');
+    const titleEl = $('#dl-title');
+    const linksEl = $('#dl-links');
+    const noteEl = $('#dl-note');
+    if (!input || !linksEl) return;
+
+    const EXT = {
+      image: 'jpg jpeg png gif webp bmp avif svg ico heic tif tiff',
+      video: 'mp4 mov webm mkv m4v avi 3gp',
+      audio: 'mp3 m4a wav ogg flac aac opus',
+      doc: 'pdf epub doc docx ppt pptx xls xlsx csv txt zip rar gz apk'
+    };
+    const extKind = (ext) => {
+      const e = String(ext || '').toLowerCase();
+      if (!e) return '';
+      if (EXT.image.split(' ').indexOf(e) > -1) return 'image';
+      if (EXT.video.split(' ').indexOf(e) > -1) return 'video';
+      if (EXT.audio.split(' ').indexOf(e) > -1) return 'audio';
+      if (EXT.doc.split(' ').indexOf(e) > -1) return 'doc';
+      return '';
+    };
+    const safeName = (s) => String(s || '').replace(/[^\w\-.]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'tube-media-file';
+    const clean = (s) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 150).trim();
+
+    const meta = (url) => new Promise((resolve) => {
+      const cb = 'tmDl' + Math.random().toString(36).slice(2);
+      let done = false;
+      const fin = (d) => {
+        if (done) return;
+        done = true;
+        try { delete window[cb]; } catch (e) { /* ignore */ }
+        resolve(d || null);
+      };
+      window[cb] = (d) => fin(d);
+      const s = document.createElement('script');
+      s.src = 'https://noembed.com/embed?url=' + encodeURIComponent(url) + '&callback=' + cb;
+      s.async = true;
+      s.onerror = () => fin(null);
+      document.head.appendChild(s);
+      setTimeout(() => fin(null), 6000);
+    });
+
+    const exists = (url) => new Promise((resolve) => {
+      const img = new Image();
+      let done = false;
+      const fin = (v) => { if (done) return; done = true; resolve(v); };
+      img.onload = () => fin(true);
+      img.onerror = () => fin(false);
+      img.src = url;
+      setTimeout(() => fin(false), 4000);
+    });
+
+    const outKind = (t) => { if (kindEl) kindEl.textContent = t; };
+    const outTitle = (t) => { if (titleEl) titleEl.textContent = t; };
+    const setNote = (t) => {
+      if (!noteEl) return;
+      noteEl.textContent = t || '';
+      noteEl.hidden = !t;
+    };
+
+    const addItem = (item) => {
+      const card = document.createElement('div');
+      card.className = 'dl-item';
+      if (item.tag) {
+        const tag = document.createElement('span');
+        tag.className = 'dl-meta';
+        tag.textContent = item.tag;
+        card.appendChild(tag);
+      }
+      if (item.title) {
+        const h = document.createElement('h3');
+        h.textContent = item.title;
+        card.appendChild(h);
+      }
+      if (item.text) {
+        const p = document.createElement('p');
+        p.textContent = item.text;
+        card.appendChild(p);
+      }
+      const actions = document.createElement('div');
+      actions.className = 'dl-actions';
+      if (item.url && item.save) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn--sm';
+        b.textContent = item.save;
+        b.dataset.dl = item.url;
+        b.dataset.name = item.name || 'tube-media-file';
+        actions.appendChild(b);
+      }
+      if (item.url && item.open) {
+        const a = document.createElement('a');
+        a.className = item.save ? 'btn btn--sm btn--ghost' : 'btn btn--sm';
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = item.open === true ? 'Open' : item.open;
+        actions.appendChild(a);
+      }
+      if (item.url && item.copy) {
+        const c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'btn btn--sm btn--ghost';
+        c.textContent = 'Copy link';
+        c.dataset.copyUrl = item.url;
+        actions.appendChild(c);
+      }
+      card.appendChild(actions);
+      linksEl.appendChild(card);
+    };
+
+    linksEl.addEventListener('click', async (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('button[data-dl], button[data-copy-url]') : null;
+      if (!b) return;
+      if (b.dataset.copyUrl) {
+        const ok = await copyText(b.dataset.copyUrl);
+        const oldCopy = b.textContent;
+        b.textContent = ok ? 'Copied' : 'Copy failed';
+        setTimeout(() => { b.textContent = oldCopy; }, 1600);
+        return;
+      }
+      const url = b.dataset.dl;
+      const name = b.dataset.name || 'tube-media-file';
+      const old = b.textContent;
+      b.disabled = true;
+      b.textContent = 'Preparing…';
+      let ok = false;
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        if (res.ok) {
+          const blob = await res.blob();
+          const href = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = name;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(href), 5000);
+          ok = true;
+        }
+      } catch (err) { ok = false; }
+      if (ok) {
+        b.textContent = 'Saved';
+        if (live) live.textContent = 'Saved — check your downloads';
+      } else {
+        window.open(url, '_blank', 'noopener');
+        b.textContent = 'Opened — save it';
+        if (live) live.textContent = 'Opened in a new tab — long-press (phone) or right-click (computer) and choose Save';
+      }
+      setTimeout(() => { b.disabled = false; b.textContent = old; }, 2400);
+    });
+
+    const run = async () => {
+      const raw = input.value.trim();
+      linksEl.textContent = '';
+      setNote('');
+      if (panel) panel.hidden = false;
+      if (!raw) {
+        outKind('Paste a link');
+        outTitle('Paste a link above, then tap “Get download link”.');
+        if (live) live.textContent = 'Paste a link first';
+        return;
+      }
+      let u = null;
+      try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : 'https://' + raw); } catch (e) { u = null; }
+      if (!u || !/^https?:$/i.test(u.protocol)) {
+        outKind('Paste a link');
+        outTitle('That is not a full link. Try https://… (or a link that ends in .jpg, .mp3 or .pdf).');
+        if (live) live.textContent = 'Check the link and try again';
+        return;
+      }
+      if (live) live.textContent = 'Reading your link…';
+
+      const host = u.hostname.replace(/^www\./i, '').toLowerCase();
+      const path = u.pathname;
+      const file = decodeURIComponent(path.split('/').pop() || '');
+      const ext = (path.toLowerCase().match(/\.([a-z0-9]{2,5})$/) || [])[1] || '';
+      const ytHost = /(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/.test(host);
+      const ytId = (() => {
+        if (!ytHost) return '';
+        if (/(^|\.)youtu\.be$/.test(host)) return (path.split('/')[1] || '').slice(0, 11);
+        const v = u.searchParams.get('v');
+        if (v && /^[\w-]{11}$/.test(v)) return v;
+        const m = path.match(/\/(shorts|live|embed|v)\/([\w-]{11})/);
+        return m ? m[2] : '';
+      })();
+
+      if (ytId) {
+        const isShort = /\/shorts\//i.test(path);
+        const isLive = /\/live\//i.test(path);
+        outKind(isShort ? 'YouTube Short' : isLive ? 'YouTube live' : 'YouTube video');
+        outTitle('Reading the title…');
+        const watchUrl = isShort ? 'https://www.youtube.com/shorts/' + ytId : 'https://www.youtube.com/watch?v=' + ytId;
+        const info = await meta(watchUrl);
+        const title = info && info.title ? clean(info.title) : '';
+        const author = info && info.author_name ? clean(info.author_name).slice(0, 80) : '';
+        outTitle(title ? title + (author ? ' · ' + author : '') : 'The thumbnail is what this link makes downloadable — pick a size below.');
+
+        const sizes = [
+          ['maxresdefault.jpg', 'Full-size thumbnail (up to 1280×720)'],
+          ['sddefault.jpg', 'Wide thumbnail (640×480)'],
+          ['hqdefault.jpg', 'Standard thumbnail (480×360)'],
+          ['mqdefault.jpg', 'Small thumbnail (320×180)']
+        ];
+        const urls = sizes.map(([f]) => 'https://i.ytimg.com/vi/' + ytId + '/' + f);
+        const checks = await Promise.all(urls.map((x) => exists(x)));
+        let any = false;
+        sizes.forEach(([f, label], i) => {
+          if (!checks[i]) return;
+          any = true;
+          addItem({
+            tag: 'Thumbnail · JPG',
+            title: label,
+            text: urls[i],
+            url: urls[i],
+            save: 'Download JPG',
+            name: safeName('youtube-' + ytId + '-' + f),
+            open: 'Open',
+            copy: true
+          });
+        });
+        if (!any) {
+          addItem({
+            tag: 'Thumbnail · JPG',
+            title: 'Standard thumbnail (480×360)',
+            text: urls[2],
+            url: urls[2],
+            save: 'Download JPG',
+            name: safeName('youtube-' + ytId + '-hqdefault.jpg'),
+            open: 'Open',
+            copy: true
+          });
+        }
+        addItem({
+          tag: 'Watch or save the video · official',
+          title: 'Open it on YouTube',
+          text: 'YouTube does not hand other sites the video file. Watch it here, or save it offline in the YouTube app with Premium.',
+          url: watchUrl,
+          open: 'Open on YouTube'
+        });
+        addItem({
+          tag: 'Your own upload · official',
+          title: 'Download your original in YouTube Studio',
+          text: 'If this video is on your channel, YouTube Studio lets you download the file you uploaded.',
+          url: 'https://studio.youtube.com/video/' + ytId + '/edit',
+          open: 'Open YouTube Studio'
+        });
+        setNote('A YouTube link publishes its images, not its video file — so the thumbnails above are the real downloads. This page does not rip videos or break YouTube’s terms: watch it, or use YouTube Premium offline downloads; channel owners can download their own upload in YouTube Studio.');
+        if (live) live.textContent = 'Download links ready — pick a size above';
+        return;
+      }
+
+      if (ytHost) {
+        const isList = !!u.searchParams.get('list');
+        const isChannel = /^\/(@|channel\/|c\/|user\/)/.test(path);
+        outKind(isList ? 'YouTube playlist' : isChannel ? 'YouTube channel' : 'YouTube link');
+        outTitle('Open it on YouTube, or paste one video link to get its downloads.');
+        addItem({
+          tag: 'Open',
+          title: isList ? 'Open the playlist on YouTube' : isChannel ? 'Open the channel on YouTube' : 'Open the link on YouTube',
+          text: u.href,
+          url: u.href,
+          open: 'Open on YouTube'
+        });
+        setNote('A playlist or channel link holds many videos. Paste one video link (watch, youtu.be, Shorts or live) to get the thumbnail downloads for that video.');
+        if (live) live.textContent = 'Playlist or channel link — paste one video link for downloads';
+        return;
+      }
+
+      if (/(^|\.)tiktok\.com$/.test(host)) {
+        outKind('TikTok link');
+        outTitle('TikTok does not publish a downloadable file for other sites.');
+        addItem({ tag: 'Open', title: 'Open the post on TikTok', text: u.href, url: u.href, open: 'Open on TikTok' });
+        addItem({
+          tag: 'Your own upload · official',
+          title: 'Save your own video in TikTok Studio',
+          text: 'TikTok Studio lets creators download their own uploads.',
+          url: 'https://www.tiktok.com/tiktokstudio',
+          open: 'Open TikTok Studio'
+        });
+        setNote('This page cannot pull a video out of TikTok. For your own videos, TikTok Studio gives you the file; for anyone else’s, open the post.');
+        if (live) live.textContent = 'TikTok link — open the post or TikTok Studio';
+        return;
+      }
+
+      if (/(^|\.)instagram\.com$/.test(host)) {
+        outKind('Instagram link');
+        outTitle('Instagram does not publish a downloadable file for other sites.');
+        addItem({ tag: 'Open', title: 'Open the post on Instagram', text: u.href, url: u.href, open: 'Open on Instagram' });
+        setNote('Instagram gives other sites no download link. If this is your own post or reel and your account is eligible, open it on Instagram and use the … menu to download it.');
+        if (live) live.textContent = 'Instagram link — open the post';
+        return;
+      }
+
+      const ek = extKind(ext);
+      if (ek) {
+        const labels = { image: 'Image file', video: 'Video file', audio: 'Audio file', doc: 'Document or file' };
+        outKind(labels[ek]);
+        outTitle(file || host);
+        addItem({
+          tag: 'Direct file · .' + ext,
+          title: 'The file behind your link',
+          text: u.href,
+          url: u.href,
+          save: 'Download .' + ext,
+          name: safeName(file || ('tube-media.' + ext)),
+          open: 'Open in new tab',
+          copy: true
+        });
+        setNote('This link points straight at a file, so the download is the file itself. If your browser blocks it, open the link and save from the page — long-press on a phone, right-click on a computer.');
+        if (live) live.textContent = 'Direct file — download it above';
+        return;
+      }
+
+      outKind(host + ' page');
+      outTitle('Reading the page…');
+      const info = await meta(u.href);
+      const title = info && info.title ? clean(info.title) : '';
+      const thumb = info && info.thumbnail_url ? String(info.thumbnail_url) : '';
+      outTitle(title || 'This link is a web page, not a media file.');
+      let hasImg = false;
+      if (/^https?:\/\//i.test(thumb)) {
+        hasImg = true;
+        const tExt = (thumb.split('?')[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1] || 'jpg';
+        addItem({
+          tag: 'Image · .' + tExt,
+          title: 'The image this page shows for sharing',
+          text: thumb,
+          url: thumb,
+          save: 'Download image',
+          name: safeName(host + '-image.' + tExt),
+          open: 'Open',
+          copy: true
+        });
+      }
+      addItem({ tag: 'Open', title: 'Open the page', text: u.href, url: u.href, open: 'Open page' });
+      setNote(hasImg
+        ? 'This is a web page, so the share image is what can be downloaded here. For a video, music or a document, paste a link that ends in the file — .mp4, .mp3, .jpg or .pdf.'
+        : 'This is a web page, not a media file. If it holds an image or a file, long-press (phone) or right-click (computer) it and choose Save. For a file download, paste a link that ends in .jpg, .mp3, .mp4 or .pdf.');
+      if (live) live.textContent = hasImg ? 'Share image ready — open the page for the rest' : 'That is a web page — open it, or paste a direct file link';
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      run();
+    });
+
+    let pre = '';
+    try { pre = new URLSearchParams(location.search).get('url') || ''; } catch (e) { pre = ''; }
+    if (pre) {
+      input.value = pre;
+      run();
     }
   };
 
@@ -1258,6 +1657,7 @@
   if (page === 'ai') { initAi(); initAiNews(); }
   if (page === 'news') initNews();
   if (page === 'home') initHomeNews();
+  if (page === 'downloader') initDownloader();
   initCopy();
   initSiteLinks();
   initAds();

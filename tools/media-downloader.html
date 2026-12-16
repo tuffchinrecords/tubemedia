@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Downloader — Get the Download Link From Any Post or File Link | Tube Media</title>
+<meta name="description" content="Paste a YouTube, TikTok, Instagram, web page or direct file link and get the right download link: thumbnail images in every size, the file itself or the document. Free, no login.">
+<meta name="keywords" content="media downloader, download link from link, youtube thumbnail download, download video thumbnail, tiktok link downloader, instagram link downloader, direct file download link, paste link get download link, download pdf from link, free media downloader">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Media Downloader — get the download link from any post link">
+<meta name="twitter:description" content="Paste a link and download the right media: the file, the image, the thumbnail or the document.">
+<link rel="canonical" href="https://youtubemedia.com/tools/media-downloader.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064" crossorigin="anonymous"></script>
+<meta property="og:title" content="Media Downloader — Tube Media">
+<meta property="og:description" content="Paste a link from YouTube, TikTok, Instagram, a web page or a file — get the right download link.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/tools/media-downloader.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="downloader">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="earnings-calculator.html">Earnings</a>
+      <a href="sponsorship-calculator.html">Brand deals</a>
+      <a href="engagement-calculator.html">Engagement</a>
+      <a href="ai-analyzer.html">AI</a>
+      <a href="media-downloader.html" aria-current="page">Downloader</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Paste a link ✦ Get the download link ✦ Thumbnails ✦ Images ✦ Audio ✦ Video ✦ PDF ✦ Free ✦</span>
+      <span>Paste a link ✦ Get the download link ✦ Thumbnails ✦ Images ✦ Audio ✦ Video ✦ PDF ✦ Free ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <span>Media downloader</span>
+      </nav>
+      <span class="kicker">Tool 05 · Free · No login</span>
+      <h1>Media <span class="hl-lime">downloader</span></h1>
+      <p class="lead">Paste a link from YouTube, TikTok, Instagram, a web page or a file. Tube Media reads what the link is and gives you the right download link — the file itself, the image, the thumbnail in every size, or the document.</p>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <form class="card calc-form" id="dl-form" novalidate>
+        <h2 class="form-title">Paste your link</h2>
+
+        <div class="field">
+          <label for="dl-url">Link to a post, page, image or file</label>
+          <input id="dl-url" name="dl-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off">
+        </div>
+
+        <p class="live-result" id="dl-live" aria-live="polite">Paste a link to see what can be downloaded</p>
+
+        <button class="btn" type="submit">Get download link</button>
+        <p class="form-note">The link is only read in your browser — no account, no email, nothing stored. A title lookup goes to noembed.com, a public oEmbed service.</p>
+      </form>
+
+      <div class="results-panel">
+        <div class="results" id="dl-results" aria-live="polite" hidden>
+          <div class="result-card result-card--main">
+            <span class="result-label">What your link is</span>
+            <strong class="dl-kind" id="dl-kind">Paste a link</strong>
+            <span class="result-sub" id="dl-title">Paste a link above, then tap “Get download link”.</span>
+          </div>
+          <div class="dl-links" id="dl-links"></div>
+        </div>
+        <p class="result-note" id="dl-note" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <!-- AdSense: paste your ad unit code here once approved -->
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>What this tool does</h2>
+        <p>Most links are not files — they are pages that point at media. Paste one here and Tube Media works out what kind of link it is and what can genuinely be downloaded from it: <strong>the file itself</strong> when the link ends in a file, <strong>the image or thumbnail</strong> when that is what the page publishes, and <strong>the official way</strong> when a platform does not publish a download link.</p>
+        <p>The download button fetches the file in your browser and saves it to your downloads. When a site blocks that, the file opens in a new tab so you can save it with a long press on a phone or a right-click on a computer.</p>
+
+        <h2>What can be downloaded from each kind of link</h2>
+        <ul>
+          <li><strong>A direct file link</strong> — .jpg, .png, .webp, .gif, .mp4, .webm, .mp3, .m4a, .wav, .pdf, .epub, .zip and more: the download is the file itself.</li>
+          <li><strong>A YouTube video, Short or live link</strong> — the thumbnails in every size that exists on the video (full-size, wide, standard, small) as JPG, plus the official routes to watch or save the video.</li>
+          <li><strong>A web page with a share image</strong> — the preview image the page publishes for sharing.</li>
+          <li><strong>A TikTok or Instagram link</strong> — no public download link exists for other sites, so you get the post on the platform and the official way to save your own uploads.</li>
+        </ul>
+
+        <h2>What it will not do</h2>
+        <p>Tube Media does not rip video out of YouTube, TikTok or Instagram, and it does not break a platform's terms. A video file from those platforms is not offered to other sites, so the honest download from a YouTube link is the image the link publishes — its thumbnail — while the video is watched on YouTube or saved offline with YouTube Premium the official way. If the video is your own upload, YouTube Studio and TikTok Studio give you the original file.</p>
+
+        <h2>Tips for the right link</h2>
+        <ul>
+          <li>Paste the <strong>single post link</strong>, not a playlist or a channel — a playlist holds many videos.</li>
+          <li>On a phone, use Share → Copy link inside the app, then paste it here.</li>
+          <li>For a file, copy the address of the file itself — it usually ends in the file type.</li>
+          <li>Shortened links (for example vm.tiktok.com or a link shortener) work best after they open once and you copy the full address.</li>
+        </ul>
+
+        <h2>Check the rules for your platform</h2>
+        <ul class="link-grid">
+          <li><a href="earnings-calculator.html">Earnings calculator</a></li>
+          <li><a href="ai-analyzer.html">AI video analyzer</a></li>
+          <li><a href="../world-university/index.html">World University — free 101 PDFs</a></li>
+          <li><a href="../privacy.html">Privacy — what is stored</a></li>
+        </ul>
+
+        <h2>Downloader questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I download a YouTube video from a link here?</summary>
+            <p>No. YouTube does not give other sites the video file, and this page does not rip videos. What a YouTube link does publish is its images — the thumbnails in every size — and those are what you can download here, along with the official ways to watch or save the video.</p>
+          </details>
+          <details>
+            <summary>What download links do I get from a YouTube link?</summary>
+            <p>The thumbnails that exist for that video: full-size (up to 1280×720), wide (640×480), standard (480×360) and small (320×180) as JPG. Each comes with a Download button, an Open link and a Copy link button.</p>
+          </details>
+          <details>
+            <summary>Why can't it download a TikTok or Instagram video?</summary>
+            <p>Those platforms do not publish a downloadable file for other sites, so there is no link for this page to hand you. You can open the post instead; if it is your own upload, TikTok Studio and Instagram's own download option (where your account is eligible) give you the file.</p>
+          </details>
+          <details>
+            <summary>How does the Download button work?</summary>
+            <p>It fetches the file in your browser and saves it to your downloads under a clean file name. If the site blocks the fetch, it opens the file in a new tab so you can save it — long-press on a phone or right-click on a computer.</p>
+          </details>
+          <details>
+            <summary>Is the link I paste stored anywhere?</summary>
+            <p>No. The link is only read in your browser to work out the right file. The only request that leaves the page is a title and preview-image lookup to noembed.com, a public oEmbed service; the link is not saved on our side and there is no account.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="earnings-calculator.html">Earnings calculator</a>
+      <a href="sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="engagement-calculator.html">Engagement rate</a>
+      <a href="media-downloader.html">Media downloader</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners. Download only media you own or have the right to use.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I download a YouTube video from a link here?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. YouTube does not give other sites the video file and this page does not rip videos. A YouTube link publishes its images — the thumbnails in every size — and those are what you can download, plus the official ways to watch or save the video." }
+    },
+    {
+      "@type": "Question",
+      "name": "What download links do I get from a YouTube link?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The thumbnails that exist for that video: full-size (up to 1280×720), wide (640×480), standard (480×360) and small (320×180) as JPG, each with a Download, Open and Copy link button." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can't it download a TikTok or Instagram video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "TikTok and Instagram do not publish a downloadable file for other sites. You can open the post instead; for your own uploads, TikTok Studio and Instagram's own download option (where eligible) give you the file." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Download button work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It fetches the file in your browser and saves it to your downloads. If the site blocks the fetch, it opens the file in a new tab so you can save it — long-press on a phone or right-click on a computer." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the link I paste stored anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The link is only read in your browser. The only request that leaves the page is a title and preview-image lookup to noembed.com, a public oEmbed service; nothing is stored and there is no account." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Media downloader", "item": "https://youtubemedia.com/tools/media-downloader.html" }
+  ]
+}
+</script>
+<script src="../js/app.js" defer></script>
+</body>
+</html>
