@@ -37,6 +37,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nothing to minify."
           else
-            git commit -m "Minify CSS and JS, load AdSense on idle [skip ci]"
+            git commit -m "Minify CSS and JS, load AdSense on idle"
             git push
           fi
