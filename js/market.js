@@ -26,7 +26,7 @@
     if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K';
     return String(Math.round(v));
   };
-  const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' });
   const day = (ms) => new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
   const stamp = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const tone = (n) => (Number(n) > 0 ? 'mk-up' : Number(n) < 0 ? 'mk-down' : '');
@@ -54,7 +54,7 @@
     const render = () => {
       if (!grid) return;
       grid.textContent = '';
-      items.forEach((it) => {
+      items.slice(0, 6).forEach((it) => {
         const a = document.createElement('a');
         a.className = 'mk-tile';
         a.href = 'market/index.html?symbol=' + encodeURIComponent(it.symbol);

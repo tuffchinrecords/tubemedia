@@ -720,24 +720,27 @@
   };
   const initSiteLinks = () => {
     const inSub = /\/(tools|guides|academy|world-university|reports|sky|love|market)\//.test(location.pathname);
+    /* the 404 page can be served under any path, so its links must start at the root */
+    const at404 = document.body.dataset.page === 'not-found';
+    const up = at404 ? '/' : up;
     $$('#site-nav').forEach((nav) => {
       if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '../tools/' : 'tools/') + 'ai-analyzer.html';
+        a.href = (at404 ? '/tools/' : (inSub ? '../tools/' : 'tools/')) + 'ai-analyzer.html';
         a.textContent = 'AI';
         const eng = Array.from(nav.querySelectorAll('a')).find((x) => /engagement-calculator\.html$/.test(x.getAttribute('href') || ''));
         if (eng) eng.after(a); else nav.appendChild(a);
       }
       if (!nav.querySelector('a[href$="media-downloader.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '../' : '') + 'tools/media-downloader.html';
+        a.href = up + 'tools/media-downloader.html';
         a.textContent = 'Downloader';
         const ai = Array.from(nav.querySelectorAll('a')).find((x) => /ai-analyzer\.html$/.test(x.getAttribute('href') || ''));
         if (ai) ai.after(a); else nav.appendChild(a);
       }
       if (!nav.querySelector('a[href$="sky/index.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '../' : '') + 'sky/index.html';
+        a.href = up + 'sky/index.html';
         a.textContent = 'Sky';
         if (/\/sky\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
         const dl = Array.from(nav.querySelectorAll('a')).find((x) => /media-downloader\.html$/.test(x.getAttribute('href') || ''));
@@ -745,7 +748,7 @@
       }
       if (!nav.querySelector('a[href$="love/index.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '../' : '') + 'love/index.html';
+        a.href = up + 'love/index.html';
         a.textContent = 'Love';
         if (/\/love\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
         const sky = Array.from(nav.querySelectorAll('a')).find((x) => /sky\/index\.html$/.test(x.getAttribute('href') || ''));
@@ -753,7 +756,7 @@
       }
       if (!nav.querySelector('a[href$="market/index.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '../' : '') + 'market/index.html';
+        a.href = up + 'market/index.html';
         a.textContent = 'Market';
         if (/\/market\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
         const love = Array.from(nav.querySelectorAll('a')).find((x) => /love\/index\.html$/.test(x.getAttribute('href') || ''));
@@ -761,21 +764,21 @@
       }
       if (!nav.querySelector('a[href$="academy.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '../' : '') + 'academy.html';
+        a.href = up + 'academy.html';
         a.textContent = 'University';
         const g = Array.from(nav.querySelectorAll('a')).find((x) => /guides\.html$/.test(x.getAttribute('href') || ''));
         if (g) g.before(a); else nav.appendChild(a);
       }
       if (!nav.querySelector('a[href$="world-university/index.html"]')) {
         const a = document.createElement('a');
-        a.href = (inSub ? '../' : '') + 'world-university/index.html';
+        a.href = up + 'world-university/index.html';
         a.textContent = 'World University';
         const u = Array.from(nav.querySelectorAll('a')).find((x) => /academy\.html$/.test(x.getAttribute('href') || ''));
         if (u) u.after(a); else nav.appendChild(a);
       }
     });
     $$('.footer-col[aria-label="Site"]').forEach((col) => {
-      const prefix = document.body.dataset.page === 'not-found' ? '/' : (inSub ? '../' : '');
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
       const terms = col.querySelector('a[href$="terms.html"]');
       const add = (href, label) => {
         if (col.querySelector('a[href$="' + href + '"]')) return;
@@ -793,7 +796,7 @@
       add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
-      const prefix = document.body.dataset.page === 'not-found' ? '/' : (inSub ? '../' : '');
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
       const addTop = (href, label) => {
         if (col.querySelector('a[href$="' + href + '"]')) return;
         const a = document.createElement('a');
