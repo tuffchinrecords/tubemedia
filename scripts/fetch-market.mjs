@@ -44,7 +44,9 @@ for (const it of items) {
   if (!it || !it.symbol) continue;
   try {
     const d = await getJson(BASE + '/api/market?symbol=' + encodeURIComponent(it.symbol) + '&range=1d');
-    if (d && d.item && Array.isArray(d.item.points) && d.item.points.length) charts[it.symbol] = d.item.points;
+    const pts = d && d.item && Array.isArray(d.item.points)
+      ? d.item.points.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
+    if (pts.length) charts[it.symbol] = pts;
     await WAIT(120);
   } catch (e) {
     console.error(it.symbol + ': ' + e.message);

@@ -304,7 +304,7 @@
       ctx.fillStyle = '#070b12';
       ctx.fillRect(0, 0, W, H);
       const cur = current();
-      const pts = detail && Array.isArray(detail.points) ? detail.points : [];
+      const pts = (detail && Array.isArray(detail.points) ? detail.points : []).filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0);
       const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       if (!pts.length) {
         ctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
@@ -517,8 +517,9 @@
         if (snapData && snapData.charts) {
           const it = (snapData.items || []).find((x) => x.symbol === sel);
           const pts = snapData.charts[sel];
-          if (it && Array.isArray(pts) && pts.length) {
-            detail = Object.assign({}, it, { points: pts });
+          const clean = Array.isArray(pts) ? pts.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
+          if (it && clean.length) {
+            detail = Object.assign({}, it, { points: clean });
             setHead(detail);
             renderFacts();
             draw();

@@ -36,6 +36,7 @@ const json = (body, status, maxAge) => new Response(JSON.stringify(body), {
 });
 
 const num = (v) => {
+  if (v == null || v === '') return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 };
@@ -56,8 +57,8 @@ function parse(symbol, data, withPoints) {
   const points = [];
   if (withPoints) {
     for (let i = 0; i < ts.length; i += 1) {
-      const c = Number(close[i]);
-      if (!Number.isFinite(c)) continue;
+      const c = num(close[i]);
+      if (c == null || c <= 0) continue;
       points.push({
         t: Number(ts[i]) * 1000,
         o: num(open[i]) == null ? c : num(open[i]),

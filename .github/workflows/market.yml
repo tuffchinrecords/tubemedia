@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - 'scripts/fetch-market.mjs'
+      - 'functions/api/market.js'
       - '.github/workflows/market.yml'
   workflow_dispatch:
 

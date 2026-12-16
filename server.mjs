@@ -697,14 +697,14 @@ async function marketChart(symbol, range, withPoints) {
   if (withPoints) {
     for (let i = 0; i < ts.length; i += 1) {
       const c = Number(close[i]);
-      if (!Number.isFinite(c)) continue;
+      if (close[i] == null || !Number.isFinite(c) || c <= 0) continue;
       points.push({
         t: Number(ts[i]) * 1000,
-        o: Number.isFinite(Number(open[i])) ? Number(open[i]) : c,
-        h: Number.isFinite(Number(high[i])) ? Number(high[i]) : c,
-        l: Number.isFinite(Number(low[i])) ? Number(low[i]) : c,
+        o: open[i] == null || !Number.isFinite(Number(open[i])) ? c : Number(open[i]),
+        h: high[i] == null || !Number.isFinite(Number(high[i])) ? c : Number(high[i]),
+        l: low[i] == null || !Number.isFinite(Number(low[i])) ? c : Number(low[i]),
         c: c,
-        v: Number.isFinite(Number(vol[i])) ? Number(vol[i]) : 0
+        v: vol[i] == null || !Number.isFinite(Number(vol[i])) ? 0 : Number(vol[i])
       });
     }
   }
