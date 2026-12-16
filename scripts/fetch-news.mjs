@@ -109,14 +109,18 @@ const decode = (s) =>
     .replace(/&#(\d+);/g, (_, num) => String.fromCodePoint(parseInt(num, 10)))
     .replace(/&amp;/g, '&');
 
-const stripHtml = (s) =>
-  decode(
-    String(s || '')
-      .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-      .replace(/<[^>]+>/g, ' ')
-  )
-    .replace(/\s+/g, ' ')
-    .trim();
+const stripHtml = (s) => {
+  let out = String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  /* some feeds double-escape their HTML (Google News sends &lt;a href=&quot;…),
+     so a single decode is not enough: decode and strip tags until it settles,
+     otherwise raw <a href="…"> markup ends up in the excerpts */
+  for (let i = 0; i < 4; i += 1) {
+    const next = decode(out.replace(/<[^>]+>/g, ' ')).replace(/<[^>]+>/g, ' ');
+    if (next === out) break;
+    out = next;
+  }
+  return out.replace(/\s+/g, ' ').trim();
+};
 
 const pick = (xml, tag) => {
   const re = new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + tag + '>', 'i');

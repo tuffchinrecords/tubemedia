@@ -4,6 +4,10 @@ on:
   schedule:
     # Every 4 hours, a few minutes past the hour to avoid top-of-hour congestion
     - cron: '17 */4 * * *'
+  push:
+    paths:
+      - 'scripts/fetch-news.mjs'
+      - '.github/workflows/news.yml'
   workflow_dispatch:
 
 permissions:
@@ -33,5 +37,6 @@ jobs:
             echo "No news changes to commit."
           else
             git commit -m "Refresh creator news wire"
+            git pull --rebase origin main || true
             git push
           fi

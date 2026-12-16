@@ -425,6 +425,9 @@
   };
   const loadNews = () => loadNewsFile('news.json', FALLBACK_NEWS);
   const loadAiNews = () => loadNewsFile('ai-news.json', FALLBACK_AI);
+  /* a feed that sends escaped HTML (&lt;a href=…&gt;) would otherwise show the
+     markup in the card — strip any tag that slipped through into the JSON */
+  const cleanText = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const newsCard = (item) => {
     const card = document.createElement('article');
     card.className = 'news-card';
@@ -432,7 +435,7 @@
     meta.className = 'news-meta';
     const src = document.createElement('span');
     src.className = 'news-source';
-    src.textContent = item.source || 'Wire';
+    src.textContent = cleanText(item.source) || 'Wire';
     meta.appendChild(src);
     if (item.date) {
       const t = document.createElement('span');
@@ -445,13 +448,13 @@
     a.href = item.link || '#';
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.textContent = item.title || 'Untitled story';
+    a.textContent = cleanText(item.title) || 'Untitled story';
     h.appendChild(a);
     card.appendChild(h);
     if (item.excerpt) {
       const p = document.createElement('p');
       p.className = 'news-excerpt';
-      p.textContent = item.excerpt;
+      p.textContent = cleanText(item.excerpt);
       card.appendChild(p);
     }
     const more = document.createElement('a');
