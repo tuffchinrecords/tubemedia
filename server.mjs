@@ -642,6 +642,8 @@ const MARKET_ROWS = [
 ];
 const MARKET_RANGES = { '1d': '5m', '5d': '30m', '1mo': '1d' };
 const MARKET_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+const HEAT_SCREENERS = ['most_actives', 'undervalued_large_caps'];
+const HEAT_MIN_CAP = 5000000000;
 
 function sendMarket(res, body, status) {
   res.writeHead(status || 200, {
@@ -722,10 +724,87 @@ async function marketChart(symbol, range, withPoints) {
   };
 }
 
+async function marketScreener(id, count) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  let data;
+  try {
+    const r = await fetch('https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=' + encodeURIComponent(id) +
+      '&count=' + count + '&fields=symbol,shortName,sector,industry,marketCap,regularMarketPrice,regularMarketChangePercent', {
+      signal: ctrl.signal,
+      headers: { 'user-agent': MARKET_UA, accept: 'application/json' }
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    data = await r.json();
+  } finally {
+    clearTimeout(timer);
+  }
+  const first = data && data.finance && Array.isArray(data.finance.result) && data.finance.result[0] ? data.finance.result[0] : null;
+  const list = first && Array.isArray(first.quotes) ? first.quotes : [];
+  return list.map((q) => ({
+    symbol: String(q.symbol || '').trim(),
+    name: String(q.shortName || q.longName || q.symbol || '').trim(),
+    sector: String(q.sector || '').trim(),
+    industry: String(q.industry || '').trim(),
+    cap: Number(q.marketCap),
+    price: Number(q.regularMarketPrice),
+    pct: Number(q.regularMarketChangePercent)
+  }));
+}
+
+async function marketHeat() {
+  const pages = await Promise.all(HEAT_SCREENERS.map(async (id) => {
+    try { return await marketScreener(id, 100); } catch (e) { return null; }
+  }));
+  const rows = [];
+  pages.forEach((p) => { if (p) p.forEach((r) => rows.push(r)); });
+  const map = new Map();
+  rows.forEach((r) => {
+    if (!r.symbol || !r.sector || !(r.cap >= HEAT_MIN_CAP) || !Number.isFinite(r.pct) || !Number.isFinite(r.price)) return;
+    if (map.has(r.symbol)) return;
+    map.set(r.symbol, r);
+  });
+  const stocks = Array.from(map.values()).map((r) => ({
+    s: r.symbol,
+    n: r.name.slice(0, 60),
+    sec: r.sector,
+    ind: r.industry.slice(0, 44),
+    cap: Math.round(r.cap),
+    p: Math.round(r.price * 100) / 100,
+    c: Math.round(r.pct * 100) / 100
+  })).sort((a, b) => b.cap - a.cap);
+  if (!stocks.length) return null;
+  const by = new Map();
+  stocks.forEach((x) => {
+    let g = by.get(x.sec);
+    if (!g) { g = { name: x.sec, cap: 0, wsum: 0, count: 0 }; by.set(x.sec, g); }
+    g.cap += x.cap;
+    g.wsum += x.cap * x.c;
+    g.count += 1;
+  });
+  const sectors = Array.from(by.values()).map((g) => ({
+    name: g.name,
+    cap: g.cap,
+    count: g.count,
+    pct: g.cap ? Math.round(g.wsum / g.cap * 100) / 100 : 0
+  })).sort((a, b) => b.pct - a.pct);
+  return { stocks: stocks, sectors: sectors };
+}
+
 async function marketRoute(req, res, url) {
   const wanted = String(url.searchParams.get('symbol') || '').trim().toUpperCase();
   const rawRange = String(url.searchParams.get('range') || '1d');
   const range = MARKET_RANGES[rawRange] ? rawRange : '1d';
+  if (url.searchParams.get('heat')) {
+    try {
+      const h = await marketHeat();
+      if (!h) { sendMarket(res, { error: 'The market heat map did not answer just now. Try again in a minute.' }, 502); return; }
+      sendMarket(res, { updated: Date.now(), source: 'Yahoo Finance', count: h.stocks.length, stocks: h.stocks, sectors: h.sectors });
+    } catch (e) {
+      sendMarket(res, { error: 'The market heat map did not answer just now. Try again in a minute.' }, 502);
+    }
+    return;
+  }
   if (wanted) {
     if (!MARKET_ROWS.some((s) => s[0] === wanted)) {
       sendMarket(res, { error: 'Unknown symbol. Try GOOGL, META, SNAP, PINS, RDDT, RUM, NFLX, SPOT, ^GSPC, ^IXIC or ^DJI.' }, 400);

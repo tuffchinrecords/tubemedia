@@ -562,6 +562,356 @@
     })();
   };
 
-  if (document.body && document.body.dataset.page === 'market') initMarket();
+  /* ---------------- stock heat map and sector performance ---------------- */
+  const squarify = (items, x, y, w, h) => {
+    const out = [];
+    const total = items.reduce((s, it) => s + it.v, 0);
+    if (!(total > 0) || w <= 0 || h <= 0) return out;
+    const scale = (w * h) / total;
+    const nodes = items.map((it) => ({ it: it, area: Math.max(it.v * scale, 0.01) }));
+    let rx = x, ry = y, rw = w, rh = h;
+    let row = [];
+    const worst = (r, side) => {
+      let sum = 0, mx = 0, mn = Infinity;
+      r.forEach((n) => {
+        sum += n.area;
+        if (n.area > mx) mx = n.area;
+        if (n.area < mn) mn = n.area;
+      });
+      const s2 = sum * sum;
+      const side2 = side * side;
+      return Math.max((side2 * mx) / s2, s2 / (side2 * mn));
+    };
+    const place = (r) => {
+      const sum = r.reduce((s, n) => s + n.area, 0);
+      if (rw >= rh) {
+        const cw = Math.min(rw, sum / Math.max(rh, 0.001));
+        let yy = ry;
+        r.forEach((n) => {
+          const nh = Math.min(Math.max(0, ry + rh - yy), n.area / Math.max(cw, 0.001));
+          out.push({ it: n.it, x: rx, y: yy, w: cw, h: nh });
+          yy += nh;
+        });
+        rx += cw;
+        rw -= cw;
+      } else {
+        const ch = Math.min(rh, sum / Math.max(rw, 0.001));
+        let xx = rx;
+        r.forEach((n) => {
+          const nw = Math.min(Math.max(0, rx + rw - xx), n.area / Math.max(ch, 0.001));
+          out.push({ it: n.it, x: xx, y: ry, w: nw, h: ch });
+          xx += nw;
+        });
+        ry += ch;
+        rh -= ch;
+      }
+    };
+    for (let i = 0; i < nodes.length; i += 1) {
+      if (!row.length) { row.push(nodes[i]); continue; }
+      const side = Math.max(1, Math.min(rw, rh));
+      if (worst(row.concat([nodes[i]]), side) <= worst(row, side)) row.push(nodes[i]);
+      else { place(row); row = [nodes[i]]; }
+    }
+    if (row.length) place(row);
+    return out;
+  };
+
+  const heatColor = (pct) => {
+    const t = clamp(Math.abs(pct) / 3, 0, 1);
+    const a = 0.22 + 0.78 * t;
+    const base = [34, 38, 46];
+    const target = pct >= 0 ? [44, 158, 82] : [186, 48, 92];
+    const c = base.map((b, i) => Math.round(b + (target[i] - b) * a));
+    return {
+      fill: 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')',
+      dark: (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) > 132
+    };
+  };
+
+  const fmtCap = (n) => {
+    if (!Number.isFinite(n)) return '—';
+    if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
+    if (n >= 1e9) return '$' + (n / 1e9).toFixed(1) + 'B';
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(0) + 'M';
+    return '$' + Math.round(n);
+  };
+
+  const initMarketHeat = () => {
+    const hs = $('#mh-stage'), hc = $('#mh-canvas');
+    const bs = $('#mp-stage'), bc = $('#mp-canvas');
+    if (!hs || !hc || !hc.getContext) return;
+    const hctx = hc.getContext('2d');
+    if (!hctx) return;
+    const bctx = bs && bc && bc.getContext ? bc.getContext('2d') : null;
+    const hstatus = $('#mh-status'), bstatus = $('#mp-status');
+    const note = $('#mh-note');
+    let data = null;
+    let failed = false;
+    let tiles = [];
+    let hover = -1;
+    let HW = 0, HH = 0, BW = 0, BH = 0;
+    let timer = 0, busy = false;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      HW = hs.clientWidth || 320;
+      HH = hs.clientHeight || 320;
+      hc.width = Math.max(1, Math.round(HW * dpr));
+      hc.height = Math.max(1, Math.round(HH * dpr));
+      hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (bs && bc && bctx) {
+        BW = bs.clientWidth || 320;
+        BH = bs.clientHeight || 260;
+        bc.width = Math.max(1, Math.round(BW * dpr));
+        bc.height = Math.max(1, Math.round(BH * dpr));
+        bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    };
+
+    const drawHeat = () => {
+      hctx.clearRect(0, 0, HW, HH);
+      hctx.fillStyle = '#0a0d14';
+      hctx.fillRect(0, 0, HW, HH);
+      tiles = [];
+      const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      if (!data || !Array.isArray(data.stocks) || !data.stocks.length) {
+        hctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        hctx.fillStyle = 'rgba(220,230,245,.7)';
+        hctx.textAlign = 'center';
+        hctx.fillText(failed ? 'The heat map is not answering right now.' : 'Loading the heat map…', HW / 2, HH / 2);
+        return;
+      }
+      const secMap = new Map();
+      data.stocks.forEach((st) => {
+        let g = secMap.get(st.sec);
+        if (!g) { g = { n: st.sec, v: 0, wsum: 0, list: [] }; secMap.set(st.sec, g); }
+        g.v += st.cap;
+        g.wsum += st.cap * st.c;
+        g.list.push({ v: st.cap, st: st });
+      });
+      const sectors = Array.from(secMap.values()).sort((a, b) => b.v - a.v);
+      const boxes = squarify(sectors, 0, 0, HW, HH);
+      const head = 15;
+      boxes.forEach((b) => {
+        const g = b.it;
+        const pct = g.v ? g.wsum / g.v : 0;
+        const sh = Math.min(head, b.h * 0.3);
+        hctx.fillStyle = 'rgba(8,12,20,.92)';
+        hctx.fillRect(b.x, b.y, b.w, sh);
+        hctx.font = '700 9px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        hctx.textAlign = 'left';
+        hctx.fillStyle = 'rgba(240,244,255,.85)';
+        hctx.fillText(g.n.toUpperCase(), b.x + 4, b.y + sh - 3.5, Math.max(0, b.w - (b.w > 96 ? 46 : 8)));
+        if (b.w > 96) {
+          hctx.textAlign = 'right';
+          hctx.fillStyle = pct > 0 ? '#c8ff2e' : pct < 0 ? '#ff2e88' : 'rgba(220,230,245,.7)';
+          hctx.fillText((pct > 0 ? '+' : '') + pct.toFixed(2) + '%', b.x + b.w - 4, b.y + sh - 3.5);
+        }
+        const leaves = squarify(g.list, b.x, b.y + sh, b.w, Math.max(0, b.h - sh));
+        leaves.forEach((t) => {
+          const st = t.it.st;
+          const x = t.x + 0.5, y = t.y + 0.5, w = Math.max(0, t.w - 1), h = Math.max(0, t.h - 1);
+          if (w < 1 || h < 1) return;
+          const col = heatColor(st.c);
+          hctx.fillStyle = col.fill;
+          hctx.fillRect(x, y, w, h);
+          tiles.push({ x: x, y: y, w: w, h: h, st: st });
+          if (w < 22 || h < 11) return;
+          const fs = clamp(Math.round(Math.min(w / 3.2, h / 2.2)), 8, 15);
+          hctx.textAlign = 'center';
+          hctx.fillStyle = col.dark ? '#04120a' : '#f6f3ec';
+          const cx = x + w / 2;
+          if (h >= 34 && w >= 36) {
+            hctx.font = '700 ' + fs + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+            hctx.fillText(st.s, cx, y + h / 2 - 1, Math.max(0, w - 4));
+            hctx.font = '600 ' + Math.max(8, fs - 2) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+            hctx.fillText((st.c > 0 ? '+' : '') + st.c.toFixed(2) + '%', cx, y + h / 2 + fs + 1, Math.max(0, w - 4));
+          } else {
+            hctx.font = '700 ' + Math.max(8, fs - 1) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+            hctx.fillText(st.s, cx, y + h / 2 + 3, Math.max(0, w - 4));
+          }
+        });
+      });
+      if (hover >= 0 && hover < tiles.length) {
+        const t = tiles[hover];
+        const st = t.st;
+        const lines = [
+          st.s + ' · ' + st.n,
+          money(st.p, 'USD') + '  ' + (st.c > 0 ? '+' : '') + st.c.toFixed(2) + '%',
+          'Market cap ' + fmtCap(st.cap),
+          st.sec
+        ];
+        hctx.font = font;
+        const tw = Math.min(HW - 12, Math.max.apply(null, lines.map((l) => hctx.measureText(l).width)) + 16);
+        const th = lines.length * 13 + 10;
+        const bx = clamp(t.x + t.w / 2 - tw / 2, 4, Math.max(4, HW - tw - 4));
+        let by = t.y - th - 6;
+        if (by < 4) by = Math.min(HH - th - 4, t.y + t.h + 6);
+        hctx.fillStyle = 'rgba(8,10,18,.96)';
+        hctx.strokeStyle = 'rgba(200,215,240,.4)';
+        hctx.lineWidth = 1;
+        hctx.beginPath();
+        if (hctx.roundRect) hctx.roundRect(bx, by, tw, th, 8); else hctx.rect(bx, by, tw, th);
+        hctx.fill();
+        hctx.stroke();
+        hctx.textAlign = 'left';
+        lines.forEach((l, i) => {
+          hctx.fillStyle = i === 1 ? (st.c > 0 ? '#c8ff2e' : st.c < 0 ? '#ff2e88' : '#f6f3ec') : 'rgba(240,244,255,.92)';
+          hctx.fillText(l, bx + 8, by + 16 + i * 13);
+        });
+      }
+    };
+
+    const drawBars = () => {
+      if (!bctx) return;
+      bctx.clearRect(0, 0, BW, BH);
+      bctx.fillStyle = '#070b12';
+      bctx.fillRect(0, 0, BW, BH);
+      const list = data && Array.isArray(data.sectors) ? data.sectors : [];
+      const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      if (!list.length) {
+        bctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        bctx.fillStyle = 'rgba(220,230,245,.7)';
+        bctx.textAlign = 'center';
+        bctx.fillText(failed ? 'Sector performance is not answering right now.' : 'Loading sector performance…', BW / 2, BH / 2);
+        return;
+      }
+      const left = Math.min(126, Math.round(BW * 0.34));
+      const right = 46;
+      const top = 12, bottom = 24;
+      const plotL = left + 6, plotR = BW - right;
+      const cx = (plotL + plotR) / 2;
+      const half = Math.max(12, (plotR - plotL) / 2);
+      const rows = list.length;
+      const rh = Math.min(30, (BH - top - bottom) / Math.max(1, rows));
+      let maxAbs = 0.5;
+      list.forEach((s) => { if (Math.abs(s.pct) > maxAbs) maxAbs = Math.abs(s.pct); });
+      bctx.save();
+      bctx.setLineDash([3, 4]);
+      bctx.strokeStyle = 'rgba(200,215,240,.12)';
+      bctx.lineWidth = 1;
+      [-1, -0.5, 0.5, 1].forEach((f) => {
+        const x = cx + f * half;
+        bctx.beginPath();
+        bctx.moveTo(x, top);
+        bctx.lineTo(x, BH - bottom);
+        bctx.stroke();
+      });
+      bctx.restore();
+      bctx.strokeStyle = 'rgba(200,215,240,.28)';
+      bctx.beginPath();
+      bctx.moveTo(cx, top);
+      bctx.lineTo(cx, BH - bottom + 4);
+      bctx.stroke();
+      bctx.fillStyle = 'rgba(200,215,240,.6)';
+      bctx.font = font;
+      bctx.textAlign = 'center';
+      bctx.fillText('0%', cx, BH - 7);
+      bctx.textAlign = 'right';
+      bctx.fillText('+' + maxAbs.toFixed(1) + '%', plotR, BH - 7);
+      bctx.textAlign = 'left';
+      bctx.fillText('-' + maxAbs.toFixed(1) + '%', plotL, BH - 7);
+      const fsz = Math.min(11, Math.max(9, Math.round(rh * 0.42)));
+      list.forEach((s, i) => {
+        const y = top + i * rh;
+        const cy = y + rh / 2;
+        bctx.font = '600 ' + fsz + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        bctx.textAlign = 'right';
+        bctx.fillStyle = 'rgba(240,244,255,.88)';
+        bctx.fillText(s.name, left, cy + fsz * 0.34, Math.max(10, left - 6));
+        const len = clamp(Math.abs(s.pct) / maxAbs, 0, 1) * half;
+        const bh = Math.max(5, rh - 8);
+        const col = s.pct > 0 ? [46, 154, 82] : s.pct < 0 ? [186, 48, 92] : [96, 102, 116];
+        const grad = bctx.createLinearGradient(cx, 0, cx + (s.pct >= 0 ? 1 : -1) * Math.max(1, half), 0);
+        grad.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.5)');
+        grad.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',1)');
+        bctx.fillStyle = grad;
+        if (s.pct >= 0) bctx.fillRect(cx, cy - bh / 2, Math.max(1, len), bh);
+        else bctx.fillRect(cx - Math.max(1, len), cy - bh / 2, Math.max(1, len), bh);
+        bctx.font = '700 ' + fsz + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        bctx.fillStyle = s.pct > 0 ? '#c8ff2e' : s.pct < 0 ? '#ff2e88' : 'rgba(240,244,255,.8)';
+        const txt = (s.pct > 0 ? '+' : '') + s.pct.toFixed(2) + '%';
+        if (s.pct >= 0) {
+          bctx.textAlign = 'left';
+          bctx.fillText(txt, Math.min(plotR + 2, cx + len + 4), cy + fsz * 0.34, right - 4);
+        } else {
+          bctx.textAlign = 'right';
+          bctx.fillText(txt, Math.max(plotL + 2, cx - len - 4), cy + fsz * 0.34);
+        }
+      });
+    };
+
+    const load = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        const res = await fetch('/api/market?heat=1', { cache: 'no-store', headers: { accept: 'application/json' } });
+        let d = null;
+        try { d = await res.json(); } catch (e) { d = null; }
+        if (!res.ok || !d || !Array.isArray(d.stocks)) throw new Error(d && d.error ? d.error : 'The heat map did not answer right now.');
+        data = d;
+        failed = false;
+        if (bs) {
+          bs.style.height = Math.max(210, data.sectors.length * 30 + 44) + 'px';
+          resize();
+        }
+        hover = -1;
+        drawHeat();
+        drawBars();
+        if (hstatus) hstatus.textContent = 'Live · Yahoo Finance · ' + data.count + ' companies · updated ' + stamp(d.updated || Date.now()) + ' · every 60 seconds';
+        if (bstatus) bstatus.textContent = 'Market-cap weighted move by sector · ' + data.sectors.length + ' sectors · tap a tile above for one stock';
+        if (note) note.textContent = 'Universe: the most active and large-cap US-listed companies Yahoo Finance screens (worth $5 billion or more) — ' + data.count + ' of them today, a live sample of the market, not the full S&P 500 list. Sizes are market cap; colours are today’s % change.';
+      } catch (e) {
+        failed = true;
+        if (hstatus) hstatus.textContent = e && e.message ? e.message : 'The heat map did not answer right now.';
+        if (bstatus) bstatus.textContent = 'Sector performance will come back when the feed answers.';
+        drawHeat();
+        drawBars();
+      }
+      busy = false;
+    };
+
+    const start = () => {
+      window.clearInterval(timer);
+      if (document.hidden) return;
+      timer = window.setInterval(load, 60000);
+    };
+
+    const tileAt = (e) => {
+      const rect = hc.getBoundingClientRect();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      for (let i = tiles.length - 1; i >= 0; i -= 1) {
+        const t = tiles[i];
+        if (x >= t.x && x <= t.x + t.w && y >= t.y && y <= t.y + t.h) return i;
+      }
+      return -1;
+    };
+    hc.addEventListener('pointermove', (e) => {
+      const i = tileAt(e);
+      if (i !== hover) { hover = i; drawHeat(); }
+    });
+    hc.addEventListener('pointerdown', (e) => {
+      const i = tileAt(e);
+      hover = i;
+      drawHeat();
+    });
+    hc.addEventListener('pointerleave', () => {
+      if (hover !== -1) { hover = -1; drawHeat(); }
+    });
+
+    window.addEventListener('resize', () => { resize(); drawHeat(); drawBars(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) window.clearInterval(timer);
+      else { load(); start(); }
+    });
+
+    resize();
+    drawHeat();
+    drawBars();
+    load();
+    start();
+  };
+
+  if (document.body && document.body.dataset.page === 'market') { initMarket(); initMarketHeat(); }
   if (document.body && document.body.dataset.page === 'home') initHomeMarket();
 })();

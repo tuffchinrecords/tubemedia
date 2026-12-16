@@ -399,3 +399,6 @@ html.translated-rtl body{direction:rtl}
 .mk-tick b{font-family:var(--font-display);font-size:.74rem;letter-spacing:.06em;color:var(--ink-2)}
 .mk-tick strong{font-family:var(--font-display);font-size:.98rem;line-height:1.05}
 .mk-tick em{font-style:normal;font-size:.74rem;font-weight:700}
+.mk-stage--heat{height:clamp(320px,92vw,620px);box-shadow:6px 6px 0 var(--pink);touch-action:pan-y}
+.mk-stage--bars{height:clamp(220px,60vw,420px);box-shadow:6px 6px 0 var(--cyan)}
+.mk-stage--heat canvas,.mk-stage--bars canvas{cursor:crosshair}
