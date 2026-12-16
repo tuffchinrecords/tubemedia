@@ -146,7 +146,7 @@
     const F_LIVE = $('#ss-live');
     const F_PHYS = $('#ss-phys');
 
-    const view = { yaw: -0.7, pitch: 1.0, dist: 780, sel: 'earth', target: { x: 0, y: 0, z: 0 } };
+    const view = { yaw: -0.7, pitch: 1.0, dist: 420, sel: 'earth', target: { x: 0, y: 0, z: 0 } };
     let W = 0, H = 0, focal = 400;
     let speed = SPEED_IN ? clamp(Number(SPEED_IN.value) || 0, -60, 60) : 4;
     let orbitsOn = !ORBITS_IN || ORBITS_IN.checked;
@@ -167,25 +167,38 @@
       seed = (seed * 1103515245 + 12345) % 2147483648;
       return seed / 2147483648;
     };
-    for (let i = 0; i < 520; i += 1) {
+    for (let i = 0; i < 760; i += 1) {
       const u = rnd() * 2 - 1;
       const th = rnd() * Math.PI * 2;
       const s = Math.sqrt(1 - u * u);
       const r = 1500;
       const warm = rnd();
+      const big = rnd();
       stars.push({
         x: Math.cos(th) * s * r, y: u * r, z: Math.sin(th) * s * r,
-        a: 0.22 + rnd() * 0.65,
-        r: warm > 0.93 ? 1.5 + rnd() * 0.9 : 0.45 + rnd() * 0.8,
-        c: warm > 0.9 ? '#ffd9a8' : warm < 0.12 ? '#bcd4ff' : '#eef2ff',
+        a: 0.16 + rnd() * 0.62,
+        r: big > 0.965 ? 1.3 + rnd() * 0.9 : 0.3 + rnd() * 0.7,
+        c: warm > 0.9 ? '#ffd7a6' : warm < 0.14 ? '#b9d2ff' : warm > 0.5 ? '#f2f5ff' : '#e2e9ff',
         tw: rnd() * Math.PI * 2
       });
     }
-    for (let i = 0; i < 90; i += 1) {
+    /* the Milky Way: a faint band of dust across the sky, and a few soft glows */
+    for (let i = 0; i < 220; i += 1) {
       const th = rnd() * Math.PI * 2;
-      const band = (rnd() - 0.5) * 0.35;
-      const r = 1480;
-      nebula.push({ x: Math.cos(th) * r, y: band * r, z: Math.sin(th) * r, a: 0.05 + rnd() * 0.1, r: 60 + rnd() * 130 });
+      const spread = (rnd() + rnd() + rnd() - 1.5) * 0.11;
+      const r = 1450;
+      nebula.push({
+        x: Math.cos(th) * r,
+        y: spread * r,
+        z: Math.sin(th) * r * 0.28 + spread * r * 0.9,
+        a: 0.02 + rnd() * 0.045,
+        r: 2 + rnd() * 4,
+        dust: true
+      });
+    }
+    for (let i = 0; i < 6; i += 1) {
+      const th = rnd() * Math.PI * 2;
+      nebula.push({ x: Math.cos(th) * 1450, y: (rnd() - 0.5) * 0.18 * 1450, z: Math.sin(th) * 1450, a: 0.03 + rnd() * 0.035, r: 170 + rnd() * 190, dust: false });
     }
     PLANETS.forEach((b) => {
       const list = [];
@@ -243,6 +256,13 @@
     };
 
     const scaleFor = (a) => (trueScale ? 12 : (26 + 62 * Math.pow(a, 0.42)) / a);
+    const sizeOf = (b) => b.r * 1.45;
+    const rgba = (hex, a) => {
+      let h = String(hex || '#ffffff').replace('#', '');
+      if (h.length === 3) h = h.split('').map((x) => x + x).join('');
+      const n = parseInt(h, 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    };
 
     const helio = (b, days) => {
       const el = elementsAt(b, days);
@@ -374,9 +394,9 @@
       if (parts.length > 1) view.dist = 140;
       else if (planet) {
         const a = planet.el.a;
-        view.dist = trueScale ? 900 : clamp(scaleFor(a) * a * 2.2 + 120, 180, 2200);
+        view.dist = trueScale ? 900 : clamp(scaleFor(a) * a * 3 + 150, 260, 2200);
       } else {
-        view.dist = trueScale ? 900 : 780;
+        view.dist = trueScale ? 900 : 560;
       }
       renderFacts();
       buildChips();
@@ -406,7 +426,7 @@
         const list = MOONS[b.key];
         if (!list) return;
         const host = bodyPositions[b.key].h;
-        const pr = Math.max(1.4, b.r * 1);
+        const pr = Math.max(1.4, sizeOf(b));
         list.forEach((m, i) => {
           const ang = rad((i * 137.5) + 360 * (tDays / m.period));
           const R = pr * m.orbit;
@@ -425,64 +445,72 @@
       });
     };
 
-    const drawSphere = (x, y, r, colors, sunX, sunY, spotsList, bands, cloud) => {
+    const drawSphere = (x, y, r, colors, sunX, sunY, spotsList, bands, cloud, key) => {
       const dx = sunX - x, dy = sunY - y;
       const len = Math.hypot(dx, dy) || 1;
       const lx = dx / len, ly = dy / len;
-      const g = ctx.createRadialGradient(x + lx * r * 0.45, y + ly * r * 0.45, r * 0.05, x, y, r * 1.04);
+      const g = ctx.createRadialGradient(x + lx * r * 0.5, y + ly * r * 0.5, r * 0.04, x, y, r * 1.06);
       g.addColorStop(0, colors[0]);
-      g.addColorStop(0.55, colors[1]);
+      g.addColorStop(0.52, colors[1]);
       g.addColorStop(1, colors[2]);
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fillStyle = g;
       ctx.fill();
-      if (r > 3) {
+      if (r > 2.6) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.clip();
         if (bands) {
           for (let k = -4; k <= 4; k += 1) {
-            const yy = y + k * r * 0.22;
-            ctx.fillStyle = k % 2 === 0 ? 'rgba(255,255,255,.10)' : 'rgba(60,35,10,.16)';
+            const yy = y + k * r * 0.21;
+            ctx.fillStyle = k % 2 === 0 ? 'rgba(255,255,255,.07)' : 'rgba(66,38,12,.13)';
             ctx.beginPath();
-            ctx.ellipse(x, yy, r * 1.1, r * 0.12, 0, 0, Math.PI * 2);
+            ctx.ellipse(x, yy, r * 1.1, r * 0.11, 0, 0, Math.PI * 2);
             ctx.fill();
           }
-          ctx.fillStyle = 'rgba(190,70,40,.4)';
-          ctx.beginPath();
-          ctx.ellipse(x + r * 0.25, y + r * 0.28, r * 0.28, r * 0.14, 0.2, 0, Math.PI * 2);
-          ctx.fill();
+          if (key === 'jupiter') {
+            ctx.fillStyle = 'rgba(196,86,52,.55)';
+            ctx.beginPath();
+            ctx.ellipse(x + r * 0.28, y + r * 0.3, r * 0.26, r * 0.12, 0.15, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
         if (spotsList) {
           spotsList.forEach((s) => {
             ctx.fillStyle = s.c;
             ctx.beginPath();
-            ctx.ellipse(x + s.x * r * 0.5, y + s.y * r * 0.5, s.r * r * 0.5, s.r * r * 0.42, s.a, 0, Math.PI * 2);
+            ctx.ellipse(x + s.x * r * 0.52, y + s.y * r * 0.52, s.r * r * 0.5, s.r * r * 0.4, s.a, 0, Math.PI * 2);
             ctx.fill();
           });
         }
         if (cloud) {
-          ctx.fillStyle = 'rgba(255,255,255,.32)';
+          ctx.fillStyle = 'rgba(255,255,255,.3)';
           for (let k = 0; k < 4; k += 1) {
             ctx.beginPath();
-            ctx.ellipse(x + Math.cos(k * 1.7) * r * 0.3, y + Math.sin(k * 2.3) * r * 0.35, r * 0.26, r * 0.1, k * 0.7, 0, Math.PI * 2);
+            ctx.ellipse(x + Math.cos(k * 1.7) * r * 0.32, y + Math.sin(k * 2.3) * r * 0.34, r * 0.25, r * 0.09, k * 0.7, 0, Math.PI * 2);
             ctx.fill();
           }
         }
-        /* night side */
-        const night = ctx.createRadialGradient(x - lx * r * 1.45, y - ly * r * 1.45, r * 0.05, x - lx * r * 0.85, y - ly * r * 0.85, r * 2.25);
-        night.addColorStop(0, 'rgba(2,4,10,.93)');
-        night.addColorStop(0.5, 'rgba(2,4,10,.4)');
-        night.addColorStop(1, 'rgba(2,4,10,0)');
+        if (key === 'mars' || key === 'earth') {
+          ctx.fillStyle = 'rgba(255,255,255,.66)';
+          ctx.beginPath();
+          ctx.ellipse(x, y - r * 0.86, r * 0.36, r * 0.12, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        /* the night side, softly curved */
+        const night = ctx.createRadialGradient(x - lx * r * 1.5, y - ly * r * 1.5, r * 0.05, x - lx * r * 0.9, y - ly * r * 0.9, r * 2.3);
+        night.addColorStop(0, 'rgba(2,4,12,.94)');
+        night.addColorStop(0.45, 'rgba(2,4,12,.42)');
+        night.addColorStop(1, 'rgba(2,4,12,0)');
         ctx.fillStyle = night;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
-        /* limb light */
-        const rim = ctx.createRadialGradient(x + lx * r * 0.15, y + ly * r * 0.15, r * 0.7, x, y, r * 1.03);
+        /* a thin sunlit rim on the day limb */
+        const rim = ctx.createRadialGradient(x + lx * r * 0.2, y + ly * r * 0.2, r * 0.66, x, y, r * 1.04);
         rim.addColorStop(0, 'rgba(255,255,255,0)');
-        rim.addColorStop(0.82, 'rgba(255,255,255,.06)');
-        rim.addColorStop(1, 'rgba(255,255,255,.3)');
+        rim.addColorStop(0.8, 'rgba(255,255,255,.05)');
+        rim.addColorStop(1, 'rgba(255,255,255,.32)');
         ctx.fillStyle = rim;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
         ctx.restore();
@@ -563,38 +591,62 @@
       view.target.y += (ty - view.target.y) * 0.09;
       view.target.z += (tz - view.target.z) * 0.09;
 
-      ctx.fillStyle = '#03040a';
+      /* deep space: a soft gradient, darker at the edge, then the Milky Way and stars in 'lighter' blend */
+      const sky = ctx.createRadialGradient(W * 0.5, H * 0.42, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+      sky.addColorStop(0, '#080c19');
+      sky.addColorStop(0.55, '#04060f');
+      sky.addColorStop(1, '#010207');
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, W, H);
 
-      /* galaxy band */
-      const neb = project(0, 0, 0);
+      const tw = performance.now() / 1000;
       ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
       nebula.forEach((n) => {
         const p = project(n.x, n.y, n.z);
         if (!p.ok) return;
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, n.r * p.s);
-        g.addColorStop(0, 'rgba(120,140,255,' + n.a + ')');
-        g.addColorStop(1, 'rgba(60,80,160,0)');
+        if (n.dust) {
+          ctx.globalAlpha = n.a * (0.75 + 0.25 * Math.sin(tw * 0.6 + n.x));
+          ctx.fillStyle = '#b8c8ff';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.4, n.r * p.s * 0.5), 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        const rr = Math.max(8, n.r * p.s);
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr);
+        g.addColorStop(0, 'rgba(96,120,220,' + n.a + ')');
+        g.addColorStop(0.5, 'rgba(70,90,180,' + (n.a * 0.5) + ')');
+        g.addColorStop(1, 'rgba(40,60,140,0)');
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, n.r * p.s, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
         ctx.fill();
       });
-      ctx.restore();
+      ctx.globalAlpha = 1;
 
-      /* stars */
-      const tw = performance.now() / 1000;
+      /* stars, gently twinkling; the brightest get a soft glow */
       for (let i = 0; i < stars.length; i += 1) {
         const st = stars[i];
         const p = project(st.x, st.y, st.z);
         if (!p.ok) continue;
-        const a = st.a * (0.78 + 0.22 * Math.sin(tw * 1.4 + st.tw));
+        const a = st.a * (0.8 + 0.2 * Math.sin(tw * 1.1 + st.tw));
         ctx.globalAlpha = a;
+        if (st.r > 1.25) {
+          const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, st.r * 3.4);
+          gr.addColorStop(0, st.c);
+          gr.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = gr;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, st.r * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.fillStyle = st.c;
         ctx.beginPath();
         ctx.arc(p.x, p.y, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.restore();
       ctx.globalAlpha = 1;
 
       /* orbits */
@@ -611,34 +663,39 @@
             if (!p.ok) { started = false; continue; }
             if (!started) { ctx.moveTo(p.x, p.y); started = true; } else { ctx.lineTo(p.x, p.y); }
           }
-          ctx.strokeStyle = selHere ? 'rgba(200,255,46,.7)' : 'rgba(210,225,255,.16)';
-          ctx.lineWidth = selHere ? 1.8 : 1;
+          if (selHere) {
+            ctx.strokeStyle = 'rgba(200,255,46,.14)';
+            ctx.lineWidth = 4.5;
+            ctx.stroke();
+          }
+          ctx.strokeStyle = selHere ? 'rgba(200,255,46,.78)' : 'rgba(196,212,240,.1)';
+          ctx.lineWidth = selHere ? 1.4 : 0.8;
           ctx.stroke();
         });
       }
 
-      /* moon orbit rings */
+      /* moon orbits: drawn once the planet is big enough on screen to show them */
       if (moonsOn) {
         moonPositions.forEach((m) => {
-          const p = project(m.x, m.y, m.z);
-          if (!p.ok) return;
           const owner = bodyPositions[m.planet.key];
-          const selHere = view.sel === m.key;
           if (!owner) return;
-          if (selHere) {
-            ctx.beginPath();
-            let started = false;
-            for (let k = 0; k <= 48; k += 1) {
-              const a = k / 48 * Math.PI * 2;
-              const R = m.R;
-              const q = project(owner.h.x + Math.cos(a) * R, owner.h.y + Math.sin(a) * R * Math.sin(rad(18)), owner.h.z + Math.sin(a) * R * Math.cos(rad(18)));
-              if (!q.ok) { started = false; continue; }
-              if (!started) { ctx.moveTo(q.x, q.y); started = true; } else { ctx.lineTo(q.x, q.y); }
-            }
-            ctx.strokeStyle = 'rgba(25,231,255,.45)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
+          const hostP = project(owner.h.x, owner.h.y, owner.h.z);
+          if (!hostP.ok) return;
+          const hostR = Math.max(1.4, sizeOf(m.planet) * hostP.s);
+          if (hostR < 5) return;
+          const selHere = view.sel === m.key;
+          ctx.beginPath();
+          let started = false;
+          for (let k = 0; k <= 48; k += 1) {
+            const a = k / 48 * Math.PI * 2;
+            const R = m.R;
+            const q = project(owner.h.x + Math.cos(a) * R, owner.h.y + Math.sin(a) * R * Math.sin(rad(18)), owner.h.z + Math.sin(a) * R * Math.cos(rad(18)));
+            if (!q.ok) { started = false; continue; }
+            if (!started) { ctx.moveTo(q.x, q.y); started = true; } else { ctx.lineTo(q.x, q.y); }
           }
+          ctx.strokeStyle = selHere ? 'rgba(25,231,255,.55)' : 'rgba(200,215,240,.13)';
+          ctx.lineWidth = selHere ? 1.2 : 0.8;
+          ctx.stroke();
         });
       }
 
@@ -677,42 +734,43 @@
         }
         if (it.kind === 'planet') {
           const b = it.b;
-          const r = Math.max(1.2, b.r * p.s);
-          if (r < 1.4) {
+          const r = Math.max(1.4, sizeOf(b) * p.s);
+          if (r < 2.6) {
             ctx.fillStyle = b.c[1];
             ctx.beginPath();
-            ctx.arc(p.x, p.y, Math.max(1, r), 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, Math.max(1.2, r), 0, Math.PI * 2);
             ctx.fill();
           } else {
             if (b.key === 'earth' || b.key === 'venus' || b.kind !== 'rocky') {
-              const atmo = ctx.createRadialGradient(p.x, p.y, r * 0.92, p.x, p.y, r * 1.22);
-              atmo.addColorStop(0, 'rgba(140,200,255,.22)');
-              atmo.addColorStop(1, 'rgba(120,180,255,0)');
+              const atmo = ctx.createRadialGradient(p.x, p.y, r * 0.9, p.x, p.y, r * 1.28);
+              atmo.addColorStop(0, rgba(b.c[0], 0.34));
+              atmo.addColorStop(0.55, rgba(b.c[0], 0.12));
+              atmo.addColorStop(1, rgba(b.c[0], 0));
               ctx.fillStyle = atmo;
               ctx.beginPath();
-              ctx.arc(p.x, p.y, r * 1.22, 0, Math.PI * 2);
+              ctx.arc(p.x, p.y, r * 1.28, 0, Math.PI * 2);
               ctx.fill();
             }
             if (b.ring) {
-              drawShadow(p.x, p.y + r * 0.1, r);
-              ringPath(it.pos.x, it.pos.y, it.pos.z, b.r * 1.5 * p.s, 26.7);
-              ctx.strokeStyle = 'rgba(255,238,190,.16)';
-              ctx.lineWidth = Math.max(4, r * 0.9);
+              drawShadow(p.x, p.y + r * 0.12, r);
+              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 1.36, 26.7);
+              ctx.strokeStyle = 'rgba(255,236,186,.1)';
+              ctx.lineWidth = Math.max(1.6, r * 0.52);
               ctx.stroke();
-              ringPath(it.pos.x, it.pos.y, it.pos.z, b.r * 1.9 * p.s, 26.7);
-              ctx.strokeStyle = 'rgba(230,205,150,.5)';
-              ctx.lineWidth = Math.max(2.4, r * 0.5);
+              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 1.82, 26.7);
+              ctx.strokeStyle = 'rgba(238,214,164,.55)';
+              ctx.lineWidth = Math.max(1, r * 0.3);
               ctx.stroke();
-              ringPath(it.pos.x, it.pos.y, it.pos.z, b.r * 2.25 * p.s, 26.7);
-              ctx.strokeStyle = 'rgba(255,240,205,.34)';
-              ctx.lineWidth = Math.max(1.6, r * 0.34);
+              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 2.16, 26.7);
+              ctx.strokeStyle = 'rgba(255,244,214,.42)';
+              ctx.lineWidth = Math.max(0.8, r * 0.2);
               ctx.stroke();
-              ringPath(it.pos.x, it.pos.y, it.pos.z, b.r * 2.5 * p.s, 26.7);
-              ctx.strokeStyle = 'rgba(200,180,140,.18)';
-              ctx.lineWidth = Math.max(1.2, r * 0.22);
+              ringPath(it.pos.x, it.pos.y, it.pos.z, sizeOf(b) * 2.42, 26.7);
+              ctx.strokeStyle = 'rgba(214,192,148,.22)';
+              ctx.lineWidth = Math.max(0.6, r * 0.14);
               ctx.stroke();
             }
-            drawSphere(p.x, p.y, r, b.c, sunX, sunY, spots[b.key], b.kind === 'gas' || b.kind === 'ice', b.key === 'earth' || b.key === 'venus');
+            drawSphere(p.x, p.y, r, b.c, sunX, sunY, spots[b.key], b.kind === 'gas' || b.kind === 'ice', b.key === 'earth' || b.key === 'venus', b.key);
           }
           if (b.key === view.sel) {
             ctx.strokeStyle = 'rgba(200,255,46,.9)';
@@ -769,14 +827,11 @@
           ctx.fillText(L.text, L.x, L.y);
           return true;
         };
-        const forced = labelRequests.filter((L) => L.force);
+        ctx.shadowColor = 'rgba(0,0,0,.85)';
+        ctx.shadowBlur = 4;
+        labelRequests.filter((L) => L.force).forEach(drawOne);
         labelRequests.filter((L) => !L.force).forEach(drawOne);
-        forced.forEach((L) => {
-          const w = ctx.measureText(L.text).width;
-          placed.push({ x0: L.x - w / 2 - 3, x1: L.x + w / 2 + 3, y0: L.y - 11, y1: L.y + 4 });
-          ctx.fillStyle = L.c;
-          ctx.fillText(L.text, L.x, L.y);
-        });
+        ctx.shadowBlur = 0;
       }
 
       raf = window.requestAnimationFrame(draw);
@@ -829,7 +884,7 @@
     if (SCALE_IN) {
       SCALE_IN.addEventListener('change', () => {
         trueScale = !!SCALE_IN.checked;
-        view.dist = trueScale ? 900 : 780;
+        view.dist = trueScale ? 900 : 420;
         view.target = { x: 0, y: 0, z: 0 };
         select(view.sel);
       });
@@ -838,7 +893,7 @@
       RESET_BTN.addEventListener('click', () => {
         view.yaw = -0.7;
         view.pitch = 1.0;
-        view.dist = trueScale ? 900 : 780;
+        view.dist = trueScale ? 900 : 420;
         view.target = { x: 0, y: 0, z: 0 };
         select('earth');
       });
