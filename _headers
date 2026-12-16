@@ -3,37 +3,48 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-DNS-Prefetch-Control: on
-
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
-  Link: <https://pagead2.googlesyndication.com>; rel=preconnect, <https://www.googletagmanager.com>; rel=preconnect, <https://googleads.g.doubleclick.net>; rel=preconnect
+  # Pages serves every page at a pretty URL (about.html → 308 → /about), so a
+  # *.html rule misses the page itself; and the zone's Browser Cache TTL raises
+  # any max-age shorter than an hour. HTML is therefore never stored: with it
+  # cached, a deploy keeps showing the old page for up to an hour.
+  Cache-Control: no-store
 
 /api/*
+  ! Cache-Control
   Cache-Control: no-store
 
 /css/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /js/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.pdf
+  ! Cache-Control
   Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
 
 /*.png
+  ! Cache-Control
   Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
 
 /*.svg
+  ! Cache-Control
   Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
 
 /*.woff2
+  ! Cache-Control
   Cache-Control: public, max-age=2592000, s-maxage=2592000, stale-while-revalidate=604800
 
 /*.json
+  ! Cache-Control
   Cache-Control: public, max-age=300
 
 /*.xml
+  ! Cache-Control
   Cache-Control: public, max-age=600, s-maxage=600
 
 /*.txt
+  ! Cache-Control
   Cache-Control: public, max-age=3600
