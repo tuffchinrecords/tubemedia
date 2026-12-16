@@ -49,6 +49,16 @@
     throw last || new Error('The market feed did not answer right now.');
   };
 
+  /* the saved snapshot (market/snapshot.json, written by an Action every few hours):
+     the page falls back to it when the live feed cannot be reached at all */
+  const getSnapshot = async (url) => {
+    try {
+      const res = await fetch(url || 'snapshot.json', { cache: 'no-store', headers: { accept: 'application/json' } });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  };
+
   /* ---------------- home page widget ---------------- */
   const initHomeMarket = () => {
     const box = $('#hm-market');
@@ -94,7 +104,12 @@
         render();
         setStatus('Live · Yahoo Finance · updated ' + stamp(data.updated || Date.now()) + ' · refreshes every 60 seconds');
       } catch (e) {
-        if (!items.length) setStatus('The market feed is not answering right now. Open the full market for the latest try.');
+        const snap = await getSnapshot('../market/snapshot.json');
+        if (snap && Array.isArray(snap.items) && snap.items.length) {
+          items = snap.items;
+          render();
+          setStatus('Saved snapshot from ' + stamp(snap.saved || Date.now()) + ' — the live feed is not answering; retrying every 60 seconds');
+        } else if (!items.length) setStatus('The market feed is not answering right now. Open the full market for the latest try.');
         else setStatus('Showing the last prices · the feed did not answer just now');
       }
       busy = false;
@@ -141,6 +156,8 @@
     let busy = false;
     let timer = 0;
     let retryTimer = 0;
+    let snapData = null;
+    let stale = false;
     let hover = null;
     let W = 0, H = 0;
     const cache = new Map();
@@ -445,6 +462,8 @@
         if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error('The market feed did not answer right now.');
         items = data.items;
         updated = data.updated || Date.now();
+        stale = false;
+        snapData = null;
         if (!items.some((x) => x.symbol === sel)) sel = items[0].symbol;
         renderList();
         renderTape();
@@ -452,7 +471,23 @@
         setHead(items.find((x) => x.symbol === sel));
         return true;
       } catch (e) {
-        if (!items.length) setStatus(e && e.message ? e.message : 'The market feed did not answer right now.');
+        if (!items.length) {
+          const snap = await getSnapshot('');
+          if (snap && Array.isArray(snap.items) && snap.items.length) {
+            snapData = snap;
+            stale = true;
+            items = snap.items;
+            updated = snap.saved || Date.now();
+            if (!items.some((x) => x.symbol === sel)) sel = items[0].symbol;
+            renderList();
+            renderTape();
+            renderFacts();
+            setHead(items.find((x) => x.symbol === sel));
+            retrySoon();
+            return true;
+          }
+          setStatus(e && e.message ? e.message : 'The market feed did not answer right now.');
+        }
         retrySoon();
         return false;
       }
@@ -479,6 +514,18 @@
         draw();
       } catch (e) {
         detail = null;
+        if (snapData && snapData.charts) {
+          const it = (snapData.items || []).find((x) => x.symbol === sel);
+          const pts = snapData.charts[sel];
+          if (it && Array.isArray(pts) && pts.length) {
+            detail = Object.assign({}, it, { points: pts });
+            setHead(detail);
+            renderFacts();
+            draw();
+            retrySoon();
+            return;
+          }
+        }
         draw();
         setStatus(e && e.message ? e.message : 'The chart did not answer just now.');
       }
@@ -512,9 +559,14 @@
       if (ok) {
         await loadDetail(true);
         const t = updated || Date.now();
-        setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds' + (sel && !items.some((x) => x.symbol === sel) ? ' · chart: ' + sel : ''));
-        window.clearTimeout(retryTimer);
-        retryTimer = 0;
+        if (stale) {
+          setStatus('Saved snapshot from ' + stamp(t) + ' — the live feed is not answering right now; retrying every 8 seconds');
+          retrySoon();
+        } else {
+          setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds' + (sel && !items.some((x) => x.symbol === sel) ? ' · chart: ' + sel : ''));
+          window.clearTimeout(retryTimer);
+          retryTimer = 0;
+        }
       } else if (items.length) {
         setStatus('Showing the last prices · the feed did not answer just now');
       }
@@ -916,11 +968,32 @@
         if (bstatus) bstatus.textContent = 'Market-cap weighted move by sector · ' + data.sectors.length + ' sectors · hover or tap a bar to highlight it above';
         if (note) note.textContent = 'Universe: the most active, large-cap and big movers among US-listed companies that Yahoo Finance screens (worth $5 billion or more) — ' + data.count + ' of them today, a live sample of the market, not the full S&P 500 list. Sizes are market cap; colours are today’s % change. Click (or double-tap) a tile to load its chart above.';
       } catch (e) {
-        failed = true;
-        if (hstatus) hstatus.textContent = e && e.message ? e.message : 'The heat map did not answer right now.';
-        if (bstatus) bstatus.textContent = 'Sector performance will come back when the feed answers.';
-        drawHeat();
-        drawBars();
+        const snap = await getSnapshot('');
+        if (snap && snap.heat && Array.isArray(snap.heat.stocks) && snap.heat.stocks.length) {
+          data = {
+            count: snap.heat.count || snap.heat.stocks.length,
+            stocks: snap.heat.stocks,
+            sectors: Array.isArray(snap.heat.sectors) ? snap.heat.sectors : [],
+            updated: snap.saved || Date.now()
+          };
+          failed = false;
+          if (bs) {
+            bs.style.height = Math.max(210, data.sectors.length * 30 + 44) + 'px';
+            resize();
+          }
+          hover = -1;
+          drawHeat();
+          drawBars();
+          if (hstatus) hstatus.textContent = 'Saved snapshot from ' + stamp(snap.saved || Date.now()) + ' — the live heat map is not answering right now; retrying every 8 seconds';
+          if (bstatus) bstatus.textContent = 'Saved snapshot · ' + data.sectors.length + ' sectors · retrying the live feed every 8 seconds';
+          if (note) note.textContent = 'These are the last saved prices (snapshot from ' + stamp(snap.saved || Date.now()) + '), because the live feed cannot be reached right now. A live sample of US stocks, not the full S&P 500 list.';
+        } else {
+          failed = true;
+          if (hstatus) hstatus.textContent = e && e.message ? e.message : 'The heat map did not answer right now.';
+          if (bstatus) bstatus.textContent = 'Sector performance will come back when the feed answers.';
+          drawHeat();
+          drawBars();
+        }
         if (!retryTimer && !document.hidden) {
           retryTimer = window.setTimeout(() => { retryTimer = 0; load(); }, 8000);
         }
