@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Media Downloader — Get the Download Link From Any Post or File Link | Tube Media</title>
-<meta name="description" content="Paste a YouTube, TikTok, Instagram, web page or direct file link and get the right download link: thumbnail images in every size, the file itself or the document. Free, no login.">
-<meta name="keywords" content="media downloader, download link from link, youtube thumbnail download, download video thumbnail, tiktok link downloader, instagram link downloader, direct file download link, paste link get download link, download pdf from link, free media downloader">
+<title>Media Downloader — Download a Video, Image or File From a Link | Tube Media</title>
+<meta name="description" content="Paste a YouTube, TikTok, Instagram, web page or file link and download what it publishes: the video a page plays, the image, thumbnails in every size, or the file itself. Free, no login.">
+<meta name="keywords" content="media downloader, download video from link, save video from web page, video downloader free, youtube thumbnail download, download video thumbnail, tiktok link downloader, instagram link downloader, direct file download link, paste link get download link, download pdf from link, free media downloader">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Media Downloader — get the download link from any post link">
-<meta name="twitter:description" content="Paste a link and download the right media: the file, the image, the thumbnail or the document.">
+<meta name="twitter:title" content="Media Downloader — download the video, image or file a link publishes">
+<meta name="twitter:description" content="Paste a link and download what it publishes: the video a page plays, the file, the image, the thumbnail or the document.">
 <link rel="canonical" href="https://youtubemedia.com/tools/media-downloader.html">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064" crossorigin="anonymous"></script>
 <meta property="og:title" content="Media Downloader — Tube Media">
-<meta property="og:description" content="Paste a link from YouTube, TikTok, Instagram, a web page or a file — get the right download link.">
+<meta property="og:description" content="Paste a link from YouTube, TikTok, Instagram, a web page or a file — download the video, image, thumbnail or file it publishes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://youtubemedia.com/tools/media-downloader.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -62,7 +62,7 @@
       </nav>
       <span class="kicker">Tool 05 · Free · No login</span>
       <h1>Media <span class="hl-lime">downloader</span></h1>
-      <p class="lead">Paste a link from YouTube, TikTok, Instagram, a web page or a file. Tube Media reads what the link is and gives you the right download link — the file itself, the image, the thumbnail in every size, or the document.</p>
+      <p class="lead">Paste a link from YouTube, TikTok, Instagram, a web page or a file. Tube Media reads what the link is and lets you download what it publishes — the video file a page plays, the image, the thumbnail in every size, or the document itself.</p>
     </div>
   </section>
 
@@ -79,7 +79,7 @@
         <p class="live-result" id="dl-live" aria-live="polite">Paste a link to see what can be downloaded</p>
 
         <button class="btn" type="submit">Get download link</button>
-        <p class="form-note">The link is only read in your browser — no account, no email, nothing stored. A title lookup goes to noembed.com, a public oEmbed service.</p>
+        <p class="form-note">The link is only read in your browser — no account, no email, nothing stored. A title lookup goes to noembed.com, a public oEmbed service; a video probe and the file download go through this site's own media proxy (<code>/api/media</code>).</p>
       </form>
 
       <div class="results-panel">
@@ -105,19 +105,20 @@
     <div class="wrap">
       <div class="article">
         <h2>What this tool does</h2>
-        <p>Most links are not files — they are pages that point at media. Paste one here and Tube Media works out what kind of link it is and what can genuinely be downloaded from it: <strong>the file itself</strong> when the link ends in a file, <strong>the image or thumbnail</strong> when that is what the page publishes, and <strong>the official way</strong> when a platform does not publish a download link.</p>
-        <p>The download button fetches the file in your browser and saves it to your downloads. When a site blocks that, the file opens in a new tab so you can save it with a long press on a phone or a right-click on a computer.</p>
+        <p>Most links are not files — they are pages that point at media. Paste one here and Tube Media works out what kind of link it is and what can genuinely be downloaded from it: <strong>the video a page plays</strong> when one is published there, <strong>the file itself</strong> when the link ends in a file, <strong>the image or thumbnail</strong> when that is what the page publishes, and <strong>the official way</strong> when a platform does not publish a download link.</p>
+        <p>Video, audio, image and document downloads go through Tube Media's own media proxy (<code>/api/media</code>): the file is fetched by this site and streamed straight to your browser as a download, so a site that blocks other origins still saves in one tap. If a file cannot be passed through, it opens in a new tab so you can save it with a long press on a phone or a right-click on a computer.</p>
 
         <h2>What can be downloaded from each kind of link</h2>
         <ul>
-          <li><strong>A direct file link</strong> — .jpg, .png, .webp, .gif, .mp4, .webm, .mp3, .m4a, .wav, .pdf, .epub, .zip and more: the download is the file itself.</li>
+          <li><strong>A direct file link</strong> — .jpg, .png, .webp, .gif, .mp4, .webm, .m4v, .mp3, .m4a, .wav, .pdf, .epub, .zip and more: the download is the file itself, passed through the media proxy.</li>
+          <li><strong>A web page that plays a video</strong> — its own video file is found from the page (<code>og:video</code>, a <code>&lt;video&gt;</code> or <code>&lt;source&gt;</code> file, the structured-data video link, or a direct .mp4/.webm link on the page) and offered as <strong>Download video</strong>.</li>
           <li><strong>A YouTube video, Short or live link</strong> — the thumbnails in every size that exists on the video (full-size, wide, standard, small) as JPG, plus the official routes to watch or save the video.</li>
           <li><strong>A web page with a share image</strong> — the preview image the page publishes for sharing.</li>
           <li><strong>A TikTok or Instagram link</strong> — no public download link exists for other sites, so you get the post on the platform and the official way to save your own uploads.</li>
         </ul>
 
         <h2>What it will not do</h2>
-        <p>Tube Media does not rip video out of YouTube, TikTok or Instagram, and it does not break a platform's terms. A video file from those platforms is not offered to other sites, so the honest download from a YouTube link is the image the link publishes — its thumbnail — while the video is watched on YouTube or saved offline with YouTube Premium the official way. If the video is your own upload, YouTube Studio and TikTok Studio give you the original file.</p>
+        <p>Tube Media does not rip video out of YouTube, TikTok or Instagram, and it does not break a platform's terms. A video file from those platforms is not offered to other sites, so the download from a YouTube link is the image the link publishes — its thumbnail — while the video is watched on YouTube or saved offline with YouTube Premium the official way. If the video is your own upload, YouTube Studio and TikTok Studio give you the original file. Only download videos you own or have the right to use.</p>
 
         <h2>Tips for the right link</h2>
         <ul>
@@ -125,6 +126,7 @@
           <li>On a phone, use Share → Copy link inside the app, then paste it here.</li>
           <li>For a file, copy the address of the file itself — it usually ends in the file type.</li>
           <li>Shortened links (for example vm.tiktok.com or a link shortener) work best after they open once and you copy the full address.</li>
+          <li>A web page only gives its video when it publishes a plain file — a player behind a login, a subscription or an app cannot be downloaded here.</li>
         </ul>
 
         <h2>Check the rules for your platform</h2>
@@ -138,8 +140,12 @@
         <h2>Downloader questions</h2>
         <div class="faq">
           <details>
+            <summary>Can I download a video from a web page link?</summary>
+            <p>Yes, when the page publishes its own video file. Tube Media reads the page and finds any video file it points at — an <code>og:video</code> link, a <code>&lt;video src&gt;</code> or <code>&lt;source src&gt;</code> file, the structured-data video link, or a direct .mp4/.webm link — and offers it as <strong>Download video</strong>, fetched through this site's media proxy and saved straight to your downloads.</p>
+          </details>
+          <details>
             <summary>Can I download a YouTube video from a link here?</summary>
-            <p>No. YouTube does not give other sites the video file, and this page does not rip videos. What a YouTube link does publish is its images — the thumbnails in every size — and those are what you can download here, along with the official ways to watch or save the video.</p>
+            <p>No. YouTube does not give other sites the video file, and this page does not rip videos. What a YouTube link does publish is its images — the thumbnails in every size — and those are what you can download here, along with the official ways to watch or save the video. Videos from TikTok and Instagram are the same: their players stream through the app, not a file any other site can fetch.</p>
           </details>
           <details>
             <summary>What download links do I get from a YouTube link?</summary>
@@ -151,11 +157,11 @@
           </details>
           <details>
             <summary>How does the Download button work?</summary>
-            <p>It fetches the file in your browser and saves it to your downloads under a clean file name. If the site blocks the fetch, it opens the file in a new tab so you can save it — long-press on a phone or right-click on a computer.</p>
+            <p>Video, audio, image and document files are fetched by this site's media proxy (<code>/api/media</code>) and streamed straight to your browser as a download under a clean file name — no app, no account and no memory spike on your phone. YouTube thumbnails are fetched in your browser and saved the same way. If a file still cannot be passed through, it opens in a new tab so you can save it — long-press on a phone or right-click on a computer.</p>
           </details>
           <details>
             <summary>Is the link I paste stored anywhere?</summary>
-            <p>No. The link is only read in your browser to work out the right file. The only request that leaves the page is a title and preview-image lookup to noembed.com, a public oEmbed service; the link is not saved on our side and there is no account.</p>
+            <p>No. The link is only read to work out the right file. A title and preview-image lookup goes to noembed.com, a public oEmbed service; when you download a file or ask for a page's video, this site's media proxy fetches that page or file once and passes it back — the link is not saved on our side and there is no account.</p>
           </details>
         </div>
       </div>
@@ -207,8 +213,13 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "Can I download a video from a web page link?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, when the page publishes its own video file. Tube Media reads the page and finds any video file it points at — an og:video link, a <video src> or <source src> file, the structured-data video link, or a direct .mp4/.webm link — and offers it as Download video, fetched through this site's media proxy and saved straight to your downloads." }
+    },
+    {
+      "@type": "Question",
       "name": "Can I download a YouTube video from a link here?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. YouTube does not give other sites the video file and this page does not rip videos. A YouTube link publishes its images — the thumbnails in every size — and those are what you can download, plus the official ways to watch or save the video." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. YouTube does not give other sites the video file and this page does not rip videos. A YouTube link publishes its images — the thumbnails in every size — and those are what you can download, plus the official ways to watch or save the video. TikTok and Instagram videos are the same: their players stream through the app, not a file any other site can fetch." }
     },
     {
       "@type": "Question",
@@ -223,12 +234,12 @@
     {
       "@type": "Question",
       "name": "How does the Download button work?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It fetches the file in your browser and saves it to your downloads. If the site blocks the fetch, it opens the file in a new tab so you can save it — long-press on a phone or right-click on a computer." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Video, audio, image and document files are fetched by this site's media proxy (/api/media) and streamed straight to your browser as a download under a clean file name. YouTube thumbnails are fetched in your browser and saved the same way. If a file still cannot be passed through, it opens in a new tab so you can save it — long-press on a phone or right-click on a computer." }
     },
     {
       "@type": "Question",
       "name": "Is the link I paste stored anywhere?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. The link is only read in your browser. The only request that leaves the page is a title and preview-image lookup to noembed.com, a public oEmbed service; nothing is stored and there is no account." }
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The link is only read to work out the right file. A title and preview-image lookup goes to noembed.com, a public oEmbed service; when you download a file or ask for a page's video, this site's media proxy fetches that page or file once and passes it back — nothing is stored and there is no account." }
     }
   ]
 }

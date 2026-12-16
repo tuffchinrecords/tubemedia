@@ -1360,6 +1360,7 @@
       return '';
     };
     const safeName = (s) => String(s || '').replace(/[^\w\-.]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'tube-media-file';
+    const mediaHref = (url, name) => '/api/media?url=' + encodeURIComponent(url) + '&name=' + encodeURIComponent(name || 'tube-media-file');
     const clean = (s) => String(s || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 150).trim();
 
     const meta = (url) => new Promise((resolve) => {
@@ -1420,13 +1421,23 @@
       const actions = document.createElement('div');
       actions.className = 'dl-actions';
       if (item.url && item.save) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'btn btn--sm';
-        b.textContent = item.save;
-        b.dataset.dl = item.url;
-        b.dataset.name = item.name || 'tube-media-file';
-        actions.appendChild(b);
+        if (item.stream) {
+          const a = document.createElement('a');
+          a.className = 'btn btn--sm';
+          a.href = mediaHref(item.url, item.name);
+          a.download = item.name || 'tube-media-file';
+          a.rel = 'noopener';
+          a.textContent = item.save;
+          actions.appendChild(a);
+        } else {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn btn--sm';
+          b.textContent = item.save;
+          b.dataset.dl = item.url;
+          b.dataset.name = item.name || 'tube-media-file';
+          actions.appendChild(b);
+        }
       }
       if (item.url && item.open) {
         const a = document.createElement('a');
@@ -1647,9 +1658,10 @@
           save: 'Download .' + ext,
           name: safeName(file || ('tube-media.' + ext)),
           open: 'Open in new tab',
-          copy: true
+          copy: true,
+          stream: true
         });
-        setNote('This link points straight at a file, so the download is the file itself. If your browser blocks it, open the link and save from the page — long-press on a phone, right-click on a computer.');
+        setNote('This link points straight at a file, so the download is the file itself — Tube Media’s media proxy fetches it and saves it straight to your downloads, with no app and no account. If the site refuses the proxy, use Open in new tab and save from there.');
         if (live) live.textContent = 'Direct file — download it above';
         return;
       }
@@ -1659,7 +1671,37 @@
       const info = await meta(u.href);
       const title = info && info.title ? clean(info.title) : '';
       const thumb = info && info.thumbnail_url ? String(info.thumbnail_url) : '';
-      outTitle(title || 'This link is a web page, not a media file.');
+
+      /* ask our media proxy which video files this page publishes itself */
+      let vids = [];
+      try {
+        const pr = await fetch('/api/media?probe=' + encodeURIComponent(u.href), { headers: { accept: 'application/json' } });
+        if (pr.ok) {
+          const pd = await pr.json();
+          vids = pd && Array.isArray(pd.videos) ? pd.videos : [];
+        }
+      } catch (err) { vids = []; }
+      vids.slice(0, 6).forEach((v) => {
+        const vUrl = String((v && v.url) || '');
+        if (!/^https?:\/\//i.test(vUrl)) return;
+        const vPath = vUrl.split('?')[0];
+        const vExt = ((vPath.match(/\.([a-z0-9]{2,5})$/i) || [])[1] || 'mp4').toLowerCase();
+        const vLabel = v && v.label ? clean(v.label) : '';
+        addItem({
+          tag: 'Video · .' + vExt,
+          title: vLabel || 'The video this page plays',
+          text: vUrl,
+          url: vUrl,
+          save: 'Download video',
+          name: safeName((title || host) + (vLabel ? '-' + vLabel : '') + '.' + vExt),
+          open: 'Open',
+          copy: true,
+          stream: true
+        });
+      });
+      const hasVid = vids.length > 0;
+
+      outTitle(title ? title + (hasVid ? ' — video found' : '') : 'This link is a web page, not a media file.');
       let hasImg = false;
       if (/^https?:\/\//i.test(thumb)) {
         hasImg = true;
@@ -1676,10 +1718,12 @@
         });
       }
       addItem({ tag: 'Open', title: 'Open the page', text: u.href, url: u.href, open: 'Open page' });
-      setNote(hasImg
-        ? 'This is a web page, so the share image is what can be downloaded here. For a video, music or a document, paste a link that ends in the file — .mp4, .mp3, .jpg or .pdf.'
-        : 'This is a web page, not a media file. If it holds an image or a file, long-press (phone) or right-click (computer) it and choose Save. For a file download, paste a link that ends in .jpg, .mp3, .mp4 or .pdf.');
-      if (live) live.textContent = hasImg ? 'Share image ready — open the page for the rest' : 'That is a web page — open it, or paste a direct file link';
+      setNote(hasVid
+        ? 'This page plays its own video file, so the download above is that video — fetched through Tube Media’s media proxy and saved straight to your downloads. YouTube, TikTok and Instagram videos are not published to other sites and are not ripped here.'
+        : hasImg
+          ? 'This is a web page, so the share image is what can be downloaded here. For a video, music or a document, paste a link that ends in the file — .mp4, .mp3, .jpg or .pdf.'
+          : 'This is a web page, not a media file. If it holds an image or a file, long-press (phone) or right-click (computer) it and choose Save. For a file download, paste a link that ends in .jpg, .mp3, .mp4 or .pdf.');
+      if (live) live.textContent = hasVid ? 'Video found — download it above' : (hasImg ? 'Share image ready — open the page for the rest' : 'That is a web page — open it, or paste a direct file link');
     };
 
     form.addEventListener('submit', (e) => {
