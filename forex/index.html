@@ -101,6 +101,7 @@
             <button class="sky-btn" type="button" data-fx-tool="zone" aria-pressed="false">Zone</button>
             <button class="sky-btn" type="button" data-fx-tool="fib" aria-pressed="false">Fib</button>
             <button class="sky-btn" type="button" data-fx-tool="pen" aria-pressed="false">Pen</button>
+            <button class="sky-btn" type="button" data-fx-tool="setup" aria-pressed="false">Setup</button>
             <span class="fx-colors fx-tools-only" role="group" aria-label="Drawing colour">
               <button class="fx-color" type="button" data-fx-color="#c8ff2e" style="--c:#c8ff2e" aria-label="Lime" aria-pressed="true"></button>
               <button class="fx-color" type="button" data-fx-color="#19e7ff" style="--c:#19e7ff" aria-label="Cyan" aria-pressed="false"></button>
@@ -142,6 +143,9 @@
               <button class="fx-ico" type="button" data-fx-tool="pen" aria-pressed="false" aria-label="Freehand pen">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3.5-1L19 7.5 16.5 5 5 16.5z"/><path d="M14.5 7l2.5 2.5"/></svg>
               </button>
+              <button class="fx-ico" type="button" data-fx-tool="setup" aria-pressed="false" aria-label="Trade setup — drag entry, stop-loss and targets">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4"/></svg>
+              </button>
               <span class="fx-rail-sep" aria-hidden="true"></span>
               <button class="fx-ico" type="button" data-fx-undo disabled aria-label="Undo">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8L4 12l5 4"/><path d="M4 12h10a5 5 0 0 1 0 10h-1"/></svg>
@@ -165,10 +169,33 @@
           <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; <strong>1D</strong> is 5-minute candles from the latest session, <strong>5D</strong> is 30-minute candles and <strong>1M</strong> is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen like a charting platform — the drawing tools move to a left rail, pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page. Draw with <strong>Cursor</strong>, <strong>Level</strong>, <strong>Trend</strong>, <strong>Zone</strong>, <strong>Fib</strong> and <strong>Pen</strong>: points snap to candle highs and lows, a drawing can be selected, dragged or deleted, and Undo steps back — drawings stay in this browser only, saved for the pair and range, and are never sent anywhere.</p>
         </div>
 
-        <div class="card">
-          <h2 class="form-title">Pairs</h2>
-          <div class="mk-list" id="fx-list"></div>
-          <p class="form-note">Tap a pair to switch the chart. Rates are quoted the usual way: EUR/USD is US dollars per euro, USD/JPY is yen per US dollar. Majors: EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD. Crosses: EUR/GBP, EUR/JPY, GBP/JPY. Gold is Yahoo Finance's COMEX gold future (GC=F) rather than spot XAU/USD, and DXY is the ICE US dollar index.</p>
+        <div class="fx-side">
+          <div class="card fx-setup" id="fx-setup-card">
+            <h2 class="form-title">Trade setup</h2>
+            <div class="sky-row" role="group" aria-label="Trade direction">
+              <button class="sky-btn" type="button" data-fx-side="long" aria-pressed="true">Long</button>
+              <button class="sky-btn" type="button" data-fx-side="short" aria-pressed="false">Short</button>
+              <button class="sky-btn sky-btn--ghost" type="button" id="fx-set-last">Use last price</button>
+              <button class="sky-btn sky-btn--ghost" type="button" id="fx-set-clear">Clear</button>
+            </div>
+            <div class="fx-set-grid">
+              <div class="field"><label for="fx-set-entry">Entry</label><input id="fx-set-entry" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+              <div class="field"><label for="fx-set-stop">Stop-loss</label><input id="fx-set-stop" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+              <div class="field"><label for="fx-set-tp1">Target 1</label><input id="fx-set-tp1" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+              <div class="field"><label for="fx-set-tp2">Target 2 (optional)</label><input id="fx-set-tp2" type="number" inputmode="decimal" step="any" placeholder="—"></div>
+              <div class="field"><label for="fx-set-bal">Account balance (USD)</label><input id="fx-set-bal" type="number" inputmode="decimal" min="0" step="any" placeholder="5000" value="5000"></div>
+              <div class="field"><label for="fx-set-risk">Risk per trade (%)</label><input id="fx-set-risk" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="1" value="1"></div>
+            </div>
+            <div class="fx-set-out" id="fx-set-out"></div>
+            <p class="fx-set-warn" id="fx-set-warn" role="status" aria-live="polite"></p>
+            <p class="form-note">Enter prices for the selected pair, or pick <strong>Setup</strong> in the chart tools and drag the entry, stop-loss and target lines on the chart. Sizing assumes one standard lot — 100,000 units of the base currency, or 100 troy ounces for gold — and converts the quote currency to USD at the rates on this board; DXY is an index, so it has no pip value. Estimates for planning only, not financial advice.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="form-title">Pairs</h2>
+            <div class="mk-list" id="fx-list"></div>
+            <p class="form-note">Tap a pair to switch the chart. Rates are quoted the usual way: EUR/USD is US dollars per euro, USD/JPY is yen per US dollar. Majors: EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD. Crosses: EUR/GBP, EUR/JPY, GBP/JPY. Gold is Yahoo Finance's COMEX gold future (GC=F) rather than spot XAU/USD, and DXY is the ICE US dollar index.</p>
+          </div>
         </div>
       </div>
     </div>

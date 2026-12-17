@@ -446,6 +446,20 @@ html.translated-rtl body{direction:rtl}
 body.fx-locked{overflow:hidden}
 body.fx-locked .section{content-visibility:visible}
 
+/* forex trade setup card (beside the chart, under the pairs on desktop) */
+.fx-side{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.fx-set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .7rem;margin-top:.7rem}
+.fx-set-grid .field{margin-top:0}
+.fx-set-grid .field label{font-size:.68rem;letter-spacing:.06em}
+.fx-set-grid .field input{padding:.55rem .65rem}
+.fx-setup .sky-row{gap:.45rem}
+.fx-setup .sky-btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+.fx-set-out{display:grid;gap:.35rem;margin-top:.9rem}
+.fx-set-row{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;font-size:.84rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:.35rem}
+.fx-set-row strong{font-family:var(--font-display);font-size:.86rem;letter-spacing:.02em;color:var(--ink);text-align:right}
+.fx-set-warn{font-size:.8rem;color:var(--orange);margin-top:.7rem;font-weight:600}
+.fx-set-warn:empty{display:none}
+
 /* chart markup toolbar (in the card; Trader view moves it to the left rail) */
 .fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
 .fx-tools .sky-btn{padding:.36rem .55rem;font-size:.62rem}

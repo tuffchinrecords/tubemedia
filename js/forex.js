@@ -118,6 +118,17 @@
     const COLOR_BTNS = $$('[data-fx-color]');
     const UNDO_BTNS = $$('[data-fx-undo]');
     const DEL_BTNS = $$('[data-fx-del]');
+    const SET_SIDE = $$('[data-fx-side]');
+    const SET_ENTRY = $('#fx-set-entry');
+    const SET_STOP = $('#fx-set-stop');
+    const SET_TP1 = $('#fx-set-tp1');
+    const SET_TP2 = $('#fx-set-tp2');
+    const SET_BAL = $('#fx-set-bal');
+    const SET_RISK = $('#fx-set-risk');
+    const SET_OUT = $('#fx-set-out');
+    const SET_WARN = $('#fx-set-warn');
+    const SET_LAST = $('#fx-set-last');
+    const SET_CLEAR = $('#fx-set-clear');
 
     let items = [];
     let sel = 'EURUSD=X';
@@ -146,6 +157,10 @@
     const MARK_KEY = 'tm_fx_markup_v1';
     let MARK = {};
     const UNDO = new Map();
+
+    /* trade setup: entry, stop-loss, targets and position size (in memory only) */
+    const setup = { side: 'long', entry: NaN, stop: NaN, tp1: NaN, tp2: NaN, balance: 5000, riskPct: 1 };
+    let setupGrab = null;
 
     try {
       const q = new URLSearchParams(location.search);
@@ -224,6 +239,7 @@
         LIST.appendChild(row);
       });
       fillPick();
+      renderSetup();
     };
 
     const renderTape = () => {
@@ -378,6 +394,9 @@
         ctx.fillStyle = col;
         ctx.fillRect(x - cw / 2, top, cw, bh);
       });
+
+      /* trade setup: risk/reward box and levels */
+      drawSetup();
 
       /* last price: dotted line and a tag with the price and the countdown to bar close */
       const last = pts[n - 1];
@@ -787,6 +806,266 @@
       }
     };
 
+    /* ---- trade setup: entry, stop-loss, targets, position size ---- */
+    const pipStepOf = (it) => {
+      const sym = it ? String(it.symbol || '') : '';
+      if (sym === 'DX-Y.NYB') return 0.01;
+      if (sym === 'XAUUSD=X') return 0.01;
+      if (/JPY/i.test(sym)) return 0.01;
+      return 0.0001;
+    };
+    const baseOf = (it) => {
+      const sym = it ? String(it.symbol || '') : '';
+      if (sym === 'XAUUSD=X') return 'oz';
+      if (sym === 'DX-Y.NYB') return '';
+      const m = /^([A-Z]{3})[A-Z]{3}=X$/.exec(sym);
+      return m ? m[1] : '';
+    };
+    const quoteOf = (it) => {
+      const sym = it ? String(it.symbol || '') : '';
+      if (sym === 'DX-Y.NYB') return '';
+      if (sym === 'XAUUSD=X') return 'USD';
+      const m = /^[A-Z]{3}([A-Z]{3})=X$/.exec(sym);
+      return m ? m[1] : 'USD';
+    };
+    const priceOf = (sym) => {
+      const it = items.find((x) => x.symbol === sym);
+      const v = it ? Number(it.price) : NaN;
+      return Number.isFinite(v) && v > 0 ? v : NaN;
+    };
+    const toUsd = (ccy) => {
+      if (ccy === 'USD') return 1;
+      if (ccy === 'JPY') { const p = priceOf('USDJPY=X'); return p > 0 ? 1 / p : NaN; }
+      if (ccy === 'GBP') return priceOf('GBPUSD=X');
+      if (ccy === 'CHF') { const p = priceOf('USDCHF=X'); return p > 0 ? 1 / p : NaN; }
+      if (ccy === 'CAD') { const p = priceOf('USDCAD=X'); return p > 0 ? 1 / p : NaN; }
+      if (ccy === 'AUD') return priceOf('AUDUSD=X');
+      if (ccy === 'NZD') return priceOf('NZDUSD=X');
+      if (ccy === 'EUR') return priceOf('EURUSD=X');
+      return NaN;
+    };
+    const usd = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      try {
+        return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } catch (e) { return (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2); }
+    };
+    const setupCalc = () => {
+      const it = current();
+      const sym = it ? String(it.symbol || '') : '';
+      const index = sym === 'DX-Y.NYB';
+      const pipStep = pipStepOf(it);
+      const lot = sym === 'XAUUSD=X' ? 100 : 100000;
+      const pvQuote = pipStep * lot;
+      const conv = index ? NaN : toUsd(quoteOf(it));
+      const pvUsd = Number.isFinite(conv) ? pvQuote * conv : NaN;
+      const e = Number(setup.entry), s = Number(setup.stop), t1 = Number(setup.tp1), t2 = Number(setup.tp2);
+      const hasE = Number.isFinite(e) && e > 0;
+      const hasS = Number.isFinite(s) && s > 0;
+      const has1 = Number.isFinite(t1) && t1 > 0;
+      const has2 = Number.isFinite(t2) && t2 > 0;
+      const dir = setup.side === 'short' ? -1 : 1;
+      const riskPips = hasE && hasS ? (e - s) * dir / pipStep : NaN;
+      const tp1Pips = hasE && has1 ? (t1 - e) * dir / pipStep : NaN;
+      const tp2Pips = hasE && has2 ? (t2 - e) * dir / pipStep : NaN;
+      const stopWrong = hasE && hasS && riskPips <= 0;
+      const tp1Wrong = hasE && has1 && tp1Pips <= 0;
+      const tp2Wrong = hasE && has2 && tp2Pips <= 0;
+      const riskOk = hasE && hasS && riskPips > 0;
+      const rr1 = riskOk && has1 && tp1Pips > 0 ? tp1Pips / riskPips : NaN;
+      const rr2 = riskOk && has2 && tp2Pips > 0 ? tp2Pips / riskPips : NaN;
+      const bal = Number(setup.balance), rp = Number(setup.riskPct);
+      const hasBal = Number.isFinite(bal) && bal > 0;
+      const pctOk = Number.isFinite(rp) && rp > 0 && rp <= 100;
+      const riskMoney = hasBal && pctOk ? bal * rp / 100 : NaN;
+      let lots = NaN;
+      if (riskOk && riskMoney > 0 && Number.isFinite(pvUsd) && pvUsd > 0) lots = riskMoney / (riskPips * pvUsd);
+      const profit1 = Number.isFinite(lots) && has1 && tp1Pips > 0 ? lots * tp1Pips * pvUsd : NaN;
+      const profit2 = Number.isFinite(lots) && has2 && tp2Pips > 0 ? lots * tp2Pips * pvUsd : NaN;
+      return { it, sym, index, pipStep, lot, pvQuote, pvUsd, e, s, t1, t2, hasE, hasS, has1, has2, riskPips, tp1Pips, tp2Pips, stopWrong, tp1Wrong, tp2Wrong, riskOk, rr1, rr2, bal, rp, hasBal, pctOk, riskMoney, lots, profit1, profit2 };
+    };
+    const syncSetupInputs = () => {
+      const els = { entry: SET_ENTRY, stop: SET_STOP, tp1: SET_TP1, tp2: SET_TP2 };
+      Object.keys(els).forEach((k) => {
+        const el = els[k];
+        if (!el || document.activeElement === el) return;
+        const v = Number(setup[k]);
+        el.value = Number.isFinite(v) && v > 0 ? String(Math.round(v * 1e6) / 1e6) : '';
+      });
+      if (SET_BAL && document.activeElement !== SET_BAL) SET_BAL.value = Number.isFinite(setup.balance) ? String(setup.balance) : '';
+      if (SET_RISK && document.activeElement !== SET_RISK) SET_RISK.value = Number.isFinite(setup.riskPct) ? String(setup.riskPct) : '';
+    };
+    const renderSetup = () => {
+      const c = setupCalc();
+      const it = c.it;
+      const dg = it && it.digits != null ? it.digits : 4;
+      const unit = c.index ? 'points' : 'pips';
+      const pips = (v) => (Number.isFinite(v) ? v.toFixed(1) + ' ' + unit : '—');
+      if (SET_OUT) {
+        SET_OUT.textContent = '';
+        const add = (k, v) => {
+          const r = document.createElement('div');
+          r.className = 'fx-set-row';
+          const a = document.createElement('span');
+          a.textContent = k;
+          const b = document.createElement('strong');
+          b.textContent = v;
+          r.appendChild(a);
+          r.appendChild(b);
+          SET_OUT.appendChild(r);
+        };
+        add('Risk (entry to stop)', pips(c.riskPips));
+        add('Reward to target 1', pips(c.tp1Pips));
+        add('R:R to target 1', Number.isFinite(c.rr1) ? '1 : ' + c.rr1.toFixed(2) : '—');
+        if (c.has2) {
+          add('Reward to target 2', pips(c.tp2Pips));
+          add('R:R to target 2', Number.isFinite(c.rr2) ? '1 : ' + c.rr2.toFixed(2) : '—');
+        }
+        if (c.index) {
+          add('Pip value', '—');
+        } else {
+          const pv = Number.isFinite(c.pvUsd) ? usd(c.pvUsd) + ' per standard lot'
+            : Number.isFinite(c.pvQuote) ? fmtPx(c.pvQuote, dg) + ' ' + quoteOf(it) + ' per standard lot' : '—';
+          add('Pip value', pv);
+        }
+        if (Number.isFinite(c.lots)) {
+          const base = baseOf(it);
+          const units = base ? ' · ' + Math.round(c.lots * c.lot).toLocaleString('en-US') + ' ' + base : '';
+          add('Position size', c.lots.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' lots' + units);
+        } else {
+          add('Position size', '—');
+        }
+        const rpStr = Number.isFinite(c.rp) ? String(Math.round(c.rp * 100) / 100) : '?';
+        add('Money at risk', Number.isFinite(c.riskMoney) && Number.isFinite(c.lots) ? usd(c.riskMoney) + ' (' + rpStr + '% of ' + usd(c.bal) + ')' : '—');
+        add('Profit at target 1', usd(c.profit1));
+        if (c.has2) add('Profit at target 2', usd(c.profit2));
+      }
+      if (SET_WARN) {
+        const w = [];
+        if (c.stopWrong) w.push('Stop-loss is on the wrong side of entry for a ' + setup.side + ' — it must be ' + (setup.side === 'short' ? 'above' : 'below') + ' entry.');
+        if (c.tp1Wrong) w.push('Target 1 is not on the profit side of entry for a ' + setup.side + ' — it must be ' + (setup.side === 'short' ? 'below' : 'above') + ' entry.');
+        if (c.tp2Wrong) w.push('Target 2 is not on the profit side of entry for a ' + setup.side + ' — it must be ' + (setup.side === 'short' ? 'below' : 'above') + ' entry.');
+        if (Number.isFinite(c.rr1) && c.rr1 < 1) w.push('Risk/reward to target 1 is 1 : ' + c.rr1.toFixed(2) + ' — under 1: the reward is smaller than the risk.');
+        if (Number.isFinite(c.rr2) && c.rr2 < 1) w.push('Risk/reward to target 2 is 1 : ' + c.rr2.toFixed(2) + ' — under 1: the reward is smaller than the risk.');
+        if (!c.hasE || !c.hasS) w.push('Enter an entry and a stop-loss, or drag them on the chart with the Setup tool, to size the trade.');
+        if (c.hasBal && !c.pctOk) w.push('Risk per trade must be more than 0% and at most 100% of the account balance.');
+        if (!c.hasBal) w.push('Enter an account balance to size the position.');
+        if (c.hasE && c.hasS && !c.index && !Number.isFinite(c.pvUsd)) w.push('The quote currency could not be converted to USD from the rates on this board right now, so pip value and position size are not shown.');
+        if (c.index) w.push('DXY is an index, so pip value, position size and money at risk are not shown; distances are in index points.');
+        SET_WARN.textContent = w.join(' ');
+      }
+    };
+    const updateSetup = () => { renderSetup(); draw(); };
+    const resetSetup = () => {
+      setup.entry = NaN;
+      setup.stop = NaN;
+      setup.tp1 = NaN;
+      setup.tp2 = NaN;
+      setupGrab = null;
+      syncSetupInputs();
+    };
+    const setupLineAt = (x, y) => {
+      if (!geo.ok) return null;
+      if (x < padL - 4 || x > padL + geo.plotW + 4) return null;
+      let best = null, dist = 11;
+      const rows = [['entry', setup.entry], ['stop', setup.stop], ['tp1', setup.tp1], ['tp2', setup.tp2]];
+      rows.forEach((row) => {
+        const v = Number(row[1]);
+        if (!(v > 0)) return;
+        const yy = clamp(yOfP(v), geo.priceTop, geo.priceBottom);
+        const d = Math.abs(y - yy);
+        if (d < dist) { dist = d; best = row[0]; }
+      });
+      return best;
+    };
+    const drawSetup = () => {
+      if (!geo.ok) return;
+      const it = geo.it;
+      const dg = it && it.digits != null ? it.digits : 4;
+      const e = Number(setup.entry), s = Number(setup.stop), t1 = Number(setup.tp1), t2 = Number(setup.tp2);
+      const yE = Number.isFinite(e) && e > 0 ? clamp(yOfP(e), geo.priceTop, geo.priceBottom) : NaN;
+      const yS = Number.isFinite(s) && s > 0 ? clamp(yOfP(s), geo.priceTop, geo.priceBottom) : NaN;
+      const y1 = Number.isFinite(t1) && t1 > 0 ? clamp(yOfP(t1), geo.priceTop, geo.priceBottom) : NaN;
+      const y2 = Number.isFinite(t2) && t2 > 0 ? clamp(yOfP(t2), geo.priceTop, geo.priceBottom) : NaN;
+      if (!Number.isFinite(yE) && !Number.isFinite(yS) && !Number.isFinite(y1) && !Number.isFinite(y2)) return;
+      const x0 = padL, x1 = padL + geo.plotW;
+      const box = (ya, yb, col) => {
+        if (!Number.isFinite(ya) || !Number.isFinite(yb)) return;
+        ctx.fillStyle = col;
+        ctx.fillRect(x0, Math.min(ya, yb), x1 - x0, Math.max(1, Math.abs(yb - ya)));
+      };
+      if (Number.isFinite(yE)) {
+        if (Number.isFinite(y1)) box(yE, y1, 'rgba(38,166,154,.16)');
+        if (Number.isFinite(y2)) {
+          if (Number.isFinite(y1)) box(y1, y2, 'rgba(38,166,154,.09)');
+          else box(yE, y2, 'rgba(38,166,154,.16)');
+        }
+        if (Number.isFinite(yS)) box(yE, yS, 'rgba(239,83,80,.16)');
+      }
+      const lines = [];
+      if (Number.isFinite(yE)) lines.push({ y: yE, col: '#4c8dff', label: 'Entry · ' + fmtPx(e, dg), main: true });
+      if (Number.isFinite(y1)) lines.push({ y: y1, col: '#26a69a', label: 'Target 1 · ' + fmtPx(t1, dg) });
+      if (Number.isFinite(y2)) lines.push({ y: y2, col: '#26a69a', label: 'Target 2 · ' + fmtPx(t2, dg) });
+      if (Number.isFinite(yS)) lines.push({ y: yS, col: '#ef5350', label: 'Stop · ' + fmtPx(s, dg) });
+      lines.forEach((ln) => {
+        ctx.strokeStyle = ln.col;
+        ctx.lineWidth = ln.main ? 1.6 : 1.4;
+        ctx.beginPath();
+        ctx.moveTo(x0, ln.y);
+        ctx.lineTo(x1, ln.y);
+        ctx.stroke();
+        tag(ln.label, x1 - 118, ln.y - 16, ln.col);
+        if (tool === 'setup') dotAt((x0 + x1) / 2, ln.y, ln.col);
+      });
+    };
+    const wireSetup = () => {
+      const read = (el) => {
+        if (!el) return NaN;
+        const v = parseFloat(el.value);
+        return Number.isFinite(v) && v > 0 ? v : NaN;
+      };
+      const priceEls = [['entry', SET_ENTRY], ['stop', SET_STOP], ['tp1', SET_TP1], ['tp2', SET_TP2]];
+      priceEls.forEach((row) => {
+        if (!row[1]) return;
+        row[1].addEventListener('input', () => {
+          setup[row[0]] = read(row[1]);
+          updateSetup();
+        });
+      });
+      if (SET_BAL) SET_BAL.addEventListener('input', () => {
+        const v = parseFloat(SET_BAL.value);
+        setup.balance = Number.isFinite(v) && v >= 0 ? v : NaN;
+        updateSetup();
+      });
+      if (SET_RISK) SET_RISK.addEventListener('input', () => {
+        const v = parseFloat(SET_RISK.value);
+        setup.riskPct = Number.isFinite(v) && v >= 0 ? v : NaN;
+        updateSetup();
+      });
+      SET_SIDE.forEach((b) => b.addEventListener('click', () => {
+        const side = b.dataset.fxSide === 'short' ? 'short' : 'long';
+        if (setup.side === side) return;
+        setup.side = side;
+        SET_SIDE.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxSide === setup.side)));
+        updateSetup();
+        track('forex');
+      }));
+      if (SET_LAST) SET_LAST.addEventListener('click', () => {
+        const it = current();
+        const p = it ? Number(it.price) : NaN;
+        if (!(p > 0)) return;
+        setup.entry = p;
+        syncSetupInputs();
+        updateSetup();
+        track('forex');
+      });
+      if (SET_CLEAR) SET_CLEAR.addEventListener('click', () => {
+        resetSetup();
+        updateSetup();
+        track('forex');
+      });
+    };
+
     const commitMark = (d) => {
       pushUndo();
       const list = listAll().slice();
@@ -806,6 +1085,7 @@
       live = null;
       creating = false;
       grab = null;
+      setupGrab = null;
       if (t !== 'cursor') { selectedId = null; hover = null; }
       TOOL_BTNS.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fxTool === tool)));
       try { canvas.style.touchAction = tool === 'cursor' ? '' : 'none'; } catch (e) { /* ignore */ }
@@ -840,6 +1120,7 @@
       live = null;
       creating = false;
       grab = null;
+      setupGrab = null;
       syncButtons();
     };
 
@@ -1008,6 +1289,7 @@
       if (!symbol) return;
       sel = symbol;
       hover = null;
+      resetSetup();
       renderList();
       setHead(pre || (detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel)));
       detail = null;
@@ -1138,6 +1420,24 @@
       }
       e.preventDefault();
       capture(e);
+      if (tool === 'setup') {
+        const sp = setupLineAt(x, y);
+        if (sp) { setupGrab = { field: sp }; draw(); return; }
+        /* a tap on the chart places the next missing level: entry, then stop, then target 1 */
+        let field = null;
+        const order = ['entry', 'stop', 'tp1'];
+        for (let i = 0; i < order.length; i += 1) {
+          if (!(Number(setup[order[i]]) > 0)) { field = order[i]; break; }
+        }
+        if (field) {
+          setup[field] = clamp(snapAt(x, y).p, geo.lo, geo.hi);
+          syncSetupInputs();
+          renderSetup();
+          setupGrab = { field: field };
+          draw();
+        }
+        return;
+      }
       if (tool === 'level') {
         creating = true;
         live = { kind: 'level', color: color, r: range, pts: [snapAt(x, y)] };
@@ -1170,6 +1470,14 @@
       if (!geo.ok) return;
       const at = localPt(e);
       const x = at.x, y = at.y;
+      if (setupGrab) {
+        if (!geo.ok) return;
+        setup[setupGrab.field] = clamp(snapAt(x, y).p, geo.lo, geo.hi);
+        syncSetupInputs();
+        renderSetup();
+        drawSoon();
+        return;
+      }
       if (grab) {
         const d = listAll().find((v) => v.id === grab.id);
         if (!d) { grab = null; return; }
@@ -1222,6 +1530,11 @@
     });
 
     canvas.addEventListener('pointerup', (e) => {
+      if (setupGrab) {
+        setupGrab = null;
+        draw();
+        return;
+      }
       if (grab) {
         if (grab.moved) saveMark();
         grab = null;
@@ -1254,11 +1567,12 @@
     });
 
     canvas.addEventListener('pointercancel', () => {
-      if (grab) { if (grab.moved) saveMark(); grab = null; syncButtons(); draw(); }
+      if (setupGrab) { setupGrab = null; draw(); }
+      else if (grab) { if (grab.moved) saveMark(); grab = null; syncButtons(); draw(); }
       else if (creating || live) { creating = false; live = null; draw(); }
     });
     canvas.addEventListener('pointerleave', () => {
-      if (!grab && !creating && !pending && hover != null) { hover = null; drawSoon(); }
+      if (!grab && !setupGrab && !creating && !pending && hover != null) { hover = null; drawSoon(); }
     });
 
     TOOL_BTNS.forEach((b) => b.addEventListener('click', () => { setTool(b.dataset.fxTool); track('forex'); }));
@@ -1314,7 +1628,7 @@
       const tgt = e.target;
       if (tgt && /^(INPUT|SELECT|TEXTAREA)$/.test(tgt.tagName || '')) return;
       if (e.key === 'Escape') {
-        if (pending || live || creating || grab) {
+        if (pending || live || creating || grab || setupGrab) {
           clearDrawState();
           draw();
           e.preventDefault();
@@ -1346,12 +1660,14 @@
 
     RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
     loadMark();
+    wireSetup();
     resize();
     setTool(tool);
     setColor(color);
     syncButtons();
     if (CLOCK) CLOCK.textContent = utcNow();
     window.setInterval(tickClock, 1000);
+    renderSetup();
     draw();
     setStatus('Loading the rates…');
     (async () => {
