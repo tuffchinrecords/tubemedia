@@ -791,7 +791,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -2918,6 +2918,263 @@
     calc();
   };
 
+  /* ---------------- creator pitch tracker ---------------- */
+  const initPitchTracker = () => {
+    const form = $('#pt-form');
+    if (!form) return;
+    const KEY = 'tm_pt_v1';
+    const brandEl = $('#pt-brand'), itemEl = $('#pt-item'), feeEl = $('#pt-fee');
+    const dateEl = $('#pt-date'), statusEl = $('#pt-status'), noteEl = $('#pt-note');
+    const countOut = $('#pt-count'), agreedOut = $('#pt-agreed'), listEl = $('#pt-list');
+    const copyBtn = $('#pt-copy'), printBtn = $('#pt-print');
+    const msgEl = $('#pt-msg'), cmsgEl = $('#pt-cmsg'), boxEl = $('#pt-box');
+    const ITEMS = {
+      'yt-dedicated': 'Dedicated YouTube video',
+      'yt-integration': 'YouTube integration (60–90 seconds)',
+      'yt-short': 'YouTube Short',
+      'tiktok-video': 'TikTok video',
+      'ig-post': 'Instagram post',
+      'ig-reel': 'Instagram Reel'
+    };
+    const STATUS = [['pitched', 'Pitched'], ['replied', 'Replied'], ['negotiating', 'Negotiating'], ['agreed', 'Agreed'], ['passed', 'Passed']];
+    const STATUS_LABEL = { pitched: 'Pitched', replied: 'Replied', negotiating: 'Negotiating', agreed: 'Agreed', passed: 'Passed' };
+    let rows = [];
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const todayStr = () => {
+      const d = new Date();
+      const m = d.getMonth() + 1;
+      const dd = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+    };
+    const dayTxt = (s) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return '';
+      const p = String(s).split('-');
+      const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      try { return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+      catch (e) { return String(s); }
+    };
+    const money = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      try { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+      catch (e) { return '$' + String(v); }
+    };
+    const clean = (e) => {
+      if (!e || typeof e !== 'object') return null;
+      const brand = String(e.brand == null ? '' : e.brand).trim().slice(0, 80);
+      if (!brand) return null;
+      const item = ITEMS[e.item] ? e.item : 'yt-dedicated';
+      const rawFee = e.fee;
+      const feeNum = rawFee == null || String(rawFee).trim() === '' ? NaN : Number(rawFee);
+      const fee = Number.isFinite(feeNum) && feeNum >= 0 ? feeNum : NaN;
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || '')) ? String(e.date) : '';
+      const status = STATUS_LABEL[e.status] ? e.status : 'pitched';
+      const note = String(e.note == null ? '' : e.note).trim().slice(0, 160);
+      const id = String(e.id || '') || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+      const at = Number(e.at) || Date.now();
+      return { id: id, brand: brand, item: item, fee: fee, date: date, status: status, note: note, at: at };
+    };
+    const load = () => {
+      rows = [];
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(KEY) || '[]');
+        if (Array.isArray(raw)) raw.forEach((e) => { const c = clean(e); if (c) rows.push(c); });
+      } catch (e) { rows = []; }
+    };
+    const save = () => {
+      try { window.localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) { /* storage off */ }
+    };
+    const sortRows = () => {
+      rows.sort((a, b) => {
+        if (a.date && b.date && a.date !== b.date) return a.date < b.date ? 1 : -1;
+        if (a.date && !b.date) return -1;
+        if (!a.date && b.date) return 1;
+        return b.at - a.at;
+      });
+    };
+    const setMsg = (t, bad) => {
+      if (!msgEl) return;
+      msgEl.textContent = t || '';
+      msgEl.classList.toggle('is-bad', !!bad);
+    };
+    const agreedSum = () => {
+      let sum = 0;
+      rows.forEach((r) => { if (r.status === 'agreed' && Number.isFinite(r.fee)) sum += r.fee; });
+      return sum;
+    };
+    const listText = () => {
+      const lines = [];
+      lines.push('Tube Media — brand pitch list');
+      lines.push(rows.length + ' pitch' + (rows.length === 1 ? '' : 'es') + ' · Agreed value ' + money(agreedSum()));
+      lines.push('');
+      if (!rows.length) {
+        lines.push('No pitches yet.');
+        return lines.join('\n');
+      }
+      rows.forEach((r) => {
+        const bits = [r.brand + ' — ' + ITEMS[r.item]];
+        bits.push(Number.isFinite(r.fee) ? money(r.fee) : 'fee —');
+        bits.push(STATUS_LABEL[r.status]);
+        if (r.date) bits.push('pitched ' + dayTxt(r.date));
+        lines.push(bits.join(' · '));
+        if (r.note) lines.push('Note: ' + r.note);
+      });
+      return lines.join('\n');
+    };
+    const render = () => {
+      sortRows();
+      setTxt(countOut, rows.length + ' pitch' + (rows.length === 1 ? '' : 'es'));
+      setTxt(agreedOut, rows.length ? 'Agreed value ' + money(agreedSum()) : 'No pitches yet');
+      if (!listEl) return;
+      listEl.textContent = '';
+      if (!rows.length) {
+        const p = document.createElement('p');
+        p.className = 'pt-empty';
+        p.textContent = 'No pitches yet — add a brand pitch above.';
+        listEl.appendChild(p);
+      }
+      rows.forEach((r) => {
+        const item = document.createElement('div');
+        item.className = 'pt-item';
+        item.dataset.id = r.id;
+        const head = document.createElement('div');
+        head.className = 'pt-head';
+        const brand = document.createElement('strong');
+        brand.className = 'pt-brand-out';
+        brand.textContent = r.brand;
+        const chip = document.createElement('span');
+        chip.className = 'pt-status-chip is-' + r.status;
+        chip.textContent = STATUS_LABEL[r.status];
+        head.appendChild(brand);
+        head.appendChild(chip);
+        item.appendChild(head);
+        const meta = document.createElement('p');
+        meta.className = 'pt-meta';
+        const mbits = [ITEMS[r.item], Number.isFinite(r.fee) ? money(r.fee) : 'fee —'];
+        if (r.date) mbits.push('pitched ' + dayTxt(r.date));
+        meta.textContent = mbits.join(' · ');
+        item.appendChild(meta);
+        if (r.note) {
+          const note = document.createElement('p');
+          note.className = 'pt-note';
+          note.textContent = r.note;
+          item.appendChild(note);
+        }
+        const mark = document.createElement('div');
+        mark.className = 'pt-mark';
+        mark.setAttribute('role', 'group');
+        mark.setAttribute('aria-label', 'Status for ' + r.brand);
+        STATUS.forEach((s) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.ptStatus = s[0];
+          b.setAttribute('aria-pressed', String(r.status === s[0]));
+          b.textContent = s[1];
+          mark.appendChild(b);
+        });
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.dataset.ptRemove = r.id;
+        rm.className = 'pt-remove';
+        rm.textContent = 'Remove';
+        mark.appendChild(rm);
+        item.appendChild(mark);
+        listEl.appendChild(item);
+      });
+    };
+    const showBox = (text) => {
+      if (boxEl) {
+        boxEl.value = text;
+        boxEl.hidden = false;
+        try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
+      }
+      if (cmsgEl) {
+        cmsgEl.textContent = 'Clipboard is blocked here — the pitch list is in the box below; select it and copy.';
+        cmsgEl.className = 'inv-msg is-bad';
+      }
+    };
+    const copyList = () => {
+      const text = listText();
+      if (boxEl) boxEl.hidden = true;
+      if (cmsgEl) { cmsgEl.textContent = ''; cmsgEl.className = 'inv-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (cmsgEl) { cmsgEl.textContent = 'Pitch list copied to the clipboard.'; cmsgEl.className = 'inv-msg'; }
+            }, () => { showBox(text); });
+          } else if (cmsgEl) {
+            cmsgEl.textContent = 'Pitch list copied to the clipboard.';
+            cmsgEl.className = 'inv-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text);
+    };
+    const addPitch = () => {
+      const brand = brandEl ? String(brandEl.value || '').trim().slice(0, 80) : '';
+      if (!brand) {
+        setMsg('Add the brand name first.', true);
+        try { if (brandEl) brandEl.focus(); } catch (e) { /* ignore */ }
+        return;
+      }
+      const e = clean({
+        brand: brand,
+        item: itemEl ? itemEl.value : 'yt-dedicated',
+        fee: feeEl ? String(feeEl.value ?? '').trim() : '',
+        date: dateEl ? dateEl.value : '',
+        status: statusEl ? statusEl.value : 'pitched',
+        note: noteEl ? noteEl.value : '',
+        id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        at: Date.now()
+      });
+      if (!e) return;
+      rows.push(e);
+      save();
+      render();
+      setMsg('Added ' + e.brand + ' to your pitch list — kept in this browser only.', false);
+      if (brandEl) brandEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (feeEl) feeEl.value = '';
+      if (statusEl) statusEl.value = 'pitched';
+      if (itemEl) itemEl.selectedIndex = 0;
+      if (brandEl) { try { brandEl.focus(); } catch (err) { /* ignore */ } }
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); addPitch(); });
+    if (listEl) {
+      listEl.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+        const sb = t.closest('button[data-pt-status]');
+        if (sb) {
+          const host = sb.closest('.pt-item');
+          const id = host && host.dataset ? host.dataset.id : '';
+          const st = sb.dataset.ptStatus;
+          if (!id || !STATUS_LABEL[st]) return;
+          rows.forEach((r) => { if (r.id === id) r.status = st; });
+          save();
+          render();
+          setMsg('', false);
+          return;
+        }
+        const rb = t.closest('button[data-pt-remove]');
+        if (rb) {
+          const id = rb.dataset.ptRemove;
+          rows = rows.filter((r) => r.id !== id);
+          save();
+          render();
+          setMsg('', false);
+        }
+      });
+    }
+    if (copyBtn) copyBtn.addEventListener('click', copyList);
+    if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    load();
+    if (dateEl && !dateEl.value) dateEl.value = todayStr();
+    render();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -2999,6 +3256,7 @@
   if (page === 'ratecard') initRateCard();
   if (page === 'mediakit') initMediaKit();
   if (page === 'pitch') initPitch();
+  if (page === 'pitchtracker') initPitchTracker();
   initCopy();
   initSiteLinks();
   initAds();

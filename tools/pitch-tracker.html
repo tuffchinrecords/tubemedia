@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Pitch Tracker — Free Brand Pitch Tracker for Creators | Tube Media</title>
+<meta name="description" content="Free creator pitch tracker. Add each brand pitch — brand, deliverable, fee, date pitched, status and a note — see them most recent first with your count and total agreed value, change a status, remove a pitch and copy the list as plain text. Kept in this browser's localStorage on your device only — no sign-up.">
+<meta name="keywords" content="creator pitch tracker, brand pitch tracker, sponsorship tracker, influencer pitch list, youtube sponsorship tracker, tiktok brand deal tracker, instagram pitch tracker">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creator Pitch Tracker — free brand pitch tracker">
+<meta name="twitter:description" content="Track every brand pitch — pitched, replied, negotiating, agreed or passed — with the total agreed value, and copy the list. Kept in your browser only.">
+<link rel="canonical" href="https://youtubemedia.com/tools/pitch-tracker.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<meta property="og:title" content="Creator Pitch Tracker — Tube Media">
+<meta property="og:description" content="Add each brand pitch, see them most recent first with your count and total agreed value, change a status, remove a pitch and copy the list — free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/tools/pitch-tracker.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.min.css?v=3d0ffd4753">
+</head>
+<body data-page="pitchtracker">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="earnings-calculator.html">Earnings</a>
+      <a href="sponsorship-calculator.html">Brand deals</a>
+      <a href="engagement-calculator.html">Engagement</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Brand pitch tracker ✦ Pitched ✦ Replied ✦ Negotiating ✦ Agreed ✦ Passed ✦ Agreed value ✦ Saved in this browser only ✦</span>
+      <span>Brand pitch tracker ✦ Pitched ✦ Replied ✦ Negotiating ✦ Agreed ✦ Passed ✦ Agreed value ✦ Saved in this browser only ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <span>Creator pitch tracker</span>
+      </nav>
+      <span class="kicker">Creator · Pitches · Free</span>
+      <h1>Brand <span class="hl-lime">pitch tracker</span></h1>
+      <p class="lead">Add each brand pitch — the brand, the deliverable, your fee, the date and where it stands — see them most recent first with your count and the total agreed value, change a status, remove a pitch and copy the list as plain text.</p>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <form class="card calc-form pt-form" id="pt-form" novalidate>
+        <h2 class="form-title">Add a pitch</h2>
+        <div class="pt-grid">
+          <div class="field">
+            <label for="pt-brand">Brand name</label>
+            <input id="pt-brand" name="brand" type="text" maxlength="80" placeholder="Acme Brand" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="pt-item">Deliverable</label>
+            <select id="pt-item" name="deliverable">
+              <option value="yt-dedicated" selected>Dedicated YouTube video</option>
+              <option value="yt-integration">YouTube integration (60–90 seconds)</option>
+              <option value="yt-short">YouTube Short</option>
+              <option value="tiktok-video">TikTok video</option>
+              <option value="ig-post">Instagram post</option>
+              <option value="ig-reel">Instagram Reel</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pt-fee">Fee</label>
+            <input id="pt-fee" name="fee" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1500">
+          </div>
+          <div class="field">
+            <label for="pt-date">Date pitched</label>
+            <input id="pt-date" name="date" type="date">
+          </div>
+          <div class="field">
+            <label for="pt-status">Status</label>
+            <select id="pt-status" name="status">
+              <option value="pitched" selected>Pitched</option>
+              <option value="replied">Replied</option>
+              <option value="negotiating">Negotiating</option>
+              <option value="agreed">Agreed</option>
+              <option value="passed">Passed</option>
+            </select>
+          </div>
+          <div class="field pt-wide">
+            <label for="pt-note">Note (optional)</label>
+            <input id="pt-note" name="note" type="text" maxlength="160" placeholder="Who you emailed, what they said…" autocomplete="off">
+          </div>
+        </div>
+        <button class="btn" type="submit" id="pt-add">Add pitch</button>
+        <p class="pt-msg" id="pt-msg" role="status" aria-live="polite"></p>
+        <p class="form-note">Kept in this browser's localStorage on this device only — nothing is uploaded and there is no account.</p>
+      </form>
+
+      <div class="results-panel">
+        <div class="card inv-out pt-out" id="pt-out">
+          <span class="result-label">Your pitches</span>
+          <strong class="pt-big" id="pt-count">0 pitches</strong>
+          <span class="result-sub" id="pt-agreed">No pitches yet</span>
+          <div class="pt-list" id="pt-list" role="list" aria-label="Brand pitches, most recent first"></div>
+          <div class="inv-tools">
+            <button class="btn" type="button" id="pt-copy">Copy pitch list</button>
+            <button class="btn btn--ghost" type="button" id="pt-print">Print pitch list</button>
+          </div>
+          <p class="inv-msg" id="pt-cmsg" role="status" aria-live="polite"></p>
+          <textarea class="inv-box" id="pt-box" readonly rows="16" aria-label="Pitch list text" hidden></textarea>
+        </div>
+        <p class="result-note">Your own pitch list — kept in this browser's localStorage on this device only. Clearing your browser data removes it.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>How to keep track of brand pitches</h2>
+        <p>Most brand deals start with one email and a wait. A pitch tracker keeps that list in one place: the brand, the deliverable you offered, your fee, the date you pitched, where it stands and an optional note — kept in this browser's localStorage on this device only, so nothing is uploaded and there is no account.</p>
+        <p>Move a pitch along as the brand replies: <strong>Pitched</strong>, <strong>Replied</strong>, <strong>Negotiating</strong>, <strong>Agreed</strong> or <strong>Passed</strong>. The card at the top counts your pitches and adds up the total agreed value from the fees of the pitches marked Agreed, so you can see what is actually booked rather than what is hoped for.</p>
+        <p>Write the pitch with the pitch email generator, keep your prices on the rate card, and put your audience numbers and rates on one page with the media kit. Once a brand says yes, the brand deal invoice generator turns the agreed fee into an invoice.</p>
+        <ul>
+          <li><strong>One row per brand</strong> — the brand, the deliverable, the fee, the date and its status.</li>
+          <li><strong>Most recent first</strong> — new pitches sit at the top so follow-ups are easy to spot.</li>
+          <li><strong>Agreed means agreed</strong> — only pitches you mark Agreed count towards the agreed value.</li>
+          <li><strong>Copy or print</strong> — copy the pitch list as plain text or print it to keep it beside you.</li>
+        </ul>
+
+        <h2>Use it with the creator tools</h2>
+        <ul class="link-grid">
+          <li><a href="pitch-email.html">Creator pitch email generator</a></li>
+          <li><a href="media-kit.html">Creator media kit generator</a></li>
+          <li><a href="rate-card.html">Creator rate card generator</a></li>
+          <li><a href="sponsorship-calculator.html">Brand deal calculator</a></li>
+          <li><a href="brand-deal-invoice.html">Brand deal invoice generator</a></li>
+        </ul>
+
+        <h2>Pitch tracker questions</h2>
+        <div class="faq">
+          <details>
+            <summary>What should I track for each brand pitch?</summary>
+            <p>The brand name, the deliverable you offered, your fee, the date you pitched and its status — Pitched, Replied, Negotiating, Agreed or Passed — plus an optional note on who you emailed or what they said.</p>
+          </details>
+          <details>
+            <summary>Where are my pitches saved?</summary>
+            <p>In this browser's localStorage on this device only. Nothing is uploaded, there is no account and nothing leaves the device; clearing your browser data removes the list.</p>
+          </details>
+          <details>
+            <summary>What does the total agreed value count?</summary>
+            <p>The fees of the pitches you have marked Agreed. Pitches marked Pitched, Replied, Negotiating or Passed are not counted in it.</p>
+          </details>
+          <details>
+            <summary>Can I change a status or remove a pitch?</summary>
+            <p>Yes — tap a status button on any pitch to change where it stands, or Remove to take it off the list. Both changes save straight away in this browser only.</p>
+          </details>
+          <details>
+            <summary>Can I copy or print the pitch list?</summary>
+            <p>Yes — copy the pitch list as plain text, or print it. Printing hides the rest of the page and leaves just your pitch list card.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="earnings-calculator.html">Earnings calculator</a>
+      <a href="sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="engagement-calculator.html">Engagement rate</a>
+      <a href="forex-risk-calculator.html">Forex risk calculator</a>
+      <a href="tax-set-aside-calculator.html">Tax set-aside calculator</a>
+      <a href="brand-deal-invoice.html">Brand deal invoice generator</a>
+      <a href="rate-card.html">Creator rate card generator</a>
+      <a href="media-kit.html">Creator media kit generator</a>
+      <a href="pitch-email.html">Creator pitch email generator</a>
+      <a href="pitch-tracker.html">Creator pitch tracker</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Estimates only, not financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, Instagram or any brand named. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should I track for each brand pitch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The brand name, the deliverable you offered, your fee, the date you pitched and its status — Pitched, Replied, Negotiating, Agreed or Passed — plus an optional note on who you emailed or what they said." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are my pitches saved?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In this browser's localStorage on this device only. Nothing is uploaded, there is no account and nothing leaves the device; clearing your browser data removes the list." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the total agreed value count?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The fees of the pitches you have marked Agreed. Pitches marked Pitched, Replied, Negotiating or Passed are not counted in it." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change a status or remove a pitch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — tap a status button on any pitch to change where it stands, or Remove to take it off the list. Both changes save straight away in this browser only." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy or print the pitch list?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — copy the pitch list as plain text, or print it. Printing hides the rest of the page and leaves just your pitch list card." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Creator pitch tracker", "item": "https://youtubemedia.com/tools/pitch-tracker.html" }
+  ]
+}
+</script>
+<script src="../js/app.min.js?v=abf207f1f6" defer></script>
+</body>
+</html>
