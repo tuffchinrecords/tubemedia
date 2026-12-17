@@ -791,7 +791,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker'], ['tools/contract-checklist.html', 'Brand deal checklist']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -3290,6 +3290,135 @@
     render();
   };
 
+  /* ---------------- creator brand deal checklist ---------------- */
+  const initChecklist = () => {
+    const listEl = $('#ck-list');
+    if (!listEl) return;
+    const KEY = 'tm_ck_v1';
+    const ITEMS = [
+      ['deliverable', 'Deliverable and due date', 'The format — a dedicated YouTube video, an integration, a Short, a TikTok video, an Instagram post or a Reel — and the date the finished video is due.'],
+      ['fee', 'Fee and payment terms', 'The fee, the currency you invoice in, and when you are paid — a deposit before you film, or payment within an agreed number of days.'],
+      ['approval', 'Approval of the final cut', 'How many rounds of changes the brand gets, and how many days they have to review the final cut before it goes live.'],
+      ['usage', 'Usage rights', 'Where the brand may use the video — organic only, or paid ads and whitelisting too — for how long and in which countries.'],
+      ['exclusivity', 'Exclusivity', 'Whether you agree not to work with a competitor in the same category, and for how long that lasts.'],
+      ['takedown', 'Takedown or removal clause', 'What happens if the brand asks for the video to come down or to be changed after it is live — who does the work and who pays for it.']
+    ];
+    const countOut = $('#ck-count'), subOut = $('#ck-sub');
+    const copyBtn = $('#ck-copy'), resetBtn = $('#ck-reset');
+    const msgEl = $('#ck-msg'), boxEl = $('#ck-box');
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    let done = {};
+    const load = () => {
+      done = {};
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(KEY) || '[]');
+        if (Array.isArray(raw)) raw.forEach((k) => { if (ITEMS.some((it) => it[0] === k)) done[k] = true; });
+      } catch (e) { done = {}; }
+    };
+    const save = () => {
+      try {
+        const keys = ITEMS.filter((it) => done[it[0]]).map((it) => it[0]);
+        if (keys.length) window.localStorage.setItem(KEY, JSON.stringify(keys));
+        else window.localStorage.removeItem(KEY);
+      } catch (e) { /* storage off */ }
+    };
+    const count = () => ITEMS.filter((it) => done[it[0]]).length;
+    const listText = () => {
+      const lines = [];
+      lines.push('Tube Media — brand deal checklist');
+      lines.push(count() + ' of ' + ITEMS.length + ' agreed in writing');
+      lines.push('');
+      ITEMS.forEach((it) => {
+        lines.push((done[it[0]] ? '[x] ' : '[ ] ') + it[1] + ' — ' + it[2]);
+      });
+      lines.push('');
+      lines.push('For planning only — not legal advice.');
+      return lines.join('\n');
+    };
+    const setMsg = (t, bad) => {
+      if (!msgEl) return;
+      msgEl.textContent = t || '';
+      msgEl.classList.toggle('is-bad', !!bad);
+    };
+    const render = () => {
+      const n = count();
+      setTxt(countOut, n + ' of ' + ITEMS.length + ' agreed');
+      setTxt(subOut, n === ITEMS.length
+        ? 'Every point is agreed in writing — ready to film.'
+        : 'Tick each point once it is agreed in writing');
+      listEl.textContent = '';
+      ITEMS.forEach((it) => {
+        const on = !!done[it[0]];
+        const row = document.createElement('div');
+        row.className = 'ck-item' + (on ? ' is-done' : '');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ck-tick';
+        btn.dataset.ckItem = it[0];
+        btn.setAttribute('aria-pressed', String(on));
+        btn.setAttribute('aria-label', (on ? 'Untick ' : 'Tick ') + it[1]);
+        btn.textContent = '✓';
+        const txt = document.createElement('div');
+        txt.className = 'ck-txt';
+        const h = document.createElement('strong');
+        h.textContent = it[1];
+        const p = document.createElement('p');
+        p.textContent = it[2];
+        txt.appendChild(h);
+        txt.appendChild(p);
+        row.appendChild(btn);
+        row.appendChild(txt);
+        listEl.appendChild(row);
+      });
+    };
+    const showBox = (text) => {
+      if (boxEl) {
+        boxEl.value = text;
+        boxEl.hidden = false;
+        try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
+      }
+      setMsg('Clipboard is blocked here — the checklist text is in the box below; select it and copy.', true);
+    };
+    const copyList = () => {
+      const text = listText();
+      if (boxEl) boxEl.hidden = true;
+      setMsg('', false);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => { setMsg('Checklist copied to the clipboard.', false); }, () => { showBox(text); });
+          } else {
+            setMsg('Checklist copied to the clipboard.', false);
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text);
+    };
+    listEl.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('button[data-ck-item]') : null;
+      if (!b || !b.dataset.ckItem) return;
+      const k = b.dataset.ckItem;
+      if (!ITEMS.some((it) => it[0] === k)) return;
+      if (done[k]) delete done[k]; else done[k] = true;
+      save();
+      render();
+      setMsg('', false);
+      if (boxEl && !boxEl.hidden) boxEl.hidden = true;
+    });
+    if (copyBtn) copyBtn.addEventListener('click', copyList);
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      done = {};
+      save();
+      render();
+      if (boxEl) boxEl.hidden = true;
+      setMsg('Checklist reset — no points are ticked.', false);
+    });
+    load();
+    render();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -3372,6 +3501,7 @@
   if (page === 'mediakit') initMediaKit();
   if (page === 'pitch') initPitch();
   if (page === 'pitchtracker') initPitchTracker();
+  if (page === 'checklist') initChecklist();
   initCopy();
   initSiteLinks();
   initAds();
