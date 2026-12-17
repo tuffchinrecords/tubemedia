@@ -466,6 +466,8 @@ body.fx-locked .section{content-visibility:visible}
 @media (min-height:420px){.fx-card.is-full{height:100dvh}}
 .fx-card.is-full .sky-row{margin:0;flex:none;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
 .fx-card.is-full .sky-row::-webkit-scrollbar{display:none}
+.fx-card.is-full .sky-btn{padding:.34rem .5rem;font-size:.62rem}
+.fx-card.is-full .fx-pick{max-width:5.4rem;padding:.3rem .35rem;font-size:.68rem}
 .fx-card.is-full .fx-tools{display:none}
 .fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;border:0;border-radius:0}
 .fx-card.is-full .mk-head{left:56px;top:.55rem;max-width:calc(100% - 150px)}
