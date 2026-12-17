@@ -421,6 +421,37 @@
       { code: 'XAU', pair: 'XAU/USD', quote: 'XAUUSD=X', inv: false }
     ];
 
+    /* pinned pairs: this browser's localStorage only, at the top of the Pairs list */
+    const PIN_KEY = 'tm_fx_pins_v1';
+    let PIN = [];
+    const loadPins = () => {
+      PIN = [];
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(PIN_KEY) || '[]');
+        if (Array.isArray(raw)) {
+          raw.forEach((s) => {
+            if (typeof s === 'string' && s && PIN.indexOf(s) < 0) PIN.push(s);
+          });
+        }
+      } catch (e) { PIN = []; }
+    };
+    const savePins = () => {
+      try { window.localStorage.setItem(PIN_KEY, JSON.stringify(PIN)); } catch (e) { /* storage off */ }
+    };
+    const isPinned = (symbol) => PIN.indexOf(symbol) > -1;
+    const togglePin = (symbol) => {
+      if (!symbol) return;
+      if (isPinned(symbol)) PIN = PIN.filter((s) => s !== symbol);
+      else PIN = PIN.concat([symbol]);
+      savePins();
+      renderList();
+      renderTape();
+      if (LIST) {
+        const again = LIST.querySelector('button[data-fx-pin="' + symbol + '"]');
+        if (again) { try { again.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+      }
+    };
+
     try {
       const q = new URLSearchParams(location.search);
       const s = codeOf(q.get('symbol'));
@@ -543,13 +574,16 @@
     const renderList = () => {
       if (!LIST) return;
       LIST.textContent = '';
-      items.forEach((it) => {
+      const rowFor = (it) => {
         const dg = it.digits == null ? 4 : it.digits;
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'mk-row' + (it.symbol === sel ? ' mk-row--on' : '');
-        row.setAttribute('aria-pressed', String(it.symbol === sel));
-        row.dataset.sym = it.symbol;
+        const row = document.createElement('div');
+        row.className = 'fx-row' + (it.symbol === sel ? ' fx-row--on' : '');
+
+        const main = document.createElement('button');
+        main.type = 'button';
+        main.className = 'fx-row-main';
+        main.setAttribute('aria-pressed', String(it.symbol === sel));
+        main.dataset.sym = it.symbol;
 
         const sym = document.createElement('span');
         sym.className = 'mk-sym';
@@ -571,11 +605,42 @@
         px.appendChild(p1);
         px.appendChild(c1);
 
-        row.appendChild(sym);
-        row.appendChild(nm);
-        row.appendChild(px);
-        LIST.appendChild(row);
-      });
+        main.appendChild(sym);
+        main.appendChild(nm);
+        main.appendChild(px);
+
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'fx-pin';
+        pin.dataset.fxPin = it.symbol;
+        const on = isPinned(it.symbol);
+        pin.setAttribute('aria-pressed', String(on));
+        pin.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + it.name);
+        pin.title = on ? 'Unpin ' + it.name : 'Pin ' + it.name;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        ['M9 4h6l-1 5 3 2v2H7v-2l3-2-1-5z', 'M12 13v7'].forEach((d) => {
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', d);
+          svg.appendChild(path);
+        });
+        pin.appendChild(svg);
+
+        row.appendChild(main);
+        row.appendChild(pin);
+        return row;
+      };
+      const pinned = items.filter((it) => isPinned(it.symbol));
+      const rest = items.filter((it) => !isPinned(it.symbol));
+      if (pinned.length) {
+        const title = document.createElement('p');
+        title.className = 'fx-pin-title';
+        title.textContent = 'Favourites';
+        LIST.appendChild(title);
+        pinned.forEach((it) => LIST.appendChild(rowFor(it)));
+      }
+      rest.forEach((it) => LIST.appendChild(rowFor(it)));
       fillPick();
       fillCmpPick();
       renderSetup();
@@ -585,7 +650,10 @@
     const renderTape = () => {
       if (!TAPE) return;
       TAPE.textContent = '';
-      items.concat(items).forEach((it) => {
+      const first = items.filter((it) => isPinned(it.symbol));
+      const after = items.filter((it) => !isPinned(it.symbol));
+      const order = first.concat(after);
+      order.concat(order).forEach((it) => {
         const dg = it.digits == null ? 4 : it.digits;
         const s = document.createElement('span');
         s.className = 'mk-tape-item';
@@ -3747,6 +3815,8 @@
 
     if (LIST) {
       LIST.addEventListener('click', (e) => {
+        const pin = e.target && e.target.closest ? e.target.closest('button[data-fx-pin]') : null;
+        if (pin && pin.dataset.fxPin) { togglePin(pin.dataset.fxPin); track('forex'); return; }
         const row = e.target && e.target.closest ? e.target.closest('button[data-sym]') : null;
         if (row && row.dataset.sym && row.dataset.sym !== sel) pick(row.dataset.sym);
         else if (row && row.dataset.sym) track('forex');
@@ -3900,6 +3970,7 @@
 
     RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
     loadMark();
+    loadPins();
     wireSetup();
     syncInd();
     buildSessions();
