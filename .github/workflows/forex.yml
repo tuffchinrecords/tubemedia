@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch pair rates and their 1-day candles
+      - name: Fetch pair rates and their candles
         run: node scripts/fetch-forex.mjs
 
       - name: Commit forex/snapshot.json if it changed
