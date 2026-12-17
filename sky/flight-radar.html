@@ -117,9 +117,9 @@
     <div class="wrap">
       <div class="article">
         <h2>Where the flight data comes from</h2>
-        <p>The positions come from public ADS-B networks — <strong>adsb.lol</strong> first, with the <strong>OpenSky Network</strong> as a fallback. ADS-B is the radio signal aircraft broadcast with their position, altitude, speed, heading and vertical rate; volunteers with receivers feed it to the network. That is why coverage is great near airports and cities, and thin over the ocean and remote land. Positions can lag a few seconds; a fix older than 90 seconds is dropped rather than drawn as if it were current.</p>
+        <p>The positions come from public ADS-B networks — <strong>adsb.lol</strong> first, then <strong>airplanes.live</strong> and <strong>adsb.fi</strong>, with the <strong>OpenSky Network</strong> as the last fallback. ADS-B is the radio signal aircraft broadcast with their position, altitude, speed, heading and vertical rate; volunteers with receivers feed it to the network. That is why coverage is great near airports and cities, and thin over the ocean and remote land. Positions can lag a few seconds; a fix older than 90 seconds is dropped rather than drawn as if it were current.</p>
         <p>The flight's <strong>path</strong> has three parts: the <strong>trail</strong> of positions it flew between feeds, a <strong>heading line</strong> of two minutes at its ground speed, and — for the selected flight — a predicted <strong>path ahead</strong> of 8 minutes along the great circle of its heading. Its <strong>route</strong> (airline, origin and destination airports) comes from the public callsign database <strong>adsbdb.com</strong>, and the route is drawn as a dashed great circle between the two airports.</p>
-        <p>The feed is fetched through <code>/api/flights</code> on this site — a Cloudflare Pages function in production and the same route on the site's small Node server — so your browser never has to fight cross-origin limits, and nothing is stored. The list refreshes about every 6 seconds while the page is in view and stops when the tab is hidden. There are <strong>no sample or demo aircraft</strong>: if the feed cannot be reached, the radar says so and shows nothing fake.</p>
+        <p>The feed is fetched through <code>/api/flights</code> on this site — a Cloudflare Pages function in production and the same route on the site's small Node server — so your browser never has to fight cross-origin limits, and nothing is stored. The list refreshes about every 6 seconds while the page is in view and stops when the tab is hidden. There are <strong>no sample or demo aircraft</strong>: if every feed fails the radar says so, keeps trying every few seconds, and shows the last real fixes for up to five minutes as a clearly marked saved snapshot — never invented planes.</p>
         <h2>How to read the radar</h2>
         <ul>
           <li><strong>Icons</strong> are rotated to the aircraft's heading (up is north). <strong>Colour</strong> is altitude: cyan below 10,000 ft, lime to 25,000 ft, yellow to 35,000 ft, pink above.</li>
@@ -139,7 +139,7 @@
         <div class="faq">
           <details>
             <summary>Is the flight radar live?</summary>
-            <p>Yes — it refreshes about every 6 seconds from public ADS-B feeds (adsb.lol, with OpenSky as fallback) and moves each aircraft along its heading between fixes by dead reckoning. Positions can still lag by a few seconds, and coverage depends on volunteer receivers nearby.</p>
+            <p>Yes — it refreshes about every 6 seconds from public ADS-B feeds (adsb.lol first, then airplanes.live and adsb.fi, with OpenSky as the last fallback), moves each aircraft along its heading between fixes by dead reckoning, and eases it smoothly toward every new fix. Positions can still lag by a few seconds, and coverage depends on volunteer receivers nearby.</p>
           </details>
           <details>
             <summary>Why do I see no aircraft near my city?</summary>
@@ -147,7 +147,7 @@
           </details>
           <details>
             <summary>What if the feed cannot be reached?</summary>
-            <p>The radar shows a clear message and <strong>no fake aircraft</strong> — there is no demo mode. On the preview, tap Run so the site runs with its small server (the Dockerfile) and <code>/api/flights</code> answers; on youtubemedia.com the Cloudflare Pages function answers the same route. If the public feeds are rate-limited, try again in a minute.</p>
+            <p>The radar says so plainly, keeps trying every 10 seconds while the page is open, and — if it already had real fixes for this circle — shows those last fixes for up to five minutes, marked as a saved snapshot with the time they are from. There are <strong>no fake aircraft</strong> and no demo mode. If it stays empty after a minute, the public feeds are rate-limited; try again shortly or zoom out.</p>
           </details>
           <details>
             <summary>What does “Use my location” send?</summary>
@@ -192,7 +192,7 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© <span data-year>2026</span> Tube Media. Flight positions come from public ADS-B feeds: adsb.lol and the OpenSky Network. Map tiles © Esri, HERE, Garmin, © OpenStreetMap contributors. Not for navigation or safety use. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+    <p>© <span data-year>2026</span> Tube Media. Flight positions come from public ADS-B feeds: adsb.lol, airplanes.live, adsb.fi and the OpenSky Network. Map tiles © Esri, HERE, Garmin, © OpenStreetMap contributors. Not for navigation or safety use. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
   </div>
 </footer>
 
@@ -204,7 +204,7 @@
     {
       "@type": "Question",
       "name": "Is the flight radar live?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It refreshes about every 6 seconds from public ADS-B feeds (adsb.lol, with OpenSky as fallback) and moves each aircraft along its heading between fixes by dead reckoning. Positions can lag a few seconds and coverage depends on volunteer receivers nearby." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It refreshes about every 6 seconds from public ADS-B feeds (adsb.lol first, then airplanes.live and adsb.fi, with OpenSky as the last fallback), moves each aircraft along its heading between fixes by dead reckoning, and eases it smoothly toward each new fix. Positions can lag a few seconds and coverage depends on volunteer receivers nearby." }
     },
     {
       "@type": "Question",
@@ -214,7 +214,7 @@
     {
       "@type": "Question",
       "name": "What if the feed cannot be reached?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The radar says so and shows no fake aircraft: there is no demo mode. On the preview, tap Run so the site runs with its small server and /api/flights answers; on youtubemedia.com the Cloudflare Pages function answers the same route." }
+      "acceptedAnswer": { "@type": "Answer", "text": "The radar says so plainly, keeps trying every 10 seconds, and shows the last real fixes for up to five minutes as a marked saved snapshot when it has any. There are no fake aircraft and no demo mode; the page fetches public ADS-B feeds through this site's /api/flights route." }
     },
     {
       "@type": "Question",

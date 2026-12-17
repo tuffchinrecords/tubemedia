@@ -59,7 +59,7 @@
       lat: 17.98, lon: -76.80, z: 5.4, zoom: 5.4,
       placeName: 'Kingston, Jamaica', placeLat: 17.98, placeLon: -76.80,
       aircraft: [], source: '', updated: 0, sel: '', hover: '',
-      countdown: 0, busy: false, error: '', route: null
+      countdown: 0, busy: false, error: '', route: null, stale: false
     };
     const trails = {};
     const views = new Map();
@@ -283,7 +283,13 @@
       }
       const d = new Date(state.updated);
       const p2 = (x) => String(x).padStart(2, '0');
-      STATUS.textContent = 'Live · ' + (state.source === 'opensky' ? 'OpenSky Network' : 'adsb.lol') + ' · updated ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + ' · within ' + Math.round(Math.min(250, radiusOf())) + ' nm · routes from adsbdb.com';
+      const stamp = p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+      const names = { 'adsb.lol': 'adsb.lol', 'airplanes.live': 'airplanes.live', 'adsb.fi': 'adsb.fi', opensky: 'OpenSky Network' };
+      const src = names[state.source] || 'adsb.lol';
+      const tail = ' · within ' + Math.round(Math.min(250, radiusOf())) + ' nm · routes from adsbdb.com';
+      STATUS.textContent = state.stale
+        ? 'Saved snapshot from ' + stamp + ' — the live feeds are not answering right now' + tail
+        : 'Live · ' + src + ' · updated ' + stamp + tail;
     };
 
     const showDetail = () => {
@@ -353,8 +359,9 @@
         const type = res.headers.get('content-type') || '';
         if (type.indexOf('json') > -1) {
           const data = await res.json();
-          if (res.ok && data && Array.isArray(data.aircraft)) {
+          if ((res.ok || (data && data.stale)) && data && Array.isArray(data.aircraft)) {
             const now = Date.now();
+            const fixTime = Number(data.updated) || now;
             const seen = new Set();
             data.aircraft.forEach((a) => {
               seen.add(a.id);
@@ -364,13 +371,15 @@
                 tr.push({ lat: Number(prev.lat), lon: Number(prev.lon) });
                 if (tr.length > 14) tr.shift();
               }
-              a.t = now;
+              /* for a stale snapshot the fix time is older, so the age shows it */
+              a.t = fixTime;
             });
             Object.keys(trails).forEach((id) => { if (!seen.has(id)) delete trails[id]; });
             views.forEach((v, id) => { if (!seen.has(id)) views.delete(id); });
             state.aircraft = data.aircraft;
             state.source = data.source || 'feed';
-            state.updated = data.updated || now;
+            state.updated = fixTime;
+            state.stale = !!data.stale;
             state.error = '';
             ok = true;
           } else if (data && data.error) {
@@ -381,14 +390,25 @@
         message = '';
       }
       if (!ok) {
-        state.aircraft = [];
-        state.updated = 0;
-        Object.keys(trails).forEach((id) => { delete trails[id]; });
-        views.clear();
-        state.error = message || 'The live flight feed is not answering right now. Tap Run so the preview runs the site with its server, or try again in a minute.';
+        const now = Date.now();
+        if (state.aircraft.length && state.updated && now - state.updated < 300000) {
+          /* keep the last fixes on the map for a few minutes, and say plainly they are not live */
+          const d = new Date(state.updated);
+          const p2 = (x) => String(x).padStart(2, '0');
+          const stamp = p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+          state.stale = true;
+          state.error = 'The live flight feeds are not answering right now — showing the last fixes from ' + stamp + ' and trying again shortly.';
+        } else {
+          state.aircraft = [];
+          state.updated = 0;
+          state.stale = false;
+          Object.keys(trails).forEach((id) => { delete trails[id]; });
+          views.clear();
+          state.error = message || 'The live flight feeds are not answering right now — trying again shortly.';
+        }
       }
       state.busy = false;
-      state.countdown = 6;
+      state.countdown = state.error ? 10 : 6;
       setStatus();
       showDetail();
       dirty = true;
@@ -1138,16 +1158,13 @@
     const tick = () => {
       if (!running || state.busy) return;
       if (!NEXT) return;
-      if (state.error) {
-        NEXT.textContent = '';
-        return;
-      }
+      /* keep counting even after an error, so the radar always tries again */
       state.countdown -= 1;
       if (state.countdown <= 0) {
         NEXT.textContent = 'Refreshing…';
         load();
       } else {
-        NEXT.textContent = 'Refresh in ' + state.countdown + 's';
+        NEXT.textContent = (state.error ? 'Trying again in ' : 'Refresh in ') + state.countdown + 's';
       }
     };
 

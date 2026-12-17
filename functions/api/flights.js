@@ -1,13 +1,21 @@
 /* Cloudflare Pages Function: /api/flights
-   Public, read-only proxy for live flight data: adsb.lol first, OpenSky Network as fallback.
-   Keeps the visitor's browser on the same origin (no CORS problems) and returns a small, clean list. */
+   Public, read-only proxy for live flight data: adsb.lol first, then
+   airplanes.live and adsb.fi, with OpenSky Network as the last fallback.
+   Keeps the visitor's browser on the same origin (no CORS problems), reuses a
+   fresh answer for a few seconds and, when every feed fails, returns the last
+   good answer for that circle marked stale. */
 const CACHE_SECONDS = 8;
+const FRESH_MS = 8000;
+const STALE_MS = 300000;
 
-const json = (body, status) => new Response(JSON.stringify(body), {
+const cache = new Map();
+const lastGood = new Map();
+
+const json = (body, status, maxAge) => new Response(JSON.stringify(body), {
   status: status || 200,
   headers: {
     'content-type': 'application/json; charset=utf-8',
-    'cache-control': 'public, max-age=' + CACHE_SECONDS
+    'cache-control': 'public, max-age=' + (maxAge == null ? CACHE_SECONDS : maxAge)
   }
 });
 
@@ -30,7 +38,7 @@ const get = async (url, ms) => {
 };
 
 const fromAdsbLol = (data) => {
-  const list = Array.isArray(data && data.ac) ? data.ac : [];
+  const list = Array.isArray(data && data.ac) ? data.ac : Array.isArray(data && data.aircraft) ? data.aircraft : [];
   return list.map((a) => ({
     id: String(a.hex || ''),
     callsign: String(a.flight || '').trim(),
@@ -76,26 +84,42 @@ export async function onRequestGet(context) {
   }
   const dist = Math.max(15, Math.min(250, num(url.searchParams.get('dist'), 150)));
   const fix = (n) => Math.round(n * 100) / 100;
+  const key = fix(lat) + ',' + fix(lon) + ',' + Math.round(dist);
+  const now = Date.now();
+  const hit = cache.get(key);
+  if (hit && now - hit.at < FRESH_MS) return json(hit.body);
   const tried = [];
 
-  /* 1. adsb.lol — free, no key, global coverage from volunteer receivers */
-  try {
-    const r = await get('https://api.adsb.lol/v2/lat/' + fix(lat) + '/lon/' + fix(lon) + '/dist/' + Math.round(dist), 7000);
-    if (r.ok) {
-      const data = await r.json();
-      const aircraft = fromAdsbLol(data);
-      if (aircraft.length || (data && typeof data.total === 'number')) {
-        return json({ source: 'adsb.lol', sourceUrl: 'https://adsb.lol', updated: Date.now(), count: aircraft.length, aircraft });
+  /* 1-3. the public ADS-B networks: adsb.lol, airplanes.live, adsb.fi */
+  const feeds = [
+    ['adsb.lol', 'https://api.adsb.lol/v2/lat/' + fix(lat) + '/lon/' + fix(lon) + '/dist/' + Math.round(dist)],
+    ['airplanes.live', 'https://api.airplanes.live/v2/point/' + fix(lat) + '/' + fix(lon) + '/' + Math.round(dist)],
+    ['adsb.fi', 'https://opendata.adsb.fi/api/v2/lat/' + fix(lat) + '/lon/' + fix(lon) + '/dist/' + Math.round(dist)]
+  ];
+  for (const feed of feeds) {
+    try {
+      const r = await get(feed[1], 6500);
+      if (r.ok) {
+        const data = await r.json();
+        const aircraft = fromAdsbLol(data);
+        if (aircraft.length || (data && typeof data.total === 'number') || (data && Array.isArray(data.ac)) || (data && Array.isArray(data.aircraft))) {
+          const body = { source: feed[0], sourceUrl: feed[1].split('/')[2], updated: now, count: aircraft.length, aircraft: aircraft };
+          if (cache.size > 120) cache.clear();
+          cache.set(key, { at: now, body: body });
+          if (lastGood.size > 60) lastGood.delete(lastGood.keys().next().value);
+          lastGood.set(key, body);
+          return json(body);
+        }
+        tried.push(feed[0] + ': no list in response');
+      } else {
+        tried.push(feed[0] + ': HTTP ' + r.status);
       }
-      tried.push('adsb.lol: no list in response');
-    } else {
-      tried.push('adsb.lol: HTTP ' + r.status);
+    } catch (e) {
+      tried.push(feed[0] + ': ' + (e && e.message ? e.message : 'failed'));
     }
-  } catch (e) {
-    tried.push('adsb.lol: ' + (e && e.message ? e.message : 'failed'));
   }
 
-  /* 2. OpenSky Network — anonymous access, rate-limited */
+  /* 4. OpenSky Network — anonymous access, rate-limited */
   try {
     const dLat = dist / 60;
     const dLon = Math.min(180, dist / (60 * Math.max(0.2, Math.cos((lat * Math.PI) / 180))));
@@ -104,12 +128,19 @@ export async function onRequestGet(context) {
     if (r.ok) {
       const data = await r.json();
       const aircraft = fromOpenSky(data);
-      return json({ source: 'opensky', sourceUrl: 'https://opensky-network.org', updated: Date.now(), count: aircraft.length, aircraft });
+      const body = { source: 'opensky', sourceUrl: 'opensky-network.org', updated: now, count: aircraft.length, aircraft: aircraft };
+      lastGood.set(key, body);
+      return json(body);
     }
     tried.push('opensky: HTTP ' + r.status);
   } catch (e) {
     tried.push('opensky: ' + (e && e.message ? e.message : 'failed'));
   }
 
-  return json({ error: 'The public flight feeds are not answering right now. Try again in a minute.', detail: tried }, 502);
+  /* every feed failed: show the last good answer for this circle if it is recent, marked stale */
+  const last = lastGood.get(key);
+  if (last && now - last.updated < STALE_MS) {
+    return json({ ...last, stale: true, tried: tried });
+  }
+  return json({ error: 'The public flight feeds are not answering right now — trying again shortly.', tried: tried }, 502);
 }

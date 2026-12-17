@@ -330,7 +330,7 @@ async function getJson(url, ms) {
 }
 
 function fromAdsbLol(data) {
-  const list = Array.isArray(data && data.ac) ? data.ac : [];
+  const list = Array.isArray(data && data.ac) ? data.ac : Array.isArray(data && data.aircraft) ? data.aircraft : [];
   return list.map((a) => ({
     id: String(a.hex || ''),
     callsign: String(a.flight || '').trim(),
@@ -369,19 +369,54 @@ function fromOpenSky(data) {
   })).filter((a) => Number.isFinite(a.lat) && Number.isFinite(a.lon));
 }
 
+/* the public ADS-B networks, in order: adsb.lol, airplanes.live, adsb.fi */
+const FLIGHT_FEEDS = [
+  ['adsb.lol', 'https://api.adsb.lol/v2/lat/', 'lon', 'dist'],
+  ['airplanes.live', 'https://api.airplanes.live/v2/point/', '', ''],
+  ['adsb.fi', 'https://opendata.adsb.fi/api/v2/lat/', 'lon', 'dist']
+];
+const FLIGHT_CACHE = new Map();   /* the last answer per circle, reused for a few seconds */
+const FLIGHT_LAST = new Map();    /* the last good answer per circle, when every feed fails */
+const FLIGHT_FRESH = 8000;
+const FLIGHT_STALE = 300000;
+
 async function flights(lat, lon, dist, res) {
   const fix = (n) => Math.round(n * 100) / 100;
+  const key = fix(lat) + ',' + fix(lon) + ',' + Math.round(dist);
+  const now = Date.now();
+  const cached = FLIGHT_CACHE.get(key);
+  if (cached && now - cached.cachedAt < FLIGHT_FRESH) {
+    sendJson(res, cached.body);
+    return;
+  }
   const tried = [];
-  try {
-    const data = await getJson('https://api.adsb.lol/v2/lat/' + fix(lat) + '/lon/' + fix(lon) + '/dist/' + Math.round(dist), 7000);
-    const aircraft = fromAdsbLol(data);
-    if (aircraft.length || (data && typeof data.total === 'number')) {
-      sendJson(res, { source: 'adsb.lol', sourceUrl: 'https://adsb.lol', updated: Date.now(), count: aircraft.length, aircraft });
-      return;
+  for (const feed of FLIGHT_FEEDS) {
+    const name = feed[0];
+    const url = feed[2]
+      ? feed[1] + fix(lat) + '/' + feed[2] + '/' + fix(lon) + '/' + feed[3] + '/' + Math.round(dist)
+      : feed[1] + fix(lat) + '/' + fix(lon) + '/' + Math.round(dist);
+    try {
+      const data = await getJson(url, 6500);
+      const aircraft = fromAdsbLol(data);
+      if (aircraft.length || (data && typeof data.total === 'number') || (data && Array.isArray(data.ac)) || (data && Array.isArray(data.aircraft))) {
+        const body = {
+          source: name,
+          sourceUrl: url.split('/')[2],
+          updated: now,
+          count: aircraft.length,
+          aircraft: aircraft
+        };
+        if (FLIGHT_CACHE.size > 120) FLIGHT_CACHE.clear();
+        FLIGHT_CACHE.set(key, { cachedAt: now, body: body });
+        if (FLIGHT_LAST.size > 60) FLIGHT_LAST.delete(FLIGHT_LAST.keys().next().value);
+        FLIGHT_LAST.set(key, body);
+        sendJson(res, body);
+        return;
+      }
+      tried.push(name + ': no list in response');
+    } catch (e) {
+      tried.push(name + ': ' + (e && e.message ? e.message : 'failed'));
     }
-    tried.push('adsb.lol: no list in response');
-  } catch (e) {
-    tried.push('adsb.lol: ' + (e && e.message ? e.message : 'failed'));
   }
   try {
     const dLat = dist / 60;
@@ -389,12 +424,20 @@ async function flights(lat, lon, dist, res) {
     const q = 'lamin=' + fix(Math.max(-85, lat - dLat)) + '&lomin=' + fix(lon - dLon) + '&lamax=' + fix(Math.min(85, lat + dLat)) + '&lomax=' + fix(lon + dLon);
     const data = await getJson('https://opensky-network.org/api/states/all?' + q, 8000);
     const aircraft = fromOpenSky(data);
-    sendJson(res, { source: 'opensky', sourceUrl: 'https://opensky-network.org', updated: Date.now(), count: aircraft.length, aircraft });
+    const body = { source: 'opensky', sourceUrl: 'opensky-network.org', updated: now, count: aircraft.length, aircraft: aircraft };
+    FLIGHT_LAST.set(key, body);
+    sendJson(res, body);
     return;
   } catch (e) {
     tried.push('opensky: ' + (e && e.message ? e.message : 'failed'));
   }
-  sendJson(res, { error: 'The public flight feeds are not answering right now. Try again in a minute.', detail: tried }, 502);
+  /* every feed failed: show the last good answer for this circle if it is recent, and say it is stale */
+  const last = FLIGHT_LAST.get(key);
+  if (last && now - last.updated < FLIGHT_STALE) {
+    sendJson(res, { ...last, stale: true, tried: tried });
+    return;
+  }
+  sendJson(res, { error: 'The public flight feeds are not answering right now — trying again shortly.', detail: tried }, 502);
 }
 
 /* ------------------------- media downloader proxy ------------------------- */
