@@ -208,6 +208,7 @@
         <button class="btn" type="submit">Calculate risk</button>
         <a class="btn btn--ghost fxr-board" id="fxr-board-link" href="../forex/index.html?symbol=XAUUSD">Open this trade on the forex board</a>
         <button class="btn btn--ghost fxr-copy" type="button" id="fxr-copy-btn">Copy trade plan</button>
+        <button class="btn btn--ghost fxr-print-btn" type="button" id="fxr-print-btn">Print trade plan</button>
         <p class="fxr-copy-msg" id="fxr-copy-msg" role="status" aria-live="polite"></p>
         <textarea class="fxr-copy-box" id="fxr-copy-box" readonly rows="12" aria-label="Trade plan text" hidden></textarea>
         <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — the page only asks <code>/api/forex</code> for the pair rates.</p>
@@ -260,6 +261,8 @@
     </div>
   </section>
 
+  <div class="fxr-print" id="fxr-print" aria-hidden="true"><pre id="fxr-print-text"></pre></div>
+
   <aside class="ad-slot wrap" aria-label="Advertisement">
     <span>Advertisement</span>
   </aside>
@@ -280,6 +283,7 @@
         <p><strong>Copy trade plan</strong> — the button under the form copies a plain-text plan for the trade in the first column: pair, direction, entry, stop-loss, target 1, target 2 if given, money at risk, position size, R:R, profit at target and the blended figures when the trade is split. If your browser blocks the clipboard, the same text appears in a selectable box instead. Nothing is stored.</p>
         <p><strong>Two entries</strong> — add an optional second entry and choose the share of the position taken at entry 1 (50% by default). The averaged entry is that share at entry 1 plus the rest at entry 2; the stop distance from it, pip value, position size, money at risk, R:R and profit at target are then worked out from that averaged entry on its own card. The first card's figures do not change, and with entry 2 left blank the averaged card stays hidden.</p>
         <p><strong>Spread</strong> — add an optional spread in pips (index points for DXY) and the results show what the spread costs in money at the position size — spread × pip value × lots — and how many pips price has to move just to cover it, which is the spread itself, before the trade breaks even. DXY is an index and has no pip value, so only the move in index points is shown for it. The spread leaves money at risk, position size, R:R and profit as they are; it is an estimate for planning only, not financial advice, and nothing is stored.</p>
+        <p><strong>Print trade plan</strong> — the button beside Copy trade plan prints the same plain-text plan: the pair, direction, entry, stop-loss, targets, money at risk, position size, R:R and profit at target, plus the averaged entry block when a second entry is filled in. The printout hides the form and the results cards and leaves just the plan on the page. Nothing is stored and the calculation does not change.</p>
 
         <h2>Warnings you may see</h2>
         <ul>

@@ -1814,6 +1814,7 @@
     const outSpread = $('#fxr-out-spread'), outCover = $('#fxr-out-cover'), spreadNoteEl = $('#fxr-spread-note');
     const boardLink = $('#fxr-board-link');
     const copyBtn = $('#fxr-copy-btn'), copyMsg = $('#fxr-copy-msg'), copyBox = $('#fxr-copy-box');
+    const printBtn = $('#fxr-print-btn'), printText = $('#fxr-print-text');
     const e2El = $('#fxr-entry2'), eShareEl = $('#fxr-entry-share');
     const avgCard = $('#fxr-avg'), avgPrice = $('#fxr-avg-price'), avgSub = $('#fxr-avg-sub');
     const avgStop = $('#fxr-avg-stop'), avgPip = $('#fxr-avg-pip'), avgSize = $('#fxr-avg-size');
@@ -2165,6 +2166,8 @@
       renderAvg(A);
       if (copyMsg && copyMsg.textContent) { setTxt(copyMsg, ''); copyMsg.className = 'fxr-copy-msg'; }
       if (copyBox && !copyBox.hidden) copyBox.hidden = true;
+      /* the printed sheet carries the same plain-text plan as Copy trade plan */
+      if (printText) { const t = planText(); if (printText.textContent !== t) printText.textContent = t; }
       renderCmp(!!(cmpBtn && cmpBtn.getAttribute('aria-pressed') === 'true'), A);
     };
     const priceTxt = (v, o) => {
@@ -2252,6 +2255,10 @@
       showPlanBox(text);
     };
     if (copyBtn) copyBtn.addEventListener('click', copyPlan);
+    if (printBtn) printBtn.addEventListener('click', () => {
+      if (printText) printText.textContent = planText();
+      try { window.print(); } catch (e) { /* ignore */ }
+    });
     const setCmp = (on) => {
       if (cmpBtn) cmpBtn.setAttribute('aria-pressed', String(on));
       if (colBEl) colBEl.hidden = !on;

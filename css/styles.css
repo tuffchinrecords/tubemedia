@@ -237,6 +237,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .fxr-copy-msg.is-bad{color:var(--orange)}
 .fxr-copy-box{width:100%;margin-top:.55rem;font:0.78rem/1.5 var(--font-body);color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;resize:vertical}
 .fxr-copy-box:focus{border-color:var(--lime);outline:none}
+.fxr-print{display:none}
 
 /* brand deal invoice generator */
 .inv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .7rem}
@@ -392,6 +393,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
   .inv-tools,.inv-msg,.inv-box{display:none!important}
   .fx-j-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
   .fx-j-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
+  body[data-page="forexrisk"] .results-panel{display:none!important}
+  .fxr-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
+  .fxr-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
 }
 .tool-card:nth-child(4){border-top:6px solid var(--yellow)}
 .chip--fx{background:var(--lime);color:#000;border-color:var(--black)}
