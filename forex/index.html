@@ -94,6 +94,7 @@
             <button class="sky-btn" type="button" data-fx-range="5d" aria-pressed="false" aria-label="5 days — 30-minute candles">5D</button>
             <button class="sky-btn" type="button" data-fx-range="1mo" aria-pressed="false" aria-label="1 month — daily candles">1M</button>
             <button class="sky-btn sky-btn--ghost" type="button" id="fx-refresh">Refresh</button>
+            <button class="sky-btn" type="button" id="fx-ind-btn" aria-expanded="false" aria-controls="fx-ind">Indicators</button>
             <button class="sky-btn" type="button" id="fx-full" aria-label="Trader view: the chart fills the screen">Trader view</button>
             <button class="sky-btn sky-btn--ghost fx-only" type="button" id="fx-close">Close</button>
           </div>
@@ -122,6 +123,7 @@
                 <h2 class="mk-name" id="fx-name">XAU/USD</h2>
                 <span class="fx-ohlc" id="fx-ohlc" hidden></span>
                 <span class="fx-set-line" id="fx-set-line" hidden></span>
+                <span class="fx-ind-legend" id="fx-ind-legend" hidden></span>
               </div>
               <div>
                 <span class="mk-big" id="fx-price">—</span>
@@ -165,12 +167,20 @@
                 <button class="fx-color" type="button" data-fx-color="#ffe64d" style="--c:#ffe64d" aria-label="Yellow" aria-pressed="false"></button>
               </span>
             </div>
+            <div class="fx-ind" id="fx-ind" hidden>
+              <p class="fx-ind-title">Indicators <em>· only the best five</em></p>
+              <button class="fx-ind-btn" type="button" data-fx-ind="sma" aria-pressed="false"><span class="fx-ind-dot" style="--c:#4c8dff"></span>SMA 20</button>
+              <button class="fx-ind-btn" type="button" data-fx-ind="ema" aria-pressed="false"><span class="fx-ind-dot" style="--c:#ff9800"></span>EMA 50</button>
+              <button class="fx-ind-btn" type="button" data-fx-ind="bb" aria-pressed="false"><span class="fx-ind-dot" style="--c:#b388ff"></span>Bollinger Bands (20, 2)</button>
+              <button class="fx-ind-btn" type="button" data-fx-ind="rsi" aria-pressed="false"><span class="fx-ind-dot" style="--c:#b388ff"></span>RSI 14</button>
+              <button class="fx-ind-btn" type="button" data-fx-ind="macd" aria-pressed="false"><span class="fx-ind-dot" style="--c:#4c8dff"></span>MACD (12, 26, 9)</button>
+            </div>
           </div>
           <div class="fx-foot">
             <p class="mk-status" id="fx-status" aria-live="polite">Loading the rates…</p>
             <span class="fx-clock" id="fx-clock" aria-hidden="true">— UTC</span>
           </div>
-          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; <strong>15m</strong> is 15-minute candles over 5 days, <strong>1H</strong> is 1-hour candles over 5 days, <strong>4H</strong> is 4-hour candles grouped from hourly candles over 1 month, <strong>1D</strong> is 5-minute candles from the latest session, <strong>5D</strong> is 30-minute candles and <strong>1M</strong> is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen like a charting platform — the drawing tools move to a left rail, pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page. Draw with <strong>Cursor</strong>, <strong>Level</strong>, <strong>Trend</strong>, <strong>Zone</strong>, <strong>Fib</strong> and <strong>Pen</strong>: points snap to candle highs and lows, a drawing can be selected, dragged or deleted, and Undo steps back — drawings stay in this browser only, saved for the pair and range, and are never sent anywhere.</p>
+          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; <strong>15m</strong> is 15-minute candles over 5 days, <strong>1H</strong> is 1-hour candles over 5 days, <strong>4H</strong> is 4-hour candles grouped from hourly candles over 1 month, <strong>1D</strong> is 5-minute candles from the latest session, <strong>5D</strong> is 30-minute candles and <strong>1M</strong> is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen like a charting platform — the drawing tools move to a left rail, pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page. Draw with <strong>Cursor</strong>, <strong>Level</strong>, <strong>Trend</strong>, <strong>Zone</strong>, <strong>Fib</strong> and <strong>Pen</strong>: points snap to candle highs and lows, a drawing can be selected, dragged or deleted, and Undo steps back — drawings stay in this browser only, saved for the pair and range, and are never sent anywhere. Tap <strong>Indicators</strong> for the best five — SMA 20, EMA 50, Bollinger Bands (20, 2), RSI 14 and MACD (12, 26, 9) — calculated in your browser from the same candles; RSI and MACD get their own panes under the chart.</p>
         </div>
 
         <div class="fx-side">
@@ -221,6 +231,7 @@
           <li><strong>Live rates</strong> — price, today's change and percentage, previous close, day range and 52-week range, from Yahoo Finance's public chart endpoint through this site's own <code>/api/forex</code> route. No account, no API key and nothing stored.</li>
           <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: teal when it closes above its open, red when it closes below. The dotted blue line is the previous session's close, the dotted line in the last candle's colour is the last price (its tag shows the price and, while the bar is still running, the countdown to bar close), the bars at the bottom are volume where the feed has volume, and the chart is drawn over a dark charting-platform grid with the Tube Media mark and a UTC clock.</li>
           <li><strong>Timeframes and ranges</strong> — “15m” is 15-minute candles over 5 days, “1H” is 1-hour candles over 5 days, “4H” is 4-hour candles grouped from hourly candles over 1 month, “1D” is 5-minute candles from the latest session, “5D” is 30-minute candles, “1M” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
+          <li><strong>Indicators</strong> — tap <strong>Indicators</strong> and switch on any of the best five: <strong>SMA 20</strong> and <strong>EMA 50</strong> lines and <strong>Bollinger Bands (20, 2)</strong> on the price chart, plus <strong>RSI 14</strong> (with 30/50/70 guides) and <strong>MACD (12, 26, 9)</strong> (line, signal and histogram) in their own panes underneath. They are calculated in your browser from the same candles, and the legend over the chart shows their latest values.</li>
           <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a dashed crosshair with price and time tags on the axes and the open, high, low, close and volume in the legend; the time axis is UTC.</li>
           <li><strong>Trader view</strong> — tap it and the chart fills the screen like a charting platform: the drawing tools move to a left icon rail, with the pair picker, the 1D/5D/1M buttons, Refresh and Close across the top, and the status and a live UTC clock along the bottom. Close, Escape or leaving full screen brings the page back.</li>
           <li><strong>Gold and the dollar index</strong> — Yahoo Finance lists gold as the COMEX gold future (GC=F), not spot XAU/USD, so the gold row shows the front-month future and says so. DXY is the ICE US dollar index, which this page quotes through Yahoo Finance.</li>
@@ -258,6 +269,10 @@
           <details>
             <summary>Are the candlestick colours the usual ones?</summary>
             <p>Teal when a candle closes above its open and red when it closes below — the dark-theme chart colours charting platforms use. The dotted blue line is the previous session's close, the last rate is the coloured tag on the right with the countdown to bar close, and the time axis is UTC.</p>
+          </details>
+          <details>
+            <summary>Which indicators does the chart have?</summary>
+            <p>Only the best five: SMA 20, EMA 50, Bollinger Bands (20, 2), RSI 14 and MACD (12, 26, 9). Turn them on from <strong>Indicators</strong>; they are worked out in your browser from the candles on the chart (no extra request), RSI and MACD open their own panes under the price chart, and the legend over the chart shows their latest values.</p>
           </details>
           <details>
             <summary>Is anything stored or do I need an account?</summary>

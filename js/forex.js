@@ -39,6 +39,74 @@
   };
   const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
 
+  /* indicators (the best five): worked out in the browser from the candles */
+  const smaSeries = (vals, period) => {
+    const out = new Array(vals.length).fill(null);
+    let sum = 0;
+    for (let i = 0; i < vals.length; i += 1) {
+      sum += vals[i];
+      if (i >= period) sum -= vals[i - period];
+      if (i >= period - 1) out[i] = sum / period;
+    }
+    return out;
+  };
+  const emaSeries = (vals, period) => {
+    const out = new Array(vals.length).fill(null);
+    const k = 2 / (period + 1);
+    let prev = null;
+    for (let i = 0; i < vals.length; i += 1) {
+      const v = vals[i];
+      if (v == null || !Number.isFinite(v)) continue;
+      prev = prev == null ? v : v * k + prev * (1 - k);
+      out[i] = prev;
+    }
+    return out;
+  };
+  const rsiSeries = (vals, period) => {
+    const out = new Array(vals.length).fill(null);
+    if (vals.length <= period) return out;
+    let gain = 0, loss = 0;
+    for (let i = 1; i <= period; i += 1) {
+      const ch = vals[i] - vals[i - 1];
+      if (ch >= 0) gain += ch; else loss -= ch;
+    }
+    let ag = gain / period, al = loss / period;
+    out[period] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+    for (let i = period + 1; i < vals.length; i += 1) {
+      const ch = vals[i] - vals[i - 1];
+      const g = ch > 0 ? ch : 0;
+      const l = ch < 0 ? -ch : 0;
+      ag = (ag * (period - 1) + g) / period;
+      al = (al * (period - 1) + l) / period;
+      out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+    }
+    return out;
+  };
+  const bollingerSeries = (vals, period, mult) => {
+    const out = new Array(vals.length).fill(null);
+    for (let i = period - 1; i < vals.length; i += 1) {
+      let sum = 0;
+      for (let j = i - period + 1; j <= i; j += 1) sum += vals[j];
+      const mid = sum / period;
+      let v = 0;
+      for (let j = i - period + 1; j <= i; j += 1) {
+        const d = vals[j] - mid;
+        v += d * d;
+      }
+      const sd = Math.sqrt(v / period);
+      out[i] = { mid: mid, up: mid + mult * sd, lo: mid - mult * sd };
+    }
+    return out;
+  };
+  const macdSeries = (vals) => {
+    const e12 = emaSeries(vals, 12);
+    const e26 = emaSeries(vals, 26);
+    const line = vals.map((v, i) => (e12[i] != null && e26[i] != null ? e12[i] - e26[i] : null));
+    const sig = emaSeries(line, 9);
+    const hist = line.map((v, i) => (v != null && sig[i] != null ? v - sig[i] : null));
+    return { line: line, sig: sig, hist: hist };
+  };
+
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   /* redraw on the next frame at most: a finger dragging across the chart does
      not queue a redraw per pointer event */
@@ -130,6 +198,10 @@
     const SET_LINE = $('#fx-set-line');
     const SET_LAST = $('#fx-set-last');
     const SET_CLEAR = $('#fx-set-clear');
+    const IND_BTN = $('#fx-ind-btn');
+    const IND_PANEL = $('#fx-ind');
+    const IND_BTNS = $$('[data-fx-ind]');
+    const IND_LEGEND = $('#fx-ind-legend');
 
     let items = [];
     let sel = 'XAUUSD=X';
@@ -164,6 +236,9 @@
     /* trade setup: entry, stop-loss, targets and position size (in memory only) */
     const setup = { side: 'long', entry: NaN, stop: NaN, tp1: NaN, tp2: NaN, balance: 5000, riskPct: 1 };
     let setupGrab = null;
+
+    /* indicators: only the best five, off until switched on */
+    const ind = { sma: false, ema: false, bb: false, rsi: false, macd: false };
 
     try {
       const q = new URLSearchParams(location.search);
@@ -285,6 +360,7 @@
       if (!pts.length) {
         geo = { ok: false };
         if (OHLC) OHLC.hidden = true;
+        if (IND_LEGEND) IND_LEGEND.hidden = true;
         ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillStyle = '#b2b5be';
         ctx.textAlign = 'center';
@@ -296,10 +372,26 @@
         return;
       }
       const hasVol = pts.some((p) => p.v > 0);
-      const volH = hasVol ? Math.min(62, Math.round(H * 0.19)) : 0;
       const plotW = Math.max(10, W - padL - padR);
-      const priceTop = padT, priceBottom = H - padB - (hasVol ? volH + 8 : 0);
-      const volTop = priceBottom + 10, volBottom = H - padB;
+      /* panes under the price chart, in TradingView order: volume, RSI, MACD */
+      const active = [];
+      if (hasVol) active.push('vol');
+      if (ind.rsi) active.push('rsi');
+      if (ind.macd) active.push('macd');
+      const avail = H - padT - padB;
+      const gapP = 6;
+      let paneH = Math.min(58, Math.max(30, Math.round(avail * 0.15)));
+      while (active.length && avail - active.length * (paneH + gapP) < 96 && paneH > 24) paneH -= 2;
+      const panes = {};
+      let cursor = H - padB;
+      for (let k = active.length - 1; k >= 0; k -= 1) {
+        const key = active[k];
+        panes[key] = { top: cursor - paneH, bottom: cursor };
+        cursor -= paneH + gapP;
+      }
+      const priceTop = padT;
+      const priceBottom = active.length ? Math.max(priceTop + 40, cursor) : H - padB;
+      const chartBottom = H - padB;
       let lo = Infinity, hi = -Infinity, maxV = 0;
       pts.forEach((p) => {
         lo = Math.min(lo, p.l, p.c);
@@ -316,7 +408,7 @@
       const step = plotW / Math.max(1, n);
       const xOf = (i) => padL + (i + 0.5) * step;
       const cw = Math.max(1.4, Math.min(9, step * 0.62));
-      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, lo, hi, pip: pipSize(cur), xOf, yOf };
+      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf };
 
       /* dotted price grid and right-hand price labels */
       const dash = (on) => { ctx.setLineDash(on ? [2, 3] : []); };
@@ -348,7 +440,7 @@
         ctx.strokeStyle = 'rgba(240,243,250,.06)';
         ctx.beginPath();
         ctx.moveTo(tx, priceTop);
-        ctx.lineTo(tx, volBottom);
+        ctx.lineTo(tx, chartBottom);
         ctx.stroke();
         ctx.fillStyle = '#787b86';
         ctx.textAlign = 'center';
@@ -368,18 +460,19 @@
         dash(false);
       }
 
-      /* volume bars at the bottom, when the feed has any */
-      if (hasVol && maxV > 0 && volBottom - volTop > 8) {
+      /* volume bars in the volume pane, when the feed has any */
+      const vp = panes.vol;
+      if (vp && maxV > 0 && vp.bottom - vp.top > 8) {
         pts.forEach((p, i) => {
-          const h = (p.v || 0) / maxV * (volBottom - volTop);
+          const h = (p.v || 0) / maxV * (vp.bottom - vp.top);
           if (h <= 0.4) return;
           ctx.fillStyle = p.c >= p.o ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)';
-          ctx.fillRect(xOf(i) - cw / 2, volBottom - h, cw, h);
+          ctx.fillRect(xOf(i) - cw / 2, vp.bottom - h, cw, h);
         });
         ctx.font = fontB;
         ctx.textAlign = 'left';
         ctx.fillStyle = '#787b86';
-        ctx.fillText('Vol', padL + 4, volTop + 10);
+        ctx.fillText('Vol', padL + 4, vp.top + 10);
       }
 
       /* candlesticks: teal up, red down */
@@ -398,6 +491,172 @@
         ctx.fillStyle = col;
         ctx.fillRect(x - cw / 2, top, cw, bh);
       });
+
+      /* indicators: only the best five, drawn from the same candles */
+      const closes = pts.map((p) => p.c);
+      const clipPlot = (top, bottom, fn) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padL, top, plotW, Math.max(1, bottom - top));
+        ctx.clip();
+        fn();
+        ctx.restore();
+      };
+      const strokeSeries = (series, col, width) => {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = width || 1.4;
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < n; i += 1) {
+          const v = series[i];
+          if (v == null || !Number.isFinite(v)) { started = false; continue; }
+          const x = xOf(i), y = yOf(v);
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      };
+      const legendBits = [];
+      if (ind.bb) {
+        const bb = bollingerSeries(closes, 20, 2);
+        clipPlot(priceTop, priceBottom, () => {
+          ctx.fillStyle = 'rgba(179,136,255,.07)';
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i < n; i += 1) {
+            const b = bb[i];
+            if (!b) continue;
+            const x = xOf(i);
+            if (!started) { ctx.moveTo(x, yOf(b.up)); started = true; } else ctx.lineTo(x, yOf(b.up));
+          }
+          for (let i = n - 1; i >= 0; i -= 1) {
+            const b = bb[i];
+            if (!b) continue;
+            ctx.lineTo(xOf(i), yOf(b.lo));
+          }
+          if (started) { ctx.closePath(); ctx.fill(); }
+          strokeSeries(bb.map((b) => (b ? b.mid : null)), 'rgba(179,136,255,.9)', 1.2);
+          strokeSeries(bb.map((b) => (b ? b.up : null)), 'rgba(179,136,255,.55)', 1);
+          strokeSeries(bb.map((b) => (b ? b.lo : null)), 'rgba(179,136,255,.55)', 1);
+        });
+        const lb = bb[n - 1];
+        if (lb) legendBits.push('BB 20 2 ' + px(lb.up) + ' / ' + px(lb.lo));
+      }
+      if (ind.sma) {
+        const s = smaSeries(closes, 20);
+        clipPlot(priceTop, priceBottom, () => strokeSeries(s, '#4c8dff', 1.4));
+        if (s[n - 1] != null) legendBits.push('SMA 20 ' + px(s[n - 1]));
+      }
+      if (ind.ema) {
+        const e = emaSeries(closes, 50);
+        clipPlot(priceTop, priceBottom, () => strokeSeries(e, '#ff9800', 1.4));
+        if (e[n - 1] != null) legendBits.push('EMA 50 ' + px(e[n - 1]));
+      }
+      if (ind.rsi && panes.rsi) {
+        const pn = panes.rsi, h = pn.bottom - pn.top;
+        const ys = (v) => pn.bottom - (v / 100) * h;
+        dash(true);
+        ctx.strokeStyle = 'rgba(240,243,250,.14)';
+        ctx.lineWidth = 1;
+        [30, 50, 70].forEach((lv) => {
+          ctx.beginPath();
+          ctx.moveTo(padL, ys(lv));
+          ctx.lineTo(padL + plotW, ys(lv));
+          ctx.stroke();
+        });
+        dash(false);
+        const ser = rsiSeries(closes, 14);
+        clipPlot(pn.top, pn.bottom, () => {
+          ctx.strokeStyle = '#b388ff';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i < n; i += 1) {
+            const v = ser[i];
+            if (v == null || !Number.isFinite(v)) { started = false; continue; }
+            const x = xOf(i), y = ys(v);
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+        const rv = ser[n - 1];
+        ctx.font = fontB;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#b388ff';
+        ctx.fillText('RSI 14' + (rv != null ? ' ' + rv.toFixed(1) : ''), padL + 4, pn.top + 10);
+        if (rv != null) legendBits.push('RSI 14 ' + rv.toFixed(1));
+      }
+      if (ind.macd && panes.macd) {
+        const pn = panes.macd, h = pn.bottom - pn.top;
+        const md = macdSeries(closes);
+        let ml = Infinity, mh = -Infinity;
+        for (let i = 0; i < n; i += 1) {
+          [md.line[i], md.sig[i], md.hist[i]].forEach((v) => {
+            if (v != null && Number.isFinite(v)) { ml = Math.min(ml, v); mh = Math.max(mh, v); }
+          });
+        }
+        if (!Number.isFinite(ml) || !Number.isFinite(mh)) { ml = -1; mh = 1; }
+        ml = Math.min(ml, 0);
+        mh = Math.max(mh, 0);
+        if (mh <= ml) mh = ml + 1e-9;
+        const yPad = (mh - ml) * 0.12;
+        ml -= yPad;
+        mh += yPad;
+        const ys = (v) => pn.bottom - (v - ml) / (mh - ml) * h;
+        dash(true);
+        ctx.strokeStyle = 'rgba(240,243,250,.16)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, ys(0));
+        ctx.lineTo(padL + plotW, ys(0));
+        ctx.stroke();
+        dash(false);
+        const zeroY = ys(0);
+        for (let i = 0; i < n; i += 1) {
+          const v = md.hist[i];
+          if (v == null || !Number.isFinite(v)) continue;
+          const y = ys(v);
+          ctx.fillStyle = v >= 0 ? 'rgba(38,166,154,.6)' : 'rgba(239,83,80,.6)';
+          ctx.fillRect(xOf(i) - cw / 2, Math.min(zeroY, y), cw, Math.max(1, Math.abs(y - zeroY)));
+        }
+        clipPlot(pn.top, pn.bottom, () => {
+          ctx.strokeStyle = '#4c8dff';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i < n; i += 1) {
+            const v = md.line[i];
+            if (v == null || !Number.isFinite(v)) { started = false; continue; }
+            const x = xOf(i), y = ys(v);
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = '#ff9800';
+          ctx.beginPath();
+          started = false;
+          for (let i = 0; i < n; i += 1) {
+            const v = md.sig[i];
+            if (v == null || !Number.isFinite(v)) { started = false; continue; }
+            const x = xOf(i), y = ys(v);
+            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+        ctx.font = fontB;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#b2b5be';
+        ctx.fillText('MACD 12 26 9', padL + 4, pn.top + 10);
+      }
+      if (IND_LEGEND) {
+        if (legendBits.length) {
+          const t = legendBits.join('  ·  ');
+          if (IND_LEGEND.textContent !== t || IND_LEGEND.hidden) {
+            IND_LEGEND.textContent = t;
+            IND_LEGEND.hidden = false;
+          }
+        } else if (!IND_LEGEND.hidden) {
+          IND_LEGEND.hidden = true;
+        }
+      }
 
       /* trade setup: risk/reward box and levels */
       drawSetup();
@@ -441,7 +700,7 @@
       ctx.font = '900 15px "Arial Black", Impact, Arial, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillStyle = 'rgba(240,243,250,.38)';
-      ctx.fillText('TM', padL + 6, volBottom - 6);
+      ctx.fillText('TM', padL + 6, priceBottom - 6);
 
       /* drawings on the chart */
       drawMarkup();
@@ -456,7 +715,7 @@
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x, priceTop);
-        ctx.lineTo(x, volBottom);
+        ctx.lineTo(x, chartBottom);
         ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(padL, y);
@@ -1637,6 +1896,28 @@
       track('forex');
     });
     if (CLOSE) CLOSE.addEventListener('click', () => { exitFull(); track('forex'); });
+    const syncInd = () => {
+      IND_BTNS.forEach((b) => { b.setAttribute('aria-pressed', String(!!ind[b.dataset.fxInd])); });
+      if (IND_BTN) IND_BTN.setAttribute('aria-expanded', String(!!(IND_PANEL && !IND_PANEL.hidden)));
+      if (IND_BTN) IND_BTN.setAttribute('aria-pressed', String(!!(ind.sma || ind.ema || ind.bb || ind.rsi || ind.macd)));
+    };
+    if (IND_BTN && IND_PANEL) {
+      IND_BTN.addEventListener('click', () => {
+        IND_PANEL.hidden = !IND_PANEL.hidden;
+        syncInd();
+        track('forex');
+      });
+    }
+    IND_BTNS.forEach((b) => {
+      b.addEventListener('click', () => {
+        const k = b.dataset.fxInd;
+        if (!k || !(k in ind)) return;
+        ind[k] = !ind[k];
+        syncInd();
+        draw();
+        track('forex');
+      });
+    });
     if (PICK) {
       PICK.addEventListener('change', () => {
         const v = PICK.value;
@@ -1653,6 +1934,12 @@
       const tgt = e.target;
       if (tgt && /^(INPUT|SELECT|TEXTAREA)$/.test(tgt.tagName || '')) return;
       if (e.key === 'Escape') {
+        if (IND_PANEL && !IND_PANEL.hidden) {
+          IND_PANEL.hidden = true;
+          syncInd();
+          e.preventDefault();
+          return;
+        }
         if (pending || live || creating || grab || setupGrab) {
           clearDrawState();
           draw();
@@ -1686,6 +1973,7 @@
     RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
     loadMark();
     wireSetup();
+    syncInd();
     resize();
     setTool(tool);
     setColor(color);

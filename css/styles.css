@@ -441,6 +441,17 @@ html.translated-rtl body{direction:rtl}
 .fx-card .mk-chg.mk-down{color:#ef5350}
 .fx-ohlc{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fx-set-line{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-ind-legend{display:block;font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+/* forex indicators: only the best five */
+.fx-ind{position:absolute;right:.5rem;top:.5rem;z-index:7;display:flex;flex-direction:column;gap:.3rem;width:min(14rem,calc(100% - 1rem));padding:.55rem .6rem .6rem;border:1px solid #2a2e39;border-radius:8px;background:rgba(19,23,34,.97);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.fx-ind[hidden]{display:none}
+.fx-ind-title{font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f0f3fa;margin:0 0 .1rem}
+.fx-ind-title em{font-style:normal;font-weight:600;letter-spacing:.02em;text-transform:none;color:#787b86}
+.fx-ind-btn{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;font-family:var(--font-body);font-size:.74rem;font-weight:600;color:#d1d4dc;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.42rem .5rem;cursor:pointer}
+.fx-ind-btn:hover,.fx-ind-btn:focus-visible{border-color:#4a4e5c;color:#f0f3fa}
+.fx-ind-btn[aria-pressed="true"]{background:#2a2e39;border-color:#363a45;color:#f0f3fa}
+.fx-ind-dot{width:12px;height:3px;border-radius:2px;background:var(--c,#4c8dff);flex:none}
 .fx-foot{display:flex;flex-direction:column;gap:.15rem}
 .fx-clock{display:none;font-family:var(--font-body);font-size:.72rem;font-weight:600;color:#787b86;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fx-rail{display:none}
