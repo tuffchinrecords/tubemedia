@@ -137,6 +137,31 @@
           </div>
           <p class="rc-offer-out" id="rc-offer-out" role="status" aria-live="polite"></p>
         </div>
+        <div class="rc-offer rc-bundle" id="rc-bundle">
+          <h3 class="rc-offer-title">Bundle check <em>optional</em></h3>
+          <div class="rc-grid">
+            <div class="field">
+              <label for="rc-bundle-item">Which deliverable</label>
+              <select id="rc-bundle-item" name="bundleItem">
+                <option value="yt-video" selected>Dedicated YouTube video</option>
+                <option value="yt-integration">YouTube integration (60–90 seconds)</option>
+                <option value="short">YouTube Short</option>
+                <option value="tiktok">TikTok video</option>
+                <option value="ig-post">Instagram post</option>
+                <option value="ig-reel">Instagram Reel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rc-bundle-count">Videos in the bundle</label>
+              <input id="rc-bundle-count" name="bundleCount" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 3" value="3">
+            </div>
+            <div class="field">
+              <label for="rc-bundle-discount">Bundle discount (%)</label>
+              <input id="rc-bundle-discount" name="bundleDiscount" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 10">
+            </div>
+          </div>
+          <p class="rc-offer-out" id="rc-bundle-out" role="status" aria-live="polite"></p>
+        </div>
         <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — no account, no email, no upload.</p>
       </form>
 

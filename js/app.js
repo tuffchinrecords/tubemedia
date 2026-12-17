@@ -2568,6 +2568,7 @@
     const whoOut = $('#rc-who'), contactOut = $('#rc-contact-out'), noteEl = $('#rc-note');
     const copyBtn = $('#rc-copy'), printBtn = $('#rc-print'), msgEl = $('#rc-msg'), boxEl = $('#rc-box');
     const offerItemEl = $('#rc-offer-item'), offerAmtEl = $('#rc-offer-amt'), offerOut = $('#rc-offer-out');
+    const bundleItemEl = $('#rc-bundle-item'), bundleCountEl = $('#rc-bundle-count'), bundleDiscEl = $('#rc-bundle-discount'), bundleOut = $('#rc-bundle-out');
     const mkLink = $('#rc-mk-link');
     const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
     const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$' };
@@ -2639,6 +2640,53 @@
       offerOut.appendChild(strong);
       offerOut.appendChild(msg);
     };
+    const renderBundle = (o) => {
+      if (!bundleOut) return;
+      const key = bundleItemEl ? bundleItemEl.value : 'yt-video';
+      let row = ROWS[0];
+      ROWS.forEach((r) => { if (r[0] === key) row = r; });
+      const rate = row ? o.prices[row[0]] : NaN;
+      let count = NaN;
+      if (bundleCountEl) {
+        const rawC = String(bundleCountEl.value ?? '').trim();
+        if (rawC !== '') {
+          const cv = parseInt(rawC, 10);
+          if (Number.isFinite(cv) && cv >= 1) count = cv;
+        }
+      }
+      let discPct = 0;
+      if (bundleDiscEl) {
+        const rawD = String(bundleDiscEl.value ?? '').trim();
+        if (rawD !== '') {
+          const dv = parseFloat(rawD);
+          if (Number.isFinite(dv)) discPct = Math.max(0, Math.min(100, dv));
+        }
+      }
+      bundleOut.textContent = '';
+      if (!Number.isFinite(rate)) {
+        bundleOut.className = 'rc-offer-out is-quiet';
+        bundleOut.textContent = 'Add your price for ' + (row ? row[1] : 'this deliverable') + ' above to see the bundle.';
+        return;
+      }
+      if (!Number.isFinite(count)) {
+        bundleOut.className = 'rc-offer-out is-quiet';
+        bundleOut.textContent = 'Enter how many videos are in the bundle.';
+        return;
+      }
+      const full = rate * count;
+      const bundle = full * (1 - discPct / 100);
+      const saves = full - bundle;
+      bundleOut.className = 'rc-offer-out' + (saves > 0 ? ' is-high' : '');
+      const strong = document.createElement('strong');
+      strong.textContent = money(bundle, o.cur);
+      const msg = document.createElement('span');
+      msg.textContent = count + ' × ' + row[1] + ': full price ' + money(full, o.cur)
+        + (discPct > 0 ? ' · ' + String(Math.round(discPct * 100) / 100) + '% off' : '')
+        + ' · bundle price ' + money(bundle, o.cur)
+        + ' · the brand saves ' + money(saves, o.cur) + '.';
+      bundleOut.appendChild(strong);
+      bundleOut.appendChild(msg);
+    };
     const calc = () => {
       const o = read();
       setTxt(whoOut, o.name || 'Your name');
@@ -2678,6 +2726,7 @@
         mkLink.href = 'media-kit.html' + (parts.length ? '?' + parts.join('&') : '');
       }
       renderOffer(o);
+      renderBundle(o);
       if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
       if (boxEl && !boxEl.hidden) boxEl.hidden = true;
     };
