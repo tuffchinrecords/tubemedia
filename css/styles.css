@@ -438,3 +438,13 @@ html.translated-rtl body{direction:rtl}
 .fx-pick{font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--bg-2);border:2px solid var(--line-2);border-radius:999px;padding:.42rem .7rem;max-width:9.5rem}
 .fx-pick:focus{border-color:var(--lime);outline:none}
 body.fx-locked{overflow:hidden}
+
+/* forex chart markup: the drawing toolbar sits in the chart card, so Trader view keeps it */
+.fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.2rem;margin-bottom:.55rem;flex:none}
+.fx-tools .sky-btn{padding:.4rem .7rem;font-size:.68rem}
+.fx-tools .sky-btn[aria-pressed="true"]{border-color:var(--lime);background:var(--lime);color:#000}
+.fx-tools .sky-btn[disabled]{opacity:.45;cursor:default}
+.fx-colors{display:inline-flex;align-items:center;gap:.3rem;margin:0 .15rem}
+.fx-color{width:26px;height:26px;border-radius:50%;border:2px solid var(--line-2);background:var(--c,#c8ff2e);cursor:pointer;padding:0;flex:none}
+.fx-color[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--lime)}
+.fx-card.is-full .fx-tools{margin:0}

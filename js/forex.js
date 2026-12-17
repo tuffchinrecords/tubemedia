@@ -31,6 +31,13 @@
   const day = (ms) => new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const stamp = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const tone = (n) => (Number(n) > 0 ? 'mk-up' : Number(n) < 0 ? 'mk-down' : '');
+  const hexA = (hex, a) => {
+    const m = /^#([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return 'rgba(200,255,46,' + a + ')';
+    const n = parseInt(m[1], 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  };
+  const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
 
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   /* redraw on the next frame at most: a finger dragging across the chart does
@@ -105,6 +112,10 @@
     const FULL = $('#fx-full');
     const CLOSE = $('#fx-close');
     const PICK = $('#fx-pick');
+    const TOOL_BTNS = $$('[data-fx-tool]');
+    const COLOR_BTNS = $$('[data-fx-color]');
+    const UNDO_BTN = $('#fx-undo');
+    const DEL_BTN = $('#fx-del');
 
     let items = [];
     let sel = 'EURUSD=X';
@@ -120,6 +131,19 @@
     let W = 0, H = 0;
     let snapCache = null;
     const cache = new Map();
+
+    /* chart markup: drawings live in this browser's localStorage, per pair */
+    let tool = 'cursor';
+    let color = '#c8ff2e';
+    let selectedId = null;
+    let pending = null;
+    let live = null;
+    let creating = false;
+    let grab = null;
+    let geo = { ok: false };
+    const MARK_KEY = 'tm_fx_markup_v1';
+    let MARK = {};
+    const UNDO = new Map();
 
     try {
       const q = new URLSearchParams(location.search);
@@ -232,6 +256,7 @@
       const pts = (detail && Array.isArray(detail.points) ? detail.points : []).filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0);
       const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       if (!pts.length) {
+        geo = { ok: false };
         ctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillStyle = 'rgba(220,230,245,.7)';
         ctx.textAlign = 'center';
@@ -263,6 +288,7 @@
       const step = plotW / Math.max(1, n);
       const xOf = (i) => padL + (i + 0.5) * step;
       const cw = Math.max(1.4, Math.min(9, step * 0.62));
+      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, lo, hi, pip: pipSize(cur), xOf, yOf };
 
       /* price grid and labels */
       ctx.font = font;
@@ -345,6 +371,9 @@
       ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       ctx.fillText(px(last.c), padL + plotW + 6, ly + 3);
 
+      /* drawings on the chart */
+      drawMarkup();
+
       /* crosshair and tooltip */
       if (hover != null && hover >= 0 && hover < n) {
         const p = pts[hover];
@@ -385,6 +414,377 @@
     };
 
     const drawSoon = raf(draw);
+
+    /* ---- chart markup: level, trend, zone, fib and pen drawings ---- */
+    const pipSize = (it) => {
+      if (it && /JPY/i.test(String(it.symbol || ''))) return 0.01;
+      const d = it && it.digits != null ? it.digits : 4;
+      return d >= 4 ? 0.0001 : 0;
+    };
+    const keyOf = () => String(sel || '');
+    const loadMark = () => {
+      MARK = {};
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(MARK_KEY) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          Object.keys(raw).forEach((k) => {
+            if (Array.isArray(raw[k])) MARK[k] = raw[k].filter((d) => d && d.kind && Array.isArray(d.pts));
+          });
+        }
+      } catch (e) { MARK = {}; }
+    };
+    const saveMark = () => {
+      try { window.localStorage.setItem(MARK_KEY, JSON.stringify(MARK)); } catch (e) { /* storage off */ }
+    };
+    const listAll = () => {
+      const l = MARK[keyOf()];
+      return Array.isArray(l) ? l : [];
+    };
+    const listFor = () => listAll().filter((d) => (d.r || '1d') === range);
+    const setAll = (list) => {
+      if (list && list.length) MARK[keyOf()] = list;
+      else delete MARK[keyOf()];
+      saveMark();
+    };
+    const undoKey = () => keyOf() + '|' + range;
+    const markSnap = () => JSON.stringify(MARK[keyOf()] || []);
+    const pushUndo = () => {
+      const k = undoKey();
+      const stack = UNDO.get(k) || [];
+      stack.push(markSnap());
+      if (stack.length > 30) stack.shift();
+      UNDO.set(k, stack);
+      syncButtons();
+    };
+    const syncButtons = () => {
+      if (UNDO_BTN) UNDO_BTN.disabled = !((UNDO.get(undoKey()) || []).length);
+      if (DEL_BTN) {
+        DEL_BTN.disabled = !(selectedId && listAll().some((d) => d.id === selectedId));
+      }
+    };
+    const undo = () => {
+      const k = undoKey();
+      const stack = UNDO.get(k) || [];
+      const prev = stack.pop();
+      if (prev == null) return;
+      UNDO.set(k, stack);
+      try {
+        const back = JSON.parse(prev);
+        if (Array.isArray(back) && back.length) MARK[keyOf()] = back;
+        else delete MARK[keyOf()];
+      } catch (e) { /* ignore */ }
+      saveMark();
+      selectedId = null;
+      pending = null;
+      live = null;
+      creating = false;
+      grab = null;
+      syncButtons();
+      draw();
+    };
+    const deleteSelected = () => {
+      if (!selectedId) return;
+      const list = listAll();
+      if (!list.some((d) => d.id === selectedId)) { selectedId = null; syncButtons(); draw(); return; }
+      pushUndo();
+      setAll(list.filter((d) => d.id !== selectedId));
+      selectedId = null;
+      syncButtons();
+      draw();
+    };
+
+    /* chart geometry, filled in by draw() */
+    const xOfT = (t) => {
+      if (!geo.ok) return 0;
+      const pts = geo.pts;
+      const n = pts.length;
+      if (t <= pts[0].t) return geo.xOf(0);
+      if (t >= pts[n - 1].t) return geo.xOf(n - 1);
+      let a = 0, b = n - 1;
+      while (b - a > 1) {
+        const m = (a + b) >> 1;
+        if (pts[m].t <= t) a = m; else b = m;
+      }
+      const span = Math.max(1, pts[b].t - pts[a].t);
+      return geo.xOf(a) + (geo.xOf(b) - geo.xOf(a)) * ((t - pts[a].t) / span);
+    };
+    const tOfX = (x) => {
+      if (!geo.ok) return 0;
+      const pts = geo.pts;
+      const n = pts.length;
+      const i = clamp((x - padL) / Math.max(1, geo.step) - 0.5, 0, n - 1);
+      const a = Math.floor(i);
+      const b = Math.min(n - 1, a + 1);
+      return pts[a].t + (pts[b].t - pts[a].t) * (i - a);
+    };
+    const pOfY = (y) => {
+      if (!geo.ok) return 0;
+      const f = clamp((geo.priceBottom - y) / Math.max(1, geo.priceBottom - geo.priceTop), 0, 1);
+      return geo.lo + (geo.hi - geo.lo) * f;
+    };
+    const yOfP = (p) => {
+      if (!geo.ok) return 0;
+      return geo.priceBottom - (p - geo.lo) / Math.max(1e-12, geo.hi - geo.lo) * (geo.priceBottom - geo.priceTop);
+    };
+    const indexAt = (x) => clamp(Math.floor((x - padL) / Math.max(1, geo.step || 1)), 0, geo.pts.length - 1);
+    /* y snaps to a candle high or low when within 12 px, else the price under the pointer */
+    const snapY = (c, y) => {
+      const yh = yOfP(c.h), yl = yOfP(c.l);
+      if (Math.abs(y - yh) <= 12 && Math.abs(y - yh) <= Math.abs(y - yl)) return c.h;
+      if (Math.abs(y - yl) <= 12) return c.l;
+      return pOfY(y);
+    };
+    const snapAt = (x, y) => {
+      const c = geo.pts[indexAt(x)];
+      return { t: c.t, p: snapY(c, y) };
+    };
+    const freeAt = (x, y) => {
+      const c = geo.pts[indexAt(x)];
+      return { t: tOfX(x), p: snapY(c, y) };
+    };
+    const distSeg = (px, py, x1, y1, x2, y2) => {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = dx * dx + dy * dy;
+      let t = len ? ((px - x1) * dx + (py - y1) * dy) / len : 0;
+      t = clamp(t, 0, 1);
+      return Math.hypot(px - (x1 + dx * t), py - (y1 + dy * t));
+    };
+    const hitMark = (x, y) => {
+      if (!geo.ok) return null;
+      const list = listFor();
+      for (let k = list.length - 1; k >= 0; k -= 1) {
+        const d = list[k];
+        const pts = Array.isArray(d.pts) ? d.pts : [];
+        if (!pts.length) continue;
+        if (d.kind === 'level') {
+          if (x >= padL - 2 && x <= padL + geo.plotW + 2 && Math.abs(y - yOfP(pts[0].p)) <= 9) return { id: d.id, handle: null };
+        } else if (d.kind === 'zone') {
+          if (pts.length < 2) continue;
+          const xa = xOfT(pts[0].t), xb = xOfT(pts[1].t);
+          const ya = yOfP(pts[0].p), yb = yOfP(pts[1].p);
+          if (x >= Math.min(xa, xb) - 4 && x <= Math.max(xa, xb) + 4 && y >= Math.min(ya, yb) - 4 && y <= Math.max(ya, yb) + 4) return { id: d.id, handle: null };
+        } else if (d.kind === 'trend') {
+          if (pts.length < 2) continue;
+          if (distSeg(x, y, xOfT(pts[0].t), yOfP(pts[0].p), xOfT(pts[1].t), yOfP(pts[1].p)) <= 8) return { id: d.id, handle: null };
+        } else if (d.kind === 'fib') {
+          if (pts.length < 2) continue;
+          const xa = xOfT(pts[0].t), xb = xOfT(pts[1].t);
+          const x1 = Math.min(xa, xb), x2 = Math.max(xa, xb);
+          if (x < x1 - 6 || x > x2 + 6) continue;
+          let hit = false;
+          for (let j = 0; j < FIB_LEVELS.length; j += 1) {
+            const price = pts[1].p + (pts[0].p - pts[1].p) * FIB_LEVELS[j];
+            if (Math.abs(y - yOfP(price)) <= 6) { hit = true; break; }
+          }
+          if (hit) return { id: d.id, handle: null };
+        } else if (d.kind === 'pen') {
+          for (let j = 1; j < pts.length; j += 1) {
+            if (distSeg(x, y, xOfT(pts[j - 1].t), yOfP(pts[j - 1].p), xOfT(pts[j].t), yOfP(pts[j].p)) <= 9) return { id: d.id, handle: null };
+          }
+        }
+      }
+      return null;
+    };
+    const hitHandle = (x, y) => {
+      if (!selectedId || !geo.ok) return null;
+      const d = listAll().find((v) => v.id === selectedId);
+      if (!d || (d.r || '1d') !== range) return null;
+      const pts = Array.isArray(d.pts) ? d.pts : [];
+      const count = d.kind === 'pen' ? 0 : d.kind === 'level' ? 1 : Math.min(2, pts.length);
+      for (let i = 0; i < count; i += 1) {
+        if (Math.hypot(x - xOfT(pts[i].t), y - yOfP(pts[i].p)) <= 11) return 'p' + i;
+      }
+      return null;
+    };
+
+    const tag = (text, x, y, col) => {
+      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      const tw = Math.min(geo.plotW - 4, ctx.measureText(text).width + 10);
+      const th = 15;
+      const bx = clamp(x, padL, Math.max(padL, padL + geo.plotW - tw));
+      const by = clamp(y, geo.priceTop, Math.max(geo.priceTop, H - padB - th));
+      ctx.fillStyle = 'rgba(8,10,18,.92)';
+      ctx.strokeStyle = hexA(col, 0.55);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 4);
+      else ctx.rect(bx, by, tw, th);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.textAlign = 'left';
+      ctx.fillText(text, bx + 5, by + 11, Math.max(10, tw - 10));
+    };
+    const dotAt = (x, y, col) => {
+      ctx.beginPath();
+      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#0a0a0c';
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    };
+
+    const drawMarkup = () => {
+      if (!geo.ok) return;
+      const cur = geo.it;
+      const dg = cur && cur.digits != null ? cur.digits : 4;
+      const pip = geo.pip;
+      const list = listFor().slice();
+      if (live && (!live.r || live.r === range)) list.push(live);
+      if (pending && (!pending.r || pending.r === range)) list.push(pending);
+      list.forEach((d) => {
+        const col = d.color || '#c8ff2e';
+        const pts = Array.isArray(d.pts) ? d.pts : [];
+        if (!pts.length) return;
+        const sel = d.id && d.id === selectedId;
+        if (d.kind === 'level') {
+          const y = yOfP(pts[0].p);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = sel ? 2 : 1.5;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + geo.plotW, y);
+          ctx.stroke();
+          tag(fmtPx(pts[0].p, dg), padL + geo.plotW, y - 16, col);
+        } else if (d.kind === 'trend') {
+          if (pts.length < 2) return;
+          const xa = xOfT(pts[0].t), ya = yOfP(pts[0].p);
+          const xb = xOfT(pts[1].t), yb = yOfP(pts[1].p);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = sel ? 2.2 : 1.6;
+          ctx.beginPath();
+          ctx.moveTo(xa, ya);
+          ctx.lineTo(xb, yb);
+          ctx.stroke();
+          const diff = pts[1].p - pts[0].p;
+          const up = diff >= 0;
+          const label = pip > 0
+            ? (up ? '▲ ' : '▼ ') + Math.abs(diff / pip).toFixed(1) + ' pips'
+            : (up ? '▲ ' : '▼ ') + fmtPx(Math.abs(diff), dg);
+          const span = Math.hypot(xb - xa, yb - ya);
+          if (span >= 8) tag(label, (xa + xb) / 2 - 28, (ya + yb) / 2 - 20, col);
+        } else if (d.kind === 'zone') {
+          if (pts.length < 2) return;
+          const xa = xOfT(pts[0].t), xb = xOfT(pts[1].t);
+          const ya = yOfP(pts[0].p), yb = yOfP(pts[1].p);
+          const x = Math.min(xa, xb), w = Math.max(1, Math.abs(xb - xa));
+          const top = Math.min(ya, yb), h = Math.max(1, Math.abs(yb - ya));
+          ctx.fillStyle = hexA(col, 0.14);
+          ctx.fillRect(x, top, w, h);
+          ctx.strokeStyle = hexA(col, sel ? 0.95 : 0.7);
+          ctx.lineWidth = sel ? 1.6 : 1.2;
+          ctx.strokeRect(x, top, w, h);
+          const hi = Math.max(pts[0].p, pts[1].p), lo = Math.min(pts[0].p, pts[1].p);
+          const label = fmtPx(hi, dg) + ' – ' + fmtPx(lo, dg) + (pip > 0 ? ' · ' + ((hi - lo) / pip).toFixed(1) + ' pips' : '');
+          if (w >= 6 || h >= 6) tag(label, x + 4, top + 4, col);
+        } else if (d.kind === 'fib') {
+          if (pts.length < 2) return;
+          const xa = xOfT(pts[0].t), xb = xOfT(pts[1].t);
+          const x1 = Math.min(xa, xb), w = Math.max(1, Math.abs(xb - xa));
+          const pa = pts[0].p, pb = pts[1].p;
+          const y0 = yOfP(pb), y1 = yOfP(pa);
+          ctx.fillStyle = hexA(col, 0.07);
+          ctx.fillRect(x1, Math.min(y0, y1), w, Math.max(1, Math.abs(y1 - y0)));
+          ctx.strokeStyle = hexA(col, 0.55);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(xa, yOfP(pa));
+          ctx.lineTo(xb, yOfP(pb));
+          ctx.stroke();
+          const room = w >= 12 && Math.abs(y1 - y0) >= 12;
+          FIB_LEVELS.forEach((r) => {
+            const price = pb + (pa - pb) * r;
+            const y = yOfP(price);
+            if (y < geo.priceTop - 4 || y > H - padB + 4) return;
+            ctx.strokeStyle = hexA(col, r === 0 || r === 1 ? 0.85 : 0.55);
+            ctx.lineWidth = r === 0 || r === 1 ? 1.4 : 1;
+            ctx.beginPath();
+            ctx.moveTo(x1, y);
+            ctx.lineTo(x1 + w, y);
+            ctx.stroke();
+            if (room) tag(String(r) + ' · ' + fmtPx(price, dg), x1 + w + 2, y - 15, col);
+          });
+        } else if (d.kind === 'pen') {
+          if (pts.length >= 2) {
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 2;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            pts.forEach((pt, i) => {
+              const x = xOfT(pt.t), y = yOfP(pt.p);
+              if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+            });
+            ctx.stroke();
+          }
+        }
+        if (sel && d.kind !== 'pen') {
+          const count = d.kind === 'level' ? 1 : Math.min(2, pts.length);
+          for (let i = 0; i < count; i += 1) dotAt(xOfT(pts[i].t), yOfP(pts[i].p), col);
+        }
+      });
+      if (pending && pending.pts.length) {
+        const p0 = pending.pts[0];
+        dotAt(xOfT(p0.t), yOfP(p0.p), pending.color || '#c8ff2e');
+      }
+    };
+
+    const commitMark = (d) => {
+      pushUndo();
+      const list = listAll().slice();
+      d.id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      d.r = range;
+      list.push(d);
+      setAll(list);
+      selectedId = d.id;
+      syncButtons();
+      draw();
+    };
+
+    const setTool = (t) => {
+      if (!t) return;
+      tool = t;
+      pending = null;
+      live = null;
+      creating = false;
+      grab = null;
+      if (t !== 'cursor') { selectedId = null; hover = null; }
+      TOOL_BTNS.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fxTool === tool)));
+      try { canvas.style.touchAction = tool === 'cursor' ? '' : 'none'; } catch (e) { /* ignore */ }
+      syncButtons();
+      draw();
+    };
+
+    const setColor = (c) => {
+      if (!c) return;
+      color = c;
+      COLOR_BTNS.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fxColor === color)));
+      if (selectedId) {
+        const list = listAll();
+        const d = list.find((v) => v.id === selectedId);
+        if (d && (d.color || '') !== color) {
+          pushUndo();
+          d.color = color;
+          setAll(list);
+        }
+      }
+      if (live) live.color = color;
+      if (pending) pending.color = color;
+      draw();
+    };
+
+    const localPt = (e) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    const clearDrawState = () => {
+      pending = null;
+      live = null;
+      creating = false;
+      grab = null;
+      syncButtons();
+    };
 
     /* the trader view: the chart card fills the screen (native fullscreen where
        the browser allows it, a fixed overlay everywhere else) */
@@ -555,6 +955,8 @@
       setHead(pre || (detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel)));
       detail = null;
       chartState = 'loading';
+      selectedId = null;
+      clearDrawState();
       draw();
       shareUrl();
       loadChart(false).then(chartStatus);
@@ -637,9 +1039,175 @@
       return clamp(Math.floor((x - padL) / step), 0, pts.length - 1);
     };
 
-    canvas.addEventListener('pointermove', (e) => { const i = ptIndex(e); if (i !== hover) { hover = i; drawSoon(); } });
-    canvas.addEventListener('pointerdown', (e) => { const i = ptIndex(e); if (i != null) { hover = i; drawSoon(); } });
-    canvas.addEventListener('pointerleave', () => { if (hover != null) { hover = null; drawSoon(); } });
+    const capture = (e) => {
+      try { if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!geo.ok) return;
+      const at = localPt(e);
+      const x = at.x, y = at.y;
+      if (tool === 'cursor') {
+        if (pending) { pending = null; syncButtons(); }
+        const h = hitHandle(x, y);
+        if (h) {
+          const d = listAll().find((v) => v.id === selectedId);
+          if (d) {
+            grab = { id: d.id, handle: h, t0: tOfX(x), p0: pOfY(y), orig: JSON.parse(JSON.stringify(d.pts)), x0: x, y0: y, moved: false };
+            capture(e);
+            e.preventDefault();
+            draw();
+            return;
+          }
+        }
+        const hit = hitMark(x, y);
+        if (hit) {
+          const d = listAll().find((v) => v.id === hit.id);
+          selectedId = hit.id;
+          if (d) {
+            grab = { id: d.id, handle: null, t0: tOfX(x), p0: pOfY(y), orig: JSON.parse(JSON.stringify(d.pts)), x0: x, y0: y, moved: false };
+            capture(e);
+          }
+          syncButtons();
+          draw();
+          e.preventDefault();
+          return;
+        }
+        if (selectedId) { selectedId = null; syncButtons(); }
+        const i = ptIndex(e);
+        if (i != null) hover = i;
+        draw();
+        return;
+      }
+      e.preventDefault();
+      capture(e);
+      if (tool === 'level') {
+        creating = true;
+        live = { kind: 'level', color: color, r: range, pts: [snapAt(x, y)] };
+        draw();
+        return;
+      }
+      if (tool === 'pen') {
+        creating = true;
+        live = { kind: 'pen', color: color, r: range, pts: [freeAt(x, y)] };
+        live.px = x;
+        live.py = y;
+        draw();
+        return;
+      }
+      /* trend, zone and fib: tap-tap on the second point, or press-drag-release */
+      if (pending && pending.kind === tool) {
+        pending.pts[1] = snapAt(x, y);
+        const d = pending;
+        pending = null;
+        commitMark(d);
+        return;
+      }
+      const p0 = snapAt(x, y);
+      creating = true;
+      live = { kind: tool, color: color, r: range, pts: [p0, { t: p0.t, p: p0.p }] };
+      draw();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!geo.ok) return;
+      const at = localPt(e);
+      const x = at.x, y = at.y;
+      if (grab) {
+        const d = listAll().find((v) => v.id === grab.id);
+        if (!d) { grab = null; return; }
+        if (!grab.moved && Math.hypot(x - grab.x0, y - grab.y0) < 3) return;
+        if (!grab.moved) { pushUndo(); grab.moved = true; }
+        const orig = grab.orig;
+        if (grab.handle && (d.kind === 'level' || d.kind === 'trend' || d.kind === 'zone' || d.kind === 'fib')) {
+          const idx = grab.handle === 'p0' ? 0 : 1;
+          const sp = snapAt(x, y);
+          d.pts[idx] = { t: sp.t, p: sp.p };
+        } else if (d.kind === 'level') {
+          const sp = snapAt(x, y);
+          d.pts[0] = { t: sp.t, p: sp.p };
+        } else {
+          const dt = tOfX(x) - grab.t0;
+          const dp = pOfY(y) - grab.p0;
+          d.pts = orig.map((pt) => ({ t: pt.t + dt, p: pt.p + dp }));
+        }
+        saveMark();
+        drawSoon();
+        return;
+      }
+      if (creating && live) {
+        if (live.kind === 'level') {
+          live.pts[0] = snapAt(x, y);
+        } else if (live.kind === 'pen') {
+          if (Math.hypot(x - live.px, y - live.py) >= 3) {
+            if (live.pts.length < 400) live.pts.push(freeAt(x, y));
+            live.px = x;
+            live.py = y;
+          }
+        } else {
+          live.pts[1] = snapAt(x, y);
+        }
+        drawSoon();
+        return;
+      }
+      if (pending) {
+        pending.pts[1] = snapAt(x, y);
+        drawSoon();
+        return;
+      }
+      if (tool === 'cursor') {
+        const i = ptIndex(e);
+        if (i !== hover) { hover = i; drawSoon(); }
+      } else if (hover != null) {
+        hover = null;
+        drawSoon();
+      }
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (grab) {
+        if (grab.moved) saveMark();
+        grab = null;
+        syncButtons();
+        draw();
+        return;
+      }
+      if (creating && live) {
+        const d = live;
+        creating = false;
+        live = null;
+        if (d.kind === 'level') {
+          commitMark(d);
+        } else if (d.kind === 'pen') {
+          if (d.pts.length >= 2) commitMark(d);
+          else draw();
+        } else {
+          const a = d.pts[0], b = d.pts[1];
+          const moved = Math.hypot(xOfT(b.t) - xOfT(a.t), yOfP(b.p) - yOfP(a.p)) >= 6;
+          if (moved) {
+            commitMark(d);
+          } else {
+            d.pts[1] = { t: a.t, p: a.p };
+            pending = d;
+            syncButtons();
+            draw();
+          }
+        }
+      }
+    });
+
+    canvas.addEventListener('pointercancel', () => {
+      if (grab) { if (grab.moved) saveMark(); grab = null; syncButtons(); draw(); }
+      else if (creating || live) { creating = false; live = null; draw(); }
+    });
+    canvas.addEventListener('pointerleave', () => {
+      if (!grab && !creating && !pending && hover != null) { hover = null; drawSoon(); }
+    });
+
+    TOOL_BTNS.forEach((b) => b.addEventListener('click', () => { setTool(b.dataset.fxTool); track('forex'); }));
+    COLOR_BTNS.forEach((b) => b.addEventListener('click', () => { setColor(b.dataset.fxColor); track('forex'); }));
+    if (UNDO_BTN) UNDO_BTN.addEventListener('click', () => { undo(); track('forex'); });
+    if (DEL_BTN) DEL_BTN.addEventListener('click', () => { deleteSelected(); track('forex'); });
 
     if (LIST) {
       LIST.addEventListener('click', (e) => {
@@ -658,6 +1226,8 @@
         hover = null;
         detail = null;
         chartState = 'loading';
+        selectedId = null;
+        clearDrawState();
         draw();
         shareUrl();
         loadChart(false).then(chartStatus);
@@ -684,7 +1254,23 @@
     document.addEventListener('fullscreenchange', onFsChange);
     document.addEventListener('webkitfullscreenchange', onFsChange);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && CARD && CARD.classList.contains('is-full')) exitFull();
+      const tgt = e.target;
+      if (tgt && /^(INPUT|SELECT|TEXTAREA)$/.test(tgt.tagName || '')) return;
+      if (e.key === 'Escape') {
+        if (pending || live || creating || grab) {
+          clearDrawState();
+          draw();
+          e.preventDefault();
+          return;
+        }
+        if (CARD && CARD.classList.contains('is-full')) exitFull();
+        return;
+      }
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        if (!selectedId) return;
+        deleteSelected();
+        e.preventDefault();
+      }
     });
     window.addEventListener('resize', () => { resize(); draw(); });
     document.addEventListener('visibilitychange', () => {
@@ -693,7 +1279,11 @@
     });
 
     RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
+    loadMark();
     resize();
+    setTool(tool);
+    setColor(color);
+    syncButtons();
     draw();
     setStatus('Loading the rates…');
     (async () => {

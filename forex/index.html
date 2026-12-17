@@ -104,11 +104,27 @@
             <button class="sky-btn" type="button" id="fx-full" aria-label="Trader view: the chart fills the screen">Trader view</button>
             <button class="sky-btn sky-btn--ghost fx-only" type="button" id="fx-close">Close</button>
           </div>
+          <div class="fx-tools" role="toolbar" aria-label="Chart markup">
+            <button class="sky-btn" type="button" data-fx-tool="cursor" aria-pressed="true">Cursor</button>
+            <button class="sky-btn" type="button" data-fx-tool="level" aria-pressed="false">Level</button>
+            <button class="sky-btn" type="button" data-fx-tool="trend" aria-pressed="false">Trend</button>
+            <button class="sky-btn" type="button" data-fx-tool="zone" aria-pressed="false">Zone</button>
+            <button class="sky-btn" type="button" data-fx-tool="fib" aria-pressed="false">Fib</button>
+            <button class="sky-btn" type="button" data-fx-tool="pen" aria-pressed="false">Pen</button>
+            <span class="fx-colors" role="group" aria-label="Drawing colour">
+              <button class="fx-color" type="button" data-fx-color="#c8ff2e" style="--c:#c8ff2e" aria-label="Lime" aria-pressed="true"></button>
+              <button class="fx-color" type="button" data-fx-color="#19e7ff" style="--c:#19e7ff" aria-label="Cyan" aria-pressed="false"></button>
+              <button class="fx-color" type="button" data-fx-color="#ff2e88" style="--c:#ff2e88" aria-label="Pink" aria-pressed="false"></button>
+              <button class="fx-color" type="button" data-fx-color="#ffe64d" style="--c:#ffe64d" aria-label="Yellow" aria-pressed="false"></button>
+            </span>
+            <button class="sky-btn sky-btn--ghost" type="button" id="fx-undo" disabled>Undo</button>
+            <button class="sky-btn sky-btn--ghost" type="button" id="fx-del" disabled>Delete</button>
+          </div>
           <div class="mk-stage" id="fx-stage">
-            <canvas id="fx-canvas" tabindex="0" aria-label="Live candlestick chart of the selected currency pair. Move your finger or pointer over the chart to read each candle's open, high, low, close and volume."></canvas>
+            <canvas id="fx-canvas" tabindex="0" aria-label="Live candlestick chart of the selected currency pair. Move your finger or pointer over the chart to read each candle's open, high, low, close and volume, or pick a markup tool to draw levels, trendlines, zones, Fibonacci retracements and pen lines on it."></canvas>
           </div>
           <p class="mk-status" id="fx-status" aria-live="polite">Loading the rates…</p>
-          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles and “1 month” is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen — pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page.</p>
+          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles and “1 month” is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen — pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page. Draw on the chart with <strong>Cursor</strong>, <strong>Level</strong>, <strong>Trend</strong>, <strong>Zone</strong>, <strong>Fib</strong> and <strong>Pen</strong>: points snap to candle highs and lows, a drawing can be selected, dragged or deleted, and Undo steps back — drawings stay in this browser only, saved for the pair and range, and are never sent anywhere.</p>
         </div>
 
         <div class="card">
@@ -176,7 +192,7 @@
           </details>
           <details>
             <summary>Is anything stored or do I need an account?</summary>
-            <p>No account and no stored data. This page asks this site's <code>/api/forex</code> route for the pair list and the selected chart; only that request goes out, nothing is saved on our side. The pair and range stay in your address bar so you can share the chart.</p>
+            <p>No account. This page asks this site's <code>/api/forex</code> route for the pair list and the selected chart; only that request goes out, nothing is saved on our side. The pair and range stay in your address bar so you can share the chart. Anything you draw on the chart — levels, trendlines, zones, Fibonacci retracements and pen lines — is kept in this browser's localStorage, per pair and range, and is never uploaded.</p>
           </details>
         </div>
       </div>
