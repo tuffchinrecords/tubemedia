@@ -1,13 +1,61 @@
 {
-  "generatedAt": "2026-12-16T23:37:54.659Z",
+  "generatedAt": "2026-12-17T01:30:49.456Z",
   "items": [
+    {
+      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+      "link": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 01:09:22 +0000",
+      "excerpt": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps."
+    },
+    {
+      "title": "Muse Video 2 vs Vidu S3: A Renderer vs a Performer",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBSX3dFSFFGM1JpZmRxek5TRlpNYV8xam5CanNFcnVtcU1DdzM0bkRjTGNpYkROU09TR2ZrXzMtaE81VW5YNHZJSnctM0dmdkwwZEluWmdYdjBtNU9DM3kxdjVOOFk?oc=5",
+      "source": "OrcaRouter",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 01:00:21 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Muse Video 2 vs Runway Gen 4.5: A Model vs a Studio",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FdTZmWUw4RF9kTTNud0FCamZuN1cxTmk3R3ByTUxaS1ZRYmgtdVRjR3hxbVhQQmlSUzRZM1hnZWhmVTYtQk9Jcm1wX1BTUlZfQ2dVVlhzVW5OZjk3MHpxRkFfOW0wdWRJT3ZXNzJB?oc=5",
+      "source": "OrcaRouter",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 00:59:09 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Muse Video 2 vs MiniMax H3: Same Price, 99 Elo Apart",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBWNTJQaUxWMVR2YzdRNEtNNmFtblpnTG54Qmlrb0ZQTEVzVW5yWEctbU91eGYwMXpaZWdrZDdpclRiYjVoXzQyM1dwRGh5cUhhLS1GWUhuU29hNDBnNzljUU52MkJ1UnFj?oc=5",
+      "source": "OrcaRouter",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 00:57:12 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+      "link": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 00:21:58 +0000",
+      "excerpt": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the…"
+    },
+    {
+      "title": "DeepSeek Harness' new Creator Mode creates plugins from prompts",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE42S1N3NlBTRjBLVlBsbk5FOGNLWUpfYm5rNVhwNUFSdldTNTB6d3FrOFFJVUlhTlVXOW1sSVBSS2RLRWZIanNENEMtVW9vZlJrS3hrMjRfdlR1SUpKdHhGaENzNkVJdw?oc=5",
+      "source": "Mashable",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 23:17:39 GMT",
+      "excerpt": ""
+    },
     {
       "title": "'I can practically smell the quince': AI nostalgia videos revive Korea’s unrecorded everyday memories",
       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPYUd0czRITTBHTnRhY1paTFk0dTAzdzZKaktOQkQ5dUcxRHZDUVJSVi1IeGRVZVpjTms1d2pTbUl0eU42eVhkUlEtdlJ5SUpjREtubTFmUEJ2U2NSUWtqeWFlZGF5LUoxc2FHQjB3S2duU3lVUGFkcnZGcHBZeDVmYjVOYXVad2dDdnZ4alBKYjA5TzFuOXZTMWJNaERZd0JDMEUxQU05ZmZPNjRycnFlZU5hSVJlcTZNVHZDNW1JSDNveGEyeTFzaE1CSGtXbW9IZWVtQkdCVVlVLUlXNzZVbTh4SV9wQQ?oc=5",
-      "source": "Google News — AI video generation",
+      "source": "Korea JoongAng Daily",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 22:03:32 GMT",
-      "excerpt": "'I can practically smell the quince': AI nostalgia videos revive Korea’s unrecorded everyday memories Korea JoongAng Daily"
+      "excerpt": ""
     },
     {
       "title": "Google launches Titanium, its first dedicated frontier cyber model",
@@ -16,6 +64,22 @@
       "category": "ai",
       "date": "Wed, 16 Dec 2026 22:01:11 +0000",
       "excerpt": "Google's first dedicated frontier cyber model boasts significant powers and was used to help researchers uncover zero-day vulnerabilities in critical systems, the company says."
+    },
+    {
+      "title": "Agentic Video Production Platforms: Google Introduces Its Redesigned Flow Agent",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1QQVY1OWZndXBkclJ6V1BxRDZISU9OaWlENmdGdHpNUWNDRVMwZFBrN3hvanQ4eENaM3lPUmhaZ3dybzc2aVVkMWRYQm1sRVNhNzk4dVZyRUZXdTVtUXRDYlZiYVVDQW1OU2pRVGh4bHBnMkstNTdVeQ?oc=5",
+      "source": "Trend Hunter",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 21:14:27 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "YouTube Music Starts Labeling AI-Generated Tracks",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdGNkRjFGcjB0LW9zYTBYRjJ2c21LVVk5OHFnSEhzcWtvdWl6LTNhbFhUYWlHUmpXNnJXV2xuUFEyODN2cjhMODVfLVVwSW1YLVFOSnIzOS01X0JHem04aER5ZWE1ckNVZk93MGhMenhMTW9sMWllYzFFMzBfSWlVNGtjN1oyTk5JZHpuazBkT0MzYXM2WjRjYk51aw?oc=5",
+      "source": "Brief IA",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 21:12:55 GMT",
+      "excerpt": ""
     },
     {
       "title": "State AGs say they don’t need new laws to rein in frontier AI",
@@ -44,18 +108,10 @@
     {
       "title": "YouTube Music finally makes it possible to identify AI-generated music, but we really just want to remove it entirely",
       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQSHI1R3VwZ2d4SjRFeWl1RV9sYWxFdnJGSmNxWFh2MENxTDg4R2xud0Y3dkFRcklwdTh5ZXh2YTFYNVlSM1ZzLXhFbzUyc1c5b09GZS05UEQ5OEZIZlhxS2RtZXNmdmpUZlBqcU9aa3otZzdNS0xkRUpsWjRvUUtlWkx3aUJuU1NqbkxrWUFxN1dOWHhYOWtRMXNMdVgzMjNiUjdtQ1ByWnZxaWhPV3VTNHZaZU44M3FiTU9SVlBYOU1BU0xHNzBNdVk5bnh6SEhKd3JfbDBwT3ljWHFJSHo2bUMzdWFydw?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "source": "9to5Google",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 20:25:00 GMT",
-      "excerpt": "YouTube Music finally makes it possible to identify AI-generated music, but we really just want to remove it entirely 9to5Google"
-    },
-    {
-      "title": "YouTube Music finally makes it possible to identify AI-generated music, but we really just want to remove it entirely",
-      "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQNThnYjJpdUtZQVBfT3ZLTDFGS1ZHdWRrYVhIVmp6S2IzZGVQaWx3UmU1VTJhTlh5YU9QU1llY28tcGFrYTFVckl0Nm1kZ0RQVkxmUXBjOWdaR29Wd0ozLW4tcUFuYlNGVTdhandSdkJLVnlvZ1pscHRkRHliejNZNldPQnVGMTIyWnZrY2tLX2NUQjl1blItempnWHlUZ3ZsTmdaNXVIZzVwVUZIcTFkaWpjY1ZwX0JaRFhUTVJQVHZxVk9lYXlqR1BxZ3ljRU9lVGRXcTZqRVRwcHplM0YzLVlOZ1ZId1pacmxOcTY5SjBZNHV0OVJwNFhCUHcwYWJW?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 20:25:00 GMT",
-      "excerpt": "YouTube Music finally makes it possible to identify AI-generated music, but we really just want to remove it entirely 9to5Google"
+      "excerpt": ""
     },
     {
       "title": "Google scraps plan to force schools to allow AI summaries to use search",
@@ -68,18 +124,18 @@
     {
       "title": "A.I. Slop is everywhere",
       "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1oYm5PcV9ibS1Bd0N2ZHJWZXV2SHNjWUNnUm1fallaQzRDTDFlQUt3TkFRM0RQYnBUUGhB?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "source": "Howl.Link",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 19:56:20 GMT",
-      "excerpt": "A.I. Slop is everywhere Howl.Link"
+      "excerpt": ""
     },
     {
       "title": "‘You’d Be Silly Not to Use A.I.’: Fortnite’s Creators Push Back",
       "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNaVR0UjZ0TWFXYTJHMW9tNDh1eHpQZXJ1eHhIVVh0MFVBOFNmZGkxSGhUVmdlUUU2bHNWa2IzNFlQakJJMVdybDFsZFRXWDQ2V0RqUzdYS0dZWnNINGRCNHJrX0c4ZnN0TFE5TjJndkROR3d4am9fR3FCbWxzOHM0aXNDZk52UQ?oc=5",
-      "source": "Google News — AI for creators",
+      "source": "The New York Times",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 19:39:04 GMT",
-      "excerpt": "‘You’d Be Silly Not to Use A.I.’: Fortnite’s Creators Push Back The New York Times"
+      "excerpt": ""
     },
     {
       "title": "Cyera, a cybersecurity startup focused on agent safety, raises $1B",
@@ -100,50 +156,50 @@
     {
       "title": "ByteDance's Seedance 2.6 arrives this week in flagship and Flash versions, with better editing and clip extension",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRV82SHY0Tlp3b2ZyU1hBcUdjcUtFald2Mm1UVWFPNjd0dndYQVRFekhKVkpxbWRQaWdqYkdieGNXS2psX0FzVXdTSnhmUE9YYWVtVGtzbGp4ZzN1aVNhblVQV1RzdmJZaGhOSGxFdUh5VWpTOFo0dWpRQnBpOTZQaEpoa1FuVU8xTUVFMHNIS2NtY04wMlo3cUxUb3Z3OWFrOGc?oc=5",
-      "source": "Google News — AI video generation",
+      "source": "OpenTools",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 18:31:48 GMT",
-      "excerpt": "ByteDance's Seedance 2.6 arrives this week in flagship and Flash versions, with better editing and clip extension OpenTools"
+      "excerpt": ""
     },
     {
       "title": "PixVerse V7 makes 60-second AI videos with sound and tops the text-to-video leaderboard",
       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPX3o1SjVUc3BWUGFqTEg0T3RHMC1wSjN5VHNST3drSHQzZUV5anhnRnA5eElFSHlNTFBFVklYTzhHNVAya3I2R2RIaTJ3UGlRQXFkVW1SZFA5RjFESXd0eVhaN19ZQ19waU5PeHc1dm5BTUhPdVdqWGZSU0ppcmdsVzdqQnI1dkY5NXRBektKUGw3MWhyUkttNkxQTzZHanhXVHFyNA?oc=5",
-      "source": "Google News — AI video generation",
+      "source": "OpenTools",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 18:29:08 GMT",
-      "excerpt": "PixVerse V7 makes 60-second AI videos with sound and tops the text-to-video leaderboard OpenTools"
+      "excerpt": ""
     },
     {
       "title": "Google shares three ways to scale ad creative with AI and creators in 2027",
       "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcEtwaGRVR3VPX1p2YU9qVmkwdHRCdUhCTHpja2pyZE1OcVRTMFk5VXFBUlZvZzVocW9VM1lTLW1fYktEQlNDd1NUdGZEX05BbmVIQlR6Zm11U2ZFR256VHNweklWRVV2dzA5MWdOenJlWmxiem5hOGlnckFCSjhGNWhuVG5OXzdpbi1PdjJOSFZ4ODIyT3ZWYzFOY3dkUmlFX0lyRTgtTG5ZRlpJM29V?oc=5",
-      "source": "Google News — AI for creators",
+      "source": "Search Engine Land",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 18:18:20 GMT",
-      "excerpt": "Google shares three ways to scale ad creative with AI and creators in 2027 Search Engine Land"
+      "excerpt": ""
     },
     {
       "title": "Building a Free AI Video Studio for Your YouTube Shorts",
       "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9ZSnVVaDJncWVWdnNPZ3I2bWhsakprX28xSDU3d19mcU80WVVKWXlqX2FqZGVuWFU5dm5N?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "source": "Howl.Link",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 18:12:12 GMT",
-      "excerpt": "Building a Free AI Video Studio for Your YouTube Shorts Howl.Link"
+      "excerpt": ""
     },
     {
       "title": "Allstate takes systems offline after cyberattack it links to AI, joining wave hitting US insurers",
       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQX0VpRkREejdFcUdlMzZ6T0RfTWhmdFFyUjQyUEhZM28zZWlrTG9uNl84TnREeGxXNl9EYnVscF9uNkFBQUNSLXNfLWZaUmxuNk55TElPTHJqa2YwU2k1QjJESWZaTlBhdkhWaUY1R2FjZzU0dXJlSHN1R3BEM3JrTm40QXRFanphdE02RlpPWmNtdG1JQkFNSmVSTkItSTd0M01z?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "source": "CEO Economy",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 18:11:42 GMT",
-      "excerpt": "Allstate takes systems offline after cyberattack it links to AI, joining wave hitting US insurers CEO Economy"
+      "excerpt": ""
     },
     {
       "title": "Qualcomm Could Be the Sleeper AI Winner Nobody Saw Coming",
       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPYUNrWWxEbWtfdjZCYjh2WnlmamU0T0VWb3NScE04QzJoSlJoSDQ2MEp2US1DdTlmaG1GS3Jhb2NjdDVCQVNtWUthajhHRVVOSFE0TVJ6WlFacXJmNkloZXRySlc4d1RLOXJ2WmluSlpnTHFJMFlZTXNHV0VIcjZISzU5S21fTS13Sjcta2U1YVhTLVYxYVJoYkZvSDVnTFUyaHFZ?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "source": "24/7 Wall St.",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 18:06:00 GMT",
-      "excerpt": "Qualcomm Could Be the Sleeper AI Winner Nobody Saw Coming 24/7 Wall St."
+      "excerpt": ""
     },
     {
       "title": "You can talk to Muse on Meta’s AI smart glasses now",
@@ -170,28 +226,44 @@
       "excerpt": "Google previously claimed that AI and Search were too deeply integrated to allow schools to disable AI features without losing access to Search."
     },
     {
+      "title": "Stanford Digital Economy Lab says Annie Liang’s AI ideas seminar is now on YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80Z2NqazVmOGpmZnNKNmZTWEdQb3NzUXpGX1hfMVQtY3VtS2pPYWFtNkJjSXhJbnBudWJ6NzlWUW81dw?oc=5",
+      "source": "Digg",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 17:29:05 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "ByteDance Releases Seedance 2.6 With Native 4K AI Video Creation Support on CapCut",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwV0JxTHFkX1Q4V0JfTm1WdWs4Wk5Zb2I0d2tPREN1bE5lQzdIYjBoa005bFUtTXdrZkpveWRxSmF5NUZ2RmtiaHBFMVFMdEtLcFJRb1NNS0Jha3NjTmdKTXhfQ1d5b2s?oc=5",
-      "source": "Google News — AI for creators",
+      "source": "Techgenyz",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 16:58:53 GMT",
-      "excerpt": "ByteDance Releases Seedance 2.6 With Native 4K AI Video Creation Support on CapCut Techgenyz"
+      "excerpt": ""
     },
     {
       "title": "How AI Video Generation Technology Is Transforming Digital Sports Content For Steelers Fans",
       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNeFUtbEJQaGE4ckx1QVJ3RmRsRGdfUUJPNEQ3aHBTR2wtYllBYUlFa000OUVfakhvUmN2dUJxeURRTlNDLUpTaVBnMlJ2aV9xcXNSVll5em1KZUVncWpLZlVZaTRsQW1BdUdkSlpiZzJrNUhmcWJUa1l0R2ZFZW5oRkFWWElXMkdMUHFYeTl6LTBUbXdkSDE2UjRMdFRZOTZ3eU1VTTlqVV8zSGxOQUdnVE5IYXVmX21HZzJMcnR2M3RSQzFOb0t0SkFFeHppUXlhNXllcHlQMFRBakQ4bGNaNXJIWQ?oc=5",
-      "source": "Google News — AI for creators",
+      "source": "Yardbarker",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 16:48:01 GMT",
-      "excerpt": "How AI Video Generation Technology Is Transforming Digital Sports Content For Steelers Fans Yardbarker"
+      "excerpt": ""
+    },
+    {
+      "title": "Meta Launches AI Assistant in ‘Edits’ App to Guide Instagram Creators",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNTJ5UWZPOUg1SnBlcHJKckl6UEZkVVlEby1uZ0JwOEYzSTBuR0ZsekFQUkx0NnlRWU4tRzBLREJvcFd5LUNtamMweWtRNUxJejB4TGFSWHl1MWEyejN2cVJ2UmdUcm1ZcjBMOEU3N0tJelZVWGJrY2t2SUtmVUNjeV9PY0liOVNGY0psbE10T0JkdUdXWV83YQ?oc=5",
+      "source": "TechJuice",
+      "category": "ai",
+      "date": "Wed, 16 Dec 2026 16:16:05 GMT",
+      "excerpt": ""
     },
     {
       "title": "NBCUniversal Looks to Cash In on Viral TV Moments With AI-Powered Ads",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeVRpRXl1NjloeU1FMTRqT3hMaUppMVVfVnFnM1dBa1hoV1gxejRiRmVycXR0czRlZnd5ckx6V1pHZTIyWGFEcC0zUldwTGk2NmJuZ1NVdmFsSTdFeUd5bFdWbXJDZ3ZQZFc5bDlQRW8zRHhHSnQwSWdybE03OWxPYnRxRlFaSWZlX0ZEa2VB?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "source": "TheWrap",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 16:10:00 GMT",
-      "excerpt": "NBCUniversal Looks to Cash In on Viral TV Moments With AI-Powered Ads TheWrap"
+      "excerpt": ""
     },
     {
       "title": "Ramp’s valuation nearly doubles in 6 months with $3B raise",
@@ -204,90 +276,10 @@
     {
       "title": "Niles Valentine Claims He Invented AI In YouTube Interview",
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVWg3RnJSdTFVTVlUUzd1QVNocU1NUEE3ckZ2Rkp6WHZ5cGFHcTNwdTdMVDhKTE5wMW1NUDNqS09TSXFJVm93WFpGaEJQbE8yQ2p4SFB6bDdNSWZ6Z2tDX0NLRW45UEkybE1QRm5VdjByZ0J0T3JNS2VHY3o0R19yZFVNSjg4NEN4YVZaRTk1QUE2bm5rVFpMY2Fvc1dxTk1kbUZzazhSZGRlcGhrRkxlaXVCNmMyZw?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
+      "source": "Yahoo",
       "category": "ai",
       "date": "Wed, 16 Dec 2026 15:53:56 GMT",
-      "excerpt": "Niles Valentine Claims He Invented AI In YouTube Interview Yahoo"
-    },
-    {
-      "title": "Photoshop and Lightroom will let you disable generative AI",
-      "link": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-16T10:45:27-05:00",
-      "excerpt": "After increasingly cramming generative AI into its Creative Cloud apps, Adobe is now giving users the ability to block them entirely. The company is introducing a new setting that turns off…"
-    },
-    {
-      "title": "Meta adds teen safety features, including 15-minute break reminders, after $18B settlement",
-      "link": "https://techcrunch.com/2026/12/16/meta-adds-teen-safety-features-including-15-minute-break-reminders-after-18b-settlement/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 15:34:04 +0000",
-      "excerpt": "Meta will also limit teens to two hours of usage across Instagram and Facebook starting next year."
-    },
-    {
-      "title": "The Music Industry Is Finally Asking the Right Questions About AI Music (Guest Column)",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAyWXV3cWVpMEk4cGVvbzlVc2hEZEpQTXB5NWZycExuVmt0czdxd1JWZkhCd19lNy1JcFZoM2xoWE96aTNHSTJFd2o2UG9TUmZtMmY0aEp3OXpkVWItdGZmeTVlN2NxMktYTnNLYzFvaExJZ1M5RC04azladw?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 15:00:14 GMT",
-      "excerpt": "The Music Industry Is Finally Asking the Right Questions About AI Music (Guest Column) Billboard"
-    },
-    {
-      "title": "The First AI Tool I Actually Use for Compositing in Blender - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE8zdHRRdjFpR2dKMGJxanM3TURPUUhCV29xcEUyTW1rektmT21seHVDOE5mbUNMeTNRX1d3?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 15:00:03 GMT",
-      "excerpt": "The First AI Tool I Actually Use for Compositing in Blender - YouTube Howl.Link"
-    },
-    {
-      "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-16T09:58:08-05:00",
-      "excerpt": "I'm usually averse to talking to technology when a reasonable alternative exists. But having used ChatGPT's Skydive voice control mode for a bit, I'm completely rethinking that stance. It's…"
-    },
-    {
-      "title": "Will AI replace Video Editors? What Labour-Market Research Shows",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFByWDVHcXJaOGJwZHBEU2Q2cXBMbkM0bUZuTFZtcHFXUkF4LUs2bFVmZ2h4ZTk1R2JpUmFiQmxUV0tQWXczcXY0cnRLQ3BZV3A1R2pmQ3hEMEdlblBvZWJrVjE1X0s5eWlKb2lPYkFtTkE?oc=5",
-      "source": "Google News — AI for creators",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 14:42:38 GMT",
-      "excerpt": "Will AI replace Video Editors? What Labour-Market Research Shows PW"
-    },
-    {
-      "title": "Does Effort Matter When Making AI Atari Games?",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBDbTBocjBrVDZVQ0tLaTJZdnZXSmVodmIwTGY1SXJEV0dBeXp3S0kybFgtbUpoSmZsWjJvQ2JHV1p4QQ?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 14:05:17 GMT",
-      "excerpt": "Does Effort Matter When Making AI Atari Games? YouTube"
-    },
-    {
-      "title": "I'm the historian who hosts the YouTube channel Rome’s Eternal Decline: Plato would not have had a ChatGPT problem",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8wU21iTmRpYkVxajVWZWttdzVjUHFmSTdvWUhjTnZKM1RsUnQ1ZlFEY3RFbFJlWEhmS3haUmdSVnAxVGh3VGhBSFRwNkZyT2dheXRNS2hpZVJrb2llOVd4alZJdHRKaUI4NU9JWUUwVjhwQS1yY0x6RkFhSEc3Zw?oc=5",
-      "source": "Google News — AI on YouTube, TikTok & Instagram",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 14:00:00 GMT",
-      "excerpt": "I'm the historian who hosts the YouTube channel Rome’s Eternal Decline: Plato would not have had a ChatGPT problem Fortune"
-    },
-    {
-      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
-      "link": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 14:00:00 +0000",
-      "excerpt": "Adobe's new setting will turn off features like Generative Fill. The move follows complaints from photographers over AI editing tools and concerns about the authenticity of their images."
-    },
-    {
-      "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-16T08:13:06-05:00",
-      "excerpt": "Four states are suing some of the world's biggest AI companies, including OpenAI, Anthropic, Google, Meta, and SpaceX, in an attempt to stop the development of increasingly powerful AI…"
+      "excerpt": ""
     }
   ]
 }
