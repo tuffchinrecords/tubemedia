@@ -726,67 +726,49 @@
     /* the 404 page can be served under any path, so its links must start at the root */
     const at404 = document.body.dataset.page === 'not-found';
     const up = at404 ? '/' : (inSub ? '../' : '');
+    /* one clean menu on every page: the same links, in the same order, with the
+       current page marked */
+    const NAV = [
+      ['tools/earnings-calculator.html', 'Earnings', 'earnings'],
+      ['tools/sponsorship-calculator.html', 'Brand deals', 'sponsorship'],
+      ['tools/engagement-calculator.html', 'Engagement', 'engagement'],
+      ['guides.html', 'Guides', 'guides'],
+      ['news.html', 'News', 'news'],
+      ['market/index.html', 'Market', 'market'],
+      ['forex/index.html', 'Forex', 'forex'],
+      ['sky/index.html', 'Sky', 'sky'],
+      ['love/index.html', 'Love', 'love'],
+      ['academy.html', 'University', 'academy'],
+      ['world-university/index.html', 'World University', 'world-university'],
+      ['tools/ai-analyzer.html', 'AI', 'ai'],
+      ['tools/media-downloader.html', 'Downloader', 'downloader'],
+      ['about.html', 'About', 'about']
+    ];
+    const path = location.pathname;
+    const here = (key) => document.body.dataset.page === key || new RegExp('/' + key + '(/|\\.html$)').test(path);
+    const closeMenu = () => {
+      $$('.nav-toggle').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      $$('#site-nav').forEach((n) => n.classList.remove('is-open'));
+    };
     $$('#site-nav').forEach((nav) => {
-      if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
+      nav.textContent = '';
+      NAV.forEach((row) => {
         const a = document.createElement('a');
-        a.href = (at404 ? '/tools/' : (inSub ? '../tools/' : 'tools/')) + 'ai-analyzer.html';
-        a.textContent = 'AI';
-        const eng = Array.from(nav.querySelectorAll('a')).find((x) => /engagement-calculator\.html$/.test(x.getAttribute('href') || ''));
-        if (eng) eng.after(a); else nav.appendChild(a);
-      }
-      if (!nav.querySelector('a[href$="media-downloader.html"]')) {
-        const a = document.createElement('a');
-        a.href = up + 'tools/media-downloader.html';
-        a.textContent = 'Downloader';
-        const ai = Array.from(nav.querySelectorAll('a')).find((x) => /ai-analyzer\.html$/.test(x.getAttribute('href') || ''));
-        if (ai) ai.after(a); else nav.appendChild(a);
-      }
-      if (!nav.querySelector('a[href$="sky/index.html"]')) {
-        const a = document.createElement('a');
-        a.href = up + 'sky/index.html';
-        a.textContent = 'Sky';
-        if (/\/sky\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
-        const dl = Array.from(nav.querySelectorAll('a')).find((x) => /media-downloader\.html$/.test(x.getAttribute('href') || ''));
-        if (dl) dl.after(a); else nav.appendChild(a);
-      }
-      if (!nav.querySelector('a[href$="love/index.html"]')) {
-        const a = document.createElement('a');
-        a.href = up + 'love/index.html';
-        a.textContent = 'Love';
-        if (/\/love\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
-        const sky = Array.from(nav.querySelectorAll('a')).find((x) => /sky\/index\.html$/.test(x.getAttribute('href') || ''));
-        if (sky) sky.after(a); else nav.appendChild(a);
-      }
-      if (!nav.querySelector('a[href$="market/index.html"]')) {
-        const a = document.createElement('a');
-        a.href = up + 'market/index.html';
-        a.textContent = 'Market';
-        if (/\/market\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
-        const love = Array.from(nav.querySelectorAll('a')).find((x) => /love\/index\.html$/.test(x.getAttribute('href') || ''));
-        if (love) love.after(a); else nav.appendChild(a);
-      }
-      if (!nav.querySelector('a[href$="forex/index.html"]')) {
-        const a = document.createElement('a');
-        a.href = up + 'forex/index.html';
-        a.textContent = 'Forex';
-        if (/\/forex\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
-        const market = Array.from(nav.querySelectorAll('a')).find((x) => /market\/index\.html$/.test(x.getAttribute('href') || ''));
-        if (market) market.after(a); else nav.appendChild(a);
-      }
-      if (!nav.querySelector('a[href$="academy.html"]')) {
-        const a = document.createElement('a');
-        a.href = up + 'academy.html';
-        a.textContent = 'University';
-        const g = Array.from(nav.querySelectorAll('a')).find((x) => /guides\.html$/.test(x.getAttribute('href') || ''));
-        if (g) g.before(a); else nav.appendChild(a);
-      }
-      if (!nav.querySelector('a[href$="world-university/index.html"]')) {
-        const a = document.createElement('a');
-        a.href = up + 'world-university/index.html';
-        a.textContent = 'World University';
-        const u = Array.from(nav.querySelectorAll('a')).find((x) => /academy\.html$/.test(x.getAttribute('href') || ''));
-        if (u) u.after(a); else nav.appendChild(a);
-      }
+        a.href = up + row[0];
+        a.textContent = row[1];
+        if (here(row[2])) a.setAttribute('aria-current', 'page');
+        a.addEventListener('click', closeMenu);
+        nav.appendChild(a);
+      });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', (e) => {
+      $$('#site-nav').forEach((nav) => {
+        if (!nav.classList.contains('is-open')) return;
+        const toggle = nav.parentNode ? nav.parentNode.querySelector('.nav-toggle') : null;
+        if (nav.contains(e.target) || (toggle && toggle.contains(e.target))) return;
+        closeMenu();
+      });
     });
     $$('.footer-col[aria-label="Site"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;

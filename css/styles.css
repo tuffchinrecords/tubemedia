@@ -36,14 +36,18 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .nav-toggle-bars::before,.nav-toggle-bars::after{content:"";position:absolute}
 .nav-toggle-bars::before{top:-6px}
 .nav-toggle-bars::after{top:6px}
-.site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;background:var(--bg-2);border:2px solid var(--line);border-radius:0 0 16px 16px;padding:.65rem 1rem 1rem;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
+.site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg-2);border:2px solid var(--line);border-radius:0 0 18px 18px;padding:.4rem .9rem .8rem;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
 .site-nav.is-open{display:flex}
-.site-nav a{padding:.5rem .35rem;text-decoration:none;color:var(--ink);font-family:var(--font-display);font-size:1.2rem;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.site-nav a{padding:.58rem .35rem;text-decoration:none;color:var(--ink);font-family:var(--font-display);font-size:1.02rem;letter-spacing:.03em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .site-nav a:last-child{border-bottom:none}
-@media (min-width:900px){
+.site-nav a:hover,.site-nav a:focus,.site-nav a[aria-current="page"]{color:var(--lime)}
+@media (min-width:520px) and (max-width:1199px){
+  .site-nav.is-open{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+}
+@media (min-width:1200px){
   .nav-toggle{display:none}
-  .site-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:1rem;background:none;border:none;box-shadow:none;padding:0}
-  .site-nav a{padding:.3rem 0;border-bottom:2px solid transparent;font-family:var(--font-body);font-size:.92rem;font-weight:600;letter-spacing:.02em;text-transform:none}
+  .site-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:.6rem;max-height:none;overflow:visible;background:none;border:none;box-shadow:none;padding:0}
+  .site-nav a{padding:.3rem 0;border-bottom:2px solid transparent;font-family:var(--font-body);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
   .site-nav a:hover,.site-nav a:focus{border-bottom-color:var(--lime);color:var(--lime)}
   .site-nav a[aria-current="page"]{color:var(--lime);border-bottom-color:var(--lime)}
 }

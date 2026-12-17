@@ -676,47 +676,168 @@
       }
     };
 
+    /* one small off-screen tile of granulation, reused for every cell: 80 fresh
+       radial gradients a frame would be slow on a phone */
+    let sunGrain = null;
+    const sunGrainTile = () => {
+      if (sunGrain) return sunGrain;
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const g = c.getContext('2d');
+      if (!g) return null;
+      const gr = g.createRadialGradient(32, 32, 1, 32, 32, 30);
+      gr.addColorStop(0, 'rgba(255,252,232,.95)');
+      gr.addColorStop(0.42, 'rgba(255,226,132,.5)');
+      gr.addColorStop(0.74, 'rgba(210,112,26,.26)');
+      gr.addColorStop(1, 'rgba(120,44,0,0)');
+      g.fillStyle = gr;
+      g.beginPath();
+      g.arc(32, 32, 30, 0, Math.PI * 2);
+      g.fill();
+      sunGrain = c;
+      return c;
+    };
+
     const drawSun = (p) => {
       const r = Math.max(trueScale ? 1.6 : 5, sunUnits() * p.s);
       const now = performance.now() / 1000;
-      const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 7);
-      halo.addColorStop(0, 'rgba(255,244,200,.55)');
-      halo.addColorStop(0.12, 'rgba(255,205,100,.24)');
-      halo.addColorStop(0.42, 'rgba(255,150,40,.08)');
-      halo.addColorStop(1, 'rgba(255,120,0,0)');
+      const x = p.x, y = p.y;
+      /* the Sun turns once every 25.4 days, as its equator does */
+      const rot = (tDays / (SUN.rotH / 24)) * Math.PI * 2;
+
+      /* outer glow: a wide warm halo, then a brighter bloom close to the limb */
+      const halo = ctx.createRadialGradient(x, y, r * 0.88, x, y, r * 9);
+      halo.addColorStop(0, 'rgba(255,236,190,.4)');
+      halo.addColorStop(0.1, 'rgba(255,198,96,.19)');
+      halo.addColorStop(0.34, 'rgba(255,138,40,.07)');
+      halo.addColorStop(1, 'rgba(255,110,0,0)');
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, r * 7, 0, Math.PI * 2);
+      ctx.arc(x, y, r * 9, 0, Math.PI * 2);
       ctx.fill();
-      /* slow, faint corona streamers so the Sun feels alive */
-      if (r > 6) {
+
+      /* the corona: uneven streamers in 'lighter' blend, slowly turning */
+      if (r > 3) {
         ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(now / 26);
-        for (let k = 0; k < 4; k += 1) {
-          ctx.rotate(Math.PI / 2);
-          const len = r * (3.4 + 0.5 * Math.sin(now * 0.7 + k * 1.7));
-          const g2 = ctx.createLinearGradient(0, 0, len, 0);
-          g2.addColorStop(0, 'rgba(255,214,120,.14)');
-          g2.addColorStop(1, 'rgba(255,150,40,0)');
+        ctx.globalCompositeOperation = 'lighter';
+        const rays = 18;
+        for (let k = 0; k < rays; k += 1) {
+          const a0 = k / rays * Math.PI * 2 + now * 0.02;
+          const wob = 0.55 + 0.45 * Math.sin(k * 2.3 + now * 0.35);
+          const len = r * (2.5 + 2.7 * wob);
+          const w = r * 0.26;
+          const g2 = ctx.createLinearGradient(x + Math.cos(a0) * r, y + Math.sin(a0) * r, x + Math.cos(a0) * len, y + Math.sin(a0) * len);
+          g2.addColorStop(0, 'rgba(255,226,150,.15)');
+          g2.addColorStop(0.45, 'rgba(255,170,70,.06)');
+          g2.addColorStop(1, 'rgba(255,120,30,0)');
           ctx.fillStyle = g2;
+          const px = Math.cos(a0 + Math.PI / 2), py = Math.sin(a0 + Math.PI / 2);
           ctx.beginPath();
-          ctx.moveTo(0, -r * 0.34);
-          ctx.lineTo(len, 0);
-          ctx.lineTo(0, r * 0.34);
+          ctx.moveTo(x + Math.cos(a0) * r * 0.96 + px * w, y + Math.sin(a0) * r * 0.96 + py * w);
+          ctx.lineTo(x + Math.cos(a0) * len, y + Math.sin(a0) * len);
+          ctx.lineTo(x + Math.cos(a0) * r * 0.96 - px * w, y + Math.sin(a0) * r * 0.96 - py * w);
           ctx.closePath();
           ctx.fill();
         }
+        /* prominences: red-orange loops lifting off the limb */
+        if (r > 7) {
+          ctx.strokeStyle = 'rgba(255,124,54,.6)';
+          ctx.lineWidth = Math.max(1, r * 0.035);
+          for (let k = 0; k < 5; k += 1) {
+            const a = (now * 0.1 + k * 1.31) % (Math.PI * 2);
+            const h = r * (0.15 + 0.1 * Math.sin(k * 3.1));
+            const w = r * (0.32 + 0.08 * Math.sin(k * 1.7 + now * 0.4));
+            const cx0 = x + Math.cos(a) * (r + h * 0.35);
+            const cy0 = y + Math.sin(a) * (r + h * 0.35);
+            ctx.beginPath();
+            ctx.ellipse(cx0, cy0, w, h, a, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
         ctx.restore();
       }
-      const g = ctx.createRadialGradient(p.x - r * 0.15, p.y - r * 0.15, r * 0.1, p.x, p.y, r);
-      g.addColorStop(0, '#fffdf0');
-      g.addColorStop(0.55, '#ffd65e');
-      g.addColorStop(1, '#ff9a1f');
+
+      /* the chromosphere: a thin orange-red rim just off the edge */
+      const rim = ctx.createRadialGradient(x, y, r * 0.94, x, y, r * 1.14);
+      rim.addColorStop(0, 'rgba(255,120,40,0)');
+      rim.addColorStop(0.45, 'rgba(255,134,54,.32)');
+      rim.addColorStop(1, 'rgba(255,90,20,0)');
+      ctx.fillStyle = rim;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 1.14, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* the photosphere: yellow-white in the middle, orange and darker at the
+         limb (limb darkening), the way a real star looks through a filter */
+      const g = ctx.createRadialGradient(x - r * 0.12, y - r * 0.12, r * 0.04, x, y, r);
+      g.addColorStop(0, '#fffdf4');
+      g.addColorStop(0.45, '#ffeaa6');
+      g.addColorStop(0.72, '#ffcf55');
+      g.addColorStop(0.9, '#ffa62b');
+      g.addColorStop(1, '#e67811');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
+
+      if (r > 8) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.clip();
+        /* granulation: cells on the sphere turning with the Sun; only the near
+           side shows, and each cell shrinks and fades toward the limb */
+        const tile = sunGrainTile();
+        if (tile) {
+          const cells = r > 22 ? 84 : 48;
+          for (let i = 0; i < cells; i += 1) {
+            const h1 = Math.sin(i * 12.9898) * 43758.5453;
+            const h2 = Math.sin(i * 78.233) * 24634.6345;
+            const lat = (h1 - Math.floor(h1) - 0.5) * Math.PI * 0.94;
+            const lam = (h2 - Math.floor(h2)) * Math.PI * 2 + rot;
+            const cl = Math.cos(lat);
+            const sx = cl * Math.sin(lam);
+            const sy = -Math.sin(lat);
+            const sz = cl * Math.cos(lam);
+            if (sz < 0.07) continue;
+            const cs = r * 0.17 * (0.35 + 0.65 * sz);
+            ctx.globalAlpha = (0.1 + 0.24 * Math.sqrt(sz)) * (0.78 + 0.22 * Math.sin(now * 0.9 + i));
+            ctx.drawImage(tile, x + sx * r * 0.98 - cs, y + sy * r * 0.98 - cs, cs * 2, cs * 2);
+          }
+          ctx.globalAlpha = 1;
+        }
+        /* sunspots: a soft penumbra around a dark umbra, also turning with the Sun */
+        const spots = [[0.34, 0.8, 0.1], [-0.42, 2.4, 0.085], [0.12, 4.1, 0.07], [-0.18, 5.6, 0.06]];
+        spots.forEach((s) => {
+          const lat = s[0] * Math.PI * 0.6;
+          const lam = s[1] + rot * 0.7;
+          const cl = Math.cos(lat);
+          const sx = cl * Math.sin(lam);
+          const sy = -Math.sin(lat);
+          const sz = cl * Math.cos(lam);
+          if (sz < 0.12) return;
+          const sr = r * s[2] * (0.45 + 0.55 * sz);
+          const px = x + sx * r * 0.94, py = y + sy * r * 0.94;
+          const pe = ctx.createRadialGradient(px, py, 0, px, py, sr * 1.9);
+          pe.addColorStop(0, 'rgba(96,38,6,.5)');
+          pe.addColorStop(0.55, 'rgba(176,88,20,.26)');
+          pe.addColorStop(1, 'rgba(200,120,40,0)');
+          ctx.fillStyle = pe;
+          ctx.beginPath();
+          ctx.arc(px, py, sr * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+          const um = ctx.createRadialGradient(px, py, 0, px, py, sr);
+          um.addColorStop(0, 'rgba(28,10,2,.82)');
+          um.addColorStop(0.72, 'rgba(52,20,4,.64)');
+          um.addColorStop(1, 'rgba(96,42,10,0)');
+          ctx.fillStyle = um;
+          ctx.beginPath();
+          ctx.arc(px, py, sr, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
     };
 
     const ringPath = (x, y, z, radiusUnits, tiltDeg) => {

@@ -1,9 +1,11 @@
-/* Tube Media — Sky: a 3D solar system and a live flight radar. No dependencies. */
+/* Tube Media — Sky: live flight radar. No dependencies.
+   Aircraft positions come from public ADS-B feeds through this site's own
+   /api/flights route; between fixes each plane is moved by dead reckoning
+   from its ground speed and heading, so the map stays smooth. */
 (() => {
   'use strict';
 
   const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const D2R = Math.PI / 180;
   const rad = (d) => d * D2R;
@@ -13,486 +15,6 @@
     }
   };
 
-  /* =====================================================================
-     3D solar system
-     ===================================================================== */
-  const initSolar = () => {
-    const stage = $('#ss-stage');
-    const canvas = $('#ss-canvas');
-    if (!stage || !canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const SPEED_IN = $('#ss-speed');
-    const SPEED_OUT = $('#ss-speed-out');
-    const ORBITS_IN = $('#ss-orbits');
-    const LABELS_IN = $('#ss-labels');
-    const RESET_BTN = $('#ss-reset');
-    const DATE_OUT = $('#ss-date');
-    const PICK = $('#ss-pick');
-    const F_NAME = $('#ss-fname');
-    const F_TYPE = $('#ss-ftype');
-    const F_NOTE = $('#ss-fnote');
-    const F_LIST = $('#ss-flist');
-
-    const BODIES = [
-      { key: 'mercury', name: 'Mercury', au: 0.387, L0: 252.25, n: 4.09233, inc: 7.0, r: 3.4, c: ['#efe7d8', '#b9b1a2', '#6f675c'] },
-      { key: 'venus', name: 'Venus', au: 0.723, L0: 181.98, n: 1.60213, inc: 3.39, r: 5.2, c: ['#fff1c6', '#e2b06a', '#7a5a2e'] },
-      { key: 'earth', name: 'Earth', au: 1.000, L0: 100.46, n: 0.98561, inc: 0, r: 5.4, c: ['#b7ecff', '#2c7fd6', '#0d2d5c'] },
-      { key: 'mars', name: 'Mars', au: 1.524, L0: 355.43, n: 0.52403, inc: 1.85, r: 4.2, c: ['#ffc08a', '#c2552d', '#5a2413'] },
-      { key: 'jupiter', name: 'Jupiter', au: 5.203, L0: 34.35, n: 0.08309, inc: 1.30, r: 12.5, c: ['#ffe8c2', '#c68a52', '#5c3a1c'] },
-      { key: 'saturn', name: 'Saturn', au: 9.537, L0: 50.08, n: 0.03344, inc: 2.49, r: 10.2, ring: true, c: ['#fff1c8', '#d8b877', '#6b5730'] },
-      { key: 'uranus', name: 'Uranus', au: 19.19, L0: 314.06, n: 0.01173, inc: 0.77, r: 7.4, c: ['#dcffff', '#7ad6e0', '#2c5a66'] },
-      { key: 'neptune', name: 'Neptune', au: 30.07, L0: 304.35, n: 0.00598, inc: 1.77, r: 7.2, c: ['#c6d8ff', '#3d5fd6', '#16246b'] }
-    ];
-
-    const FACTS = {
-      sun: {
-        name: 'Sun', type: 'Star (G2V)',
-        note: 'The star at the centre of the solar system: about 99.86% of its mass, holding the planets in orbit and giving them almost all their energy.',
-        list: [['Diameter', '1,392,700 km — 109 Earths across'], ['Surface', 'about 5,500 °C'], ['Mass', 'about 333,000 Earths'], ['Age', 'about 4.6 billion years'], ['Distance to Earth', '150 million km (1 AU), 8.3 light minutes']]
-      },
-      mercury: {
-        name: 'Mercury', type: 'Rocky planet',
-        note: 'Closest to the Sun and the smallest planet: a day on Mercury is longer than its year, and its surface swings from about 430 °C to −180 °C.',
-        list: [['Diameter', '4,879 km'], ['Distance from Sun', '0.387 AU — 58 million km'], ['Year', '88 Earth days'], ['Day', '59 Earth days'], ['Moons', '0']]
-      },
-      venus: {
-        name: 'Venus', type: 'Rocky planet',
-        note: 'The hottest planet: a thick carbon-dioxide atmosphere traps heat at about 465 °C, and it turns backwards slowly, slower than it orbits.',
-        list: [['Diameter', '12,104 km'], ['Distance from Sun', '0.723 AU — 108 million km'], ['Year', '225 Earth days'], ['Day', '243 Earth days (retrograde)'], ['Moons', '0']]
-      },
-      earth: {
-        name: 'Earth', type: 'Rocky planet · our home',
-        note: 'The only planet known to have life and liquid water on its surface. Humans appeared in Africa about 300,000 years ago.',
-        list: [['Diameter', '12,742 km'], ['Distance from Sun', '1 AU — 150 million km'], ['Year', '365.25 days'], ['Day', '24 hours'], ['Moons', '1 (the Moon)']]
-      },
-      mars: {
-        name: 'Mars', type: 'Rocky planet',
-        note: 'A cold desert twice as far from the Sun as Earth: it has the tallest volcano (Olympus Mons) and the deepest canyon in the solar system.',
-        list: [['Diameter', '6,779 km'], ['Distance from Sun', '1.524 AU — 228 million km'], ['Year', '687 Earth days'], ['Day', '24 h 37 min'], ['Moons', '2 (Phobos, Deimos)']]
-      },
-      jupiter: {
-        name: 'Jupiter', type: 'Gas giant',
-        note: 'The largest planet — more massive than all the others together. Its Great Red Spot is a storm wider than Earth.',
-        list: [['Diameter', '139,820 km — 11 Earths'], ['Distance from Sun', '5.20 AU — 778 million km'], ['Year', '11.9 Earth years'], ['Day', '9 h 56 min'], ['Moons', '90+']]
-      },
-      saturn: {
-        name: 'Saturn', type: 'Gas giant',
-        note: 'Famous for its rings of ice and rock. Saturn is so light that it would float in water — if there were an ocean big enough.',
-        list: [['Diameter', '116,460 km — 9.1 Earths'], ['Distance from Sun', '9.54 AU — 1.43 billion km'], ['Year', '29.5 Earth years'], ['Day', '10 h 34 min'], ['Moons', '140+']]
-      },
-      uranus: {
-        name: 'Uranus', type: 'Ice giant',
-        note: 'It rolls on its side, turned about 98°, so each pole gets 42 years of sunlight and 42 years of darkness.',
-        list: [['Diameter', '50,724 km — 4 Earths'], ['Distance from Sun', '19.2 AU — 2.87 billion km'], ['Year', '84 Earth years'], ['Day', '17 h 14 min'], ['Moons', '28']]
-      },
-      neptune: {
-        name: 'Neptune', type: 'Ice giant',
-        note: 'The farthest planet and the windiest: winds reach about 2,000 km/h. It was found by mathematics before it was seen by telescope, in 1846.',
-        list: [['Diameter', '49,244 km — 3.9 Earths'], ['Distance from Sun', '30.1 AU — 4.5 billion km'], ['Year', '165 Earth years'], ['Day', '16 h 6 min'], ['Moons', '16']]
-      }
-    };
-
-    const R = (au) => 26 + 62 * Math.pow(au, 0.42);
-    const HOME = { yaw: -0.75, pitch: 1.02, dist: 760 };
-    const view = { yaw: HOME.yaw, pitch: HOME.pitch, dist: HOME.dist, sel: 'earth', target: { x: 0, y: 0, z: 0 } };
-    let W = 0, H = 0, focal = 400;
-    let speed = SPEED_IN ? clamp(Number(SPEED_IN.value) || 0, 0, 60) : 4;
-    let orbitsOn = !ORBITS_IN || ORBITS_IN.checked;
-    let labelsOn = !LABELS_IN || LABELS_IN.checked;
-    let simDays = 0;
-    let lastT = 0;
-    let running = false;
-    let raf = 0;
-    const pts = [];
-    const stars = [];
-    for (let i = 0; i < 320; i += 1) {
-      const u = Math.random() * 2 - 1;
-      const th = Math.random() * Math.PI * 2;
-      const s = Math.sqrt(1 - u * u);
-      const r = 1450;
-      stars.push({ x: Math.cos(th) * s * r, y: u * r, z: Math.sin(th) * s * r, a: 0.25 + Math.random() * 0.55, r: 0.5 + Math.random() * 1.1 });
-    }
-
-    const resize = () => {
-      W = stage.clientWidth || 320;
-      H = stage.clientHeight || Math.round(W * 0.75);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(W * dpr));
-      canvas.height = Math.max(1, Math.round(H * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      focal = Math.min(W, H) * 0.95;
-    };
-
-    const nowDays = () => (Date.now() - Date.UTC(2000, 0, 1, 12)) / 86400000 + simDays;
-
-    const position = (b) => {
-      const l = rad(b.L0 + b.n * nowDays());
-      const r = R(b.au);
-      const inc = rad(b.inc || 0);
-      return { x: r * Math.cos(l), y: r * Math.sin(l) * Math.sin(inc), z: r * Math.sin(l) };
-    };
-
-    const project = (x0, y0, z0) => {
-      const x = x0 - view.target.x, y = y0 - view.target.y, z = z0 - view.target.z;
-      const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw);
-      const x1 = x * cy + z * sy;
-      const z1 = -x * sy + z * cy;
-      const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
-      const y2 = y * cp - z1 * sp;
-      const z2 = y * sp + z1 * cp;
-      const depth = view.dist - z2;
-      const s = focal / Math.max(depth, 50);
-      return { x: W / 2 + x1 * s, y: H / 2 - y2 * s, s: s, depth: depth, ok: depth > 50 };
-    };
-
-    const showFacts = (key) => {
-      const f = FACTS[key] || FACTS.earth;
-      if (F_NAME) F_NAME.textContent = f.name;
-      if (F_TYPE) F_TYPE.textContent = f.type;
-      if (F_NOTE) F_NOTE.textContent = f.note;
-      if (F_LIST) {
-        F_LIST.textContent = '';
-        f.list.forEach((row) => {
-          const li = document.createElement('li');
-          const b = document.createElement('strong');
-          b.textContent = row[0] + ': ';
-          li.appendChild(b);
-          li.appendChild(document.createTextNode(row[1]));
-          F_LIST.appendChild(li);
-        });
-      }
-    };
-
-    const markPick = () => {
-      if (!PICK) return;
-      $$('button[data-body]', PICK).forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.body === view.sel));
-      });
-    };
-
-    const pick = (key) => {
-      view.sel = key;
-      const b = BODIES.find((x) => x.key === key);
-      view.dist = b ? clamp(R(b.au) * 2 + 140, 240, 1600) : HOME.dist;
-      showFacts(key);
-      markPick();
-      track('solar-system');
-    };
-
-    if (PICK) {
-      ['sun'].concat(BODIES.map((b) => b.key)).forEach((key) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip';
-        b.dataset.body = key;
-        b.textContent = FACTS[key].name;
-        b.setAttribute('aria-pressed', String(key === view.sel));
-        b.addEventListener('click', () => pick(key));
-        PICK.appendChild(b);
-      });
-    }
-
-    if (RESET_BTN) {
-      RESET_BTN.addEventListener('click', () => {
-        view.yaw = HOME.yaw;
-        view.pitch = HOME.pitch;
-        view.dist = HOME.dist;
-        view.sel = 'earth';
-        view.target = { x: 0, y: 0, z: 0 };
-        showFacts('earth');
-        markPick();
-      });
-    }
-
-    if (SPEED_IN) {
-      SPEED_IN.addEventListener('input', () => {
-        speed = clamp(Number(SPEED_IN.value) || 0, 0, 60);
-        if (SPEED_OUT) SPEED_OUT.textContent = speed ? speed + (speed === 1 ? ' day / second' : ' days / second') : 'Paused';
-        track('solar-system');
-      });
-      if (SPEED_OUT) SPEED_OUT.textContent = speed ? speed + ' days / second' : 'Paused';
-    }
-    if (ORBITS_IN) ORBITS_IN.addEventListener('change', () => { orbitsOn = !!ORBITS_IN.checked; });
-    if (LABELS_IN) LABELS_IN.addEventListener('change', () => { labelsOn = !!LABELS_IN.checked; });
-
-    const drawCircle = (x, y, r) => {
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-    };
-
-    const draw = (t) => {
-      raf = 0;
-      if (!running) return;
-      const dt = lastT ? Math.min(0.06, (t - lastT) / 1000) : 0;
-      lastT = t;
-      simDays += speed * dt;
-
-      /* camera target glides to the selected planet, or back to the Sun */
-      let tx = 0, ty = 0, tz = 0;
-      if (view.sel && view.sel !== 'sun') {
-        const b = BODIES.find((x) => x.key === view.sel);
-        if (b) { const p = position(b); tx = p.x; ty = p.y; tz = p.z; }
-      }
-      view.target.x += (tx - view.target.x) * 0.08;
-      view.target.y += (ty - view.target.y) * 0.08;
-      view.target.z += (tz - view.target.z) * 0.08;
-
-      ctx.fillStyle = '#04050a';
-      ctx.fillRect(0, 0, W, H);
-
-      /* stars */
-      for (let i = 0; i < stars.length; i += 1) {
-        const st = stars[i];
-        const p = project(st.x, st.y, st.z);
-        if (!p.ok) continue;
-        ctx.globalAlpha = st.a;
-        ctx.fillStyle = '#dbe4ff';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, st.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      /* orbits */
-      if (orbitsOn) {
-        for (let bi = 0; bi < BODIES.length; bi += 1) {
-          const b = BODIES[bi];
-          const r = R(b.au);
-          const inc = rad(b.inc || 0);
-          ctx.beginPath();
-          let started = false;
-          for (let i = 0; i <= 96; i += 1) {
-            const a = i / 96 * Math.PI * 2;
-            const p = project(r * Math.cos(a), Math.sin(a) * r * Math.sin(inc), r * Math.sin(a));
-            if (!p.ok) { started = false; continue; }
-            if (!started) { ctx.moveTo(p.x, p.y); started = true; } else { ctx.lineTo(p.x, p.y); }
-          }
-          ctx.strokeStyle = b.key === view.sel ? 'rgba(200,255,46,.75)' : 'rgba(246,243,236,.15)';
-          ctx.lineWidth = b.key === view.sel ? 2 : 1;
-          ctx.stroke();
-        }
-      }
-
-      /* sun glow */
-      const sp = project(0, 0, 0);
-      if (sp.ok) {
-        const gr = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, 95 * sp.s);
-        gr.addColorStop(0, 'rgba(255,232,120,.5)');
-        gr.addColorStop(0.35, 'rgba(255,150,40,.16)');
-        gr.addColorStop(1, 'rgba(255,140,0,0)');
-        ctx.fillStyle = gr;
-        drawCircle(sp.x, sp.y, 95 * sp.s);
-      }
-
-      /* bodies, far to near */
-      const items = [];
-      items.push({ key: 'sun', p: sp, kind: 'sun' });
-      for (let bi = 0; bi < BODIES.length; bi += 1) {
-        const b = BODIES[bi];
-        items.push({ key: b.key, b: b, p: project.apply(null, [position(b).x, position(b).y, position(b).z]), kind: 'planet' });
-      }
-      items.sort((a, c) => c.p.depth - a.p.depth);
-      pts.length = 0;
-
-      /* keep labels from stacking on top of each other */
-      const placed = [];
-      const fits = (text, x, y, force) => {
-        const w = ctx.measureText(text).width;
-        const box = { x0: x - w / 2 - 3, x1: x + w / 2 + 3, y0: y - 12, y1: y + 4 };
-        for (let i = 0; i < placed.length; i += 1) {
-          const q = placed[i];
-          if (box.x0 < q.x1 && box.x1 > q.x0 && box.y0 < q.y1 && box.y1 > q.y0) return !!force;
-        }
-        placed.push(box);
-        return true;
-      };
-      ctx.font = '600 11px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-      ctx.textAlign = 'center';
-
-      for (let i = 0; i < items.length; i += 1) {
-        const it = items[i];
-        const p = it.p;
-        if (!p.ok) continue;
-        if (it.kind === 'sun') {
-          const r = Math.max(4, 17 * p.s);
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-          g.addColorStop(0, '#fffbe6');
-          g.addColorStop(0.55, '#ffd24a');
-          g.addColorStop(1, '#ff8a1a');
-          ctx.fillStyle = g;
-          drawCircle(p.x, p.y, r);
-          if (labelsOn && fits('Sun', p.x, p.y + r + 15, view.sel === 'sun')) {
-            ctx.fillStyle = 'rgba(246,243,236,.7)';
-            ctx.fillText('Sun', p.x, p.y + r + 15);
-          }
-          pts.push({ key: 'sun', x: p.x, y: p.y, r: Math.max(18, r + 6) });
-          continue;
-        }
-        const b = it.b;
-        const r = Math.max(1.5, b.r * p.s);
-        let lx = 0, ly = -1;
-        if (sp.ok) {
-          const dx = sp.x - p.x, dy = sp.y - p.y;
-          const len = Math.hypot(dx, dy) || 1;
-          lx = dx / len;
-          ly = dy / len;
-        }
-        if (b.ring) {
-          ctx.beginPath();
-          let started = false;
-          const rr = r * 2.25;
-          const tilt = rad(24);
-          for (let k = 0; k <= 56; k += 1) {
-            const a = k / 56 * Math.PI * 2;
-            const rx = rr * Math.cos(a);
-            const rz = rr * Math.sin(a);
-            const ry = rz * Math.sin(tilt);
-            const rp = project(position(b).x + rx, position(b).y + ry, position(b).z + rz * Math.cos(tilt));
-            if (!rp.ok) { started = false; continue; }
-            if (!started) { ctx.moveTo(rp.x, rp.y); started = true; } else { ctx.lineTo(rp.x, rp.y); }
-          }
-          ctx.strokeStyle = 'rgba(240,222,180,.6)';
-          ctx.lineWidth = Math.max(1.2, r * 0.42);
-          ctx.stroke();
-        }
-        const g = ctx.createRadialGradient(p.x + lx * r * 0.42, p.y + ly * r * 0.42, r * 0.06, p.x, p.y, r * 1.06);
-        g.addColorStop(0, b.c[0]);
-        g.addColorStop(0.55, b.c[1]);
-        g.addColorStop(1, b.c[2]);
-        ctx.fillStyle = g;
-        drawCircle(p.x, p.y, r);
-        if (b.key === view.sel) {
-          ctx.strokeStyle = 'rgba(200,255,46,.92)';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, r + 6, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        if (labelsOn && fits(b.name, p.x, p.y + r + 15, b.key === view.sel)) {
-          ctx.fillStyle = b.key === view.sel ? '#c8ff2e' : 'rgba(246,243,236,.72)';
-          ctx.fillText(b.name, p.x, p.y + r + 15);
-        }
-        pts.push({ key: b.key, x: p.x, y: p.y, r: Math.max(15, r + 7) });
-      }
-
-      raf = window.requestAnimationFrame(draw);
-    };
-
-    const start = () => {
-      if (running || document.hidden) return;
-      running = true;
-      lastT = 0;
-      if (!raf) raf = window.requestAnimationFrame(draw);
-    };
-    const stop = () => {
-      running = false;
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-    };
-
-    /* controls: drag to orbit, pinch or scroll to zoom */
-    const pointers = new Map();
-    let drag = null;
-    let pinch0 = 0;
-    let pinchDist = 0;
-
-    const pickAt = (x, y) => {
-      let best = null;
-      let bestD = 1e9;
-      for (let i = 0; i < pts.length; i += 1) {
-        const q = pts[i];
-        const d = Math.hypot(q.x - x, q.y - y);
-        if (d <= q.r + 8 && d < bestD) { best = q.key; bestD = d; }
-      }
-      if (best) pick(best);
-    };
-
-    canvas.addEventListener('pointerdown', (e) => {
-      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, moved: 0 };
-      if (pointers.size === 2) {
-        const a = Array.from(pointers.values());
-        pinchDist = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
-        pinch0 = view.dist;
-      }
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      const p = pointers.get(e.pointerId);
-      if (!p) return;
-      const dx = e.clientX - p.x;
-      const dy = e.clientY - p.y;
-      p.x = e.clientX;
-      p.y = e.clientY;
-      if (pointers.size === 2) {
-        const a = Array.from(pointers.values());
-        const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
-        if (pinchDist > 0) view.dist = clamp(pinch0 * (pinchDist / Math.max(d, 24)), 240, 1600);
-        return;
-      }
-      if (!drag) return;
-      drag.moved += Math.abs(dx) + Math.abs(dy);
-      view.yaw += dx * 0.006;
-      view.pitch = clamp(view.pitch + dy * 0.004, 0.16, 1.45);
-    });
-    const endPointer = (e) => {
-      pointers.delete(e.pointerId);
-      if (pointers.size < 2) pinchDist = 0;
-      if (pointers.size === 0 && drag) {
-        const tap = drag.moved < 10;
-        drag = null;
-        if (tap) {
-          const rect = canvas.getBoundingClientRect();
-          pickAt(e.clientX - rect.left, e.clientY - rect.top);
-        }
-      }
-    };
-    canvas.addEventListener('pointerup', endPointer);
-    canvas.addEventListener('pointercancel', endPointer);
-    canvas.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      view.dist = clamp(view.dist * (e.deltaY > 0 ? 1.12 : 0.89), 240, 1600);
-    }, { passive: false });
-    canvas.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { view.yaw -= 0.08; e.preventDefault(); }
-      else if (e.key === 'ArrowRight') { view.yaw += 0.08; e.preventDefault(); }
-      else if (e.key === 'ArrowUp') { view.pitch = clamp(view.pitch + 0.06, 0.16, 1.45); e.preventDefault(); }
-      else if (e.key === 'ArrowDown') { view.pitch = clamp(view.pitch - 0.06, 0.16, 1.45); e.preventDefault(); }
-      else if (e.key === '+' || e.key === '=') { view.dist = clamp(view.dist * 0.88, 240, 1600); e.preventDefault(); }
-      else if (e.key === '-') { view.dist = clamp(view.dist * 1.14, 240, 1600); e.preventDefault(); }
-    });
-
-    const tickDate = () => {
-      if (!DATE_OUT) return;
-      const d = new Date(Date.now() + simDays * 86400000);
-      DATE_OUT.textContent = 'Positions for ' + d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-    };
-    window.setInterval(tickDate, 1000);
-    tickDate();
-
-    resize();
-    showFacts(view.sel);
-    if (window.ResizeObserver) {
-      try { new ResizeObserver(resize).observe(stage); } catch (e) { /* ignore */ }
-    }
-    window.addEventListener('resize', resize);
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { if (en.isIntersecting) start(); else stop(); });
-      }, { threshold: 0.02 });
-      io.observe(stage);
-    }
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
-    start();
-  };
-
-  /* =====================================================================
-     Flight radar: live aircraft on a dark map
-     ===================================================================== */
   const initRadar = () => {
     const stage = $('#fr-stage');
     const canvas = $('#fr-canvas');
@@ -531,7 +53,7 @@
     ];
 
     const state = {
-      lat: 17.98, lon: -76.80, z: 5.4,
+      lat: 17.98, lon: -76.80, z: 5.4, zoom: 5.4,
       aircraft: [], source: '', updated: 0, sel: '', hover: '',
       countdown: 0, busy: false, error: '', route: null
     };
@@ -543,6 +65,7 @@
     const markers = [];
     const tiles = new Map();
     const TILE = 256;
+    const vel = { wx: 0, wy: 0 };
 
     const resize = () => {
       W = stage.clientWidth || 320;
@@ -591,7 +114,7 @@
       return '#19e7ff';
     };
 
-    const wind = (track) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round((((track % 360) + 360) % 360) / 45) % 8];
+    const wind = (trackDeg) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round((((trackDeg % 360) + 360) % 360) / 45) % 8];
 
     const nmPerPx = () => 60 * Math.max(0.15, Math.cos(rad(state.lat))) * 360 / worldSize();
 
@@ -703,7 +226,7 @@
 
     const setStatus = () => {
       const n = state.aircraft.length;
-      if (COUNT) COUNT.textContent = n ? n + (n === 1 ? ' aircraft' : ' aircraft') : 'No aircraft in range';
+      if (COUNT) COUNT.textContent = n ? n + ' aircraft' : 'No aircraft in range';
       if (!STATUS) return;
       if (state.error) {
         STATUS.textContent = state.error;
@@ -791,7 +314,7 @@
               if (prev && Number.isFinite(Number(prev.lat))) {
                 const tr = trails[a.id] || (trails[a.id] = []);
                 tr.push({ lat: Number(prev.lat), lon: Number(prev.lon) });
-                if (tr.length > 12) tr.shift();
+                if (tr.length > 14) tr.shift();
               }
               a.t = now;
             });
@@ -844,7 +367,7 @@
     const drawTiles = () => {
       const z = state.z;
       const zInt = clamp(Math.round(z), 1, 8);
-      const tilePx = 256 * Math.pow(2, z - zInt);
+      const tilePx = TILE * Math.pow(2, z - zInt);
       const cxw = lonX(state.lon);
       const cyw = latY(state.lat);
       const left = cxw - W / 2;
@@ -872,7 +395,107 @@
       }
     };
 
-    const drawPlane = (x, y, trackDeg, color, size) => {
+    /* a faint lat/lon grid, with degrees along the top and left edges */
+    const drawGraticule = () => {
+      const step = state.z >= 6.5 ? 1 : state.z >= 5 ? 2 : state.z >= 3.6 ? 5 : 10;
+      const nw = unp(lonX(state.lon) - W / 2, latY(state.lat) - H / 2);
+      const se = unp(lonX(state.lon) + W / 2, latY(state.lat) + H / 2);
+      ctx.strokeStyle = 'rgba(200,215,240,.075)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      const lonStart = Math.floor(nw.lon / step) * step;
+      for (let lon = lonStart; lon <= se.lon + step; lon += step) {
+        const x = W / 2 + lonX(lon) - lonX(state.lon);
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+      }
+      const latStart = Math.floor(se.lat / step) * step;
+      for (let lat = latStart; lat <= nw.lat + step; lat += step) {
+        const y = H / 2 + latY(lat) - latY(state.lat);
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+      }
+      ctx.stroke();
+
+      ctx.font = '600 9px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.fillStyle = 'rgba(200,215,240,.45)';
+      ctx.textAlign = 'left';
+      const lbl = (v, pos, neg) => (v === 0 ? '0°' : Math.abs(v) + '°' + (v > 0 ? pos : neg));
+      for (let lon = lonStart; lon <= se.lon + step; lon += step) {
+        const x = W / 2 + lonX(lon) - lonX(state.lon);
+        if (x > 8 && x < W - 40) ctx.fillText(lbl(Math.round(lon), 'E', 'W'), x + 3, 13);
+      }
+      for (let lat = latStart; lat <= nw.lat + step; lat += step) {
+        const y = H / 2 + latY(lat) - latY(state.lat);
+        if (y > 26 && y < H - 18) ctx.fillText(lbl(Math.round(lat), 'N', 'S'), 6, y - 4);
+      }
+    };
+
+    const drawVignette = () => {
+      const r = Math.max(W, H) * 0.72;
+      const v = ctx.createRadialGradient(W / 2, H / 2, r * 0.55, W / 2, H / 2, r * 1.25);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, 'rgba(0,0,0,.34)');
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, W, H);
+    };
+
+    /* range rings: the outer ring is the feed's radius, with a half-way ring,
+       a compass rose and its distance written on the ring */
+    const drawRings = () => {
+      const rng = Math.min(250, radiusOf());
+      const npix = Math.max(0.01, nmPerPx());
+      const R = rng / npix;
+      const cx = W / 2, cy = H / 2;
+      const font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+
+      /* the half-way ring */
+      ctx.strokeStyle = 'rgba(200,255,46,.16)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 7]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      /* the outer ring and its ticks */
+      ctx.strokeStyle = 'rgba(200,255,46,.34)';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = 'rgba(200,255,46,.4)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let deg = 0; deg < 360; deg += 15) {
+        const a = rad(deg);
+        const len = deg % 45 === 0 ? 8 : 4;
+        ctx.moveTo(cx + Math.cos(a) * (R - len), cy + Math.sin(a) * (R - len));
+        ctx.lineTo(cx + Math.cos(a) * (R + len), cy + Math.sin(a) * (R + len));
+      }
+      ctx.stroke();
+
+      ctx.font = font;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(200,255,46,.78)';
+      ctx.fillText('N', cx, Math.max(14, cy - R + 20));
+      ctx.fillText('S', cx, Math.min(H - 10, cy + R - 30));
+      ctx.fillText('E', Math.min(W - 14, cx + R - 18), cy + 4);
+      ctx.fillText('W', Math.max(14, cx - R + 18), cy + 4);
+
+      /* the ring's distance on the ring itself, up-left where it does not cover a plane */
+      ctx.font = '600 9px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.fillStyle = 'rgba(200,255,46,.62)';
+      ctx.textAlign = 'right';
+      const la = rad(-140);
+      ctx.fillText(Math.round(rng) + ' nm', cx + Math.cos(la) * R - 6, cy + Math.sin(la) * R - 4);
+      ctx.fillStyle = 'rgba(200,255,46,.4)';
+      ctx.fillText(Math.round(rng / 2) + ' nm', cx + Math.cos(la) * R * 0.5 - 6, cy + Math.sin(la) * R * 0.5 - 4);
+      ctx.textAlign = 'left';
+    };
+
+    const drawPlane = (x, y, trackDeg, color, size, sel) => {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(trackDeg * D2R);
@@ -896,13 +519,35 @@
         ctx.lineTo(-size * 0.22, -size * 0.22);
         ctx.closePath();
       };
+      /* a soft shadow so the plane sits above the map */
+      ctx.save();
+      ctx.translate(size * 0.16, size * 0.18);
       shape();
-      ctx.strokeStyle = 'rgba(0,0,0,.78)';
+      ctx.fillStyle = 'rgba(0,0,0,.4)';
+      ctx.fill();
+      ctx.restore();
+      if (sel) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16;
+      }
+      shape();
+      ctx.strokeStyle = 'rgba(0,0,0,.8)';
       ctx.lineWidth = 2.4;
       ctx.lineJoin = 'round';
       ctx.stroke();
       ctx.fillStyle = color;
       ctx.fill();
+      if (sel) {
+        ctx.shadowBlur = 0;
+        /* a lighter nose so the heading reads at a glance */
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.92);
+        ctx.lineTo(size * 0.14, -size * 0.24);
+        ctx.lineTo(-size * 0.14, -size * 0.24);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,.7)';
+        ctx.fill();
+      }
       ctx.restore();
     };
 
@@ -913,44 +558,80 @@
       lastT = t;
       frame += 1;
       const now = Date.now();
-      const npix = nmPerPx();
       const rng = Math.min(250, radiusOf());
 
+      /* ease the zoom toward the target and coast to a stop after a drag */
+      const dz = state.zoom - state.z;
+      if (Math.abs(dz) > 0.002) { state.z += dz * Math.min(1, dt * 10); dirty = true; }
+      else if (dz) { state.z = state.zoom; dirty = true; }
+      if (!drag && (Math.abs(vel.wx) > 0.06 || Math.abs(vel.wy) > 0.06)) {
+        const c = unp(lonX(state.lon) - vel.wx, latY(state.lat) - vel.wy);
+        state.lat = clamp(c.lat, -80, 80);
+        state.lon = c.lon;
+        const k = Math.pow(0.93, dt * 60);
+        vel.wx *= k;
+        vel.wy *= k;
+        dirty = true;
+        if (Math.abs(vel.wx) < 0.06 && Math.abs(vel.wy) < 0.06) {
+          vel.wx = 0;
+          vel.wy = 0;
+          scheduleFetch(350);
+        }
+      }
+
+      const npix = nmPerPx();
       ctx.fillStyle = '#05060a';
       ctx.fillRect(0, 0, W, H);
       drawTiles();
+      drawGraticule();
+      drawVignette();
 
-      /* trails: the path each aircraft has flown between feeds */
+      /* trails: the path each aircraft has flown between feeds, fading toward the tail */
       Object.keys(trails).forEach((id) => {
         const tr = trails[id];
         if (!tr || tr.length < 2) return;
         const isSel = id === state.sel;
-        ctx.strokeStyle = isSel ? 'rgba(200,255,46,.6)' : 'rgba(220,232,255,.16)';
-        ctx.lineWidth = isSel ? 1.8 : 1;
-        ctx.beginPath();
-        tr.forEach((pt, i) => {
-          const q = screenOf(pt.lat, pt.lon);
-          if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
-        });
-        ctx.stroke();
+        const n = tr.length;
+        for (let i = 1; i < n; i += 1) {
+          const a0 = screenOf(tr[i - 1].lat, tr[i - 1].lon);
+          const a1 = screenOf(tr[i].lat, tr[i].lon);
+          const f = i / n;
+          ctx.strokeStyle = isSel ? 'rgba(200,255,46,' + (0.16 + 0.6 * f).toFixed(3) + ')' : 'rgba(220,232,255,' + (0.04 + 0.16 * f).toFixed(3) + ')';
+          ctx.lineWidth = isSel ? 2 : 1.1;
+          ctx.beginPath();
+          ctx.moveTo(a0.x, a0.y);
+          ctx.lineTo(a1.x, a1.y);
+          ctx.stroke();
+        }
       });
 
       /* the selected flight's route: origin, destination and the great-circle path */
       const rt = state.route;
       if (rt && rt.o && rt.d && Number.isFinite(rt.o.lat) && Number.isFinite(rt.d.lat)) {
-        ctx.strokeStyle = 'rgba(25,231,255,.4)';
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([3, 5]);
-        ctx.beginPath();
-        for (let k = 0; k <= 80; k += 1) {
-          const g = gcPoint(rt.o.lat, rt.o.lon, rt.d.lat, rt.d.lon, k / 80);
-          const q = screenOf(g.lat, g.lon);
-          if (k === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
-        }
+        const path = () => {
+          ctx.beginPath();
+          for (let k = 0; k <= 80; k += 1) {
+            const g = gcPoint(rt.o.lat, rt.o.lon, rt.d.lat, rt.d.lon, k / 80);
+            const q = screenOf(g.lat, g.lon);
+            if (k === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y);
+          }
+        };
+        ctx.strokeStyle = 'rgba(25,231,255,.16)';
+        ctx.lineWidth = 4;
+        path();
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(25,231,255,.55)';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 6]);
+        path();
         ctx.stroke();
         ctx.setLineDash([]);
         [rt.o, rt.d].forEach((ap) => {
           const q = screenOf(ap.lat, ap.lon);
+          ctx.fillStyle = 'rgba(25,231,255,.2)';
+          ctx.beginPath();
+          ctx.arc(q.x, q.y, 9, 0, Math.PI * 2);
+          ctx.fill();
           ctx.fillStyle = '#19e7ff';
           ctx.beginPath();
           ctx.arc(q.x, q.y, 4.5, 0, Math.PI * 2);
@@ -961,38 +642,17 @@
           ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
           ctx.fillStyle = 'rgba(25,231,255,.95)';
           ctx.textAlign = 'center';
-          ctx.fillText(ap.iata || ap.icao || '', q.x, q.y - 9);
+          ctx.fillText(ap.iata || ap.icao || '', q.x, q.y - 11);
         });
       }
 
-      /* range ring with cardinal marks and its size */
-      const R = rng / Math.max(0.01, npix);
-      ctx.strokeStyle = 'rgba(200,255,46,.3)';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([6, 6]);
-      ctx.beginPath();
-      ctx.arc(W / 2, H / 2, R, 0, Math.PI * 2);
-      for (let k = 0; k < 4; k += 1) {
-        const ang = k * Math.PI / 2;
-        ctx.moveTo(W / 2 + Math.cos(ang) * (R - 6), H / 2 + Math.sin(ang) * (R - 6));
-        ctx.lineTo(W / 2 + Math.cos(ang) * (R + 6), H / 2 + Math.sin(ang) * (R + 6));
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-      ctx.fillStyle = 'rgba(200,255,46,.72)';
-      ctx.textAlign = 'center';
-      ctx.fillText('N', W / 2, Math.max(12, H / 2 - R + 16));
-      ctx.fillText('S', W / 2, Math.min(H - 8, H / 2 + R - 26));
-      ctx.fillText('E', Math.min(W - 12, W / 2 + R - 14), H / 2 + 4);
-      ctx.fillText('W', Math.max(12, W / 2 - R + 14), H / 2 + 4);
-      ctx.textAlign = 'left';
-      ctx.fillText('Range ring: ' + Math.round(rng) + ' nm', 8, 16);
+      drawRings();
 
       markers.length = 0;
       const labelReqs = [];
       const z = state.z;
       let selA = null;
+      let selPos = null;
       for (let i = 0; i < state.aircraft.length; i += 1) {
         const a = state.aircraft[i];
         if (now - (Number(a.t) || now) > 90000) continue;
@@ -1003,9 +663,9 @@
         const p = screenOf(lat, lon);
         if (p.x < -20 || p.y < -20 || p.x > W + 20 || p.y > H + 20) continue;
         const sel = a.id === state.sel;
-        if (sel) selA = { a: a, pos: d };
+        if (sel) { selA = { a: a, pos: d }; selPos = p; }
         const col = altColor(a);
-        const size = sel ? 8.4 : clamp(4.4 + (z - 4) * 0.9, 4.4, 8.6);
+        const size = sel ? 8.6 : clamp(4.4 + (z - 4) * 0.9, 4.4, 8.6);
         /* a short heading line: two minutes of flight at this ground speed */
         const hd = rad(Number(a.track) || 0);
         const len = Math.min(34, ((Number(a.gs) || 0) * 2 / 60) / Math.max(0.05, npix));
@@ -1016,15 +676,21 @@
         ctx.lineTo(p.x + Math.sin(hd) * len, p.y - Math.cos(hd) * len);
         ctx.stroke();
         if (sel) {
+          const pulse = 13 + 2.5 * Math.sin(now / 320);
+          ctx.strokeStyle = 'rgba(200,255,46,.28)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, pulse + 4, 0, Math.PI * 2);
+          ctx.stroke();
           ctx.strokeStyle = 'rgba(200,255,46,.95)';
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(p.x, p.y, 13, 0, Math.PI * 2);
           ctx.stroke();
         }
-        drawPlane(p.x, p.y, Number(a.track) || 0, col, size);
-        if (a.callsign && (sel || z >= 6.4)) {
-          labelReqs.push({ text: a.callsign, x: p.x + 11, y: p.y - 10, c: sel ? '#c8ff2e' : 'rgba(230,238,252,.85)', force: sel, d: Number(a.alt) || 0 });
+        drawPlane(p.x, p.y, Number(a.track) || 0, col, size, sel);
+        if (a.callsign && !sel && z >= 6.4) {
+          labelReqs.push({ text: a.callsign, x: p.x + 11, y: p.y - 10, c: 'rgba(230,238,252,.85)', force: false, d: Number(a.alt) || 0 });
         }
         markers.push({ id: a.id, x: p.x, y: p.y, lat: lat, lon: lon });
       }
@@ -1034,7 +700,7 @@
         const gs = Number(selA.a.gs) || 0;
         if (!selA.a.ground && gs > 30) {
           const ahead = destPoint(selA.pos.lat, selA.pos.lon, Number(selA.a.track) || 0, gs * 8 / 60);
-          ctx.strokeStyle = 'rgba(200,255,46,.55)';
+          ctx.strokeStyle = 'rgba(200,255,46,.6)';
           ctx.lineWidth = 1.6;
           ctx.setLineDash([5, 6]);
           ctx.beginPath();
@@ -1048,12 +714,12 @@
           const ep = screenOf(ahead.lat, ahead.lon);
           ctx.fillStyle = 'rgba(200,255,46,.9)';
           ctx.beginPath();
-          ctx.arc(ep.x, ep.y, 2.6, 0, Math.PI * 2);
+          ctx.arc(ep.x, ep.y, 2.8, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      /* labels, far to near, without overlaps; the selected one always shows */
+      /* callsign labels, far to near, without overlaps */
       const placed = [];
       ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       ctx.textAlign = 'left';
@@ -1068,15 +734,49 @@
         ctx.fillStyle = L.c;
         ctx.fillText(L.text, L.x, L.y);
       };
-      labelReqs.filter((L) => !L.force).sort((a, c) => c.d - a.d).forEach(put);
-      labelReqs.filter((L) => L.force).forEach(put);
+      labelReqs.sort((a, c) => c.d - a.d).forEach(put);
+
+      /* the selected plane's tag: callsign, flight level and ground speed */
+      if (selA && selPos) {
+        const a = selA.a;
+        const gs = Number(a.gs) || 0;
+        const alt = Number(a.alt) || 0;
+        const l1 = String(a.callsign || a.id || 'Aircraft');
+        const l2 = a.ground ? 'On the ground' : 'FL' + String(Math.round(alt / 100)).padStart(3, '0') + ' · ' + Math.round(gs) + ' kt';
+        ctx.font = '700 11px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        const w1 = ctx.measureText(l1).width;
+        ctx.font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        const w2 = ctx.measureText(l2).width;
+        const tw = Math.max(w1, w2) + 16;
+        const th = 36;
+        let bx = selPos.x + 18;
+        let by = selPos.y - th - 12;
+        if (bx + tw > W - 6) bx = selPos.x - tw - 18;
+        if (by < 6) by = selPos.y + 18;
+        bx = clamp(bx, 6, Math.max(6, W - tw - 6));
+        by = clamp(by, 6, Math.max(6, H - th - 6));
+        ctx.fillStyle = 'rgba(8,10,16,.9)';
+        ctx.strokeStyle = 'rgba(200,255,46,.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 8); else ctx.rect(bx, by, tw, th);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.font = '700 11px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.fillStyle = '#c8ff2e';
+        ctx.fillText(l1, bx + 8, by + 15);
+        ctx.font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.fillStyle = 'rgba(240,244,255,.9)';
+        ctx.fillText(l2, bx + 8, by + 28);
+      }
 
       /* scale bar in nautical miles, worked from the map centre's latitude */
       const steps = [1, 2, 5, 10, 20, 50, 100, 200, 500];
       let pickNm = steps[0];
       steps.forEach((s) => { if (Math.abs(s / npix - 84) < Math.abs(pickNm / npix - 84)) pickNm = s; });
       const barW = pickNm / npix;
-      const bx = 14, by = 46;
+      const bx = 14, by = H - 22;
       ctx.fillStyle = 'rgba(8,10,16,.72)';
       ctx.fillRect(bx - 8, by - 20, barW + 16, 32);
       ctx.strokeStyle = 'rgba(246,243,236,.8)';
@@ -1094,9 +794,12 @@
       ctx.fillStyle = 'rgba(246,243,236,.85)';
       ctx.fillText(pickNm + ' nm', bx, by - 7);
 
-      /* map credit */
-      ctx.font = '10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      /* range and the map credit */
+      ctx.font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(200,255,46,.7)';
+      ctx.fillText('Radius ' + Math.round(rng) + ' nm', W - 6, 14);
+      ctx.font = '10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
       ctx.fillStyle = 'rgba(246,243,236,.5)';
       ctx.fillText('© Esri, HERE, Garmin, OSM', W - 6, H - 8);
 
@@ -1115,7 +818,7 @@
       raf = 0;
     };
 
-    /* drag to pan, pinch or scroll to zoom */
+    /* drag to pan (with a little coast), pinch or scroll to zoom */
     const pointers = new Map();
     let drag = null;
     let pinch0 = 0;
@@ -1140,11 +843,13 @@
     canvas.addEventListener('pointerdown', (e) => {
       try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      vel.wx = 0;
+      vel.wy = 0;
       if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, moved: 0 };
       if (pointers.size === 2) {
         const a = Array.from(pointers.values());
         pinchDist = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
-        pinch0 = state.z;
+        pinch0 = state.zoom;
       }
     });
     canvas.addEventListener('pointermove', (e) => {
@@ -1157,15 +862,17 @@
       if (pointers.size === 2) {
         const a = Array.from(pointers.values());
         const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
-        if (pinchDist > 0) state.z = clamp(pinch0 + Math.log2(Math.max(d, 24) / pinchDist), 1.2, 9);
+        if (pinchDist > 0) state.zoom = clamp(pinch0 + Math.log2(Math.max(d, 24) / pinchDist), 1.2, 9);
         dirty = true;
         return;
       }
       if (!drag) return;
       drag.moved += Math.abs(dx) + Math.abs(dy);
       const c = unp(lonX(state.lon) - dx, latY(state.lat) - dy);
-      state.lat = c.lat;
+      state.lat = clamp(c.lat, -80, 80);
       state.lon = c.lon;
+      vel.wx = dx;
+      vel.wy = dy;
       dirty = true;
     });
     const endPointer = (e) => {
@@ -1175,10 +882,14 @@
         const tap = drag.moved < 10;
         drag = null;
         if (tap) {
+          vel.wx = 0;
+          vel.wy = 0;
           const rect = canvas.getBoundingClientRect();
           tapAt(e.clientX - rect.left, e.clientY - rect.top);
-        } else {
-          scheduleFetch(500);
+        } else if (Math.abs(vel.wx) < 0.4 && Math.abs(vel.wy) < 0.4) {
+          vel.wx = 0;
+          vel.wy = 0;
+          scheduleFetch(400);
         }
       } else if (pointers.size < 2) {
         scheduleFetch(600);
@@ -1188,7 +899,7 @@
     canvas.addEventListener('pointercancel', endPointer);
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      state.z = clamp(state.z + (e.deltaY > 0 ? -0.25 : 0.25), 1.2, 9);
+      state.zoom = clamp(state.zoom + (e.deltaY > 0 ? -0.3 : 0.3), 1.2, 9);
       dirty = true;
       scheduleFetch(700);
     }, { passive: false });
@@ -1197,8 +908,8 @@
       else if (e.key === 'ArrowRight') { state.lon += 1.5; e.preventDefault(); }
       else if (e.key === 'ArrowUp') { state.lat = clamp(state.lat + 1, -80, 80); e.preventDefault(); }
       else if (e.key === 'ArrowDown') { state.lat = clamp(state.lat - 1, -80, 80); e.preventDefault(); }
-      else if (e.key === '+' || e.key === '=') { state.z = clamp(state.z + 0.3, 1.2, 9); e.preventDefault(); }
-      else if (e.key === '-') { state.z = clamp(state.z - 0.3, 1.2, 9); e.preventDefault(); }
+      else if (e.key === '+' || e.key === '=') { state.zoom = clamp(state.zoom + 0.4, 1.2, 9); e.preventDefault(); }
+      else if (e.key === '-') { state.zoom = clamp(state.zoom - 0.4, 1.2, 9); e.preventDefault(); }
       else return;
       dirty = true;
       scheduleFetch(700);
@@ -1217,9 +928,11 @@
         if (!p) return;
         state.lat = p[2];
         state.lon = p[3];
-        state.z = zFor(p[4]);
+        state.zoom = zFor(p[4]);
         state.sel = '';
         state.error = '';
+        vel.wx = 0;
+        vel.wy = 0;
         showDetail();
         setStatus();
         dirty = true;
@@ -1227,8 +940,8 @@
         scheduleFetch(0);
       });
     }
-    if (ZIN) ZIN.addEventListener('click', () => { state.z = clamp(state.z + 0.35, 1.2, 9); dirty = true; scheduleFetch(700); });
-    if (ZOUT) ZOUT.addEventListener('click', () => { state.z = clamp(state.z - 0.35, 1.2, 9); dirty = true; scheduleFetch(700); });
+    if (ZIN) ZIN.addEventListener('click', () => { state.zoom = clamp(state.zoom + 0.5, 1.2, 9); dirty = true; scheduleFetch(700); });
+    if (ZOUT) ZOUT.addEventListener('click', () => { state.zoom = clamp(state.zoom - 0.5, 1.2, 9); dirty = true; scheduleFetch(700); });
     if (LOCATE) {
       LOCATE.addEventListener('click', () => {
         if (!navigator.geolocation) {
@@ -1239,7 +952,7 @@
         navigator.geolocation.getCurrentPosition((pos) => {
           state.lat = clamp(pos.coords.latitude, -80, 80);
           state.lon = pos.coords.longitude;
-          state.z = zFor(120);
+          state.zoom = zFor(120);
           state.sel = '';
           showDetail();
           dirty = true;
@@ -1269,6 +982,7 @@
 
     resize();
     state.z = zFor(150);
+    state.zoom = state.z;
     showDetail();
     setStatus();
     if (window.ResizeObserver) {
@@ -1292,6 +1006,5 @@
   };
 
   const page = document.body ? (document.body.dataset.page || '') : '';
-  if (page === 'sky-solar') initSolar();
   if (page === 'sky-radar') initRadar();
 })();
