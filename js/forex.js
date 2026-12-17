@@ -297,6 +297,7 @@
     const IND_LEGEND = $('#fx-ind-legend');
     const SHADE_BTN = $('#fx-shade-btn');
     const SHADE_LEGEND = $('#fx-shade-legend');
+    const ZRESET = $('#fx-zreset');
     const SESS_UTC = $('#fx-sess-utc');
     const SESS_NEXT = $('#fx-sess-next');
     const SESS_LIST = $('#fx-sess-list');
@@ -386,6 +387,9 @@
     let creating = false;
     let grab = null;
     let geo = { ok: false };
+    /* zoom: a slice of candles in view; in memory only, never stored */
+    let zoom = null;
+    let zoomDrag = null;
     const MARK_KEY = 'tm_fx_markup_v1';
     let MARK = {};
     const UNDO = new Map();
@@ -684,7 +688,21 @@
       const cur = current();
       const dg = cur && cur.digits != null ? cur.digits : 4;
       const px = (v) => fmtPx(v, dg);
-      const pts = (detail && Array.isArray(detail.points) ? detail.points : []).filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0);
+      const allPts = (detail && Array.isArray(detail.points) ? detail.points : []).filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0);
+      let from = 0;
+      let pts = allPts;
+      if (zoom) {
+        const za = clamp(Math.round(Math.min(zoom.a, zoom.b)), 0, Math.max(0, allPts.length - 1));
+        const zb = clamp(Math.round(Math.max(zoom.a, zoom.b)), 0, Math.max(0, allPts.length - 1));
+        if (allPts.length && zb - za >= 1) {
+          pts = allPts.slice(za, zb + 1);
+          from = za;
+        } else {
+          zoom = null;
+          zoomDrag = null;
+          syncZoom();
+        }
+      }
       const font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
       const fontB = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
       if (!pts.length) {
@@ -740,13 +758,13 @@
       const step = plotW / Math.max(1, n);
       const xOf = (i) => padL + (i + 0.5) * step;
       const cw = Math.max(1.4, Math.min(9, step * 0.62));
-      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw };
+      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw, from, all: allPts };
 
       /* session shading: tints each bar by the forex session it falls in */
       if (shadeSessions) {
         if (SHADE_LEGEND) SHADE_LEGEND.hidden = false;
-        if (!shadeCache || shadeCache.ref !== detail || shadeCache.n !== n) {
-          shadeCache = { ref: detail, n: n, list: pts.map((p) => sessionAt(p.t)) };
+        if (!shadeCache || shadeCache.ref !== detail || shadeCache.n !== n || shadeCache.from !== from) {
+          shadeCache = { ref: detail, n: n, from: from, list: pts.map((p) => sessionAt(p.t)) };
         }
         const slist = shadeCache.list;
         let si = 0;
@@ -1047,39 +1065,60 @@
       /* trade setup: risk/reward box and levels */
       drawSetup();
 
-      /* last price: dotted line and a tag with the price and the countdown to bar close */
-      const last = pts[n - 1];
-      const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
-      const ly = clamp(yOf(last.c), priceTop + 2, priceBottom - 2);
-      const tagW = Math.max(44, padR - 6);
-      dash(true);
-      ctx.strokeStyle = hexA(lastCol, 0.8);
-      ctx.beginPath();
-      ctx.moveTo(padL, yOf(last.c));
-      ctx.lineTo(padL + plotW, yOf(last.c));
-      ctx.stroke();
-      dash(false);
-      const stepMs = RANGE_STEP[range] || 86400000;
-      const rem = last.t + stepMs - Date.now();
-      const p2 = (v) => (v < 10 ? '0' + v : String(v));
-      let cd = '';
-      if (rem > 0) {
-        const s = Math.floor(rem / 1000);
-        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
-        cd = h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : p2(m) + ':' + p2(ss);
+      /* zoom drag: the slice of candles the visitor is dragging across */
+      if (zoomDrag) {
+        const zx0 = clamp(Math.min(zoomDrag.x0, zoomDrag.x1), padL, padL + plotW);
+        const zx1 = clamp(Math.max(zoomDrag.x0, zoomDrag.x1), padL, padL + plotW);
+        if (zx1 - zx0 > 0.5) {
+          ctx.fillStyle = 'rgba(41,98,255,.16)';
+          ctx.fillRect(zx0, priceTop, zx1 - zx0, chartBottom - priceTop);
+          ctx.strokeStyle = '#2962ff';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(zx0 + 0.5, priceTop);
+          ctx.lineTo(zx0 + 0.5, chartBottom);
+          ctx.moveTo(zx1 - 0.5, priceTop);
+          ctx.lineTo(zx1 - 0.5, chartBottom);
+          ctx.stroke();
+        }
       }
-      const tagH = cd ? 30 : 16;
-      const tagY = clamp(ly - tagH / 2, priceTop, Math.max(priceTop, H - padB - tagH));
-      ctx.fillStyle = lastCol;
-      ctx.fillRect(padL + plotW + 2, tagY, tagW, tagH);
-      ctx.fillStyle = '#fff';
-      ctx.textAlign = 'left';
-      ctx.font = fontB;
-      ctx.fillText(px(last.c), padL + plotW + 7, tagY + 11.5, tagW - 10);
-      if (cd) {
-        ctx.fillStyle = 'rgba(255,255,255,.82)';
-        ctx.font = '500 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-        ctx.fillText(cd, padL + plotW + 7, tagY + 24, tagW - 10);
+
+      /* last price: dotted line and a tag with the price and the countdown to bar close,
+         while the latest candle is inside the zoomed slice */
+      if (from + n >= allPts.length) {
+        const last = pts[n - 1];
+        const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
+        const ly = clamp(yOf(last.c), priceTop + 2, priceBottom - 2);
+        const tagW = Math.max(44, padR - 6);
+        dash(true);
+        ctx.strokeStyle = hexA(lastCol, 0.8);
+        ctx.beginPath();
+        ctx.moveTo(padL, yOf(last.c));
+        ctx.lineTo(padL + plotW, yOf(last.c));
+        ctx.stroke();
+        dash(false);
+        const stepMs = RANGE_STEP[range] || 86400000;
+        const rem = last.t + stepMs - Date.now();
+        const p2 = (v) => (v < 10 ? '0' + v : String(v));
+        let cd = '';
+        if (rem > 0) {
+          const s = Math.floor(rem / 1000);
+          const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+          cd = h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : p2(m) + ':' + p2(ss);
+        }
+        const tagH = cd ? 30 : 16;
+        const tagY = clamp(ly - tagH / 2, priceTop, Math.max(priceTop, H - padB - tagH));
+        ctx.fillStyle = lastCol;
+        ctx.fillRect(padL + plotW + 2, tagY, tagW, tagH);
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'left';
+        ctx.font = fontB;
+        ctx.fillText(px(last.c), padL + plotW + 7, tagY + 11.5, tagW - 10);
+        if (cd) {
+          ctx.fillStyle = 'rgba(255,255,255,.82)';
+          ctx.font = '500 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+          ctx.fillText(cd, padL + plotW + 7, tagY + 24, tagW - 10);
+        }
       }
 
       /* watermark: the Tube Media mark, bottom-left of the plot */
@@ -1092,9 +1131,11 @@
       clipPlot(priceTop, priceBottom, drawMarkup);
 
       /* crosshair: dashed lines with price and time labels on the axes */
-      if (hover != null && hover >= 0 && hover < n) {
-        const p = pts[hover];
-        const x = xOf(hover);
+      const hv = hover == null ? -1 : hover - from;
+      if (hv >= 0 && hv < n) {
+        const p = pts[hv];
+        const x = xOf(hv);
+        const tagW = Math.max(44, padR - 6);
         const y = yOf(p.c);
         dash(true);
         ctx.strokeStyle = 'rgba(224,227,235,.45)';
@@ -1229,8 +1270,17 @@
       if (!geo.ok) return 0;
       const pts = geo.pts;
       const n = pts.length;
-      if (t <= pts[0].t) return geo.xOf(0);
-      if (t >= pts[n - 1].t) return geo.xOf(n - 1);
+      if (!n) return 0;
+      if (n < 2) return geo.xOf(0);
+      if (t < pts[0].t) {
+        const span = Math.max(1, pts[1].t - pts[0].t);
+        return geo.xOf(0) + (geo.xOf(1) - geo.xOf(0)) * ((t - pts[0].t) / span);
+      }
+      if (t > pts[n - 1].t) {
+        const span = Math.max(1, pts[n - 1].t - pts[n - 2].t);
+        return geo.xOf(n - 1) + (geo.xOf(n - 1) - geo.xOf(n - 2)) * ((t - pts[n - 1].t) / span);
+      }
+      if (t === pts[n - 1].t) return geo.xOf(n - 1);
       let a = 0, b = n - 1;
       while (b - a > 1) {
         const m = (a + b) >> 1;
@@ -1394,7 +1444,8 @@
             ? (up ? '▲ ' : '▼ ') + Math.abs(diff / pip).toFixed(1) + ' pips'
             : (up ? '▲ ' : '▼ ') + fmtPx(Math.abs(diff), dg);
           const span = Math.hypot(xb - xa, yb - ya);
-          if (span >= 8) tag(label, (xa + xb) / 2 - 28, (ya + yb) / 2 - 20, col);
+          const mx = (xa + xb) / 2;
+          if (span >= 8 && mx >= padL && mx <= padL + geo.plotW) tag(label, mx - 28, (ya + yb) / 2 - 20, col);
         } else if (d.kind === 'zone') {
           if (pts.length < 2) return;
           const xa = xOfT(pts[0].t), xb = xOfT(pts[1].t);
@@ -1408,7 +1459,7 @@
           ctx.strokeRect(x, top, w, h);
           const hi = Math.max(pts[0].p, pts[1].p), lo = Math.min(pts[0].p, pts[1].p);
           const label = fmtPx(hi, dg) + ' – ' + fmtPx(lo, dg) + (pip > 0 ? ' · ' + ((hi - lo) / pip).toFixed(1) + ' pips' : '');
-          if (w >= 6 || h >= 6) tag(label, x + 4, top + 4, col);
+          if ((w >= 6 || h >= 6) && x + w >= padL && x <= padL + geo.plotW) tag(label, x + 4, top + 4, col);
         } else if (d.kind === 'fib') {
           if (pts.length < 2) return;
           const xa = xOfT(pts[0].t), xb = xOfT(pts[1].t);
@@ -1434,7 +1485,10 @@
             ctx.moveTo(x1, y);
             ctx.lineTo(x1 + w, y);
             ctx.stroke();
-            if (room) tag(String(r) + ' · ' + fmtPx(price, dg), x1 + w + 2, y - 15, col);
+            if (room) {
+              const lx = x1 + w + 2;
+              if (lx >= padL && lx <= padL + geo.plotW) tag(String(r) + ' · ' + fmtPx(price, dg), lx, y - 15, col);
+            }
           });
         } else if (d.kind === 'pen') {
           if (pts.length >= 2) {
@@ -3081,6 +3135,9 @@
       cmp = old;
       sel = next;
       hover = null;
+      zoom = null;
+      zoomDrag = null;
+      syncZoom();
       resetSetup();
       resetCheck();
       renderAlerts();
@@ -3310,9 +3367,11 @@
       creating = false;
       grab = null;
       setupGrab = null;
+      zoomDrag = null;
       if (t !== 'cursor') { selectedId = null; hover = null; }
       TOOL_BTNS.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fxTool === tool)));
       try { canvas.style.touchAction = tool === 'cursor' ? '' : 'none'; } catch (e) { /* ignore */ }
+      try { canvas.style.cursor = tool === 'zoom' ? 'zoom-in' : ''; } catch (e) { /* ignore */ }
       syncButtons();
       draw();
     };
@@ -3345,7 +3404,37 @@
       creating = false;
       grab = null;
       setupGrab = null;
+      zoomDrag = null;
       syncButtons();
+    };
+
+    /* zoom tool: the slice of candles under the drag becomes the visible range */
+    const syncZoom = () => {
+      if (ZRESET) ZRESET.disabled = !zoom;
+    };
+    const applyZoom = (px0, px1) => {
+      if (!geo.ok) { draw(); return; }
+      const xa = clamp(Math.min(px0, px1), padL, padL + geo.plotW);
+      const xb = clamp(Math.max(px0, px1), padL, padL + geo.plotW);
+      const step = Math.max(1, geo.step);
+      const ia = clamp(Math.round((xa - padL) / step - 0.5), 0, geo.pts.length - 1);
+      const ib = clamp(Math.round((xb - padL) / step - 0.5), 0, geo.pts.length - 1);
+      const a = geo.from + Math.min(ia, ib);
+      const b = geo.from + Math.max(ia, ib);
+      if (b - a >= 1) {
+        zoom = { a: a, b: b };
+        hover = null;
+        syncZoom();
+      }
+      draw();
+    };
+    const resetZoom = () => {
+      if (!zoom && !zoomDrag) return;
+      zoom = null;
+      zoomDrag = null;
+      hover = null;
+      syncZoom();
+      draw();
     };
 
     /* the trader view: the chart card fills the screen (native fullscreen where
@@ -3515,6 +3604,9 @@
       if (cmp && symbol === cmp) cmp = cmp === symbol ? (sel !== symbol ? sel : '') : cmp;
       sel = symbol;
       hover = null;
+      zoom = null;
+      zoomDrag = null;
+      syncZoom();
       resetSetup();
       resetCheck();
       renderAlerts();
@@ -3602,13 +3694,10 @@
     };
 
     const ptIndex = (e) => {
-      const pts = detail && Array.isArray(detail.points) ? detail.points : [];
-      if (!pts.length) return null;
+      if (!geo.ok) return null;
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
-      const plotW = Math.max(10, W - padL - padR);
-      const step = plotW / pts.length;
-      return clamp(Math.floor((x - padL) / step), 0, pts.length - 1);
+      return geo.from + indexAt(x);
     };
 
     const capture = (e) => {
@@ -3653,6 +3742,13 @@
       }
       e.preventDefault();
       capture(e);
+      if (tool === 'zoom') {
+        if (y < geo.priceTop || y > geo.chartBottom) return;
+        const xa = clamp(x, padL, padL + geo.plotW);
+        zoomDrag = { x0: xa, x1: xa };
+        draw();
+        return;
+      }
       if (tool === 'setup') {
         const sp = setupLineAt(x, y);
         if (sp) { setupGrab = { field: sp }; draw(); return; }
@@ -3703,6 +3799,11 @@
       if (!geo.ok) return;
       const at = localPt(e);
       const x = at.x, y = at.y;
+      if (zoomDrag) {
+        zoomDrag.x1 = clamp(x, padL, padL + geo.plotW);
+        drawSoon();
+        return;
+      }
       if (setupGrab) {
         if (!geo.ok) return;
         setup[setupGrab.field] = clamp(snapAt(x, y).p, geo.lo, geo.hi);
@@ -3763,6 +3864,12 @@
     });
 
     canvas.addEventListener('pointerup', (e) => {
+      if (zoomDrag) {
+        const zd = zoomDrag;
+        zoomDrag = null;
+        applyZoom(zd.x0, zd.x1);
+        return;
+      }
       if (setupGrab) {
         setupGrab = null;
         draw();
@@ -3800,7 +3907,8 @@
     });
 
     canvas.addEventListener('pointercancel', () => {
-      if (setupGrab) { setupGrab = null; draw(); }
+      if (zoomDrag) { zoomDrag = null; draw(); }
+      else if (setupGrab) { setupGrab = null; draw(); }
       else if (grab) { if (grab.moved) saveMark(); grab = null; syncButtons(); draw(); }
       else if (creating || live) { creating = false; live = null; draw(); }
     });
@@ -3830,6 +3938,9 @@
         range = r;
         RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
         hover = null;
+        zoom = null;
+        zoomDrag = null;
+        syncZoom();
         detail = null;
         chartState = 'loading';
         selectedId = null;
@@ -3938,7 +4049,7 @@
           e.preventDefault();
           return;
         }
-        if (pending || live || creating || grab || setupGrab) {
+        if (pending || live || creating || grab || setupGrab || zoomDrag) {
           clearDrawState();
           draw();
           e.preventDefault();
@@ -3981,11 +4092,13 @@
     SET_SIDE.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxSide === setup.side)));
     AL_DIR_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxAl === alertDir)));
     if (SHADE_BTN) SHADE_BTN.setAttribute('aria-pressed', String(shadeSessions));
+    if (ZRESET) ZRESET.addEventListener('click', () => { resetZoom(); track('forex'); });
     syncSetupInputs();
     resize();
     setTool(tool);
     setColor(color);
     syncButtons();
+    syncZoom();
     if (CLOCK) CLOCK.textContent = utcNow();
     window.setInterval(tickClock, 1000);
     renderSetup();
