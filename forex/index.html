@@ -188,10 +188,10 @@
         <h2>How the feed works</h2>
         <ul>
           <li><strong>Live rates</strong> — price, today's change and percentage, previous close, day range and 52-week range, from Yahoo Finance's public chart endpoint through this site's own <code>/api/forex</code> route. No account, no API key and nothing stored.</li>
-          <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: green when it closes above its open, pink when it closes below. The dashed yellow line is the previous session's close, the bars at the bottom are volume where the feed has volume, and the tag on the right is the last price.</li>
-          <li><strong>Ranges</strong> — “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles, “1 month” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
-          <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a crosshair and the open, high, low, close and volume of that candle; the time axis is UTC.</li>
-          <li><strong>Trader view</strong> — tap it and the chart card fills the screen (native full screen where the browser allows it, a full-screen overlay everywhere else), with a pair picker, the range buttons and Refresh still in reach. Close, Escape or leaving full screen brings the page back.</li>
+          <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: teal when it closes above its open, red when it closes below. The dotted blue line is the previous session's close, the dotted line in the last candle's colour is the last price (its tag shows the price and, while the bar is still running, the countdown to bar close), the bars at the bottom are volume where the feed has volume, and the chart is drawn over a dark charting-platform grid with the Tube Media mark and a UTC clock.</li>
+          <li><strong>Ranges</strong> — “1D” is 5-minute candles from the latest session, “5D” is 30-minute candles, “1M” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
+          <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a dashed crosshair with price and time tags on the axes and the open, high, low, close and volume in the legend; the time axis is UTC.</li>
+          <li><strong>Trader view</strong> — tap it and the chart fills the screen like a charting platform: the drawing tools move to a left icon rail, with the pair picker, the 1D/5D/1M buttons, Refresh and Close across the top, and the status and a live UTC clock along the bottom. Close, Escape or leaving full screen brings the page back.</li>
           <li><strong>Gold and the dollar index</strong> — Yahoo Finance lists gold as the COMEX gold future (GC=F), not spot XAU/USD, so the gold row shows the front-month future and says so. DXY is the ICE US dollar index, which this page quotes through Yahoo Finance.</li>
         </ul>
 
@@ -222,11 +222,11 @@
           </details>
           <details>
             <summary>Can I see the chart full screen?</summary>
-            <p>Yes — tap <strong>Trader view</strong> above the chart and it fills the screen: pick another pair, change the range or refresh without leaving it, with the same crosshair readout. Close, Escape or leaving full screen returns to the page.</p>
+            <p>Yes — tap <strong>Trader view</strong> above the chart and it fills the screen like a charting platform: the legend sits over the top-left of the chart, the drawing tools move to a left icon rail, and you can pick another pair, change the range or refresh without leaving it. Close, Escape or leaving full screen returns to the page.</p>
           </details>
           <details>
             <summary>Are the candlestick colours the usual ones?</summary>
-            <p>Green when a candle closes above its open and pink when it closes below, matching the site's colours. The dashed yellow line is the previous session's close, the last rate is the coloured tag on the right, and the time axis is UTC.</p>
+            <p>Teal when a candle closes above its open and red when it closes below — the dark-theme chart colours charting platforms use. The dotted blue line is the previous session's close, the last rate is the coloured tag on the right with the countdown to bar close, and the time axis is UTC.</p>
           </details>
           <details>
             <summary>Is anything stored or do I need an account?</summary>
