@@ -258,6 +258,13 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .inv-msg.is-bad{color:var(--orange)}
 .inv-box{width:100%;margin-top:.55rem;font:0.78rem/1.5 var(--font-body);color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;resize:vertical}
 .inv-box:focus{border-color:var(--lime);outline:none}
+
+/* creator rate card generator */
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .7rem}
+.rc-grid .field{margin-top:0}
+.rc-grid .rc-wide{grid-column:1 / -1}
+.rc-who{font-family:var(--font-display);font-weight:900;font-size:clamp(1.4rem,6vw,2rem);line-height:1.05;color:var(--lime);word-break:break-word}
+.tool-card:nth-child(7){border-top:6px solid var(--cyan)}
 .tool-card:nth-child(6){border-top:6px solid var(--orange)}
 .chip--inv{background:var(--orange);color:#000;border-color:var(--black)}
 @media print{
@@ -267,7 +274,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
   .calc-grid{display:block!important}
   .results-panel{gap:.6rem!important}
   .inv-out{background:#fff!important;border-color:#000!important;box-shadow:none!important;padding:0!important}
-  .inv-out .result-label,.inv-out .result-sub,.inv-big,.inv-row dt,.inv-row dd,.inv-note,.result-note{color:#000!important}
+  .inv-out .result-label,.inv-out .result-sub,.inv-big,.rc-who,.inv-row dt,.inv-row dd,.inv-note,.result-note{color:#000!important}
   .inv-row,.inv-row:first-child{border-top:1px solid #000!important}
   .inv-tools,.inv-msg,.inv-box{display:none!important}
   .fx-j-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}

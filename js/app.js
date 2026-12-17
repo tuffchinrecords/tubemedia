@@ -791,7 +791,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -2417,6 +2417,105 @@
     calc();
   };
 
+  /* ---------------- creator rate card generator ---------------- */
+  const initRateCard = () => {
+    const form = $('#rc-form');
+    if (!form) return;
+    const nameEl = $('#rc-name'), contactEl = $('#rc-contact'), curEl = $('#rc-currency');
+    const ROWS = [
+      ['yt-video', 'Dedicated YouTube video', $('#rc-yt-video'), $('#rc-o-yt-video')],
+      ['yt-integration', 'YouTube integration (60–90 seconds)', $('#rc-yt-integration'), $('#rc-o-yt-integration')],
+      ['short', 'YouTube Short', $('#rc-short'), $('#rc-o-short')],
+      ['tiktok', 'TikTok video', $('#rc-tiktok-video'), $('#rc-o-tiktok-video')],
+      ['ig-post', 'Instagram post', $('#rc-ig-post'), $('#rc-o-ig-post')],
+      ['ig-reel', 'Instagram Reel', $('#rc-ig-reel'), $('#rc-o-ig-reel')]
+    ];
+    const whoOut = $('#rc-who'), contactOut = $('#rc-contact-out'), noteEl = $('#rc-note');
+    const copyBtn = $('#rc-copy'), printBtn = $('#rc-print'), msgEl = $('#rc-msg'), boxEl = $('#rc-box');
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$' };
+    const numOr = (el, blank) => {
+      if (!el) return blank;
+      const raw = String(el.value ?? '').trim();
+      if (!raw) return blank;
+      const v = parseFloat(raw);
+      return Number.isFinite(v) && v >= 0 ? v : blank;
+    };
+    const money = (v, cur) => {
+      if (!Number.isFinite(v)) return '—';
+      const s = SYM[cur] || '$';
+      try { return s + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+      catch (e) { return s + String(v); }
+    };
+    const read = () => {
+      const name = nameEl ? String(nameEl.value || '').trim().slice(0, 80) : '';
+      const contact = contactEl ? String(contactEl.value || '').trim().slice(0, 120) : '';
+      const cur = curEl ? curEl.value : 'USD';
+      const prices = {};
+      ROWS.forEach((r) => { prices[r[0]] = numOr(r[2], NaN); });
+      return { name: name, contact: contact, cur: cur, prices: prices };
+    };
+    const cardText = (o) => {
+      const lines = [];
+      lines.push('RATE CARD');
+      lines.push(o.name || 'Your name');
+      if (o.contact) lines.push(o.contact);
+      lines.push('');
+      ROWS.forEach((r) => {
+        lines.push(r[1] + ': ' + money(o.prices[r[0]], o.cur));
+      });
+      lines.push('');
+      lines.push('All prices in ' + o.cur + '.');
+      return lines.join('\n');
+    };
+    const calc = () => {
+      const o = read();
+      setTxt(whoOut, o.name || 'Your name');
+      setTxt(contactOut, o.contact || 'Your contact line appears here');
+      ROWS.forEach((r) => { setTxt(r[3], money(o.prices[r[0]], o.cur)); });
+      setTxt(noteEl, 'All prices in ' + o.cur + ' — set by you, ready to send to a brand.');
+      if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
+      if (boxEl && !boxEl.hidden) boxEl.hidden = true;
+    };
+    const showBox = (text) => {
+      if (boxEl) {
+        boxEl.value = text;
+        boxEl.hidden = false;
+        try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
+      }
+      if (msgEl) {
+        msgEl.textContent = 'Clipboard is blocked here — the rate card text is in the box below; select it and copy.';
+        msgEl.className = 'inv-msg is-bad';
+      }
+    };
+    const copyCard = () => {
+      const text = cardText(read());
+      if (boxEl) boxEl.hidden = true;
+      if (msgEl) { msgEl.textContent = ''; msgEl.className = 'inv-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (msgEl) { msgEl.textContent = 'Rate card copied to the clipboard.'; msgEl.className = 'inv-msg'; }
+            }, () => { showBox(text); });
+          } else if (msgEl) {
+            msgEl.textContent = 'Rate card copied to the clipboard.';
+            msgEl.className = 'inv-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text);
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    form.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
+    if (copyBtn) copyBtn.addEventListener('click', copyCard);
+    if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    calc();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -2495,6 +2594,7 @@
   if (page === 'forexrisk') initForexRisk();
   if (page === 'tax') initTaxSetAside();
   if (page === 'invoice') initInvoice();
+  if (page === 'ratecard') initRateCard();
   initCopy();
   initSiteLinks();
   initAds();
