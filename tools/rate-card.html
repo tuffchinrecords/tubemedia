@@ -116,6 +116,27 @@
             <input id="rc-ig-reel" name="igReel" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 350">
           </div>
         </div>
+        <div class="rc-offer" id="rc-offer">
+          <h3 class="rc-offer-title">Brand offer check <em>optional</em></h3>
+          <div class="rc-grid">
+            <div class="field">
+              <label for="rc-offer-item">Which deliverable</label>
+              <select id="rc-offer-item" name="offerItem">
+                <option value="yt-video" selected>Dedicated YouTube video</option>
+                <option value="yt-integration">YouTube integration (60–90 seconds)</option>
+                <option value="short">YouTube Short</option>
+                <option value="tiktok">TikTok video</option>
+                <option value="ig-post">Instagram post</option>
+                <option value="ig-reel">Instagram Reel</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rc-offer-amt">Brand's offer</label>
+              <input id="rc-offer-amt" name="offerAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 900">
+            </div>
+          </div>
+          <p class="rc-offer-out" id="rc-offer-out" role="status" aria-live="polite"></p>
+        </div>
         <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — no account, no email, no upload.</p>
       </form>
 

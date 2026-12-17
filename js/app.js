@@ -2445,6 +2445,7 @@
     ];
     const whoOut = $('#rc-who'), contactOut = $('#rc-contact-out'), noteEl = $('#rc-note');
     const copyBtn = $('#rc-copy'), printBtn = $('#rc-print'), msgEl = $('#rc-msg'), boxEl = $('#rc-box');
+    const offerItemEl = $('#rc-offer-item'), offerAmtEl = $('#rc-offer-amt'), offerOut = $('#rc-offer-out');
     const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
     const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$' };
     const numOr = (el, blank) => {
@@ -2481,6 +2482,40 @@
       lines.push('All prices in ' + o.cur + '.');
       return lines.join('\n');
     };
+    const renderOffer = (o) => {
+      if (!offerOut) return;
+      const key = offerItemEl ? offerItemEl.value : 'yt-video';
+      let row = ROWS[0];
+      ROWS.forEach((r) => { if (r[0] === key) row = r; });
+      const rate = row ? o.prices[row[0]] : NaN;
+      const offer = numOr(offerAmtEl, NaN);
+      offerOut.textContent = '';
+      if (!Number.isFinite(offer)) {
+        offerOut.className = 'rc-offer-out is-quiet';
+        offerOut.textContent = 'Enter the brand\'s offer' + (Number.isFinite(rate) ? '' : ' and your price for that deliverable above') + ' to see the gap.';
+        return;
+      }
+      if (!Number.isFinite(rate)) {
+        offerOut.className = 'rc-offer-out is-quiet';
+        offerOut.textContent = 'Add your price for ' + (row ? row[1] : 'this deliverable') + ' above to check the offer against it.';
+        return;
+      }
+      const diff = offer - rate;
+      const pct = rate > 0 ? diff / rate * 100 : NaN;
+      offerOut.className = 'rc-offer-out' + (diff < 0 ? ' is-low' : diff > 0 ? ' is-high' : '');
+      const strong = document.createElement('strong');
+      strong.textContent = (diff > 0 ? '+' : diff < 0 ? '−' : '') + money(Math.abs(diff), o.cur) + (Number.isFinite(pct)
+        ? ' · ' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct).toFixed(1).replace(/\.0$/, '') + '%'
+        : '');
+      const msg = document.createElement('span');
+      msg.textContent = diff < 0
+        ? 'The brand\'s offer of ' + money(offer, o.cur) + ' is ' + money(Math.abs(diff), o.cur) + ' below your ' + money(rate, o.cur) + ' rate for ' + row[1] + '.'
+        : diff > 0
+          ? 'The brand\'s offer of ' + money(offer, o.cur) + ' is ' + money(Math.abs(diff), o.cur) + ' above your ' + money(rate, o.cur) + ' rate for ' + row[1] + '.'
+          : 'The brand\'s offer of ' + money(offer, o.cur) + ' matches your ' + money(rate, o.cur) + ' rate for ' + row[1] + '.';
+      offerOut.appendChild(strong);
+      offerOut.appendChild(msg);
+    };
     const calc = () => {
       const o = read();
       setTxt(whoOut, o.name || 'Your name');
@@ -2510,6 +2545,7 @@
         }
       });
       setTxt(noteEl, 'All prices in ' + o.cur + ' — set by you, ready to send to a brand.');
+      renderOffer(o);
       if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
       if (boxEl && !boxEl.hidden) boxEl.hidden = true;
     };
