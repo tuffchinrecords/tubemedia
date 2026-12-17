@@ -9,6 +9,7 @@
    - GET /api/forex?symbol=EURUSD&range=1d&watchlist=1 → the chart and every
      quote together, in one round trip */
 const PAIRS = [
+  ['XAUUSD=X', 'XAU/USD', 'gold · COMEX futures', 'metal'],
   ['EURUSD=X', 'EUR/USD', 'euro / US dollar', 'major'],
   ['GBPUSD=X', 'GBP/USD', 'pound / US dollar', 'major'],
   ['USDJPY=X', 'USD/JPY', 'US dollar / yen', 'major'],
@@ -19,7 +20,6 @@ const PAIRS = [
   ['EURGBP=X', 'EUR/GBP', 'euro / pound', 'cross'],
   ['EURJPY=X', 'EUR/JPY', 'euro / yen', 'cross'],
   ['GBPJPY=X', 'GBP/JPY', 'pound / yen', 'cross'],
-  ['XAUUSD=X', 'XAU/USD', 'gold · COMEX futures', 'metal'],
   ['DX-Y.NYB', 'DXY', 'US dollar index', 'index']
 ];
 /* Yahoo lists gold as the COMEX gold future, not spot: XAUUSD=X has no chart,

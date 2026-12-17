@@ -854,6 +854,7 @@ async function marketRoute(req, res, url) {
 
 /* ---------------------------- forex rates proxy ---------------------------- */
 const FOREX_ROWS = [
+  ['XAUUSD=X', 'XAU/USD', 'gold · COMEX futures', 'metal'],
   ['EURUSD=X', 'EUR/USD', 'euro / US dollar', 'major'],
   ['GBPUSD=X', 'GBP/USD', 'pound / US dollar', 'major'],
   ['USDJPY=X', 'USD/JPY', 'US dollar / yen', 'major'],
@@ -864,7 +865,6 @@ const FOREX_ROWS = [
   ['EURGBP=X', 'EUR/GBP', 'euro / pound', 'cross'],
   ['EURJPY=X', 'EUR/JPY', 'euro / yen', 'cross'],
   ['GBPJPY=X', 'GBP/JPY', 'pound / yen', 'cross'],
-  ['XAUUSD=X', 'XAU/USD', 'gold · COMEX futures', 'metal'],
   ['DX-Y.NYB', 'DXY', 'US dollar index', 'index']
 ];
 /* Yahoo lists gold as the COMEX gold future, not spot: XAUUSD=X has no chart */

@@ -103,7 +103,7 @@
             <button class="sky-btn" type="button" data-fx-tool="pen" aria-pressed="false">Pen</button>
             <button class="sky-btn" type="button" data-fx-tool="setup" aria-pressed="false">Setup</button>
             <span class="fx-colors fx-tools-only" role="group" aria-label="Drawing colour">
-              <button class="fx-color" type="button" data-fx-color="#ffd24a" style="--c:#ffd24a" aria-label="Gold" aria-pressed="true"></button>
+              <button class="fx-color" type="button" data-fx-color="#c8ff2e" style="--c:#c8ff2e" aria-label="Lime" aria-pressed="true"></button>
               <button class="fx-color" type="button" data-fx-color="#19e7ff" style="--c:#19e7ff" aria-label="Cyan" aria-pressed="false"></button>
               <button class="fx-color" type="button" data-fx-color="#ff2e88" style="--c:#ff2e88" aria-label="Pink" aria-pressed="false"></button>
               <button class="fx-color" type="button" data-fx-color="#ffe64d" style="--c:#ffe64d" aria-label="Yellow" aria-pressed="false"></button>
@@ -115,8 +115,8 @@
             <canvas id="fx-canvas" tabindex="0" aria-label="Live candlestick chart of the selected currency pair. Move your finger or pointer over the chart to read each candle's open, high, low, close and volume, or use the tool rail to draw levels, trendlines, zones, Fibonacci retracements and pen lines on it."></canvas>
             <div class="mk-head">
               <div>
-                <span class="guide-tag" id="fx-meta">euro / US dollar</span>
-                <h2 class="mk-name" id="fx-name">EUR/USD</h2>
+                <span class="guide-tag" id="fx-meta">gold · COMEX futures · COMEX · USD</span>
+                <h2 class="mk-name" id="fx-name">XAU/USD</h2>
                 <span class="fx-ohlc" id="fx-ohlc" hidden></span>
                 <span class="fx-set-line" id="fx-set-line" hidden></span>
               </div>
@@ -156,7 +156,7 @@
               </button>
               <span class="fx-rail-sep" aria-hidden="true"></span>
               <span class="fx-colors" role="group" aria-label="Drawing colour">
-                <button class="fx-color" type="button" data-fx-color="#ffd24a" style="--c:#ffd24a" aria-label="Gold" aria-pressed="true"></button>
+                <button class="fx-color" type="button" data-fx-color="#c8ff2e" style="--c:#c8ff2e" aria-label="Lime" aria-pressed="true"></button>
                 <button class="fx-color" type="button" data-fx-color="#19e7ff" style="--c:#19e7ff" aria-label="Cyan" aria-pressed="false"></button>
                 <button class="fx-color" type="button" data-fx-color="#ff2e88" style="--c:#ff2e88" aria-label="Pink" aria-pressed="false"></button>
                 <button class="fx-color" type="button" data-fx-color="#ffe64d" style="--c:#ffe64d" aria-label="Yellow" aria-pressed="false"></button>
@@ -216,7 +216,7 @@
         <h2>How the feed works</h2>
         <ul>
           <li><strong>Live rates</strong> — price, today's change and percentage, previous close, day range and 52-week range, from Yahoo Finance's public chart endpoint through this site's own <code>/api/forex</code> route. No account, no API key and nothing stored.</li>
-          <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: gold when it closes above its open, copper-red when it closes below. The dotted gold line is the previous session's close, the dotted line in the last candle's colour is the last price (its tag shows the price and, while the bar is still running, the countdown to bar close), the bars at the bottom are volume where the feed has volume, and the chart is drawn over a black-and-gold charting-platform grid with the Tube Media mark and a UTC clock.</li>
+          <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: teal when it closes above its open, red when it closes below. The dotted blue line is the previous session's close, the dotted line in the last candle's colour is the last price (its tag shows the price and, while the bar is still running, the countdown to bar close), the bars at the bottom are volume where the feed has volume, and the chart is drawn over a dark charting-platform grid with the Tube Media mark and a UTC clock.</li>
           <li><strong>Ranges</strong> — “1D” is 5-minute candles from the latest session, “5D” is 30-minute candles, “1M” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
           <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a dashed crosshair with price and time tags on the axes and the open, high, low, close and volume in the legend; the time axis is UTC.</li>
           <li><strong>Trader view</strong> — tap it and the chart fills the screen like a charting platform: the drawing tools move to a left icon rail, with the pair picker, the 1D/5D/1M buttons, Refresh and Close across the top, and the status and a live UTC clock along the bottom. Close, Escape or leaving full screen brings the page back.</li>
@@ -254,7 +254,7 @@
           </details>
           <details>
             <summary>Are the candlestick colours the usual ones?</summary>
-            <p>Gold when a candle closes above its open and copper-red when it closes below — a black-and-gold charting theme. The dotted gold line is the previous session's close, the last rate is the coloured tag on the right with the countdown to bar close, and the time axis is UTC.</p>
+            <p>Teal when a candle closes above its open and red when it closes below — the dark-theme chart colours charting platforms use. The dotted blue line is the previous session's close, the last rate is the coloured tag on the right with the countdown to bar close, and the time axis is UTC.</p>
           </details>
           <details>
             <summary>Is anything stored or do I need an account?</summary>
