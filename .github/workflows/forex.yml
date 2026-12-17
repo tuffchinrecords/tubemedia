@@ -1,0 +1,44 @@
+name: Save forex snapshot
+
+on:
+  schedule:
+    # Every hour, after the market snapshot run: the snapshot is the fallback
+    # chart when a phone cannot reach the live feed, so keep it fresh
+    - cron: '47 * * * *'
+  push:
+    paths:
+      - 'scripts/fetch-forex.mjs'
+      - 'functions/api/forex.js'
+      - '.github/workflows/forex.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  forex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch pair rates and their 1-day candles
+        run: node scripts/fetch-forex.mjs
+
+      - name: Commit forex/snapshot.json if it changed
+        run: |
+          git config user.name "tubeforex-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add forex/snapshot.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No forex snapshot changes to commit."
+          else
+            git commit -m "Save forex snapshot"
+            git pull --rebase origin main || true
+            git push
+          fi

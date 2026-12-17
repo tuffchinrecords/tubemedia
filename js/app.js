@@ -722,10 +722,10 @@
     });
   };
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love|market)\//.test(location.pathname);
+    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love|market|forex)\//.test(location.pathname);
     /* the 404 page can be served under any path, so its links must start at the root */
     const at404 = document.body.dataset.page === 'not-found';
-    const up = at404 ? '/' : up;
+    const up = at404 ? '/' : (inSub ? '../' : '');
     $$('#site-nav').forEach((nav) => {
       if (!nav.querySelector('a[href$="ai-analyzer.html"]')) {
         const a = document.createElement('a');
@@ -765,6 +765,14 @@
         const love = Array.from(nav.querySelectorAll('a')).find((x) => /love\/index\.html$/.test(x.getAttribute('href') || ''));
         if (love) love.after(a); else nav.appendChild(a);
       }
+      if (!nav.querySelector('a[href$="forex/index.html"]')) {
+        const a = document.createElement('a');
+        a.href = up + 'forex/index.html';
+        a.textContent = 'Forex';
+        if (/\/forex\//.test(location.pathname)) a.setAttribute('aria-current', 'page');
+        const market = Array.from(nav.querySelectorAll('a')).find((x) => /market\/index\.html$/.test(x.getAttribute('href') || ''));
+        if (market) market.after(a); else nav.appendChild(a);
+      }
       if (!nav.querySelector('a[href$="academy.html"]')) {
         const a = document.createElement('a');
         a.href = up + 'academy.html';
@@ -796,6 +804,7 @@
       add('sky/index.html', 'Sky');
       add('love/index.html', 'Love');
       add('market/index.html', 'Market');
+      add('forex/index.html', 'Forex');
       add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {

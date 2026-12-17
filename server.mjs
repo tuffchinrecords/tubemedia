@@ -852,6 +852,150 @@ async function marketRoute(req, res, url) {
   sendMarket(res, { error: 'The market feed did not answer just now. Try again in a minute.' }, 502);
 }
 
+/* ---------------------------- forex rates proxy ---------------------------- */
+const FOREX_ROWS = [
+  ['EURUSD=X', 'EUR/USD', 'euro / US dollar', 'major'],
+  ['GBPUSD=X', 'GBP/USD', 'pound / US dollar', 'major'],
+  ['USDJPY=X', 'USD/JPY', 'US dollar / yen', 'major'],
+  ['AUDUSD=X', 'AUD/USD', 'aussie / US dollar', 'major'],
+  ['USDCAD=X', 'USD/CAD', 'US dollar / Canadian dollar', 'major'],
+  ['USDCHF=X', 'USD/CHF', 'US dollar / Swiss franc', 'major'],
+  ['NZDUSD=X', 'NZD/USD', 'kiwi / US dollar', 'major'],
+  ['EURGBP=X', 'EUR/GBP', 'euro / pound', 'cross'],
+  ['EURJPY=X', 'EUR/JPY', 'euro / yen', 'cross'],
+  ['GBPJPY=X', 'GBP/JPY', 'pound / yen', 'cross'],
+  ['XAUUSD=X', 'XAU/USD', 'gold · COMEX futures', 'metal'],
+  ['DX-Y.NYB', 'DXY', 'US dollar index', 'index']
+];
+/* Yahoo lists gold as the COMEX gold future, not spot: XAUUSD=X has no chart */
+const FOREX_ALT = { 'XAUUSD=X': 'GC=F' };
+
+function forexCode(raw) {
+  const s = String(raw || '').trim().toUpperCase();
+  if (!s) return '';
+  if (FOREX_ROWS.some((p) => p[0] === s)) return s;
+  if (s === 'DXY' || s === 'DX-Y.NYB') return 'DX-Y.NYB';
+  if (s === 'GOLD' || s === 'XAUUSD') return 'XAUUSD=X';
+  if (/^[A-Z]{6}=X$/.test(s)) return s;
+  if (/^[A-Z]{6}$/.test(s)) return s + '=X';
+  return '';
+}
+
+function forexDecimals(n) {
+  if (!Number.isFinite(n)) return 2;
+  for (let d = 0; d <= 5; d += 1) {
+    const scaled = n * Math.pow(10, d);
+    if (Math.abs(scaled - Math.round(scaled)) < 1e-6) return d;
+  }
+  return 5;
+}
+
+async function forexChart(symbol, range, withPoints) {
+  const row = FOREX_ROWS.find((p) => p[0] === symbol) || [symbol, symbol, symbol, 'pair'];
+  const interval = MARKET_RANGES[range] || MARKET_RANGES['1d'];
+  const codes = [symbol].concat(FOREX_ALT[symbol] ? [FOREX_ALT[symbol]] : []);
+  let result = null;
+  let lastErr = null;
+  for (const code of codes) {
+    try {
+      const data = await yahooJson('/v8/finance/chart/' + encodeURIComponent(code) +
+        '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', 5000);
+      const r = data && data.chart && Array.isArray(data.chart.result) ? data.chart.result[0] : null;
+      if (r && r.meta) { result = r; break; }
+      throw new Error('no data');
+    } catch (e) { lastErr = e; }
+  }
+  if (!result) throw lastErr || new Error('failed');
+  const meta = result.meta;
+  const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
+  const ts = Array.isArray(result.timestamp) ? result.timestamp : [];
+  const close = Array.isArray(quote.close) ? quote.close : [];
+  const high = Array.isArray(quote.high) ? quote.high : [];
+  const low = Array.isArray(quote.low) ? quote.low : [];
+  const open = Array.isArray(quote.open) ? quote.open : [];
+  const vol = Array.isArray(quote.volume) ? quote.volume : [];
+  const pick = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+  const points = [];
+  if (withPoints) {
+    for (let i = 0; i < ts.length; i += 1) {
+      const c = pick(close[i]);
+      if (c == null || c <= 0) continue;
+      const o = pick(open[i]);
+      const h = pick(high[i]);
+      const l = pick(low[i]);
+      const v = pick(vol[i]);
+      points.push({ t: Number(ts[i]) * 1000, o: o == null ? c : o, h: h == null ? c : h, l: l == null ? c : l, c: c, v: v == null ? 0 : v });
+    }
+  }
+  const last = points.length ? points[points.length - 1].c : pick(close[close.length - 1]);
+  const price = pick(meta.regularMarketPrice) != null ? pick(meta.regularMarketPrice) : last;
+  const prev = pick(meta.chartPreviousClose) != null ? pick(meta.chartPreviousClose) : pick(meta.previousClose);
+  const change = price != null && prev ? price - prev : 0;
+  const digits = Math.max(2, Math.min(5, forexDecimals(price != null ? price : prev)));
+  const unit = Math.pow(10, digits);
+  const rd = (n) => (n == null ? null : Math.round(n * unit) / unit);
+  return {
+    symbol: row[0],
+    name: row[1],
+    label: row[2],
+    group: row[3],
+    currency: String(meta.currency || 'USD'),
+    exchange: String(meta.fullExchangeName || meta.exchangeName || ''),
+    digits: digits,
+    price: rd(price),
+    prev: rd(prev),
+    change: rd(change),
+    changePct: prev ? Math.round(change / prev * 10000) / 100 : 0,
+    time: meta.regularMarketTime ? Number(meta.regularMarketTime) * 1000 : Date.now(),
+    dayHigh: pick(meta.regularMarketDayHigh),
+    dayLow: pick(meta.regularMarketDayLow),
+    w52High: pick(meta.fiftyTwoWeekHigh),
+    w52Low: pick(meta.fiftyTwoWeekLow),
+    points: points
+  };
+}
+
+async function forexList() {
+  const part = await Promise.all(FOREX_ROWS.map(async (row) => {
+    try { return await forexChart(row[0], '1d', false); } catch (e) { return null; }
+  }));
+  return part.filter((it) => it);
+}
+
+async function forexRoute(req, res, url) {
+  const wanted = forexCode(url.searchParams.get('symbol'));
+  const rawRange = String(url.searchParams.get('range') || '1d');
+  const range = MARKET_RANGES[rawRange] ? rawRange : '1d';
+  if (url.searchParams.get('symbol') && !wanted) {
+    sendMarket(res, { error: 'That is not a currency pair. Try EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURGBP, EURJPY, GBPJPY, XAUUSD or DXY — or any pair like USDSEK.' }, 400);
+    return;
+  }
+  if (wanted) {
+    const withList = url.searchParams.get('watchlist') === '1';
+    const [chartRes, list] = await Promise.all([
+      forexChart(wanted, range, true).then((item) => item, () => null),
+      withList ? forexList() : Promise.resolve(null)
+    ]);
+    const listed = list && list.length ? list : null;
+    if (!chartRes && !listed) {
+      sendMarket(res, { error: 'The forex feed did not answer just now. Try again in a minute.' }, 502);
+      return;
+    }
+    const body = { updated: Date.now(), source: 'Yahoo Finance', range: range };
+    if (chartRes) body.item = chartRes;
+    else body.chartError = 'The chart did not answer just now. Tap Refresh to try again.';
+    if (listed) { body.items = listed; body.partial = listed.length < FOREX_ROWS.length; }
+    sendMarket(res, body);
+    return;
+  }
+  const items = await forexList();
+  if (items.length) {
+    sendMarket(res, { updated: Date.now(), source: 'Yahoo Finance', range: '1d', partial: items.length < FOREX_ROWS.length, items: items });
+    return;
+  }
+  sendMarket(res, { error: 'The forex feed did not answer just now. Try again in a minute.' }, 502);
+}
+
 /* ------------------------- static files ------------------------- */
 async function statFile(file) {
   try {
@@ -1022,6 +1166,11 @@ const server = http.createServer((req, res) => {
     marketRoute(req, res, url).catch(() => sendMarket(res, { error: 'The market feed failed to answer.' }, 502));
     return;
   }
+  if (url.pathname === '/api/forex') {
+    if (req.method !== 'GET' && req.method !== 'HEAD') { sendMarket(res, { error: 'Use GET.' }, 405); return; }
+    forexRoute(req, res, url).catch(() => sendMarket(res, { error: 'The forex feed failed to answer.' }, 502));
+    return;
+  }
   if (API.has(url.pathname)) {
     authRoute(req, res, url).then((handled) => {
       if (!handled) sendJson(res, { error: 'Not found.' }, 404);
@@ -1041,6 +1190,6 @@ const server = http.createServer((req, res) => {
 
 loadDb().then(() => {
   server.listen(PORT, HOST, () => {
-    console.log('Tube Media on http://' + HOST + ':' + PORT + ' — accounts at /api/auth, flights at /api/flights, media at /api/media, market at /api/market');
+    console.log('Tube Media on http://' + HOST + ':' + PORT + ' — accounts at /api/auth, flights at /api/flights, media at /api/media, market at /api/market, forex at /api/forex');
   });
 });
