@@ -791,7 +791,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker'], ['tools/contract-checklist.html', 'Brand deal checklist']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker'], ['tools/contract-checklist.html', 'Brand deal checklist'], ['tools/content-calendar.html', 'Creator content calendar']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -3339,6 +3339,256 @@
     render();
   };
 
+  /* ---------------- creator content calendar ---------------- */
+  const initContentCalendar = () => {
+    const form = $('#cc-form');
+    if (!form) return;
+    const KEY = 'tm_cc_v1';
+    const platformEl = $('#cc-platform'), titleEl = $('#cc-title'), dateEl = $('#cc-date');
+    const statusEl = $('#cc-status'), noteEl = $('#cc-note');
+    const countOut = $('#cc-count'), nextOut = $('#cc-next'), listEl = $('#cc-list');
+    const copyBtn = $('#cc-copy'), printBtn = $('#cc-print');
+    const msgEl = $('#cc-msg'), cmsgEl = $('#cc-cmsg'), boxEl = $('#cc-box');
+    const PLATFORMS = { youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram' };
+    const STATUS = [['idea', 'Idea'], ['drafting', 'Drafting'], ['filming', 'Filming'], ['editing', 'Editing'], ['scheduled', 'Scheduled'], ['posted', 'Posted']];
+    const STATUS_LABEL = { idea: 'Idea', drafting: 'Drafting', filming: 'Filming', editing: 'Editing', scheduled: 'Scheduled', posted: 'Posted' };
+    let rows = [];
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const todayStr = () => {
+      const d = new Date();
+      const m = d.getMonth() + 1;
+      const dd = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+    };
+    const dayTxt = (s) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return '';
+      const p = String(s).split('-');
+      const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      try { return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+      catch (e) { return String(s); }
+    };
+    const clean = (e) => {
+      if (!e || typeof e !== 'object') return null;
+      const title = String(e.title == null ? '' : e.title).trim().slice(0, 100);
+      if (!title) return null;
+      const platform = PLATFORMS[e.platform] ? e.platform : 'youtube';
+      const date = /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || '')) ? String(e.date) : '';
+      const status = STATUS_LABEL[e.status] ? e.status : 'idea';
+      const note = String(e.note == null ? '' : e.note).trim().slice(0, 160);
+      const id = String(e.id || '') || ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+      const at = Number(e.at) || Date.now();
+      return { id: id, platform: platform, title: title, date: date, status: status, note: note, at: at };
+    };
+    const load = () => {
+      rows = [];
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(KEY) || '[]');
+        if (Array.isArray(raw)) raw.forEach((e) => { const c = clean(e); if (c) rows.push(c); });
+      } catch (e) { rows = []; }
+    };
+    const save = () => {
+      try { window.localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) { /* storage off */ }
+    };
+    const sortRows = () => {
+      rows.sort((a, b) => {
+        if (a.date && b.date && a.date !== b.date) return a.date < b.date ? -1 : 1;
+        if (a.date && !b.date) return -1;
+        if (!a.date && b.date) return 1;
+        return b.at - a.at;
+      });
+    };
+    const setMsg = (t, bad) => {
+      if (!msgEl) return;
+      msgEl.textContent = t || '';
+      msgEl.classList.toggle('is-bad', !!bad);
+    };
+    const nextRow = () => {
+      let n = null;
+      rows.forEach((r) => { if (!n && r.date) n = r; });
+      return n;
+    };
+    const nextLine = () => {
+      const n = nextRow();
+      if (!rows.length) return 'No posts yet';
+      if (!n) return 'No dates yet';
+      return 'Soonest post: ' + n.title + ' · ' + dayTxt(n.date);
+    };
+    const listText = () => {
+      const lines = [];
+      lines.push('Tube Media — content calendar');
+      const n = nextRow();
+      lines.push(rows.length + ' post' + (rows.length === 1 ? '' : 's') + (n ? ' · soonest ' + dayTxt(n.date) : ''));
+      lines.push('');
+      if (!rows.length) {
+        lines.push('No posts yet.');
+        return lines.join('\n');
+      }
+      rows.forEach((r) => {
+        const bits = [PLATFORMS[r.platform] + ' — ' + r.title];
+        if (r.date) bits.push(dayTxt(r.date));
+        bits.push(STATUS_LABEL[r.status]);
+        lines.push(bits.join(' · '));
+        if (r.note) lines.push('Note: ' + r.note);
+      });
+      return lines.join('\n');
+    };
+    const render = () => {
+      sortRows();
+      setTxt(countOut, rows.length + ' post' + (rows.length === 1 ? '' : 's'));
+      setTxt(nextOut, nextLine());
+      if (!listEl) return;
+      listEl.textContent = '';
+      if (!rows.length) {
+        const p = document.createElement('p');
+        p.className = 'cc-empty';
+        p.textContent = 'No posts yet — add a planned post above.';
+        listEl.appendChild(p);
+      }
+      rows.forEach((r) => {
+        const item = document.createElement('div');
+        item.className = 'cc-item';
+        item.dataset.id = r.id;
+        const head = document.createElement('div');
+        head.className = 'cc-head';
+        const title = document.createElement('strong');
+        title.className = 'cc-title-out';
+        title.textContent = r.title;
+        const chip = document.createElement('span');
+        chip.className = 'cc-status-chip is-' + r.status;
+        chip.textContent = STATUS_LABEL[r.status];
+        head.appendChild(title);
+        head.appendChild(chip);
+        item.appendChild(head);
+        const meta = document.createElement('p');
+        meta.className = 'cc-meta';
+        meta.textContent = PLATFORMS[r.platform] + ' · ' + (r.date ? dayTxt(r.date) : 'no date yet');
+        item.appendChild(meta);
+        if (r.note) {
+          const note = document.createElement('p');
+          note.className = 'cc-note';
+          note.textContent = r.note;
+          item.appendChild(note);
+        }
+        const mark = document.createElement('div');
+        mark.className = 'cc-mark';
+        mark.setAttribute('role', 'group');
+        mark.setAttribute('aria-label', 'Status for ' + r.title);
+        STATUS.forEach((s) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.ccStatus = s[0];
+          b.setAttribute('aria-pressed', String(r.status === s[0]));
+          b.textContent = s[1];
+          mark.appendChild(b);
+        });
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.dataset.ccRemove = r.id;
+        rm.className = 'cc-remove';
+        rm.textContent = 'Remove';
+        mark.appendChild(rm);
+        item.appendChild(mark);
+        listEl.appendChild(item);
+      });
+    };
+    const showBox = (text) => {
+      if (boxEl) {
+        boxEl.value = text;
+        boxEl.hidden = false;
+        try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
+      }
+      if (cmsgEl) {
+        cmsgEl.textContent = 'Clipboard is blocked here — the calendar is in the box below; select it and copy.';
+        cmsgEl.className = 'inv-msg is-bad';
+      }
+    };
+    const copyList = () => {
+      const text = listText();
+      if (boxEl) boxEl.hidden = true;
+      if (cmsgEl) { cmsgEl.textContent = ''; cmsgEl.className = 'inv-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (cmsgEl) { cmsgEl.textContent = 'Calendar copied to the clipboard.'; cmsgEl.className = 'inv-msg'; }
+            }, () => { showBox(text); });
+          } else if (cmsgEl) {
+            cmsgEl.textContent = 'Calendar copied to the clipboard.';
+            cmsgEl.className = 'inv-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text);
+    };
+    const addPost = () => {
+      const title = titleEl ? String(titleEl.value || '').trim().slice(0, 100) : '';
+      if (!title) {
+        setMsg('Add the post title first.', true);
+        try { if (titleEl) titleEl.focus(); } catch (e) { /* ignore */ }
+        return;
+      }
+      const date = dateEl ? String(dateEl.value || '') : '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        setMsg('Add the date the post goes live first.', true);
+        try { if (dateEl) dateEl.focus(); } catch (e) { /* ignore */ }
+        return;
+      }
+      const e = clean({
+        platform: platformEl ? platformEl.value : 'youtube',
+        title: title,
+        date: date,
+        status: statusEl ? statusEl.value : 'idea',
+        note: noteEl ? noteEl.value : '',
+        id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        at: Date.now()
+      });
+      if (!e) return;
+      rows.push(e);
+      save();
+      render();
+      setMsg('Added ' + e.title + ' to your calendar — kept in this browser only.', false);
+      if (titleEl) titleEl.value = '';
+      if (noteEl) noteEl.value = '';
+      if (statusEl) statusEl.value = 'idea';
+      if (platformEl) platformEl.selectedIndex = 0;
+      if (titleEl) { try { titleEl.focus(); } catch (err) { /* ignore */ } }
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); addPost(); });
+    if (listEl) {
+      listEl.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+        const sb = t.closest('button[data-cc-status]');
+        if (sb) {
+          const host = sb.closest('.cc-item');
+          const id = host && host.dataset ? host.dataset.id : '';
+          const st = sb.dataset.ccStatus;
+          if (!id || !STATUS_LABEL[st]) return;
+          rows.forEach((r) => { if (r.id === id) r.status = st; });
+          save();
+          render();
+          setMsg('', false);
+          return;
+        }
+        const rb = t.closest('button[data-cc-remove]');
+        if (rb) {
+          const id = rb.dataset.ccRemove;
+          rows = rows.filter((r) => r.id !== id);
+          save();
+          render();
+          setMsg('', false);
+        }
+      });
+    }
+    if (copyBtn) copyBtn.addEventListener('click', copyList);
+    if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    load();
+    if (dateEl && !dateEl.value) dateEl.value = todayStr();
+    render();
+  };
+
   /* ---------------- creator brand deal checklist ---------------- */
   const initChecklist = () => {
     const listEl = $('#ck-list');
@@ -3550,6 +3800,7 @@
   if (page === 'mediakit') initMediaKit();
   if (page === 'pitch') initPitch();
   if (page === 'pitchtracker') initPitchTracker();
+  if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
   initCopy();
   initSiteLinks();
