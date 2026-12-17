@@ -235,9 +235,11 @@
         ctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillStyle = 'rgba(220,230,245,.7)';
         ctx.textAlign = 'center';
-        ctx.fillText(chartState === 'loading' ? 'Loading the chart…'
-          : chartState === 'ok' ? 'No candles for this range.'
-            : 'The chart did not answer — tap Refresh to try again.', W / 2, H / 2);
+        const msg = chartState === 'loading' ? ['Loading the chart…']
+          : chartState === 'ok' ? ['No candles for this range.']
+            : ['The chart did not answer', 'Tap Refresh to try again.'];
+        const y0 = H / 2 - (msg.length - 1) * 8.5 + 4;
+        msg.forEach((line, i) => ctx.fillText(line, W / 2, y0 + i * 17, W - 24));
         return;
       }
       const hasVol = pts.some((p) => p.v > 0);
