@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/seo.mjs'
       - 'scripts/build-og.mjs'
+      - 'scripts/build-editions.mjs'
       - '.github/workflows/seo.yml'
   workflow_dispatch:
 
@@ -28,6 +29,9 @@ jobs:
 
       - name: Build the 1200×630 share card
         run: node scripts/build-og.mjs
+
+      - name: Build the World University 101 course pages
+        run: node scripts/build-editions.mjs
 
       - name: Add footer links, share image tags and sitemap lastmod
         run: node scripts/seo.mjs
