@@ -638,6 +638,16 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-conv-msg:empty{display:none}
 .fx-conv-msg.is-bad{color:var(--orange)}
 
+/* forex heat map: one tile per pair, shaded teal or red by today's change */
+.fx-heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-bottom:.75rem}
+@media (min-width:420px){.fx-heat{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.fx-heat-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-width:0;padding:.45rem .2rem;background:var(--bg-2);border:2px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;font:inherit;overflow:hidden}
+.fx-heat-t:hover,.fx-heat-t:focus-visible{border-color:var(--lime);outline:none}
+.fx-heat-t.is-on{box-shadow:0 0 0 2px var(--lime)}
+.fx-heat-c{font-family:var(--font-display);font-size:.62rem;letter-spacing:.03em;color:rgba(240,243,250,.82);white-space:nowrap}
+.fx-heat-p{font-family:var(--font-body);font-size:.68rem;font-weight:700;color:#f0f3fa;font-variant-numeric:tabular-nums}
+.fx-heat-empty{grid-column:1 / -1;font-size:.8rem;color:var(--muted);margin:0}
+
 /* forex pinned pairs: a Favourites section at the top of the Pairs list */
 .fx-pin-title{font-family:var(--font-display);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin:.2rem 0 -.1rem}
 .fx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:0;width:100%;background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden}

@@ -261,6 +261,7 @@
     if (!ctx) return;
 
     const LIST = $('#fx-list');
+    const HEAT = $('#fx-heat');
     const TAPE = $('#fx-tape');
     const STATUS = $('#fx-status');
     const NAME = $('#fx-name');
@@ -580,6 +581,45 @@
       }
     };
 
+    /* heat map: one tile per pair on the board, shaded by today's change */
+    const renderHeat = () => {
+      if (!HEAT) return;
+      HEAT.textContent = '';
+      if (!items.length) {
+        const none = document.createElement('p');
+        none.className = 'fx-heat-empty';
+        none.textContent = 'The heat map appears once the rates are on the board.';
+        HEAT.appendChild(none);
+        return;
+      }
+      items.forEach((it) => {
+        const v = Number(it.changePct);
+        const ok = it.price != null && Number.isFinite(v);
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'fx-heat-t' + (it.symbol === sel ? ' is-on' : '');
+        tile.dataset.sym = it.symbol;
+        tile.setAttribute('aria-pressed', String(it.symbol === sel));
+        tile.setAttribute('aria-label', ok
+          ? it.name + ': ' + (v > 0 ? 'up ' : v < 0 ? 'down ' : 'unchanged ') + Math.abs(v).toFixed(2) + '% today'
+          : it.name + ': today\'s change is not on the board');
+        if (ok && v !== 0) {
+          const s = clamp(Math.abs(v) / 1.5, 0, 1);
+          const a = (0.12 + 0.55 * s).toFixed(3);
+          tile.style.background = v > 0 ? 'rgba(38,166,154,' + a + ')' : 'rgba(239,83,80,' + a + ')';
+        }
+        const code = document.createElement('span');
+        code.className = 'fx-heat-c';
+        code.textContent = it.name;
+        const ch = document.createElement('span');
+        ch.className = 'fx-heat-p';
+        ch.textContent = ok ? pct(v) : '—';
+        tile.appendChild(code);
+        tile.appendChild(ch);
+        HEAT.appendChild(tile);
+      });
+    };
+
     const renderList = () => {
       if (!LIST) return;
       LIST.textContent = '';
@@ -654,6 +694,7 @@
       fillCmpPick();
       renderSetup();
       renderConv();
+      renderHeat();
     };
 
     const renderTape = () => {
@@ -4109,6 +4150,13 @@
         const row = e.target && e.target.closest ? e.target.closest('button[data-sym]') : null;
         if (row && row.dataset.sym && row.dataset.sym !== sel) pick(row.dataset.sym);
         else if (row && row.dataset.sym) track('forex');
+      });
+    }
+    if (HEAT) {
+      HEAT.addEventListener('click', (e) => {
+        const tile = e.target && e.target.closest ? e.target.closest('button[data-sym]') : null;
+        if (tile && tile.dataset.sym && tile.dataset.sym !== sel) pick(tile.dataset.sym);
+        else if (tile && tile.dataset.sym) track('forex');
       });
     }
 
