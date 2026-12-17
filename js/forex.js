@@ -321,6 +321,11 @@
     const J_PAIRS = $('#fx-j-pairs');
     const J_GROUPS = $('#fx-j-groups');
     const J_WEEKS = $('#fx-j-weeks');
+    const J_CAL_PREV = $('#fx-j-cal-prev');
+    const J_CAL_NEXT = $('#fx-j-cal-next');
+    const J_CAL_TITLE = $('#fx-j-cal-title');
+    const J_CAL_GRID = $('#fx-j-cal-grid');
+    const J_CAL_LIST = $('#fx-j-cal-list');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
     const J_CSV = $('#fx-j-csv');
@@ -2481,6 +2486,107 @@
       try { return new Date(ms).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
       catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); }
     };
+    /* monthly calendar: closed trades shaded by the day's total R, this device only */
+    let calBack = 0;
+    let calSel = '';
+    const calKey = (ms) => {
+      const d = new Date(ms);
+      const mm = d.getMonth() + 1;
+      const dd = d.getDate();
+      return d.getFullYear() + '-' + (mm < 10 ? '0' + mm : mm) + '-' + (dd < 10 ? '0' + dd : dd);
+    };
+    const renderCalendar = () => {
+      if (!J_CAL_GRID) return;
+      const now = new Date();
+      const view = new Date(now.getFullYear(), now.getMonth() - calBack, 1);
+      const y = view.getFullYear(), mo = view.getMonth();
+      let mname = '';
+      try { mname = view.toLocaleDateString('en-GB', { month: 'long' }); } catch (e) { mname = String(mo + 1); }
+      if (J_CAL_TITLE) setTxt(J_CAL_TITLE, mname + ' ' + y);
+      if (J_CAL_NEXT) J_CAL_NEXT.disabled = calBack <= 0;
+      const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
+      const byDay = {};
+      closed.forEach((e) => {
+        const k = calKey(e.at);
+        if (!byDay[k]) byDay[k] = { r: 0, list: [] };
+        byDay[k].r += e.r;
+        byDay[k].list.push(e);
+      });
+      Object.keys(byDay).forEach((k) => byDay[k].list.sort((a, b) => a.at - b.at));
+      J_CAL_GRID.textContent = '';
+      ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((w) => {
+        const h = document.createElement('span');
+        h.className = 'fx-j-cal-wd';
+        h.textContent = w;
+        J_CAL_GRID.appendChild(h);
+      });
+      const pad = (new Date(y, mo, 1).getDay() + 6) % 7;
+      for (let i = 0; i < pad; i += 1) {
+        const blank = document.createElement('span');
+        blank.className = 'fx-j-cal-blank';
+        blank.setAttribute('aria-hidden', 'true');
+        J_CAL_GRID.appendChild(blank);
+      }
+      const days = new Date(y, mo + 1, 0).getDate();
+      for (let day = 1; day <= days; day += 1) {
+        const k = y + '-' + (mo + 1 < 10 ? '0' + (mo + 1) : String(mo + 1)) + '-' + (day < 10 ? '0' + day : String(day));
+        const g = byDay[k];
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'fx-j-cal-d' + (g ? ' has' : '') + (calSel === k ? ' is-on' : '');
+        cell.dataset.fxCalDay = k;
+        cell.setAttribute('aria-pressed', String(calSel === k));
+        cell.setAttribute('aria-label', day + ' ' + mname + (g
+          ? ': ' + g.list.length + ' closed trade' + (g.list.length === 1 ? '' : 's') + ', ' + jR(g.r)
+          : ': no closed trades'));
+        const num = document.createElement('b');
+        num.textContent = String(day);
+        const rEl = document.createElement('em');
+        if (g) {
+          if (g.r !== 0) {
+            const s = clamp(Math.abs(g.r) / 3, 0, 1);
+            const a = (0.12 + 0.55 * s).toFixed(3);
+            cell.style.background = g.r > 0 ? 'rgba(38,166,154,' + a + ')' : 'rgba(239,83,80,' + a + ')';
+          }
+          rEl.textContent = jR(g.r);
+        }
+        cell.appendChild(num);
+        cell.appendChild(rEl);
+        J_CAL_GRID.appendChild(cell);
+      }
+      if (J_CAL_LIST) {
+        J_CAL_LIST.textContent = '';
+        if (!calSel) {
+          const p = document.createElement('p');
+          p.className = 'fx-j-cal-hint';
+          p.textContent = 'Tap a day to list its closed trades.';
+          J_CAL_LIST.appendChild(p);
+        } else {
+          const g = byDay[calSel];
+          const parts = calSel.split('-');
+          const sd = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          let label = calSel;
+          try { label = sd.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }); } catch (e) { label = calSel; }
+          const p = document.createElement('p');
+          p.className = 'fx-j-cal-sel';
+          p.textContent = label + (g ? ' · ' + g.list.length + ' closed · ' + jR(g.r) : ' · no closed trades');
+          J_CAL_LIST.appendChild(p);
+          if (g) {
+            g.list.forEach((e) => {
+              const row = document.createElement('div');
+              row.className = 'fx-j-prow';
+              const a = document.createElement('strong');
+              a.textContent = e.pair;
+              const b = document.createElement('span');
+              b.textContent = (e.dir === 'short' ? 'Short' : 'Long') + ' · ' + jR(e.r);
+              row.appendChild(a);
+              row.appendChild(b);
+              J_CAL_LIST.appendChild(row);
+            });
+          }
+        }
+      }
+    };
     const renderJournal = () => {
       const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
       const wins = closed.filter((e) => e.status === 'win');
@@ -2757,6 +2863,7 @@
         });
       }
       renderResults();
+      renderCalendar();
     };
     /* ---- journal results: expectancy numbers and the equity curve ---- */
     const computeResults = () => {
@@ -3090,6 +3197,23 @@
         J_LIST.addEventListener('click', (e) => {
           const b = e.target && e.target.closest ? e.target.closest('button[data-fx-jmark]') : null;
           if (b && b.dataset.fxJmark && b.dataset.id) markTrade(b.dataset.id, b.dataset.fxJmark);
+        });
+      }
+      if (J_CAL_PREV) J_CAL_PREV.addEventListener('click', () => { calBack += 1; calSel = ''; renderCalendar(); track('forex'); });
+      if (J_CAL_NEXT) J_CAL_NEXT.addEventListener('click', () => {
+        if (calBack <= 0) return;
+        calBack -= 1;
+        calSel = '';
+        renderCalendar();
+        track('forex');
+      });
+      if (J_CAL_GRID) {
+        J_CAL_GRID.addEventListener('click', (e) => {
+          const b = e.target && e.target.closest ? e.target.closest('button[data-fx-cal-day]') : null;
+          if (!b || !b.dataset.fxCalDay) return;
+          calSel = calSel === b.dataset.fxCalDay ? '' : b.dataset.fxCalDay;
+          renderCalendar();
+          track('forex');
         });
       }
       if (J_JSON) J_JSON.addEventListener('click', () => {

@@ -577,6 +577,25 @@ body.fx-locked .section{content-visibility:visible}
 @media (min-width:680px){.fx-j-breakdowns{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2rem}}
 .fx-j-groups{display:grid;gap:.4rem}
 .fx-j-weeks{display:grid;gap:.4rem}
+.fx-j-cal{display:grid;gap:.5rem}
+.fx-j-cal-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.fx-j-cal-title{font-family:var(--font-display);font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.fx-j-cal-nav{width:34px;height:34px;border:2px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--ink);font:inherit;font-size:1rem;line-height:1;cursor:pointer}
+.fx-j-cal-nav:hover,.fx-j-cal-nav:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.fx-j-cal-nav[disabled]{opacity:.35;cursor:default}
+.fx-j-cal-nav[disabled]:hover{border-color:var(--line);color:var(--ink)}
+.fx-j-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+.fx-j-cal-wd{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+.fx-j-cal-blank{min-height:44px}
+.fx-j-cal-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:44px;padding:.2rem .1rem;background:var(--bg-2);border:2px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.fx-j-cal-d:hover,.fx-j-cal-d:focus-visible{border-color:var(--lime);outline:none}
+.fx-j-cal-d.is-on{box-shadow:0 0 0 2px var(--lime)}
+.fx-j-cal-d b{font-family:var(--font-body);font-size:.7rem;font-weight:700;color:var(--ink-2);line-height:1}
+.fx-j-cal-d.has b{color:#f0f3fa}
+.fx-j-cal-d em{font-style:normal;font-family:var(--font-body);font-size:.56rem;font-weight:700;color:#f0f3fa;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.fx-j-cal-hint{font-size:.78rem;color:var(--muted);margin:0}
+.fx-j-cal-sel{font-size:.78rem;font-weight:600;color:var(--ink-2);margin:0 0 .2rem}
+.fx-j-cal-list{display:grid;gap:.4rem}
 .fx-j-ghead{font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.15rem 0 -.05rem}
 .fx-j-list{display:grid;gap:.6rem}
 .fx-j-item{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.65rem .75rem;min-width:0}
