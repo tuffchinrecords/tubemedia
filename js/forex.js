@@ -318,6 +318,7 @@
     const J_EQ_EMPTY = $('#fx-j-eq-empty');
     const J_PAIRS = $('#fx-j-pairs');
     const J_GROUPS = $('#fx-j-groups');
+    const J_WEEKS = $('#fx-j-weeks');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
     const J_CSV = $('#fx-j-csv');
@@ -2515,6 +2516,54 @@
           [['long', 'Long'], ['short', 'Short']].forEach((d) => {
             addGroup(d[1], closed.filter((e) => e.dir === d[0]));
           });
+        }
+      }
+      if (J_WEEKS) {
+        J_WEEKS.textContent = '';
+        const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
+        const now = new Date();
+        const back = (now.getDay() + 6) % 7;
+        const mondayOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime();
+        const fmtDay = (ms) => {
+          try { return new Date(ms).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }); }
+          catch (e) { return new Date(ms).toISOString().slice(5, 10); }
+        };
+        for (let k = 0; k < 5; k += 1) {
+          const st = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back - 7 * k).getTime();
+          const sd = new Date(st);
+          const ed = new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + 6).getTime();
+          const list = closed.filter((e) => mondayOf(new Date(e.at)) === st);
+          const row = document.createElement('div');
+          row.className = 'fx-j-prow';
+          const a = document.createElement('strong');
+          a.textContent = (k === 0 ? 'This week · ' : '') + fmtDay(st) + ' – ' + fmtDay(ed);
+          const b = document.createElement('span');
+          const n = list.length;
+          const wins = list.filter((e) => e.status === 'win').length;
+          const sum = list.reduce((s, e) => s + e.r, 0);
+          let best = null, worst = null;
+          list.forEach((e) => {
+            if (!best || e.r > best.r) best = e;
+            if (!worst || e.r < worst.r) worst = e;
+          });
+          const mList = [];
+          list.forEach((e) => { const risk = riskOf(e); if (Number.isFinite(risk)) mList.push(e.r * risk); });
+          const mSum = mList.length ? mList.reduce((s, v) => s + v, 0) : NaN;
+          const bits = [n + ' closed'];
+          bits.push(n ? (wins / n * 100).toFixed(0) + '% win' : '— win');
+          bits.push(n ? 'total ' + jR(sum) : '— total R');
+          bits.push(Number.isFinite(mSum) ? mUsd(mSum) + ' money' : '— money');
+          if (best && worst) {
+            bits.push('best ' + jR(best.r) + ' ' + best.pair);
+            bits.push('worst ' + jR(worst.r) + ' ' + worst.pair);
+          } else {
+            bits.push('best —');
+            bits.push('worst —');
+          }
+          b.textContent = bits.join(' · ');
+          row.appendChild(a);
+          row.appendChild(b);
+          J_WEEKS.appendChild(row);
         }
       }
       if (J_LIST) {
