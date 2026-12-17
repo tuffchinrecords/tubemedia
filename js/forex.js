@@ -396,6 +396,8 @@
     /* zoom: a slice of candles in view; in memory only, never stored */
     let zoom = null;
     let zoomDrag = null;
+    /* measure: two snap points on the plot; in memory only, never stored */
+    let measure = null;
     const MARK_KEY = 'tm_fx_markup_v1';
     let MARK = {};
     const UNDO = new Map();
@@ -746,6 +748,7 @@
         } else {
           zoom = null;
           zoomDrag = null;
+          measure = null;
           syncZoom();
         }
       }
@@ -1176,6 +1179,9 @@
       /* drawings on the chart, clipped to the price pane */
       clipPlot(priceTop, priceBottom, drawMarkup);
 
+      /* measure box and label, clipped to the price pane */
+      clipPlot(priceTop, priceBottom, drawMeasure);
+
       /* crosshair: dashed lines with price and time labels on the axes */
       const hv = hover == null ? -1 : hover - from;
       if (hv >= 0 && hv < n) {
@@ -1559,6 +1565,49 @@
         const p0 = pending.pts[0];
         dotAt(xOfT(p0.t), yOfP(p0.p), pending.color || '#c8ff2e');
       }
+    };
+
+    /* measure: a box between two snapped points, with the move, percentage and time */
+    const spanTxt = (ms) => {
+      const total = Math.max(0, Math.round(Math.abs(ms) / 60000));
+      const d = Math.floor(total / 1440);
+      const h = Math.floor((total % 1440) / 60);
+      const m = total % 60;
+      if (d > 0) return d + 'd' + (h ? ' ' + h + 'h' : '');
+      if (h > 0) return h + 'h' + (m ? ' ' + m + 'm' : '');
+      return m + 'm';
+    };
+    const measureAt = (x, y) => {
+      const cx = clamp(x, padL + 1, Math.max(padL + 1, padL + geo.plotW - 1));
+      const cy = clamp(y, geo.priceTop, geo.priceBottom);
+      return snapAt(cx, cy);
+    };
+    const drawMeasure = () => {
+      if (!measure || !geo.ok) return;
+      const cur = geo.it;
+      const dg = cur && cur.digits != null ? cur.digits : 4;
+      const isIndex = cur && String(cur.symbol || '') === 'DX-Y.NYB';
+      const pip = geo.pip;
+      const xa = xOfT(measure.a.t), xb = xOfT(measure.b.t);
+      const ya = yOfP(measure.a.p), yb = yOfP(measure.b.p);
+      const diff = measure.b.p - measure.a.p;
+      const col = diff > 0 ? '#26a69a' : diff < 0 ? '#ef5350' : '#787b86';
+      const x = Math.min(xa, xb), w = Math.max(1, Math.abs(xb - xa));
+      const top = Math.min(ya, yb), h = Math.max(1, Math.abs(yb - ya));
+      ctx.fillStyle = hexA(col, 0.12);
+      ctx.fillRect(x, top, w, h);
+      ctx.strokeStyle = hexA(col, 0.8);
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(x, top, w, h);
+      dotAt(xa, ya, col);
+      dotAt(xb, yb, col);
+      const sign = diff >= 0 ? '+' : '−';
+      const move = isIndex
+        ? sign + Math.abs(diff).toFixed(2) + ' points'
+        : sign + (pip > 0 ? (Math.abs(diff) / pip).toFixed(1) + ' pips' : fmtPx(Math.abs(diff), dg));
+      const base = Math.abs(measure.a.p);
+      const pctTxt = base > 0 ? sign + (Math.abs(diff) / base * 100).toFixed(2) + '%' : '—%';
+      tag(move + ' · ' + pctTxt + ' · ' + spanTxt(measure.b.t - measure.a.t), x + 4, top - 18, col);
     };
 
     /* ---- trade setup: entry, stop-loss, targets, position size ---- */
@@ -3590,6 +3639,7 @@
       grab = null;
       setupGrab = null;
       zoomDrag = null;
+      measure = null;
       if (t !== 'cursor') { selectedId = null; hover = null; }
       TOOL_BTNS.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fxTool === tool)));
       try { canvas.style.touchAction = tool === 'cursor' ? '' : 'none'; } catch (e) { /* ignore */ }
@@ -3627,6 +3677,7 @@
       grab = null;
       setupGrab = null;
       zoomDrag = null;
+      measure = null;
       syncButtons();
     };
 
@@ -3646,6 +3697,7 @@
       if (b - a >= 1) {
         zoom = { a: a, b: b };
         hover = null;
+        measure = null;
         syncZoom();
       }
       draw();
@@ -3655,6 +3707,7 @@
       zoom = null;
       zoomDrag = null;
       hover = null;
+      measure = null;
       syncZoom();
       draw();
     };
@@ -3971,6 +4024,13 @@
         draw();
         return;
       }
+      if (tool === 'measure') {
+        if (y < geo.priceTop || y > geo.priceBottom) return;
+        const p0 = measureAt(x, y);
+        measure = { a: p0, b: { t: p0.t, p: p0.p }, done: false };
+        draw();
+        return;
+      }
       if (tool === 'setup') {
         const sp = setupLineAt(x, y);
         if (sp) { setupGrab = { field: sp }; draw(); return; }
@@ -4023,6 +4083,11 @@
       const x = at.x, y = at.y;
       if (zoomDrag) {
         zoomDrag.x1 = clamp(x, padL, padL + geo.plotW);
+        drawSoon();
+        return;
+      }
+      if (measure && !measure.done) {
+        measure.b = measureAt(x, y);
         drawSoon();
         return;
       }
@@ -4092,6 +4157,14 @@
         applyZoom(zd.x0, zd.x1);
         return;
       }
+      if (measure && !measure.done) {
+        const a = measure.a, b = measure.b;
+        const moved = Math.hypot(xOfT(b.t) - xOfT(a.t), yOfP(b.p) - yOfP(a.p)) >= 6;
+        if (moved) measure.done = true;
+        else measure = null;
+        draw();
+        return;
+      }
       if (setupGrab) {
         setupGrab = null;
         draw();
@@ -4130,6 +4203,7 @@
 
     canvas.addEventListener('pointercancel', () => {
       if (zoomDrag) { zoomDrag = null; draw(); }
+      else if (measure && !measure.done) { measure = null; draw(); }
       else if (setupGrab) { setupGrab = null; draw(); }
       else if (grab) { if (grab.moved) saveMark(); grab = null; syncButtons(); draw(); }
       else if (creating || live) { creating = false; live = null; draw(); }
@@ -4278,7 +4352,7 @@
           e.preventDefault();
           return;
         }
-        if (pending || live || creating || grab || setupGrab || zoomDrag) {
+        if (pending || live || creating || grab || setupGrab || zoomDrag || measure) {
           clearDrawState();
           draw();
           e.preventDefault();
