@@ -140,6 +140,10 @@
             <label for="fxr-share">Share closed at target 1 (%)</label>
             <input id="fxr-share" name="share" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="50" value="50">
           </div>
+          <div class="field fxr-wide">
+            <label for="fxr-spread">Spread (pips, optional)</label>
+            <input id="fxr-spread" name="spread" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1.5">
+          </div>
             </div>
           </div>
           <div class="fxr-col" id="fxr-col-b" hidden>
@@ -224,8 +228,11 @@
             <div class="fxr-row"><dt>Profit at target 2</dt><dd id="fxr-out-profit2">—</dd></div>
             <div class="fxr-row"><dt>Blended total profit</dt><dd id="fxr-out-total">—</dd></div>
             <div class="fxr-row"><dt>Blended R:R</dt><dd id="fxr-out-blend">—</dd></div>
+            <div class="fxr-row"><dt>Spread cost</dt><dd id="fxr-out-spread">—</dd></div>
+            <div class="fxr-row"><dt>Move to cover the spread</dt><dd id="fxr-out-cover">—</dd></div>
           </dl>
           <p class="fxr-note" id="fxr-be-note"></p>
+          <p class="fxr-note" id="fxr-spread-note"></p>
           <p class="fxr-warn" id="fxr-warn" role="status" aria-live="polite"></p>
           <p class="fxr-rates" id="fxr-rates" role="status" aria-live="polite">Reading the rates on the board…</p>
           <p class="fxr-note" id="fxr-note"></p>
@@ -272,6 +279,7 @@
         <p><strong>Compare two trades</strong> — switch on <strong>Compare</strong> and a second column of the form opens beside the first, for a second trade. The side-by-side card under the results lists money at risk, stop distance, pip value, position size, R:R and profit at target for both trades, plus <strong>R:R per $ risked</strong> (R:R divided by the money at risk) with the higher one highlighted. Both columns use the same live rates and snapshot fallback, and nothing you type is stored.</p>
         <p><strong>Copy trade plan</strong> — the button under the form copies a plain-text plan for the trade in the first column: pair, direction, entry, stop-loss, target 1, target 2 if given, money at risk, position size, R:R, profit at target and the blended figures when the trade is split. If your browser blocks the clipboard, the same text appears in a selectable box instead. Nothing is stored.</p>
         <p><strong>Two entries</strong> — add an optional second entry and choose the share of the position taken at entry 1 (50% by default). The averaged entry is that share at entry 1 plus the rest at entry 2; the stop distance from it, pip value, position size, money at risk, R:R and profit at target are then worked out from that averaged entry on its own card. The first card's figures do not change, and with entry 2 left blank the averaged card stays hidden.</p>
+        <p><strong>Spread</strong> — add an optional spread in pips (index points for DXY) and the results show what the spread costs in money at the position size — spread × pip value × lots — and how many pips price has to move just to cover it, which is the spread itself, before the trade breaks even. DXY is an index and has no pip value, so only the move in index points is shown for it. The spread leaves money at risk, position size, R:R and profit as they are; it is an estimate for planning only, not financial advice, and nothing is stored.</p>
 
         <h2>Warnings you may see</h2>
         <ul>

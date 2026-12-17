@@ -1797,7 +1797,7 @@
     const colA = {
       pair: $('#fxr-pair'), bal: $('#fxr-bal'), risk: $('#fxr-risk-pct'),
       entry: $('#fxr-entry'), stop: $('#fxr-stop'), target: $('#fxr-target'),
-      target2: $('#fxr-target2'), share: $('#fxr-share')
+      target2: $('#fxr-target2'), share: $('#fxr-share'), spread: $('#fxr-spread')
     };
     const colB = {
       pair: $('#fxr-b-pair'), bal: $('#fxr-b-bal'), risk: $('#fxr-b-risk-pct'),
@@ -1811,6 +1811,7 @@
     const outProfit = $('#fxr-out-profit'), outProfit2 = $('#fxr-out-profit2'), outTotal = $('#fxr-out-total');
     const outBlend = $('#fxr-out-blend'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
     const outBE = $('#fxr-out-be'), beNoteEl = $('#fxr-be-note');
+    const outSpread = $('#fxr-out-spread'), outCover = $('#fxr-out-cover'), spreadNoteEl = $('#fxr-spread-note');
     const boardLink = $('#fxr-board-link');
     const copyBtn = $('#fxr-copy-btn'), copyMsg = $('#fxr-copy-msg'), copyBox = $('#fxr-copy-box');
     const e2El = $('#fxr-entry2'), eShareEl = $('#fxr-entry-share');
@@ -1953,12 +1954,18 @@
       const blendRR = split && Number.isFinite(rr) && Number.isFinite(target2Pips) && Number.isFinite(stopPips) && stopPips > 0
         ? (targetPips * share1 + target2Pips * (1 - share1)) / stopPips
         : NaN;
+      /* optional spread: what it costs in money at the position size, and the move needed to cover it */
+      const spreadPips = c.spread ? numOf(c.spread) : NaN;
+      const spreadCost = !m.index && Number.isFinite(spreadPips) && Number.isFinite(pipVal) && Number.isFinite(lots)
+        ? spreadPips * pipVal * lots
+        : NaN;
       return {
         sym: sym, m: m, bal: bal, rp: rp, hasBal: hasBal, e: e, s: s, t: t, t2: t2,
         hasE: hasE, hasS: hasS, hasT: hasT, hasT2: hasT2, riskMoney: riskMoney, warns: warns,
         stopPips: stopPips, stopWrong: stopWrong, pipVal: pipVal, lots: lots, units: units,
         rr: rr, profit: profit, profit1: profit1, profit2: profit2, totalProfit: totalProfit,
-        blendRR: blendRR, long: long, sharePct: sharePct
+        blendRR: blendRR, long: long, sharePct: sharePct,
+        spreadPips: spreadPips, spreadCost: spreadCost
       };
     };
     const renderCmp = (on, A) => {
@@ -2120,6 +2127,19 @@
       setTxt(outProfit2, Number.isFinite(A.profit2) ? usd(A.profit2) : '—');
       setTxt(outTotal, Number.isFinite(A.totalProfit) ? usd(A.totalProfit) : '—');
       setTxt(outBlend, Number.isFinite(A.blendRR) ? '1 : ' + A.blendRR.toFixed(2) : '—');
+      setTxt(outSpread, Number.isFinite(A.spreadCost) ? usd(A.spreadCost) : '—');
+      setTxt(outCover, Number.isFinite(A.spreadPips)
+        ? A.spreadPips.toFixed(1) + (m.index ? ' index points' : ' pips')
+        : '—');
+      let spreadNote = '';
+      if (Number.isFinite(A.spreadPips)) {
+        if (m.index) {
+          spreadNote = 'DXY is an index and has no pip value, so the spread cost in money is not shown — the move to cover the spread is in index points.';
+        } else if (!Number.isFinite(A.spreadCost)) {
+          spreadNote = 'The spread cost in money is shown once the pip value and position size can be worked out.';
+        }
+      }
+      setTxt(spreadNoteEl, spreadNote);
       setTxt(warnEl, warns.join(' '));
       if (boardLink) {
         const qs = new URLSearchParams();
