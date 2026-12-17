@@ -2095,8 +2095,8 @@
     const renderCheck = () => {
       const st = checkScore();
       const c = st.c;
-      CK_BTNS.forEach((b) => { b.setAttribute('aria-pressed', String(!!st.on[b.dataset.fxCk]))); });
-      CK_AUTO.forEach((d) => { d.setAttribute('data-on', String(!!st.on[d.dataset.fxCk]))); });
+      CK_BTNS.forEach((b) => { b.setAttribute('aria-pressed', String(!!st.on[b.dataset.fxCk])); });
+      CK_AUTO.forEach((d) => { d.setAttribute('data-on', String(!!st.on[d.dataset.fxCk])); });
       if (CK_RR) setTxt(CK_RR, Number.isFinite(c.rr1) ? 'R:R 1 : ' + c.rr1.toFixed(2) : '—');
       if (CK_RISK) {
         const rpOk = Number.isFinite(c.rp) && c.rp > 0 && c.rp <= 100;
