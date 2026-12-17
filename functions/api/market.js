@@ -26,6 +26,22 @@ const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/6
 const HEAT_SCREENERS = [['most_actives', 100], ['undervalued_large_caps', 100], ['day_gainers', 40], ['day_losers', 40]];
 const HEAT_MIN_CAP = 5000000000;
 
+/* short-lived memory inside this worker: a 60-second page refresh, or a second
+   visitor, then costs one Yahoo call instead of five — faster, and far less
+   likely to be throttled by Yahoo */
+const MEMO = new Map();
+const memo = (key, ttl) => {
+  const hit = MEMO.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.at > ttl * 1000) { MEMO.delete(key); return null; }
+  return hit.val;
+};
+const keep = (key, val) => {
+  if (MEMO.size >= 80) MEMO.clear();
+  MEMO.set(key, { at: Date.now(), val: val });
+  return val;
+};
+
 const json = (body, status, maxAge) => new Response(JSON.stringify(body), {
   status: status || 200,
   headers: {
@@ -98,12 +114,15 @@ function parse(symbol, data, withPoints) {
 const YAHOO_HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
 
 async function chart(symbol, range, withPoints) {
+  const key = 'c|' + symbol + '|' + range + '|' + (withPoints ? '1' : '0');
+  const hit = memo(key, 25);
+  if (hit) return hit;
   const interval = RANGES[range] || RANGES['1d'];
   let lastErr = null;
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const timer = setTimeout(() => ctrl.abort(), 5000);
     try {
       const res = await fetch('https://' + host + '/v8/finance/chart/' + encodeURIComponent(symbol) +
         '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
@@ -113,7 +132,7 @@ async function chart(symbol, range, withPoints) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       const item = parse(symbol, data, withPoints);
-      if (item) return item;
+      if (item) return keep(key, item);
       throw new Error('no data');
     } catch (e) {
       lastErr = e;
@@ -162,6 +181,8 @@ async function screener(id, count) {
 /* The heat map: large-cap stocks grouped by sector, sized by market cap, coloured by
    today's % move, plus each sector's cap-weighted 1-day performance. */
 async function heat() {
+  const cached = memo('heat', 60);
+  if (cached) return cached;
   const pages = await Promise.all(HEAT_SCREENERS.map(async (pair) => {
     try { return await screener(pair[0], pair[1]); } catch (e) { return null; }
   }));
@@ -197,7 +218,21 @@ async function heat() {
     count: g.count,
     pct: g.cap ? Math.round(g.wsum / g.cap * 100) / 100 : 0
   })).sort((a, b) => b.pct - a.pct);
-  return { stocks: stocks, sectors: sectors };
+  return keep('heat', { stocks: stocks, sectors: sectors });
+}
+
+/* the 11 watchlist quotes, in two parallel batches instead of four in a row */
+async function watchlist() {
+  const hit = memo('list', 20);
+  if (hit) return hit;
+  const out = [];
+  for (let i = 0; i < SYMBOLS.length; i += 6) {
+    const part = await Promise.all(SYMBOLS.slice(i, i + 6).map(async (row) => {
+      try { return await chart(row[0], '1d', false); } catch (e) { return null; }
+    }));
+    part.forEach((it) => { if (it) out.push(it); });
+  }
+  return out.length ? keep('list', out) : null;
 }
 
 export async function onRequestGet(context) {
@@ -221,23 +256,28 @@ export async function onRequestGet(context) {
     if (!okSym) {
       return json({ error: 'That is not a ticker. Try GOOGL, META, SNAP, PINS, RDDT, RUM, NFLX, SPOT, ^GSPC, ^IXIC, ^DJI — or any US ticker like AAPL.' }, 400);
     }
-    try {
-      const item = await chart(wanted, range, true);
-      if (!item) return json({ error: 'That symbol did not answer.' }, 502);
-      return json({ updated: Date.now(), source: 'Yahoo Finance', range: range, item: item }, 200, 30);
-    } catch (e) {
+    /* the page asks for the chart and the watchlist together: one round trip,
+       and one of them failing still hands back the other */
+    const withList = url.searchParams.get('watchlist') === '1';
+    const [chartRes, list] = await Promise.all([
+      chart(wanted, range, true).then((item) => ({ item: item }), () => ({ item: null })),
+      withList ? watchlist() : Promise.resolve(null)
+    ]);
+    const item = chartRes.item;
+    const listed = list && list.length ? list : null;
+    if (!item && !listed) {
       return json({ error: 'The market feed did not answer just now. Try again in a minute.' }, 502);
     }
+    const body = { updated: Date.now(), source: 'Yahoo Finance', range: range };
+    if (item) body.item = item;
+    else body.chartError = 'The chart did not answer just now. Tap Refresh to try again.';
+    if (listed) { body.items = listed; body.partial = listed.length < SYMBOLS.length; }
+    return json(body, 200, 25);
   }
 
-  /* small batches: fewer simultaneous connections to Yahoo, so one throttle does not sink the list */
+  const listed = await watchlist();
   const items = [];
-  for (let i = 0; i < SYMBOLS.length; i += 4) {
-    const part = await Promise.all(SYMBOLS.slice(i, i + 4).map(async (row) => {
-      try { return await chart(row[0], '1d', false); } catch (e) { return null; }
-    }));
-    part.forEach((it) => { if (it) items.push(it); });
-  }
+  if (listed) listed.forEach((it) => items.push(it));
   if (items.length) {
     return json({ updated: Date.now(), source: 'Yahoo Finance', range: '1d', partial: items.length < SYMBOLS.length, items: items }, 200, 30);
   }

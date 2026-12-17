@@ -32,18 +32,31 @@
   const tone = (n) => (Number(n) > 0 ? 'mk-up' : Number(n) < 0 ? 'mk-down' : '');
 
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
-  const getMarket = async (qs) => {
+  /* redraw on the next frame at most: a finger dragging across the chart or
+     the heat map does not queue a redraw per pointer event */
+  const raf = (fn) => {
+    let id = 0;
+    return () => {
+      if (id) return;
+      id = window.requestAnimationFrame(() => { id = 0; fn(); });
+    };
+  };
+  const getMarket = async (qs, ms) => {
     let last = null;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      if (attempt) await pause(attempt * 1200);
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (attempt) await pause(500);
+      const ctrl = new AbortController();
+      const timer = window.setTimeout(() => ctrl.abort(), ms || 12000);
       try {
-        const res = await fetch('/api/market' + (qs ? '?' + qs : ''), { cache: 'no-store', headers: { accept: 'application/json' } });
+        const res = await fetch('/api/market' + (qs ? '?' + qs : ''), { cache: 'no-store', headers: { accept: 'application/json' }, signal: ctrl.signal });
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
         if (res.ok && data) return data;
         last = data && data.error ? new Error(data.error) : new Error('The market feed did not answer right now.');
       } catch (e) {
         last = new Error('The market feed did not answer right now.');
+      } finally {
+        window.clearTimeout(timer);
       }
     }
     throw last || new Error('The market feed did not answer right now.');
@@ -152,14 +165,15 @@
     let sel = '^GSPC';
     let range = '1d';
     let detail = null;
+    let chartState = 'loading';
     let updated = 0;
     let busy = false;
     let timer = 0;
     let retryTimer = 0;
-    let snapData = null;
     let stale = false;
     let hover = null;
     let W = 0, H = 0;
+    let snapCache = null;
     const cache = new Map();
 
     try {
@@ -310,7 +324,9 @@
         ctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillStyle = 'rgba(220,230,245,.7)';
         ctx.textAlign = 'center';
-        ctx.fillText(detail === null ? 'Loading the chart…' : 'No candles for this range.', W / 2, H / 2);
+        ctx.fillText(chartState === 'loading' ? 'Loading the chart…'
+          : chartState === 'ok' ? 'No candles for this range.'
+            : 'The chart did not answer — tap Refresh to try again.', W / 2, H / 2);
         return;
       }
       const volH = Math.min(62, Math.round(H * 0.19));
@@ -451,84 +467,107 @@
       }
     };
 
+    const drawSoon = raf(draw);
+
     const retrySoon = () => {
       if (retryTimer || document.hidden) return;
       retryTimer = window.setTimeout(() => { retryTimer = 0; refreshAll(); }, 8000);
     };
 
-    const loadList = async () => {
-      try {
-        const data = await getMarket('');
-        if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error('The market feed did not answer right now.');
-        items = data.items;
-        updated = data.updated || Date.now();
-        stale = false;
-        snapData = null;
-        if (!items.some((x) => x.symbol === sel)) sel = items[0].symbol;
-        renderList();
-        renderTape();
+    const loadSnap = async () => {
+      if (snapCache) return snapCache;
+      const s = await getSnapshot('');
+      if (s) snapCache = s;
+      return s || null;
+    };
+
+    /* the watchlist quotes from the feed; false if the answer had none */
+    const takeList = (data) => {
+      if (!data || !Array.isArray(data.items) || !data.items.length) return false;
+      items = data.items;
+      updated = data.updated || Date.now();
+      stale = false;
+      renderList();
+      renderTape();
+      return true;
+    };
+
+    const takeSnapList = async () => {
+      const s = await loadSnap();
+      if (!s || !Array.isArray(s.items) || !s.items.length) return false;
+      items = s.items;
+      updated = s.saved || Date.now();
+      stale = true;
+      renderList();
+      renderTape();
+      return true;
+    };
+
+    /* the chart from the saved snapshot: the same 5-minute candles for 1 day */
+    const takeSnapChart = async () => {
+      if (range !== '1d') return false;
+      const s = await loadSnap();
+      const it = s && Array.isArray(s.items) ? s.items.find((x) => x.symbol === sel) : null;
+      const pts = s && s.charts ? s.charts[sel] : null;
+      const clean = Array.isArray(pts) ? pts.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
+      if (!it || !clean.length) return false;
+      detail = Object.assign({}, it, { points: clean });
+      chartState = 'snap';
+      setHead(detail);
+      renderFacts();
+      draw();
+      return true;
+    };
+
+    const takeChart = (data) => {
+      if (!data || !data.item) return false;
+      detail = data.item;
+      chartState = 'ok';
+      cache.set(range + '|' + sel, { at: Date.now(), item: detail });
+      setHead(detail);
+      renderFacts();
+      draw();
+      return true;
+    };
+
+    const loadChart = async (force) => {
+      const key = range + '|' + sel;
+      const hit = cache.get(key);
+      if (!force && hit && Date.now() - hit.at < 25000) {
+        detail = hit.item;
+        chartState = 'ok';
+        setHead(detail);
         renderFacts();
-        setHead(items.find((x) => x.symbol === sel));
+        draw();
+        return true;
+      }
+      hover = null;
+      detail = null;
+      chartState = 'loading';
+      draw();
+      try {
+        const data = await getMarket('symbol=' + encodeURIComponent(sel) + '&range=' + encodeURIComponent(range));
+        if (!takeChart(data)) throw new Error((data && data.chartError) || 'The chart did not answer just now.');
         return true;
       } catch (e) {
-        if (!items.length) {
-          const snap = await getSnapshot('');
-          if (snap && Array.isArray(snap.items) && snap.items.length) {
-            snapData = snap;
-            stale = true;
-            items = snap.items;
-            updated = snap.saved || Date.now();
-            if (!items.some((x) => x.symbol === sel)) sel = items[0].symbol;
-            renderList();
-            renderTape();
-            renderFacts();
-            setHead(items.find((x) => x.symbol === sel));
-            retrySoon();
-            return true;
-          }
-          setStatus(e && e.message ? e.message : 'The market feed did not answer right now.');
-        }
+        if (await takeSnapChart()) { retrySoon(); return false; }
+        chartState = 'error';
+        draw();
+        renderFacts();
         retrySoon();
         return false;
       }
     };
 
-    const loadDetail = async (force) => {
-      const key = range + '|' + sel;
-      const hit = cache.get(key);
-      if (!force && hit && Date.now() - hit.at < 25000) {
-        detail = hit.item;
-        setHead(detail);
-        renderFacts();
-        draw();
-        return;
-      }
-      hover = null;
-      try {
-        const data = await getMarket('symbol=' + encodeURIComponent(sel) + '&range=' + encodeURIComponent(range));
-        if (!data || !data.item) throw new Error('That symbol did not answer.');
-        detail = data.item;
-        cache.set(key, { at: Date.now(), item: detail });
-        setHead(detail);
-        renderFacts();
-        draw();
-      } catch (e) {
-        detail = null;
-        if (snapData && snapData.charts) {
-          const it = (snapData.items || []).find((x) => x.symbol === sel);
-          const pts = snapData.charts[sel];
-          const clean = Array.isArray(pts) ? pts.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
-          if (it && clean.length) {
-            detail = Object.assign({}, it, { points: clean });
-            setHead(detail);
-            renderFacts();
-            draw();
-            retrySoon();
-            return;
-          }
-        }
-        draw();
-        setStatus(e && e.message ? e.message : 'The chart did not answer just now.');
+    const chartStatus = (ok) => {
+      if (ok || chartState === 'ok') return;
+      const t = updated || Date.now();
+      if (chartState === 'snap') {
+        setStatus((stale ? 'Saved snapshot' : 'Live quotes') + ' · showing the last saved chart for ' + sel + ' · retrying every 8 seconds');
+        retrySoon();
+      } else if (chartState === 'error') {
+        setStatus((stale ? 'Saved snapshot from ' + stamp(t) : 'Live quotes') + ' · the chart did not answer just now · retrying every 8 seconds');
+        retrySoon();
       }
     };
 
@@ -547,29 +586,58 @@
       renderFacts();
       setHead(pre || (detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel)));
       detail = null;
+      chartState = 'loading';
       draw();
       shareUrl();
-      loadDetail(false);
+      loadChart(false).then(chartStatus);
       track('market');
     };
 
     const refreshAll = async () => {
       if (busy) return;
       busy = true;
-      const ok = await loadList();
-      if (ok) {
-        await loadDetail(true);
-        const t = updated || Date.now();
-        if (stale) {
-          setStatus('Saved snapshot from ' + stamp(t) + ' — the live feed is not answering right now; retrying every 8 seconds');
-          retrySoon();
-        } else {
-          setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds' + (sel && !items.some((x) => x.symbol === sel) ? ' · chart: ' + sel : ''));
-          window.clearTimeout(retryTimer);
-          retryTimer = 0;
+      let gotList = false;
+      let chartNote = '';
+      /* one request for both: the chart and the 11 watchlist quotes */
+      try {
+        const data = await getMarket('symbol=' + encodeURIComponent(sel) + '&range=' + encodeURIComponent(range) + '&watchlist=1');
+        gotList = takeList(data);
+        if (!takeChart(data)) {
+          detail = null;
+          chartNote = (data && data.chartError) || 'The chart did not answer just now.';
+          if (await takeSnapChart()) chartNote = '';
+          else { chartState = 'error'; draw(); renderFacts(); }
         }
-      } else if (items.length) {
-        setStatus('Showing the last prices · the feed did not answer just now');
+      } catch (e) {
+        chartNote = (e && e.message) || 'The market feed did not answer just now.';
+      }
+      /* an older deploy, or a partial answer, can leave the list out: ask for it alone */
+      if (!gotList) {
+        try { gotList = takeList(await getMarket('')); } catch (e) { /* handled below */ }
+      }
+      if (!gotList) gotList = await takeSnapList();
+      if (!gotList) {
+        setStatus((chartNote || 'The market feed did not answer right now') + ' · retrying every 8 seconds');
+        retrySoon();
+        busy = false;
+        return;
+      }
+      if (!detail) setHead(items.find((x) => x.symbol === sel));
+      renderFacts();
+      const t = updated || Date.now();
+      if (stale) {
+        setStatus('Saved snapshot from ' + stamp(t) + ' — the live feed is not answering right now; retrying every 8 seconds');
+        retrySoon();
+      } else if (!detail) {
+        setStatus('Live quotes · updated ' + stamp(t) + ' — ' + (chartNote || 'the chart did not answer just now') + ' · retrying every 8 seconds');
+        retrySoon();
+      } else if (chartState === 'snap') {
+        setStatus('Live quotes · updated ' + stamp(t) + ' · the chart is the last saved one; retrying every 8 seconds');
+        retrySoon();
+      } else {
+        setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds' + (sel && !items.some((x) => x.symbol === sel) ? ' · chart: ' + sel : ''));
+        window.clearTimeout(retryTimer);
+        retryTimer = 0;
       }
       busy = false;
     };
@@ -590,9 +658,9 @@
       return clamp(Math.floor((x - padL) / step), 0, pts.length - 1);
     };
 
-    canvas.addEventListener('pointermove', (e) => { const i = ptIndex(e); if (i !== hover) { hover = i; draw(); } });
-    canvas.addEventListener('pointerdown', (e) => { const i = ptIndex(e); if (i != null) { hover = i; draw(); } });
-    canvas.addEventListener('pointerleave', () => { if (hover != null) { hover = null; draw(); } });
+    canvas.addEventListener('pointermove', (e) => { const i = ptIndex(e); if (i !== hover) { hover = i; drawSoon(); } });
+    canvas.addEventListener('pointerdown', (e) => { const i = ptIndex(e); if (i != null) { hover = i; drawSoon(); } });
+    canvas.addEventListener('pointerleave', () => { if (hover != null) { hover = null; drawSoon(); } });
 
     if (LIST) {
       LIST.addEventListener('click', (e) => {
@@ -618,9 +686,10 @@
         RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mkRange === range)));
         hover = null;
         detail = null;
+        chartState = 'loading';
         draw();
         shareUrl();
-        loadDetail(false);
+        loadChart(false).then(chartStatus);
         track('market');
       });
     });
@@ -948,6 +1017,9 @@
       });
     };
 
+    const heatSoon = raf(drawHeat);
+    const barsSoon = raf(drawBars);
+
     const load = async () => {
       if (busy) return;
       busy = true;
@@ -1027,12 +1099,12 @@
     };
     hc.addEventListener('pointermove', (e) => {
       const i = tileAt(e);
-      if (i !== hover) { hover = i; drawHeat(); }
+      if (i !== hover) { hover = i; heatSoon(); }
     });
     hc.addEventListener('pointerdown', (e) => {
       const i = tileAt(e);
       hover = i;
-      drawHeat();
+      heatSoon();
       if (i < 0) return;
       const now = Date.now();
       if (e.pointerType !== 'touch' || (tapIdx === i && now - tapAt < 900)) {
@@ -1044,7 +1116,7 @@
       }
     });
     hc.addEventListener('pointerleave', () => {
-      if (hover !== -1) { hover = -1; drawHeat(); }
+      if (hover !== -1) { hover = -1; heatSoon(); }
     });
 
     const barAt = (e) => {
@@ -1059,17 +1131,17 @@
     if (bc) {
       bc.addEventListener('pointermove', (e) => {
         const s = barAt(e);
-        if (s !== hotSector) { hotSector = s; drawHeat(); drawBars(); }
+        if (s !== hotSector) { hotSector = s; heatSoon(); barsSoon(); }
       });
       bc.addEventListener('pointerdown', (e) => {
         const s = barAt(e);
         hotSector = hotSector === s ? '' : s;
-        drawHeat();
-        drawBars();
+        heatSoon();
+        barsSoon();
       });
       bc.addEventListener('pointerleave', (e) => {
         if (e.pointerType === 'touch') return;
-        if (hotSector) { hotSector = ''; drawHeat(); drawBars(); }
+        if (hotSector) { hotSector = ''; heatSoon(); barsSoon(); }
       });
     }
 
