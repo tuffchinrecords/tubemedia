@@ -1814,6 +1814,7 @@
     const outSpread = $('#fxr-out-spread'), outCover = $('#fxr-out-cover'), spreadNoteEl = $('#fxr-spread-note');
     const boardLink = $('#fxr-board-link');
     const copyBtn = $('#fxr-copy-btn'), copyMsg = $('#fxr-copy-msg'), copyBox = $('#fxr-copy-box');
+    const shareBtn = $('#fxr-share-btn');
     const printBtn = $('#fxr-print-btn'), printText = $('#fxr-print-text');
     const e2El = $('#fxr-entry2'), eShareEl = $('#fxr-entry-share');
     const avgCard = $('#fxr-avg'), avgPrice = $('#fxr-avg-price'), avgSub = $('#fxr-avg-sub');
@@ -2220,14 +2221,14 @@
       lines.push('Estimates for planning only, not financial advice.');
       return lines.join('\n');
     };
-    const showPlanBox = (text) => {
+    const showPlanBox = (text, what) => {
       if (copyBox) {
         copyBox.value = text;
         copyBox.hidden = false;
         try { copyBox.focus(); copyBox.select(); } catch (e) { /* ignore */ }
       }
       if (copyMsg) {
-        copyMsg.textContent = 'Clipboard is blocked here — the plan text is in the box below; select it and copy.';
+        copyMsg.textContent = 'Clipboard is blocked here — the ' + (what || 'plan') + ' text is in the box below; select it and copy.';
         copyMsg.className = 'fxr-copy-msg is-bad';
       }
     };
@@ -2259,6 +2260,44 @@
       if (printText) printText.textContent = planText();
       try { window.print(); } catch (e) { /* ignore */ }
     });
+    /* a link back to this page carrying the trade's numbers */
+    const shareLink = () => {
+      const qs = new URLSearchParams();
+      if (colA.pair) qs.set('pair', colA.pair.value);
+      [['balance', colA.bal], ['risk', colA.risk], ['entry', colA.entry], ['entry2', e2El], ['entryShare', eShareEl], ['stop', colA.stop], ['target', colA.target], ['target2', colA.target2], ['share', colA.share], ['spread', colA.spread]].forEach((p) => {
+        const el = p[1];
+        if (!el) return;
+        const raw = String(el.value ?? '').trim();
+        if (raw === '') return;
+        const v = parseFloat(raw);
+        if (Number.isFinite(v)) qs.set(p[0], raw);
+      });
+      return location.origin + location.pathname + '?' + qs.toString();
+    };
+    const copyShare = () => {
+      const text = shareLink();
+      if (copyBox) copyBox.hidden = true;
+      if (copyMsg) { copyMsg.textContent = ''; copyMsg.className = 'fxr-copy-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (copyMsg) {
+                copyMsg.textContent = 'Share link copied to the clipboard.';
+                copyMsg.className = 'fxr-copy-msg';
+              }
+            }, () => { showPlanBox(text, 'share link'); });
+          } else if (copyMsg) {
+            copyMsg.textContent = 'Share link copied to the clipboard.';
+            copyMsg.className = 'fxr-copy-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showPlanBox(text, 'share link');
+    };
+    if (shareBtn) shareBtn.addEventListener('click', copyShare);
     const setCmp = (on) => {
       if (cmpBtn) cmpBtn.setAttribute('aria-pressed', String(on));
       if (colBEl) colBEl.hidden = !on;
@@ -2315,6 +2354,20 @@
       const panel = $('.results-panel');
       if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    /* a shared link fills the form with the trade's numbers */
+    try {
+      const q = new URLSearchParams(location.search);
+      const qPair = q.get('pair');
+      if (qPair && colA.pair && Array.from(colA.pair.options).some((o) => o.value === qPair)) {
+        colA.pair.value = qPair;
+      }
+      [['balance', colA.bal], ['risk', colA.risk], ['entry', colA.entry], ['entry2', e2El], ['entryShare', eShareEl], ['stop', colA.stop], ['target', colA.target], ['target2', colA.target2], ['share', colA.share], ['spread', colA.spread]].forEach((p) => {
+        const v = q.get(p[0]);
+        if (v == null || !p[1]) return;
+        const n = parseFloat(v);
+        if (Number.isFinite(n)) p[1].value = String(n);
+      });
+    } catch (e) { /* ignore a broken link */ }
     calc();
     loadRates();
   };
