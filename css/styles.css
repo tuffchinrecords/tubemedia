@@ -472,6 +472,24 @@ body.fx-locked .section{content-visibility:visible}
 .fx-set-warn{font-size:.8rem;color:var(--orange);margin-top:.7rem;font-weight:600}
 .fx-set-warn:empty{display:none}
 
+/* forex market sessions: Sydney, Tokyo, London and New York in your own local time */
+.fx-sess-head{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.fx-sess-head .form-title{margin-bottom:0}
+.fx-sess-clock{font-family:var(--font-display);font-size:.92rem;letter-spacing:.04em;color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-sess-next{font-size:.82rem;color:var(--ink-2);margin:.45rem 0 .6rem;min-height:1.2em}
+.fx-sess-list{display:grid;gap:.45rem}
+.fx-sess-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;align-items:center;background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.55rem .7rem}
+.fx-sess-row.is-open{border-color:var(--lime)}
+.fx-sess-nm{font-family:var(--font-display);font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-sess-row.is-open .fx-sess-nm{color:var(--lime)}
+.fx-sess-tag{display:inline-flex;align-items:center;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:.2rem .55rem;white-space:nowrap}
+.fx-sess-row.is-open .fx-sess-tag{color:#000;background:var(--lime);border-color:var(--lime)}
+.fx-sess-sub{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.1rem .75rem;font-size:.74rem;color:var(--ink-2)}
+.fx-sess-sub b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.fx-sess-ov{font-size:.78rem;color:var(--ink-2);margin:.7rem 0 0}
+.fx-sess-ov strong{color:var(--cyan)}
+.fx-sess-ov.is-on strong{color:var(--lime)}
+
 /* chart markup toolbar (in the card; Trader view moves it to the left rail) */
 .fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
 .fx-tools .sky-btn{padding:.36rem .55rem;font-size:.62rem}

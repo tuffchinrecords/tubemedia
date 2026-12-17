@@ -107,6 +107,64 @@
     return { line: line, sig: sig, hist: hist };
   };
 
+  /* trading sessions: standard local hours of each centre, converted with its own
+     daylight saving through the browser's time-zone data */
+  const SESSIONS = [
+    { key: 'sydney', name: 'Sydney', tz: 'Australia/Sydney', open: 7 * 60, close: 16 * 60 },
+    { key: 'tokyo', name: 'Tokyo', tz: 'Asia/Tokyo', open: 9 * 60, close: 18 * 60 },
+    { key: 'london', name: 'London', tz: 'Europe/London', open: 8 * 60, close: 17 * 60 },
+    { key: 'newyork', name: 'New York', tz: 'America/New_York', open: 8 * 60, close: 17 * 60 }
+  ];
+  const TZ_FMT = new Map();
+  const tzFmt = (tz) => {
+    if (TZ_FMT.has(tz)) return TZ_FMT.get(tz);
+    let f = null;
+    try {
+      f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch (e) { f = null; }
+    TZ_FMT.set(tz, f);
+    return f;
+  };
+  const tzOffsetMs = (tz, ms) => {
+    const f = tzFmt(tz);
+    if (!f) return 0;
+    try {
+      const parts = f.formatToParts(new Date(ms));
+      const v = {};
+      parts.forEach((p) => { if (p.type) v[p.type] = p.value; });
+      let h = Number(v.hour);
+      if (h === 24) h = 0;
+      const asUtc = Date.UTC(Number(v.year), Number(v.month) - 1, Number(v.day), h, Number(v.minute), Number(v.second));
+      return asUtc - Math.floor(ms / 1000) * 1000;
+    } catch (e) { return 0; }
+  };
+  const localParts = (tz, ms) => {
+    const d = new Date(ms + tzOffsetMs(tz, ms));
+    return {
+      y: d.getUTCFullYear(), mo: d.getUTCMonth(), day: d.getUTCDate(),
+      wd: d.getUTCDay(), hh: d.getUTCHours(), mm: d.getUTCMinutes(),
+      mins: d.getUTCHours() * 60 + d.getUTCMinutes()
+    };
+  };
+  /* the UTC instant when the clock in tz reads y-mo-day hour:min */
+  const utcAtLocal = (tz, y, mo, day, hour, min) => {
+    const base = Date.UTC(y, mo, day, hour, min, 0);
+    let t = base;
+    for (let i = 0; i < 3; i += 1) t = base - tzOffsetMs(tz, t);
+    return t;
+  };
+  /* the next Sunday 17:00 in New York, when the FX week reopens */
+  const nyWeekOpen = (now) => {
+    const ny = localParts('America/New_York', now);
+    for (let add = 0; add < 8; add += 1) {
+      const d = new Date(Date.UTC(ny.y, ny.mo, ny.day + add));
+      if (d.getUTCDay() !== 0) continue;
+      const t = utcAtLocal('America/New_York', d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 17, 0);
+      if (t > now) return t;
+    }
+    return now + 7 * 86400000;
+  };
+
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   /* redraw on the next frame at most: a finger dragging across the chart does
      not queue a redraw per pointer event */
@@ -202,6 +260,10 @@
     const IND_PANEL = $('#fx-ind');
     const IND_BTNS = $$('[data-fx-ind]');
     const IND_LEGEND = $('#fx-ind-legend');
+    const SESS_UTC = $('#fx-sess-utc');
+    const SESS_NEXT = $('#fx-sess-next');
+    const SESS_LIST = $('#fx-sess-list');
+    const SESS_OV = $('#fx-sess-ov');
 
     let items = [];
     let sel = 'XAUUSD=X';
@@ -1355,6 +1417,152 @@
       });
     };
 
+    /* ---- market sessions: open now, overlap, next open or close ---- */
+    const SESS_NODES = {};
+    const hmOf = (ms) => {
+      const d = new Date(ms);
+      const h = d.getHours(), m = d.getMinutes();
+      return (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m);
+    };
+    const durTxt = (ms) => {
+      const total = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(total / 86400);
+      const h = Math.floor((total % 86400) / 3600);
+      const m = Math.floor((total % 3600) / 60);
+      const s = total % 60;
+      const p = (v) => (v < 10 ? '0' + v : String(v));
+      if (d > 0) return d + 'd ' + p(h) + 'h ' + p(m) + 'm';
+      if (h > 0) return h + 'h ' + p(m) + 'm ' + p(s) + 's';
+      if (m > 0) return m + 'm ' + p(s) + 's';
+      return s + 's';
+    };
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const buildSessions = () => {
+      if (!SESS_LIST) return;
+      SESS_LIST.textContent = '';
+      SESSIONS.forEach((s) => {
+        const row = document.createElement('div');
+        row.className = 'fx-sess-row';
+        const nm = document.createElement('span');
+        nm.className = 'fx-sess-nm';
+        nm.textContent = s.name;
+        const tag = document.createElement('span');
+        tag.className = 'fx-sess-tag';
+        tag.textContent = 'Closed';
+        const sub = document.createElement('span');
+        sub.className = 'fx-sess-sub';
+        const a = document.createElement('span');
+        const b = document.createElement('span');
+        const c = document.createElement('span');
+        sub.appendChild(a);
+        sub.appendChild(b);
+        sub.appendChild(c);
+        row.appendChild(nm);
+        row.appendChild(tag);
+        row.appendChild(sub);
+        SESS_LIST.appendChild(row);
+        SESS_NODES[s.key] = { row: row, tag: tag, hours: a, here: b, left: c };
+      });
+    };
+    const pad2 = (v) => (v < 10 ? '0' + v : String(v));
+    const tickSessions = () => {
+      const now = Date.now();
+      if (SESS_UTC) {
+        let u = '— UTC';
+        try { u = new Date(now).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'UTC' }) + ' UTC'; } catch (e) { /* ignore */ }
+        setTxt(SESS_UTC, u);
+      }
+      const ny = localParts('America/New_York', now);
+      const weekOpen = (ny.wd === 0 && ny.mins >= 17 * 60) || (ny.wd >= 1 && ny.wd <= 4) || (ny.wd === 5 && ny.mins < 17 * 60);
+      const wOpen = nyWeekOpen(now);
+      const states = {};
+      SESSIONS.forEach((s) => {
+        const lp = localParts(s.tz, now);
+        const weekday = lp.wd >= 1 && lp.wd <= 5;
+        const openNow = weekOpen && weekday && lp.mins >= s.open && lp.mins < s.close;
+        let nextT = 0, what = '';
+        if (openNow) {
+          const t = utcAtLocal(s.tz, lp.y, lp.mo, lp.day, Math.floor(s.close / 60), s.close % 60);
+          if (t > now) { nextT = t; what = 'close'; }
+        }
+        if (!nextT) {
+          for (let add = 0; add < 8; add += 1) {
+            const d = new Date(Date.UTC(lp.y, lp.mo, lp.day + add));
+            const wd = d.getUTCDay();
+            if (wd < 1 || wd > 5) continue;
+            let t = utcAtLocal(s.tz, d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), Math.floor(s.open / 60), s.open % 60);
+            if (t <= now) continue;
+            if (t < wOpen) t = wOpen;
+            nextT = t;
+            what = 'open';
+            break;
+          }
+          if (!nextT) { nextT = wOpen; what = 'open'; }
+        }
+        states[s.key] = { s: s, lp: lp, open: openNow, nextT: nextT, what: what };
+        const node = SESS_NODES[s.key];
+        if (node) {
+          node.row.classList.toggle('is-open', openNow);
+          setTxt(node.tag, openNow ? 'Open' : 'Closed');
+          const startT = utcAtLocal(s.tz, lp.y, lp.mo, lp.day, Math.floor(s.open / 60), s.open % 60);
+          const endT = utcAtLocal(s.tz, lp.y, lp.mo, lp.day, Math.floor(s.close / 60), s.close % 60);
+          setTxt(node.hours, 'Your ' + hmOf(startT) + '–' + hmOf(endT));
+          setTxt(node.here, s.name + ' ' + pad2(lp.hh) + ':' + pad2(lp.mm));
+          setTxt(node.left, (openNow ? 'closes in ' : 'opens in ') + durTxt(nextT - now));
+        }
+      });
+      if (SESS_NEXT) {
+        let best = null;
+        Object.keys(states).forEach((k) => {
+          if (!best || states[k].nextT < best.nextT) best = states[k];
+        });
+        if (best) setTxt(SESS_NEXT, 'Next: ' + best.s.name + ' ' + (best.what === 'open' ? 'opens' : 'closes') + ' in ' + durTxt(best.nextT - now));
+      }
+      if (SESS_OV) {
+        if (!SESS_NODES._ov) {
+          SESS_OV.textContent = '';
+          const lead = document.createElement('span');
+          lead.textContent = 'London–New York overlap: ';
+          const strong = document.createElement('strong');
+          SESS_OV.appendChild(lead);
+          SESS_OV.appendChild(strong);
+          SESS_NODES._ov = strong;
+        }
+        const strong = SESS_NODES._ov;
+        const ovOn = !!(states.london && states.newyork && states.london.open && states.newyork.open);
+        if (ovOn) {
+          const endT = utcAtLocal('Europe/London', states.london.lp.y, states.london.lp.mo, states.london.lp.day, 17, 0);
+          setTxt(strong, 'open now, until ' + hmOf(endT) + ' your time');
+          SESS_OV.classList.add('is-on');
+        } else {
+          let y = ny.y, mo = ny.mo, day = ny.day, found = false;
+          for (let add = 0; add < 9; add += 1) {
+            const d = new Date(Date.UTC(ny.y, ny.mo, ny.day + add));
+            const wd = d.getUTCDay();
+            if (wd < 1 || wd > 5) continue;
+            const yy = d.getUTCFullYear(), mm = d.getUTCMonth(), dd = d.getUTCDate();
+            const ovEnd = utcAtLocal('Europe/London', yy, mm, dd, 17, 0);
+            if (ovEnd <= now) continue;
+            y = yy; mo = mm; day = dd; found = true;
+            break;
+          }
+          if (!found) {
+            for (let add = 0; add < 8; add += 1) {
+              const d = new Date(Date.UTC(ny.y, ny.mo, ny.day + add));
+              const wd = d.getUTCDay();
+              if (wd < 1 || wd > 5) continue;
+              y = d.getUTCFullYear(); mo = d.getUTCMonth(); day = d.getUTCDate();
+              break;
+            }
+          }
+          const ovStart = utcAtLocal('America/New_York', y, mo, day, 8, 0);
+          const ovEnd = utcAtLocal('Europe/London', y, mo, day, 17, 0);
+          setTxt(strong, hmOf(ovStart) + '–' + hmOf(ovEnd) + ' your time');
+          SESS_OV.classList.remove('is-on');
+        }
+      }
+    };
+
     const commitMark = (d) => {
       pushUndo();
       const list = listAll().slice();
@@ -1974,13 +2182,15 @@
         const t = utcNow();
         if (CLOCK.textContent !== t) CLOCK.textContent = t;
       }
-      if (!document.hidden) draw();
+      if (!document.hidden) { tickSessions(); draw(); }
     };
 
     RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
     loadMark();
     wireSetup();
     syncInd();
+    buildSessions();
+    tickSessions();
     resize();
     setTool(tool);
     setColor(color);
