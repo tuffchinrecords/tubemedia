@@ -338,6 +338,11 @@
     const J_MREP_PRINT = $('#fx-j-mrep-print');
     const J_MREP_MSG = $('#fx-j-mrep-msg');
     const J_MREP_BOX = $('#fx-j-mrep-box');
+    const J_WREP_WEEK = $('#fx-j-wrep-week');
+    const J_WREP_COPY = $('#fx-j-wrep-copy');
+    const J_WREP_PRINT = $('#fx-j-wrep-print');
+    const J_WREP_MSG = $('#fx-j-wrep-msg');
+    const J_WREP_BOX = $('#fx-j-wrep-box');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
     const J_CSV = $('#fx-j-csv');
@@ -2985,6 +2990,170 @@
       }
       try { window.print(); } catch (e) { /* ignore */ }
     };
+    /* week report: plain text for the chosen week, starting Monday local time */
+    const weekStart = (k) => {
+      const now = new Date();
+      const back = (now.getDay() + 6) % 7;
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate() - back - 7 * k).getTime();
+    };
+    const weekEnd = (st) => {
+      const sd = new Date(st);
+      return new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + 6).getTime();
+    };
+    const weekLabel = (st) => {
+      const ed = weekEnd(st);
+      const dayTxt = (ms) => {
+        try { return new Date(ms).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }); }
+        catch (e) { return new Date(ms).toISOString().slice(5, 10); }
+      };
+      return dayTxt(st) + ' – ' + dayTxt(ed);
+    };
+    const renderWeekOptions = () => {
+      if (!J_WREP_WEEK) return;
+      const cur = J_WREP_WEEK.value;
+      const opts = [];
+      for (let k = 0; k < 5; k += 1) {
+        const st = weekStart(k);
+        opts.push([String(st), (k === 0 ? 'This week · ' : '') + weekLabel(st)]);
+      }
+      const same = J_WREP_WEEK.options.length === opts.length && opts.every((o, i) => J_WREP_WEEK.options[i].value === o[0] && J_WREP_WEEK.options[i].textContent === o[1]);
+      if (same) return;
+      J_WREP_WEEK.textContent = '';
+      opts.forEach((o) => {
+        const el = document.createElement('option');
+        el.value = o[0];
+        el.textContent = o[1];
+        J_WREP_WEEK.appendChild(el);
+      });
+      if (cur && opts.some((o) => o[0] === cur)) J_WREP_WEEK.value = cur;
+    };
+    const setWrepMsg = (t, bad) => {
+      if (!J_WREP_MSG) return;
+      J_WREP_MSG.textContent = t || '';
+      J_WREP_MSG.classList.toggle('is-bad', !!bad);
+    };
+    const selectedWeekStart = () => {
+      const v = Number(J_WREP_WEEK && J_WREP_WEEK.value);
+      if (Number.isFinite(v) && v > 0) return v;
+      return weekStart(0);
+    };
+    const weekReport = () => {
+      const st = selectedWeekStart();
+      const ed = weekEnd(st);
+      const closed = journal.filter((e) => {
+        if (e.r == null || !Number.isFinite(e.r)) return false;
+        const d = new Date(e.at);
+        const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        return dt >= st && dt <= ed;
+      });
+      const n = closed.length;
+      let title = '';
+      try {
+        title = new Date(st).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) + ' – ' + new Date(ed).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      } catch (e) { title = calKey(st) + ' – ' + calKey(ed); }
+      const lines = [];
+      lines.push('Tube Media — Trade journal week report');
+      lines.push('Week of ' + title);
+      lines.push('');
+      lines.push('Closed trades: ' + n);
+      if (!n) {
+        lines.push('Win rate: —');
+        lines.push('Total R: —');
+        lines.push('Money result: —');
+        lines.push('Best trade: —');
+        lines.push('Worst trade: —');
+      } else {
+        const wins = closed.filter((e) => e.status === 'win').length;
+        const sum = closed.reduce((s, e) => s + e.r, 0);
+        let best = null, worst = null;
+        closed.forEach((e) => {
+          if (!best || e.r > best.r) best = e;
+          if (!worst || e.r < worst.r) worst = e;
+        });
+        const mSum = jMoney(closed);
+        lines.push('Win rate: ' + (wins / n * 100).toFixed(0) + '%');
+        lines.push('Total R: ' + jR(sum));
+        lines.push('Money result: ' + (Number.isFinite(mSum) ? mUsd(mSum) : '—'));
+        lines.push('Best trade: ' + jR(best.r) + ' ' + best.pair);
+        lines.push('Worst trade: ' + jR(worst.r) + ' ' + worst.pair);
+      }
+      lines.push('');
+      lines.push('Day by day');
+      const byDay = {};
+      closed.forEach((e) => {
+        const k = calKey(e.at);
+        if (!byDay[k]) byDay[k] = [];
+        byDay[k].push(e);
+      });
+      const dayKeys = Object.keys(byDay).sort();
+      if (!dayKeys.length) {
+        lines.push('No closed trades in this week.');
+      } else {
+        dayKeys.forEach((k) => {
+          const list = byDay[k];
+          const parts = k.split('-');
+          const sd = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          let label = k;
+          try { label = sd.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' }); } catch (e) { label = k; }
+          const ds = list.reduce((s, e) => s + e.r, 0);
+          const dm = jMoney(list);
+          lines.push(label + ' · ' + list.length + ' closed · total ' + jR(ds) + ' · ' + (Number.isFinite(dm) ? mUsd(dm) + ' money' : '— money'));
+        });
+      }
+      const addGroup = (lines, label, list) => {
+        const gn = list.length;
+        const gw = list.filter((e) => e.status === 'win').length;
+        const gs = list.reduce((s, e) => s + e.r, 0);
+        lines.push(label + ' · ' + gn + ' closed · ' + (gn ? (gw / gn * 100).toFixed(0) + '% win' : '— win') + ' · ' + (gn ? jR(gs / gn) + ' avg' : '— avg'));
+      };
+      lines.push('');
+      lines.push('By session');
+      ['Sydney', 'Tokyo', 'London', 'New York', ''].forEach((name) => {
+        addGroup(lines, name || 'None recorded', closed.filter((e) => jSessOf(e) === name));
+      });
+      lines.push('');
+      lines.push('By direction');
+      [['long', 'Long'], ['short', 'Short']].forEach((d) => {
+        addGroup(lines, d[1], closed.filter((e) => e.dir === d[0]));
+      });
+      lines.push('');
+      lines.push('From the trade journal saved in this browser only — estimates for planning, not financial advice.');
+      return lines.join('\n');
+    };
+    const copyWeekReport = () => {
+      const text = weekReport();
+      if (J_WREP_BOX) J_WREP_BOX.hidden = true;
+      setWrepMsg('', false);
+      const showBox = () => {
+        if (J_WREP_BOX) {
+          J_WREP_BOX.value = text;
+          J_WREP_BOX.hidden = false;
+          try { J_WREP_BOX.focus(); J_WREP_BOX.select(); } catch (e) { /* ignore */ }
+        }
+        setWrepMsg('Clipboard is blocked here — the report text is in the box below; select it and copy.', true);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => { setWrepMsg('Week report copied to the clipboard.', false); }, () => { showBox(); });
+          } else {
+            setWrepMsg('Week report copied to the clipboard.', false);
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox();
+    };
+    const printWeekReport = () => {
+      if (J_PRINT) {
+        J_PRINT.textContent = '';
+        const pre = document.createElement('pre');
+        pre.textContent = weekReport();
+        J_PRINT.appendChild(pre);
+      }
+      try { window.print(); } catch (e) { /* ignore */ }
+    };
     const renderJournal = () => {
       const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
       const wins = closed.filter((e) => e.status === 'win');
@@ -3264,6 +3433,7 @@
       renderCalendar();
       renderYears();
       renderWeekdays();
+      renderWeekOptions();
     };
     /* ---- journal results: expectancy numbers and the equity curve ---- */
     const computeResults = () => {
@@ -3661,6 +3831,13 @@
       if (J_YREP_PRINT) J_YREP_PRINT.addEventListener('click', () => { printYearReport(); track('forex'); });
       if (J_MREP_COPY) J_MREP_COPY.addEventListener('click', () => { copyMonthReport(); track('forex'); });
       if (J_MREP_PRINT) J_MREP_PRINT.addEventListener('click', () => { printMonthReport(); track('forex'); });
+      if (J_WREP_COPY) J_WREP_COPY.addEventListener('click', () => { copyWeekReport(); track('forex'); });
+      if (J_WREP_PRINT) J_WREP_PRINT.addEventListener('click', () => { printWeekReport(); track('forex'); });
+      if (J_WREP_WEEK) J_WREP_WEEK.addEventListener('change', () => {
+        if (J_WREP_BOX) J_WREP_BOX.hidden = true;
+        setWrepMsg('', false);
+        track('forex');
+      });
       if (J_YREP_YEAR) J_YREP_YEAR.addEventListener('change', () => {
         if (J_YREP_BOX) J_YREP_BOX.hidden = true;
         setYrepMsg('', false);
