@@ -71,8 +71,14 @@
   <section class="calc-section">
     <div class="wrap calc-grid">
       <form class="card calc-form fxr-form" id="fxr-form" novalidate>
-        <h2 class="form-title">Your trade</h2>
-        <div class="fxr-grid">
+        <div class="fxr-top">
+          <h2 class="form-title">Your trade</h2>
+          <button class="fxr-cmp-toggle" type="button" id="fxr-cmp-btn" aria-pressed="false" aria-controls="fxr-col-b">Compare</button>
+        </div>
+        <div class="fxr-cols" id="fxr-cols">
+          <div class="fxr-col">
+            <h3 class="fxr-col-title" id="fxr-col-a-title" hidden>Trade A</h3>
+            <div class="fxr-grid">
           <div class="field fxr-wide">
             <label for="fxr-pair">Pair</label>
             <select id="fxr-pair" name="pair">
@@ -126,6 +132,66 @@
             <label for="fxr-share">Share closed at target 1 (%)</label>
             <input id="fxr-share" name="share" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="50" value="50">
           </div>
+            </div>
+          </div>
+          <div class="fxr-col" id="fxr-col-b" hidden>
+            <h3 class="fxr-col-title">Trade B</h3>
+            <div class="fxr-grid">
+              <div class="field fxr-wide">
+                <label for="fxr-b-pair">Pair</label>
+                <select id="fxr-b-pair" name="pair-b">
+                  <optgroup label="Gold">
+                    <option value="XAUUSD=X" selected>Gold — XAU/USD (COMEX futures)</option>
+                  </optgroup>
+                  <optgroup label="Majors">
+                    <option value="EURUSD=X">EUR/USD</option>
+                    <option value="GBPUSD=X">GBP/USD</option>
+                    <option value="USDJPY=X">USD/JPY</option>
+                    <option value="AUDUSD=X">AUD/USD</option>
+                    <option value="USDCAD=X">USD/CAD</option>
+                    <option value="USDCHF=X">USD/CHF</option>
+                    <option value="NZDUSD=X">NZD/USD</option>
+                  </optgroup>
+                  <optgroup label="Crosses">
+                    <option value="EURGBP=X">EUR/GBP</option>
+                    <option value="EURJPY=X">EUR/JPY</option>
+                    <option value="GBPJPY=X">GBP/JPY</option>
+                  </optgroup>
+                  <optgroup label="Index">
+                    <option value="DX-Y.NYB">DXY — US dollar index</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fxr-b-bal">Account balance (USD)</label>
+                <input id="fxr-b-bal" name="balance-b" type="number" inputmode="decimal" min="0" step="any" placeholder="5000" value="5000">
+              </div>
+              <div class="field">
+                <label for="fxr-b-risk-pct">Risk per trade (%)</label>
+                <input id="fxr-b-risk-pct" name="risk-b" type="number" inputmode="decimal" min="0" step="any" placeholder="1" value="1">
+              </div>
+              <div class="field">
+                <label for="fxr-b-entry">Entry</label>
+                <input id="fxr-b-entry" name="entry-b" type="number" inputmode="decimal" step="any" placeholder="—">
+              </div>
+              <div class="field">
+                <label for="fxr-b-stop">Stop-loss</label>
+                <input id="fxr-b-stop" name="stop-b" type="number" inputmode="decimal" step="any" placeholder="—">
+              </div>
+              <div class="field">
+                <label for="fxr-b-target">Target 1</label>
+                <input id="fxr-b-target" name="target-b" type="number" inputmode="decimal" step="any" placeholder="—">
+              </div>
+              <div class="field">
+                <label for="fxr-b-target2">Target 2 (optional)</label>
+                <input id="fxr-b-target2" name="target2-b" type="number" inputmode="decimal" step="any" placeholder="—">
+              </div>
+              <div class="field fxr-wide">
+                <label for="fxr-b-share">Share closed at target 1 (%)</label>
+                <input id="fxr-b-share" name="share-b" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="50" value="50">
+              </div>
+            </div>
+          </div>
         </div>
         <button class="btn" type="submit">Calculate risk</button>
         <a class="btn btn--ghost fxr-board" id="fxr-board-link" href="../forex/index.html?symbol=XAUUSD">Open this trade on the forex board</a>
@@ -151,6 +217,10 @@
           <p class="fxr-rates" id="fxr-rates" role="status" aria-live="polite">Reading the rates on the board…</p>
           <p class="fxr-note" id="fxr-note"></p>
         </div>
+        <div class="card fxr-cmp" id="fxr-cmp" hidden>
+          <span class="result-label">Side by side</span>
+          <div class="fxr-cmp-table" id="fxr-cmp-table" role="group" aria-label="Trade A and Trade B side by side"></div>
+        </div>
         <p class="result-note">Estimates for planning only, not financial advice. Pip value is converted to USD at the rates on the forex board; rates can be delayed.</p>
       </div>
     </div>
@@ -171,6 +241,7 @@
         <p><strong>R:R</strong> is the distance from entry to target 1 divided by the distance from entry to stop-loss. <strong>Profit at target 1</strong> is the position size times the target 1 distance times the pip value. The direction is read from your target: a target above entry is treated as a long, so the stop-loss belongs below entry; a target below entry is treated as a short, so the stop-loss belongs above.</p>
         <p><strong>Two take-profits</strong> — add an optional target 2 beyond target 1 in the trade's direction and choose what share of the position is closed at target 1 (50% by default). Profit at target 1 is that share of the position at target 1, profit at target 2 is the rest of the position at target 2, the blended total profit adds the two together, and the blended R:R weights each target's R:R by the share taken at each one. Leave target 2 blank and the whole position is shown at target 1.</p>
         <p><strong>Open on the forex board</strong> — the button under the form opens the forex board with the pair, entry, stop-loss, target 1 and direction (read from your target: above entry is a long, below is a short) written into the link, so the board's Trade setup card, checklist and journal all start from the same numbers. Nothing is stored on the way: the numbers travel only in that link.</p>
+        <p><strong>Compare two trades</strong> — switch on <strong>Compare</strong> and a second column of the form opens beside the first, for a second trade. The side-by-side card under the results lists money at risk, stop distance, pip value, position size, R:R and profit at target for both trades, plus <strong>R:R per $ risked</strong> (R:R divided by the money at risk) with the higher one highlighted. Both columns use the same live rates and snapshot fallback, and nothing you type is stored.</p>
 
         <h2>Warnings you may see</h2>
         <ul>

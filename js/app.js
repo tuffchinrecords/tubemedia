@@ -1794,9 +1794,18 @@
   const initForexRisk = () => {
     const form = $('#fxr-form');
     if (!form) return;
-    const pairEl = $('#fxr-pair'), balEl = $('#fxr-bal'), riskEl = $('#fxr-risk-pct');
-    const entryEl = $('#fxr-entry'), stopEl = $('#fxr-stop'), targetEl = $('#fxr-target');
-    const target2El = $('#fxr-target2'), shareEl = $('#fxr-share');
+    const colA = {
+      pair: $('#fxr-pair'), bal: $('#fxr-bal'), risk: $('#fxr-risk-pct'),
+      entry: $('#fxr-entry'), stop: $('#fxr-stop'), target: $('#fxr-target'),
+      target2: $('#fxr-target2'), share: $('#fxr-share')
+    };
+    const colB = {
+      pair: $('#fxr-b-pair'), bal: $('#fxr-b-bal'), risk: $('#fxr-b-risk-pct'),
+      entry: $('#fxr-b-entry'), stop: $('#fxr-b-stop'), target: $('#fxr-b-target'),
+      target2: $('#fxr-b-target2'), share: $('#fxr-b-share')
+    };
+    const cmpBtn = $('#fxr-cmp-btn'), colsEl = $('#fxr-cols'), colBEl = $('#fxr-col-b');
+    const colATitle = $('#fxr-col-a-title'), cmpCard = $('#fxr-cmp'), cmpTable = $('#fxr-cmp-table');
     const outRisk = $('#fxr-out-risk'), outSub = $('#fxr-out-sub'), outStop = $('#fxr-out-stop');
     const outPip = $('#fxr-out-pip'), outSize = $('#fxr-out-size'), outRR = $('#fxr-out-rr');
     const outProfit = $('#fxr-out-profit'), outProfit2 = $('#fxr-out-profit2'), outTotal = $('#fxr-out-total');
@@ -1851,16 +1860,26 @@
       try { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
       catch (e) { return v.toFixed(2); }
     };
-    const calc = () => {
-      const sym = pairEl ? pairEl.value : 'XAUUSD=X';
+    const sizeTxt = (o) => Number.isFinite(o.lots)
+      ? lotsTxt(o.lots) + ' lots' + (Number.isFinite(o.units)
+        ? ' · ' + (o.m.lot === 100
+          ? o.units.toLocaleString('en-US', { maximumFractionDigits: 2 })
+          : Math.round(o.units).toLocaleString('en-US')) + (o.m.base ? ' ' + o.m.base : '')
+        : '')
+      : '—';
+    const stopTxt = (o) => Number.isFinite(o.stopPips) ? o.stopPips.toFixed(1) + (o.m.index ? ' points' : ' pips') : '—';
+    const pipTxt = (o) => o.m.index ? '—' : (Number.isFinite(o.pipVal) ? usd(o.pipVal) : '—');
+    const rrTxt = (o) => Number.isFinite(o.rr) ? '1 : ' + o.rr.toFixed(2) : '—';
+    const calcCol = (c) => {
+      const sym = c.pair ? c.pair.value : 'XAUUSD=X';
       const m = metaOf(sym);
-      const bal = numOf(balEl), rp = numOf(riskEl);
-      const e = numOf(entryEl), s = numOf(stopEl), t = numOf(targetEl), t2 = numOf(target2El);
+      const bal = numOf(c.bal), rp = numOf(c.risk);
+      const e = numOf(c.entry), s = numOf(c.stop), t = numOf(c.target), t2 = numOf(c.target2);
       const hasE = Number.isFinite(e), hasS = Number.isFinite(s), hasT = Number.isFinite(t);
       const hasT2 = Number.isFinite(t2);
       let sharePct = 50;
-      if (shareEl) {
-        const rawShare = String(shareEl.value ?? '').trim();
+      if (c.share) {
+        const rawShare = String(c.share.value ?? '').trim();
         if (rawShare !== '') {
           const sv = parseFloat(rawShare);
           if (Number.isFinite(sv)) sharePct = Math.max(0, Math.min(100, sv));
@@ -1908,26 +1927,88 @@
       const blendRR = split && Number.isFinite(rr) && Number.isFinite(target2Pips) && Number.isFinite(stopPips) && stopPips > 0
         ? (targetPips * share1 + target2Pips * (1 - share1)) / stopPips
         : NaN;
+      return {
+        sym: sym, m: m, bal: bal, rp: rp, hasBal: hasBal, e: e, s: s, t: t, t2: t2,
+        hasE: hasE, hasS: hasS, hasT: hasT, hasT2: hasT2, riskMoney: riskMoney, warns: warns,
+        stopPips: stopPips, stopWrong: stopWrong, pipVal: pipVal, lots: lots, units: units,
+        rr: rr, profit: profit, profit1: profit1, profit2: profit2, totalProfit: totalProfit,
+        blendRR: blendRR, long: long
+      };
+    };
+    const renderCmp = (on, A) => {
+      if (!cmpCard || !cmpTable) return;
+      cmpCard.hidden = !on;
+      if (!on) return;
+      const B = calcCol(colB);
+      cmpTable.textContent = '';
+      const perA = Number.isFinite(A.rr) && A.riskMoney > 0 ? A.rr / A.riskMoney : NaN;
+      const perB = Number.isFinite(B.rr) && B.riskMoney > 0 ? B.rr / B.riskMoney : NaN;
+      const head = document.createElement('div');
+      head.className = 'fxr-cmp-row is-head';
+      const h0 = document.createElement('span');
+      h0.className = 'fxr-cmp-k';
+      h0.textContent = 'Side by side';
+      const hA = document.createElement('span');
+      hA.className = 'fxr-cmp-v' + (Number.isFinite(perA) && Number.isFinite(perB) && perA > perB ? ' is-better' : '');
+      hA.textContent = 'Trade A';
+      const hB = document.createElement('span');
+      hB.className = 'fxr-cmp-v' + (Number.isFinite(perA) && Number.isFinite(perB) && perB > perA ? ' is-better' : '');
+      hB.textContent = 'Trade B';
+      head.appendChild(h0);
+      head.appendChild(hA);
+      head.appendChild(hB);
+      cmpTable.appendChild(head);
+      const rows = [
+        ['Money at risk', Number.isFinite(A.riskMoney) ? usd(A.riskMoney) : '—', Number.isFinite(B.riskMoney) ? usd(B.riskMoney) : '—', false],
+        ['Stop distance', stopTxt(A), stopTxt(B), false],
+        ['Pip value', pipTxt(A), pipTxt(B), false],
+        ['Position size', sizeTxt(A), sizeTxt(B), false],
+        ['R:R', rrTxt(A), rrTxt(B), false],
+        ['Profit at target', Number.isFinite(A.profit1) ? usd(A.profit1) : '—', Number.isFinite(B.profit1) ? usd(B.profit1) : '—', false],
+        ['R:R per $ risked', Number.isFinite(perA) ? perA.toFixed(4) : '—', Number.isFinite(perB) ? perB.toFixed(4) : '—', true]
+      ];
+      rows.forEach((r) => {
+        const row = document.createElement('div');
+        row.className = 'fxr-cmp-row';
+        const k = document.createElement('span');
+        k.className = 'fxr-cmp-k';
+        k.textContent = r[0];
+        const a = document.createElement('span');
+        a.className = 'fxr-cmp-v';
+        a.textContent = r[1];
+        const b = document.createElement('span');
+        b.className = 'fxr-cmp-v';
+        b.textContent = r[2];
+        if (r[3] && Number.isFinite(perA) && Number.isFinite(perB) && perA !== perB) {
+          if (perA > perB) a.className += ' is-better';
+          else b.className += ' is-better';
+        }
+        row.appendChild(k);
+        row.appendChild(a);
+        row.appendChild(b);
+        cmpTable.appendChild(row);
+      });
+    };
+    const calc = () => {
+      const A = calcCol(colA);
+      const sym = A.sym, m = A.m, e = A.e, s = A.s, t = A.t;
+      const hasE = A.hasE, hasS = A.hasS, hasT = A.hasT, hasBal = A.hasBal;
+      const rp = A.rp, riskMoney = A.riskMoney, warns = A.warns.slice();
+      const stopPips = A.stopPips, pipVal = A.pipVal, lots = A.lots, rr = A.rr, long = A.long;
       setTxt(outRisk, Number.isFinite(riskMoney) ? usd(riskMoney) : '—');
       setTxt(outSub, Number.isFinite(riskMoney)
         ? Number.isFinite(rp) && hasBal
-          ? (String(Math.round(rp * 100) / 100)) + '% of ' + usd(bal)
+          ? (String(Math.round(rp * 100) / 100)) + '% of ' + usd(A.bal)
           : 'of your account balance'
         : 'Enter your balance and risk % to see the money at risk');
-      setTxt(outStop, Number.isFinite(stopPips) ? stopPips.toFixed(1) + (m.index ? ' points' : ' pips') : '—');
-      setTxt(outPip, m.index ? '—' : (Number.isFinite(pipVal) ? usd(pipVal) : '—'));
-      setTxt(outSize, Number.isFinite(lots)
-        ? lotsTxt(lots) + ' lots' + (Number.isFinite(units)
-          ? ' · ' + (m.lot === 100
-            ? units.toLocaleString('en-US', { maximumFractionDigits: 2 })
-            : Math.round(units).toLocaleString('en-US')) + (m.base ? ' ' + m.base : '')
-          : '')
-        : '—');
-      setTxt(outRR, Number.isFinite(rr) ? '1 : ' + rr.toFixed(2) : '—');
-      setTxt(outProfit, Number.isFinite(profit1) ? usd(profit1) : '—');
-      setTxt(outProfit2, Number.isFinite(profit2) ? usd(profit2) : '—');
-      setTxt(outTotal, Number.isFinite(totalProfit) ? usd(totalProfit) : '—');
-      setTxt(outBlend, Number.isFinite(blendRR) ? '1 : ' + blendRR.toFixed(2) : '—');
+      setTxt(outStop, stopTxt(A));
+      setTxt(outPip, pipTxt(A));
+      setTxt(outSize, sizeTxt(A));
+      setTxt(outRR, rrTxt(A));
+      setTxt(outProfit, Number.isFinite(A.profit1) ? usd(A.profit1) : '—');
+      setTxt(outProfit2, Number.isFinite(A.profit2) ? usd(A.profit2) : '—');
+      setTxt(outTotal, Number.isFinite(A.totalProfit) ? usd(A.totalProfit) : '—');
+      setTxt(outBlend, Number.isFinite(A.blendRR) ? '1 : ' + A.blendRR.toFixed(2) : '—');
       setTxt(warnEl, warns.join(' '));
       if (boardLink) {
         const qs = new URLSearchParams();
@@ -1950,7 +2031,16 @@
         }
       }
       setTxt(noteEl, note);
+      renderCmp(!!(cmpBtn && cmpBtn.getAttribute('aria-pressed') === 'true'), A);
     };
+    const setCmp = (on) => {
+      if (cmpBtn) cmpBtn.setAttribute('aria-pressed', String(on));
+      if (colBEl) colBEl.hidden = !on;
+      if (colATitle) colATitle.hidden = !on;
+      if (colsEl) colsEl.classList.toggle('is-cmp', on);
+      calc();
+    };
+    if (cmpBtn) cmpBtn.addEventListener('click', () => { setCmp(cmpBtn.getAttribute('aria-pressed') !== 'true'); });
     const fmtStamp = (ms) => {
       try { return new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
       catch (e) { return new Date(ms).toISOString().slice(11, 19); }

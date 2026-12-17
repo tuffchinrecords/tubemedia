@@ -212,6 +212,25 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .fxr-rates{font-size:.74rem;color:#787b86;margin:.5rem 0 0}
 .fxr-note{font-size:.78rem;color:var(--ink-2);margin:.35rem 0 0}
 .fxr-note:empty{display:none}
+.fxr-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.5rem}
+.fxr-top .form-title{margin-bottom:0}
+.fxr-cmp-toggle{font-family:var(--font-display);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;line-height:1;padding:.5rem .85rem;border:2px solid var(--line-2);border-radius:999px;background:var(--bg-2);color:var(--ink);cursor:pointer}
+.fxr-cmp-toggle:hover,.fxr-cmp-toggle:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.fxr-cmp-toggle[aria-pressed="true"]{background:var(--lime);border-color:var(--black);color:#000}
+.fxr-cols{display:grid;gap:1rem}
+.fxr-col{min-width:0}
+@media (min-width:860px){.fxr-cols.is-cmp{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}}
+.fxr-col-title{font-family:var(--font-display);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin:0 0 .5rem}
+.fxr-cmp{background:#131722;border-color:#2a2e39;box-shadow:none;padding:1.1rem 1.15rem;gap:.4rem}
+.fxr-cmp:hover{transform:none;border-color:#2a2e39;box-shadow:none}
+.fxr-cmp .result-label{color:#787b86}
+.fxr-cmp-table{display:grid;gap:0}
+.fxr-cmp-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:.4rem .6rem;align-items:baseline;border-top:1px solid #2a2e39;padding:.45rem 0}
+.fxr-cmp-row.is-head{border-top:0;padding-top:0}
+.fxr-cmp-k{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#787b86}
+.fxr-cmp-v{font-family:var(--font-display);font-size:.86rem;letter-spacing:.02em;color:#d1d4dc;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+.fxr-cmp-row.is-head .fxr-cmp-v{color:#f0f3fa;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.fxr-cmp-v.is-better{color:var(--lime)}
 .tool-card:nth-child(4){border-top:6px solid var(--yellow)}
 .chip--fx{background:var(--lime);color:#000;border-color:var(--black)}
 
