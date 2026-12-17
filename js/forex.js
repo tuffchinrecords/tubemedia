@@ -786,7 +786,7 @@
       saveMark();
     };
     const undoKey = () => keyOf() + '|' + range;
-    const markSnap = () => JSON.stringify(MARK[keyOf()] || []);
+    const markSnap = () => JSON.stringify(listFor());
     const pushUndo = () => {
       const k = undoKey();
       const stack = UNDO.get(k) || [];
@@ -809,8 +809,13 @@
       UNDO.set(k, stack);
       try {
         const back = JSON.parse(prev);
-        if (Array.isArray(back) && back.length) MARK[keyOf()] = back;
-        else delete MARK[keyOf()];
+        if (Array.isArray(back)) {
+          /* restore this range's drawings only; other ranges are left as they are */
+          const keep = listAll().filter((d) => (d.r || '1d') !== range);
+          const next = keep.concat(back);
+          if (next.length) MARK[keyOf()] = next;
+          else delete MARK[keyOf()];
+        }
       } catch (e) { /* ignore */ }
       saveMark();
       selectedId = null;
@@ -941,7 +946,7 @@
       const tw = Math.min(geo.plotW - 4, ctx.measureText(text).width + 10);
       const th = 15;
       const bx = clamp(x, padL, Math.max(padL, padL + geo.plotW - tw));
-      const by = clamp(y, geo.priceTop, Math.max(geo.priceTop, H - padB - th));
+      const by = clamp(y, geo.priceTop, Math.max(geo.priceTop, geo.priceBottom - th));
       ctx.fillStyle = 'rgba(19,23,34,.94)';
       ctx.strokeStyle = hexA(col, 0.55);
       ctx.lineWidth = 1;
@@ -1898,8 +1903,10 @@
     if (CLOSE) CLOSE.addEventListener('click', () => { exitFull(); track('forex'); });
     const syncInd = () => {
       IND_BTNS.forEach((b) => { b.setAttribute('aria-pressed', String(!!ind[b.dataset.fxInd])); });
-      if (IND_BTN) IND_BTN.setAttribute('aria-expanded', String(!!(IND_PANEL && !IND_PANEL.hidden)));
-      if (IND_BTN) IND_BTN.setAttribute('aria-pressed', String(!!(ind.sma || ind.ema || ind.bb || ind.rsi || ind.macd)));
+      if (IND_BTN) {
+        IND_BTN.setAttribute('aria-expanded', String(!!(IND_PANEL && !IND_PANEL.hidden)));
+        IND_BTN.classList.toggle('is-on', !!(ind.sma || ind.ema || ind.bb || ind.rsi || ind.macd));
+      }
     };
     if (IND_BTN && IND_PANEL) {
       IND_BTN.addEventListener('click', () => {
