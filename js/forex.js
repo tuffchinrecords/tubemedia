@@ -38,6 +38,7 @@
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   };
   const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
+  const FEXT_LEVELS = [1.272, 1.618, 2];
 
   /* indicators (the best five): worked out in the browser from the candles */
   const smaSeries = (vals, period) => {
@@ -298,6 +299,7 @@
     const IND_LEGEND = $('#fx-ind-legend');
     const SHADE_BTN = $('#fx-shade-btn');
     const SHADE_LEGEND = $('#fx-shade-legend');
+    const FEXT_LEGEND = $('#fx-fib-legend');
     const ZRESET = $('#fx-zreset');
     const SESS_UTC = $('#fx-sess-utc');
     const SESS_NEXT = $('#fx-sess-next');
@@ -761,6 +763,7 @@
         if (OHLC) OHLC.hidden = true;
         if (IND_LEGEND) IND_LEGEND.hidden = true;
         if (SHADE_LEGEND) SHADE_LEGEND.hidden = true;
+        if (FEXT_LEGEND && !FEXT_LEGEND.hidden) FEXT_LEGEND.hidden = true;
         ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillStyle = '#b2b5be';
         ctx.textAlign = 'center';
@@ -809,7 +812,7 @@
       const step = plotW / Math.max(1, n);
       const xOf = (i) => padL + (i + 0.5) * step;
       const cw = Math.max(1.4, Math.min(9, step * 0.62));
-      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw, from, all: allPts };
+      geo = { ok: true, it: cur, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw, from, all: allPts };
 
       /* session shading: tints each bar by the forex session it falls in */
       if (shadeSessions) {
@@ -1184,6 +1187,26 @@
       /* measure box and label, clipped to the price pane */
       clipPlot(priceTop, priceBottom, drawMeasure);
 
+      /* small legend for the Fibonacci extension on this chart */
+      if (FEXT_LEGEND) {
+        let fd = null;
+        const feList = listFor().filter((v) => v.kind === 'fibext');
+        if (selectedId) fd = feList.find((v) => v.id === selectedId) || null;
+        if (!fd && feList.length) fd = feList[feList.length - 1];
+        const fg = fd ? fextGeo(fd) : null;
+        if (fg) {
+          const isIndex = cur && String(cur.symbol || '') === 'DX-Y.NYB';
+          const bits = fg.levels.map((lv) => lv.label + ' ' + (isIndex || !(geo.pip > 0)
+            ? fmtPx(lv.price, dg)
+            : signedNum((lv.price - fg.c.p) / geo.pip, 1) + ' pips'));
+          const fl = 'Fib extension  ' + bits.join(' · ');
+          if (FEXT_LEGEND.textContent !== fl) FEXT_LEGEND.textContent = fl;
+          if (FEXT_LEGEND.hidden) FEXT_LEGEND.hidden = false;
+        } else if (!FEXT_LEGEND.hidden) {
+          FEXT_LEGEND.hidden = true;
+        }
+      }
+
       /* crosshair: dashed lines with price and time labels on the axes */
       const hv = hover == null ? -1 : hover - from;
       if (hv >= 0 && hv < n) {
@@ -1394,6 +1417,18 @@
       if (pip > 0) return (v / pip).toFixed(1) + ' pips';
       return fmtPx(v, dg);
     };
+    /* a Fibonacci extension: A start, B end of the swing and C the retracement
+       point; each level is C plus the level times the A->B swing */
+    const fextGeo = (d) => {
+      const pts = Array.isArray(d.pts) ? d.pts : [];
+      if (pts.length < 3) return null;
+      const a = pts[0], b = pts[1], c = pts[2];
+      const swing = b.p - a.p;
+      return {
+        a: a, b: b, c: c, swing: swing,
+        levels: FEXT_LEVELS.map((r) => ({ r: r, label: Number.isInteger(r) ? r.toFixed(1) : String(r), price: c.p + r * swing }))
+      };
+    };
     const distSeg = (px, py, x1, y1, x2, y2) => {
       const dx = x2 - x1, dy = y2 - y1;
       const len = dx * dx + dy * dy;
@@ -1429,6 +1464,16 @@
             if (Math.abs(y - yOfP(price)) <= 6) { hit = true; break; }
           }
           if (hit) return { id: d.id, handle: null };
+        } else if (d.kind === 'fibext') {
+          const g = fextGeo(d);
+          if (!g) continue;
+          const xc = xOfT(g.c.t);
+          if (x < Math.max(xc, padL) - 6 || x > padL + geo.plotW + 4) continue;
+          let hit = false;
+          for (let j = 0; j < g.levels.length; j += 1) {
+            if (Math.abs(y - yOfP(g.levels[j].price)) <= 6) { hit = true; break; }
+          }
+          if (hit) return { id: d.id, handle: null };
         } else if (d.kind === 'channel') {
           const g = chanGeo(d);
           if (!g) continue;
@@ -1455,7 +1500,7 @@
       const d = listAll().find((v) => v.id === selectedId);
       if (!d || (d.r || '1d') !== range) return null;
       const pts = Array.isArray(d.pts) ? d.pts : [];
-      const count = d.kind === 'pen' ? 0 : d.kind === 'level' ? 1 : d.kind === 'channel' ? Math.min(3, pts.length) : Math.min(2, pts.length);
+      const count = d.kind === 'pen' ? 0 : d.kind === 'level' ? 1 : (d.kind === 'channel' || d.kind === 'fibext') ? Math.min(3, pts.length) : Math.min(2, pts.length);
       for (let i = 0; i < count; i += 1) {
         if (Math.hypot(x - xOfT(pts[i].t), y - yOfP(pts[i].p)) <= 11) return 'p' + i;
       }
@@ -1574,6 +1619,38 @@
               if (lx >= padL && lx <= padL + geo.plotW) tag(String(r) + ' · ' + fmtPx(price, dg), lx, y - 15, col);
             }
           });
+        } else if (d.kind === 'fibext') {
+          const g = fextGeo(d);
+          if (!g) {
+            if (pts.length === 2) {
+              ctx.strokeStyle = hexA(col, 0.7);
+              ctx.lineWidth = 1.2;
+              ctx.setLineDash([4, 3]);
+              ctx.beginPath();
+              ctx.moveTo(xOfT(pts[0].t), yOfP(pts[0].p));
+              ctx.lineTo(xOfT(pts[1].t), yOfP(pts[1].p));
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+            return;
+          }
+          const xc = xOfT(g.c.t);
+          const xr = padL + geo.plotW;
+          if (xc > xr + 4) return;
+          const isIndex = cur && String(cur.symbol || '') === 'DX-Y.NYB';
+          ctx.strokeStyle = hexA(col, sel ? 0.95 : 0.75);
+          ctx.lineWidth = sel ? 1.6 : 1.2;
+          g.levels.forEach((lv) => {
+            const y = yOfP(lv.price);
+            const x0 = clamp(xc, padL, xr);
+            ctx.beginPath();
+            ctx.moveTo(x0, y);
+            ctx.lineTo(xr, y);
+            ctx.stroke();
+            if (y < geo.priceTop - 4 || y > geo.priceBottom + 4) return;
+            const txt = lv.label + ' · ' + fmtPx(lv.price, dg) + (isIndex || !(pip > 0) ? '' : ' · ' + Math.abs((lv.price - g.c.p) / pip).toFixed(1) + ' pips');
+            tag(txt, x0 + 4, y - 15, col);
+          });
         } else if (d.kind === 'channel') {
           const g = chanGeo(d);
           if (!g) return;
@@ -1618,7 +1695,7 @@
           }
         }
         if (sel && d.kind !== 'pen') {
-          const count = d.kind === 'level' ? 1 : d.kind === 'channel' ? Math.min(3, pts.length) : Math.min(2, pts.length);
+          const count = d.kind === 'level' ? 1 : (d.kind === 'channel' || d.kind === 'fibext') ? Math.min(3, pts.length) : Math.min(2, pts.length);
           for (let i = 0; i < count; i += 1) dotAt(xOfT(pts[i].t), yOfP(pts[i].p), col);
         }
       });
@@ -4284,9 +4361,18 @@
         return;
       }
       /* trend, zone and fib: tap-tap on the second point, or press-drag-release;
-         channel: drag the trendline through two points, then tap to set the rail */
+         channel: drag the trendline through two points, then tap to set the rail;
+         fibext: three taps (or a drag then a tap) for A, B and C */
       if (pending && pending.kind === tool) {
-        pending.pts[pending.kind === 'channel' ? 2 : 1] = snapAt(x, y);
+        if (tool === 'fibext' && pending.pts.length < 3) {
+          const sp = snapAt(x, y);
+          pending.pts[1] = { t: sp.t, p: sp.p };
+          pending.pts[2] = { t: sp.t, p: sp.p };
+          draw();
+          return;
+        }
+        const idx = (pending.kind === 'channel' || pending.kind === 'fibext') ? 2 : 1;
+        pending.pts[idx] = snapAt(x, y);
         const d = pending;
         pending = null;
         commitMark(d);
@@ -4326,7 +4412,7 @@
         if (!grab.moved && Math.hypot(x - grab.x0, y - grab.y0) < 3) return;
         if (!grab.moved) { pushUndo(); grab.moved = true; }
         const orig = grab.orig;
-        if (grab.handle && (d.kind === 'level' || d.kind === 'trend' || d.kind === 'zone' || d.kind === 'fib' || d.kind === 'channel')) {
+        if (grab.handle && (d.kind === 'level' || d.kind === 'trend' || d.kind === 'zone' || d.kind === 'fib' || d.kind === 'channel' || d.kind === 'fibext')) {
           const idx = grab.handle === 'p0' ? 0 : grab.handle === 'p1' ? 1 : 2;
           const sp = snapAt(x, y);
           d.pts[idx] = { t: sp.t, p: sp.p };
@@ -4359,6 +4445,7 @@
       }
       if (pending) {
         if (pending.kind === 'channel') pending.pts[2] = snapAt(x, y);
+        else if (pending.kind === 'fibext' && pending.pts.length >= 3) pending.pts[2] = snapAt(x, y);
         else pending.pts[1] = snapAt(x, y);
         drawSoon();
         return;
@@ -4419,6 +4506,17 @@
           } else {
             draw();
           }
+        } else if (d.kind === 'fibext') {
+          const a = d.pts[0], b = d.pts[1];
+          const moved = Math.hypot(xOfT(b.t) - xOfT(a.t), yOfP(b.p) - yOfP(a.p)) >= 6;
+          if (moved) {
+            d.pts[2] = { t: b.t, p: b.p };
+          } else {
+            d.pts[1] = { t: a.t, p: a.p };
+          }
+          pending = d;
+          syncButtons();
+          draw();
         } else {
           const a = d.pts[0], b = d.pts[1];
           const moved = Math.hypot(xOfT(b.t) - xOfT(a.t), yOfP(b.p) - yOfP(a.p)) >= 6;
