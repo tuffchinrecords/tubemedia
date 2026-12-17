@@ -3436,6 +3436,9 @@
       sortRows();
       setTxt(countOut, rows.length + ' post' + (rows.length === 1 ? '' : 's'));
       setTxt(nextOut, nextLine());
+      /* the list changed, so any copied text in the box is out of date */
+      if (boxEl) boxEl.hidden = true;
+      if (cmsgEl) { cmsgEl.textContent = ''; cmsgEl.className = 'inv-msg'; }
       if (!listEl) return;
       listEl.textContent = '';
       if (!rows.length) {
