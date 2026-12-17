@@ -2,8 +2,9 @@ name: Save market snapshot
 
 on:
   schedule:
-    # Every 4 hours, a little after the news wire run
-    - cron: '43 */4 * * *'
+    # Every hour, a little after the news wire run: the snapshot is the fallback
+    # chart and heat map when a phone cannot reach the live feed, so keep it fresh
+    - cron: '23 * * * *'
   push:
     paths:
       - 'scripts/fetch-market.mjs'
