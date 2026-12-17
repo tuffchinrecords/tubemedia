@@ -101,6 +101,10 @@
     const CHG = $('#fx-chg');
     const RANGE_BTNS = $$('[data-fx-range]');
     const REFRESH = $('#fx-refresh');
+    const CARD = $('#fx-card');
+    const FULL = $('#fx-full');
+    const CLOSE = $('#fx-close');
+    const PICK = $('#fx-pick');
 
     let items = [];
     let sel = 'EURUSD=X';
@@ -193,6 +197,7 @@
         row.appendChild(px);
         LIST.appendChild(row);
       });
+      fillPick();
     };
 
     const renderTape = () => {
@@ -378,6 +383,54 @@
     };
 
     const drawSoon = raf(draw);
+
+    /* the trader view: the chart card fills the screen (native fullscreen where
+       the browser allows it, a fixed overlay everywhere else) */
+    const fillPick = () => {
+      if (!PICK) return;
+      PICK.textContent = '';
+      items.forEach((it) => {
+        const o = document.createElement('option');
+        o.value = it.symbol;
+        o.textContent = it.name;
+        if (it.symbol === sel) o.selected = true;
+        PICK.appendChild(o);
+      });
+    };
+
+    const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+
+    const relayout = () => {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => { resize(); draw(); });
+      });
+    };
+
+    const exitFull = () => {
+      if (CARD && CARD.classList.contains('is-full')) {
+        CARD.classList.remove('is-full');
+        document.body.classList.remove('fx-locked');
+      }
+      if (fsElement()) {
+        const fn = document.exitFullscreen || document.webkitExitFullscreen;
+        if (fn) {
+          try { const p = fn.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+        }
+      }
+      relayout();
+    };
+
+    const openFull = () => {
+      if (!CARD) return;
+      fillPick();
+      CARD.classList.add('is-full');
+      document.body.classList.add('fx-locked');
+      relayout();
+      const fn = CARD.requestFullscreen || CARD.webkitRequestFullscreen;
+      if (fn) {
+        try { const p = fn.call(CARD); if (p && p.catch) p.catch(() => {}); } catch (e) { /* overlay is the full screen */ }
+      }
+    };
 
     const retrySoon = () => {
       if (retryTimer || document.hidden) return;
@@ -603,6 +656,26 @@
     });
 
     if (REFRESH) REFRESH.addEventListener('click', () => { refreshAll(); track('forex'); });
+    if (FULL) FULL.addEventListener('click', () => {
+      if (CARD && CARD.classList.contains('is-full')) exitFull(); else openFull();
+      track('forex');
+    });
+    if (CLOSE) CLOSE.addEventListener('click', () => { exitFull(); track('forex'); });
+    if (PICK) {
+      PICK.addEventListener('change', () => {
+        const v = PICK.value;
+        if (v && v !== sel) pick(v);
+        track('forex');
+      });
+    }
+    const onFsChange = () => {
+      if (CARD && CARD.classList.contains('is-full') && fsElement() !== CARD) exitFull();
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && CARD && CARD.classList.contains('is-full')) exitFull();
+    });
     window.addEventListener('resize', () => { resize(); draw(); });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) window.clearInterval(timer);

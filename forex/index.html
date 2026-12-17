@@ -84,7 +84,7 @@
       </div>
 
       <div class="sky-panel">
-        <div class="card">
+        <div class="card fx-card" id="fx-card">
           <div class="mk-head">
             <div>
               <span class="guide-tag" id="fx-meta">euro / US dollar</span>
@@ -96,16 +96,19 @@
             </div>
           </div>
           <div class="sky-row">
+            <select class="fx-pick fx-only" id="fx-pick" aria-label="Choose a pair"></select>
             <button class="sky-btn" type="button" data-fx-range="1d" aria-pressed="true">1 day</button>
             <button class="sky-btn" type="button" data-fx-range="5d" aria-pressed="false">5 days</button>
             <button class="sky-btn" type="button" data-fx-range="1mo" aria-pressed="false">1 month</button>
             <button class="sky-btn sky-btn--ghost" type="button" id="fx-refresh">Refresh</button>
+            <button class="sky-btn" type="button" id="fx-full" aria-label="Trader view: the chart fills the screen">Trader view</button>
+            <button class="sky-btn sky-btn--ghost fx-only" type="button" id="fx-close">Close</button>
           </div>
           <div class="mk-stage" id="fx-stage">
             <canvas id="fx-canvas" tabindex="0" aria-label="Live candlestick chart of the selected currency pair. Move your finger or pointer over the chart to read each candle's open, high, low, close and volume."></canvas>
           </div>
           <p class="mk-status" id="fx-status" aria-live="polite">Loading the rates…</p>
-          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles and “1 month” is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared.</p>
+          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles and “1 month” is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen — pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page.</p>
         </div>
 
         <div class="card">
@@ -134,6 +137,7 @@
           <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: green when it closes above its open, pink when it closes below. The dashed yellow line is the previous session's close, the bars at the bottom are volume where the feed has volume, and the tag on the right is the last price.</li>
           <li><strong>Ranges</strong> — “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles, “1 month” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
           <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a crosshair and the open, high, low, close and volume of that candle; the time axis is UTC.</li>
+          <li><strong>Trader view</strong> — tap it and the chart card fills the screen (native full screen where the browser allows it, a full-screen overlay everywhere else), with a pair picker, the range buttons and Refresh still in reach. Close, Escape or leaving full screen brings the page back.</li>
           <li><strong>Gold and the dollar index</strong> — Yahoo Finance lists gold as the COMEX gold future (GC=F), not spot XAU/USD, so the gold row shows the front-month future and says so. DXY is the ICE US dollar index, which this page quotes through Yahoo Finance.</li>
         </ul>
 
@@ -161,6 +165,10 @@
           <details>
             <summary>What is a pip?</summary>
             <p>A pip is the usual smallest quoted step of a pair: 0.0001 for most pairs, such as EUR/USD, and 0.01 for yen pairs such as USD/JPY. That is why EUR/USD is quoted to four decimals and USD/JPY to two or three — a move of 0.0010 on EUR/USD is 10 pips.</p>
+          </details>
+          <details>
+            <summary>Can I see the chart full screen?</summary>
+            <p>Yes — tap <strong>Trader view</strong> above the chart and it fills the screen: pick another pair, change the range or refresh without leaving it, with the same crosshair readout. Close, Escape or leaving full screen returns to the page.</p>
           </details>
           <details>
             <summary>Are the candlestick colours the usual ones?</summary>

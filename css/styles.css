@@ -25,7 +25,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .pop-dot{color:var(--pink)}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:60;background:rgba(10,10,12,.97);border-bottom:2px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:2px solid var(--line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;position:relative}
 .brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
 .brand-mark{display:grid;place-items:center;width:42px;height:42px;background:var(--lime);color:var(--black);font-family:var(--font-display);font-size:1.3rem;line-height:1;border:2px solid var(--black);border-radius:12px;transform:rotate(-6deg);box-shadow:3px 3px 0 var(--pink);flex:none}
@@ -46,6 +46,18 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
   .site-nav a{padding:.3rem 0;border-bottom:2px solid transparent;font-family:var(--font-body);font-size:.92rem;font-weight:600;letter-spacing:.02em;text-transform:none}
   .site-nav a:hover,.site-nav a:focus{border-bottom-color:var(--lime);color:var(--lime)}
   .site-nav a[aria-current="page"]{color:var(--lime);border-bottom-color:var(--lime)}
+}
+/* small phones: brand, translate and the menu button must all fit in one row */
+@media (max-width:560px){
+  .header-inner{gap:.5rem}
+  .brand{gap:.45rem;min-width:0}
+  .brand-mark{width:36px;height:36px;font-size:1.1rem;box-shadow:2px 2px 0 var(--pink)}
+  .brand-text{font-size:1.02rem;letter-spacing:.02em;white-space:nowrap}
+  .lang{margin-right:0}
+  .lang-btn{padding:.4rem .48rem;font-size:0;gap:0}
+  .lang-btn svg{width:16px;height:16px}
+  .lang-btn span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .nav-toggle{width:42px;height:42px;flex:none}
 }
 
 /* ticker */
@@ -402,3 +414,23 @@ html.translated-rtl body{direction:rtl}
 .mk-stage--heat{height:clamp(320px,92vw,620px);box-shadow:6px 6px 0 var(--pink);touch-action:pan-y}
 .mk-stage--bars{height:clamp(220px,60vw,420px);box-shadow:6px 6px 0 var(--cyan)}
 .mk-stage--heat canvas,.mk-stage--bars canvas{cursor:crosshair}
+
+/* forex trader view: the chart fills the screen so it can be read like a charting platform */
+.fx-card.is-full{position:fixed;inset:0;z-index:200;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:var(--bg);padding:.55rem .7rem .8rem;display:flex;flex-direction:column;gap:.45rem;overflow:hidden}
+@media (min-height:420px){.fx-card.is-full{height:100dvh}}
+.fx-card.is-full:hover{transform:none;box-shadow:none;border-color:transparent}
+.fx-card.is-full .mk-head{margin-bottom:0;align-items:center;flex:none}
+.fx-card.is-full .mk-name{font-size:clamp(1.05rem,4.3vw,1.6rem);margin-top:.1rem}
+.fx-card.is-full .mk-big{font-size:clamp(1.3rem,5vw,2rem)}
+.fx-card.is-full .mk-chg{font-size:.92rem;margin-top:.15rem}
+.fx-card.is-full .sky-row{margin:0;flex:none}
+.fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;box-shadow:none}
+.fx-card.is-full .form-note,.fx-card.is-full .mk-facts{display:none}
+.fx-card.is-full .mk-status{margin:0;flex:none}
+.fx-card.is-full #fx-full{display:none}
+.fx-only{display:none}
+.fx-card.is-full .fx-only{display:inline-flex}
+.fx-card.is-full select.fx-only{display:inline-block}
+.fx-pick{font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--bg-2);border:2px solid var(--line-2);border-radius:999px;padding:.42rem .7rem;max-width:9.5rem}
+.fx-pick:focus{border-color:var(--lime);outline:none}
+body.fx-locked{overflow:hidden}
