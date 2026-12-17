@@ -789,6 +789,14 @@
       add('forex/index.html', 'Forex');
       add('world-university/index.html', 'World University');
     });
+    $$('.footer-col[aria-label="Tools"]').forEach((col) => {
+      if (col.querySelector('a[href$="forex-risk-calculator.html"]')) return;
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
+      const a = document.createElement('a');
+      a.href = prefix + 'tools/forex-risk-calculator.html';
+      a.textContent = 'Forex risk calculator';
+      col.appendChild(a);
+    });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
       const addTop = (href, label) => {
@@ -1780,6 +1788,179 @@
     }
   };
 
+  /* ---------------- tool: forex risk calculator ---------------- */
+  const initForexRisk = () => {
+    const form = $('#fxr-form');
+    if (!form) return;
+    const pairEl = $('#fxr-pair'), balEl = $('#fxr-bal'), riskEl = $('#fxr-risk-pct');
+    const entryEl = $('#fxr-entry'), stopEl = $('#fxr-stop'), targetEl = $('#fxr-target');
+    const outRisk = $('#fxr-out-risk'), outSub = $('#fxr-out-sub'), outStop = $('#fxr-out-stop');
+    const outPip = $('#fxr-out-pip'), outSize = $('#fxr-out-size'), outRR = $('#fxr-out-rr');
+    const outProfit = $('#fxr-out-profit'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
+    let items = [];
+    let ratesReady = false;
+    const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const numOf = (el) => {
+      if (!el) return NaN;
+      const raw = String(el.value ?? '').trim();
+      if (!raw) return NaN;
+      const v = parseFloat(raw);
+      return Number.isFinite(v) && v > 0 ? v : NaN;
+    };
+    const metaOf = (sym) => {
+      const s = String(sym || '');
+      if (s === 'DX-Y.NYB') return { index: true, step: 0.01, lot: 0, base: '', quote: '' };
+      if (s === 'XAUUSD=X') return { index: false, step: 0.01, lot: 100, base: 'oz', quote: 'USD' };
+      const q = /^[A-Z]{3}([A-Z]{3})=X$/.exec(s);
+      const b = /^([A-Z]{3})[A-Z]{3}=X$/.exec(s);
+      return { index: false, step: /JPY/.test(s) ? 0.01 : 0.0001, lot: 100000, base: b ? b[1] : '', quote: q ? q[1] : 'USD' };
+    };
+    const priceOf = (sym) => {
+      const it = items.find((x) => x.symbol === sym);
+      const v = it ? Number(it.price) : NaN;
+      return Number.isFinite(v) && v > 0 ? v : NaN;
+    };
+    const needPair = (ccy) => {
+      if (ccy === 'JPY' || ccy === 'CHF' || ccy === 'CAD') return 'USD/' + ccy;
+      if (ccy === 'GBP' || ccy === 'AUD' || ccy === 'NZD' || ccy === 'EUR') return ccy + '/USD';
+      return '';
+    };
+    const toUsd = (ccy) => {
+      if (ccy === 'USD') return 1;
+      if (ccy === 'JPY') { const p = priceOf('USDJPY=X'); return p > 0 ? 1 / p : NaN; }
+      if (ccy === 'GBP') return priceOf('GBPUSD=X');
+      if (ccy === 'CHF') { const p = priceOf('USDCHF=X'); return p > 0 ? 1 / p : NaN; }
+      if (ccy === 'CAD') { const p = priceOf('USDCAD=X'); return p > 0 ? 1 / p : NaN; }
+      if (ccy === 'AUD') return priceOf('AUDUSD=X');
+      if (ccy === 'NZD') return priceOf('NZDUSD=X');
+      if (ccy === 'EUR') return priceOf('EURUSD=X');
+      return NaN;
+    };
+    const usd = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      try { return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      catch (e) { return (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(2); }
+    };
+    const lotsTxt = (v) => {
+      try { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      catch (e) { return v.toFixed(2); }
+    };
+    const calc = () => {
+      const sym = pairEl ? pairEl.value : 'XAUUSD=X';
+      const m = metaOf(sym);
+      const bal = numOf(balEl), rp = numOf(riskEl);
+      const e = numOf(entryEl), s = numOf(stopEl), t = numOf(targetEl);
+      const hasE = Number.isFinite(e), hasS = Number.isFinite(s), hasT = Number.isFinite(t);
+      const hasBal = Number.isFinite(bal);
+      const riskMoney = hasBal && Number.isFinite(rp) ? bal * rp / 100 : NaN;
+      const warns = [];
+      if (Number.isFinite(rp) && rp > 100) {
+        warns.push('That risk (' + rp + '%) is more than your account balance — lower the risk % so it stays under 100% of the balance.');
+      }
+      const stopPips = hasE && hasS ? Math.abs(e - s) / m.step : NaN;
+      const stopWrong = hasE && hasS && hasT && t !== e && ((t > e && s >= e) || (t < e && s <= e));
+      if (stopWrong) {
+        warns.push(t > e
+          ? 'Your stop-loss is above your entry, but your target is above it too — this is a long, so the stop-loss belongs below entry.'
+          : 'Your stop-loss is below your entry, but your target is below it too — this is a short, so the stop-loss belongs above entry.');
+      } else if (hasE && hasS && s === e) {
+        warns.push('Your stop-loss is the same as your entry, so there is no stop distance to size the trade.');
+      }
+      const pvQuote = m.index ? NaN : m.step * m.lot;
+      const conv = m.index ? NaN : toUsd(m.quote);
+      const pipVal = Number.isFinite(conv) ? pvQuote * conv : NaN;
+      const targetPips = hasE && hasT ? Math.abs(t - e) / m.step : NaN;
+      let lots = NaN;
+      if (!stopWrong && Number.isFinite(riskMoney) && riskMoney > 0 && Number.isFinite(stopPips) && stopPips > 0 && Number.isFinite(pipVal) && pipVal > 0) {
+        lots = riskMoney / (stopPips * pipVal);
+      }
+      const units = Number.isFinite(lots) && m.lot > 0 ? lots * m.lot : NaN;
+      const rr = !stopWrong && hasE && hasS && hasT && t !== e && Number.isFinite(stopPips) && stopPips > 0 ? targetPips / stopPips : NaN;
+      const profit = !stopWrong && Number.isFinite(lots) && hasE && hasT && t !== e && Number.isFinite(pipVal) ? lots * targetPips * pipVal : NaN;
+      setTxt(outRisk, Number.isFinite(riskMoney) ? usd(riskMoney) : '—');
+      setTxt(outSub, Number.isFinite(riskMoney)
+        ? Number.isFinite(rp) && hasBal
+          ? (String(Math.round(rp * 100) / 100)) + '% of ' + usd(bal)
+          : 'of your account balance'
+        : 'Enter your balance and risk % to see the money at risk');
+      setTxt(outStop, Number.isFinite(stopPips) ? stopPips.toFixed(1) + (m.index ? ' points' : ' pips') : '—');
+      setTxt(outPip, m.index ? '—' : (Number.isFinite(pipVal) ? usd(pipVal) : '—'));
+      setTxt(outSize, Number.isFinite(lots)
+        ? lotsTxt(lots) + ' lots' + (Number.isFinite(units)
+          ? ' · ' + (m.lot === 100
+            ? units.toLocaleString('en-US', { maximumFractionDigits: 2 })
+            : Math.round(units).toLocaleString('en-US')) + (m.base ? ' ' + m.base : '')
+          : '')
+        : '—');
+      setTxt(outRR, Number.isFinite(rr) ? '1 : ' + rr.toFixed(2) : '—');
+      setTxt(outProfit, Number.isFinite(profit) ? usd(profit) : '—');
+      setTxt(warnEl, warns.join(' '));
+      let note = '';
+      if (ratesReady) {
+        if (m.index) {
+          note = 'DXY is an index: the stop distance is in index points, and it has no pip value, lot size or profit at target.';
+        } else if (!Number.isFinite(pipVal)) {
+          const np = needPair(m.quote);
+          note = np
+            ? 'The ' + np + ' rate is not on the board right now, so the pip value and position size cannot be shown.'
+            : 'The rate needed for this pair is not on the board right now, so the pip value and position size cannot be shown.';
+        }
+      }
+      setTxt(noteEl, note);
+    };
+    const fmtStamp = (ms) => {
+      try { return new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+      catch (e) { return new Date(ms).toISOString().slice(11, 19); }
+    };
+    const loadRates = async () => {
+      let data = null;
+      for (let attempt = 0; attempt < 2 && !data; attempt += 1) {
+        if (attempt) await pause(500);
+        try {
+          const res = await fetch('/api/forex', { cache: 'no-store', headers: { accept: 'application/json' } });
+          let body = null;
+          try { body = await res.json(); } catch (e) { body = null; }
+          if (res.ok && body && Array.isArray(body.items) && body.items.length) {
+            data = { items: body.items, at: Number(body.updated) || Date.now(), stale: !!body.stale };
+          }
+        } catch (e) { /* try the snapshot next */ }
+      }
+      if (!data) {
+        try {
+          const res = await fetch('../forex/snapshot.json', { cache: 'no-store', headers: { accept: 'application/json' } });
+          if (res.ok) {
+            const s = await res.json();
+            if (s && Array.isArray(s.items) && s.items.length) {
+              data = { items: s.items, at: Number(s.saved) || Date.now(), stale: true };
+            }
+          }
+        } catch (e) { /* nothing on the board */ }
+      }
+      ratesReady = true;
+      if (!data) {
+        items = [];
+        setTxt(ratesEl, 'The rates are not on the board right now — the pip value and position size cannot be shown.');
+      } else {
+        items = data.items;
+        setTxt(ratesEl, data.stale
+          ? 'Saved snapshot from ' + fmtStamp(data.at) + ' — the live feed is not answering right now.'
+          : 'Live rates from Yahoo Finance · updated ' + fmtStamp(data.at));
+      }
+      calc();
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calc();
+      const panel = $('.results-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    calc();
+    loadRates();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -1855,6 +2036,7 @@
   if (page === 'news') initNews();
   if (page === 'home') initHomeNews();
   if (page === 'downloader') initDownloader();
+  if (page === 'forexrisk') initForexRisk();
   initCopy();
   initSiteLinks();
   initAds();
