@@ -532,7 +532,11 @@
       if (!it) return;
       const dg = it.digits == null ? 4 : it.digits;
       if (NAME) NAME.textContent = it.name;
-      if (META) META.textContent = it.label + (it.exchange ? ' · ' + it.exchange : '') + ' · ' + (it.currency || 'USD');
+      if (META) {
+        const lab = it.label || '';
+        const ex = it.exchange && lab.indexOf(it.exchange) === -1 ? ' · ' + it.exchange : '';
+        META.textContent = lab + ex + ' · ' + (it.currency || 'USD');
+      }
       if (PRICE) PRICE.textContent = fmtPx(it.price, dg);
       if (CHG) {
         if (it.price == null) {
@@ -861,8 +865,32 @@
         SHADE_LEGEND.hidden = true;
       }
 
-      /* dotted price grid and right-hand price labels */
+      /* the last-price tag: its box is worked out first, so the axis labels and the
+         header keep clear of it. It shows the price and the wall-clock countdown to bar close */
       const dash = (on) => { ctx.setLineDash(on ? [2, 3] : []); };
+      let lastTag = null;
+      let tagBox = null;
+      if (from + n >= allPts.length) {
+        const last = pts[n - 1];
+        const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
+        const stepMs = RANGE_STEP[range] || 86400000;
+        const rem = Math.max(0, (Math.floor(Date.now() / stepMs) + 1) * stepMs - Date.now());
+        const p2 = (v) => (v < 10 ? '0' + v : String(v));
+        let cd = '';
+        if (rem > 0) {
+          const s = Math.floor(rem / 1000);
+          const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+          cd = h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : p2(m) + ':' + p2(ss);
+        }
+        const ly = clamp(yOf(last.c), priceTop + 2, priceBottom - 2);
+        const tagW = Math.max(44, padR - 6);
+        const tagH = cd ? 30 : 16;
+        const tagY = clamp(ly - tagH / 2, priceTop, Math.max(priceTop, priceBottom - tagH));
+        lastTag = { last: last, col: lastCol, ly: ly, cd: cd, tagW: tagW, tagH: tagH, tagY: tagY };
+        tagBox = { y0: tagY - 2, y1: tagY + tagH + 2 };
+      }
+
+      /* dotted price grid and right-hand price labels, skipping labels under the tag */
       ctx.font = font;
       ctx.textAlign = 'left';
       ctx.lineWidth = 1;
@@ -875,30 +903,40 @@
         ctx.moveTo(padL, y);
         ctx.lineTo(padL + plotW, y);
         ctx.stroke();
+        if (tagBox && y + 4.5 > tagBox.y0 && y - 8.5 < tagBox.y1) continue;
         ctx.fillStyle = '#787b86';
         ctx.fillText(px(v), padL + plotW + 7, y + 3.5);
       }
 
-      /* dotted vertical grid and time labels under the plot: as many labels as fit,
-         skipped where they would overlap, each snapped to the 15-minute bar grid */
+      /* dotted vertical grid and time labels under the plot: each gridline sits on a
+         real bar, snapped to a tidy step (every 30 minutes on intraday charts), with
+         as many labels as fit and none overlapping */
       const longBar = range === '1mo' || range === '4h';
       const labOf = (t) => (longBar ? day(t) : range === '1d' ? clock(t) : day(t) + ' ' + clock(t));
-      const ticks = Math.max(2, Math.min(5, Math.floor(plotW / 96) + 1, n));
+      const stepMs = RANGE_STEP[range] || 86400000;
+      const snapMs = Math.max(stepMs, Math.ceil(1800000 / stepMs) * stepMs);
+      const tStart = pts[0].t, tEnd = pts[n - 1].t;
+      const want = Math.max(2, Math.min(6, Math.floor(plotW / 86) + 1, n));
+      let lastIdx = -1;
       let placedRight = -1e9;
-      for (let k = 0; k < ticks; k += 1) {
-        const i = Math.round(k * (n - 1) / Math.max(1, ticks - 1));
-        const label = labOf(pts[i].t);
+      for (let k = 0; k < want; k += 1) {
+        const targetT = tStart + (tEnd - tStart) * k / Math.max(1, want - 1);
+        let i = Math.round((Math.round(targetT / snapMs) * snapMs - tStart) / stepMs);
+        i = clamp(i, 0, n - 1);
+        if (i === lastIdx) continue;
+        lastIdx = i;
         const tx = xOf(i);
         ctx.strokeStyle = 'rgba(240,243,250,.06)';
         ctx.beginPath();
         ctx.moveTo(tx, priceTop);
         ctx.lineTo(tx, chartBottom);
         ctx.stroke();
+        const label = labOf(pts[i].t);
         ctx.font = font;
         ctx.textAlign = 'left';
         const lw = ctx.measureText(label).width;
         const lx = clamp(tx - lw / 2, padL + 2, Math.max(padL + 2, padL + plotW - lw - 2));
-        if (lx < placedRight + 8) continue;
+        if (lx < placedRight + 10) continue;
         placedRight = lx + lw;
         ctx.fillStyle = '#787b86';
         ctx.fillText(label, lx, H - 6);
@@ -933,6 +971,12 @@
           si = sj;
         }
       }
+
+      /* watermark: the Tube Media mark, bottom-left of the plot, behind the lines and candles */
+      ctx.font = '900 15px "Arial Black", Impact, Arial, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(240,243,250,.22)';
+      ctx.fillText('TM', padL + 6, priceBottom - 6);
 
       /* previous close: dotted blue line */
       if (detail && detail.prev != null) {
@@ -1165,50 +1209,28 @@
         }
       }
 
-      /* last price: dotted line and a tag with the price and the countdown to bar close,
-         while the latest candle is inside the zoomed slice */
-      if (from + n >= allPts.length) {
-        const last = pts[n - 1];
-        const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
-        const ly = clamp(yOf(last.c), priceTop + 2, priceBottom - 2);
-        const tagW = Math.max(44, padR - 6);
+      /* last price: dotted line and the tag worked out at the top, with the countdown */
+      if (lastTag) {
+        const last = lastTag.last;
         dash(true);
-        ctx.strokeStyle = hexA(lastCol, 0.8);
+        ctx.strokeStyle = hexA(lastTag.col, 0.8);
         ctx.beginPath();
         ctx.moveTo(padL, yOf(last.c));
         ctx.lineTo(padL + plotW, yOf(last.c));
         ctx.stroke();
         dash(false);
-        const stepMs = RANGE_STEP[range] || 86400000;
-        /* the countdown runs on the wall clock to the close of the current bar */
-        const rem = Math.max(0, (Math.floor(Date.now() / stepMs) + 1) * stepMs - Date.now());
-        const p2 = (v) => (v < 10 ? '0' + v : String(v));
-        let cd = '';
-        if (rem > 0) {
-          const s = Math.floor(rem / 1000);
-          const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
-          cd = h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : p2(m) + ':' + p2(ss);
-        }
-        const tagH = cd ? 30 : 16;
-        const tagY = clamp(ly - tagH / 2, priceTop, Math.max(priceTop, H - padB - tagH));
-        ctx.fillStyle = lastCol;
-        ctx.fillRect(padL + plotW + 2, tagY, tagW, tagH);
+        ctx.fillStyle = lastTag.col;
+        ctx.fillRect(padL + plotW + 2, lastTag.tagY, lastTag.tagW, lastTag.tagH);
         ctx.fillStyle = '#fff';
         ctx.textAlign = 'left';
         ctx.font = fontB;
-        ctx.fillText(px(last.c), padL + plotW + 7, tagY + 11.5, tagW - 10);
-        if (cd) {
-          ctx.fillStyle = 'rgba(255,255,255,.82)';
-          ctx.font = '500 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-          ctx.fillText(cd, padL + plotW + 7, tagY + 24, tagW - 10);
+        ctx.fillText(px(last.c), padL + plotW + 7, lastTag.tagY + 11.5, lastTag.tagW - 10);
+        if (lastTag.cd) {
+          ctx.fillStyle = 'rgba(255,255,255,.85)';
+          ctx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+          ctx.fillText(lastTag.cd, padL + plotW + 7, lastTag.tagY + 24, lastTag.tagW - 10);
         }
       }
-
-      /* watermark: the Tube Media mark, bottom-left of the plot */
-      ctx.font = '900 15px "Arial Black", Impact, Arial, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(240,243,250,.38)';
-      ctx.fillText('TM', padL + 6, priceBottom - 6);
 
       /* drawings on the chart, clipped to the price pane */
       clipPlot(priceTop, priceBottom, drawMarkup);
@@ -4602,13 +4624,20 @@
         g.fillStyle = '#787b86';
         g.fillText(px(v), pL + plotW2 + 7, y + 3.5);
       }
-      /* time labels under the compare plot: as many as fit, without overlapping */
+      /* time labels under the compare plot: on real bars, snapped and without overlaps */
       const longBar2 = range === '1mo' || range === '4h';
       const labOf2 = (t) => (longBar2 ? day(t) : range === '1d' ? clock(t) : day(t) + ' ' + clock(t));
-      const ticks = Math.max(2, Math.min(5, Math.floor(plotW2 / 96) + 1, mn));
+      const stepMs2 = RANGE_STEP[range] || 86400000;
+      const snapMs2 = Math.max(stepMs2, Math.ceil(1800000 / stepMs2) * stepMs2);
+      const want2 = Math.max(2, Math.min(6, Math.floor(plotW2 / 86) + 1, mn));
+      let lastIdx2 = -1;
       let placedRight = -1e9;
-      for (let k = 0; k < ticks; k += 1) {
-        const i = Math.round(k * (mn - 1) / Math.max(1, ticks - 1));
+      for (let k = 0; k < want2; k += 1) {
+        const targetT = mt[0].t + (mt[mn - 1].t - mt[0].t) * k / Math.max(1, want2 - 1);
+        let i = Math.round((Math.round(targetT / snapMs2) * snapMs2 - mt[0].t) / stepMs2);
+        i = clamp(i, 0, mn - 1);
+        if (i === lastIdx2) continue;
+        lastIdx2 = i;
         const label = labOf2(mt[i].t);
         const tx = geo.xOf(i);
         g.strokeStyle = 'rgba(240,243,250,.06)';
@@ -4620,7 +4649,7 @@
         g.textAlign = 'left';
         const lw = g.measureText(label).width;
         const lx = clamp(tx - lw / 2, pL + 2, Math.max(pL + 2, pL + plotW2 - lw - 2));
-        if (lx < placedRight + 8) continue;
+        if (lx < placedRight + 10) continue;
         placedRight = lx + lw;
         g.fillStyle = '#787b86';
         g.fillText(label, lx, h - 5);
