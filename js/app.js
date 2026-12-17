@@ -2446,6 +2446,7 @@
     const whoOut = $('#rc-who'), contactOut = $('#rc-contact-out'), noteEl = $('#rc-note');
     const copyBtn = $('#rc-copy'), printBtn = $('#rc-print'), msgEl = $('#rc-msg'), boxEl = $('#rc-box');
     const offerItemEl = $('#rc-offer-item'), offerAmtEl = $('#rc-offer-amt'), offerOut = $('#rc-offer-out');
+    const mkLink = $('#rc-mk-link');
     const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
     const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$' };
     const numOr = (el, blank) => {
@@ -2545,6 +2546,15 @@
         }
       });
       setTxt(noteEl, 'All prices in ' + o.cur + ' — set by you, ready to send to a brand.');
+      if (mkLink) {
+        const parts = [];
+        ROWS.forEach((r) => {
+          const v = o.prices[r[0]];
+          if (Number.isFinite(v)) parts.push(encodeURIComponent(r[0]) + '=' + encodeURIComponent(String(Math.round(v * 100) / 100)));
+        });
+        if (o.contact) parts.push('contact=' + encodeURIComponent(o.contact));
+        mkLink.href = 'media-kit.html' + (parts.length ? '?' + parts.join('&') : '');
+      }
       renderOffer(o);
       if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
       if (boxEl && !boxEl.hidden) boxEl.hidden = true;
@@ -2712,6 +2722,18 @@
     form.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
     if (copyBtn) copyBtn.addEventListener('click', copyKit);
     if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    /* a link from the rate card fills the contact line and the six prices */
+    try {
+      const q = new URLSearchParams(location.search);
+      const qc = q.get('contact');
+      if (contactEl && qc) contactEl.value = qc.trim().slice(0, 120);
+      PRICES.forEach((r) => {
+        const qv = q.get(r[0]);
+        if (!r[2] || qv == null) return;
+        const v = parseFloat(qv);
+        if (Number.isFinite(v) && v >= 0) r[2].value = String(v);
+      });
+    } catch (e) { /* ignore a bad link */ }
     calc();
   };
 
