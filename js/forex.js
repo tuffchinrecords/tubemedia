@@ -2293,6 +2293,8 @@
         else if (status === 'be') r = 0;
         else if (status === 'win' && rr != null) r = rr;
       }
+      const balRaw = jNum(e.bal != null ? e.bal : e.balance);
+      const rpRaw = jNum(e.riskPct != null ? e.riskPct : e.risk_pct);
       return {
         id: String(e.id || '') || ('j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
         sym: sym,
@@ -2305,6 +2307,8 @@
         rr: rr,
         rr2: jNum(e.rr2),
         digits: digits,
+        bal: balRaw != null && balRaw > 0 ? balRaw : null,
+        riskPct: rpRaw != null && rpRaw > 0 && rpRaw <= 100 ? rpRaw : null,
         session: String(e.session || '').slice(0, 80),
         note: String(e.note || '').slice(0, 240),
         at: Number.isFinite(at) && at > 0 ? at : Date.now(),
@@ -2325,6 +2329,16 @@
       try { window.localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal)); } catch (e) { /* storage off */ }
     };
     const jR = (v) => (v == null || !Number.isFinite(v) ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + 'R');
+    /* money risked on a trade from the balance and risk % saved with it; NaN when it has none */
+    const riskOf = (e) => {
+      const bal = Number(e && e.bal), rp = Number(e && e.riskPct);
+      if (!(Number.isFinite(bal) && bal > 0) || !(Number.isFinite(rp) && rp > 0 && rp <= 100)) return NaN;
+      return bal * rp / 100;
+    };
+    const mUsd = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      return (v < 0 ? '−' : v > 0 ? '+' : '') + usd(Math.abs(v));
+    };
     const jDate = (ms) => {
       try { return new Date(ms).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
       catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); }
@@ -2528,7 +2542,33 @@
         const dd = peak - sum;
         if (dd > maxDd) maxDd = dd;
       });
-      return { closed: closed, avgWin: avgWin, avgLoss: avgLoss, expectancy: expectancy, pf: pf, curve: curve, maxDd: maxDd, total: sum };
+      /* money figures: each closed trade's R result times the money risked on it,
+         over the closed trades saved with a balance and risk % */
+      const money = [];
+      closed.forEach((e) => {
+        const risk = riskOf(e);
+        if (Number.isFinite(risk)) money.push({ r: e.r, m: e.r * risk });
+      });
+      const mWins = money.filter((x) => x.r > 0);
+      const mLosses = money.filter((x) => x.r < 0);
+      const mGp = mWins.reduce((s, x) => s + x.m, 0);
+      const mGl = Math.abs(mLosses.reduce((s, x) => s + x.m, 0));
+      const moneyAvgWin = mWins.length ? mGp / mWins.length : NaN;
+      const moneyAvgLoss = mLosses.length ? -mGl / mLosses.length : NaN;
+      const moneyTotal = money.length ? money.reduce((s, x) => s + x.m, 0) : NaN;
+      const moneyExpectancy = money.length ? moneyTotal / money.length : NaN;
+      let mSum = 0, mPeak = 0, mMaxDd = 0;
+      money.forEach((x) => {
+        mSum += x.m;
+        if (mSum > mPeak) mPeak = mSum;
+        const dd = mPeak - mSum;
+        if (dd > mMaxDd) mMaxDd = dd;
+      });
+      return {
+        closed: closed, avgWin: avgWin, avgLoss: avgLoss, expectancy: expectancy, pf: pf, curve: curve, maxDd: maxDd, total: sum,
+        moneyN: money.length, moneyAvgWin: moneyAvgWin, moneyAvgLoss: moneyAvgLoss,
+        moneyExpectancy: moneyExpectancy, moneyTotal: moneyTotal, moneyMaxDd: mMaxDd
+      };
     };
     const drawEquity = (res) => {
       const cv = J_EQ;
@@ -2594,7 +2634,7 @@
       const res = computeResults();
       if (J_STATS) {
         J_STATS.textContent = '';
-        const stat = (label, val, cls) => {
+        const stat = (label, val, cls, money, mcls) => {
           const d = document.createElement('div');
           d.className = 'fx-j-stat';
           const s = document.createElement('span');
@@ -2604,24 +2644,43 @@
           if (cls) b.className = cls;
           d.appendChild(s);
           d.appendChild(b);
+          if (money != null) {
+            const em = document.createElement('em');
+            em.textContent = money;
+            if (mcls) em.className = mcls;
+            d.appendChild(em);
+          }
           J_STATS.appendChild(d);
         };
         const n = res.closed.length;
-        stat('Avg win', n && Number.isFinite(res.avgWin) ? jR(res.avgWin) : '—', Number.isFinite(res.avgWin) ? 'up' : '');
-        stat('Avg loss', n && Number.isFinite(res.avgLoss) ? jR(res.avgLoss) : '—', Number.isFinite(res.avgLoss) ? 'down' : '');
+        const mFin = (v) => res.moneyN > 0 && Number.isFinite(v);
+        const mCls = (v) => (mFin(v) ? (v > 0 ? 'up' : v < 0 ? 'down' : '') : '');
+        stat('Avg win', n && Number.isFinite(res.avgWin) ? jR(res.avgWin) : '—', n && Number.isFinite(res.avgWin) ? 'up' : '',
+          mFin(res.moneyAvgWin) ? mUsd(res.moneyAvgWin) : '—', mCls(res.moneyAvgWin));
+        stat('Avg loss', n && Number.isFinite(res.avgLoss) ? jR(res.avgLoss) : '—', n && Number.isFinite(res.avgLoss) ? 'down' : '',
+          mFin(res.moneyAvgLoss) ? mUsd(res.moneyAvgLoss) : '—', mCls(res.moneyAvgLoss));
         stat('Expectancy / trade', n && Number.isFinite(res.expectancy) ? jR(res.expectancy) : '—',
-          Number.isFinite(res.expectancy) ? (res.expectancy > 0 ? 'up' : res.expectancy < 0 ? 'down' : '') : '');
+          Number.isFinite(res.expectancy) && n ? (res.expectancy > 0 ? 'up' : res.expectancy < 0 ? 'down' : '') : '',
+          mFin(res.moneyExpectancy) ? mUsd(res.moneyExpectancy) : '—', mCls(res.moneyExpectancy));
         const pfTxt = res.pf === Infinity ? '∞ (no losses)' : Number.isFinite(res.pf) ? res.pf.toFixed(2) : '—';
         stat('Profit factor', pfTxt, Number.isFinite(res.pf) ? (res.pf > 1 ? 'up' : res.pf < 1 ? 'down' : '') : '');
-        stat('Max drawdown', n ? (res.maxDd > 0 ? '−' + res.maxDd.toFixed(2) + 'R' : '0.00R') : '—', res.maxDd > 0 ? 'down' : '');
+        stat('Total profit / loss', n ? jR(res.total) : '—', n ? (res.total > 0 ? 'up' : res.total < 0 ? 'down' : '') : '',
+          mFin(res.moneyTotal) ? mUsd(res.moneyTotal) : '—', mCls(res.moneyTotal));
+        stat('Max drawdown', n ? (res.maxDd > 0 ? '−' + res.maxDd.toFixed(2) + 'R' : '0.00R') : '—', res.maxDd > 0 ? 'down' : '',
+          mFin(res.moneyMaxDd) ? (res.moneyMaxDd > 0 ? '−' + usd(res.moneyMaxDd) : '$0.00') : '—', res.moneyMaxDd > 0 && mFin(res.moneyMaxDd) ? 'down' : '');
       }
       if (J_RES_NOTE) {
         const n = res.closed.length;
+        const bits = [];
         if (n < 5) {
-          setTxt(J_RES_NOTE, 'Too few closed trades to be meaningful — ' + n + ' closed so far. Mark ' + (5 - n) + ' more Win, Loss or Breakeven and these figures will be worth reading.');
-        } else {
-          setTxt(J_RES_NOTE, '');
+          bits.push('Too few closed trades to be meaningful — ' + n + ' closed so far. Mark ' + (5 - n) + ' more Win, Loss or Breakeven and these figures will be worth reading.');
         }
+        if (n && res.moneyN < n) {
+          bits.push(res.moneyN
+            ? 'Money figures use the ' + res.moneyN + ' closed trade' + (res.moneyN === 1 ? '' : 's') + ' saved with a balance and risk %; ' + (n - res.moneyN) + ' without a saved balance show “—” in money and still count in R.'
+            : 'No closed trade has a saved balance and risk %, so money shows “—” — these trades still count in R.');
+        }
+        setTxt(J_RES_NOTE, bits.join(' '));
       }
       if (J_EQ && J_EQ_EMPTY) {
         if (res.closed.length < 2) {
@@ -2675,6 +2734,8 @@
         rr: c.rr1,
         rr2: Number.isFinite(c.rr2) ? c.rr2 : null,
         digits: it.digits != null ? it.digits : 4,
+        bal: c.hasBal ? c.bal : null,
+        riskPct: c.pctOk ? c.rp : null,
         session: sessionLabel(),
         note: J_NOTE ? String(J_NOTE.value || '').trim().slice(0, 240) : '',
         at: Date.now(),
