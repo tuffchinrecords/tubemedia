@@ -1812,6 +1812,11 @@
     const outBlend = $('#fxr-out-blend'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
     const boardLink = $('#fxr-board-link');
     const copyBtn = $('#fxr-copy-btn'), copyMsg = $('#fxr-copy-msg'), copyBox = $('#fxr-copy-box');
+    const e2El = $('#fxr-entry2'), eShareEl = $('#fxr-entry-share');
+    const avgCard = $('#fxr-avg'), avgPrice = $('#fxr-avg-price'), avgSub = $('#fxr-avg-sub');
+    const avgStop = $('#fxr-avg-stop'), avgPip = $('#fxr-avg-pip'), avgSize = $('#fxr-avg-size');
+    const avgRisk = $('#fxr-avg-risk'), avgRR = $('#fxr-avg-rr'), avgProfit = $('#fxr-avg-profit');
+    const avgWarn = $('#fxr-avg-warn');
     let items = [];
     let ratesReady = false;
     const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1990,6 +1995,80 @@
         cmpTable.appendChild(row);
       });
     };
+    /* averaged entry: optional second entry and the share taken at entry 1 */
+    const renderAvg = (A) => {
+      if (!avgCard) return;
+      const e2 = numOf(e2El);
+      const hasE2 = Number.isFinite(e2);
+      avgCard.hidden = !hasE2;
+      if (!hasE2) return;
+      let sharePct = 50;
+      if (eShareEl) {
+        const raw = String(eShareEl.value ?? '').trim();
+        if (raw !== '') {
+          const sv = parseFloat(raw);
+          if (Number.isFinite(sv)) sharePct = Math.max(0, Math.min(100, sv));
+        }
+      }
+      const setAll = (t) => {
+        setTxt(avgStop, t);
+        setTxt(avgPip, t);
+        setTxt(avgSize, t);
+        setTxt(avgRisk, t);
+        setTxt(avgRR, t);
+        setTxt(avgProfit, t);
+      };
+      if (!Number.isFinite(A.e)) {
+        setTxt(avgPrice, '—');
+        setTxt(avgSub, 'Enter entry 1 and entry 2 to see the averaged trade');
+        setAll('—');
+        setTxt(avgWarn, '');
+        return;
+      }
+      const share1 = sharePct / 100;
+      const avg = share1 * A.e + (1 - share1) * e2;
+      const shareTxt = (v) => String(Math.round(v * 100) / 100);
+      setTxt(avgPrice, priceTxt(avg, A));
+      setTxt(avgSub, shareTxt(sharePct) + '% at ' + priceTxt(A.e, A) + ' · ' + shareTxt(100 - sharePct) + '% at ' + priceTxt(e2, A));
+      const m = A.m;
+      const s = A.s, t = A.t;
+      const hasS = A.hasS, hasT = A.hasT;
+      const long = hasT && t !== avg ? (t > avg ? 1 : -1) : 0;
+      const bothWrong = hasS && ((long > 0 && A.e <= s && e2 <= s) || (long < 0 && A.e >= s && e2 >= s));
+      const stopWrongAvg = hasS && long !== 0 && ((long > 0 && s >= avg) || (long < 0 && s <= avg));
+      const warns = [];
+      if (stopWrongAvg) {
+        warns.push(long > 0
+          ? 'Your stop-loss is on the wrong side of your averaged entry — this is a long, so the stop-loss belongs below the average entry.'
+          : 'Your stop-loss is on the wrong side of your averaged entry — this is a short, so the stop-loss belongs above the average entry.');
+      } else if (hasS && s === avg) {
+        warns.push('Your stop-loss is the same as your averaged entry, so there is no stop distance to size the trade.');
+      }
+      if (bothWrong) {
+        warns.push(long > 0
+          ? 'Both entries are on the wrong side of your stop-loss — this is a long, so the stop-loss belongs below both entries.'
+          : 'Both entries are on the wrong side of your stop-loss — this is a short, so the stop-loss belongs above both entries.');
+      }
+      const stopPips = hasS ? Math.abs(avg - s) / m.step : NaN;
+      const pipVal = A.pipVal;
+      const riskMoney = A.riskMoney;
+      const valid = !stopWrongAvg && !bothWrong && Number.isFinite(stopPips) && stopPips > 0;
+      let lots = NaN;
+      if (valid && Number.isFinite(riskMoney) && riskMoney > 0 && Number.isFinite(pipVal) && pipVal > 0) {
+        lots = riskMoney / (stopPips * pipVal);
+      }
+      const units = Number.isFinite(lots) && m.lot > 0 ? lots * m.lot : NaN;
+      const targetPips = hasT && t !== avg ? Math.abs(t - avg) / m.step : NaN;
+      const rr = valid && Number.isFinite(targetPips) && targetPips > 0 ? targetPips / stopPips : NaN;
+      const profit = valid && Number.isFinite(lots) && Number.isFinite(targetPips) && Number.isFinite(pipVal) ? lots * targetPips * pipVal : NaN;
+      setTxt(avgStop, stopTxt({ stopPips: stopPips, m: m }));
+      setTxt(avgPip, pipTxt(A));
+      setTxt(avgSize, sizeTxt({ lots: lots, units: units, m: m }));
+      setTxt(avgRisk, Number.isFinite(riskMoney) ? usd(riskMoney) : '—');
+      setTxt(avgRR, Number.isFinite(rr) ? '1 : ' + rr.toFixed(2) : '—');
+      setTxt(avgProfit, Number.isFinite(profit) ? usd(profit) : '—');
+      setTxt(avgWarn, warns.join(' '));
+    };
     const calc = () => {
       const A = calcCol(colA);
       const sym = A.sym, m = A.m, e = A.e, s = A.s, t = A.t;
@@ -2032,6 +2111,7 @@
         }
       }
       setTxt(noteEl, note);
+      renderAvg(A);
       if (copyMsg && copyMsg.textContent) { setTxt(copyMsg, ''); copyMsg.className = 'fxr-copy-msg'; }
       if (copyBox && !copyBox.hidden) copyBox.hidden = true;
       renderCmp(!!(cmpBtn && cmpBtn.getAttribute('aria-pressed') === 'true'), A);

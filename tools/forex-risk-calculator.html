@@ -117,6 +117,14 @@
             <input id="fxr-entry" name="entry" type="number" inputmode="decimal" step="any" placeholder="—">
           </div>
           <div class="field">
+            <label for="fxr-entry2">Entry 2 (optional)</label>
+            <input id="fxr-entry2" name="entry2" type="number" inputmode="decimal" step="any" placeholder="—">
+          </div>
+          <div class="field fxr-wide">
+            <label for="fxr-entry-share">Share taken at entry 1 (%)</label>
+            <input id="fxr-entry-share" name="entryShare" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="50" value="50">
+          </div>
+          <div class="field">
             <label for="fxr-stop">Stop-loss</label>
             <input id="fxr-stop" name="stop" type="number" inputmode="decimal" step="any" placeholder="—">
           </div>
@@ -220,6 +228,20 @@
           <p class="fxr-rates" id="fxr-rates" role="status" aria-live="polite">Reading the rates on the board…</p>
           <p class="fxr-note" id="fxr-note"></p>
         </div>
+        <div class="card fxr-out fxr-avg" id="fxr-avg" hidden>
+          <span class="result-label">Averaged entry</span>
+          <strong class="fxr-avgb" id="fxr-avg-price">—</strong>
+          <span class="result-sub" id="fxr-avg-sub">Add a second entry to see the averaged trade</span>
+          <dl class="fxr-rows">
+            <div class="fxr-row"><dt>Stop distance</dt><dd id="fxr-avg-stop">—</dd></div>
+            <div class="fxr-row"><dt>Pip value</dt><dd id="fxr-avg-pip">—</dd></div>
+            <div class="fxr-row"><dt>Position size</dt><dd id="fxr-avg-size">—</dd></div>
+            <div class="fxr-row"><dt>Money at risk</dt><dd id="fxr-avg-risk">—</dd></div>
+            <div class="fxr-row"><dt>R:R</dt><dd id="fxr-avg-rr">—</dd></div>
+            <div class="fxr-row"><dt>Profit at target</dt><dd id="fxr-avg-profit">—</dd></div>
+          </dl>
+          <p class="fxr-warn" id="fxr-avg-warn" role="status" aria-live="polite"></p>
+        </div>
         <div class="card fxr-cmp" id="fxr-cmp" hidden>
           <span class="result-label">Side by side</span>
           <div class="fxr-cmp-table" id="fxr-cmp-table" role="group" aria-label="Trade A and Trade B side by side"></div>
@@ -246,6 +268,7 @@
         <p><strong>Open on the forex board</strong> — the button under the form opens the forex board with the pair, entry, stop-loss, target 1 and direction (read from your target: above entry is a long, below is a short) written into the link, so the board's Trade setup card, checklist and journal all start from the same numbers. Nothing is stored on the way: the numbers travel only in that link.</p>
         <p><strong>Compare two trades</strong> — switch on <strong>Compare</strong> and a second column of the form opens beside the first, for a second trade. The side-by-side card under the results lists money at risk, stop distance, pip value, position size, R:R and profit at target for both trades, plus <strong>R:R per $ risked</strong> (R:R divided by the money at risk) with the higher one highlighted. Both columns use the same live rates and snapshot fallback, and nothing you type is stored.</p>
         <p><strong>Copy trade plan</strong> — the button under the form copies a plain-text plan for the trade in the first column: pair, direction, entry, stop-loss, target 1, target 2 if given, money at risk, position size, R:R, profit at target and the blended figures when the trade is split. If your browser blocks the clipboard, the same text appears in a selectable box instead. Nothing is stored.</p>
+        <p><strong>Two entries</strong> — add an optional second entry and choose the share of the position taken at entry 1 (50% by default). The averaged entry is that share at entry 1 plus the rest at entry 2; the stop distance from it, pip value, position size, money at risk, R:R and profit at target are then worked out from that averaged entry on its own card. The first card's figures do not change, and with entry 2 left blank the averaged card stays hidden.</p>
 
         <h2>Warnings you may see</h2>
         <ul>
@@ -253,6 +276,7 @@
           <li><strong>Target 2 not beyond target 1</strong> — with a target 2 filled in, it has to sit further than target 1 in the trade's direction (above target 1 for a long, below it for a short). Until it does, the target 2 and blended figures show “—”.</li>
           <li><strong>Risk above your balance</strong> — a risk % above 100 would risk more than the whole account. Lower the risk % so the money at risk stays under your balance.</li>
           <li><strong>A rate missing</strong> — when a pair's quote currency needs a rate (for example USD/JPY) that is not on the board right now, the pip value and position size cannot be shown.</li>
+          <li><strong>Two entries against the stop</strong> — with a second entry filled in, the target says which way the averaged trade is meant to go; the stop-loss belongs on the other side of the averaged entry, and on the other side of both entries. Until it is, the averaged position size, R:R and profit show “—”.</li>
         </ul>
 
         <h2>Use it with the forex board</h2>
