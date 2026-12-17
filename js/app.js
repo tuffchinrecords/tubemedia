@@ -2381,10 +2381,12 @@
     if (!form) return;
     const brandEl = $('#inv-brand'), creatorEl = $('#inv-creator'), itemEl = $('#inv-deliverable');
     const feeEl = $('#inv-fee'), curEl = $('#inv-currency'), termsEl = $('#inv-terms'), taxEl = $('#inv-tax'), overdueEl = $('#inv-overdue');
+    const depEl = $('#inv-deposit');
     const outTotal = $('#inv-total'), outSub = $('#inv-total-sub'), outNum = $('#inv-number');
     const outIssued = $('#inv-issued'), outDue = $('#inv-due'), outBrand = $('#inv-brand-out');
     const outCreator = $('#inv-creator-out'), outItem = $('#inv-item'), outSubtotal = $('#inv-sub');
     const outTax = $('#inv-tax-out'), noteEl = $('#inv-note');
+    const depRow = $('#inv-dep-row'), balRow = $('#inv-bal-row'), outDep = $('#inv-dep-out'), outBal = $('#inv-bal-out');
     const copyBtn = $('#inv-copy'), printBtn = $('#inv-print'), msgEl = $('#inv-msg'), boxEl = $('#inv-box');
     const remindBtn = $('#inv-remind');
     const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
@@ -2438,9 +2440,14 @@
       const subtotal = Number.isFinite(fee) ? fee : NaN;
       const taxAmt = Number.isFinite(subtotal) ? subtotal * taxPct / 100 : NaN;
       const total = Number.isFinite(subtotal) ? subtotal + taxAmt : NaN;
+      let depPct = numOr(depEl, 0);
+      if (!Number.isFinite(depPct)) depPct = 0;
+      depPct = Math.max(0, Math.min(100, depPct));
+      const depAmt = Number.isFinite(total) && depPct > 0 ? total * depPct / 100 : NaN;
+      const balDue = Number.isFinite(depAmt) ? total - depAmt : NaN;
       let overdue = numOr(overdueEl, NaN);
       if (Number.isFinite(overdue)) overdue = Math.max(0, Math.min(3650, Math.round(overdue)));
-      return { brand: brand, creator: creator, itemKey: itemKey, item: item, cur: cur, fee: fee, terms: terms, taxPct: taxPct, issue: issue, due: due, num: num, subtotal: subtotal, taxAmt: taxAmt, total: total, overdue: overdue };
+      return { brand: brand, creator: creator, itemKey: itemKey, item: item, cur: cur, fee: fee, terms: terms, taxPct: taxPct, issue: issue, due: due, num: num, subtotal: subtotal, taxAmt: taxAmt, total: total, depPct: depPct, depAmt: depAmt, balDue: balDue, overdue: overdue };
     };
     const invoiceText = (o) => {
       const lines = [];
@@ -2455,6 +2462,10 @@
       lines.push('Subtotal: ' + money(o.subtotal, o.cur));
       lines.push('Tax' + (o.taxPct > 0 ? ' (' + pctTxt(o.taxPct) + '%)' : '') + ': ' + money(o.taxAmt, o.cur));
       lines.push('Total due: ' + money(o.total, o.cur));
+      if (Number.isFinite(o.depAmt)) {
+        lines.push('Deposit due up front (' + pctTxt(o.depPct) + '%): ' + money(o.depAmt, o.cur));
+        lines.push('Balance due on ' + dstr(o.due) + ': ' + money(o.balDue, o.cur));
+      }
       lines.push('');
       lines.push(Number.isFinite(o.total)
         ? 'Payable within ' + o.terms + ' day' + (o.terms === 1 ? '' : 's') + ' — due ' + dstr(o.due) + '.'
@@ -2497,6 +2508,11 @@
       setTxt(outTax, Number.isFinite(o.taxAmt)
         ? (o.taxPct > 0 ? money(o.taxAmt, o.cur) + ' (' + pctTxt(o.taxPct) + '%)' : money(o.taxAmt, o.cur))
         : '—');
+      const showDep = Number.isFinite(o.depAmt);
+      if (depRow) depRow.hidden = !showDep;
+      if (balRow) balRow.hidden = !showDep;
+      setTxt(outDep, showDep ? money(o.depAmt, o.cur) + ' (' + pctTxt(o.depPct) + '%)' : '—');
+      setTxt(outBal, showDep ? money(o.balDue, o.cur) : '—');
       setTxt(noteEl, Number.isFinite(o.total)
         ? 'Payable within ' + o.terms + ' day' + (o.terms === 1 ? '' : 's') + ' — due ' + dstr(o.due) + '. Paid for: ' + o.item + (o.brand ? ' for ' + o.brand : '') + '.'
         : 'Enter the fee to see the total and due amount.');
