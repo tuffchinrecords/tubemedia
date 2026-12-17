@@ -286,6 +286,14 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .mk-contact{font-size:.78rem;color:#c7cbd4;margin:.7rem 0 0;word-break:break-word}
 .mk-contact:empty{display:none}
 .tool-card:nth-child(8){border-top:6px solid var(--pink)}
+
+/* creator pitch email generator */
+.pe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .7rem}
+.pe-grid .field{margin-top:0}
+.pe-grid .pe-wide{grid-column:1 / -1}
+.pe-subject{font-family:var(--font-display);font-weight:900;font-size:clamp(1.05rem,4.6vw,1.4rem);line-height:1.2;color:var(--lime);word-break:break-word}
+.pe-body{margin:.75rem 0 0;white-space:pre-wrap;word-break:break-word;font:0.82rem/1.55 var(--font-body);color:#d1d4dc}
+.tool-card:nth-child(9){border-top:6px solid var(--violet)}
 .tool-card:nth-child(7){border-top:6px solid var(--cyan)}
 .tool-card:nth-child(6){border-top:6px solid var(--orange)}
 .chip--inv{background:var(--orange);color:#000;border-color:var(--black)}
@@ -296,7 +304,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
   .calc-grid{display:block!important}
   .results-panel{gap:.6rem!important}
   .inv-out{background:#fff!important;border-color:#000!important;box-shadow:none!important;padding:0!important}
-  .inv-out .result-label,.inv-out .result-sub,.inv-big,.rc-who,.rc-inv-link,.inv-row dt,.inv-row dd,.inv-note,.mk-about,.mk-rates-title,.mk-contact,.result-note{color:#000!important}
+  .inv-out .result-label,.inv-out .result-sub,.inv-big,.rc-who,.rc-inv-link,.inv-row dt,.inv-row dd,.inv-note,.mk-about,.mk-rates-title,.mk-contact,.pe-subject,.pe-body,.result-note{color:#000!important}
   .inv-row,.inv-row:first-child{border-top:1px solid #000!important}
   .inv-tools,.inv-msg,.inv-box{display:none!important}
   .fx-j-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}

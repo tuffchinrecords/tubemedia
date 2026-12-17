@@ -791,7 +791,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -2715,6 +2715,107 @@
     calc();
   };
 
+  /* ---------------- creator pitch email generator ---------------- */
+  const initPitch = () => {
+    const form = $('#pe-form');
+    if (!form) return;
+    const itemEl = $('#pe-item'), brandEl = $('#pe-brand'), nameEl = $('#pe-name'), feeEl = $('#pe-fee');
+    const fitEl = $('#pe-fit'), audEl = $('#pe-audience');
+    const subjOut = $('#pe-subject'), bodyOut = $('#pe-body');
+    const copyBtn = $('#pe-copy'), printBtn = $('#pe-print'), msgEl = $('#pe-msg'), boxEl = $('#pe-box');
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const ITEMS = {
+      'yt-dedicated': 'Dedicated YouTube video',
+      'yt-integration': 'YouTube integration (60–90 seconds)',
+      'yt-short': 'YouTube Short',
+      'tiktok-video': 'TikTok video',
+      'ig-post': 'Instagram post',
+      'ig-reel': 'Instagram Reel'
+    };
+    const numOr = (el, blank) => {
+      if (!el) return blank;
+      const raw = String(el.value ?? '').trim();
+      if (!raw) return blank;
+      const v = parseFloat(raw);
+      return Number.isFinite(v) && v >= 0 ? v : blank;
+    };
+    const money = (v) => {
+      if (!Number.isFinite(v)) return '[your fee]';
+      try { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+      catch (e) { return '$' + String(v); }
+    };
+    const read = () => {
+      const key = itemEl ? itemEl.value : 'yt-dedicated';
+      const brand = brandEl ? String(brandEl.value || '').trim().slice(0, 80) : '';
+      const name = nameEl ? String(nameEl.value || '').trim().slice(0, 80) : '';
+      const fee = numOr(feeEl, NaN);
+      const fit = fitEl ? String(fitEl.value || '').trim().slice(0, 160) : '';
+      const aud = audEl ? String(audEl.value || '').trim().slice(0, 160) : '';
+      return { item: ITEMS[key] || ITEMS['yt-dedicated'], brand: brand, name: name, fee: fee, fit: fit, aud: aud };
+    };
+    const subject = (o) => (o.brand ? 'Sponsorship idea for ' + o.brand + ' — ' + o.item : 'Sponsorship idea — ' + o.item);
+    const bodyText = (o) => {
+      const lines = [];
+      lines.push(o.brand ? 'Hi ' + o.brand + ' team,' : 'Hi [brand] team,');
+      lines.push('');
+      lines.push(o.name ? 'I\'m ' + o.name + '.' : 'I\'m [your name].');
+      lines.push(o.fit || '[why this brand fits]');
+      lines.push(o.aud || '[a line about your channel and audience]');
+      lines.push('');
+      lines.push('The format I have in mind: ' + o.item + '. My fee: ' + money(o.fee) + '.');
+      lines.push('');
+      lines.push('Would you be open to a quick chat this week?');
+      lines.push('');
+      lines.push(o.name || '[your name]');
+      return lines.join('\n');
+    };
+    const calc = () => {
+      const o = read();
+      setTxt(subjOut, subject(o));
+      setTxt(bodyOut, bodyText(o));
+      if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
+      if (boxEl && !boxEl.hidden) boxEl.hidden = true;
+    };
+    const showBox = (text) => {
+      if (boxEl) {
+        boxEl.value = text;
+        boxEl.hidden = false;
+        try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
+      }
+      if (msgEl) {
+        msgEl.textContent = 'Clipboard is blocked here — the email text is in the box below; select it and copy.';
+        msgEl.className = 'inv-msg is-bad';
+      }
+    };
+    const copyEmail = () => {
+      const o = read();
+      const text = 'Subject: ' + subject(o) + '\n\n' + bodyText(o);
+      if (boxEl) boxEl.hidden = true;
+      if (msgEl) { msgEl.textContent = ''; msgEl.className = 'inv-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (msgEl) { msgEl.textContent = 'Email copied to the clipboard.'; msgEl.className = 'inv-msg'; }
+            }, () => { showBox(text); });
+          } else if (msgEl) {
+            msgEl.textContent = 'Email copied to the clipboard.';
+            msgEl.className = 'inv-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text);
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    form.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
+    if (copyBtn) copyBtn.addEventListener('click', copyEmail);
+    if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    calc();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -2795,6 +2896,7 @@
   if (page === 'invoice') initInvoice();
   if (page === 'ratecard') initRateCard();
   if (page === 'mediakit') initMediaKit();
+  if (page === 'pitch') initPitch();
   initCopy();
   initSiteLinks();
   initAds();
