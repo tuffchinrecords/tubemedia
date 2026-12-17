@@ -1811,6 +1811,7 @@
     const outProfit = $('#fxr-out-profit'), outProfit2 = $('#fxr-out-profit2'), outTotal = $('#fxr-out-total');
     const outBlend = $('#fxr-out-blend'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
     const boardLink = $('#fxr-board-link');
+    const copyBtn = $('#fxr-copy-btn'), copyMsg = $('#fxr-copy-msg'), copyBox = $('#fxr-copy-box');
     let items = [];
     let ratesReady = false;
     const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1932,7 +1933,7 @@
         hasE: hasE, hasS: hasS, hasT: hasT, hasT2: hasT2, riskMoney: riskMoney, warns: warns,
         stopPips: stopPips, stopWrong: stopWrong, pipVal: pipVal, lots: lots, units: units,
         rr: rr, profit: profit, profit1: profit1, profit2: profit2, totalProfit: totalProfit,
-        blendRR: blendRR, long: long
+        blendRR: blendRR, long: long, sharePct: sharePct
       };
     };
     const renderCmp = (on, A) => {
@@ -2031,8 +2032,80 @@
         }
       }
       setTxt(noteEl, note);
+      if (copyMsg && copyMsg.textContent) { setTxt(copyMsg, ''); copyMsg.className = 'fxr-copy-msg'; }
+      if (copyBox && !copyBox.hidden) copyBox.hidden = true;
       renderCmp(!!(cmpBtn && cmpBtn.getAttribute('aria-pressed') === 'true'), A);
     };
+    const priceTxt = (v, o) => {
+      if (!Number.isFinite(v)) return '—';
+      const sym = String(o.sym || '');
+      const d = o.m.index || sym === 'XAUUSD=X' ? 2 : (/JPY/.test(sym) ? 3 : 4);
+      try { return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+      catch (e) { return v.toFixed(d); }
+    };
+    const planText = () => {
+      const o = calcCol(colA);
+      let pairName = o.sym;
+      if (colA.pair && colA.pair.selectedOptions && colA.pair.selectedOptions[0]) pairName = colA.pair.selectedOptions[0].textContent;
+      const lines = [];
+      lines.push('Tube Media — trade plan');
+      lines.push('Pair: ' + pairName);
+      lines.push('Direction: ' + (o.long === 1 ? 'Long' : o.long === -1 ? 'Short' : '—'));
+      lines.push('Entry: ' + priceTxt(o.e, o));
+      lines.push('Stop-loss: ' + priceTxt(o.s, o));
+      lines.push('Target 1: ' + priceTxt(o.t, o));
+      if (o.hasT2) lines.push('Target 2: ' + priceTxt(o.t2, o));
+      lines.push('Money at risk: ' + (Number.isFinite(o.riskMoney) ? usd(o.riskMoney) : '—'));
+      lines.push('Position size: ' + sizeTxt(o));
+      lines.push('R:R: ' + rrTxt(o));
+      const split = Number.isFinite(o.profit2) && Number.isFinite(o.totalProfit) && Number.isFinite(o.blendRR);
+      if (split) {
+        lines.push('Share closed at target 1: ' + String(Math.round(o.sharePct * 100) / 100) + '%');
+        lines.push('Profit at target 1: ' + (Number.isFinite(o.profit1) ? usd(o.profit1) : '—'));
+        lines.push('Profit at target 2: ' + usd(o.profit2));
+        lines.push('Blended total profit: ' + usd(o.totalProfit));
+        lines.push('Blended R:R: 1 : ' + o.blendRR.toFixed(2));
+      } else {
+        lines.push('Profit at target: ' + (Number.isFinite(o.profit1) ? usd(o.profit1) : '—'));
+      }
+      lines.push('Estimates for planning only, not financial advice.');
+      return lines.join('\n');
+    };
+    const showPlanBox = (text) => {
+      if (copyBox) {
+        copyBox.value = text;
+        copyBox.hidden = false;
+        try { copyBox.focus(); copyBox.select(); } catch (e) { /* ignore */ }
+      }
+      if (copyMsg) {
+        copyMsg.textContent = 'Clipboard is blocked here — the plan text is in the box below; select it and copy.';
+        copyMsg.className = 'fxr-copy-msg is-bad';
+      }
+    };
+    const copyPlan = () => {
+      const text = planText();
+      if (copyBox) copyBox.hidden = true;
+      if (copyMsg) { copyMsg.textContent = ''; copyMsg.className = 'fxr-copy-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (copyMsg) {
+                copyMsg.textContent = 'Trade plan copied to the clipboard.';
+                copyMsg.className = 'fxr-copy-msg';
+              }
+            }, () => { showPlanBox(text); });
+          } else if (copyMsg) {
+            copyMsg.textContent = 'Trade plan copied to the clipboard.';
+            copyMsg.className = 'fxr-copy-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showPlanBox(text);
+    };
+    if (copyBtn) copyBtn.addEventListener('click', copyPlan);
     const setCmp = (on) => {
       if (cmpBtn) cmpBtn.setAttribute('aria-pressed', String(on));
       if (colBEl) colBEl.hidden = !on;

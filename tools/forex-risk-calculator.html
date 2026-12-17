@@ -195,6 +195,9 @@
         </div>
         <button class="btn" type="submit">Calculate risk</button>
         <a class="btn btn--ghost fxr-board" id="fxr-board-link" href="../forex/index.html?symbol=XAUUSD">Open this trade on the forex board</a>
+        <button class="btn btn--ghost fxr-copy" type="button" id="fxr-copy-btn">Copy trade plan</button>
+        <p class="fxr-copy-msg" id="fxr-copy-msg" role="status" aria-live="polite"></p>
+        <textarea class="fxr-copy-box" id="fxr-copy-box" readonly rows="12" aria-label="Trade plan text" hidden></textarea>
         <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — the page only asks <code>/api/forex</code> for the pair rates.</p>
       </form>
 
@@ -242,6 +245,7 @@
         <p><strong>Two take-profits</strong> — add an optional target 2 beyond target 1 in the trade's direction and choose what share of the position is closed at target 1 (50% by default). Profit at target 1 is that share of the position at target 1, profit at target 2 is the rest of the position at target 2, the blended total profit adds the two together, and the blended R:R weights each target's R:R by the share taken at each one. Leave target 2 blank and the whole position is shown at target 1.</p>
         <p><strong>Open on the forex board</strong> — the button under the form opens the forex board with the pair, entry, stop-loss, target 1 and direction (read from your target: above entry is a long, below is a short) written into the link, so the board's Trade setup card, checklist and journal all start from the same numbers. Nothing is stored on the way: the numbers travel only in that link.</p>
         <p><strong>Compare two trades</strong> — switch on <strong>Compare</strong> and a second column of the form opens beside the first, for a second trade. The side-by-side card under the results lists money at risk, stop distance, pip value, position size, R:R and profit at target for both trades, plus <strong>R:R per $ risked</strong> (R:R divided by the money at risk) with the higher one highlighted. Both columns use the same live rates and snapshot fallback, and nothing you type is stored.</p>
+        <p><strong>Copy trade plan</strong> — the button under the form copies a plain-text plan for the trade in the first column: pair, direction, entry, stop-loss, target 1, target 2 if given, money at risk, position size, R:R, profit at target and the blended figures when the trade is split. If your browser blocks the clipboard, the same text appears in a selectable box instead. Nothing is stored.</p>
 
         <h2>Warnings you may see</h2>
         <ul>
