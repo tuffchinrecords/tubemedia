@@ -270,6 +270,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
   .inv-out .result-label,.inv-out .result-sub,.inv-big,.inv-row dt,.inv-row dd,.inv-note,.result-note{color:#000!important}
   .inv-row,.inv-row:first-child{border-top:1px solid #000!important}
   .inv-tools,.inv-msg,.inv-box{display:none!important}
+  .fx-j-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
+  .fx-j-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
 }
 .tool-card:nth-child(4){border-top:6px solid var(--yellow)}
 .chip--fx{background:var(--lime);color:#000;border-color:var(--black)}
@@ -657,6 +659,17 @@ body.fx-locked .section{content-visibility:visible}
 .fx-j-cal-list{display:grid;gap:.4rem}
 .fx-j-years{display:grid;gap:.4rem}
 .fx-j-weekdays{display:grid;gap:.4rem}
+.fx-j-yrep{display:grid;gap:.5rem;margin-top:.6rem}
+.fx-j-yrep-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.fx-j-yrep-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-j-yrep-year{font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:10px;padding:.4rem .55rem}
+.fx-j-yrep-year:focus{border-color:var(--lime);outline:none}
+.fx-j-yrep-msg{font-size:.8rem;color:var(--ink-2);margin:0;min-height:1.1em}
+.fx-j-yrep-msg:empty{display:none}
+.fx-j-yrep-msg.is-bad{color:var(--orange)}
+.fx-j-yrep-box{width:100%;font:0.78rem/1.5 var(--font-body);color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;resize:vertical}
+.fx-j-yrep-box:focus{border-color:var(--lime);outline:none}
+.fx-j-print{display:none}
 .fx-j-ghead{font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.15rem 0 -.05rem}
 .fx-j-list{display:grid;gap:.6rem}
 .fx-j-item{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.65rem .75rem;min-width:0}
