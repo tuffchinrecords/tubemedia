@@ -338,6 +338,13 @@
     const AL_LIST = $('#fx-al-list');
     const AL_NOTIFY = $('#fx-al-notify');
     const AL_NSTATE = $('#fx-al-nstate');
+    const CMP_PICK = $('#fx-cmp-pick');
+    const CMP = $('#fx-cmp');
+    const CMP_CANVAS = $('#fx-cmp-canvas');
+    const CMP_NAME = $('#fx-cmp-name');
+    const CMP_PRICE = $('#fx-cmp-price');
+    const CMP_CHG = $('#fx-cmp-chg');
+    const cctx = CMP_CANVAS && CMP_CANVAS.getContext ? CMP_CANVAS.getContext('2d') : null;
 
     let items = [];
     let sel = 'XAUUSD=X';
@@ -355,6 +362,13 @@
     let W = 0, H = 0;
     let snapCache = null;
     const cache = new Map();
+
+    /* compare view: a second pair under the chart, kept in the address bar */
+    let cmp = '';
+    let cmpDetail = null;
+    let cmpState = '';
+    let CW = 0, CH = 0;
+    const cmpCache = new Map();
 
     /* chart markup: drawings live in this browser's localStorage, per pair */
     let tool = 'cursor';
@@ -399,6 +413,8 @@
         const v = parseFloat(q.get(k));
         if (Number.isFinite(v) && v > 0) setup[k] = v;
       });
+      const cc = codeOf(q.get('compare'));
+      if (cc && cc !== sel) cmp = cc;
     } catch (e) { /* ignore */ }
 
     let padL = 12, padR = 68, padT = 14, padB = 22;
@@ -406,12 +422,19 @@
     const setStatus = (t) => { if (STATUS) STATUS.textContent = t; };
 
     const resize = () => {
-      W = stage.clientWidth || 320;
-      H = stage.clientHeight || 280;
+      W = canvas.clientWidth || stage.clientWidth || 320;
+      H = canvas.clientHeight || stage.clientHeight || 280;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(W * dpr));
       canvas.height = Math.max(1, Math.round(H * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (CMP_CANVAS && CMP && !CMP.hidden && cctx) {
+        CW = CMP_CANVAS.clientWidth || W;
+        CH = CMP_CANVAS.clientHeight || 180;
+        CMP_CANVAS.width = Math.max(1, Math.round(CW * dpr));
+        CMP_CANVAS.height = Math.max(1, Math.round(CH * dpr));
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     };
 
     const current = () => detail || items.find((x) => x.symbol === sel) || null;
@@ -470,6 +493,7 @@
         LIST.appendChild(row);
       });
       fillPick();
+      fillCmpPick();
       renderSetup();
     };
 
@@ -523,6 +547,7 @@
             : ['The chart did not answer', 'Tap Refresh to try again.'];
         const y0 = H / 2 - (msg.length - 1) * 8.5 + 4;
         msg.forEach((line, i) => ctx.fillText(line, W / 2, y0 + i * 17, W - 24));
+        drawCmp();
         return;
       }
       const hasVol = pts.some((p) => p.v > 0);
@@ -562,7 +587,7 @@
       const step = plotW / Math.max(1, n);
       const xOf = (i) => padL + (i + 0.5) * step;
       const cw = Math.max(1.4, Math.min(9, step * 0.62));
-      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf };
+      geo = { ok: true, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw };
 
       /* session shading: tints each bar by the forex session it falls in */
       if (shadeSessions) {
@@ -958,6 +983,7 @@
       } else if (OHLC && !OHLC.hidden) {
         OHLC.hidden = true;
       }
+      drawCmp();
     };
 
     const drawSoon = raf(draw);
@@ -2643,6 +2669,7 @@
       if (c.hasS) q.set('stop', String(Math.round(c.s * 1e6) / 1e6));
       if (c.has1) q.set('tp1', String(Math.round(c.t1 * 1e6) / 1e6));
       if (c.has2) q.set('tp2', String(Math.round(c.t2 * 1e6) / 1e6));
+      if (cmp) q.set('compare', shareCode(cmp));
       q.set('dir', setup.side === 'short' ? 'short' : 'long');
       return location.origin + location.pathname + '?' + q.toString();
     };
@@ -2824,6 +2851,290 @@
       });
       if (CK_SHARE) CK_SHARE.addEventListener('click', sharePlan);
       if (CK_PNG) CK_PNG.addEventListener('click', () => { saveChartPng(); track('forex'); });
+    };
+
+    /* ---- compare view: a second pair stacked under the chart over the same time axis ---- */
+    const cmpPoints = (d) => (d && Array.isArray(d.points) ? d.points : []).filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0);
+    const cmpDigits = (it) => (it && it.digits != null ? it.digits : 4);
+    const fillCmpPick = () => {
+      if (!CMP_PICK) return;
+      CMP_PICK.textContent = '';
+      const off = document.createElement('option');
+      off.value = '';
+      off.textContent = 'Compare: off';
+      CMP_PICK.appendChild(off);
+      items.forEach((it) => {
+        const o = document.createElement('option');
+        o.value = it.symbol;
+        o.textContent = it.name;
+        if (it.symbol === cmp) o.selected = true;
+        CMP_PICK.appendChild(o);
+      });
+      CMP_PICK.value = cmp || '';
+    };
+    const tfPctOf = (d) => {
+      const pts = cmpPoints(d);
+      if (pts.length < 2) return NaN;
+      const a = pts[0].o > 0 ? pts[0].o : pts[0].c;
+      const b = pts[pts.length - 1].c;
+      return a > 0 ? (b - a) / a * 100 : NaN;
+    };
+    const updateCmpHead = () => {
+      if (!CMP || !cmp) return;
+      const q = items.find((x) => x.symbol === cmp);
+      const d = cmpDetail;
+      const it = d || q || { digits: /XAU|DX-Y/.test(cmp) ? 2 : 4 };
+      const dg = cmpDigits(it);
+      const pts = cmpPoints(d);
+      const lastC = pts.length ? pts[pts.length - 1].c : NaN;
+      const liveP = q && Number(q.price) > 0 ? Number(q.price) : lastC;
+      if (CMP_NAME) setTxt(CMP_NAME, prettyPair(cmp));
+      if (CMP_PRICE) setTxt(CMP_PRICE, Number.isFinite(liveP) ? fmtPx(liveP, dg) : '—');
+      if (CMP_CHG) {
+        const pct = tfPctOf(d);
+        if (!Number.isFinite(pct)) {
+          setTxt(CMP_CHG, '—');
+          CMP_CHG.className = 'fx-cmp-chg';
+        } else {
+          setTxt(CMP_CHG, (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '') + (pct > 0 ? '+' : '') + pct.toFixed(2) + '% · ' + rangeTag());
+          CMP_CHG.className = 'fx-cmp-chg ' + (pct > 0 ? 'mk-up' : pct < 0 ? 'mk-down' : '');
+        }
+      }
+      if (CHG) {
+        const pct = tfPctOf(detail);
+        if (Number.isFinite(pct)) {
+          setTxt(CHG, (pct > 0 ? '▲ ' : pct < 0 ? '▼ ' : '') + (pct > 0 ? '+' : '') + pct.toFixed(2) + '% · ' + rangeTag());
+          CHG.className = 'mk-chg ' + tone(pct);
+        }
+      }
+    };
+    const updateCmpMode = () => {
+      const on = !!cmp;
+      if (stage) stage.classList.toggle('has-cmp', on);
+      if (CMP) CMP.hidden = !on;
+      if (!on) {
+        cmpDetail = null;
+        cmpState = '';
+        if (CMP_PICK) CMP_PICK.value = '';
+        setHead(current());
+      }
+      resize();
+      draw();
+    };
+    const swapMain = () => {
+      if (!cmp) return;
+      const old = sel;
+      const next = cmp;
+      cmp = old;
+      sel = next;
+      hover = null;
+      resetSetup();
+      resetCheck();
+      renderAlerts();
+      renderList();
+      setHead(detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel));
+      detail = null;
+      chartState = 'loading';
+      selectedId = null;
+      clearDrawState();
+      shareUrl();
+      updateCmpMode();
+      loadChart(false).then(chartStatus);
+      loadCmp(false);
+      draw();
+      track('forex');
+    };
+    const loadCmp = async (force) => {
+      if (!cmp) return;
+      const key = range + '|' + cmp;
+      const hit = cmpCache.get(key);
+      if (!force && hit && Date.now() - hit.at < 25000) {
+        cmpDetail = hit.item;
+        cmpState = 'ok';
+        draw();
+        return;
+      }
+      cmpState = 'loading';
+      cmpDetail = null;
+      draw();
+      try {
+        const data = await getMarket('symbol=' + encodeURIComponent(cmp) + '&range=' + encodeURIComponent(range));
+        if (!data || !data.item) throw new Error('no chart');
+        cmpDetail = data.item;
+        cmpState = 'ok';
+        cmpCache.set(key, { at: Date.now(), item: data.item });
+        draw();
+        return;
+      } catch (e) { /* the saved snapshot is tried below */ }
+      const s = await loadSnap();
+      const it = s && Array.isArray(s.items) ? s.items.find((x) => x.symbol === cmp) : null;
+      const by = s && s.charts ? s.charts : null;
+      let pts = null;
+      if (by) {
+        if (by[range] && !Array.isArray(by[range])) pts = by[range][cmp] || null;
+        else if (range === '1d' && Array.isArray(by[cmp])) pts = by[cmp];
+      }
+      const clean = Array.isArray(pts) ? pts.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
+      if (!it || !clean.length) {
+        cmpState = 'error';
+        draw();
+        return;
+      }
+      cmpDetail = Object.assign({}, it, { points: clean });
+      cmpState = 'snap';
+      draw();
+    };
+    const drawCmp = () => {
+      if (!CMP || CMP.hidden) return;
+      updateCmpHead();
+      if (!CMP_CANVAS || !cctx) return;
+      const g = cctx;
+      const w = CW, h = CH;
+      if (!w || !h) return;
+      g.clearRect(0, 0, w, h);
+      g.fillStyle = '#131722';
+      g.fillRect(0, 0, w, h);
+      const font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      const fontB = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      const it = cmpDetail || items.find((x) => x.symbol === cmp) || null;
+      const dg = cmpDigits(it);
+      const inc = cmpDetail ? cmpPoints(cmpDetail) : [];
+      const pL = padL, pR = 68, pT = 8, pB = 20;
+      const plotW2 = Math.max(10, w - pL - pR);
+      const chartB2 = h - pB;
+      if (!inc.length) {
+        g.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        g.fillStyle = '#b2b5be';
+        g.textAlign = 'center';
+        const msg = cmpState === 'loading' ? ['Loading the second chart…']
+          : cmpState === 'snap' ? ['The second chart is the last saved one — the live feed is not answering right now.']
+            : ['The second chart did not answer', 'Tap Refresh to try again.'];
+        const y0 = h / 2 - (msg.length - 1) * 8 + 3;
+        msg.forEach((line, i) => g.fillText(line, w / 2, y0 + i * 16, w - 24));
+        return;
+      }
+      if (!geo.ok) {
+        g.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        g.fillStyle = '#b2b5be';
+        g.textAlign = 'center';
+        g.fillText('Waiting for the main chart…', w / 2, h / 2 + 4, w - 24);
+        return;
+      }
+      /* the main chart's time axis: a bar's timestamp maps to its x on the main chart */
+      const mt = geo.pts;
+      const mn = mt.length;
+      const t0 = mt[0].t, t1 = mt[mn - 1].t;
+      const mainX = (t) => {
+        if (t < t0 || t > t1) return null;
+        if (t <= t0) return geo.xOf(0);
+        if (t >= t1) return geo.xOf(mn - 1);
+        let a = 0, b = mn - 1;
+        while (b - a > 1) {
+          const m = (a + b) >> 1;
+          if (mt[m].t <= t) a = m; else b = m;
+        }
+        const span = Math.max(1, mt[b].t - mt[a].t);
+        return geo.xOf(a) + (geo.xOf(b) - geo.xOf(a)) * ((t - mt[a].t) / span);
+      };
+      const pts = inc.map((p) => ({ p: p, x: mainX(p.t) })).filter((o) => o.x != null);
+      if (!pts.length) {
+        g.font = '500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        g.fillStyle = '#b2b5be';
+        g.textAlign = 'center';
+        g.fillText('No ' + prettyPair(cmp) + ' candles over this time span.', w / 2, h / 2 + 4, w - 24);
+        return;
+      }
+      let lo = Infinity, hi = -Infinity;
+      pts.forEach((o) => {
+        lo = Math.min(lo, o.p.l, o.p.c);
+        hi = Math.max(hi, o.p.h, o.p.c);
+      });
+      if (cmpDetail && cmpDetail.prev != null) { lo = Math.min(lo, cmpDetail.prev); hi = Math.max(hi, cmpDetail.prev); }
+      if (!Number.isFinite(lo) || !Number.isFinite(hi)) { lo = 0; hi = 1; }
+      if (hi <= lo) { hi = lo + Math.max(0.5, lo * 0.01); lo -= Math.max(0.5, lo * 0.01); }
+      const pad = (hi - lo) * 0.08;
+      lo -= pad; hi += pad;
+      const yOf = (v) => chartB2 - (v - lo) / (hi - lo) * (chartB2 - pT);
+      const px = (v) => fmtPx(v, dg);
+      const dash = (on) => { g.setLineDash(on ? [2, 3] : []); };
+      g.font = font;
+      g.textAlign = 'left';
+      g.lineWidth = 1;
+      dash(true);
+      for (let k = 0; k <= 4; k += 1) {
+        const v = lo + (hi - lo) * k / 4;
+        const y = yOf(v);
+        g.strokeStyle = 'rgba(240,243,250,.07)';
+        g.beginPath();
+        g.moveTo(pL, y);
+        g.lineTo(pL + plotW2, y);
+        g.stroke();
+        g.fillStyle = '#787b86';
+        g.fillText(px(v), pL + plotW2 + 7, y + 3.5);
+      }
+      const ticks = Math.min(5, mn);
+      for (let k = 0; k < ticks; k += 1) {
+        const i = Math.round(k * (mn - 1) / Math.max(1, ticks - 1));
+        const tx = geo.xOf(i);
+        g.strokeStyle = 'rgba(240,243,250,.06)';
+        g.beginPath();
+        g.moveTo(tx, pT);
+        g.lineTo(tx, chartB2);
+        g.stroke();
+        const label = range === '1mo' || range === '4h' ? day(mt[i].t)
+          : range === '1d' ? clock(mt[i].t)
+            : day(mt[i].t) + ' ' + clock(mt[i].t);
+        g.fillStyle = '#787b86';
+        g.textAlign = 'center';
+        g.fillText(label, clamp(tx, pL + 22, pL + plotW2 - 22), h - 5);
+      }
+      dash(false);
+      if (cmpDetail && cmpDetail.prev != null) {
+        const y = yOf(cmpDetail.prev);
+        dash(true);
+        g.strokeStyle = 'rgba(41,98,255,.75)';
+        g.beginPath();
+        g.moveTo(pL, y);
+        g.lineTo(pL + plotW2, y);
+        g.stroke();
+        dash(false);
+      }
+      const cw2 = Math.max(1.4, Math.min(9, geo.cw || 4));
+      pts.forEach((o) => {
+        const p = o.p;
+        const col = p.c >= p.o ? '#26a69a' : '#ef5350';
+        g.strokeStyle = col;
+        g.lineWidth = 1;
+        g.beginPath();
+        g.moveTo(o.x, yOf(p.h));
+        g.lineTo(o.x, yOf(p.l));
+        g.stroke();
+        const yO = yOf(p.o), yC = yOf(p.c);
+        g.fillStyle = col;
+        g.fillRect(o.x - cw2 / 2, Math.min(yO, yC), cw2, Math.max(1, Math.abs(yC - yO)));
+      });
+      const last = pts[pts.length - 1].p;
+      const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
+      const ly = clamp(yOf(last.c), pT + 2, chartB2 - 2);
+      const tagW = Math.max(44, pR - 6);
+      dash(true);
+      g.strokeStyle = hexA(lastCol, 0.8);
+      g.beginPath();
+      g.moveTo(pL, yOf(last.c));
+      g.lineTo(pL + plotW2, yOf(last.c));
+      g.stroke();
+      dash(false);
+      const ty = clamp(ly - 8, pT, Math.max(pT, h - pB - 16));
+      g.fillStyle = lastCol;
+      g.fillRect(pL + plotW2 + 2, ty, tagW, 16);
+      g.fillStyle = '#fff';
+      g.textAlign = 'left';
+      g.font = fontB;
+      g.fillText(px(last.c), pL + plotW2 + 7, ty + 11.5, tagW - 10);
+      g.font = '900 13px "Arial Black", Impact, Arial, sans-serif';
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(240,243,250,.32)';
+      g.fillText('TM', pL + 6, chartB2 - 6);
     };
 
     const commitMark = (d) => {
@@ -3042,11 +3353,13 @@
       const q = new URLSearchParams();
       q.set('symbol', shareCode(sel));
       if (range !== '1d') q.set('range', range);
+      if (cmp) q.set('compare', shareCode(cmp));
       try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (e) { /* ignore */ }
     };
 
     const pick = (symbol, pre) => {
       if (!symbol) return;
+      if (cmp && symbol === cmp) cmp = cmp === symbol ? (sel !== symbol ? sel : '') : cmp;
       sel = symbol;
       hover = null;
       resetSetup();
@@ -3058,9 +3371,9 @@
       chartState = 'loading';
       selectedId = null;
       clearDrawState();
-      draw();
       shareUrl();
       loadChart(false).then(chartStatus);
+      if (cmp) loadCmp(false);
       track('forex');
     };
 
@@ -3124,6 +3437,7 @@
       renderAlerts();
       if (!stale) { checkAlerts(); checkOpenTrades(); }
       renderJournal();
+      if (cmp) loadCmp(false);
       busy = false;
     };
 
@@ -3365,9 +3679,12 @@
         selectedId = null;
         clearDrawState();
         renderCheck();
+        cmpDetail = null;
+        if (cmp) cmpState = 'loading';
         draw();
         shareUrl();
         loadChart(false).then(chartStatus);
+        if (cmp) loadCmp(false);
         track('forex');
       });
     });
@@ -3415,6 +3732,25 @@
         const v = PICK.value;
         if (v && v !== sel) pick(v);
         track('forex');
+      });
+    }
+    if (CMP_PICK) {
+      CMP_PICK.addEventListener('change', () => {
+        const raw = CMP_PICK.value;
+        const code = raw ? codeOf(raw) : '';
+        cmp = code && code !== sel ? code : '';
+        cmpDetail = null;
+        cmpState = '';
+        updateCmpMode();
+        shareUrl();
+        if (cmp) loadCmp(false);
+        track('forex');
+      });
+    }
+    if (CMP_CANVAS) {
+      CMP_CANVAS.addEventListener('click', () => {
+        if (!cmp) return;
+        swapMain();
       });
     }
     const onFsChange = () => {
@@ -3484,6 +3820,9 @@
     renderSetup();
     renderCheck();
     renderAlerts();
+    fillCmpPick();
+    updateCmpMode();
+    if (cmp) loadCmp(false);
     draw();
     setStatus('Loading the rates…');
     (async () => {

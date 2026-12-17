@@ -93,6 +93,9 @@
             <button class="sky-btn" type="button" data-fx-range="1d" aria-pressed="true" aria-label="1 day — 5-minute candles from the latest session">1D</button>
             <button class="sky-btn" type="button" data-fx-range="5d" aria-pressed="false" aria-label="5 days — 30-minute candles">5D</button>
             <button class="sky-btn" type="button" data-fx-range="1mo" aria-pressed="false" aria-label="1 month — daily candles">1M</button>
+            <select class="fx-cmp-pick" id="fx-cmp-pick" aria-label="Compare with a second pair">
+              <option value="">Compare: off</option>
+            </select>
             <button class="sky-btn sky-btn--ghost" type="button" id="fx-refresh">Refresh</button>
             <button class="sky-btn" type="button" id="fx-ind-btn" aria-expanded="false" aria-controls="fx-ind">Indicators</button>
             <button class="sky-btn" type="button" id="fx-shade-btn" aria-pressed="false">Session shading</button>
@@ -118,6 +121,14 @@
           </div>
           <div class="mk-stage" id="fx-stage">
             <canvas id="fx-canvas" tabindex="0" aria-label="Live candlestick chart of the selected currency pair. Move your finger or pointer over the chart to read each candle's open, high, low, close and volume, or use the tool rail to draw levels, trendlines, zones, Fibonacci retracements and pen lines on it."></canvas>
+            <div class="fx-cmp" id="fx-cmp" hidden>
+              <div class="fx-cmp-head">
+                <span class="fx-cmp-nm" id="fx-cmp-name">—</span>
+                <span class="fx-cmp-px" id="fx-cmp-price">—</span>
+                <span class="fx-cmp-chg" id="fx-cmp-chg">—</span>
+              </div>
+              <canvas class="fx-cmp-canvas" id="fx-cmp-canvas" aria-label="Second pair's candlestick chart, stacked under the main chart over the same time axis. Tap it to make this pair the main chart."></canvas>
+            </div>
             <div class="mk-head">
               <div>
                 <span class="guide-tag" id="fx-meta">gold · COMEX futures · COMEX · USD</span>
@@ -330,6 +341,7 @@
           <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: teal when it closes above its open, red when it closes below. The dotted blue line is the previous session's close, the dotted line in the last candle's colour is the last price (its tag shows the price and, while the bar is still running, the countdown to bar close), the bars at the bottom are volume where the feed has volume, and the chart is drawn over a dark charting-platform grid with the Tube Media mark and a UTC clock.</li>
           <li><strong>Timeframes and ranges</strong> — “15m” is 15-minute candles over 5 days, “1H” is 1-hour candles over 5 days, “4H” is 4-hour candles grouped from hourly candles over 1 month, “1D” is 5-minute candles from the latest session, “5D” is 30-minute candles, “1M” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
           <li><strong>Indicators</strong> — tap <strong>Indicators</strong> and switch on any of the best five: <strong>SMA 20</strong> and <strong>EMA 50</strong> lines and <strong>Bollinger Bands (20, 2)</strong> on the price chart, plus <strong>RSI 14</strong> (with 30/50/70 guides) and <strong>MACD (12, 26, 9)</strong> (line, signal and histogram) in their own panes underneath. They are calculated in your browser from the same candles, and the legend over the chart shows their latest values.</li>
+          <li><strong>Compare two pairs</strong> — pick a second pair in <strong>Compare</strong> above the chart and both charts stack over the same time axis, each with its pair name, live rate and percentage change over the chosen timeframe; tap the lower chart to make it the main chart (the previous main pair becomes the comparison). Both charts use the same live / snapshot feed and the timeframes, and the choice is kept in the address bar so the comparison can be shared.</li>
           <li><strong>Session shading</strong> — switch on <strong>Session shading</strong> above the chart and the candle area is tinted by the forex session each bar falls in (Sydney, Tokyo, London, New York), with a shade of its own for the London–New York overlap (a bar where two sessions run at once blends their shades). Session names are marked along the bottom of the chart with a small legend over the chart. It uses the same standard session hours and daylight saving as the Market sessions card, works on every timeframe, and sends nothing anywhere.</li>
           <li><strong>Pre-trade checklist</strong> — beside the Trade setup card: tick trend and structure, level or zone quality, a sensible entry, the stop beyond structure and the right session with no high-impact news minute; R:R (at least 1:2) and the risk cap (your chosen % of the account) are measured from the setup. It scores the setup out of 100 with a pass line of 70 and a one-line verdict, and builds a copyable plan with a link carrying the pair, timeframe, entry, stop and targets in the address bar (plus a share sheet and a chart PNG).</li>
           <li><strong>Trade journal</strong> — save each priced setup (pair, direction, entry, stop, targets, R:R, the open session at the time, a note and the date) from the Trade setup card, mark it win, loss, breakeven or still open to record its R result (win = +R:R to target 1, loss = −1R, breakeven = 0R), and see the running totals: trades, win rate, average R, best and worst trade and a per-pair breakdown. Every trade still marked <strong>Still open</strong> shows its live unrealised result in pips and in R against the current rate on the board, plus how far the rate is from the stop and target 1, updated on each 60-second live refresh; when the live rate reaches the stop or target 1 a note appears on the page (and a browser notification, if you allow notifications) and you mark it Win or Loss yourself — nothing is marked for you. The Results panel turns your closed trades into the numbers that matter — average win in R, average loss in R, expectancy per trade in R, profit factor and the largest drawdown in R — with a small equity-curve chart of the running R after each closed trade, and says plainly when there are too few closed trades to be meaningful. Entries stay in this browser's localStorage only; export JSON or CSV to keep a backup and import it back on another device.</li>
