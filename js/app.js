@@ -1796,9 +1796,11 @@
     if (!form) return;
     const pairEl = $('#fxr-pair'), balEl = $('#fxr-bal'), riskEl = $('#fxr-risk-pct');
     const entryEl = $('#fxr-entry'), stopEl = $('#fxr-stop'), targetEl = $('#fxr-target');
+    const target2El = $('#fxr-target2'), shareEl = $('#fxr-share');
     const outRisk = $('#fxr-out-risk'), outSub = $('#fxr-out-sub'), outStop = $('#fxr-out-stop');
     const outPip = $('#fxr-out-pip'), outSize = $('#fxr-out-size'), outRR = $('#fxr-out-rr');
-    const outProfit = $('#fxr-out-profit'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
+    const outProfit = $('#fxr-out-profit'), outProfit2 = $('#fxr-out-profit2'), outTotal = $('#fxr-out-total');
+    const outBlend = $('#fxr-out-blend'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
     let items = [];
     let ratesReady = false;
     const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1852,8 +1854,17 @@
       const sym = pairEl ? pairEl.value : 'XAUUSD=X';
       const m = metaOf(sym);
       const bal = numOf(balEl), rp = numOf(riskEl);
-      const e = numOf(entryEl), s = numOf(stopEl), t = numOf(targetEl);
+      const e = numOf(entryEl), s = numOf(stopEl), t = numOf(targetEl), t2 = numOf(target2El);
       const hasE = Number.isFinite(e), hasS = Number.isFinite(s), hasT = Number.isFinite(t);
+      const hasT2 = Number.isFinite(t2);
+      let sharePct = 50;
+      if (shareEl) {
+        const rawShare = String(shareEl.value ?? '').trim();
+        if (rawShare !== '') {
+          const sv = parseFloat(rawShare);
+          if (Number.isFinite(sv)) sharePct = Math.max(0, Math.min(100, sv));
+        }
+      }
       const hasBal = Number.isFinite(bal);
       const riskMoney = hasBal && Number.isFinite(rp) ? bal * rp / 100 : NaN;
       const warns = [];
@@ -1873,6 +1884,14 @@
       const conv = m.index ? NaN : toUsd(m.quote);
       const pipVal = Number.isFinite(conv) ? pvQuote * conv : NaN;
       const targetPips = hasE && hasT ? Math.abs(t - e) / m.step : NaN;
+      const long = hasE && hasT && t !== e ? t > e : 0;
+      const t2Beyond = hasT2 && long !== 0 && (long ? t2 > t : t2 < t);
+      if (hasT2 && long !== 0 && !t2Beyond) {
+        warns.push(long
+          ? 'Target 2 is not beyond target 1 in the trade\'s direction — this is a long, so target 2 belongs above target 1.'
+          : 'Target 2 is not beyond target 1 in the trade\'s direction — this is a short, so target 2 belongs below target 1.');
+      }
+      const target2Pips = t2Beyond ? Math.abs(t2 - e) / m.step : NaN;
       let lots = NaN;
       if (!stopWrong && Number.isFinite(riskMoney) && riskMoney > 0 && Number.isFinite(stopPips) && stopPips > 0 && Number.isFinite(pipVal) && pipVal > 0) {
         lots = riskMoney / (stopPips * pipVal);
@@ -1880,6 +1899,14 @@
       const units = Number.isFinite(lots) && m.lot > 0 ? lots * m.lot : NaN;
       const rr = !stopWrong && hasE && hasS && hasT && t !== e && Number.isFinite(stopPips) && stopPips > 0 ? targetPips / stopPips : NaN;
       const profit = !stopWrong && Number.isFinite(lots) && hasE && hasT && t !== e && Number.isFinite(pipVal) ? lots * targetPips * pipVal : NaN;
+      const share1 = sharePct / 100;
+      const split = t2Beyond && !stopWrong && Number.isFinite(profit);
+      const profit1 = split ? profit * share1 : profit;
+      const profit2 = split && Number.isFinite(lots) && Number.isFinite(pipVal) ? lots * target2Pips * pipVal * (1 - share1) : NaN;
+      const totalProfit = split && Number.isFinite(profit1) && Number.isFinite(profit2) ? profit1 + profit2 : NaN;
+      const blendRR = split && Number.isFinite(rr) && Number.isFinite(target2Pips) && Number.isFinite(stopPips) && stopPips > 0
+        ? (targetPips * share1 + target2Pips * (1 - share1)) / stopPips
+        : NaN;
       setTxt(outRisk, Number.isFinite(riskMoney) ? usd(riskMoney) : '—');
       setTxt(outSub, Number.isFinite(riskMoney)
         ? Number.isFinite(rp) && hasBal
@@ -1896,7 +1923,10 @@
           : '')
         : '—');
       setTxt(outRR, Number.isFinite(rr) ? '1 : ' + rr.toFixed(2) : '—');
-      setTxt(outProfit, Number.isFinite(profit) ? usd(profit) : '—');
+      setTxt(outProfit, Number.isFinite(profit1) ? usd(profit1) : '—');
+      setTxt(outProfit2, Number.isFinite(profit2) ? usd(profit2) : '—');
+      setTxt(outTotal, Number.isFinite(totalProfit) ? usd(totalProfit) : '—');
+      setTxt(outBlend, Number.isFinite(blendRR) ? '1 : ' + blendRR.toFixed(2) : '—');
       setTxt(warnEl, warns.join(' '));
       let note = '';
       if (ratesReady) {

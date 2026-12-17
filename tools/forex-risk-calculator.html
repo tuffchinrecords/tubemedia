@@ -114,9 +114,17 @@
             <label for="fxr-stop">Stop-loss</label>
             <input id="fxr-stop" name="stop" type="number" inputmode="decimal" step="any" placeholder="—">
           </div>
-          <div class="field fxr-wide">
-            <label for="fxr-target">Target</label>
+          <div class="field">
+            <label for="fxr-target">Target 1</label>
             <input id="fxr-target" name="target" type="number" inputmode="decimal" step="any" placeholder="—">
+          </div>
+          <div class="field">
+            <label for="fxr-target2">Target 2 (optional)</label>
+            <input id="fxr-target2" name="target2" type="number" inputmode="decimal" step="any" placeholder="—">
+          </div>
+          <div class="field fxr-wide">
+            <label for="fxr-share">Share closed at target 1 (%)</label>
+            <input id="fxr-share" name="share" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="50" value="50">
           </div>
         </div>
         <button class="btn" type="submit">Calculate risk</button>
@@ -133,7 +141,10 @@
             <div class="fxr-row"><dt>Pip value</dt><dd id="fxr-out-pip">—</dd></div>
             <div class="fxr-row"><dt>Position size</dt><dd id="fxr-out-size">—</dd></div>
             <div class="fxr-row"><dt>R:R</dt><dd id="fxr-out-rr">—</dd></div>
-            <div class="fxr-row"><dt>Profit at target</dt><dd id="fxr-out-profit">—</dd></div>
+            <div class="fxr-row"><dt>Profit at target 1</dt><dd id="fxr-out-profit">—</dd></div>
+            <div class="fxr-row"><dt>Profit at target 2</dt><dd id="fxr-out-profit2">—</dd></div>
+            <div class="fxr-row"><dt>Blended total profit</dt><dd id="fxr-out-total">—</dd></div>
+            <div class="fxr-row"><dt>Blended R:R</dt><dd id="fxr-out-blend">—</dd></div>
           </dl>
           <p class="fxr-warn" id="fxr-warn" role="status" aria-live="polite"></p>
           <p class="fxr-rates" id="fxr-rates" role="status" aria-live="polite">Reading the rates on the board…</p>
@@ -156,11 +167,13 @@
         <p><strong>Stop distance</strong> is the gap between your entry and stop-loss measured in pips (or index points for DXY). The step is 0.0001 for most pairs, 0.01 for yen pairs, gold and DXY — so a 0.0050 gap on EUR/USD is 50 pips, and a 0.50 gap on DXY is 50 points.</p>
         <p><strong>Pip value</strong> is what one pip is worth on one standard lot, in US dollars. For most pairs a standard lot is 100,000 units of the base currency, so a pip is 0.0001 × 100,000 = 10 of the quote currency, converted to dollars at the rates on the board (about $6.70 on USD/JPY at 150). Gold is 100 troy ounces per lot, so a 0.01 move is $1. DXY is an index — it has no pip value or lot size, so those rows show “—”.</p>
         <p><strong>Position size</strong> is money at risk divided by (stop distance × pip value). The answer is shown in lots and in the units that make up those lots — 100,000 units of the base currency for a currency pair, or 100 troy ounces for gold.</p>
-        <p><strong>R:R</strong> is the distance from entry to target divided by the distance from entry to stop-loss. <strong>Profit at target</strong> is the position size times the target distance times the pip value. The direction is read from your target: a target above entry is treated as a long, so the stop-loss belongs below entry; a target below entry is treated as a short, so the stop-loss belongs above.</p>
+        <p><strong>R:R</strong> is the distance from entry to target 1 divided by the distance from entry to stop-loss. <strong>Profit at target 1</strong> is the position size times the target 1 distance times the pip value. The direction is read from your target: a target above entry is treated as a long, so the stop-loss belongs below entry; a target below entry is treated as a short, so the stop-loss belongs above.</p>
+        <p><strong>Two take-profits</strong> — add an optional target 2 beyond target 1 in the trade's direction and choose what share of the position is closed at target 1 (50% by default). Profit at target 1 is that share of the position at target 1, profit at target 2 is the rest of the position at target 2, the blended total profit adds the two together, and the blended R:R weights each target's R:R by the share taken at each one. Leave target 2 blank and the whole position is shown at target 1.</p>
 
         <h2>Warnings you may see</h2>
         <ul>
           <li><strong>Stop on the wrong side of entry</strong> — your target says which way the trade is meant to go, and the stop-loss is on that same side of entry. Move it to the other side before sizing the trade.</li>
+          <li><strong>Target 2 not beyond target 1</strong> — with a target 2 filled in, it has to sit further than target 1 in the trade's direction (above target 1 for a long, below it for a short). Until it does, the target 2 and blended figures show “—”.</li>
           <li><strong>Risk above your balance</strong> — a risk % above 100 would risk more than the whole account. Lower the risk % so the money at risk stays under your balance.</li>
           <li><strong>A rate missing</strong> — when a pair's quote currency needs a rate (for example USD/JPY) that is not on the board right now, the pip value and position size cannot be shown.</li>
         </ul>
