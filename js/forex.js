@@ -127,6 +127,7 @@
     const SET_RISK = $('#fx-set-risk');
     const SET_OUT = $('#fx-set-out');
     const SET_WARN = $('#fx-set-warn');
+    const SET_LINE = $('#fx-set-line');
     const SET_LAST = $('#fx-set-last');
     const SET_CLEAR = $('#fx-set-clear');
 
@@ -939,6 +940,27 @@
         add('Money at risk', Number.isFinite(c.riskMoney) && Number.isFinite(c.lots) ? usd(c.riskMoney) + ' (' + rpStr + '% of ' + usd(c.bal) + ')' : '—');
         add('Profit at target 1', usd(c.profit1));
         if (c.has2) add('Profit at target 2', usd(c.profit2));
+      }
+      if (SET_LINE) {
+        if (c.stopWrong) {
+          SET_LINE.textContent = 'Stop-loss on the wrong side of entry';
+          SET_LINE.style.color = '#ff7a1a';
+          SET_LINE.hidden = false;
+        } else if (!c.hasE || !c.hasS) {
+          SET_LINE.hidden = true;
+        } else {
+          const bits = [];
+          if (Number.isFinite(c.rr1)) bits.push(c.has2 && Number.isFinite(c.rr2) ? 'R:R 1 : ' + c.rr1.toFixed(2) + ' / ' + c.rr2.toFixed(2) : 'R:R 1 : ' + c.rr1.toFixed(2));
+          if (Number.isFinite(c.lots)) bits.push(c.lots.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' lots');
+          if (Number.isFinite(c.riskMoney) && Number.isFinite(c.lots)) bits.push('risk ' + usd(c.riskMoney));
+          if (bits.length) {
+            SET_LINE.textContent = bits.join(' · ');
+            SET_LINE.style.color = Number.isFinite(c.rr1) && c.rr1 < 1 ? '#ff7a1a' : '#d1d4dc';
+            SET_LINE.hidden = false;
+          } else {
+            SET_LINE.hidden = true;
+          }
+        }
       }
       if (SET_WARN) {
         const w = [];

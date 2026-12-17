@@ -440,6 +440,7 @@ html.translated-rtl body{direction:rtl}
 .fx-card .mk-chg.mk-up{color:#26a69a}
 .fx-card .mk-chg.mk-down{color:#ef5350}
 .fx-ohlc{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-set-line{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fx-foot{display:flex;flex-direction:column;gap:.15rem}
 .fx-clock{display:none;font-family:var(--font-body);font-size:.72rem;font-weight:600;color:#787b86;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fx-rail{display:none}
