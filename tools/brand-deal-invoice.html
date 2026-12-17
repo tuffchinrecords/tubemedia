@@ -114,6 +114,10 @@
             <label for="inv-tax">Tax or VAT rate (% optional)</label>
             <input id="inv-tax" name="tax" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0">
           </div>
+          <div class="field">
+            <label for="inv-overdue">Days overdue (optional)</label>
+            <input id="inv-overdue" name="overdue" type="number" inputmode="numeric" min="0" max="3650" step="1" placeholder="e.g. 5">
+          </div>
         </div>
         <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — no account, no email, no upload.</p>
       </form>
@@ -136,10 +140,11 @@
           <p class="inv-note" id="inv-note"></p>
           <div class="inv-tools">
             <button class="btn" type="button" id="inv-copy">Copy invoice</button>
+            <button class="btn btn--ghost" type="button" id="inv-remind">Copy payment reminder</button>
             <button class="btn btn--ghost" type="button" id="inv-print">Print invoice</button>
           </div>
           <p class="inv-msg" id="inv-msg" role="status" aria-live="polite"></p>
-          <textarea class="inv-box" id="inv-box" readonly rows="14" aria-label="Invoice text" hidden></textarea>
+          <textarea class="inv-box" id="inv-box" readonly rows="14" aria-label="Invoice or reminder text" hidden></textarea>
         </div>
         <p class="result-note">A ready-to-send invoice for a brand deal — estimates for planning only, not tax or legal advice. Check your own tax rules before charging VAT or sales tax.</p>
       </div>
@@ -156,6 +161,7 @@
         <h2>What to put on a creator invoice</h2>
         <p>A brand deal invoice is a simple document that tells the brand exactly what they are paying for, how much, and by when. This page builds one from the numbers you enter: the <strong>invoice number</strong> comes from today's date (INV-YYYYMMDD), the <strong>issue date</strong> is today, the <strong>due date</strong> is the issue date plus your payment terms, the <strong>subtotal</strong> is your fee, <strong>tax</strong> is the optional percentage you enter, and the <strong>total due</strong> is subtotal plus tax.</p>
         <p>Put the brand's legal name in <strong>Bill to</strong> and your own name or channel in <strong>From</strong>, and name the deliverable exactly as agreed — a dedicated YouTube video, integration, Short, TikTok video, Instagram post or Reel. Keep the payment terms clear (14 days and 30 days are the usual choices), and add a tax or VAT rate only when you are registered and required to charge it.</p>
+        <p><strong>Payment reminder</strong> — if the due date has passed, enter how many days the invoice is overdue and use <strong>Copy payment reminder</strong>: it copies a short plain-text email with the invoice number, brand, amount due, due date and how many days it is overdue, ready to paste into your mail app. If your browser blocks the clipboard, the same text appears in a selectable box instead. Nothing is stored and the invoice itself does not change.</p>
 
         <h2>What good looks like</h2>
         <ul>

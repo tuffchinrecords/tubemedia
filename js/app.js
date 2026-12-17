@@ -2356,12 +2356,13 @@
     const form = $('#inv-form');
     if (!form) return;
     const brandEl = $('#inv-brand'), creatorEl = $('#inv-creator'), itemEl = $('#inv-deliverable');
-    const feeEl = $('#inv-fee'), curEl = $('#inv-currency'), termsEl = $('#inv-terms'), taxEl = $('#inv-tax');
+    const feeEl = $('#inv-fee'), curEl = $('#inv-currency'), termsEl = $('#inv-terms'), taxEl = $('#inv-tax'), overdueEl = $('#inv-overdue');
     const outTotal = $('#inv-total'), outSub = $('#inv-total-sub'), outNum = $('#inv-number');
     const outIssued = $('#inv-issued'), outDue = $('#inv-due'), outBrand = $('#inv-brand-out');
     const outCreator = $('#inv-creator-out'), outItem = $('#inv-item'), outSubtotal = $('#inv-sub');
     const outTax = $('#inv-tax-out'), noteEl = $('#inv-note');
     const copyBtn = $('#inv-copy'), printBtn = $('#inv-print'), msgEl = $('#inv-msg'), boxEl = $('#inv-box');
+    const remindBtn = $('#inv-remind');
     const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
     const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$' };
     const ITEMS = {
@@ -2413,7 +2414,9 @@
       const subtotal = Number.isFinite(fee) ? fee : NaN;
       const taxAmt = Number.isFinite(subtotal) ? subtotal * taxPct / 100 : NaN;
       const total = Number.isFinite(subtotal) ? subtotal + taxAmt : NaN;
-      return { brand: brand, creator: creator, itemKey: itemKey, item: item, cur: cur, fee: fee, terms: terms, taxPct: taxPct, issue: issue, due: due, num: num, subtotal: subtotal, taxAmt: taxAmt, total: total };
+      let overdue = numOr(overdueEl, NaN);
+      if (Number.isFinite(overdue)) overdue = Math.max(0, Math.min(3650, Math.round(overdue)));
+      return { brand: brand, creator: creator, itemKey: itemKey, item: item, cur: cur, fee: fee, terms: terms, taxPct: taxPct, issue: issue, due: due, num: num, subtotal: subtotal, taxAmt: taxAmt, total: total, overdue: overdue };
     };
     const invoiceText = (o) => {
       const lines = [];
@@ -2432,6 +2435,24 @@
       lines.push(Number.isFinite(o.total)
         ? 'Payable within ' + o.terms + ' day' + (o.terms === 1 ? '' : 's') + ' — due ' + dstr(o.due) + '.'
         : 'Enter the fee to see the total and due amount.');
+      return lines.join('\n');
+    };
+    const reminderText = (o) => {
+      const lines = [];
+      lines.push('Subject: Payment reminder — invoice ' + o.num);
+      lines.push('');
+      lines.push(o.brand ? 'Hi ' + o.brand + ' team,' : 'Hi there,');
+      lines.push('');
+      lines.push('Invoice: ' + o.num);
+      lines.push('Brand: ' + (o.brand || '—'));
+      lines.push('Amount due: ' + (Number.isFinite(o.total) ? money(o.total, o.cur) : '—'));
+      lines.push('Due date: ' + dstr(o.due));
+      lines.push('Days overdue: ' + (Number.isFinite(o.overdue) ? String(o.overdue) : '—'));
+      lines.push('');
+      lines.push('Could you let me know when payment will be made?');
+      lines.push('');
+      lines.push('Thanks,');
+      lines.push(o.creator || 'Your name');
       return lines.join('\n');
     };
     const calc = () => {
@@ -2458,14 +2479,14 @@
       if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
       if (boxEl && !boxEl.hidden) boxEl.hidden = true;
     };
-    const showBox = (text) => {
+    const showBox = (text, what) => {
       if (boxEl) {
         boxEl.value = text;
         boxEl.hidden = false;
         try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
       }
       if (msgEl) {
-        msgEl.textContent = 'Clipboard is blocked here — the invoice text is in the box below; select it and copy.';
+        msgEl.textContent = 'Clipboard is blocked here — the ' + (what || 'invoice') + ' text is in the box below; select it and copy.';
         msgEl.className = 'inv-msg is-bad';
       }
     };
@@ -2493,6 +2514,27 @@
     form.addEventListener('change', calc);
     form.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
     if (copyBtn) copyBtn.addEventListener('click', copyInvoice);
+    const copyReminder = () => {
+      const text = reminderText(read());
+      if (boxEl) boxEl.hidden = true;
+      if (msgEl) { msgEl.textContent = ''; msgEl.className = 'inv-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (msgEl) { msgEl.textContent = 'Payment reminder copied to the clipboard.'; msgEl.className = 'inv-msg'; }
+            }, () => { showBox(text, 'reminder'); });
+          } else if (msgEl) {
+            msgEl.textContent = 'Payment reminder copied to the clipboard.';
+            msgEl.className = 'inv-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text, 'reminder');
+    };
+    if (remindBtn) remindBtn.addEventListener('click', copyReminder);
     if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
     /* a link from the rate card fills the deliverable, fee and currency */
     try {
