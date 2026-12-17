@@ -148,7 +148,7 @@
 
     /* chart markup: drawings live in this browser's localStorage, per pair */
     let tool = 'cursor';
-    let color = '#c8ff2e';
+    let color = '#ffd24a';
     let selectedId = null;
     let pending = null;
     let live = null;
@@ -272,7 +272,7 @@
       padT = full ? 12 : 14;
       padB = 22;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#131722';
+      ctx.fillStyle = '#0a0906';
       ctx.fillRect(0, 0, W, H);
       const cur = current();
       const dg = cur && cur.digits != null ? cur.digits : 4;
@@ -284,7 +284,7 @@
         geo = { ok: false };
         if (OHLC) OHLC.hidden = true;
         ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-        ctx.fillStyle = '#b2b5be';
+        ctx.fillStyle = '#e8dcc0';
         ctx.textAlign = 'center';
         const msg = chartState === 'loading' ? ['Loading the chart…']
           : chartState === 'ok' ? ['No candles for this range.']
@@ -325,12 +325,12 @@
       for (let k = 0; k <= 4; k += 1) {
         const v = lo + (hi - lo) * k / 4;
         const y = yOf(v);
-        ctx.strokeStyle = 'rgba(240,243,250,.07)';
+        ctx.strokeStyle = 'rgba(255,215,120,.09)';
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(padL + plotW, y);
         ctx.stroke();
-        ctx.fillStyle = '#787b86';
+        ctx.fillStyle = '#a3926a';
         ctx.fillText(px(v), padL + plotW + 7, y + 3.5);
       }
 
@@ -342,22 +342,22 @@
           : range === '5d' ? day(pts[i].t) + ' ' + clock(pts[i].t)
             : clock(pts[i].t);
         const tx = xOf(i);
-        ctx.strokeStyle = 'rgba(240,243,250,.06)';
+        ctx.strokeStyle = 'rgba(255,215,120,.07)';
         ctx.beginPath();
         ctx.moveTo(tx, priceTop);
         ctx.lineTo(tx, volBottom);
         ctx.stroke();
-        ctx.fillStyle = '#787b86';
+        ctx.fillStyle = '#a3926a';
         ctx.textAlign = 'center';
         ctx.fillText(label, clamp(tx, padL + 22, padL + plotW - 22), H - 6);
       }
       dash(false);
 
-      /* previous close: dotted blue line */
+      /* previous close: dotted gold line */
       if (detail && detail.prev != null) {
         const y = yOf(detail.prev);
         dash(true);
-        ctx.strokeStyle = 'rgba(41,98,255,.75)';
+        ctx.strokeStyle = 'rgba(214,168,74,.7)';
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(padL + plotW, y);
@@ -370,19 +370,19 @@
         pts.forEach((p, i) => {
           const h = (p.v || 0) / maxV * (volBottom - volTop);
           if (h <= 0.4) return;
-          ctx.fillStyle = p.c >= p.o ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)';
+          ctx.fillStyle = p.c >= p.o ? 'rgba(255,210,74,.45)' : 'rgba(224,101,63,.45)';
           ctx.fillRect(xOf(i) - cw / 2, volBottom - h, cw, h);
         });
         ctx.font = fontB;
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#787b86';
+        ctx.fillStyle = '#a3926a';
         ctx.fillText('Vol', padL + 4, volTop + 10);
       }
 
-      /* candlesticks: teal up, red down */
+      /* candlesticks: gold up, copper down */
       pts.forEach((p, i) => {
         const x = xOf(i);
-        const col = p.c >= p.o ? '#26a69a' : '#ef5350';
+        const col = p.c >= p.o ? '#ffd24a' : '#e0653f';
         ctx.strokeStyle = col;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -401,7 +401,7 @@
 
       /* last price: dotted line and a tag with the price and the countdown to bar close */
       const last = pts[n - 1];
-      const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
+      const lastCol = last.c >= last.o ? '#ffd24a' : '#e0653f';
       const ly = clamp(yOf(last.c), priceTop + 2, priceBottom - 2);
       const tagW = Math.max(44, padR - 6);
       dash(true);
@@ -424,12 +424,12 @@
       const tagY = clamp(ly - tagH / 2, priceTop, Math.max(priceTop, H - padB - tagH));
       ctx.fillStyle = lastCol;
       ctx.fillRect(padL + plotW + 2, tagY, tagW, tagH);
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = '#1a1408';
       ctx.textAlign = 'left';
       ctx.font = fontB;
       ctx.fillText(px(last.c), padL + plotW + 7, tagY + 11.5, tagW - 10);
       if (cd) {
-        ctx.fillStyle = 'rgba(255,255,255,.82)';
+        ctx.fillStyle = 'rgba(20,12,4,.78)';
         ctx.font = '500 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillText(cd, padL + plotW + 7, tagY + 24, tagW - 10);
       }
@@ -437,7 +437,7 @@
       /* watermark: the Tube Media mark, bottom-left of the plot */
       ctx.font = '900 15px "Arial Black", Impact, Arial, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(240,243,250,.38)';
+      ctx.fillStyle = 'rgba(255,215,120,.35)';
       ctx.fillText('TM', padL + 6, volBottom - 6);
 
       /* drawings on the chart */
@@ -449,7 +449,7 @@
         const x = xOf(hover);
         const y = yOf(p.c);
         dash(true);
-        ctx.strokeStyle = 'rgba(224,227,235,.45)';
+        ctx.strokeStyle = 'rgba(255,225,150,.42)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x, priceTop);
@@ -462,18 +462,18 @@
         dash(false);
         ctx.font = fontB;
         const py = clamp(y - 8, priceTop, H - padB - 16);
-        ctx.fillStyle = '#2a2e39';
+        ctx.fillStyle = '#221c10';
         ctx.fillRect(padL + plotW + 2, py, tagW, 16);
-        ctx.fillStyle = '#f0f3fa';
+        ctx.fillStyle = '#ffe9b0';
         ctx.textAlign = 'left';
         ctx.fillText(px(p.c), padL + plotW + 7, py + 11.5, tagW - 10);
         const tLabel = (range === '1mo' ? day(p.t) : day(p.t) + ' ' + clock(p.t)) + ' UTC';
         ctx.font = font;
         const tW = ctx.measureText(tLabel).width + 12;
         const tx = clamp(x - tW / 2, padL, Math.max(padL, padL + plotW - tW));
-        ctx.fillStyle = '#2a2e39';
+        ctx.fillStyle = '#221c10';
         ctx.fillRect(tx, H - 18, tW, 16);
-        ctx.fillStyle = '#f0f3fa';
+        ctx.fillStyle = '#ffe9b0';
         ctx.textAlign = 'center';
         ctx.fillText(tLabel, tx + tW / 2, H - 6);
         if (OHLC) {
@@ -481,7 +481,7 @@
           const line = 'O ' + px(p.o) + '  H ' + px(p.h) + '  L ' + px(p.l) + '  C ' + px(p.c) + vol;
           if (OHLC.textContent !== line || OHLC.hidden) {
             OHLC.textContent = line;
-            OHLC.style.color = p.c >= p.o ? '#26a69a' : '#ef5350';
+            OHLC.style.color = p.c >= p.o ? '#ffd24a' : '#e0653f';
             OHLC.hidden = false;
           }
         }
@@ -680,7 +680,7 @@
       const th = 15;
       const bx = clamp(x, padL, Math.max(padL, padL + geo.plotW - tw));
       const by = clamp(y, geo.priceTop, Math.max(geo.priceTop, H - padB - th));
-      ctx.fillStyle = 'rgba(19,23,34,.94)';
+      ctx.fillStyle = 'rgba(10,9,6,.94)';
       ctx.strokeStyle = hexA(col, 0.55);
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -695,7 +695,7 @@
     const dotAt = (x, y, col) => {
       ctx.beginPath();
       ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#131722';
+      ctx.fillStyle = '#0a0906';
       ctx.fill();
       ctx.strokeStyle = col;
       ctx.lineWidth = 2;
@@ -711,7 +711,7 @@
       if (live && (!live.r || live.r === range)) list.push(live);
       if (pending && (!pending.r || pending.r === range)) list.push(pending);
       list.forEach((d) => {
-        const col = d.color || '#c8ff2e';
+        const col = d.color || '#ffd24a';
         const pts = Array.isArray(d.pts) ? d.pts : [];
         if (!pts.length) return;
         const sel = d.id && d.id === selectedId;
@@ -803,7 +803,7 @@
       });
       if (pending && pending.pts.length) {
         const p0 = pending.pts[0];
-        dotAt(xOfT(p0.t), yOfP(p0.p), pending.color || '#c8ff2e');
+        dotAt(xOfT(p0.t), yOfP(p0.p), pending.color || '#ffd24a');
       }
     };
 
@@ -955,7 +955,7 @@
           if (Number.isFinite(c.riskMoney) && Number.isFinite(c.lots)) bits.push('risk ' + usd(c.riskMoney));
           if (bits.length) {
             SET_LINE.textContent = bits.join(' · ');
-            SET_LINE.style.color = Number.isFinite(c.rr1) && c.rr1 < 1 ? '#ff7a1a' : '#d1d4dc';
+            SET_LINE.style.color = Number.isFinite(c.rr1) && c.rr1 < 1 ? '#ff7a1a' : '#ffe9b0';
             SET_LINE.hidden = false;
           } else {
             SET_LINE.hidden = true;
@@ -1025,7 +1025,7 @@
         if (Number.isFinite(yS)) box(yE, yS, 'rgba(239,83,80,.16)');
       }
       const lines = [];
-      if (Number.isFinite(yE)) lines.push({ y: yE, col: '#4c8dff', label: 'Entry · ' + fmtPx(e, dg), main: true });
+      if (Number.isFinite(yE)) lines.push({ y: yE, col: '#ffe9b0', label: 'Entry · ' + fmtPx(e, dg), main: true });
       if (Number.isFinite(y1)) lines.push({ y: y1, col: '#26a69a', label: 'Target 1 · ' + fmtPx(t1, dg) });
       if (Number.isFinite(y2)) lines.push({ y: y2, col: '#26a69a', label: 'Target 2 · ' + fmtPx(t2, dg) });
       if (Number.isFinite(yS)) lines.push({ y: yS, col: '#ef5350', label: 'Stop · ' + fmtPx(s, dg) });
