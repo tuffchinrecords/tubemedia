@@ -657,6 +657,14 @@ body.fx-locked .section{content-visibility:visible}
 .fx-j-cal-hint{font-size:.78rem;color:var(--muted);margin:0}
 .fx-j-cal-sel{font-size:.78rem;font-weight:600;color:var(--ink-2);margin:0 0 .2rem}
 .fx-j-cal-list{display:grid;gap:.4rem}
+.fx-j-cal-d.has-note{position:relative}
+.fx-j-cal-mark{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+.fx-j-cal-note{font-size:.8rem;color:var(--ink);background:var(--bg-2);border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:.45rem .6rem;margin:0;word-break:break-word}
+.fx-j-cal-notebox{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.15rem}
+.fx-j-cal-notein{flex:1 1 200px;min-width:0;font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:10px;padding:.45rem .55rem}
+.fx-j-cal-notein:focus{border-color:var(--lime);outline:none}
+.fx-j-cal-notebtn{font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.4rem .6rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
+.fx-j-cal-notebtn:hover,.fx-j-cal-notebtn:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
 .fx-j-years{display:grid;gap:.4rem}
 .fx-j-weekdays{display:grid;gap:.4rem}
 .fx-j-yrep{display:grid;gap:.5rem;margin-top:.6rem}

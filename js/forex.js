@@ -2503,6 +2503,27 @@
       const dd = d.getDate();
       return d.getFullYear() + '-' + (mm < 10 ? '0' + mm : mm) + '-' + (dd < 10 ? '0' + dd : dd);
     };
+    /* day notes on the month calendar: short notes per day, this device only */
+    const NOTE_KEY = 'tm_fx_jnotes_v1';
+    let jNotes = {};
+    const loadNotes = () => {
+      jNotes = {};
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(NOTE_KEY) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          Object.keys(raw).forEach((k) => {
+            const t = String(raw[k] == null ? '' : raw[k]).trim().slice(0, 160);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(k) && t) jNotes[k] = t;
+          });
+        }
+      } catch (e) { jNotes = {}; }
+    };
+    const saveNotes = () => {
+      try {
+        if (Object.keys(jNotes).length) window.localStorage.setItem(NOTE_KEY, JSON.stringify(jNotes));
+        else window.localStorage.removeItem(NOTE_KEY);
+      } catch (e) { /* storage off */ }
+    };
     const renderCalendar = () => {
       if (!J_CAL_GRID) return;
       const now = new Date();
@@ -2539,14 +2560,15 @@
       for (let day = 1; day <= days; day += 1) {
         const k = y + '-' + (mo + 1 < 10 ? '0' + (mo + 1) : String(mo + 1)) + '-' + (day < 10 ? '0' + day : String(day));
         const g = byDay[k];
+        const nk = jNotes[k];
         const cell = document.createElement('button');
         cell.type = 'button';
-        cell.className = 'fx-j-cal-d' + (g ? ' has' : '') + (calSel === k ? ' is-on' : '');
+        cell.className = 'fx-j-cal-d' + (g ? ' has' : '') + (nk ? ' has-note' : '') + (calSel === k ? ' is-on' : '');
         cell.dataset.fxCalDay = k;
         cell.setAttribute('aria-pressed', String(calSel === k));
         cell.setAttribute('aria-label', day + ' ' + mname + (g
           ? ': ' + g.list.length + ' closed trade' + (g.list.length === 1 ? '' : 's') + ', ' + jR(g.r)
-          : ': no closed trades'));
+          : ': no closed trades') + (nk ? ', has a note' : ''));
         const num = document.createElement('b');
         num.textContent = String(day);
         const rEl = document.createElement('em');
@@ -2560,6 +2582,12 @@
         }
         cell.appendChild(num);
         cell.appendChild(rEl);
+        if (nk) {
+          const mark = document.createElement('i');
+          mark.className = 'fx-j-cal-mark';
+          mark.setAttribute('aria-hidden', 'true');
+          cell.appendChild(mark);
+        }
         J_CAL_GRID.appendChild(cell);
       }
       if (J_CAL_LIST) {
@@ -2567,7 +2595,7 @@
         if (!calSel) {
           const p = document.createElement('p');
           p.className = 'fx-j-cal-hint';
-          p.textContent = 'Tap a day to list its closed trades.';
+          p.textContent = 'Tap a day to list its closed trades and add a note.';
           J_CAL_LIST.appendChild(p);
         } else {
           const g = byDay[calSel];
@@ -2579,6 +2607,13 @@
           p.className = 'fx-j-cal-sel';
           p.textContent = label + (g ? ' · ' + g.list.length + ' closed · ' + jR(g.r) : ' · no closed trades');
           J_CAL_LIST.appendChild(p);
+          const noteText = jNotes[calSel] || '';
+          if (noteText) {
+            const np = document.createElement('p');
+            np.className = 'fx-j-cal-note';
+            np.textContent = noteText;
+            J_CAL_LIST.appendChild(np);
+          }
           if (g) {
             g.list.forEach((e) => {
               const row = document.createElement('div');
@@ -2592,6 +2627,31 @@
               J_CAL_LIST.appendChild(row);
             });
           }
+          const box = document.createElement('div');
+          box.className = 'fx-j-cal-notebox';
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = 'fx-j-cal-notein';
+          inp.className = 'fx-j-cal-notein';
+          inp.maxLength = 160;
+          inp.value = noteText;
+          inp.placeholder = 'Add a note for this day (up to 160 characters)';
+          inp.setAttribute('aria-label', 'Note for ' + label);
+          const save = document.createElement('button');
+          save.type = 'button';
+          save.className = 'fx-j-cal-notebtn';
+          save.dataset.fxCalNote = 'save';
+          save.textContent = noteText ? 'Save note' : 'Add note';
+          const clr = document.createElement('button');
+          clr.type = 'button';
+          clr.className = 'fx-j-cal-notebtn';
+          clr.dataset.fxCalNote = 'clear';
+          clr.textContent = 'Clear note';
+          if (!noteText) clr.hidden = true;
+          box.appendChild(inp);
+          box.appendChild(save);
+          box.appendChild(clr);
+          J_CAL_LIST.appendChild(box);
         }
       }
     };
@@ -3398,6 +3458,7 @@
     };
     const wireJournal = () => {
       loadJournal();
+      loadNotes();
       renderJournal();
       if (J_SAVE) J_SAVE.addEventListener('click', saveCurrentSetup);
       if (J_LIST) {
@@ -3421,6 +3482,31 @@
           calSel = calSel === b.dataset.fxCalDay ? '' : b.dataset.fxCalDay;
           renderCalendar();
           track('forex');
+        });
+      }
+      if (J_CAL_LIST) {
+        const saveDayNote = (clear) => {
+          if (!calSel) return;
+          const inp = $('#fx-j-cal-notein');
+          const text = clear ? '' : String(inp && inp.value != null ? inp.value : '').trim().slice(0, 160);
+          if (text) jNotes[calSel] = text;
+          else delete jNotes[calSel];
+          saveNotes();
+          renderCalendar();
+          track('forex');
+        };
+        J_CAL_LIST.addEventListener('click', (e) => {
+          const b = e.target && e.target.closest ? e.target.closest('button[data-fx-cal-note]') : null;
+          if (!b || !b.dataset.fxCalNote) return;
+          saveDayNote(b.dataset.fxCalNote === 'clear');
+        });
+        J_CAL_LIST.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          const t = e.target;
+          if (t && t.id === 'fx-j-cal-notein') {
+            e.preventDefault();
+            saveDayNote(false);
+          }
         });
       }
       if (J_JSON) J_JSON.addEventListener('click', () => {
