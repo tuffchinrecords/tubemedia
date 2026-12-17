@@ -25,7 +25,16 @@ const PAIRS = [
 /* Yahoo lists gold as the COMEX gold future, not spot: XAUUSD=X has no chart,
    so the gold row falls back to GC=F and says so in its label */
 const ALT = { 'XAUUSD=X': 'GC=F' };
-const RANGES = { '1d': '5m', '5d': '30m', '1mo': '1d' };
+/* small hours and the wider ranges: each key is the range the page asks for,
+   with the Yahoo range, its interval and, for 4h, the aggregation step */
+const RANGES = {
+  '15m': { y: '5d', i: '15m' },
+  '1h': { y: '5d', i: '60m' },
+  '4h': { y: '1mo', i: '60m', agg: 4 },
+  '1d': { y: '1d', i: '5m' },
+  '5d': { y: '5d', i: '30m' },
+  '1mo': { y: '1mo', i: '1d' }
+};
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const YAHOO_HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
 
@@ -89,7 +98,28 @@ function resolve(raw) {
   return '';
 }
 
-function parse(symbol, result, withPoints) {
+/* Yahoo has no 4-hour interval: hourly candles are grouped into 4-hour bars */
+function aggregate(points, hours) {
+  if (!hours || points.length < 2) return points;
+  const size = hours * 3600000;
+  const out = [];
+  for (let i = 0; i < points.length; i += 1) {
+    const p = points[i];
+    const b = Math.floor(p.t / size) * size;
+    const last = out.length ? out[out.length - 1] : null;
+    if (last && last.t === b) {
+      if (p.h > last.h) last.h = p.h;
+      if (p.l < last.l) last.l = p.l;
+      last.c = p.c;
+      last.v += p.v;
+    } else {
+      out.push({ t: b, o: p.o, h: p.h, l: p.l, c: p.c, v: p.v });
+    }
+  }
+  return out;
+}
+
+function parse(symbol, result, withPoints, aggHours) {
   const row = PAIRS.find((p) => p[0] === symbol) || [symbol, symbol, symbol, 'pair'];
   const meta = result.meta || {};
   const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
@@ -99,12 +129,12 @@ function parse(symbol, result, withPoints) {
   const low = Array.isArray(quote.low) ? quote.low : [];
   const open = Array.isArray(quote.open) ? quote.open : [];
   const vol = Array.isArray(quote.volume) ? quote.volume : [];
-  const points = [];
+  const built = [];
   if (withPoints) {
     for (let i = 0; i < ts.length; i += 1) {
       const c = num(close[i]);
       if (c == null || c <= 0) continue;
-      points.push({
+      built.push({
         t: Number(ts[i]) * 1000,
         o: num(open[i]) == null ? c : num(open[i]),
         h: num(high[i]) == null ? c : num(high[i]),
@@ -114,6 +144,7 @@ function parse(symbol, result, withPoints) {
       });
     }
   }
+  const points = withPoints ? aggregate(built, aggHours) : built;
   const last = points.length ? points[points.length - 1].c : num(close[close.length - 1]);
   const price = num(meta.regularMarketPrice) != null ? num(meta.regularMarketPrice) : last;
   const prev = num(meta.chartPreviousClose) != null ? num(meta.chartPreviousClose) : num(meta.previousClose);
@@ -173,13 +204,13 @@ async function chart(symbol, range, withPoints) {
   const key = 'f|' + symbol + '|' + range + '|' + (withPoints ? '1' : '0');
   const hit = memo(key, 25, 900);
   if (hit && hit.fresh) return hit;
-  const interval = RANGES[range] || RANGES['1d'];
+  const spec = RANGES[range] || RANGES['1d'];
   const codes = [symbol].concat(ALT[symbol] ? [ALT[symbol]] : []);
   let lastErr = null;
   for (const code of codes) {
     try {
-      const result = await yahooChart(code, range, interval);
-      const item = parse(symbol, result, withPoints);
+      const result = await yahooChart(code, spec.y, spec.i);
+      const item = parse(symbol, result, withPoints, spec.agg);
       if (item) return keep(key, item);
     } catch (e) {
       lastErr = e;

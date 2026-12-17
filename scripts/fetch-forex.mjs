@@ -37,8 +37,9 @@ try { list = await getJson(BASE + '/api/forex'); } catch (e) { console.error('Ra
 const items = list && Array.isArray(list.items) ? list.items : [];
 const updated = list && list.updated ? list.updated : Date.now();
 
-/* all three ranges, so the fallback chart answers for 1 day, 5 days and 1 month */
-const RANGES = ['1d', '5d', '1mo'];
+/* every timeframe the page offers — the small hours and the wider ranges — so
+   the fallback chart answers for 15m, 1H, 4H, 1D, 5D and 1M */
+const RANGES = ['15m', '1h', '4h', '1d', '5d', '1mo'];
 const round = (n) => Math.round(n * 1e6) / 1e6;
 const charts = {};
 RANGES.forEach((r) => { charts[r] = {}; });

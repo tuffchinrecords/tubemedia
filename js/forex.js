@@ -134,6 +134,8 @@
     let items = [];
     let sel = 'XAUUSD=X';
     let range = '1d';
+    const RANGE_KEYS = ['15m', '1h', '4h', '1d', '5d', '1mo'];
+    const RANGE_STEP = { '15m': 900000, '1h': 3600000, '4h': 14400000, '1d': 300000, '5d': 1800000, '1mo': 86400000 };
     let detail = null;
     let chartState = 'loading';
     let updated = 0;
@@ -168,7 +170,7 @@
       const s = codeOf(q.get('symbol'));
       if (s) sel = s;
       const r = String(q.get('range') || '');
-      if (r === '1d' || r === '5d' || r === '1mo') range = r;
+      if (RANGE_KEYS.indexOf(r) > -1) range = r;
     } catch (e) { /* ignore */ }
 
     let padL = 12, padR = 68, padT = 14, padB = 22;
@@ -338,9 +340,10 @@
       const ticks = Math.min(5, n);
       for (let k = 0; k < ticks; k += 1) {
         const i = Math.round(k * (n - 1) / Math.max(1, ticks - 1));
-        const label = range === '1mo' ? day(pts[i].t)
-          : range === '5d' ? day(pts[i].t) + ' ' + clock(pts[i].t)
-            : clock(pts[i].t);
+        const longBar = range === '1mo' || range === '4h';
+        const label = longBar ? day(pts[i].t)
+          : range === '1d' ? clock(pts[i].t)
+            : day(pts[i].t) + ' ' + clock(pts[i].t);
         const tx = xOf(i);
         ctx.strokeStyle = 'rgba(240,243,250,.06)';
         ctx.beginPath();
@@ -411,7 +414,7 @@
       ctx.lineTo(padL + plotW, yOf(last.c));
       ctx.stroke();
       dash(false);
-      const stepMs = range === '1d' ? 300000 : range === '5d' ? 1800000 : 86400000;
+      const stepMs = RANGE_STEP[range] || 86400000;
       const rem = last.t + stepMs - Date.now();
       const p2 = (v) => (v < 10 ? '0' + v : String(v));
       let cd = '';
@@ -467,7 +470,7 @@
         ctx.fillStyle = '#f0f3fa';
         ctx.textAlign = 'left';
         ctx.fillText(px(p.c), padL + plotW + 7, py + 11.5, tagW - 10);
-        const tLabel = (range === '1mo' ? day(p.t) : day(p.t) + ' ' + clock(p.t)) + ' UTC';
+        const tLabel = (range === '1mo' || range === '4h' ? day(p.t) : day(p.t) + ' ' + clock(p.t)) + ' UTC';
         ctx.font = font;
         const tW = ctx.measureText(tLabel).width + 12;
         const tx = clamp(x - tW / 2, padL, Math.max(padL, padL + plotW - tW));

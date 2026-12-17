@@ -479,7 +479,7 @@ body.fx-locked .section{content-visibility:visible}
 /* trader view: the chart fills the screen like a charting platform */
 .fx-card.is-full{position:fixed;inset:0;z-index:200;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:#131722;padding:.35rem .45rem .45rem;display:flex;flex-direction:column;gap:.35rem;overflow:hidden}
 @media (min-height:420px){.fx-card.is-full{height:100dvh}}
-.fx-card.is-full .sky-row{margin:0;flex:none;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+.fx-card.is-full .sky-row{margin:0;flex:none;flex-wrap:wrap;gap:.3rem}
 .fx-card.is-full .sky-row::-webkit-scrollbar{display:none}
 .fx-card.is-full .sky-btn{padding:.34rem .5rem;font-size:.62rem}
 .fx-card.is-full .fx-pick{max-width:5.4rem;padding:.3rem .35rem;font-size:.68rem}

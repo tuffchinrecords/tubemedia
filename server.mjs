@@ -869,6 +869,34 @@ const FOREX_ROWS = [
 ];
 /* Yahoo lists gold as the COMEX gold future, not spot: XAUUSD=X has no chart */
 const FOREX_ALT = { 'XAUUSD=X': 'GC=F' };
+/* small hours and the wider ranges: Yahoo range, interval and, for 4h, the aggregation step */
+const FOREX_RANGES = {
+  '15m': { y: '5d', i: '15m' },
+  '1h': { y: '5d', i: '60m' },
+  '4h': { y: '1mo', i: '60m', agg: 4 },
+  '1d': { y: '1d', i: '5m' },
+  '5d': { y: '5d', i: '30m' },
+  '1mo': { y: '1mo', i: '1d' }
+};
+function forexAggregate(points, hours) {
+  if (!hours || points.length < 2) return points;
+  const size = hours * 3600000;
+  const out = [];
+  for (let i = 0; i < points.length; i += 1) {
+    const p = points[i];
+    const b = Math.floor(p.t / size) * size;
+    const last = out.length ? out[out.length - 1] : null;
+    if (last && last.t === b) {
+      if (p.h > last.h) last.h = p.h;
+      if (p.l < last.l) last.l = p.l;
+      last.c = p.c;
+      last.v += p.v;
+    } else {
+      out.push({ t: b, o: p.o, h: p.h, l: p.l, c: p.c, v: p.v });
+    }
+  }
+  return out;
+}
 
 function forexCode(raw) {
   const s = String(raw || '').trim().toUpperCase();
@@ -892,14 +920,14 @@ function forexDecimals(n) {
 
 async function forexChart(symbol, range, withPoints) {
   const row = FOREX_ROWS.find((p) => p[0] === symbol) || [symbol, symbol, symbol, 'pair'];
-  const interval = MARKET_RANGES[range] || MARKET_RANGES['1d'];
+  const spec = FOREX_RANGES[range] || FOREX_RANGES['1d'];
   const codes = [symbol].concat(FOREX_ALT[symbol] ? [FOREX_ALT[symbol]] : []);
   let result = null;
   let lastErr = null;
   for (const code of codes) {
     try {
       const data = await yahooJson('/v8/finance/chart/' + encodeURIComponent(code) +
-        '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', 5000);
+        '?range=' + encodeURIComponent(spec.y) + '&interval=' + spec.i + '&includePrePost=false', 5000);
       const r = data && data.chart && Array.isArray(data.chart.result) ? data.chart.result[0] : null;
       if (r && r.meta) { result = r; break; }
       throw new Error('no data');
@@ -915,7 +943,7 @@ async function forexChart(symbol, range, withPoints) {
   const open = Array.isArray(quote.open) ? quote.open : [];
   const vol = Array.isArray(quote.volume) ? quote.volume : [];
   const pick = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
-  const points = [];
+  const built = [];
   if (withPoints) {
     for (let i = 0; i < ts.length; i += 1) {
       const c = pick(close[i]);
@@ -924,9 +952,10 @@ async function forexChart(symbol, range, withPoints) {
       const h = pick(high[i]);
       const l = pick(low[i]);
       const v = pick(vol[i]);
-      points.push({ t: Number(ts[i]) * 1000, o: o == null ? c : o, h: h == null ? c : h, l: l == null ? c : l, c: c, v: v == null ? 0 : v });
+      built.push({ t: Number(ts[i]) * 1000, o: o == null ? c : o, h: h == null ? c : h, l: l == null ? c : l, c: c, v: v == null ? 0 : v });
     }
   }
+  const points = withPoints ? forexAggregate(built, spec.agg) : built;
   const last = points.length ? points[points.length - 1].c : pick(close[close.length - 1]);
   const price = pick(meta.regularMarketPrice) != null ? pick(meta.regularMarketPrice) : last;
   const prev = pick(meta.chartPreviousClose) != null ? pick(meta.chartPreviousClose) : pick(meta.previousClose);
@@ -965,7 +994,7 @@ async function forexList() {
 async function forexRoute(req, res, url) {
   const wanted = forexCode(url.searchParams.get('symbol'));
   const rawRange = String(url.searchParams.get('range') || '1d');
-  const range = MARKET_RANGES[rawRange] ? rawRange : '1d';
+  const range = FOREX_RANGES[rawRange] ? rawRange : '1d';
   if (url.searchParams.get('symbol') && !wanted) {
     sendMarket(res, { error: 'That is not a currency pair. Try EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD, EURGBP, EURJPY, GBPJPY, XAUUSD or DXY — or any pair like USDSEK.' }, 400);
     return;
