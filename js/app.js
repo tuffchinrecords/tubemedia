@@ -2403,12 +2403,15 @@
     if (!form) return;
     const brandEl = $('#inv-brand'), creatorEl = $('#inv-creator'), itemEl = $('#inv-deliverable');
     const feeEl = $('#inv-fee'), curEl = $('#inv-currency'), termsEl = $('#inv-terms'), taxEl = $('#inv-tax'), overdueEl = $('#inv-overdue');
-    const depEl = $('#inv-deposit');
+    const depEl = $('#inv-deposit'), lateEl = $('#inv-latefee');
     const outTotal = $('#inv-total'), outSub = $('#inv-total-sub'), outNum = $('#inv-number');
     const outIssued = $('#inv-issued'), outDue = $('#inv-due'), outBrand = $('#inv-brand-out');
     const outCreator = $('#inv-creator-out'), outItem = $('#inv-item'), outSubtotal = $('#inv-sub');
     const outTax = $('#inv-tax-out'), noteEl = $('#inv-note');
     const depRow = $('#inv-dep-row'), balRow = $('#inv-bal-row'), outDep = $('#inv-dep-out'), outBal = $('#inv-bal-out');
+    const lateRow = $('#inv-late-row'), lateLabel = $('#inv-late-label'), outLate = $('#inv-late-out');
+    const overdueRow = $('#inv-overdue-row'), outOverdueAmt = $('#inv-overdue-out');
+    const newRow = $('#inv-newpay-row'), outNewPay = $('#inv-newpay-out');
     const copyBtn = $('#inv-copy'), printBtn = $('#inv-print'), msgEl = $('#inv-msg'), boxEl = $('#inv-box');
     const remindBtn = $('#inv-remind');
     const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
@@ -2469,8 +2472,18 @@
       const balDue = Number.isFinite(depAmt) ? total - depAmt : NaN;
       let overdue = numOr(overdueEl, NaN);
       if (Number.isFinite(overdue)) overdue = Math.max(0, Math.min(3650, Math.round(overdue)));
-      return { brand: brand, creator: creator, itemKey: itemKey, item: item, cur: cur, fee: fee, terms: terms, taxPct: taxPct, issue: issue, due: due, num: num, subtotal: subtotal, taxAmt: taxAmt, total: total, depPct: depPct, depAmt: depAmt, balDue: balDue, overdue: overdue };
+      let latePct = numOr(lateEl, 0);
+      if (!Number.isFinite(latePct)) latePct = 0;
+      latePct = Math.max(0, Math.min(100, latePct));
+      /* the amount overdue is the balance due on the due date when a deposit was set, otherwise the total */
+      const overdueAmt = Number.isFinite(total) ? (Number.isFinite(balDue) ? balDue : total) : NaN;
+      const lateAmt = Number.isFinite(overdueAmt) && latePct > 0 && Number.isFinite(overdue) && overdue > 0
+        ? overdueAmt * latePct / 100 * overdue / 30
+        : NaN;
+      const newPay = Number.isFinite(lateAmt) ? overdueAmt + lateAmt : NaN;
+      return { brand: brand, creator: creator, itemKey: itemKey, item: item, cur: cur, fee: fee, terms: terms, taxPct: taxPct, issue: issue, due: due, num: num, subtotal: subtotal, taxAmt: taxAmt, total: total, depPct: depPct, depAmt: depAmt, balDue: balDue, overdue: overdue, latePct: latePct, overdueAmt: overdueAmt, lateAmt: lateAmt, newPay: newPay };
     };
+    const lateFeeLabel = (o) => 'Late fee (' + pctTxt(o.latePct) + '% per month, ' + o.overdue + ' day' + (o.overdue === 1 ? '' : 's') + ' overdue)';
     const invoiceText = (o) => {
       const lines = [];
       lines.push('INVOICE ' + o.num);
@@ -2488,10 +2501,16 @@
         lines.push('Deposit due up front (' + pctTxt(o.depPct) + '%): ' + money(o.depAmt, o.cur));
         lines.push('Balance due on ' + dstr(o.due) + ': ' + money(o.balDue, o.cur));
       }
+      if (Number.isFinite(o.lateAmt)) {
+        lines.push('Amount overdue: ' + money(o.overdueAmt, o.cur));
+        lines.push(lateFeeLabel(o) + ': ' + money(o.lateAmt, o.cur));
+        lines.push('New amount payable: ' + money(o.newPay, o.cur));
+      }
       lines.push('');
       lines.push(Number.isFinite(o.total)
         ? 'Payable within ' + o.terms + ' day' + (o.terms === 1 ? '' : 's') + ' — due ' + dstr(o.due) + '.'
         : 'Enter the fee to see the total and due amount.');
+      if (Number.isFinite(o.lateAmt)) lines.push('Late fee is an estimate, not legal advice.');
       return lines.join('\n');
     };
     const reminderText = (o) => {
@@ -2535,9 +2554,20 @@
       if (balRow) balRow.hidden = !showDep;
       setTxt(outDep, showDep ? money(o.depAmt, o.cur) + ' (' + pctTxt(o.depPct) + '%)' : '—');
       setTxt(outBal, showDep ? money(o.balDue, o.cur) : '—');
-      setTxt(noteEl, Number.isFinite(o.total)
+      const showLate = Number.isFinite(o.lateAmt);
+      if (lateRow) lateRow.hidden = !showLate;
+      if (overdueRow) overdueRow.hidden = !showLate;
+      if (newRow) newRow.hidden = !showLate;
+      setTxt(lateLabel, showLate ? lateFeeLabel(o) : 'Late fee');
+      setTxt(outLate, showLate ? money(o.lateAmt, o.cur) : '—');
+      setTxt(outOverdueAmt, showLate ? money(o.overdueAmt, o.cur) : '—');
+      setTxt(outNewPay, showLate ? money(o.newPay, o.cur) : '—');
+      let noteTxt = Number.isFinite(o.total)
         ? 'Payable within ' + o.terms + ' day' + (o.terms === 1 ? '' : 's') + ' — due ' + dstr(o.due) + '. Paid for: ' + o.item + (o.brand ? ' for ' + o.brand : '') + '.'
-        : 'Enter the fee to see the total and due amount.');
+        : 'Enter the fee to see the total and due amount.';
+      if (showLate) noteTxt += ' Late fee is an estimate, not legal advice.';
+      else if (o.latePct > 0 && Number.isFinite(o.total)) noteTxt += ' Enter the days overdue to work out the late fee.';
+      setTxt(noteEl, noteTxt);
       if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
       if (boxEl && !boxEl.hidden) boxEl.hidden = true;
     };

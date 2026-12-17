@@ -122,6 +122,10 @@
             <label for="inv-overdue">Days overdue (optional)</label>
             <input id="inv-overdue" name="overdue" type="number" inputmode="numeric" min="0" max="3650" step="1" placeholder="e.g. 5">
           </div>
+          <div class="field">
+            <label for="inv-latefee">Late fee (% per month, optional)</label>
+            <input id="inv-latefee" name="latefee" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. 10">
+          </div>
         </div>
         <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — no account, no email, no upload.</p>
       </form>
@@ -142,6 +146,9 @@
             <div class="inv-row"><dt>Tax</dt><dd id="inv-tax-out">—</dd></div>
             <div class="inv-row" id="inv-dep-row" hidden><dt>Deposit due up front</dt><dd id="inv-dep-out">—</dd></div>
             <div class="inv-row" id="inv-bal-row" hidden><dt>Balance due on due date</dt><dd id="inv-bal-out">—</dd></div>
+            <div class="inv-row" id="inv-overdue-row" hidden><dt>Amount overdue</dt><dd id="inv-overdue-out">—</dd></div>
+            <div class="inv-row" id="inv-late-row" hidden><dt id="inv-late-label">Late fee</dt><dd id="inv-late-out">—</dd></div>
+            <div class="inv-row" id="inv-newpay-row" hidden><dt>New amount payable</dt><dd id="inv-newpay-out">—</dd></div>
           </dl>
           <p class="inv-note" id="inv-note"></p>
           <div class="inv-tools">
@@ -169,6 +176,7 @@
         <p>Put the brand's legal name in <strong>Bill to</strong> and your own name or channel in <strong>From</strong>, and name the deliverable exactly as agreed — a dedicated YouTube video, integration, Short, TikTok video, Instagram post or Reel. Keep the payment terms clear (14 days and 30 days are the usual choices), and add a tax or VAT rate only when you are registered and required to charge it.</p>
         <p><strong>Payment reminder</strong> — if the due date has passed, enter how many days the invoice is overdue and use <strong>Copy payment reminder</strong>: it copies a short plain-text email with the invoice number, brand, amount due, due date and how many days it is overdue, ready to paste into your mail app. If your browser blocks the clipboard, the same text appears in a selectable box instead. Nothing is stored and the invoice itself does not change.</p>
         <p><strong>Deposit</strong> — add an optional deposit percentage and the invoice shows the deposit due up front and the balance due on the due date, worked out from the total in the same currency. It appears in the preview, the copied invoice text and the printout; the subtotal and total stay as they are, and nothing is stored.</p>
+        <p><strong>Late fee</strong> — if the invoice is still unpaid, add an optional late fee as a percentage per month and enter how many days it is overdue: the invoice works out the fee on the amount overdue — the balance due on the due date when a deposit was set, otherwise the total — pro rata over a 30-day month, and shows the new amount payable. It appears in the preview and the copied invoice text, while the subtotal and total stay as they are. Late fee rules vary by country and contract, so it is an estimate, not legal advice; nothing is stored.</p>
 
         <h2>What good looks like</h2>
         <ul>
