@@ -1673,7 +1673,7 @@
     };
     const renderJournal = () => {
       const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
-      const wins = journal.filter((e) => e.status === 'win');
+      const wins = closed.filter((e) => e.status === 'win');
       const open = journal.filter((e) => e.status === 'open');
       const avgR = closed.length ? closed.reduce((s, e) => s + e.r, 0) / closed.length : NaN;
       let best = null, worst = null;
