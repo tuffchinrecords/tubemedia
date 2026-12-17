@@ -791,7 +791,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -2271,6 +2271,152 @@
     calc();
   };
 
+  /* ---------------- tool: brand deal invoice generator ---------------- */
+  const initInvoice = () => {
+    const form = $('#inv-form');
+    if (!form) return;
+    const brandEl = $('#inv-brand'), creatorEl = $('#inv-creator'), itemEl = $('#inv-deliverable');
+    const feeEl = $('#inv-fee'), curEl = $('#inv-currency'), termsEl = $('#inv-terms'), taxEl = $('#inv-tax');
+    const outTotal = $('#inv-total'), outSub = $('#inv-total-sub'), outNum = $('#inv-number');
+    const outIssued = $('#inv-issued'), outDue = $('#inv-due'), outBrand = $('#inv-brand-out');
+    const outCreator = $('#inv-creator-out'), outItem = $('#inv-item'), outSubtotal = $('#inv-sub');
+    const outTax = $('#inv-tax-out'), noteEl = $('#inv-note');
+    const copyBtn = $('#inv-copy'), printBtn = $('#inv-print'), msgEl = $('#inv-msg'), boxEl = $('#inv-box');
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const SYM = { USD: '$', GBP: '£', EUR: '€', CAD: 'CA$', AUD: 'A$' };
+    const ITEMS = {
+      'yt-dedicated': 'Dedicated YouTube video',
+      'yt-integration': 'YouTube integration (60–90 seconds)',
+      'yt-short': 'YouTube Short',
+      'tiktok-video': 'TikTok video',
+      'ig-post': 'Instagram post',
+      'ig-reel': 'Instagram Reel'
+    };
+    const numOr = (el, blank) => {
+      if (!el) return blank;
+      const raw = String(el.value ?? '').trim();
+      if (!raw) return blank;
+      const v = parseFloat(raw);
+      return Number.isFinite(v) && v >= 0 ? v : blank;
+    };
+    const money = (v, cur) => {
+      if (!Number.isFinite(v)) return '—';
+      const s = SYM[cur] || '$';
+      try { return s + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      catch (e) { return s + v.toFixed(2); }
+    };
+    const dstr = (d) => {
+      try { return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+      catch (e) { return d.toISOString().slice(0, 10); }
+    };
+    const pctTxt = (v) => String(Math.round(v * 100) / 100);
+    const read = () => {
+      const brand = brandEl ? String(brandEl.value || '').trim().slice(0, 80) : '';
+      const creator = creatorEl ? String(creatorEl.value || '').trim().slice(0, 80) : '';
+      const itemKey = itemEl ? itemEl.value : 'yt-dedicated';
+      const item = ITEMS[itemKey] || ITEMS['yt-dedicated'];
+      const cur = curEl ? curEl.value : 'USD';
+      const fee = numOr(feeEl, NaN);
+      let terms = numOr(termsEl, 14);
+      if (!Number.isFinite(terms)) terms = 14;
+      terms = Math.max(0, Math.min(365, Math.round(terms)));
+      let taxPct = numOr(taxEl, 0);
+      if (!Number.isFinite(taxPct)) taxPct = 0;
+      taxPct = Math.max(0, Math.min(100, taxPct));
+      const today = new Date();
+      const issue = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const due = new Date(issue.getFullYear(), issue.getMonth(), issue.getDate() + terms);
+      const y = issue.getFullYear();
+      const mo = issue.getMonth() + 1;
+      const dd = issue.getDate();
+      const num = 'INV-' + y + (mo < 10 ? '0' + mo : mo) + (dd < 10 ? '0' + dd : dd);
+      const subtotal = Number.isFinite(fee) ? fee : NaN;
+      const taxAmt = Number.isFinite(subtotal) ? subtotal * taxPct / 100 : NaN;
+      const total = Number.isFinite(subtotal) ? subtotal + taxAmt : NaN;
+      return { brand: brand, creator: creator, itemKey: itemKey, item: item, cur: cur, fee: fee, terms: terms, taxPct: taxPct, issue: issue, due: due, num: num, subtotal: subtotal, taxAmt: taxAmt, total: total };
+    };
+    const invoiceText = (o) => {
+      const lines = [];
+      lines.push('INVOICE ' + o.num);
+      lines.push('Issue date: ' + dstr(o.issue));
+      lines.push('Due date: ' + dstr(o.due));
+      lines.push('');
+      lines.push('From: ' + (o.creator || '—'));
+      lines.push('Bill to: ' + (o.brand || '—'));
+      lines.push('Deliverable: ' + o.item);
+      lines.push('');
+      lines.push('Subtotal: ' + money(o.subtotal, o.cur));
+      lines.push('Tax' + (o.taxPct > 0 ? ' (' + pctTxt(o.taxPct) + '%)' : '') + ': ' + money(o.taxAmt, o.cur));
+      lines.push('Total due: ' + money(o.total, o.cur));
+      lines.push('');
+      lines.push(Number.isFinite(o.total)
+        ? 'Payable within ' + o.terms + ' day' + (o.terms === 1 ? '' : 's') + ' — due ' + dstr(o.due) + '.'
+        : 'Enter the fee to see the total and due amount.');
+      return lines.join('\n');
+    };
+    const calc = () => {
+      const o = read();
+      setTxt(outTotal, Number.isFinite(o.total) ? money(o.total, o.cur) : '—');
+      setTxt(outSub, Number.isFinite(o.total)
+        ? o.taxPct > 0
+          ? 'incl. ' + money(o.taxAmt, o.cur) + ' tax · due ' + dstr(o.due)
+          : o.item + ' · due ' + dstr(o.due)
+        : 'Enter the fee to see the invoice');
+      setTxt(outNum, o.num);
+      setTxt(outIssued, dstr(o.issue));
+      setTxt(outDue, dstr(o.due));
+      setTxt(outBrand, o.brand || '—');
+      setTxt(outCreator, o.creator || '—');
+      setTxt(outItem, o.item);
+      setTxt(outSubtotal, money(o.subtotal, o.cur));
+      setTxt(outTax, Number.isFinite(o.taxAmt)
+        ? (o.taxPct > 0 ? money(o.taxAmt, o.cur) + ' (' + pctTxt(o.taxPct) + '%)' : money(o.taxAmt, o.cur))
+        : '—');
+      setTxt(noteEl, Number.isFinite(o.total)
+        ? 'Payable within ' + o.terms + ' day' + (o.terms === 1 ? '' : 's') + ' — due ' + dstr(o.due) + '. Paid for: ' + o.item + (o.brand ? ' for ' + o.brand : '') + '.'
+        : 'Enter the fee to see the total and due amount.');
+      if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
+      if (boxEl && !boxEl.hidden) boxEl.hidden = true;
+    };
+    const showBox = (text) => {
+      if (boxEl) {
+        boxEl.value = text;
+        boxEl.hidden = false;
+        try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
+      }
+      if (msgEl) {
+        msgEl.textContent = 'Clipboard is blocked here — the invoice text is in the box below; select it and copy.';
+        msgEl.className = 'inv-msg is-bad';
+      }
+    };
+    const copyInvoice = () => {
+      const text = invoiceText(read());
+      if (boxEl) boxEl.hidden = true;
+      if (msgEl) { msgEl.textContent = ''; msgEl.className = 'inv-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (msgEl) { msgEl.textContent = 'Invoice copied to the clipboard.'; msgEl.className = 'inv-msg'; }
+            }, () => { showBox(text); });
+          } else if (msgEl) {
+            msgEl.textContent = 'Invoice copied to the clipboard.';
+            msgEl.className = 'inv-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text);
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    form.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
+    if (copyBtn) copyBtn.addEventListener('click', copyInvoice);
+    if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    calc();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -2348,6 +2494,7 @@
   if (page === 'downloader') initDownloader();
   if (page === 'forexrisk') initForexRisk();
   if (page === 'tax') initTaxSetAside();
+  if (page === 'invoice') initInvoice();
   initCopy();
   initSiteLinks();
   initAds();
