@@ -791,7 +791,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -2588,6 +2588,133 @@
     calc();
   };
 
+  /* ---------------- creator media kit generator ---------------- */
+  const initMediaKit = () => {
+    const form = $('#mk-form');
+    if (!form) return;
+    const nameEl = $('#mk-name'), handleEl = $('#mk-handle'), platformEl = $('#mk-platform');
+    const subsEl = $('#mk-subs'), viewsEl = $('#mk-views'), engEl = $('#mk-eng');
+    const aboutEl = $('#mk-about'), contactEl = $('#mk-contact');
+    const PRICES = [
+      ['yt-video', 'Dedicated YouTube video', $('#mk-yt-video'), $('#mk-o-yt-video')],
+      ['yt-integration', 'YouTube integration (60–90 seconds)', $('#mk-yt-integration'), $('#mk-o-yt-integration')],
+      ['short', 'YouTube Short', $('#mk-short'), $('#mk-o-short')],
+      ['tiktok', 'TikTok video', $('#mk-tiktok-video'), $('#mk-o-tiktok-video')],
+      ['ig-post', 'Instagram post', $('#mk-ig-post'), $('#mk-o-ig-post')],
+      ['ig-reel', 'Instagram Reel', $('#mk-ig-reel'), $('#mk-o-ig-reel')]
+    ];
+    const nameOut = $('#mk-name-out'), subOut = $('#mk-sub-out');
+    const subsOut = $('#mk-o-subs'), viewsOut = $('#mk-o-views'), engOut = $('#mk-o-eng');
+    const aboutOut = $('#mk-about-out'), contactOut = $('#mk-contact-out');
+    const copyBtn = $('#mk-copy'), printBtn = $('#mk-print'), msgEl = $('#mk-msg'), boxEl = $('#mk-box');
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const numOr = (el, blank) => {
+      if (!el) return blank;
+      const raw = String(el.value ?? '').trim();
+      if (!raw) return blank;
+      const v = parseFloat(raw);
+      return Number.isFinite(v) && v >= 0 ? v : blank;
+    };
+    const countTxt = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      try { return v.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+      catch (e) { return String(v); }
+    };
+    const pctTxt = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      return String(Math.round(v * 100) / 100) + '%';
+    };
+    const priceTxt = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      try { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+      catch (e) { return '$' + String(v); }
+    };
+    const read = () => {
+      const name = nameEl ? String(nameEl.value || '').trim().slice(0, 80) : '';
+      const handle = handleEl ? String(handleEl.value || '').trim().slice(0, 60) : '';
+      const platform = platformEl ? platformEl.value : 'YouTube';
+      const subs = numOr(subsEl, NaN), views = numOr(viewsEl, NaN), eng = numOr(engEl, NaN);
+      const about = aboutEl ? String(aboutEl.value || '').trim().slice(0, 160) : '';
+      const contact = contactEl ? String(contactEl.value || '').trim().slice(0, 120) : '';
+      const prices = {};
+      PRICES.forEach((r) => { prices[r[0]] = numOr(r[2], NaN); });
+      return { name: name, handle: handle, platform: platform, subs: subs, views: views, eng: eng, about: about, contact: contact, prices: prices };
+    };
+    const subLine = (o) => o.platform + (o.handle ? ' · ' + o.handle : '');
+    const kitText = (o) => {
+      const lines = [];
+      lines.push('MEDIA KIT');
+      lines.push(o.name || 'Your name');
+      lines.push(subLine(o));
+      lines.push('');
+      lines.push('Subscribers or followers: ' + countTxt(o.subs));
+      lines.push('Average views: ' + countTxt(o.views));
+      lines.push('Engagement rate: ' + pctTxt(o.eng));
+      if (o.about) {
+        lines.push('');
+        lines.push('About: ' + o.about);
+      }
+      lines.push('');
+      lines.push('Rates');
+      PRICES.forEach((r) => { lines.push(r[1] + ': ' + priceTxt(o.prices[r[0]])); });
+      if (o.contact) {
+        lines.push('');
+        lines.push('Contact: ' + o.contact);
+      }
+      return lines.join('\n');
+    };
+    const calc = () => {
+      const o = read();
+      setTxt(nameOut, o.name || 'Your name');
+      setTxt(subOut, subLine(o));
+      setTxt(subsOut, countTxt(o.subs));
+      setTxt(viewsOut, countTxt(o.views));
+      setTxt(engOut, pctTxt(o.eng));
+      setTxt(aboutOut, o.about);
+      setTxt(contactOut, o.contact);
+      PRICES.forEach((r) => { setTxt(r[3], priceTxt(o.prices[r[0]])); });
+      if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
+      if (boxEl && !boxEl.hidden) boxEl.hidden = true;
+    };
+    const showBox = (text) => {
+      if (boxEl) {
+        boxEl.value = text;
+        boxEl.hidden = false;
+        try { boxEl.focus(); boxEl.select(); } catch (e) { /* ignore */ }
+      }
+      if (msgEl) {
+        msgEl.textContent = 'Clipboard is blocked here — the media kit text is in the box below; select it and copy.';
+        msgEl.className = 'inv-msg is-bad';
+      }
+    };
+    const copyKit = () => {
+      const text = kitText(read());
+      if (boxEl) boxEl.hidden = true;
+      if (msgEl) { msgEl.textContent = ''; msgEl.className = 'inv-msg'; }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              if (msgEl) { msgEl.textContent = 'Media kit copied to the clipboard.'; msgEl.className = 'inv-msg'; }
+            }, () => { showBox(text); });
+          } else if (msgEl) {
+            msgEl.textContent = 'Media kit copied to the clipboard.';
+            msgEl.className = 'inv-msg';
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox(text);
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    form.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
+    if (copyBtn) copyBtn.addEventListener('click', copyKit);
+    if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    calc();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -2667,6 +2794,7 @@
   if (page === 'tax') initTaxSetAside();
   if (page === 'invoice') initInvoice();
   if (page === 'ratecard') initRateCard();
+  if (page === 'mediakit') initMediaKit();
   initCopy();
   initSiteLinks();
   initAds();
