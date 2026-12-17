@@ -334,6 +334,10 @@
     const J_YREP_MSG = $('#fx-j-yrep-msg');
     const J_YREP_BOX = $('#fx-j-yrep-box');
     const J_PRINT = $('#fx-j-print');
+    const J_MREP_COPY = $('#fx-j-mrep-copy');
+    const J_MREP_PRINT = $('#fx-j-mrep-print');
+    const J_MREP_MSG = $('#fx-j-mrep-msg');
+    const J_MREP_BOX = $('#fx-j-mrep-box');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
     const J_CSV = $('#fx-j-csv');
@@ -2852,6 +2856,135 @@
       }
       try { window.print(); } catch (e) { /* ignore */ }
     };
+    /* month report: plain text for the month shown in the calendar */
+    const setMrepMsg = (t, bad) => {
+      if (!J_MREP_MSG) return;
+      J_MREP_MSG.textContent = t || '';
+      J_MREP_MSG.classList.toggle('is-bad', !!bad);
+    };
+    const monthReport = () => {
+      const now = new Date();
+      const view = new Date(now.getFullYear(), now.getMonth() - calBack, 1);
+      const y = view.getFullYear(), mo = view.getMonth();
+      let mname = '';
+      try { mname = view.toLocaleDateString('en-GB', { month: 'long' }); } catch (e) { mname = J_MONTHS[mo]; }
+      const closed = journal.filter((e) => {
+        if (e.r == null || !Number.isFinite(e.r)) return false;
+        const d = new Date(e.at);
+        return d.getFullYear() === y && d.getMonth() === mo;
+      });
+      const n = closed.length;
+      const lines = [];
+      lines.push('Tube Media — Trade journal month report');
+      lines.push(mname + ' ' + y);
+      lines.push('');
+      lines.push('Closed trades: ' + n);
+      if (!n) {
+        lines.push('Win rate: —');
+        lines.push('Total R: —');
+        lines.push('Money result: —');
+        lines.push('Best trade: —');
+        lines.push('Worst trade: —');
+      } else {
+        const wins = closed.filter((e) => e.status === 'win').length;
+        const sum = closed.reduce((s, e) => s + e.r, 0);
+        let best = null, worst = null;
+        closed.forEach((e) => {
+          if (!best || e.r > best.r) best = e;
+          if (!worst || e.r < worst.r) worst = e;
+        });
+        const mSum = jMoney(closed);
+        lines.push('Win rate: ' + (wins / n * 100).toFixed(0) + '%');
+        lines.push('Total R: ' + jR(sum));
+        lines.push('Money result: ' + (Number.isFinite(mSum) ? mUsd(mSum) : '—'));
+        lines.push('Best trade: ' + jR(best.r) + ' ' + best.pair);
+        lines.push('Worst trade: ' + jR(worst.r) + ' ' + worst.pair);
+      }
+      lines.push('');
+      lines.push('Day by day');
+      const byDay = {};
+      closed.forEach((e) => {
+        const d = new Date(e.at);
+        const dd = d.getDate();
+        const k = y + '-' + (mo + 1 < 10 ? '0' + (mo + 1) : String(mo + 1)) + '-' + (dd < 10 ? '0' + dd : String(dd));
+        if (!byDay[k]) byDay[k] = [];
+        byDay[k].push(e);
+      });
+      const dayKeys = Object.keys(byDay).sort();
+      if (!dayKeys.length) {
+        lines.push('No closed trades in this month.');
+      } else {
+        dayKeys.forEach((k) => {
+          const list = byDay[k];
+          const parts = k.split('-');
+          const sd = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          let label = k;
+          try { label = sd.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short' }); } catch (e) { label = k; }
+          const ds = list.reduce((s, e) => s + e.r, 0);
+          const dm = jMoney(list);
+          lines.push(label + ' · ' + list.length + ' closed · total ' + jR(ds) + ' · ' + (Number.isFinite(dm) ? mUsd(dm) + ' money' : '— money'));
+        });
+      }
+      const addGroup = (lines, label, list) => {
+        const gn = list.length;
+        const gw = list.filter((e) => e.status === 'win').length;
+        const gs = list.reduce((s, e) => s + e.r, 0);
+        lines.push(label + ' · ' + gn + ' closed · ' + (gn ? (gw / gn * 100).toFixed(0) + '% win' : '— win') + ' · ' + (gn ? jR(gs / gn) + ' avg' : '— avg'));
+      };
+      lines.push('');
+      lines.push('By weekday');
+      const wdNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      wdNames.forEach((name, i) => {
+        addGroup(lines, name, closed.filter((e) => (new Date(e.at).getDay() + 6) % 7 === i));
+      });
+      lines.push('');
+      lines.push('By session');
+      ['Sydney', 'Tokyo', 'London', 'New York', ''].forEach((name) => {
+        addGroup(lines, name || 'None recorded', closed.filter((e) => jSessOf(e) === name));
+      });
+      lines.push('');
+      lines.push('By direction');
+      [['long', 'Long'], ['short', 'Short']].forEach((d) => {
+        addGroup(lines, d[1], closed.filter((e) => e.dir === d[0]));
+      });
+      lines.push('');
+      lines.push('From the trade journal saved in this browser only — estimates for planning, not financial advice.');
+      return lines.join('\n');
+    };
+    const copyMonthReport = () => {
+      const text = monthReport();
+      if (J_MREP_BOX) J_MREP_BOX.hidden = true;
+      setMrepMsg('', false);
+      const showBox = () => {
+        if (J_MREP_BOX) {
+          J_MREP_BOX.value = text;
+          J_MREP_BOX.hidden = false;
+          try { J_MREP_BOX.focus(); J_MREP_BOX.select(); } catch (e) { /* ignore */ }
+        }
+        setMrepMsg('Clipboard is blocked here — the report text is in the box below; select it and copy.', true);
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          const p = navigator.clipboard.writeText(text);
+          if (p && typeof p.then === 'function') {
+            p.then(() => { setMrepMsg('Month report copied to the clipboard.', false); }, () => { showBox(); });
+          } else {
+            setMrepMsg('Month report copied to the clipboard.', false);
+          }
+          return;
+        } catch (e) { /* fall through to the box */ }
+      }
+      showBox();
+    };
+    const printMonthReport = () => {
+      if (J_PRINT) {
+        J_PRINT.textContent = '';
+        const pre = document.createElement('pre');
+        pre.textContent = monthReport();
+        J_PRINT.appendChild(pre);
+      }
+      try { window.print(); } catch (e) { /* ignore */ }
+    };
     const renderJournal = () => {
       const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
       const wins = closed.filter((e) => e.status === 'win');
@@ -3467,11 +3600,20 @@
           if (b && b.dataset.fxJmark && b.dataset.id) markTrade(b.dataset.id, b.dataset.fxJmark);
         });
       }
-      if (J_CAL_PREV) J_CAL_PREV.addEventListener('click', () => { calBack += 1; calSel = ''; renderCalendar(); track('forex'); });
+      if (J_CAL_PREV) J_CAL_PREV.addEventListener('click', () => {
+        calBack += 1;
+        calSel = '';
+        if (J_MREP_BOX) J_MREP_BOX.hidden = true;
+        setMrepMsg('', false);
+        renderCalendar();
+        track('forex');
+      });
       if (J_CAL_NEXT) J_CAL_NEXT.addEventListener('click', () => {
         if (calBack <= 0) return;
         calBack -= 1;
         calSel = '';
+        if (J_MREP_BOX) J_MREP_BOX.hidden = true;
+        setMrepMsg('', false);
         renderCalendar();
         track('forex');
       });
@@ -3517,6 +3659,8 @@
       if (J_CSV) J_CSV.addEventListener('click', () => { exportCsv(); track('forex'); });
       if (J_YREP_COPY) J_YREP_COPY.addEventListener('click', () => { copyYearReport(); track('forex'); });
       if (J_YREP_PRINT) J_YREP_PRINT.addEventListener('click', () => { printYearReport(); track('forex'); });
+      if (J_MREP_COPY) J_MREP_COPY.addEventListener('click', () => { copyMonthReport(); track('forex'); });
+      if (J_MREP_PRINT) J_MREP_PRINT.addEventListener('click', () => { printMonthReport(); track('forex'); });
       if (J_YREP_YEAR) J_YREP_YEAR.addEventListener('change', () => {
         if (J_YREP_BOX) J_YREP_BOX.hidden = true;
         setYrepMsg('', false);
