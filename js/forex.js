@@ -338,6 +338,13 @@
     const AL_LIST = $('#fx-al-list');
     const AL_NOTIFY = $('#fx-al-notify');
     const AL_NSTATE = $('#fx-al-nstate');
+    const CONV_AMT = $('#fx-conv-amt');
+    const CONV_FROM = $('#fx-conv-from');
+    const CONV_TO = $('#fx-conv-to');
+    const CONV_SWAP = $('#fx-conv-swap');
+    const CONV_OUT = $('#fx-conv-out');
+    const CONV_RATE = $('#fx-conv-rate');
+    const CONV_MSG = $('#fx-conv-msg');
     const CMP_PICK = $('#fx-cmp-pick');
     const CMP = $('#fx-cmp');
     const CMP_CANVAS = $('#fx-cmp-canvas');
@@ -401,6 +408,19 @@
     let alerts = [];
     let alertDir = 'above';
 
+    /* currency converter: how each currency on the board gets to USD */
+    const CONV = [
+      { code: 'USD', pair: '', quote: '', inv: false },
+      { code: 'EUR', pair: 'EUR/USD', quote: 'EURUSD=X', inv: false },
+      { code: 'GBP', pair: 'GBP/USD', quote: 'GBPUSD=X', inv: false },
+      { code: 'JPY', pair: 'USD/JPY', quote: 'USDJPY=X', inv: true },
+      { code: 'AUD', pair: 'AUD/USD', quote: 'AUDUSD=X', inv: false },
+      { code: 'CAD', pair: 'USD/CAD', quote: 'USDCAD=X', inv: true },
+      { code: 'CHF', pair: 'USD/CHF', quote: 'USDCHF=X', inv: true },
+      { code: 'NZD', pair: 'NZD/USD', quote: 'NZDUSD=X', inv: false },
+      { code: 'XAU', pair: 'XAU/USD', quote: 'XAUUSD=X', inv: false }
+    ];
+
     try {
       const q = new URLSearchParams(location.search);
       const s = codeOf(q.get('symbol'));
@@ -456,6 +476,70 @@
       }
     };
 
+    /* currency converter: USD per unit of each currency, from the quotes on the board */
+    const convUsd = (code) => {
+      const c = CONV.find((x) => x.code === code);
+      if (!c) return { pair: code };
+      if (!c.quote) return { v: 1 };
+      const it = items.find((x) => x.symbol === c.quote);
+      const p = it && it.price != null ? Number(it.price) : NaN;
+      if (!Number.isFinite(p) || p <= 0) return { pair: c.pair };
+      return { v: c.inv ? 1 / p : p };
+    };
+
+    const fmtConvRate = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      const a = Math.abs(v);
+      try {
+        if (a >= 100) return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (a >= 1) return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+        return v.toLocaleString('en-US', { maximumSignificantDigits: 5 });
+      } catch (e) { return String(v); }
+    };
+
+    const renderConv = () => {
+      if (!CONV_OUT && !CONV_RATE && !CONV_MSG) return;
+      const from = String((CONV_FROM && CONV_FROM.value) || 'XAU').toUpperCase();
+      const to = String((CONV_TO && CONV_TO.value) || 'USD').toUpperCase();
+      const raw = CONV_AMT ? String(CONV_AMT.value).trim() : '';
+      const amt = raw === '' ? NaN : Number(raw);
+      if (CONV_MSG) { CONV_MSG.textContent = ''; CONV_MSG.className = 'fx-conv-msg'; }
+      if (CONV_RATE) CONV_RATE.textContent = '—';
+      if (CONV_OUT) CONV_OUT.textContent = '—';
+      const uf = convUsd(from);
+      const ut = convUsd(to);
+      const miss = [];
+      if (uf.pair && miss.indexOf(uf.pair) < 0) miss.push(uf.pair);
+      if (ut.pair && miss.indexOf(ut.pair) < 0) miss.push(ut.pair);
+      if (miss.length) {
+        if (CONV_MSG) {
+          CONV_MSG.textContent = items.length
+            ? 'The ' + miss.join(' and ') + (miss.length > 1 ? ' rates are' : ' rate is') + ' not on the board right now, so this conversion cannot be shown.'
+            : 'The rates are not on the board yet, so this conversion cannot be shown.';
+          CONV_MSG.className = 'fx-conv-msg is-bad';
+        }
+        return;
+      }
+      const rate = uf.v / ut.v;
+      if (CONV_RATE) {
+        const when = updated ? (stale ? ' · saved snapshot from ' + stamp(updated) : ' · rates updated ' + stamp(updated)) : '';
+        CONV_RATE.textContent = '1 ' + from + ' = ' + fmtConvRate(rate) + ' ' + to + when;
+      }
+      if (!Number.isFinite(amt) || amt < 0) {
+        if (CONV_MSG) {
+          CONV_MSG.textContent = 'Enter an amount of 0 or more to convert.';
+          CONV_MSG.className = 'fx-conv-msg is-bad';
+        }
+        return;
+      }
+      const out = amt * rate;
+      if (CONV_OUT) {
+        const shown = amt.toLocaleString('en-US', { maximumFractionDigits: 8 });
+        const dg = to === 'XAU' && Math.abs(out) < 1 ? 4 : 2;
+        CONV_OUT.textContent = shown + ' ' + from + ' = ' + fmtPx(out, dg) + ' ' + to;
+      }
+    };
+
     const renderList = () => {
       if (!LIST) return;
       LIST.textContent = '';
@@ -495,6 +579,7 @@
       fillPick();
       fillCmpPick();
       renderSetup();
+      renderConv();
     };
 
     const renderTape = () => {
@@ -3404,6 +3489,7 @@
         } catch (e) { /* handled below */ }
       }
       if (!gotList) gotList = await takeSnapList();
+      renderConv();
       if (!gotList) {
         setStatus((chartNote || 'The forex feed did not answer right now') + ' · retrying every 8 seconds');
         retrySoon();
@@ -3690,6 +3776,20 @@
     });
 
     if (REFRESH) REFRESH.addEventListener('click', () => { refreshAll(); track('forex'); });
+    if (CONV_AMT) CONV_AMT.addEventListener('input', () => { renderConv(); });
+    if (CONV_AMT) CONV_AMT.addEventListener('change', () => { renderConv(); track('forex'); });
+    if (CONV_FROM) CONV_FROM.addEventListener('change', () => { renderConv(); track('forex'); });
+    if (CONV_TO) CONV_TO.addEventListener('change', () => { renderConv(); track('forex'); });
+    if (CONV_SWAP) {
+      CONV_SWAP.addEventListener('click', () => {
+        if (!CONV_FROM || !CONV_TO) return;
+        const a = CONV_FROM.value;
+        CONV_FROM.value = CONV_TO.value;
+        CONV_TO.value = a;
+        renderConv();
+        track('forex');
+      });
+    }
     if (FULL) FULL.addEventListener('click', () => {
       if (CARD && CARD.classList.contains('is-full')) exitFull(); else openFull();
       track('forex');

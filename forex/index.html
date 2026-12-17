@@ -203,6 +203,41 @@
         </div>
 
         <div class="fx-side">
+          <div class="card fx-conv" id="fx-conv-card">
+            <h2 class="form-title">Currency converter</h2>
+            <p class="form-note" style="margin:0">Enter an amount and pick the currency you have and the one you want from those on the board. It converts at the same rates as the quote list — live, or the last saved snapshot — and nothing you type is stored.</p>
+            <div class="fx-conv-form">
+              <div class="field fx-conv-amt"><label for="fx-conv-amt">Amount</label><input id="fx-conv-amt" type="number" inputmode="decimal" min="0" step="any" placeholder="100" value="100"></div>
+              <div class="field"><label for="fx-conv-from">You have</label><select id="fx-conv-from">
+                <option value="XAU" selected>Gold — XAU (per troy oz)</option>
+                <option value="USD">US dollar — USD</option>
+                <option value="EUR">Euro — EUR</option>
+                <option value="GBP">British pound — GBP</option>
+                <option value="JPY">Japanese yen — JPY</option>
+                <option value="AUD">Australian dollar — AUD</option>
+                <option value="CAD">Canadian dollar — CAD</option>
+                <option value="CHF">Swiss franc — CHF</option>
+                <option value="NZD">New Zealand dollar — NZD</option>
+              </select></div>
+              <div class="field"><label for="fx-conv-to">You want</label><select id="fx-conv-to">
+                <option value="USD" selected>US dollar — USD</option>
+                <option value="EUR">Euro — EUR</option>
+                <option value="GBP">British pound — GBP</option>
+                <option value="JPY">Japanese yen — JPY</option>
+                <option value="AUD">Australian dollar — AUD</option>
+                <option value="CAD">Canadian dollar — CAD</option>
+                <option value="CHF">Swiss franc — CHF</option>
+                <option value="NZD">New Zealand dollar — NZD</option>
+                <option value="XAU">Gold — XAU (per troy oz)</option>
+              </select></div>
+              <button class="sky-btn sky-btn--ghost" type="button" id="fx-conv-swap" aria-label="Swap the currency you have and the currency you want">Swap</button>
+            </div>
+            <p class="fx-conv-out" id="fx-conv-out" role="status" aria-live="polite">—</p>
+            <p class="fx-conv-rate" id="fx-conv-rate">—</p>
+            <p class="fx-conv-msg" id="fx-conv-msg" role="status" aria-live="polite"></p>
+            <p class="form-note">Uses the rates on this board — USD, EUR, GBP, JPY, AUD, CAD, CHF, NZD and gold — from the same live / saved snapshot feed as the charts. Gold is Yahoo Finance's COMEX gold future, so an amount in XAU is troy ounces. Information only, not financial advice.</p>
+          </div>
+
           <div class="card fx-setup" id="fx-setup-card">
             <h2 class="form-title">Trade setup</h2>
             <div class="sky-row" role="group" aria-label="Trade direction">
@@ -342,6 +377,7 @@
           <li><strong>Timeframes and ranges</strong> — “15m” is 15-minute candles over 5 days, “1H” is 1-hour candles over 5 days, “4H” is 4-hour candles grouped from hourly candles over 1 month, “1D” is 5-minute candles from the latest session, “5D” is 30-minute candles, “1M” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
           <li><strong>Indicators</strong> — tap <strong>Indicators</strong> and switch on any of the best five: <strong>SMA 20</strong> and <strong>EMA 50</strong> lines and <strong>Bollinger Bands (20, 2)</strong> on the price chart, plus <strong>RSI 14</strong> (with 30/50/70 guides) and <strong>MACD (12, 26, 9)</strong> (line, signal and histogram) in their own panes underneath. They are calculated in your browser from the same candles, and the legend over the chart shows their latest values.</li>
           <li><strong>Compare two pairs</strong> — pick a second pair in <strong>Compare</strong> above the chart and both charts stack over the same time axis, each with its pair name, live rate and percentage change over the chosen timeframe; tap the lower chart to make it the main chart (the previous main pair becomes the comparison). Both charts use the same live / snapshot feed and the timeframes, and the choice is kept in the address bar so the comparison can be shared.</li>
+          <li><strong>Currency converter</strong> — beside the chart, enter an amount and pick the currency you have and the currency you want from those on the board — USD, EUR, GBP, JPY, AUD, CAD, CHF, NZD and gold. It converts at the same live or saved rates as the quote list, shows the rate it used and when the rates were updated, and says plainly when a rate it needs is not on the board. Gold is the COMEX gold future, so an amount in XAU is troy ounces. Information only, not financial advice.</li>
           <li><strong>Session shading</strong> — switch on <strong>Session shading</strong> above the chart and the candle area is tinted by the forex session each bar falls in (Sydney, Tokyo, London, New York), with a shade of its own for the London–New York overlap (a bar where two sessions run at once blends their shades). Session names are marked along the bottom of the chart with a small legend over the chart. It uses the same standard session hours and daylight saving as the Market sessions card, works on every timeframe, and sends nothing anywhere.</li>
           <li><strong>Pre-trade checklist</strong> — beside the Trade setup card: tick trend and structure, level or zone quality, a sensible entry, the stop beyond structure and the right session with no high-impact news minute; R:R (at least 1:2) and the risk cap (your chosen % of the account) are measured from the setup. It scores the setup out of 100 with a pass line of 70 and a one-line verdict, and builds a copyable plan with a link carrying the pair, timeframe, entry, stop and targets in the address bar (plus a share sheet and a chart PNG).</li>
           <li><strong>Trade journal</strong> — save each priced setup (pair, direction, entry, stop, targets, R:R, the open session at the time, a note and the date) from the Trade setup card, mark it win, loss, breakeven or still open to record its R result (win = +R:R to target 1, loss = −1R, breakeven = 0R), and see the running totals: trades, win rate, average R, best and worst trade and a per-pair breakdown. Every trade still marked <strong>Still open</strong> shows its live unrealised result in pips and in R against the current rate on the board, plus how far the rate is from the stop and target 1, updated on each 60-second live refresh; when the live rate reaches the stop or target 1 a note appears on the page (and a browser notification, if you allow notifications) and you mark it Win or Loss yourself — nothing is marked for you. The Results panel turns your closed trades into the numbers that matter — average win in R, average loss in R, expectancy per trade in R, profit factor and the largest drawdown in R — with a small equity-curve chart of the running R after each closed trade, and says plainly when there are too few closed trades to be meaningful. Entries stay in this browser's localStorage only; export JSON or CSV to keep a backup and import it back on another device.</li>

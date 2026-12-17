@@ -607,6 +607,19 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-al-notif{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-top:.8rem}
 .fx-al-nstate{font-size:.74rem;color:var(--muted)}
 
+/* forex currency converter: amounts between the currencies on the board */
+.fx-conv-form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-top:.7rem}
+.fx-conv-form .field{flex:1 1 140px;margin-top:0}
+.fx-conv-form .field label{font-size:.68rem;letter-spacing:.06em}
+.fx-conv-form .field input,.fx-conv-form .field select{padding:.55rem .65rem}
+.fx-conv-form .fx-conv-amt{flex:1 1 100%}
+.fx-conv-form .sky-btn{flex:none}
+.fx-conv-out{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.02em;line-height:1.3;color:var(--lime);margin:.8rem 0 0;min-height:1.3em;font-variant-numeric:tabular-nums;word-break:break-word}
+.fx-conv-rate{font-size:.8rem;color:var(--ink-2);margin:.35rem 0 0;min-height:1.2em}
+.fx-conv-msg{font-size:.8rem;color:var(--ink-2);margin:.35rem 0 0;min-height:1.2em}
+.fx-conv-msg:empty{display:none}
+.fx-conv-msg.is-bad{color:var(--orange)}
+
 /* forex compare view: a second pair stacked under the chart over the same time axis */
 .fx-cmp-pick{font:inherit;font-family:var(--font-body);font-size:.74rem;font-weight:700;color:#f0f3fa;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.38rem .5rem;max-width:10rem}
 .fx-cmp-pick:focus{border-color:#2962ff;outline:none}
