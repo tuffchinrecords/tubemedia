@@ -1810,6 +1810,7 @@
     const outPip = $('#fxr-out-pip'), outSize = $('#fxr-out-size'), outRR = $('#fxr-out-rr');
     const outProfit = $('#fxr-out-profit'), outProfit2 = $('#fxr-out-profit2'), outTotal = $('#fxr-out-total');
     const outBlend = $('#fxr-out-blend'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
+    const outBE = $('#fxr-out-be'), beNoteEl = $('#fxr-be-note');
     const boardLink = $('#fxr-board-link');
     const copyBtn = $('#fxr-copy-btn'), copyMsg = $('#fxr-copy-msg'), copyBox = $('#fxr-copy-box');
     const e2El = $('#fxr-entry2'), eShareEl = $('#fxr-entry-share');
@@ -1876,6 +1877,25 @@
     const stopTxt = (o) => Number.isFinite(o.stopPips) ? o.stopPips.toFixed(1) + (o.m.index ? ' points' : ' pips') : '—';
     const pipTxt = (o) => o.m.index ? '—' : (Number.isFinite(o.pipVal) ? usd(o.pipVal) : '—');
     const rrTxt = (o) => Number.isFinite(o.rr) ? '1 : ' + o.rr.toFixed(2) : '—';
+    /* break-even win rate from the R:R on show (blended R:R when target 2 is given) */
+    const beRR = (o) => {
+      if (Number.isFinite(o.blendRR)) return o.blendRR;
+      return Number.isFinite(o.rr) ? o.rr : NaN;
+    };
+    const beWinTxt = (o) => {
+      const r = beRR(o);
+      if (!(Number.isFinite(r) && r > 0)) return '—';
+      const pct = 100 / (1 + r);
+      const oneIn = 1 + r;
+      const pctS = pct.toFixed(1).replace(/\.0$/, '') + '%';
+      const nTxt = Math.abs(oneIn - Math.round(oneIn)) < 0.005 ? String(Math.round(oneIn)) : oneIn.toFixed(2);
+      return pctS + ' · about 1 in ' + nTxt + (nTxt === '1' ? ' trade' : ' trades');
+    };
+    const beWinNote = (o) => {
+      const r = beRR(o);
+      if (!(Number.isFinite(r) && r > 0) || r >= 1) return '';
+      return 'With an R:R under 1:1 the break-even win rate is above 50% — you need to win more trades than you lose just to break even, before costs.';
+    };
     const calcCol = (c) => {
       const sym = c.pair ? c.pair.value : 'XAUUSD=X';
       const m = metaOf(sym);
@@ -2094,6 +2114,8 @@
       setTxt(outPip, pipTxt(A));
       setTxt(outSize, sizeTxt(A));
       setTxt(outRR, rrTxt(A));
+      setTxt(outBE, beWinTxt(A));
+      setTxt(beNoteEl, beWinNote(A));
       setTxt(outProfit, Number.isFinite(A.profit1) ? usd(A.profit1) : '—');
       setTxt(outProfit2, Number.isFinite(A.profit2) ? usd(A.profit2) : '—');
       setTxt(outTotal, Number.isFinite(A.totalProfit) ? usd(A.totalProfit) : '—');

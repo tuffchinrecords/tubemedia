@@ -219,11 +219,13 @@
             <div class="fxr-row"><dt>Pip value</dt><dd id="fxr-out-pip">—</dd></div>
             <div class="fxr-row"><dt>Position size</dt><dd id="fxr-out-size">—</dd></div>
             <div class="fxr-row"><dt>R:R</dt><dd id="fxr-out-rr">—</dd></div>
+            <div class="fxr-row"><dt>Break-even win rate</dt><dd id="fxr-out-be">—</dd></div>
             <div class="fxr-row"><dt>Profit at target 1</dt><dd id="fxr-out-profit">—</dd></div>
             <div class="fxr-row"><dt>Profit at target 2</dt><dd id="fxr-out-profit2">—</dd></div>
             <div class="fxr-row"><dt>Blended total profit</dt><dd id="fxr-out-total">—</dd></div>
             <div class="fxr-row"><dt>Blended R:R</dt><dd id="fxr-out-blend">—</dd></div>
           </dl>
+          <p class="fxr-note" id="fxr-be-note"></p>
           <p class="fxr-warn" id="fxr-warn" role="status" aria-live="polite"></p>
           <p class="fxr-rates" id="fxr-rates" role="status" aria-live="polite">Reading the rates on the board…</p>
           <p class="fxr-note" id="fxr-note"></p>
@@ -264,6 +266,7 @@
         <p><strong>Pip value</strong> is what one pip is worth on one standard lot, in US dollars. For most pairs a standard lot is 100,000 units of the base currency, so a pip is 0.0001 × 100,000 = 10 of the quote currency, converted to dollars at the rates on the board (about $6.70 on USD/JPY at 150). Gold is 100 troy ounces per lot, so a 0.01 move is $1. DXY is an index — it has no pip value or lot size, so those rows show “—”.</p>
         <p><strong>Position size</strong> is money at risk divided by (stop distance × pip value). The answer is shown in lots and in the units that make up those lots — 100,000 units of the base currency for a currency pair, or 100 troy ounces for gold.</p>
         <p><strong>R:R</strong> is the distance from entry to target 1 divided by the distance from entry to stop-loss. <strong>Profit at target 1</strong> is the position size times the target 1 distance times the pip value. The direction is read from your target: a target above entry is treated as a long, so the stop-loss belongs below entry; a target below entry is treated as a short, so the stop-loss belongs above.</p>
+        <p><strong>Break-even win rate</strong> is the share of trades you have to win to break even before costs, worked out from the R:R on show (the blended R:R when target 2 is given) as 1 ÷ (1 + R:R). At 1 : 2 that is 33.3%, or about 1 in 3 trades. When the R:R is under 1:1 the break-even win rate is above 50%, so you need to win more trades than you lose just to break even.</p>
         <p><strong>Two take-profits</strong> — add an optional target 2 beyond target 1 in the trade's direction and choose what share of the position is closed at target 1 (50% by default). Profit at target 1 is that share of the position at target 1, profit at target 2 is the rest of the position at target 2, the blended total profit adds the two together, and the blended R:R weights each target's R:R by the share taken at each one. Leave target 2 blank and the whole position is shown at target 1.</p>
         <p><strong>Open on the forex board</strong> — the button under the form opens the forex board with the pair, entry, stop-loss, target 1 and direction (read from your target: above entry is a long, below is a short) written into the link, so the board's Trade setup card, checklist and journal all start from the same numbers. Nothing is stored on the way: the numbers travel only in that link.</p>
         <p><strong>Compare two trades</strong> — switch on <strong>Compare</strong> and a second column of the form opens beside the first, for a second trade. The side-by-side card under the results lists money at risk, stop distance, pip value, position size, R:R and profit at target for both trades, plus <strong>R:R per $ risked</strong> (R:R divided by the money at risk) with the higher one highlighted. Both columns use the same live rates and snapshot fallback, and nothing you type is stored.</p>
