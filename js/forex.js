@@ -112,10 +112,12 @@
     const FULL = $('#fx-full');
     const CLOSE = $('#fx-close');
     const PICK = $('#fx-pick');
+    const OHLC = $('#fx-ohlc');
+    const CLOCK = $('#fx-clock');
     const TOOL_BTNS = $$('[data-fx-tool]');
     const COLOR_BTNS = $$('[data-fx-color]');
-    const UNDO_BTN = $('#fx-undo');
-    const DEL_BTN = $('#fx-del');
+    const UNDO_BTNS = $$('[data-fx-undo]');
+    const DEL_BTNS = $$('[data-fx-del]');
 
     let items = [];
     let sel = 'EURUSD=X';
@@ -153,7 +155,7 @@
       if (r === '1d' || r === '5d' || r === '1mo') range = r;
     } catch (e) { /* ignore */ }
 
-    const padL = 12, padR = 68, padT = 14, padB = 22;
+    let padL = 12, padR = 68, padT = 14, padB = 22;
 
     const setStatus = (t) => { if (STATUS) STATUS.textContent = t; };
 
@@ -247,18 +249,25 @@
 
     const draw = () => {
       if (!W || !H) return;
+      const full = !!(CARD && CARD.classList.contains('is-full'));
+      padL = full ? 56 : 12;
+      padR = 68;
+      padT = full ? 12 : 14;
+      padB = 22;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#070b12';
+      ctx.fillStyle = '#131722';
       ctx.fillRect(0, 0, W, H);
       const cur = current();
       const dg = cur && cur.digits != null ? cur.digits : 4;
       const px = (v) => fmtPx(v, dg);
       const pts = (detail && Array.isArray(detail.points) ? detail.points : []).filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0);
-      const font = '600 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      const font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      const fontB = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
       if (!pts.length) {
         geo = { ok: false };
-        ctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-        ctx.fillStyle = 'rgba(220,230,245,.7)';
+        if (OHLC) OHLC.hidden = true;
+        ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.fillStyle = '#b2b5be';
         ctx.textAlign = 'center';
         const msg = chartState === 'loading' ? ['Loading the chart…']
           : chartState === 'ok' ? ['No candles for this range.']
@@ -290,52 +299,75 @@
       const cw = Math.max(1.4, Math.min(9, step * 0.62));
       geo = { ok: true, pts, step, plotW, priceTop, priceBottom, lo, hi, pip: pipSize(cur), xOf, yOf };
 
-      /* price grid and labels */
+      /* dotted price grid and right-hand price labels */
+      const dash = (on) => { ctx.setLineDash(on ? [2, 3] : []); };
       ctx.font = font;
       ctx.textAlign = 'left';
+      ctx.lineWidth = 1;
+      dash(true);
       for (let k = 0; k <= 4; k += 1) {
         const v = lo + (hi - lo) * k / 4;
         const y = yOf(v);
-        ctx.strokeStyle = 'rgba(200,215,240,.08)';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(240,243,250,.07)';
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(padL + plotW, y);
         ctx.stroke();
-        ctx.fillStyle = 'rgba(200,215,240,.55)';
-        ctx.fillText(px(v), padL + plotW + 6, y + 3);
+        ctx.fillStyle = '#787b86';
+        ctx.fillText(px(v), padL + plotW + 7, y + 3.5);
       }
 
-      /* previous close line */
+      /* dotted vertical grid and time labels under the plot */
+      const ticks = Math.min(5, n);
+      for (let k = 0; k < ticks; k += 1) {
+        const i = Math.round(k * (n - 1) / Math.max(1, ticks - 1));
+        const label = range === '1mo' ? day(pts[i].t)
+          : range === '5d' ? day(pts[i].t) + ' ' + clock(pts[i].t)
+            : clock(pts[i].t);
+        const tx = xOf(i);
+        ctx.strokeStyle = 'rgba(240,243,250,.06)';
+        ctx.beginPath();
+        ctx.moveTo(tx, priceTop);
+        ctx.lineTo(tx, volBottom);
+        ctx.stroke();
+        ctx.fillStyle = '#787b86';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, clamp(tx, padL + 22, padL + plotW - 22), H - 6);
+      }
+      dash(false);
+
+      /* previous close: dotted blue line */
       if (detail && detail.prev != null) {
         const y = yOf(detail.prev);
-        ctx.save();
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = 'rgba(255,230,77,.5)';
+        dash(true);
+        ctx.strokeStyle = 'rgba(41,98,255,.75)';
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(padL + plotW, y);
         ctx.stroke();
-        ctx.restore();
+        dash(false);
       }
 
-      /* volume bars, when the feed has any */
+      /* volume bars at the bottom, when the feed has any */
       if (hasVol && maxV > 0 && volBottom - volTop > 8) {
         pts.forEach((p, i) => {
           const h = (p.v || 0) / maxV * (volBottom - volTop);
           if (h <= 0.4) return;
-          ctx.fillStyle = p.c >= p.o ? 'rgba(200,255,46,.32)' : 'rgba(255,46,136,.32)';
+          ctx.fillStyle = p.c >= p.o ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)';
           ctx.fillRect(xOf(i) - cw / 2, volBottom - h, cw, h);
         });
+        ctx.font = fontB;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#787b86';
+        ctx.fillText('Vol', padL + 4, volTop + 10);
       }
 
-      /* candlesticks */
+      /* candlesticks: teal up, red down */
       pts.forEach((p, i) => {
         const x = xOf(i);
-        const up = p.c >= p.o;
-        const col = up ? '#c8ff2e' : '#ff2e88';
+        const col = p.c >= p.o ? '#26a69a' : '#ef5350';
         ctx.strokeStyle = col;
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x, yOf(p.h));
         ctx.lineTo(x, yOf(p.l));
@@ -347,39 +379,57 @@
         ctx.fillRect(x - cw / 2, top, cw, bh);
       });
 
-      /* time axis */
-      ctx.fillStyle = 'rgba(200,215,240,.55)';
-      ctx.textAlign = 'center';
-      ctx.font = font;
-      const ticks = Math.min(4, n);
-      for (let k = 0; k < ticks; k += 1) {
-        const i = Math.round(k * (n - 1) / Math.max(1, ticks - 1));
-        const label = range === '1mo' ? day(pts[i].t)
-          : range === '5d' ? day(pts[i].t) + ' ' + clock(pts[i].t)
-            : clock(pts[i].t);
-        const x = clamp(xOf(i), padL + 26, padL + plotW - 26);
-        ctx.fillText(label, x, H - 6);
+      /* last price: dotted line and a tag with the price and the countdown to bar close */
+      const last = pts[n - 1];
+      const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
+      const ly = clamp(yOf(last.c), priceTop + 2, priceBottom - 2);
+      const tagW = Math.max(44, padR - 6);
+      dash(true);
+      ctx.strokeStyle = hexA(lastCol, 0.8);
+      ctx.beginPath();
+      ctx.moveTo(padL, yOf(last.c));
+      ctx.lineTo(padL + plotW, yOf(last.c));
+      ctx.stroke();
+      dash(false);
+      const stepMs = range === '1d' ? 300000 : range === '5d' ? 1800000 : 86400000;
+      const rem = last.t + stepMs - Date.now();
+      const p2 = (v) => (v < 10 ? '0' + v : String(v));
+      let cd = '';
+      if (rem > 0) {
+        const s = Math.floor(rem / 1000);
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+        cd = h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : p2(m) + ':' + p2(ss);
+      }
+      const tagH = cd ? 30 : 16;
+      const tagY = clamp(ly - tagH / 2, priceTop, Math.max(priceTop, H - padB - tagH));
+      ctx.fillStyle = lastCol;
+      ctx.fillRect(padL + plotW + 2, tagY, tagW, tagH);
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'left';
+      ctx.font = fontB;
+      ctx.fillText(px(last.c), padL + plotW + 7, tagY + 11.5, tagW - 10);
+      if (cd) {
+        ctx.fillStyle = 'rgba(255,255,255,.82)';
+        ctx.font = '500 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.fillText(cd, padL + plotW + 7, tagY + 24, tagW - 10);
       }
 
-      /* last price tag */
-      const last = pts[n - 1];
-      const ly = clamp(yOf(last.c), priceTop + 8, priceBottom - 8);
-      ctx.fillStyle = last.c >= last.o ? '#c8ff2e' : '#ff2e88';
-      ctx.fillRect(padL + plotW + 2, ly - 8, Math.max(40, padR - 8), 16);
-      ctx.fillStyle = '#05070c';
+      /* watermark: the Tube Media mark, bottom-left of the plot */
+      ctx.font = '900 15px "Arial Black", Impact, Arial, sans-serif';
       ctx.textAlign = 'left';
-      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-      ctx.fillText(px(last.c), padL + plotW + 6, ly + 3);
+      ctx.fillStyle = 'rgba(240,243,250,.38)';
+      ctx.fillText('TM', padL + 6, volBottom - 6);
 
       /* drawings on the chart */
       drawMarkup();
 
-      /* crosshair and tooltip */
+      /* crosshair: dashed lines with price and time labels on the axes */
       if (hover != null && hover >= 0 && hover < n) {
         const p = pts[hover];
         const x = xOf(hover);
         const y = yOf(p.c);
-        ctx.strokeStyle = 'rgba(240,244,255,.32)';
+        dash(true);
+        ctx.strokeStyle = 'rgba(224,227,235,.45)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(x, priceTop);
@@ -389,27 +439,34 @@
         ctx.moveTo(padL, y);
         ctx.lineTo(padL + plotW, y);
         ctx.stroke();
-        const lines = [
-          (range === '1mo' ? day(p.t) : day(p.t) + ' ' + clock(p.t)) + ' UTC',
-          'O ' + px(p.o) + '  H ' + px(p.h),
-          'L ' + px(p.l) + '  C ' + px(p.c)
-        ];
-        if (hasVol) lines.push('Volume ' + big(p.v));
-        ctx.font = font;
-        const tw = Math.max.apply(null, lines.map((t) => ctx.measureText(t).width)) + 14;
-        const th = lines.length * 13 + 8;
-        const bx = clamp(x + 10, padL, Math.max(padL, padL + plotW - tw));
-        const by = clamp(y - th - 8, priceTop + 2, Math.max(priceTop + 2, priceBottom - th - 2));
-        ctx.fillStyle = 'rgba(8,10,18,.94)';
-        ctx.strokeStyle = 'rgba(200,215,240,.35)';
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 8);
-        else ctx.rect(bx, by, tw, th);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(240,244,255,.92)';
+        dash(false);
+        ctx.font = fontB;
+        const py = clamp(y - 8, priceTop, H - padB - 16);
+        ctx.fillStyle = '#2a2e39';
+        ctx.fillRect(padL + plotW + 2, py, tagW, 16);
+        ctx.fillStyle = '#f0f3fa';
         ctx.textAlign = 'left';
-        lines.forEach((t, k) => ctx.fillText(t, bx + 7, by + 15 + k * 13));
+        ctx.fillText(px(p.c), padL + plotW + 7, py + 11.5, tagW - 10);
+        const tLabel = (range === '1mo' ? day(p.t) : day(p.t) + ' ' + clock(p.t)) + ' UTC';
+        ctx.font = font;
+        const tW = ctx.measureText(tLabel).width + 12;
+        const tx = clamp(x - tW / 2, padL, Math.max(padL, padL + plotW - tW));
+        ctx.fillStyle = '#2a2e39';
+        ctx.fillRect(tx, H - 18, tW, 16);
+        ctx.fillStyle = '#f0f3fa';
+        ctx.textAlign = 'center';
+        ctx.fillText(tLabel, tx + tW / 2, H - 6);
+        if (OHLC) {
+          const vol = hasVol ? ' · Vol ' + big(p.v) : '';
+          const line = 'O ' + px(p.o) + '  H ' + px(p.h) + '  L ' + px(p.l) + '  C ' + px(p.c) + vol;
+          if (OHLC.textContent !== line || OHLC.hidden) {
+            OHLC.textContent = line;
+            OHLC.style.color = p.c >= p.o ? '#26a69a' : '#ef5350';
+            OHLC.hidden = false;
+          }
+        }
+      } else if (OHLC && !OHLC.hidden) {
+        OHLC.hidden = true;
       }
     };
 
@@ -457,10 +514,10 @@
       syncButtons();
     };
     const syncButtons = () => {
-      if (UNDO_BTN) UNDO_BTN.disabled = !((UNDO.get(undoKey()) || []).length);
-      if (DEL_BTN) {
-        DEL_BTN.disabled = !(selectedId && listAll().some((d) => d.id === selectedId));
-      }
+      const canUndo = (UNDO.get(undoKey()) || []).length > 0;
+      UNDO_BTNS.forEach((b) => { b.disabled = !canUndo; });
+      const canDel = !!(selectedId && listAll().some((d) => d.id === selectedId));
+      DEL_BTNS.forEach((b) => { b.disabled = !canDel; });
     };
     const undo = () => {
       const k = undoKey();
@@ -598,12 +655,12 @@
     };
 
     const tag = (text, x, y, col) => {
-      ctx.font = '700 10px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.font = '700 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
       const tw = Math.min(geo.plotW - 4, ctx.measureText(text).width + 10);
       const th = 15;
       const bx = clamp(x, padL, Math.max(padL, padL + geo.plotW - tw));
       const by = clamp(y, geo.priceTop, Math.max(geo.priceTop, H - padB - th));
-      ctx.fillStyle = 'rgba(8,10,18,.92)';
+      ctx.fillStyle = 'rgba(19,23,34,.94)';
       ctx.strokeStyle = hexA(col, 0.55);
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -618,7 +675,7 @@
     const dotAt = (x, y, col) => {
       ctx.beginPath();
       ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#0a0a0c';
+      ctx.fillStyle = '#131722';
       ctx.fill();
       ctx.strokeStyle = col;
       ctx.lineWidth = 2;
@@ -1206,8 +1263,8 @@
 
     TOOL_BTNS.forEach((b) => b.addEventListener('click', () => { setTool(b.dataset.fxTool); track('forex'); }));
     COLOR_BTNS.forEach((b) => b.addEventListener('click', () => { setColor(b.dataset.fxColor); track('forex'); }));
-    if (UNDO_BTN) UNDO_BTN.addEventListener('click', () => { undo(); track('forex'); });
-    if (DEL_BTN) DEL_BTN.addEventListener('click', () => { deleteSelected(); track('forex'); });
+    UNDO_BTNS.forEach((b) => b.addEventListener('click', () => { undo(); track('forex'); }));
+    DEL_BTNS.forEach((b) => b.addEventListener('click', () => { deleteSelected(); track('forex'); }));
 
     if (LIST) {
       LIST.addEventListener('click', (e) => {
@@ -1278,12 +1335,23 @@
       else { refreshAll(); start(); }
     });
 
+    const utcNow = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'UTC' }) + ' UTC';
+    const tickClock = () => {
+      if (CLOCK) {
+        const t = utcNow();
+        if (CLOCK.textContent !== t) CLOCK.textContent = t;
+      }
+      if (!document.hidden) draw();
+    };
+
     RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
     loadMark();
     resize();
     setTool(tool);
     setColor(color);
     syncButtons();
+    if (CLOCK) CLOCK.textContent = utcNow();
+    window.setInterval(tickClock, 1000);
     draw();
     setStatus('Loading the rates…');
     (async () => {

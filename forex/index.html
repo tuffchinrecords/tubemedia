@@ -85,21 +85,11 @@
 
       <div class="sky-panel">
         <div class="card fx-card" id="fx-card">
-          <div class="mk-head">
-            <div>
-              <span class="guide-tag" id="fx-meta">euro / US dollar</span>
-              <h2 class="mk-name" id="fx-name">EUR/USD</h2>
-            </div>
-            <div style="text-align:right">
-              <span class="mk-big" id="fx-price">—</span><br>
-              <span class="mk-chg" id="fx-chg">—</span>
-            </div>
-          </div>
           <div class="sky-row">
             <select class="fx-pick fx-only" id="fx-pick" aria-label="Choose a pair"></select>
-            <button class="sky-btn" type="button" data-fx-range="1d" aria-pressed="true">1 day</button>
-            <button class="sky-btn" type="button" data-fx-range="5d" aria-pressed="false">5 days</button>
-            <button class="sky-btn" type="button" data-fx-range="1mo" aria-pressed="false">1 month</button>
+            <button class="sky-btn" type="button" data-fx-range="1d" aria-pressed="true" aria-label="1 day — 5-minute candles">1D</button>
+            <button class="sky-btn" type="button" data-fx-range="5d" aria-pressed="false" aria-label="5 days — 30-minute candles">5D</button>
+            <button class="sky-btn" type="button" data-fx-range="1mo" aria-pressed="false" aria-label="1 month — daily candles">1M</button>
             <button class="sky-btn sky-btn--ghost" type="button" id="fx-refresh">Refresh</button>
             <button class="sky-btn" type="button" id="fx-full" aria-label="Trader view: the chart fills the screen">Trader view</button>
             <button class="sky-btn sky-btn--ghost fx-only" type="button" id="fx-close">Close</button>
@@ -111,20 +101,68 @@
             <button class="sky-btn" type="button" data-fx-tool="zone" aria-pressed="false">Zone</button>
             <button class="sky-btn" type="button" data-fx-tool="fib" aria-pressed="false">Fib</button>
             <button class="sky-btn" type="button" data-fx-tool="pen" aria-pressed="false">Pen</button>
-            <span class="fx-colors" role="group" aria-label="Drawing colour">
+            <span class="fx-colors fx-tools-only" role="group" aria-label="Drawing colour">
               <button class="fx-color" type="button" data-fx-color="#c8ff2e" style="--c:#c8ff2e" aria-label="Lime" aria-pressed="true"></button>
               <button class="fx-color" type="button" data-fx-color="#19e7ff" style="--c:#19e7ff" aria-label="Cyan" aria-pressed="false"></button>
               <button class="fx-color" type="button" data-fx-color="#ff2e88" style="--c:#ff2e88" aria-label="Pink" aria-pressed="false"></button>
               <button class="fx-color" type="button" data-fx-color="#ffe64d" style="--c:#ffe64d" aria-label="Yellow" aria-pressed="false"></button>
             </span>
-            <button class="sky-btn sky-btn--ghost" type="button" id="fx-undo" disabled>Undo</button>
-            <button class="sky-btn sky-btn--ghost" type="button" id="fx-del" disabled>Delete</button>
+            <button class="sky-btn sky-btn--ghost" type="button" data-fx-undo disabled>Undo</button>
+            <button class="sky-btn sky-btn--ghost" type="button" data-fx-del disabled>Delete</button>
           </div>
           <div class="mk-stage" id="fx-stage">
-            <canvas id="fx-canvas" tabindex="0" aria-label="Live candlestick chart of the selected currency pair. Move your finger or pointer over the chart to read each candle's open, high, low, close and volume, or pick a markup tool to draw levels, trendlines, zones, Fibonacci retracements and pen lines on it."></canvas>
+            <canvas id="fx-canvas" tabindex="0" aria-label="Live candlestick chart of the selected currency pair. Move your finger or pointer over the chart to read each candle's open, high, low, close and volume, or use the tool rail to draw levels, trendlines, zones, Fibonacci retracements and pen lines on it."></canvas>
+            <div class="mk-head">
+              <div>
+                <span class="guide-tag" id="fx-meta">euro / US dollar</span>
+                <h2 class="mk-name" id="fx-name">EUR/USD</h2>
+                <span class="fx-ohlc" id="fx-ohlc" hidden></span>
+              </div>
+              <div>
+                <span class="mk-big" id="fx-price">—</span>
+                <span class="mk-chg" id="fx-chg">—</span>
+              </div>
+            </div>
+            <div class="fx-rail" role="toolbar" aria-label="Chart tools">
+              <button class="fx-ico" type="button" data-fx-tool="cursor" aria-pressed="true" aria-label="Cursor — select, drag or delete a drawing">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>
+              </button>
+              <button class="fx-ico" type="button" data-fx-tool="level" aria-pressed="false" aria-label="Horizontal price level">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M5 9v6M19 9v6"/></svg>
+              </button>
+              <button class="fx-ico" type="button" data-fx-tool="trend" aria-pressed="false" aria-label="Trendline — two points">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17L18 7"/><circle cx="6" cy="17" r="1.7"/><circle cx="18" cy="7" r="1.7"/></svg>
+              </button>
+              <button class="fx-ico" type="button" data-fx-tool="zone" aria-pressed="false" aria-label="Supply or demand zone — rectangle">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="1"/></svg>
+              </button>
+              <button class="fx-ico" type="button" data-fx-tool="fib" aria-pressed="false" aria-label="Fibonacci retracement — two points">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 13h16M4 17h16M7 19l10-14"/></svg>
+              </button>
+              <button class="fx-ico" type="button" data-fx-tool="pen" aria-pressed="false" aria-label="Freehand pen">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3.5-1L19 7.5 16.5 5 5 16.5z"/><path d="M14.5 7l2.5 2.5"/></svg>
+              </button>
+              <span class="fx-rail-sep" aria-hidden="true"></span>
+              <button class="fx-ico" type="button" data-fx-undo disabled aria-label="Undo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8L4 12l5 4"/><path d="M4 12h10a5 5 0 0 1 0 10h-1"/></svg>
+              </button>
+              <button class="fx-ico" type="button" data-fx-del disabled aria-label="Delete the selected drawing">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>
+              </button>
+              <span class="fx-rail-sep" aria-hidden="true"></span>
+              <span class="fx-colors" role="group" aria-label="Drawing colour">
+                <button class="fx-color" type="button" data-fx-color="#c8ff2e" style="--c:#c8ff2e" aria-label="Lime" aria-pressed="true"></button>
+                <button class="fx-color" type="button" data-fx-color="#19e7ff" style="--c:#19e7ff" aria-label="Cyan" aria-pressed="false"></button>
+                <button class="fx-color" type="button" data-fx-color="#ff2e88" style="--c:#ff2e88" aria-label="Pink" aria-pressed="false"></button>
+                <button class="fx-color" type="button" data-fx-color="#ffe64d" style="--c:#ffe64d" aria-label="Yellow" aria-pressed="false"></button>
+              </span>
+            </div>
           </div>
-          <p class="mk-status" id="fx-status" aria-live="polite">Loading the rates…</p>
-          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; “1 day” is 5-minute candles from the latest session, “5 days” is 30-minute candles and “1 month” is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen — pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page. Draw on the chart with <strong>Cursor</strong>, <strong>Level</strong>, <strong>Trend</strong>, <strong>Zone</strong>, <strong>Fib</strong> and <strong>Pen</strong>: points snap to candle highs and lows, a drawing can be selected, dragged or deleted, and Undo steps back — drawings stay in this browser only, saved for the pair and range, and are never sent anywhere.</p>
+          <div class="fx-foot">
+            <p class="mk-status" id="fx-status" aria-live="polite">Loading the rates…</p>
+            <span class="fx-clock" id="fx-clock" aria-hidden="true">— UTC</span>
+          </div>
+          <p class="form-note">Candles come from Yahoo Finance's public chart feed for this site (<code>/api/forex</code>) and refresh about every 60 seconds while the page is open. Rates can be delayed; <strong>1D</strong> is 5-minute candles from the latest session, <strong>5D</strong> is 30-minute candles and <strong>1M</strong> is daily candles, and the time axis is UTC. The link in your address bar keeps the pair and range, so a chart can be shared. Tap <strong>Trader view</strong> and the chart fills the screen like a charting platform — the drawing tools move to a left rail, pick another pair, change the range or refresh without leaving it; Close or Escape returns to the page. Draw with <strong>Cursor</strong>, <strong>Level</strong>, <strong>Trend</strong>, <strong>Zone</strong>, <strong>Fib</strong> and <strong>Pen</strong>: points snap to candle highs and lows, a drawing can be selected, dragged or deleted, and Undo steps back — drawings stay in this browser only, saved for the pair and range, and are never sent anywhere.</p>
         </div>
 
         <div class="card">

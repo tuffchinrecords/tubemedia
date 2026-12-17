@@ -419,32 +419,65 @@ html.translated-rtl body{direction:rtl}
 .mk-stage--bars{height:clamp(220px,60vw,420px);box-shadow:6px 6px 0 var(--cyan)}
 .mk-stage--heat canvas,.mk-stage--bars canvas{cursor:crosshair}
 
-/* forex trader view: the chart fills the screen so it can be read like a charting platform */
-.fx-card.is-full{position:fixed;inset:0;z-index:200;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:var(--bg);padding:.55rem .7rem .8rem;display:flex;flex-direction:column;gap:.45rem;overflow:hidden}
+/* forex chart: a TradingView-style dark chart card, with the legend over the chart */
+.fx-card{background:#131722;border:1px solid #2a2e39;border-radius:8px;box-shadow:none;padding:.55rem .6rem .7rem;gap:.35rem;color:#d1d4dc}
+.fx-card:hover{transform:none;border-color:#2a2e39;box-shadow:none}
+.fx-card .form-note{color:#787b86}
+.fx-card .sky-row{margin-top:.15rem;gap:.35rem}
+.fx-card .sky-btn{font-family:var(--font-body);font-weight:600;font-size:.68rem;letter-spacing:.03em;padding:.42rem .62rem;border:1px solid #2a2e39;border-radius:6px;background:#131722;color:#d1d4dc}
+.fx-card .sky-btn:hover,.fx-card .sky-btn:focus-visible{border-color:#4a4e5c;color:#f0f3fa}
+.fx-card .sky-btn[aria-pressed="true"]{background:#2a2e39;border-color:#363a45;color:#f0f3fa}
+.fx-pick{font:inherit;font-family:var(--font-body);font-size:.74rem;font-weight:700;color:#f0f3fa;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.38rem .5rem;max-width:8rem}
+.fx-pick:focus{border-color:#2962ff;outline:none}
+.fx-card .mk-stage{position:relative;border:1px solid #2a2e39;border-radius:6px;overflow:hidden;background:#131722;box-shadow:none;height:clamp(260px,64vw,420px);touch-action:none}
+.fx-card .mk-head{position:absolute;left:.5rem;top:.5rem;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;max-width:calc(100% - 3.4rem);padding:.15rem .35rem;border-radius:4px;background:rgba(19,23,34,.55);pointer-events:none;margin:0}
+.fx-card .mk-head > div:last-child{text-align:left!important}
+.fx-card .mk-head br{display:none}
+.fx-card .guide-tag{font-family:var(--font-body);font-size:.64rem;font-weight:600;letter-spacing:.04em;text-transform:none;color:#787b86}
+.fx-card .mk-name{font-family:var(--font-body);font-weight:700;font-size:.86rem;letter-spacing:0;text-transform:none;margin:0;color:#f0f3fa}
+.fx-card .mk-big{font-family:var(--font-body);font-weight:600;font-size:.86rem;letter-spacing:0;color:#d1d4dc}
+.fx-card .mk-chg{font-family:var(--font-body);font-weight:600;font-size:.78rem;letter-spacing:0;margin:.05rem 0 0}
+.fx-card .mk-chg.mk-up{color:#26a69a}
+.fx-card .mk-chg.mk-down{color:#ef5350}
+.fx-ohlc{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-foot{display:flex;flex-direction:column;gap:.15rem}
+.fx-clock{display:none;font-family:var(--font-body);font-size:.72rem;font-weight:600;color:#787b86;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-rail{display:none}
+body.fx-locked{overflow:hidden}
+body.fx-locked .section{content-visibility:visible}
+
+/* chart markup toolbar (in the card; Trader view moves it to the left rail) */
+.fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
+.fx-tools .sky-btn{padding:.36rem .55rem;font-size:.62rem}
+.fx-tools .sky-btn[aria-pressed="true"]{background:rgba(41,98,255,.18);border-color:#2962ff;color:#7aa7ff}
+.fx-tools .sky-btn[disabled]{opacity:.4;cursor:default}
+.fx-colors{display:inline-flex;align-items:center;gap:.3rem;margin:0 .15rem}
+.fx-color{width:24px;height:24px;border-radius:50%;border:2px solid #4a4e5c;background:var(--c,#c8ff2e);cursor:pointer;padding:0;flex:none}
+.fx-color[aria-pressed="true"]{border-color:#f0f3fa;box-shadow:0 0 0 2px #2962ff}
+.fx-ico{display:grid;place-items:center;width:36px;height:36px;flex:none;padding:0;border:0;border-radius:6px;background:transparent;color:#b2b5be;cursor:pointer}
+.fx-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fx-ico:hover,.fx-ico:focus-visible{background:#2a2e39;color:#f0f3fa}
+.fx-ico[aria-pressed="true"]{color:#7aa7ff;background:rgba(41,98,255,.16)}
+.fx-ico[disabled]{opacity:.35;cursor:default}
+.fx-rail-sep{width:26px;height:1px;background:#2a2e39;margin:3px 0;flex:none}
+
+/* trader view: the chart fills the screen like a charting platform */
+.fx-card.is-full{position:fixed;inset:0;z-index:200;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:#131722;padding:.35rem .45rem .45rem;display:flex;flex-direction:column;gap:.35rem;overflow:hidden}
 @media (min-height:420px){.fx-card.is-full{height:100dvh}}
-.fx-card.is-full:hover{transform:none;box-shadow:none;border-color:transparent}
-.fx-card.is-full .mk-head{margin-bottom:0;align-items:center;flex:none}
-.fx-card.is-full .mk-name{font-size:clamp(1.05rem,4.3vw,1.6rem);margin-top:.1rem}
-.fx-card.is-full .mk-big{font-size:clamp(1.3rem,5vw,2rem)}
-.fx-card.is-full .mk-chg{font-size:.92rem;margin-top:.15rem}
-.fx-card.is-full .sky-row{margin:0;flex:none}
-.fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;box-shadow:none}
+.fx-card.is-full .sky-row{margin:0;flex:none;flex-wrap:nowrap;gap:.3rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+.fx-card.is-full .sky-row::-webkit-scrollbar{display:none}
+.fx-card.is-full .fx-tools{display:none}
+.fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;border:0;border-radius:0}
+.fx-card.is-full .mk-head{left:56px;top:.55rem;max-width:calc(100% - 150px)}
+.fx-card.is-full .fx-rail{display:flex;position:absolute;left:0;top:0;bottom:0;width:46px;z-index:5;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:rgba(19,23,34,.94);border-right:1px solid #2a2e39;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fx-card.is-full .fx-rail::-webkit-scrollbar{display:none}
+.fx-card.is-full .fx-rail .fx-colors{flex-direction:column;gap:.22rem;margin:.1rem 0}
+.fx-card.is-full .fx-rail .fx-color{width:22px;height:22px}
 .fx-card.is-full .form-note,.fx-card.is-full .mk-facts{display:none}
-.fx-card.is-full .mk-status{margin:0;flex:none}
+.fx-card.is-full .fx-foot{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:.5rem;flex:none;padding:0 .1rem}
+.fx-card.is-full .mk-status{margin:0;font-size:.66rem;line-height:1.35;color:#787b86;max-width:78%}
+.fx-card.is-full .fx-clock{display:inline-block;font-size:.7rem}
 .fx-card.is-full #fx-full{display:none}
 .fx-only{display:none}
 .fx-card.is-full .fx-only{display:inline-flex}
 .fx-card.is-full select.fx-only{display:inline-block}
-.fx-pick{font:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:var(--bg-2);border:2px solid var(--line-2);border-radius:999px;padding:.42rem .7rem;max-width:9.5rem}
-.fx-pick:focus{border-color:var(--lime);outline:none}
-body.fx-locked{overflow:hidden}
-
-/* forex chart markup: the drawing toolbar sits in the chart card, so Trader view keeps it */
-.fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.2rem;margin-bottom:.55rem;flex:none}
-.fx-tools .sky-btn{padding:.4rem .7rem;font-size:.68rem}
-.fx-tools .sky-btn[aria-pressed="true"]{border-color:var(--lime);background:var(--lime);color:#000}
-.fx-tools .sky-btn[disabled]{opacity:.45;cursor:default}
-.fx-colors{display:inline-flex;align-items:center;gap:.3rem;margin:0 .15rem}
-.fx-color{width:26px;height:26px;border-radius:50%;border:2px solid var(--line-2);background:var(--c,#c8ff2e);cursor:pointer;padding:0;flex:none}
-.fx-color[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--lime)}
-.fx-card.is-full .fx-tools{margin:0}
