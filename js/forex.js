@@ -327,6 +327,7 @@
     const J_CAL_GRID = $('#fx-j-cal-grid');
     const J_CAL_LIST = $('#fx-j-cal-list');
     const J_YEARS = $('#fx-j-years');
+    const J_WEEKDAYS = $('#fx-j-weekdays');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
     const J_CSV = $('#fx-j-csv');
@@ -2630,6 +2631,36 @@
         J_YEARS.appendChild(row);
       }
     };
+    /* weekday breakdown: closed trades by the weekday they were saved on */
+    const renderWeekdays = () => {
+      if (!J_WEEKDAYS) return;
+      J_WEEKDAYS.textContent = '';
+      const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
+      const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const groups = names.map(() => []);
+      closed.forEach((e) => {
+        const wd = (new Date(e.at).getDay() + 6) % 7;
+        if (groups[wd]) groups[wd].push(e);
+      });
+      names.forEach((name, i) => {
+        const list = groups[i];
+        const n = list.length;
+        const wins = list.filter((e) => e.status === 'win').length;
+        const sum = list.reduce((s, e) => s + e.r, 0);
+        const row = document.createElement('div');
+        row.className = 'fx-j-prow';
+        const a = document.createElement('strong');
+        a.textContent = name;
+        const b = document.createElement('span');
+        const bits = [n + ' closed'];
+        bits.push(n ? (wins / n * 100).toFixed(0) + '% win' : '— win');
+        bits.push(n ? jR(sum / n) + ' avg' : '— avg');
+        b.textContent = bits.join(' · ');
+        row.appendChild(a);
+        row.appendChild(b);
+        J_WEEKDAYS.appendChild(row);
+      });
+    };
     const renderJournal = () => {
       const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
       const wins = closed.filter((e) => e.status === 'win');
@@ -2908,6 +2939,7 @@
       renderResults();
       renderCalendar();
       renderYears();
+      renderWeekdays();
     };
     /* ---- journal results: expectancy numbers and the equity curve ---- */
     const computeResults = () => {
