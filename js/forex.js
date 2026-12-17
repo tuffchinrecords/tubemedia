@@ -317,6 +317,7 @@
     const J_EQ = $('#fx-j-equity');
     const J_EQ_EMPTY = $('#fx-j-eq-empty');
     const J_PAIRS = $('#fx-j-pairs');
+    const J_GROUPS = $('#fx-j-groups');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
     const J_CSV = $('#fx-j-csv');
@@ -2406,6 +2407,56 @@
           row.appendChild(b);
           J_PAIRS.appendChild(row);
         });
+      }
+      if (J_GROUPS) {
+        J_GROUPS.textContent = '';
+        const sessNames = ['Sydney', 'Tokyo', 'London', 'New York'];
+        const sessOf = (e) => {
+          const s = String(e.session || '');
+          for (let i = 0; i < sessNames.length; i += 1) {
+            if (s.indexOf(sessNames[i]) > -1) return sessNames[i];
+          }
+          return '';
+        };
+        const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
+        const addGroup = (label, list) => {
+          const row = document.createElement('div');
+          row.className = 'fx-j-prow';
+          const a = document.createElement('strong');
+          a.textContent = label;
+          const b = document.createElement('span');
+          const n = list.length;
+          const wins = list.filter((e) => e.status === 'win').length;
+          const sum = list.reduce((s, e) => s + e.r, 0);
+          const bits = [n + ' closed'];
+          bits.push(n ? (wins / n * 100).toFixed(0) + '% win' : '— win');
+          bits.push(n ? jR(sum / n) + ' avg' : '— avg');
+          b.textContent = bits.join(' · ');
+          row.appendChild(a);
+          row.appendChild(b);
+          J_GROUPS.appendChild(row);
+        };
+        if (!journal.length) {
+          const p = document.createElement('p');
+          p.className = 'fx-j-empty';
+          p.textContent = 'No trades yet — save a setup to start the breakdown.';
+          J_GROUPS.appendChild(p);
+        } else {
+          const head1 = document.createElement('p');
+          head1.className = 'fx-j-ghead';
+          head1.textContent = 'By session';
+          J_GROUPS.appendChild(head1);
+          ['Sydney', 'Tokyo', 'London', 'New York', ''].forEach((name) => {
+            addGroup(name || 'None recorded', closed.filter((e) => sessOf(e) === name));
+          });
+          const head2 = document.createElement('p');
+          head2.className = 'fx-j-ghead';
+          head2.textContent = 'By direction';
+          J_GROUPS.appendChild(head2);
+          [['long', 'Long'], ['short', 'Short']].forEach((d) => {
+            addGroup(d[1], closed.filter((e) => e.dir === d[0]));
+          });
+        }
       }
       if (J_LIST) {
         J_LIST.textContent = '';
