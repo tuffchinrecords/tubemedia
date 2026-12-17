@@ -655,6 +655,7 @@ body.fx-locked .section{content-visibility:visible}
 .fx-j-cal-hint{font-size:.78rem;color:var(--muted);margin:0}
 .fx-j-cal-sel{font-size:.78rem;font-weight:600;color:var(--ink-2);margin:0 0 .2rem}
 .fx-j-cal-list{display:grid;gap:.4rem}
+.fx-j-years{display:grid;gap:.4rem}
 .fx-j-ghead{font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.15rem 0 -.05rem}
 .fx-j-list{display:grid;gap:.6rem}
 .fx-j-item{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.65rem .75rem;min-width:0}

@@ -326,6 +326,7 @@
     const J_CAL_TITLE = $('#fx-j-cal-title');
     const J_CAL_GRID = $('#fx-j-cal-grid');
     const J_CAL_LIST = $('#fx-j-cal-list');
+    const J_YEARS = $('#fx-j-years');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
     const J_CSV = $('#fx-j-csv');
@@ -2587,6 +2588,48 @@
         }
       }
     };
+    /* year at a glance: this year and the previous two, from the saved journal only */
+    const renderYears = () => {
+      if (!J_YEARS) return;
+      J_YEARS.textContent = '';
+      const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
+      const now = new Date();
+      for (let k = 0; k < 3; k += 1) {
+        const y = now.getFullYear() - k;
+        const list = closed.filter((e) => new Date(e.at).getFullYear() === y);
+        const n = list.length;
+        const wins = list.filter((e) => e.status === 'win').length;
+        const sum = list.reduce((s, e) => s + e.r, 0);
+        let best = null, worst = null;
+        list.forEach((e) => {
+          if (!best || e.r > best.r) best = e;
+          if (!worst || e.r < worst.r) worst = e;
+        });
+        const mList = [];
+        list.forEach((e) => { const risk = riskOf(e); if (Number.isFinite(risk)) mList.push(e.r * risk); });
+        const mSum = mList.length ? mList.reduce((s, v) => s + v, 0) : NaN;
+        const row = document.createElement('div');
+        row.className = 'fx-j-prow';
+        const a = document.createElement('strong');
+        a.textContent = (k === 0 ? 'This year · ' : '') + y;
+        const b = document.createElement('span');
+        const bits = [n + ' closed'];
+        bits.push(n ? (wins / n * 100).toFixed(0) + '% win' : '— win');
+        bits.push(n ? 'total ' + jR(sum) : '— total R');
+        bits.push(Number.isFinite(mSum) ? mUsd(mSum) + ' money' : '— money');
+        if (best && worst) {
+          bits.push('best ' + jR(best.r) + ' ' + best.pair);
+          bits.push('worst ' + jR(worst.r) + ' ' + worst.pair);
+        } else {
+          bits.push('best —');
+          bits.push('worst —');
+        }
+        b.textContent = bits.join(' · ');
+        row.appendChild(a);
+        row.appendChild(b);
+        J_YEARS.appendChild(row);
+      }
+    };
     const renderJournal = () => {
       const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
       const wins = closed.filter((e) => e.status === 'win');
@@ -2864,6 +2907,7 @@
       }
       renderResults();
       renderCalendar();
+      renderYears();
     };
     /* ---- journal results: expectancy numbers and the equity curve ---- */
     const computeResults = () => {
