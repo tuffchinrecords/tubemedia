@@ -1,6 +1,230 @@
 {
-  "generatedAt": "2026-12-17T15:05:31.438Z",
+  "generatedAt": "2026-12-17T20:34:17.169Z",
   "items": [
+    {
+      "title": "‘Dune 3’ Director Denis Villeneuve on Finding His Bond on Arrakis, Anya Taylor-Joy’s ‘Psychotic’ Role, and Frank Herbert’s AI Prescience",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5tWlZIUU9pU2JVUnVidjlZTFgtTldkTk85T0ViUWJGQW9DclI1N3Vfdlp0QzYxdDhWTXpValBOMEZWN0NaWUxIM2ZKWXo0NThGUUVmbmlZWEh1YWdkWFNBakNUM0NQdw?oc=5",
+      "source": "IMDb",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 20:09:11 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+      "link": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 19:55:41 +0000",
+      "excerpt": "Lutnick wants to require chip makers to add software to export-controlled chips that would make the chips unusable if they wound up in banned locations."
+    },
+    {
+      "title": "AI “Reskinning” Is Stealing Creators’ Performances, Even Their Bedrooms",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRUtjX1VsOVlQX1dqLTdMQWhhWkZJc1pXZ1ZTbGo5ZFVhS1ZMc3pvNmZ6Y2Fya2FpX2JGT1dKcnlxX1FSVzQ0aUpDQWpKV2lwMHRsMm8yNWthcHNqWmMwa2FLMFVtMkdVN3hiQ1pXdzVkUUI2Sktnd254S2R5aWFwU0tNT1RNeXBCdFRucExZV3FEZUFld2JzaVBNc2o?oc=5",
+      "source": "Gadget Review",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 19:39:10 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Small pipes could be a big business—if Autofac can automate it",
+      "link": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 19:30:32 +0000",
+      "excerpt": "Venture capital’s push into industrial hardware tends to take a top-down approach: High-visbility products like rocket ships and nuclear reactors capture the imagination, then as…"
+    },
+    {
+      "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
+      "link": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-17T14:13:08-05:00",
+      "excerpt": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief…"
+    },
+    {
+      "title": "Inside The Human Element, Johnny Harris’s new documentary series",
+      "link": "https://blog.youtube/creator-and-artist-stories/johnny-harris-human-element-interview/",
+      "source": "YouTube Official Blog",
+      "category": "youtube",
+      "date": "Thu, 17 Dec 2026 19:00:00 +0000",
+      "excerpt": "Johnny Harris discusses stepping out from behind the desk for his new series, The Human Element, and building Newpress to support independent, creator-led journalism on …"
+    },
+    {
+      "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-17T13:53:08-05:00",
+      "excerpt": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny…"
+    },
+    {
+      "title": "You can use Claude to dictate text in other apps and websites now",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-17T13:38:15-05:00",
+      "excerpt": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over…"
+    },
+    {
+      "title": "Mistral takes aim at China’s open AI dominance with two new models",
+      "link": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 18:29:37 +0000",
+      "excerpt": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI…"
+    },
+    {
+      "title": "How Clipping Works for Creators (Clipping Campaigns Explained)",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAxdzB3Tk5PamlMbUg3ZlAtMlZwajJkTGRPUjZUX1VIT25EQXZNZmc4MnB4Q1R5QkNLQjRMWGE4cU5zOFA4ejc4SkFPdl9GanR6RWZPdmY1dHpZVnM2WWk3Q3Q4Q2w?oc=5",
+      "source": "knup.com",
+      "category": "tiktok",
+      "date": "Thu, 17 Dec 2026 18:25:20 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Lovable now lets you vibe-code native iOS and Android apps",
+      "link": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 18:09:35 +0000",
+      "excerpt": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores."
+    },
+    {
+      "title": "How To Handle Temporarily Out-Of-Stock Products Without Losing Visibility",
+      "link": "https://www.searchenginejournal.com/ask-an-seo-how-to-handle-temporarily-out-of-stock-products-without-losing-visibility/595978/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Thu, 17 Dec 2026 18:00:58 +0000",
+      "excerpt": "Give shoppers a reason to return to out-of-stock product pages with restock alerts, and tell search engines when inventory is back."
+    },
+    {
+      "title": "Meta’s Muse wants to be the voice of your app",
+      "link": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 18:00:31 +0000",
+      "excerpt": "The same model powering Muse's voice interactions is now available to developers."
+    },
+    {
+      "title": "Claude will now let you trigger tasks and write emails by voice",
+      "link": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 18:00:08 +0000",
+      "excerpt": "Claude can also now live translate a conversation with another person"
+    },
+    {
+      "title": "Nvidia’s board told to testify publicly about chip smuggling next year",
+      "link": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 17:42:57 +0000",
+      "excerpt": "Exasperated lawmakers want more answers about Nvidia's role in alleged AI chip smuggling to China."
+    },
+    {
+      "title": "CambrianEdge.ai Launches Media Studio for AI Video, Publishing, Analytics, Targeting $1.3 Trillion Global Ad Market",
+      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPYWRGZENxSmZ5akoxeEI5Sm01eEVYZGdycHEzU0lVQk5feEF3WndPWXFRcVFVdUFjV25ZTzZ0TWUxOWw1SDlsbzNDVWwyZEQtVjhBUWU5Zm15Q3lOZGRCR1Nidmk3YTQ3UDVXTUVYeS1YajlYTzVzV19ES1FObjcwMm1VWFlJdzRuQjlIaEdvRHpPRUZlVVo1MmNERjJlZ3BCUTZ0bTNrZFNvdUNZYnFXOXpXZ0prSUl4WGxqbTlkYktRVDRIU1FFR1Q1YTE0ekVhRzhUbElGVVk4NzFDY3oyUUhIM0JRNzFtOF9vdDlvRVpzTVdoSTlEUVh5UQ?oc=5",
+      "source": "The Detroit News",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 17:32:45 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Podcasting in 2026: Video Growth, Radio Shift and Major Deals",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVjNOeWZtZGtEZW93dWxaVUpJcEdvU1o1UDZzSHdoSnF5Z2VuQTI2cEhTVGFreXZyd0xWSmIwV2JvVWxldHMyZDMxTW5oLTB6TE42d2h2Wnc5ellJX3pxWGctS0Y4SnZfeU9nM09VNlRhQ1dnVVNTdzAyVS1nT253Tmx2ZFM2TTVNZThkYnJVakF3Q3lMM1JPRw?oc=5",
+      "source": "InterSpace Music Distribution",
+      "category": "youtube",
+      "date": "Thu, 17 Dec 2026 17:18:38 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Higgsfield Sells Google's AI Video for Less Than Google's List Price",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVF9ibTRQR3JqZS1UY0gyM1RQb0hIRE5pQjlDMXJDVmJQdEhiQVFtal9uYzVrbmI1aWh4b3RaUkRuX3BzbDBSLTA5WWl6bkNvbUlDNmRnZm50b2ZOS0NQOHJHUDdRbEozV2Fld0d6b1dvTHJGU0pvXzdIa1JqLTFUaUtWMlJsNlFVbkVN?oc=5",
+      "source": "Business Model Analyst",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 17:00:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
+      "link": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 17:00:00 +0000",
+      "excerpt": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue."
+    },
+    {
+      "title": "Songwriter who made 400 tracks with Suno sues Suno, RIAA, A2IM, YouTube, Tidal, and more for $180 million in antitrust damages over AI labels",
+      "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPdzJTUE56MWZiMThMclBJTm52UjRMTnV6eDZzNU40blRpS254eGY0TTRIMUVlalhiODM1X3F1RFV4NVR0OGNnUWxsZjgzV29PbWdkSTRfVmdOc2NKN3VqWFFxUjJKWm9KbEFubWtqcXdlX2pndjNyZFA5MnkxaTBkNlF4M3I0Mk9EZUZJaXhDTGFSZjdRb2NTNHRRbk9tLVJMUUREekU3ZnhiVUg3ay1IVDhQSFJLaWdaWE45Z0hLeFZnTThCd0ZYNEczR19KRUkzSC1Ea0VSUWN5REZaSDJDSnkwRWRHN01Hclh3YXFNbVBmOUR6bk5FV0w1UmVCZTY4OGx4NGxn?oc=5",
+      "source": "Music Business Worldwide",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 16:40:50 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "10 Best AI Text-to-Video Generators for Beginners 2026",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQblhoUHVDMlJjRlA3MTFDRXJkZ0V3QmtTRmZCQ1Z4bTE0VnB5NHh4Y2Ria3lkaWtWTmpMWHRvVHk2UzlOTlVlWDNxRG42VzREMVhKSE9adjJ5cHJHOGdVdklrWU5KbG5oM2V4VG9uLW1MdlA3ODlPNU1qdXU0XzRQUXlNRFd4bXhkTS1QWmtkd1lnZjdy?oc=5",
+      "source": "openPR.com",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 16:35:26 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Sophie Rain, a Top OnlyFans Earner, Says A.I. Is Coming for Her Industry as Her Income Slides",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA5emZYbVBiTUltWG50YmlFMnZWY1d1UFlJeGtRSER5cnU1Y1UzS0tSN20ySUJrY015NUNKbTlGcjdmZUZpVGlDaFFhYk1qd0dWbk9SaEZ5MnhWZVpMLVJqSHBKbUdkb3dmbVd2eGdJV1dQeVpQZlpUaEV5TmdoQQ?oc=5",
+      "source": "The Eastern Herald",
+      "category": "creator",
+      "date": "Thu, 17 Dec 2026 16:30:04 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Google Now Counts The Clicks From AI Answers – I Said It Wouldn’t",
+      "link": "https://www.searchenginejournal.com/google-now-counts-the-clicks-from-ai-answers-i-said-it-wouldnt/601378/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Thu, 17 Dec 2026 16:00:56 +0000",
+      "excerpt": "Google now counts three of five steps between an AI answer and revenue. Here is where Search Console's AI click data stops."
+    },
+    {
+      "title": "Runway vs Kling AI in 2026: Features, Pricing & Differences",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1DTjB5VlVNdTA4X1A2RlAyOUU0MGl4ck4zSDdXTUhwMUNUazZNTms4NWpCdmppTmJ1YzVVckp5aDRuekttdFBJQUNyWVdKYVUwaWhtLTJVN1A?oc=5",
+      "source": "SSBCrack",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 15:55:26 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Best AI Music Video Generators for Full-Length Songs in 2027: Which Tools Can Finish a Whole Track? - SIDE-LINE",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBlNGpIUkV1b2pLRGpPWmZQdy0zYWxCUVJESHQ1aS0xWWlkMXNuTGVzQnp6U2dnUmR6a0NSS1F6djVlMEtTQURnS2ZXT2NQNDIybUdzNUZYVl9HdW9iUU9mZjRJMzF2c0ZqeEpIN2w4YWpCUQ?oc=5",
+      "source": "SIDE-LINE",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 15:42:05 GMT",
+      "excerpt": "Best AI Music Video Generators for Full-Length Songs in 2027: Which Tools Can Finish a Whole Track? SIDE-LINE"
+    },
+    {
+      "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+      "link": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 15:21:16 +0000",
+      "excerpt": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs."
+    },
+    {
+      "title": "Cruva Wants to Be the Operating System for Brands’ Creator Armies, From TikTok Shop to Omnichannel Social Commerce",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNR2s2R0lGdS1vRG8zYU0yV3hNV2xkY1E2dUpzckgzRVpEWnIwWXJ5VW4tOTZGS291TVZvcHZMc2YzWUJ2Q3d1NVdpNUdud1pvUUhBdlhHQUtUb01kd1VVYW9XUFlLN28ydnM0S0lBbEtYVUFIMzE0M0VyVEtaOTJTaWhoeGZ3aTQwU2o4emk3ZzBPbHFGYk8zUndPeXpjWmVqWXVwTkRqejBvVXpmaW8xZWt2LUF4cHgwTU9Yb2V4dHN3Z2FBV3J3LUNadTdFNWpCMjJaT2k2RFZUWVU?oc=5",
+      "source": "Net Influencer",
+      "category": "tiktok",
+      "date": "Thu, 17 Dec 2026 15:12:02 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "WebRun.ai to launch Agent Feed to simplify AI agents’ output",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTXNpTGhSZ1ozWWdLbFJpU1Q3Mjg5d1NTMUJsRFEyTGotX0V1S3pqcGo3M3dTWkFCOTJDN3N5aUJocWhQem9TZUpYM0VQenJhSnNnLThtOENJejc5V2FjbEpYR3QzTC1lMWpBTFYtbTEzYUlCUmQ1MjlyMm5uUEtRNmNKUlJGN2ozRkppZVBzWkhJeUNoUzBvVERBX2dQSTctT3RmY3RkWGRUX3pYWWJHU0tjVk1tdw?oc=5",
+      "source": "The Detroit News",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 15:07:14 GMT",
+      "excerpt": ""
+    },
     {
       "title": "VewMe Challenges the Creator Economy’s Dependence on Social Media Platforms",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeDdZVHo2VU1aMUp1WmtNU1FBaENIdVdBNXhVZTR2RUt5ZU1MbFE5TktyTl90U2ctdDdvUjlpV3VhX3poN01IR0tEb1VuR0RJZkNoOUJGR1ROdHJ3Z1VuTUd5cjJRTHktQlVUckhFcXJuUDE0UlFqQlhyQjJ4ZHBYUTlzZUM0RFl5QjVvSHlqWXU1eV9oZER2dDI2TVNIWm1oekV5QWl3V0l3V0p1eU1QRl94ZnlBWXh3Zk96ZGhmQVNGWHE4MGM0TEdn?oc=5",
@@ -10,11 +234,11 @@
       "excerpt": ""
     },
     {
-      "title": "Meta puts Muse Video 2 and Image 2 on film duty as rollout begins",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9iZVNLcVp6MWtKeE03d04wQXR0RUthRmpmX3BmMklBMGphTkN6NWlGY3dUUTVCbWl1R1NUUWVGWnZCZw?oc=5",
-      "source": "Digg",
+      "title": "Build a 2D roguelike with Claude and Runway MCP",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1fMjBGTXpIRFBzQnM2UEFfandQVXdyREg0UFRxRUFsZVBBVW1WTzFMWUxrYUp2SW1oV2daT1laQ2dHeERfSlhNZXNBdkZzUzht?oc=5",
+      "source": "Runway",
       "category": "ai",
-      "date": "Thu, 17 Dec 2026 14:44:47 GMT",
+      "date": "Thu, 17 Dec 2026 14:47:18 GMT",
       "excerpt": ""
     },
     {
@@ -26,6 +250,14 @@
       "excerpt": ""
     },
     {
+      "title": "Best Free AI Video Generators 2026: Daily Credits Compared",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05R1VuQ3ZaMFdnZUJOZTVCc25ibHlfSWJIa0dfTHpabVlaVzdsUXVQeEhpY2VEQzd0b0pRV2dBQTFEUXB5MmVJemphaG1VWUFXY1VPblhOWlN1LUxZd0tn?oc=5",
+      "source": "Fello AI",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 14:38:35 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
       "link": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
       "source": "TechCrunch — artificial intelligence",
@@ -34,7 +266,7 @@
       "excerpt": "Commerce Secretary Howard Lutnick testifies before the Senate Banking Committee on the Nvidia scandal as senators press him on why Commerce delayed blacklisting Megaspeed despite four…"
     },
     {
-      "title": "Meta Launches Muse Video 2 and Image 2 AI Models Across Apps",
+      "title": "Meta rolls out Muse Video 2 and Image 2 across apps and API",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPUHlOQlVobHJzN1BUWDdyUFB4aEFNc3MzektPanJ6ekh0TEZleFJnTFFxU1BZaXlLeHZ2cWtOSWoxM2lnVTF0eFNudXo5WG5td1BrRzhZUG1QSGhXWFhNeVhvV0kyeFJldTBya0JpcTAtYk1nbmtRMDVQLWZhWDdHT0RDZEo?oc=5",
       "source": "ARYnews.tv",
       "category": "ai",
@@ -46,7 +278,23 @@
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOWTJ5UWZhLW9ZZFRJd2Q3TDRaWjJXQnJTN1l2Q3hlVnEzYVM4YllEbGoyZHB6WnhtU0ZQMGp6cHFNMmJOVU4yaTFvamN3OFhBMVlTelBzbVJZY0NpMHZ3VzJyWS1NMWRKa1VMM01IOENRV0VlbG9pX0gtbndKc01QVGltaG1SUVhDbVZoaVFWRUpWVE05a3VWckZOUlZlSnJmdnZOakFR?oc=5",
       "source": "Advanced Television",
       "category": "ai",
-      "date": "Thu, 17 Dec 2026 14:02:18 GMT",
+      "date": "Thu, 17 Dec 2026 14:05:48 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "MorphStudio AI Review: Create Professional Videos With Artificial Intelligence",
+      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPOVdzQUVqM1N3NEx1anM5dDJ3T1o2aDI1bzNWWGhfOWFUMmhqdU5leTlfSFUzZms0QjVrUk5DNVZfNG8yU0pJMFh1MmFtTWVxQ042eWJSaVh5TFEzelc1VEFSSkd0Vm16NEwxMDJNSlBTWTNROFZEWVMzYmlrUGdHcm5pa0g3Q2xuQkJwUmp5VUdHV3lGZ3MtUlNkX05wOFVVSkFIRzh1M19vOVpncGJGejVPeU9vVG1leUZvMEF1WGxic1VFVHBBNmlxWHp6UjM5S3hmVlBqS3M3ckl2UENkOWRtU01mbUNEbGRjZ0FyU1BqMXBXbFJNTGJObndKaDg?oc=5",
+      "source": "The Arab Tribune",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 14:05:11 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "YouTube Music Can Now Identify AI-Generated Songs, but Users Still Can’t Remove Them",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aRWxDNy1vRXZqLVNzNzVONlo4b1JycmdCU2NPYzRfbGVfdndoOG9qZUdGejJ6TnctZTZETEZCMFhwY09FOW1kYTh4bDhxQ3ZjSmNwYnpyeGZyT2p6bWhRM09hZWNxQkU?oc=5",
+      "source": "International Business Times",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 13:41:44 GMT",
       "excerpt": ""
     },
     {
@@ -55,6 +303,14 @@
       "source": "Net Influencer",
       "category": "youtube",
       "date": "Thu, 17 Dec 2026 13:41:25 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "The big affiliate shift: Is the creator economy moving towards performance-based partnerships?",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSzBuVlpoLXF2TkVIcURXWjdCTFRWOTJySFNjR1VCLXA1NDF4OVZfLUJza1ZDYTZvdTFyeEMxXzhsMDVnREZIcE1pX3k5UzZlMDVSWjlkTlFKVkFWR0NqbzI4Vm1oeTlwLWR1TE9qYlpFcEV0bU56dU1ScFdGbEk5ZU5TUEd1ZTYyX2lFQkk1WHdBeE9zT0pQczVlUFhhY29ia3RadTdJZllaX0gxdE82X0FLdVBISmo5S0E?oc=5",
+      "source": "Hello Partner",
+      "category": "youtube",
+      "date": "Thu, 17 Dec 2026 13:33:55 GMT",
       "excerpt": ""
     },
     {
@@ -90,19 +346,27 @@
       "excerpt": "SEJ panelists sort this year's AI search changes into what to keep and drop next year, from tracking and ads to agents and brand pages."
     },
     {
-      "title": "Tencent Cloud and GOKKO Collaborate to Bring AI-Powered Storytelling Platform ZANIMA to Professional Creators",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNdGdBU0ZHZkVWaC14Vk10UUZRODdhWnk0YngyWUdWckczYVdZZWVzWC1qb2NQOE5BczZMZ3FpcTF3VWJrLXBnQVRqQUlQMWpoRml5djFJUjdjRmhvVm5BMEhvc2RaWjFOcjlWSXNTT0gxazRYVEt5Uk9oeXpHYWpwY000QWxOdUZDSU1DbDBSV2QySWtfMEN2UzZZYVVuZ0hMM2VvT2toaW9IVElnTjZrRGN4U3Z5dmgtT3VvWWlqTlZwMUpKZTVRNDkxQUttTmFIN0xYU0Q1QTBqOXo4c25HRUdSdjFkTm5W?oc=5",
-      "source": "The Malaysian Reserve",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 12:44:43 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "YouTube Cited More Than Any Other Domain By Google’s AI Search, Study Finds",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVFNLTHY4Q1YzalZhMDM5QW9tZUtEbGdhdkdnQm1CSlFIdEZ1TGhKcEhwQV8xSGRVMkJhZ1dhb05LUlB4cmYyYno1VzRjUlhXbjFvU3BiV3F1TVdUbjVpRDQwT3pueEZhMVp1Tlotc2hVMFFIOUdoRmdKRkR0SmZxLVN4U1pxcGc1bW14NkRVaC1lbnN2MjE5cFlIbER1OTkxOE04cjBKQQ?oc=5",
       "source": "Net Influencer",
       "category": "ai",
       "date": "Thu, 17 Dec 2026 12:30:05 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Prediction: SMCI Could Be a Major Beneficiary of the Next AI Spending Wave",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYnR6Z2ZUdzhWVUhtWVVUSU1tSXRqc20tZ3RxZFRvTm5jSmJWNk1PQkl0MzQweVZic25sUDl4WTg4ZGkxSEpsdzZSMTBiOUFZTl9LMXB6VTk0dllKNFBkNjNTN0xNY0RJVHlNSGdoNkEwVk5BbTR2T1RPZXVVR2pTVkdkS2UzMDRTUGs4WVJJeFBSTFZnandtWXZPVFh6OHFEbF9Ba2N0VmpSRUR0d1RMX0x5NHJfb0dj?oc=5",
+      "source": "24/7 Wall St.",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 12:17:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "The Measure Of A Creator Partnership",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQm0xR0F1MjVTVENEQTJJRXdhRnhiZlctNDE2bmZrVG5mbjBlbzFLU3VOSjF2Rkl5U01TWFYzcWl4aEk5NDZ4TUdSTFdockFoWHlxWEtYaFo5WkRiSFp2MzVXRUxxalcyWnFvQV9lUGpEZ3MtVnhkZDFhal85NHJ6VS1HZVN2N1BTSUlsYW1vMS1iMW5SbE4yM0d3?oc=5",
+      "source": "Creative Salon",
+      "category": "instagram",
+      "date": "Thu, 17 Dec 2026 11:50:37 GMT",
       "excerpt": ""
     },
     {
@@ -114,6 +378,14 @@
       "excerpt": ""
     },
     {
+      "title": "Tencent Cloud and GOKKO Collaborate to Bring AI-Powered Storytelling Platform ZANIMA to Professional Creators",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPLTFjZXdqVWVXdklYaVhXWnNMTGg5cllRZmZ0VFhXaHNZUldNYWIzU056c0JrMnBTRW1Nd2FmU3J1eUpvNGZ6ZTFYN1laVEhaa3dLOVY0Q1Q1eVdfWDZFWnhQUzd3TXA4SDd0UjFmejVFQURFOEtsXzhKM3VnT005TGNwUkE4bGxFODJ0MHRnVk5sWHpyVFNONXhhQ2NTRnM3VktCeEFyNmswVXFZYklEQjdOUVJDUmdtTGx3VVJtT0E0TzlLbTEzdWV1a0tPeE1pSlp1anRrOTB5MVJIR0JiUzdtalNUVWw3ekpjRGdjWnI?oc=5",
+      "source": "PR Newswire Asia",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 10:33:00 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
       "link": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
       "source": "The Verge — AI",
@@ -122,11 +394,19 @@
       "excerpt": "I'm usually averse to talking to technology when a reasonable alternative exists. But having used ChatGPT's Skydive voice control mode for a bit, I'm completely rethinking that stance. It's…"
     },
     {
-      "title": "The Measure Of A Creator Partnership",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQm0xR0F1MjVTVENEQTJJRXdhRnhiZlctNDE2bmZrVG5mbjBlbzFLU3VOSjF2Rkl5U01TWFYzcWl4aEk5NDZ4TUdSTFdockFoWHlxWEtYaFo5WkRiSFp2MzVXRUxxalcyWnFvQV9lUGpEZ3MtVnhkZDFhal85NHJ6VS1HZVN2N1BTSUlsYW1vMS1iMW5SbE4yM0d3?oc=5",
-      "source": "Creative Salon",
+      "title": "How to Protect Your Indie Game From AI Clones (5 Tips)",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBIdDNDYjloQ2FEV0NEa2Q0M2Y5VnVTVFZXdVZzT0FOVGIyMzFNVm8xUm1vY2s1NWVBbE93T2xNa1c3UQ?oc=5",
+      "source": "YouTube",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 10:05:26 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "YouTube Adds Music Generation And Comment Controls",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOenY4ODN1a3ZtNWhtVHVMMnUzSVhFSlItalc3dW1yYTJFelViOVhBMllNUV9IbUFrMlN5cmJyY1RqZmVWVV9WaTJRNUtPaUpab2lBczZELWNBNnh5TVE4T29oRTVWeDlxVEtWSWdoSWFOOXVPQ0pGMHpYREhrb1FPb0lKTE5xcVBoZ1pj?oc=5",
+      "source": "TechJuice",
       "category": "instagram",
-      "date": "Thu, 17 Dec 2026 09:51:17 GMT",
+      "date": "Thu, 17 Dec 2026 09:56:58 GMT",
       "excerpt": ""
     },
     {
@@ -142,7 +422,7 @@
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9FeHB2Mm9lcm9GaFdoTTVzUmlTdU1iZGtFYWFmWjNObnh6SHFnSThuWXE3QjN0RktuZHFWOTJKQU14blBKSWw4Q05RNFhBVEw5N3YwcnM3ejEzeHpGZTJfaVN6emZHeHNrRVllLVAzR05zS3hSekE?oc=5",
       "source": "TechJuice",
       "category": "youtube",
-      "date": "Thu, 17 Dec 2026 09:33:29 GMT",
+      "date": "Thu, 17 Dec 2026 09:34:29 GMT",
       "excerpt": ""
     },
     {
@@ -151,14 +431,6 @@
       "source": "RouteNote",
       "category": "ai",
       "date": "Thu, 17 Dec 2026 09:09:13 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "AI rebuilt shredded documents, a creator claims",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTW0tcEotWlRCemktWTE3LWRlTlVSVVF5X3NJUU1lTnR6Ykt6VU05bkNGX1YtRXJUR0ptcDM1dXIyZ25JRmNfOHhuZGw3T0FHRU9LRG9CU2Z1blRvcE4xM0NnbkZmR2cxY2F4RzNZY1BCRGxHeVF0M0RPOU5heWR0clJlRTJ0X2c?oc=5",
-      "source": "Superpower Daily",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 09:00:00 GMT",
       "excerpt": ""
     },
     {
@@ -194,291 +466,19 @@
       "excerpt": ""
     },
     {
+      "title": "YouTube Music finally flags AI songs",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ESERMVzBqWGl4cjNDREgtcGI4WmdUcTVIdjRyV3VzWEVWeUVRZFZ5Ym82LUFHeXMzVDl1a29kREpqa2NtSC1ac0lrMDBfaG9GLWdxVm1wVjQxUlZNUUw1OWRfRlMyUGJwamJQWXdXSzZSZW1lR0RvS01B0gF_QVVfeXFMT1FfWGxXcnFQd0xrSUZfTTJRbDZQa3E1Rm9kZGh3MVVmRHBYVHdjbGp6bm1ucFh5SFhuY2lhY1ZjSkFKS1RPcHBoMEFVMkRjNHRpa2F1aGhnNzQzWWQxYlZTZWRZdHNpSkJlTHNGYlNjMVpjeFpmdHJOU2p3WGphWQ?oc=5",
+      "source": "Phandroid",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 07:45:41 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Jaejae, Who Said “This Is So Unfair,” Resumes YouTube Monetization Two Days After Appeal",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE93Y0lleTNjcTdGakpPX0d2MDJSQm1pNHBkdS1XbnVyMWJBcEdXcUdwazRET05sSnNaY0Y3ZHhzMFJXNlIzdk5SZ19Wa25CeXBOVFZUQzhn?oc=5",
       "source": "매일경제",
       "category": "youtube",
       "date": "Thu, 17 Dec 2026 07:40:49 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Flow AI Video Expands Its AI Video Generator for TikTok, Reels and YouTube Shorts",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOU3hydzBKWHBaYlBJaEpBcEZkZVNGMXFGdFVobXYyUjM4S19vYUFtVk1CN1BNX19hSmIxelF0RVJkSldqejVqdS14czRydnllampLaU9oMVI4RDg4NUZIM3BCUkw0LVA0Q2VmUGdwZWp0Z1VRSWUxcnJpa2dzNnlXUFYwUXlST0o5WlFabzljODY2ejhjRkoteDBEbHdNMzUxMnE3S3VIeDdlZHVyZFRzQkVwZjhXWUJ1MXZvQ1FnN1NNSHFLdFVwOXRJOGZEZXJUMFhibEtLNHFTOS00ZjBJanZpbXBnTklZWnpnMnZ4cV8?oc=5",
-      "source": "FinancialContent",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 07:00:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "AI Ruined My Holiday Tradition",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5hMkVtUmhKTGYtWThqYlJKaEpHNXJuTXpkMlRoUEFkcUcxTmlpSUZFMHRRaWZGQ3BBUVRMbUM2SVA2cWc2bE9tVFdrSkFxc1doUFhFN2kyLWpub1RuSTlOMl9XODE5QUhOczY1cVduZFRrUXFLUjJTMExkcUhqcjDSAYQBQVVfeXFMUHRhRzd3eGZFd0dQeUctaGFfX3FfVGF1VEUwZm9BOTV0NmlkaUNyTF9JRUV0TDZqQjljZU5ZS0RJYjZ0ellabTV4NUZhUVZpRUVEUnA2YXdLd2JrS05qSVd0MUU1Zi1KaUQyXzZlWHZ5QU4zZnRNQ2tXM0VESVBMLU5yV2ZY?oc=5",
-      "source": "Plagiarism Today",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 06:37:56 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "TROPFEST UNVEILS LANDMARK ROUGHCUT 2027 PROGRAM",
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRWFMSk93N1k0ckVpdTNtYVI3aEJMYy1xUHpGVGdGRVFIU1BuYlp6XzNSUUd5RUI5VTFvNTZadU1UUXA1Y2FJZ0VCbG9WR0I1V3hJZXd5ckpVUXEzVWJhME9VSWN5ekNTaXNSLUJodEZOdWk2SkRkSU51ZlJQVVEwYWNMXzMtNXRKem44bnJCRl83UnM?oc=5",
-      "source": "FilmInk",
-      "category": "youtube",
-      "date": "Thu, 17 Dec 2026 05:31:29 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube Premium Update Adds Custom Feeds and Ask Music AI Playlist Generator - hi-Tech.ua",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcXpRdHowTW5hWFI0TG91Vmg2ZHFDT3N1NnZOdXZQcHdYVERSbUo2RlRMbGVtYnhlVWFtMVhsTHhJQWJ6UXR1bGxrT0Z0TDlkZUVxdWlmc1ZtTC11SHFsRGpBQ1lKaEV5OHgzZkpkR0N5TzZ5b3VJMmx6UGxvalZpMGd3SFExOFNKQllidHRPRURYMWlVb0MzRm90NjNhVkEy?oc=5",
-      "source": "hi-Tech.ua",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 05:11:22 GMT",
-      "excerpt": "YouTube Premium Update Adds Custom Feeds and Ask Music AI Playlist Generator hi-Tech.ua"
-    },
-    {
-      "title": "Dentsu is automating YouTube campaign set-up to lay the groundwork for agentic buying",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSXIwMlQ3U2gtcGlqbXlrNGNTR0RGcThyTVU5aFN2N0VjLUw1dDFxMXRBN3NMQlBxdTMyZ2EwdmRFSjlkV093VEtiSnhTZ29sYzZYdVp3ZmE0WVFPLVI1VVRxYllpUjRFRHlNUTBqN0JlVENyeldncXpkZjlzTlFvdlN2UVU1TUpGZHNwWk82bUdoM3BQU0xDQjdCeDh0U2RQcFNIbHpXQ3dtU0NLWXB4Yzk1Z0I1LTZUZ2g4?oc=5",
-      "source": "Digiday",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 05:03:09 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "The Truth Behind South Africa’s $10 Million AI Announcement - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE96MGFwa29TMXVHQ2dUbG5pTFlNOGx6VHRsVDFLeTBiOVAtRDVYVUZGYTMwWUFKNnlXSjNn?oc=5",
-      "source": "Howl.Link",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 05:00:37 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Higgsfield Says Business Customers Generate 60% of Revenue",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB4YWxxQTdtbTZYc0NxUHZ6TmJtRE1Bd2pRa2phZG9RTWFVZ3U4UXJ1cEJLWk5pVlVSWkRtQnRxN3JpbHUzZERCb2h2XzJrbFExcnVOUDR3OXA?oc=5",
-      "source": "www.tokenpost.com",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 04:59:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How Higgsfield built a fast-growing business around AI video",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNa3A1OWlJT2M4TVl2Ri1KTFllZkphdlVFa2JzSEFOa2g5dmp4OXlrWkg1TnRMMUhrUUVBbDY5NFBsS3BueDZsOE9sSDM2aENkZjRNaFJrRW0xemRJUTgwdEF6cXZHRFIydlRyV2JFUjdWZGl1UGZDc2F5OEt1N1cxb3B4dkNnOF9TMHE0U3BMTUhTUEhIbnF6NFZOZw?oc=5",
-      "source": "TechCrunch",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 04:53:24 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Meta Introduces Muse Video 2 and Muse Image 2",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOY3JvSDNwUjdVa0RpcUVGOEhVRXlrQmJjckZwYXhFdFllRE02UXd2bm9aY2xCbk9CZ2tVVUlnNzNDb3pQN3hKVk1nS25wQ3k5SkRfSXgyREFJYU01Q3g0S1M3UGd2LVRTY2FaR1JRT0c0aU5aR3lzbG03R1QtREhHcw?oc=5",
-      "source": "remio",
-      "category": "youtube",
-      "date": "Thu, 17 Dec 2026 04:49:45 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube API for AI Agents: 61 Tools and Transcripts",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5BMHRpbFJkVUhXXzUtdVpSQUl4S1JCcWV0SHZrQzUwZ1JvaDdNLUZFQUtvX05ONzRpQnBsblJENXJ4OGM0Z0dTeVAzdW92YnlZc2E2SVpsOXdqZmVXS2t5MjNPc3JETjA?oc=5",
-      "source": "OrcaRouter",
-      "category": "youtube",
-      "date": "Thu, 17 Dec 2026 04:23:45 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Meta expands Muse AI with longer video generation, brings tools to Instagram and WhatsApp",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOU3BINDFDOU1oUlZ5WGwtcG9CU29zQ1JUdnFRVFBVeTQzR1BUQWMwYkZSSXNFV3Bua1doeEVXVVlBdXZrVXIwMXBVMXZ3UEptWUozYmdvNXlTR1ptUmJpUmFqTVltSWtYSzRsX2xUdnFRNGxTdGE4M0doYnNaMmFVZmVfMk9Mb2I0ellvTHVTMUpNVVhVTkVENFhrRUwydElNMFE1NnZDMDVrR2Q4dEtZZnpJT1pEamxmWXVmeHJsT0FOa0kzbmU3RmJZazZqMVFLQ2l3ZU1TOGF1MXJpN2VUZUxzREXSAeoBQVVfeXFMTzhVTGhBTkRGdndJRTZoTmZlTmMtM2F4NjVYaE5uRXF5X2QwVnlkbHZ1ODJlSzI5SXRPVUdWWUplTW90bURUY1dWT1JPX3Vqb1djV21kbTcyQXpwQnB4cjRxTGVDLTBQV3kwMmJReDB1NjJDRWFOblhwOFJKVUJGOXdLem14ZVE3VXZXU1BZVy1IMnhaQ0JXR3FJV2p6YjhrSUtqeGpYdkhTelNWY0hHRDQwdmZlZ1diT3ZHbWJVc1d3UHV3NFctcjN2Y3h1cG1rZ05UUjlsdGF4YnVyNHlEWExYdVBkNFliTDZ3?oc=5",
-      "source": "Moneycontrol.com",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 04:09:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Meta launches Muse Video 2 and Muse Image 2 tools",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTmhjUkVmSmNuTVJyUjc0OVhBM1FzU2hxMnIwWGFVeWxTeUFoWGdZQzJpQ1BIR2wwWTFLdXRpa19VQ2VhYnMwUFJ2ME0zb3kzbWZWNTc0Mm9yaU1xUzl1TDVmUVdEa3lHbjFfREtmVzNBaW02VnlFNDZidXhuNE5kcFdLU2hCdC1Yb3lQMmtrTU5TVTYtYXVnX0lnblI?oc=5",
-      "source": "NewsBytes",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 04:05:45 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "MJF Blames Wrestling Tribalism on Social Media Monetization",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNY0FsWGt1MGY4bEllZWxVNE02VmdyMHdObXNsb09ObGdGaWJfcS1qOXVteklEeXpkRjAxSTFha1BJYnFYVm5vSDk1ODc5MHBMT25tUzdtODNSaXBTdncyNjRNOHVSNTN2bFBZRHFSLXlDT0ljSngzdzhodDdPdFlrelBsZS1ZOUN6bUhmTW5YT1BhMjVD?oc=5",
-      "source": "wrestlingnoticias.com",
-      "category": "instagram",
-      "date": "Thu, 17 Dec 2026 03:39:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube Gifts India: How Jewels and Rubies Work, How Much Creators Earn",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVm5Gcm9iemVLYmY4MkRKUkdVLUlxdDFuY0dHWE5nYWFHODhDMDkxc05pdHBxcXctMWdoeG80azBvZUROTExUOGNtejJjekJJWHloNjdGV18zdUxXNTl0M0JFSlBRU08yMXhXVF84djRuT0k5Vnh0MEhmYTRsMWplMWhkamx2TmkxWC1wUy1kMHNvc0JXVDBlUHFKUE5wOWxNb0FPekkyWUZLMldyby1yUNIBsAFBVV95cUxPVm5Gcm9iemVLYmY4MkRKUkdVLUlxdDFuY0dHWE5nYWFHODhDMDkxc05pdHBxcXctMWdoeG80azBvZUROTExUOGNtejJjekJJWHloNjdGV18zdUxXNTl0M0JFSlBRU08yMXhXVF84djRuT0k5Vnh0MEhmYTRsMWplMWhkamx2TmkxWC1wUy1kMHNvc0JXVDBlUHFKUE5wOWxNb0FPekkyWUZLMldyby1yUA?oc=5",
-      "source": "Buzzincontent",
-      "category": "instagram",
-      "date": "Thu, 17 Dec 2026 03:24:49 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Viral flying house in California was no AI stunt — meet the YouTuber behind it",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOMEl2N0tQTmhnTW82RFd5dzc2aVpxVk0tOGd1c3hQMzljVlJPZHJSZ3I4N3BUdTJ5dTQwc1M0cE5tVlFCS2NYS25QcXVjZE16NW1oV0hSTndQd2g2QmFoNEZFMnJqNE8wb3hFUG1BMWJsWGtRZVJvdmx3S1NfOVFTWUVTWmVtRzFVSVVPOHZPQkcyTnNMVURpRGpFRjhYOVJESTZtMmlyeEtDRERwMDhHb1p5czlXMnBCWllJYXZ3MkpEYmphY25CVEJ6Mks3WXFzb1dpY1dXbw?oc=5",
-      "source": "WTOL",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 02:59:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally, offering 30-second clips for $2.40",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPM1FiNTF0T1JHOFpiZDY2d2NlUVNLcEJVNDFFeHJ0Z0dobDk3QVFZY29MN0ZfV2lPTFlXRl85bjhmb2sxbkk5dFRmQjBLN1VqZllsMHNfaWYwYXBZU0FZT09KYTBqRmlrTnNTNmhnYmp6MF9GU1BNWldiMFJwSVZKVXEwbEdjZURtb1pCd0lpcVlPR2RnTTlRZGpPQ0tUYndRbGNmejlTYWJwcmVqUHg4OW9sdU82d0J6b0REdE9HTmJPYTNLUEtxeWxNcDJZNTh4X0RON1FDZ0JGWEo3ZTJWQzl6c2twZw?oc=5",
-      "source": "VentureBeat",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 02:57:50 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "X removes post view counts in the main feed",
-      "link": "https://www.socialmediatoday.com/news/x-removes-post-view-counts-in-the-main-feed/886128/",
-      "source": "Social Media Today",
-      "category": "creator",
-      "date": "Wed, 16 Dec 2026 21:25:18 -0500",
-      "excerpt": "The platform has not offered an official explanation, but its Grok chatbot confirmed the change, which GadgetBond first reported."
-    },
-    {
-      "title": "Meta shares early holiday shopping data from Adobe Analytics",
-      "link": "https://www.socialmediatoday.com/news/meta-shares-early-holiday-shopping-data-from-adobe-analytics/886127/",
-      "source": "Social Media Today",
-      "category": "creator",
-      "date": "Wed, 16 Dec 2026 21:21:08 -0500",
-      "excerpt": "For the five-day Black Friday-to-Cyber Monday period, U.S. online spending rose nearly 10%, with a 91% increase in artificial intelligence retail traffic on Cyber Monday."
-    },
-    {
-      "title": "Snapchat adds AI-generated study tool",
-      "link": "https://www.socialmediatoday.com/news/snapchat-adds-ai-generated-study-tool/886126/",
-      "source": "Social Media Today",
-      "category": "creator",
-      "date": "Wed, 16 Dec 2026 21:18:40 -0500",
-      "excerpt": "The app&rsquo;s artificial intelligence chatbot now offers quizzes and flashcards for common school subjects, albeit with a significant disclaimer."
-    },
-    {
-      "title": "Meta faces more fines and lawsuits over ads and AI",
-      "link": "https://www.socialmediatoday.com/news/meta-faces-more-fines-and-lawsuits-over-ads-and-ai/886125/",
-      "source": "Social Media Today",
-      "category": "creator",
-      "date": "Wed, 16 Dec 2026 21:15:57 -0500",
-      "excerpt": "France and Italy levied fines totaling more than $1 billion over advertising and artificial intelligence abuse, respectively."
-    },
-    {
-      "title": "Elon Musk says Google has got ‘better hand of aces’ in AI: They have ‘a massive, massive asset in …’",
-      "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQS0lXcE4wTy01YzdqSS0zb3pwMUlHUFk2Q1hYLUZmTV9TNmREOEg2UFBMLVRrQzJLc1RhSUVYZm51VkFCWVh2cWdaTVNPem9MNDJNa1h1QkI2MUVHZ09ueWRqWlVZM3NyMmp2TFdXMHZSd2tUQzZvQ0cxdG9uZ0JrbDdLQVNETDlxSHlpd1cyT3pvUlo3OEpoR3Z4ZVRmbm1uOENFdWstS0FXeGRrZVBvU1MzR0w1T2VSNzlpc1RnWWl0SHVSbW05c0tZLWFqTmkwVFFuX3JhQXdIUTZuT29vMzJSTElYUlhwTXE3bUhIUVB0bkdIb3VXV1BzamhQTnAwdDN4NVY5QdIBjAJBVV95cUxNR1diaGpIWkl4MmxOS1htbm51Mk9EWXhPWWJsMDRBOENuMHMtR0ZTU043U2p2SW0wSEJwcXJSNDUzRUttTHdTTU5vZjZZc2JMU2lvaUtmNEpVT3ExWUZfSnVsd3hkamNCQkVyZDZLTW9FZ3RfbXVuNDVtQzZJc25VbXlYSExqTEVTblJkRVpwRENybW5VVzRnX3Mtb1BqV2ZldWk4TVhfZ29tUHNSRloxMzJKZnZ5MXpudlNwWGdCTk5jWkhsYTJQVWs1Njd1S2EtT2prWnpicDczWVY4akN5RTg2WWVoREdkUnViRHYwcHhHc3lfUENrM3FXbm55U0pLa0FKa1B5WWd6NU1W?oc=5",
-      "source": "The Times of India",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 02:06:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Google Rank Trackers Hit A Sign-In Wall After 30 Results",
-      "link": "https://www.searchenginejournal.com/google-rank-trackers-hit-a-sign-in-wall-after-30-results/601921/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Thu, 17 Dec 2026 01:36:10 +0000",
-      "excerpt": "Rank tracking vendors say their signed-out checks of Google now hit a sign-in page instead of deeper results, after the first few pages."
-    },
-    {
-      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-      "link": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 01:09:22 +0000",
-      "excerpt": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps."
-    },
-    {
-      "title": "Muse Video 2 vs Runway Gen 4.5: A Model vs a Studio",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FdTZmWUw4RF9kTTNud0FCamZuN1cxTmk3R3ByTUxaS1ZRYmgtdVRjR3hxbVhQQmlSUzRZM1hnZWhmVTYtQk9Jcm1wX1BTUlZfQ2dVVlhzVW5OZjk3MHpxRkFfOW0wdWRJT3ZXNzJB?oc=5",
-      "source": "OrcaRouter",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 00:59:09 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Muse Video 2 vs Google Veo 3.1: Price, Elo, Limits",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1JTlAyRlpEd1ZieVNwMXhoLXRGSTZUNW5wLTFJMFdIYU4zSXVWRzRKU19IS3ZTcWJ2cTBnOFpSMUpUX2tGTVhJOVpfLUZZTkFkLUpWQWNRX1B1UW5zRFBqWFlvTzRrenFNbkQyeVBn?oc=5",
-      "source": "OrcaRouter",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 00:54:18 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-      "link": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 00:21:58 +0000",
-      "excerpt": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the…"
-    },
-    {
-      "title": "With “Creators Call,” Apple gets some FaceTime with rising artists (and teaches them a thing or two)",
-      "link": "https://www.tubefilter.com/2026/12/16/apple-creator-studio-creators-call-face-time/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Thu, 17 Dec 2026 00:13:52 +0000",
-      "excerpt": "Apple might not be the first tech company you think of when you envision a creator platform, but the Cupertino-based giant is giving artists a crash course to help them navigating its…"
-    },
-    {
-      "title": "Suno \"Stands at the center to link both sides\": AI music also needs to disclose its \"human involvement ratio\"",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE55X0hkRDZoTVRmUVNSRms4eTNWZEJhbksta1A5ZUtjaFE3RVJMSzJrSXdaOFcxb2tyVFhvaElvNVpnelhQXzhYcHppQnBFUHlrWjE4?oc=5",
-      "source": "eu.36kr.com",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 23:52:29 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Google Ads Rolls Out New Search Insights Report",
-      "link": "https://www.searchenginejournal.com/google-ads-rolls-out-new-search-insights-report/601886/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Wed, 16 Dec 2026 23:50:38 +0000",
-      "excerpt": "The new Google Ads Search Insights report connects search terms, ad copy, and landing pages, showing where Google AI changed what advertisers served."
-    },
-    {
-      "title": "Film studios are bringing the press tour to influencers, but is there anyone left to influence?",
-      "link": "https://www.tubefilter.com/2026/12/16/avengers-doomsday-disney-marvel-press-tour-kai-cenat/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Wed, 16 Dec 2026 23:44:54 +0000",
-      "excerpt": "For Marvel Studios and its parent company Disney, Doctor Doom was never the most dangerous adversary. As it turns out, critical consensus is capable of doing more damage than the most…"
-    },
-    {
-      "title": "Sports betting and social shopping are keeping Gen Z down, Dave Ramsey says",
-      "link": "https://www.tubefilter.com/2026/12/16/dave-ramsey-gen-z-social-shopping-sports-betting-affecting-gen-z/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Wed, 16 Dec 2026 23:39:41 +0000",
-      "excerpt": "Dave Ramsey says digital platforms are sending Gen Z toward financial insecurity by pushing things like social shopping and sports betting. Ramsey has spent decades preaching about living a…"
-    },
-    {
-      "title": "Meta is putting more pressure on YouTube and TikTok to adopt its “new standards for teens”",
-      "link": "https://www.tubefilter.com/2026/12/16/meta-teen-safety-settlement-youtube-tiktok/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Wed, 16 Dec 2026 23:35:23 +0000",
-      "excerpt": "Back in August, Meta settled a lawsuit brought by dozens of U.S. state attorneys general by agreeing to pay up to $18 billion and introduce a slew of new teen safety features. Four months…"
-    },
-    {
-      "title": "Google Announces January Core Update With December’s Still Rolling Out",
-      "link": "https://www.searchenginejournal.com/google-january-2027-core-update/601905/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Wed, 16 Dec 2026 23:20:13 +0000",
-      "excerpt": "Google has scheduled its next core update before the current rollout ends. The next one focuses on how Google evaluates content, including freshness."
-    },
-    {
-      "title": "Generative AI tools reshape video creation and industry trends",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNem5hYWxCZjdkUWZmTkZla2FoNHM5dmp6ZGQ5SmVFMTR4N2hteVduYlJNT2JxWlV4Y0tNVm50d20zMElFUGF1ZDJOQW0wOXlYek1rOXFvRlRJcGtIcF94ZkdxZ3JrdlNyYy1EVlllTlRxU3kyN2FQTXNQUWpCR05fUEF2UFlBSzNKdTZpbHBR?oc=5",
-      "source": "Ticker News",
-      "category": "ai",
-      "date": "Wed, 16 Dec 2026 23:17:53 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "7 Rules For Launching A Successful B2B Podcast In 2027",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeUVfUlgtYmdnV0J4M09QMDUxdDVVRU43SHJZbG40LXJsNnI0b2Iwd0dzaE9MV3VMSDJWc1VtNHNERjJhU1JYWVRIblRLODBma1JzWURmMkNsbFlzNmFTMUdxWmpwelAxWWZRSno0eE9SOVR2N3NOcXhNT2Zmd0F1R2dDRUdtQ3lIMlVTX1NmbUtCRnpXb2hDbEdBa1pPcnhCQkF3OUptQjFFakE?oc=5",
-      "source": "Forbes",
-      "category": "creator",
-      "date": "Wed, 16 Dec 2026 22:38:49 GMT",
       "excerpt": ""
     }
   ]
