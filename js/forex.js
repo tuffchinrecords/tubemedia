@@ -274,6 +274,20 @@
     const J_CSV = $('#fx-j-csv');
     const J_IMPORT = $('#fx-j-import');
     const J_FILE = $('#fx-j-file');
+    const CK_CAP = $('#fx-ck-cap');
+    const CK_BTNS = $$('button[data-fx-ck]');
+    const CK_AUTO = $$('.fx-ck-item.is-auto');
+    const CK_BAR = $('#fx-ck-bar');
+    const CK_FILL = $('#fx-ck-fill');
+    const CK_NUM = $('#fx-ck-num');
+    const CK_VERDICT = $('#fx-ck-verdict');
+    const CK_PLAN = $('#fx-ck-plan');
+    const CK_COPY = $('#fx-ck-copy');
+    const CK_SHARE = $('#fx-ck-share');
+    const CK_PNG = $('#fx-ck-png');
+    const CK_MSG = $('#fx-ck-msg');
+    const CK_RR = $('#fx-ck-rr');
+    const CK_RISK = $('#fx-ck-risk');
 
     let items = [];
     let sel = 'XAUUSD=X';
@@ -312,12 +326,21 @@
     /* indicators: only the best five, off until switched on */
     const ind = { sma: false, ema: false, bb: false, rsi: false, macd: false };
 
+    /* pre-trade checklist: five ticks by hand, two measured from the setup */
+    const check = { trend: false, level: false, entry: false, stop: false, session: false };
+
     try {
       const q = new URLSearchParams(location.search);
       const s = codeOf(q.get('symbol'));
       if (s) sel = s;
       const r = String(q.get('range') || '');
       if (RANGE_KEYS.indexOf(r) > -1) range = r;
+      const side = String(q.get('dir') || '').toLowerCase();
+      if (side === 'short' || side === 'long') setup.side = side;
+      ['entry', 'stop', 'tp1', 'tp2'].forEach((k) => {
+        const v = parseFloat(q.get(k));
+        if (Number.isFinite(v) && v > 0) setup[k] = v;
+      });
     } catch (e) { /* ignore */ }
 
     let padL = 12, padR = 68, padT = 14, padB = 22;
@@ -1316,7 +1339,7 @@
         SET_WARN.textContent = w.join(' ');
       }
     };
-    const updateSetup = () => { renderSetup(); draw(); };
+    const updateSetup = () => { renderSetup(); renderCheck(); draw(); };
     const resetSetup = () => {
       setup.entry = NaN;
       setup.stop = NaN;
@@ -1996,6 +2019,224 @@
       }
     };
 
+    /* ---- pre-trade checklist: score, verdict, plan text and share link ---- */
+    const CK_W = { trend: 20, level: 15, entry: 15, stop: 15, rr: 15, session: 10, risk: 10 };
+    const CK_PASS = 70;
+    const rangeTag = () => ({ '15m': '15m', '1h': '1H', '4h': '4H', '1d': '1D', '5d': '5D', '1mo': '1M' }[range] || '1D');
+    const setCMsg = (t, bad) => {
+      if (!CK_MSG) return;
+      CK_MSG.textContent = t || '';
+      CK_MSG.classList.toggle('is-bad', !!bad);
+    };
+    const capValue = () => {
+      const v = CK_CAP ? parseFloat(CK_CAP.value) : NaN;
+      return Number.isFinite(v) && v > 0 && v <= 100 ? v : NaN;
+    };
+    const checkScore = () => {
+      const c = setupCalc();
+      const cap = capValue();
+      const rrOn = Number.isFinite(c.rr1) && c.rr1 >= 2;
+      const riskOn = Number.isFinite(c.rp) && c.rp > 0 && c.rp <= 100 && Number.isFinite(cap) && c.rp <= cap;
+      const on = {
+        trend: !!check.trend, level: !!check.level, entry: !!check.entry, stop: !!check.stop,
+        rr: rrOn, session: !!check.session, risk: riskOn
+      };
+      let score = 0;
+      Object.keys(CK_W).forEach((k) => { if (on[k]) score += CK_W[k]; });
+      return { c: c, cap: cap, rrOn: rrOn, riskOn: riskOn, on: on, score: score };
+    };
+    const planLink = () => {
+      const q = new URLSearchParams();
+      q.set('symbol', shareCode(sel));
+      if (range !== '1d') q.set('range', range);
+      const c = setupCalc();
+      if (c.hasE) q.set('entry', String(Math.round(c.e * 1e6) / 1e6));
+      if (c.hasS) q.set('stop', String(Math.round(c.s * 1e6) / 1e6));
+      if (c.has1) q.set('tp1', String(Math.round(c.t1 * 1e6) / 1e6));
+      if (c.has2) q.set('tp2', String(Math.round(c.t2 * 1e6) / 1e6));
+      q.set('dir', setup.side === 'short' ? 'short' : 'long');
+      return location.origin + location.pathname + '?' + q.toString();
+    };
+    const planText = () => {
+      const st = checkScore();
+      const c = st.c;
+      const it = current();
+      const dg = it && it.digits != null ? it.digits : 4;
+      const lines = [prettyPair(it ? it.symbol : sel) + ' · ' + (setup.side === 'short' ? 'Short' : 'Long') + ' · ' + rangeTag()];
+      if (c.hasE) lines.push('Entry ' + fmtPx(c.e, dg) + (c.hasS ? ' · Stop ' + fmtPx(c.s, dg) : ''));
+      else if (c.hasS) lines.push('Stop ' + fmtPx(c.s, dg));
+      const tg = [];
+      if (c.has1) tg.push('Target 1 ' + fmtPx(c.t1, dg));
+      if (c.has2) tg.push('Target 2 ' + fmtPx(c.t2, dg));
+      if (tg.length) lines.push(tg.join(' · '));
+      const bits = [];
+      if (Number.isFinite(c.riskPips) && c.riskOk) bits.push('Risk ' + c.riskPips.toFixed(1) + ' pips');
+      if (c.has1 && Number.isFinite(c.tp1Pips) && c.tp1Pips > 0) bits.push('Reward ' + c.tp1Pips.toFixed(1) + ' pips');
+      if (Number.isFinite(c.rr1)) bits.push('R:R 1 : ' + c.rr1.toFixed(2));
+      if (bits.length) lines.push(bits.join(' · '));
+      const sz = [];
+      if (Number.isFinite(c.lots)) {
+        const base = baseOf(it);
+        sz.push(c.lots.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' lots' +
+          (base ? ' (' + Math.round(c.lots * c.lot).toLocaleString('en-US') + ' ' + base + ')' : ''));
+      }
+      if (Number.isFinite(c.riskMoney) && Number.isFinite(c.lots)) sz.push('Risk ' + usd(c.riskMoney));
+      if (sz.length) lines.push(sz.join(' · '));
+      const warn = [];
+      if (c.stopWrong) warn.push('stop-loss is on the wrong side of entry');
+      if (c.tp1Wrong) warn.push('target 1 is not on the profit side of entry');
+      if (c.tp2Wrong) warn.push('target 2 is not on the profit side of entry');
+      if (Number.isFinite(c.rr1) && c.rr1 < 1) warn.push('R:R is under 1');
+      if (warn.length) lines.push('Warning: ' + warn.join('; ') + '.');
+      lines.push('Checklist ' + st.score + '/100 — ' + (st.score >= CK_PASS ? 'Pass' : 'Fail') + ' (pass line ' + CK_PASS + ')');
+      lines.push(planLink());
+      return lines.join('\n');
+    };
+    const renderCheck = () => {
+      const st = checkScore();
+      const c = st.c;
+      CK_BTNS.forEach((b) => { b.setAttribute('aria-pressed', String(!!st.on[b.dataset.fxCk]))); });
+      CK_AUTO.forEach((d) => { d.setAttribute('data-on', String(!!st.on[d.dataset.fxCk]))); });
+      if (CK_RR) setTxt(CK_RR, Number.isFinite(c.rr1) ? 'R:R 1 : ' + c.rr1.toFixed(2) : '—');
+      if (CK_RISK) {
+        const rpOk = Number.isFinite(c.rp) && c.rp > 0 && c.rp <= 100;
+        setTxt(CK_RISK, rpOk ? c.rp + '% risk' + (Number.isFinite(st.cap) ? ' against a ' + st.cap + '% cap' : ' — enter a cap') : '—');
+      }
+      if (CK_FILL) CK_FILL.style.width = st.score + '%';
+      if (CK_BAR) {
+        CK_BAR.classList.toggle('is-pass', st.score >= CK_PASS);
+        CK_BAR.classList.toggle('is-fail', st.score < CK_PASS);
+        CK_BAR.setAttribute('aria-label', 'Checklist score ' + st.score + ' out of 100, pass line at 70');
+      }
+      if (CK_NUM) setTxt(CK_NUM, String(st.score));
+      if (CK_VERDICT) {
+        setTxt(CK_VERDICT, st.score >= CK_PASS
+          ? 'Pass — ' + st.score + '/100, at or above the pass line of 70.'
+          : 'Fail — ' + st.score + '/100, under the pass line of 70.');
+      }
+      if (CK_PLAN) setTxt(CK_PLAN, planText());
+    };
+    const resetCheck = () => {
+      check.trend = false;
+      check.level = false;
+      check.entry = false;
+      check.stop = false;
+      check.session = false;
+      renderCheck();
+    };
+    const legacyCopy = (text) => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        return !!ok;
+      } catch (e) { return false; }
+    };
+    const copyTxt = (text) => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
+      }
+      return Promise.resolve(legacyCopy(text));
+    };
+    const setBarUrl = (url) => {
+      try {
+        const u = new URL(url);
+        history.replaceState(null, '', u.pathname + u.search + (location.hash || ''));
+      } catch (e) { /* ignore */ }
+    };
+    const saveChartPng = () => {
+      const name = (shareCode(sel) || 'pair').toLowerCase() + '-' + range + '-chart.png';
+      const done = (blob) => {
+        if (!blob) { setCMsg('Could not make the chart image.', true); return; }
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+          setCMsg('Saved ' + name + ' to your downloads.', false);
+        } catch (e) { setCMsg('Could not make the chart image.', true); }
+      };
+      try {
+        if (canvas.toBlob) canvas.toBlob(done, 'image/png');
+        else {
+          const b64 = canvas.toDataURL('image/png').split(',')[1];
+          const bin = atob(b64);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i += 1) arr[i] = bin.charCodeAt(i);
+          done(new Blob([arr], { type: 'image/png' }));
+        }
+      } catch (e) { setCMsg('Could not make the chart image.', true); }
+    };
+    const sharePlan = () => {
+      const url = planLink();
+      const text = planText();
+      setBarUrl(url);
+      if (navigator.share) {
+        const shareText = text.split('\n').filter((l) => l !== url).join('\n');
+        const withPng = (blob) => {
+          const finish = (file) => {
+            const payload = file
+              ? { title: prettyPair(sel) + ' trade plan', text: shareText + '\n' + url, files: [file] }
+              : { title: prettyPair(sel) + ' trade plan', text: shareText, url: url };
+            try {
+              const p = navigator.share(payload);
+              if (p && p.catch) p.catch(() => { /* cancelled */ });
+              setCMsg(file ? 'Shared the plan with the chart image.' : 'Shared the plan with its link.', false);
+            } catch (e) { setCMsg('Could not open the share sheet — copy the plan text instead.', true); }
+          };
+          if (blob && navigator.canShare) {
+            try {
+              const file = new File([blob], (shareCode(sel) || 'pair').toLowerCase() + '-' + range + '-chart.png', { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) { finish(file); return; }
+            } catch (e) { /* share the link instead */ }
+          }
+          finish(null);
+        };
+        try {
+          if (canvas.toBlob) canvas.toBlob(withPng, 'image/png');
+          else withPng(null);
+        } catch (e) { withPng(null); }
+        track('forex');
+        return;
+      }
+      copyTxt(text).then((ok) => {
+        setCMsg(ok ? 'Copied the plan text and its link.' : 'Could not copy — select the plan text and copy it.', !ok);
+        track('forex');
+      });
+    };
+    const wireCheck = () => {
+      CK_BTNS.forEach((b) => b.addEventListener('click', () => {
+        const k = b.dataset.fxCk;
+        if (!(k in check)) return;
+        check[k] = !check[k];
+        renderCheck();
+        track('forex');
+      }));
+      if (CK_CAP) CK_CAP.addEventListener('input', () => { renderCheck(); });
+      if (CK_COPY) CK_COPY.addEventListener('click', () => {
+        const text = planText();
+        setBarUrl(planLink());
+        copyTxt(text).then((ok) => {
+          setCMsg(ok ? 'Copied the plan text and its link.' : 'Could not copy — select the plan text and copy it.', !ok);
+          track('forex');
+        });
+      });
+      if (CK_SHARE) CK_SHARE.addEventListener('click', sharePlan);
+      if (CK_PNG) CK_PNG.addEventListener('click', () => { saveChartPng(); track('forex'); });
+    };
+
     const commitMark = (d) => {
       pushUndo();
       const list = listAll().slice();
@@ -2220,6 +2461,7 @@
       sel = symbol;
       hover = null;
       resetSetup();
+      resetCheck();
       renderList();
       setHead(pre || (detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel)));
       detail = null;
@@ -2529,6 +2771,7 @@
         chartState = 'loading';
         selectedId = null;
         clearDrawState();
+        renderCheck();
         draw();
         shareUrl();
         loadChart(false).then(chartStatus);
@@ -2625,6 +2868,9 @@
     buildSessions();
     tickSessions();
     wireJournal();
+    wireCheck();
+    SET_SIDE.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxSide === setup.side)));
+    syncSetupInputs();
     resize();
     setTool(tool);
     setColor(color);
@@ -2632,6 +2878,7 @@
     if (CLOCK) CLOCK.textContent = utcNow();
     window.setInterval(tickClock, 1000);
     renderSetup();
+    renderCheck();
     draw();
     setStatus('Loading the rates…');
     (async () => {

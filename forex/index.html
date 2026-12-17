@@ -205,6 +205,33 @@
             <p class="form-note">Enter prices for the selected pair, or pick <strong>Setup</strong> in the chart tools and drag the entry, stop-loss and target lines on the chart. Sizing assumes one standard lot — 100,000 units of the base currency, or 100 troy ounces for gold — and converts the quote currency to USD at the rates on this board; DXY is an index, so it has no pip value. Estimates for planning only, not financial advice.</p>
           </div>
 
+          <div class="card fx-check" id="fx-check-card">
+            <h2 class="form-title">Pre-trade checklist</h2>
+            <div class="fx-ck-list">
+              <button class="fx-ck-item" type="button" data-fx-ck="trend" aria-pressed="false"><span class="fx-ck-box" aria-hidden="true"></span><span class="fx-ck-txt"><strong>Trend and structure</strong><em>Higher highs and higher lows for a long, lower highs and lower lows for a short.</em></span><b class="fx-ck-pts">20</b></button>
+              <button class="fx-ck-item" type="button" data-fx-ck="level" aria-pressed="false"><span class="fx-ck-box" aria-hidden="true"></span><span class="fx-ck-txt"><strong>Level or zone quality</strong><em>Entry sits at a tested level or a clean supply or demand zone, not mid-range.</em></span><b class="fx-ck-pts">15</b></button>
+              <button class="fx-ck-item" type="button" data-fx-ck="entry" aria-pressed="false"><span class="fx-ck-box" aria-hidden="true"></span><span class="fx-ck-txt"><strong>Entry at a sensible price</strong><em>Not chasing: entry is at or near the level, with room to target 1.</em></span><b class="fx-ck-pts">15</b></button>
+              <button class="fx-ck-item" type="button" data-fx-ck="stop" aria-pressed="false"><span class="fx-ck-box" aria-hidden="true"></span><span class="fx-ck-txt"><strong>Stop beyond structure</strong><em>The stop sits beyond the recent swing, not inside the noise.</em></span><b class="fx-ck-pts">15</b></button>
+              <div class="fx-ck-item is-auto" data-fx-ck="rr"><span class="fx-ck-box" aria-hidden="true"></span><span class="fx-ck-txt"><strong>R:R at least 1:2</strong><em>Measured from the Trade setup card — <span id="fx-ck-rr">—</span></em></span><b class="fx-ck-pts">15</b></div>
+              <button class="fx-ck-item" type="button" data-fx-ck="session" aria-pressed="false"><span class="fx-ck-box" aria-hidden="true"></span><span class="fx-ck-txt"><strong>Right session, clear diary</strong><em>You are in the session you mean to trade and no high-impact news falls in the next few minutes.</em></span><b class="fx-ck-pts">10</b></button>
+              <div class="fx-ck-item is-auto" data-fx-ck="risk"><span class="fx-ck-box" aria-hidden="true"></span><span class="fx-ck-txt"><strong>Risk under the cap</strong><em>Measured from the Risk per trade input — <span id="fx-ck-risk">—</span></em></span><b class="fx-ck-pts">10</b></div>
+            </div>
+            <div class="field"><label for="fx-ck-cap">Max risk per trade (%)</label><input id="fx-ck-cap" type="number" inputmode="decimal" min="0" max="100" step="any" value="1"></div>
+            <div class="fx-ck-score">
+              <div class="fx-ck-bar" id="fx-ck-bar" role="img" aria-label="Checklist score out of 100, pass line at 70"><span class="fx-ck-fill" id="fx-ck-fill"></span></div>
+              <p class="fx-ck-num"><strong id="fx-ck-num">0</strong> / 100</p>
+              <p class="fx-ck-verdict" id="fx-ck-verdict">—</p>
+            </div>
+            <pre class="fx-ck-plan" id="fx-ck-plan" tabindex="0">—</pre>
+            <div class="sky-row">
+              <button class="sky-btn" type="button" id="fx-ck-copy">Copy plan</button>
+              <button class="sky-btn" type="button" id="fx-ck-share">Share plan</button>
+              <button class="sky-btn sky-btn--ghost" type="button" id="fx-ck-png">Save chart PNG</button>
+            </div>
+            <p class="fx-ck-msg" id="fx-ck-msg" role="status" aria-live="polite"></p>
+            <p class="form-note">Tick the checks from your own read of the chart; R:R (at least 1:2) and the risk cap are measured from the Trade setup card and the cap above (1% by default). Passing is 70 of 100. Copy or share the plan as text with a link that carries the pair, timeframe, entry, stop and targets — opening that link fills the setup back in — or save the chart image. A checklist is a prompt for your own decision, not advice.</p>
+          </div>
+
           <div class="card fx-sess" id="fx-sess-card">
             <div class="fx-sess-head">
               <h2 class="form-title">Market sessions</h2>
@@ -265,6 +292,7 @@
           <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: teal when it closes above its open, red when it closes below. The dotted blue line is the previous session's close, the dotted line in the last candle's colour is the last price (its tag shows the price and, while the bar is still running, the countdown to bar close), the bars at the bottom are volume where the feed has volume, and the chart is drawn over a dark charting-platform grid with the Tube Media mark and a UTC clock.</li>
           <li><strong>Timeframes and ranges</strong> — “15m” is 15-minute candles over 5 days, “1H” is 1-hour candles over 5 days, “4H” is 4-hour candles grouped from hourly candles over 1 month, “1D” is 5-minute candles from the latest session, “5D” is 30-minute candles, “1M” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
           <li><strong>Indicators</strong> — tap <strong>Indicators</strong> and switch on any of the best five: <strong>SMA 20</strong> and <strong>EMA 50</strong> lines and <strong>Bollinger Bands (20, 2)</strong> on the price chart, plus <strong>RSI 14</strong> (with 30/50/70 guides) and <strong>MACD (12, 26, 9)</strong> (line, signal and histogram) in their own panes underneath. They are calculated in your browser from the same candles, and the legend over the chart shows their latest values.</li>
+          <li><strong>Pre-trade checklist</strong> — beside the Trade setup card: tick trend and structure, level or zone quality, a sensible entry, the stop beyond structure and the right session with no high-impact news minute; R:R (at least 1:2) and the risk cap (your chosen % of the account) are measured from the setup. It scores the setup out of 100 with a pass line of 70 and a one-line verdict, and builds a copyable plan with a link carrying the pair, timeframe, entry, stop and targets in the address bar (plus a share sheet and a chart PNG).</li>
           <li><strong>Trade journal</strong> — save each priced setup (pair, direction, entry, stop, targets, R:R, the open session at the time, a note and the date) from the Trade setup card, mark it win, loss, breakeven or still open to record its R result (win = +R:R to target 1, loss = −1R, breakeven = 0R), and see the running totals: trades, win rate, average R, best and worst trade and a per-pair breakdown. Entries stay in this browser's localStorage only; export JSON or CSV to keep a backup and import it back on another device.</li>
           <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a dashed crosshair with price and time tags on the axes and the open, high, low, close and volume in the legend; the time axis is UTC.</li>
           <li><strong>Trader view</strong> — tap it and the chart fills the screen like a charting platform: the drawing tools move to a left icon rail, with the pair picker, the timeframe buttons, Refresh, Indicators and Close across the top, and the status and a live UTC clock along the bottom. Close, Escape or leaving full screen brings the page back.</li>
