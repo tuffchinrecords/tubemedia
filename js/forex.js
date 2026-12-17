@@ -264,6 +264,16 @@
     const SESS_NEXT = $('#fx-sess-next');
     const SESS_LIST = $('#fx-sess-list');
     const SESS_OV = $('#fx-sess-ov');
+    const J_NOTE = $('#fx-j-note');
+    const J_SAVE = $('#fx-j-save');
+    const J_MSG = $('#fx-j-msg');
+    const J_TOTALS = $('#fx-j-totals');
+    const J_PAIRS = $('#fx-j-pairs');
+    const J_LIST = $('#fx-j-list');
+    const J_JSON = $('#fx-j-export');
+    const J_CSV = $('#fx-j-csv');
+    const J_IMPORT = $('#fx-j-import');
+    const J_FILE = $('#fx-j-file');
 
     let items = [];
     let sel = 'XAUUSD=X';
@@ -1419,6 +1429,7 @@
 
     /* ---- market sessions: open now, overlap, next open or close ---- */
     const SESS_NODES = {};
+    let SESS_STATES = {};
     const hmOf = (ms) => {
       const d = new Date(ms);
       const h = d.getHours(), m = d.getMinutes();
@@ -1511,6 +1522,7 @@
           setTxt(node.left, (openNow ? 'closes in ' : 'opens in ') + durTxt(nextT - now));
         }
       });
+      SESS_STATES = states;
       if (SESS_NEXT) {
         let best = null;
         Object.keys(states).forEach((k) => {
@@ -1560,6 +1572,427 @@
           setTxt(strong, hmOf(ovStart) + '–' + hmOf(ovEnd) + ' your time');
           SESS_OV.classList.remove('is-on');
         }
+      }
+    };
+
+    /* ---- trade journal: saved setups, results and totals, this device only ---- */
+    const JOURNAL_KEY = 'tm_fx_journal_v1';
+    let journal = [];
+    const setJMsg = (t, bad) => {
+      if (!J_MSG) return;
+      J_MSG.textContent = t || '';
+      J_MSG.classList.toggle('is-bad', !!bad);
+    };
+    const prettyPair = (sym) => {
+      const s = String(sym || '').trim().toUpperCase();
+      if (s === 'DX-Y.NYB' || s === 'DXY') return 'DXY';
+      const c = s.replace(/=X$/, '');
+      if (/^[A-Z]{6}$/.test(c)) return c.slice(0, 3) + '/' + c.slice(3);
+      return c || s;
+    };
+    const pairCode = (raw) => {
+      const s = String(raw || '').trim().toUpperCase();
+      if (!s) return '';
+      if (s === 'DXY' || s === 'DX-Y.NYB') return 'DX-Y.NYB';
+      if (s === 'GOLD' || s === 'XAUUSD' || s === 'XAU/USD') return 'XAUUSD=X';
+      if (/^[A-Z]{6}=X$/.test(s)) return s;
+      if (/^[A-Z]{3}\/[A-Z]{3}$/.test(s)) return s.replace('/', '') + '=X';
+      if (/^[A-Z]{6}$/.test(s)) return s + '=X';
+      return '';
+    };
+    const jNum = (v) => {
+      if (v == null || v === '') return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    };
+    const jHash = (s) => {
+      let h = 5381;
+      for (let i = 0; i < s.length; i += 1) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+      return h.toString(36);
+    };
+    const jStatus = (raw) => {
+      const s = String(raw || '').trim().toLowerCase();
+      if (s === 'win' || s === 'won') return 'win';
+      if (s === 'loss' || s === 'lose' || s === 'lost') return 'loss';
+      if (s === 'be' || s === 'breakeven' || s === 'break-even' || s === 'break even') return 'be';
+      return 'open';
+    };
+    const cleanEntry = (e) => {
+      if (!e || typeof e !== 'object') return null;
+      const rawSym = e.sym || e.symbol || e.pair || '';
+      const sym = pairCode(rawSym) || String(rawSym || '').trim().toUpperCase();
+      if (!sym) return null;
+      const entry = jNum(e.entry), stop = jNum(e.stop);
+      if (entry == null || stop == null) return null;
+      const dir = String(e.dir || e.direction || '').toLowerCase() === 'short' ? 'short' : 'long';
+      const status = jStatus(e.status);
+      const rr = jNum(e.rr);
+      let r = jNum(e.r);
+      const at = Number(e.at);
+      const digits = Number.isFinite(Number(e.digits)) ? Number(e.digits) : (/XAU|DX-Y/.test(sym) ? 2 : (/JPY/.test(sym) ? 3 : 4));
+      if (status !== 'open' && r == null) {
+        if (status === 'loss') r = -1;
+        else if (status === 'be') r = 0;
+        else if (status === 'win' && rr != null) r = rr;
+      }
+      return {
+        id: String(e.id || '') || ('j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+        sym: sym,
+        pair: prettyPair(sym),
+        dir: dir,
+        entry: entry,
+        stop: stop,
+        tp1: jNum(e.tp1),
+        tp2: jNum(e.tp2),
+        rr: rr,
+        rr2: jNum(e.rr2),
+        digits: digits,
+        session: String(e.session || '').slice(0, 80),
+        note: String(e.note || '').slice(0, 240),
+        at: Number.isFinite(at) && at > 0 ? at : Date.now(),
+        status: status,
+        r: status === 'open' ? null : r
+      };
+    };
+    const loadJournal = () => {
+      journal = [];
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(JOURNAL_KEY) || '[]');
+        if (Array.isArray(raw)) {
+          raw.forEach((e) => { const c = cleanEntry(e); if (c) journal.push(c); });
+        }
+      } catch (e) { journal = []; }
+    };
+    const saveJournal = () => {
+      try { window.localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal)); } catch (e) { /* storage off */ }
+    };
+    const jR = (v) => (v == null || !Number.isFinite(v) ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + 'R');
+    const jDate = (ms) => {
+      try { return new Date(ms).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+      catch (e) { return new Date(ms).toISOString().slice(0, 16).replace('T', ' '); }
+    };
+    const renderJournal = () => {
+      const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r));
+      const wins = journal.filter((e) => e.status === 'win');
+      const open = journal.filter((e) => e.status === 'open');
+      const avgR = closed.length ? closed.reduce((s, e) => s + e.r, 0) / closed.length : NaN;
+      let best = null, worst = null;
+      closed.forEach((e) => {
+        if (!best || e.r > best.r) best = e;
+        if (!worst || e.r < worst.r) worst = e;
+      });
+      if (J_TOTALS) {
+        J_TOTALS.textContent = '';
+        const stat = (label, val, cls) => {
+          const d = document.createElement('div');
+          d.className = 'fx-j-stat';
+          const s = document.createElement('span');
+          s.textContent = label;
+          const b = document.createElement('strong');
+          b.textContent = val;
+          if (cls) b.className = cls;
+          d.appendChild(s);
+          d.appendChild(b);
+          J_TOTALS.appendChild(d);
+        };
+        stat('Trades', String(journal.length) + (open.length ? ' · ' + open.length + ' open' : ''));
+        const wr = closed.length ? wins.length / closed.length * 100 : NaN;
+        stat('Win rate', Number.isFinite(wr) ? wr.toFixed(1).replace(/\.0$/, '') + '%' : '—', Number.isFinite(wr) && wr >= 50 ? 'up' : '');
+        stat('Average R', Number.isFinite(avgR) ? jR(avgR) : '—', Number.isFinite(avgR) ? (avgR > 0 ? 'up' : avgR < 0 ? 'down' : '') : '');
+        stat('Best / worst', best && worst ? jR(best.r) + ' / ' + jR(worst.r) : '—', best && worst ? (best.r > 0 ? 'up' : '') : '');
+      }
+      if (J_PAIRS) {
+        J_PAIRS.textContent = '';
+        const groups = {};
+        journal.forEach((e) => {
+          const k = e.sym;
+          if (!groups[k]) groups[k] = { pair: e.pair, n: 0, closed: 0, wins: 0, sum: 0 };
+          const g = groups[k];
+          g.n += 1;
+          if (e.r != null && Number.isFinite(e.r)) { g.closed += 1; g.sum += e.r; if (e.status === 'win') g.wins += 1; }
+        });
+        const keys = Object.keys(groups).sort((a, b) => groups[b].n - groups[a].n || groups[a].pair.localeCompare(groups[b].pair));
+        if (!keys.length) {
+          const p = document.createElement('p');
+          p.className = 'fx-j-empty';
+          p.textContent = 'No trades yet — save a setup to start the breakdown.';
+          J_PAIRS.appendChild(p);
+        }
+        keys.forEach((k) => {
+          const g = groups[k];
+          const row = document.createElement('div');
+          row.className = 'fx-j-prow';
+          const a = document.createElement('strong');
+          a.textContent = g.pair;
+          const b = document.createElement('span');
+          const bits = [g.n + ' trade' + (g.n === 1 ? '' : 's')];
+          bits.push(g.closed ? (g.wins / g.closed * 100).toFixed(0) + '% win' : 'no closed trades');
+          if (g.closed) bits.push(jR(g.sum / g.closed) + ' avg');
+          bits.push(jR(g.sum) + ' total');
+          b.textContent = bits.join(' · ');
+          row.appendChild(a);
+          row.appendChild(b);
+          J_PAIRS.appendChild(row);
+        });
+      }
+      if (J_LIST) {
+        J_LIST.textContent = '';
+        const sorted = journal.slice().sort((a, b) => b.at - a.at);
+        if (!sorted.length) {
+          const p = document.createElement('p');
+          p.className = 'fx-j-empty';
+          p.textContent = 'No trades saved yet. Price a setup, then tap Save current setup.';
+          J_LIST.appendChild(p);
+        }
+        sorted.forEach((e) => {
+          const item = document.createElement('div');
+          item.className = 'fx-j-item';
+          const head = document.createElement('div');
+          head.className = 'fx-j-head';
+          const who = document.createElement('div');
+          who.className = 'fx-j-who';
+          const pair = document.createElement('span');
+          pair.className = 'fx-j-pair';
+          pair.textContent = e.pair;
+          const dir = document.createElement('span');
+          dir.className = 'fx-j-dir ' + (e.dir === 'short' ? 'is-short' : 'is-long');
+          dir.textContent = e.dir === 'short' ? 'Short' : 'Long';
+          who.appendChild(pair);
+          who.appendChild(dir);
+          const rrEl = document.createElement('span');
+          rrEl.className = 'fx-j-r' + (e.r != null ? (e.r > 0 ? ' up' : e.r < 0 ? ' down' : '') : '');
+          rrEl.textContent = e.status === 'open' ? 'Still open' : jR(e.r);
+          head.appendChild(who);
+          head.appendChild(rrEl);
+          item.appendChild(head);
+          const dg = e.digits != null ? e.digits : 4;
+          const nums = document.createElement('div');
+          nums.className = 'fx-j-nums';
+          const part = (k, v) => {
+            const s = document.createElement('span');
+            const b = document.createElement('b');
+            b.textContent = k;
+            s.appendChild(b);
+            s.appendChild(document.createTextNode(' ' + v));
+            nums.appendChild(s);
+          };
+          part('Entry', fmtPx(e.entry, dg));
+          part('Stop', fmtPx(e.stop, dg));
+          if (e.tp1 != null) part('Target 1', fmtPx(e.tp1, dg));
+          if (e.tp2 != null) part('Target 2', fmtPx(e.tp2, dg));
+          if (e.rr != null && Number.isFinite(e.rr)) part('R:R', '1 : ' + e.rr.toFixed(2));
+          if (e.rr2 != null && Number.isFinite(e.rr2)) part('R:R 2', '1 : ' + e.rr2.toFixed(2));
+          if (e.session) part('Session', e.session);
+          item.appendChild(nums);
+          const meta = document.createElement('p');
+          meta.className = 'fx-j-meta';
+          meta.textContent = jDate(e.at);
+          item.appendChild(meta);
+          if (e.note) {
+            const note = document.createElement('p');
+            note.className = 'fx-j-note';
+            note.textContent = e.note;
+            item.appendChild(note);
+          }
+          const mark = document.createElement('div');
+          mark.className = 'fx-j-mark';
+          mark.setAttribute('role', 'group');
+          mark.setAttribute('aria-label', 'Mark ' + e.pair + ' trade');
+          [['win', 'Win'], ['loss', 'Loss'], ['be', 'Breakeven'], ['open', 'Still open']].forEach((m) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.dataset.fxJmark = m[0];
+            b.dataset.id = e.id;
+            b.setAttribute('aria-pressed', String(e.status === m[0]));
+            b.textContent = m[1];
+            mark.appendChild(b);
+          });
+          item.appendChild(mark);
+          J_LIST.appendChild(item);
+        });
+      }
+    };
+    const markTrade = (id, status) => {
+      const e = journal.find((x) => x.id === id);
+      if (!e) return;
+      e.status = status;
+      if (status === 'open') e.r = null;
+      else if (status === 'loss') e.r = -1;
+      else if (status === 'be') e.r = 0;
+      else e.r = e.rr != null && Number.isFinite(e.rr) ? e.rr : null;
+      saveJournal();
+      renderJournal();
+      const rtxt = status === 'open' ? '' : (e.r != null ? ' — ' + jR(e.r) + ' recorded.' : ' — no R:R was saved, so no R is recorded.');
+      setJMsg('Marked ' + (status === 'win' ? 'a win' : status === 'loss' ? 'a loss' : status === 'be' ? 'breakeven' : 'still open') + rtxt, status === 'win' && e.r == null);
+      track('forex');
+    };
+    const sessionLabel = () => {
+      const names = SESSIONS.filter((s) => SESS_STATES[s.key] && SESS_STATES[s.key].open).map((s) => s.name);
+      if (!names.length) return 'Closed';
+      if (SESS_STATES.london && SESS_STATES.london.open && SESS_STATES.newyork && SESS_STATES.newyork.open) return 'London–New York overlap';
+      return names.join(' + ');
+    };
+    const saveCurrentSetup = () => {
+      const c = setupCalc();
+      const it = current();
+      if (!it || !c.hasE || !c.hasS || !c.riskOk || !c.has1 || !Number.isFinite(c.rr1)) {
+        setJMsg('Enter an entry, stop-loss and target 1 on the right side of the trade first, so the setup has an R:R to record.', true);
+        return;
+      }
+      const e = {
+        id: 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        sym: it.symbol,
+        pair: prettyPair(it.symbol),
+        dir: setup.side === 'short' ? 'short' : 'long',
+        entry: c.e,
+        stop: c.s,
+        tp1: c.has1 ? c.t1 : null,
+        tp2: c.has2 ? c.t2 : null,
+        rr: c.rr1,
+        rr2: Number.isFinite(c.rr2) ? c.rr2 : null,
+        digits: it.digits != null ? it.digits : 4,
+        session: sessionLabel(),
+        note: J_NOTE ? String(J_NOTE.value || '').trim().slice(0, 240) : '',
+        at: Date.now(),
+        status: 'open',
+        r: null
+      };
+      journal.push(e);
+      journal.sort((a, b) => b.at - a.at);
+      saveJournal();
+      if (J_NOTE) J_NOTE.value = '';
+      renderJournal();
+      setJMsg('Saved to the journal on this device. Mark it win, loss, breakeven or still open when it plays out.', false);
+      track('forex');
+    };
+    const downloadFile = (name, text, type) => {
+      try {
+        const blob = new Blob([text], { type: type });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+      } catch (e) { setJMsg('Could not make the download.', true); }
+    };
+    const csvCell = (v) => {
+      const s = v == null ? '' : String(v);
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const exportCsv = () => {
+      const head = ['date', 'pair', 'direction', 'entry', 'stop', 'tp1', 'tp2', 'rr', 'rr2', 'session', 'status', 'r', 'note'];
+      const lines = [head.join(',')];
+      journal.slice().sort((a, b) => a.at - b.at).forEach((e) => {
+        lines.push([
+          new Date(e.at).toISOString(), e.pair, e.dir,
+          e.entry, e.stop, e.tp1 == null ? '' : e.tp1, e.tp2 == null ? '' : e.tp2,
+          e.rr == null ? '' : e.rr, e.rr2 == null ? '' : e.rr2,
+          e.session, e.status, e.r == null ? '' : e.r, e.note
+        ].map(csvCell).join(','));
+      });
+      downloadFile('tube-media-forex-journal.csv', lines.join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
+      setJMsg('Exported ' + journal.length + ' trade' + (journal.length === 1 ? '' : 's') + ' as CSV.', false);
+    };
+    const parseCsvText = (text) => {
+      const rows = [];
+      let row = [], cell = '', q = false;
+      for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i];
+        if (q) {
+          if (ch === '"') {
+            if (text[i + 1] === '"') { cell += '"'; i += 1; } else q = false;
+          } else cell += ch;
+        } else if (ch === '"') q = true;
+        else if (ch === ',') { row.push(cell); cell = ''; }
+        else if (ch === '\n') { row.push(cell); cell = ''; rows.push(row); row = []; }
+        else if (ch !== '\r') cell += ch;
+      }
+      if (cell.length || row.length) { row.push(cell); rows.push(row); }
+      return rows.filter((r) => r.some((c) => String(c).trim() !== ''));
+    };
+    const importText = (text) => {
+      const t = String(text || '').replace(/^\uFEFF/, '').trim();
+      if (!t) { setJMsg('That file is empty.', true); return; }
+      let raw = null;
+      if (t[0] === '[' || t[0] === '{') {
+        try {
+          const data = JSON.parse(t);
+          raw = Array.isArray(data) ? data : (data && Array.isArray(data.entries) ? data.entries : null);
+        } catch (e) { raw = null; }
+        if (!raw) { setJMsg('That JSON file is not a journal export.', true); return; }
+      } else {
+        const rows = parseCsvText(t);
+        if (rows.length < 2) { setJMsg('That CSV file has no trades in it.', true); return; }
+        const head = rows[0].map((h) => String(h).trim().toLowerCase());
+        if (head.indexOf('pair') < 0 || head.indexOf('entry') < 0) { setJMsg('That CSV file does not look like a journal export.', true); return; }
+        raw = [];
+        for (let i = 1; i < rows.length; i += 1) {
+          const o = {};
+          head.forEach((h, j) => { o[h] = rows[i][j] == null ? '' : rows[i][j]; });
+          const at = Date.parse(o.date);
+          raw.push({
+            id: 'c' + jHash([o.date, o.pair, o.direction, o.entry, o.stop, o.tp1, o.tp2, o.status, o.note].join('|')),
+            sym: o.pair, pair: o.pair,
+            dir: /short|sell/i.test(o.direction || '') ? 'short' : 'long',
+            entry: o.entry, stop: o.stop, tp1: o.tp1, tp2: o.tp2,
+            rr: o.rr, rr2: o.rr2,
+            session: o.session, status: jStatus(o.status), r: o.r,
+            note: o.note,
+            at: Number.isFinite(at) ? at : Date.now()
+          });
+        }
+      }
+      const have = {};
+      journal.forEach((e) => { have[e.id] = true; });
+      let added = 0;
+      raw.forEach((r) => {
+        const e = cleanEntry(r);
+        if (!e || have[e.id]) return;
+        have[e.id] = true;
+        journal.push(e);
+        added += 1;
+      });
+      journal.sort((a, b) => b.at - a.at);
+      saveJournal();
+      renderJournal();
+      setJMsg(added ? 'Imported ' + added + ' trade' + (added === 1 ? '' : 's') + ' — kept in this browser only.' : 'No new trades to import — they are already in the journal.', !added);
+      if (added) track('forex');
+    };
+    const wireJournal = () => {
+      loadJournal();
+      renderJournal();
+      if (J_SAVE) J_SAVE.addEventListener('click', saveCurrentSetup);
+      if (J_LIST) {
+        J_LIST.addEventListener('click', (e) => {
+          const b = e.target && e.target.closest ? e.target.closest('button[data-fx-jmark]') : null;
+          if (b && b.dataset.fxJmark && b.dataset.id) markTrade(b.dataset.id, b.dataset.fxJmark);
+        });
+      }
+      if (J_JSON) J_JSON.addEventListener('click', () => {
+        downloadFile('tube-media-forex-journal.json', JSON.stringify(journal, null, 2), 'application/json');
+        setJMsg('Exported ' + journal.length + ' trade' + (journal.length === 1 ? '' : 's') + ' as JSON.', false);
+        track('forex');
+      });
+      if (J_CSV) J_CSV.addEventListener('click', () => { exportCsv(); track('forex'); });
+      if (J_IMPORT && J_FILE) {
+        J_IMPORT.addEventListener('click', () => { try { J_FILE.click(); } catch (e) { /* ignore */ } track('forex'); });
+        J_FILE.addEventListener('change', () => {
+          const f = J_FILE.files && J_FILE.files[0];
+          if (!f) return;
+          const done = (txt) => { importText(txt); try { J_FILE.value = ''; } catch (e) { /* ignore */ } };
+          if (f.text) f.text().then(done).catch(() => { setJMsg('Could not read that file.', true); });
+          else {
+            try {
+              const r = new FileReader();
+              r.onload = () => done(String(r.result || ''));
+              r.onerror = () => setJMsg('Could not read that file.', true);
+              r.readAsText(f);
+            } catch (e) { setJMsg('Could not read that file.', true); }
+          }
+        });
       }
     };
 
@@ -2191,6 +2624,7 @@
     syncInd();
     buildSessions();
     tickSessions();
+    wireJournal();
     resize();
     setTool(tool);
     setColor(color);

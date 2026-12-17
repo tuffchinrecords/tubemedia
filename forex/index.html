@@ -222,6 +222,28 @@
             <p class="form-note">Tap a pair to switch the chart. Rates are quoted the usual way: EUR/USD is US dollars per euro, USD/JPY is yen per US dollar. Majors: EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD. Crosses: EUR/GBP, EUR/JPY, GBP/JPY. Gold is Yahoo Finance's COMEX gold future (GC=F) rather than spot XAU/USD, and DXY is the ICE US dollar index.</p>
           </div>
         </div>
+
+        <div class="card fx-journal" id="fx-journal-card">
+          <h2 class="form-title">Trade journal</h2>
+          <p class="form-note" style="margin:0">Save each priced setup from the Trade setup card, mark how it played out, and see your totals. Everything stays in this browser's localStorage on this device only — nothing is uploaded; export JSON or CSV to keep a backup.</p>
+          <div class="fx-j-save">
+            <div class="field"><label for="fx-j-note">Note (optional)</label><input id="fx-j-note" type="text" maxlength="240" placeholder="Why you took it, how you managed it…"></div>
+            <button class="sky-btn" type="button" id="fx-j-save">Save current setup</button>
+          </div>
+          <p class="fx-j-msg" id="fx-j-msg" role="status" aria-live="polite"></p>
+          <div class="fx-j-totals" id="fx-j-totals"></div>
+          <h3 class="fx-j-sub">By pair</h3>
+          <div class="fx-j-pairs" id="fx-j-pairs"></div>
+          <h3 class="fx-j-sub">Trades</h3>
+          <div class="fx-j-list" id="fx-j-list"></div>
+          <div class="fx-j-tools">
+            <button class="sky-btn sky-btn--ghost" type="button" id="fx-j-export">Export JSON</button>
+            <button class="sky-btn sky-btn--ghost" type="button" id="fx-j-csv">Export CSV</button>
+            <button class="sky-btn sky-btn--ghost" type="button" id="fx-j-import">Import</button>
+            <input type="file" id="fx-j-file" accept=".json,.csv,application/json,text/csv" hidden>
+          </div>
+          <p class="form-note">Marking a trade <strong>Win</strong> records +R:R to target 1, <strong>Loss</strong> records −1R and <strong>Breakeven</strong> records 0R; <strong>Still open</strong> trades count in the total but not in the win rate, average R or best and worst trade. Estimates for planning only, not financial advice.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -243,6 +265,7 @@
           <li><strong>Candlestick charts</strong> — every candle is open, high, low and close: teal when it closes above its open, red when it closes below. The dotted blue line is the previous session's close, the dotted line in the last candle's colour is the last price (its tag shows the price and, while the bar is still running, the countdown to bar close), the bars at the bottom are volume where the feed has volume, and the chart is drawn over a dark charting-platform grid with the Tube Media mark and a UTC clock.</li>
           <li><strong>Timeframes and ranges</strong> — “15m” is 15-minute candles over 5 days, “1H” is 1-hour candles over 5 days, “4H” is 4-hour candles grouped from hourly candles over 1 month, “1D” is 5-minute candles from the latest session, “5D” is 30-minute candles, “1M” is daily candles. Switch with the buttons above the chart; the address bar keeps your choice so the link can be shared.</li>
           <li><strong>Indicators</strong> — tap <strong>Indicators</strong> and switch on any of the best five: <strong>SMA 20</strong> and <strong>EMA 50</strong> lines and <strong>Bollinger Bands (20, 2)</strong> on the price chart, plus <strong>RSI 14</strong> (with 30/50/70 guides) and <strong>MACD (12, 26, 9)</strong> (line, signal and histogram) in their own panes underneath. They are calculated in your browser from the same candles, and the legend over the chart shows their latest values.</li>
+          <li><strong>Trade journal</strong> — save each priced setup (pair, direction, entry, stop, targets, R:R, the open session at the time, a note and the date) from the Trade setup card, mark it win, loss, breakeven or still open to record its R result (win = +R:R to target 1, loss = −1R, breakeven = 0R), and see the running totals: trades, win rate, average R, best and worst trade and a per-pair breakdown. Entries stay in this browser's localStorage only; export JSON or CSV to keep a backup and import it back on another device.</li>
           <li><strong>Read a candle</strong> — move your pointer or finger across the chart for a dashed crosshair with price and time tags on the axes and the open, high, low, close and volume in the legend; the time axis is UTC.</li>
           <li><strong>Trader view</strong> — tap it and the chart fills the screen like a charting platform: the drawing tools move to a left icon rail, with the pair picker, the timeframe buttons, Refresh, Indicators and Close across the top, and the status and a live UTC clock along the bottom. Close, Escape or leaving full screen brings the page back.</li>
           <li><strong>Gold and the dollar index</strong> — Yahoo Finance lists gold as the COMEX gold future (GC=F), not spot XAU/USD, so the gold row shows the front-month future and says so. DXY is the ICE US dollar index, which this page quotes through Yahoo Finance.</li>
@@ -287,7 +310,7 @@
           </details>
           <details>
             <summary>Is anything stored or do I need an account?</summary>
-            <p>No account. This page asks this site's <code>/api/forex</code> route for the pair list and the selected chart; only that request goes out, nothing is saved on our side. The pair and range stay in your address bar so you can share the chart. Anything you draw on the chart — levels, trendlines, zones, Fibonacci retracements and pen lines — is kept in this browser's localStorage, per pair and range, and is never uploaded.</p>
+            <p>No account. This page asks this site's <code>/api/forex</code> route for the pair list and the selected chart; only that request goes out, nothing is saved on our side. The pair and range stay in your address bar so you can share the chart. Anything you draw on the chart — levels, trendlines, zones, Fibonacci retracements and pen lines — is kept in this browser's localStorage, per pair and range, and is never uploaded. Trade journal entries are kept in this browser's localStorage too, only on this device; export JSON or CSV if you want to move them.</p>
           </details>
         </div>
       </div>

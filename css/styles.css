@@ -490,6 +490,45 @@ body.fx-locked .section{content-visibility:visible}
 .fx-sess-ov strong{color:var(--cyan)}
 .fx-sess-ov.is-on strong{color:var(--lime)}
 
+/* forex trade journal: saved setups, results and totals, all on this device */
+.fx-journal{margin-top:1rem}
+.fx-j-save{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-top:.75rem}
+.fx-j-save .field{flex:1 1 220px;margin-top:0}
+.fx-j-msg{font-size:.8rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.2em}
+.fx-j-msg.is-bad{color:var(--orange)}
+.fx-j-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.8rem}
+@media (min-width:640px){.fx-j-totals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fx-j-stat{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.6rem .7rem;min-width:0}
+.fx-j-stat span{display:block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-j-stat strong{display:block;font-family:var(--font-display);font-size:1.2rem;line-height:1.15;margin-top:.2rem;color:var(--ink);word-break:break-word}
+.fx-j-stat strong.up{color:var(--lime)}
+.fx-j-stat strong.down{color:var(--pink)}
+.fx-j-sub{font-family:var(--font-display);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:1.1rem 0 .5rem}
+.fx-j-pairs{display:grid;gap:.4rem}
+.fx-j-prow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;font-size:.82rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:.35rem}
+.fx-j-prow strong{color:var(--ink)}
+.fx-j-list{display:grid;gap:.6rem}
+.fx-j-item{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.65rem .75rem;min-width:0}
+.fx-j-head{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;justify-content:space-between}
+.fx-j-who{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.fx-j-pair{font-family:var(--font-display);font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-j-dir{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:2px solid var(--line);color:var(--ink-2)}
+.fx-j-dir.is-long{color:#000;background:var(--lime);border-color:var(--lime)}
+.fx-j-dir.is-short{color:#fff;background:var(--pink);border-color:var(--pink)}
+.fx-j-r{font-family:var(--font-display);font-size:.95rem;letter-spacing:.03em;color:var(--ink-2)}
+.fx-j-r.up{color:var(--lime)}
+.fx-j-r.down{color:var(--pink)}
+.fx-j-nums{display:flex;flex-wrap:wrap;gap:.15rem .8rem;font-size:.76rem;color:var(--ink-2);margin-top:.45rem}
+.fx-j-nums b{color:var(--ink);font-weight:600}
+.fx-j-meta{font-size:.72rem;color:var(--muted);margin:.35rem 0 0}
+.fx-j-note{font-size:.82rem;color:var(--ink-2);margin:.4rem 0 0;word-break:break-word}
+.fx-j-mark{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.fx-j-mark button{font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.34rem .55rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
+.fx-j-mark button[aria-pressed="true"]{border-color:var(--lime);background:var(--lime);color:#000}
+.fx-j-mark button[data-fx-jmark="loss"][aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#fff}
+.fx-j-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+.fx-j-empty{font-size:.84rem;color:var(--muted);margin:.3rem 0 0}
+
 /* chart markup toolbar (in the card; Trader view moves it to the left rail) */
 .fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
 .fx-tools .sky-btn{padding:.36rem .55rem;font-size:.62rem}
