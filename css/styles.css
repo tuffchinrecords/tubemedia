@@ -530,6 +530,17 @@ body.fx-locked .section{content-visibility:visible}
 .fx-j-live-r.up{color:var(--lime)}
 .fx-j-live-r.down{color:var(--pink)}
 .fx-j-hit{font-size:.78rem;font-weight:600;color:var(--orange);margin:.15rem 0 0}
+
+/* trade journal results: expectancy numbers and the equity curve of closed trades */
+.fx-j-res{margin-top:1.15rem}
+.fx-j-res .fx-j-sub{margin-top:0}
+.fx-j-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (min-width:680px){.fx-j-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fx-j-res-note{font-size:.78rem;color:var(--orange);margin:.6rem 0 0;font-weight:600}
+.fx-j-res-note:empty{display:none}
+.fx-j-eqwrap{margin-top:.7rem;border:2px solid var(--line);border-radius:12px;background:var(--bg-2);padding:.4rem .5rem}
+.fx-j-eq{display:block;width:100%;height:120px}
+.fx-j-eq-empty{font-size:.8rem;color:var(--muted);margin:.55rem 0 0}
 .fx-j-mark{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
 .fx-j-mark button{font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.34rem .55rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
 .fx-j-mark button[aria-pressed="true"]{border-color:var(--lime);background:var(--lime);color:#000}

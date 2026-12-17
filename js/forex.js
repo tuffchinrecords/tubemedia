@@ -268,6 +268,10 @@
     const J_SAVE = $('#fx-j-save');
     const J_MSG = $('#fx-j-msg');
     const J_TOTALS = $('#fx-j-totals');
+    const J_STATS = $('#fx-j-stats');
+    const J_RES_NOTE = $('#fx-j-res-note');
+    const J_EQ = $('#fx-j-equity');
+    const J_EQ_EMPTY = $('#fx-j-eq-empty');
     const J_PAIRS = $('#fx-j-pairs');
     const J_LIST = $('#fx-j-list');
     const J_JSON = $('#fx-j-export');
@@ -1903,6 +1907,134 @@
           J_LIST.appendChild(item);
         });
       }
+      renderResults();
+    };
+    /* ---- journal results: expectancy numbers and the equity curve ---- */
+    const computeResults = () => {
+      const closed = journal.filter((e) => e.r != null && Number.isFinite(e.r)).slice().sort((a, b) => a.at - b.at);
+      const wins = closed.filter((e) => e.r > 0);
+      const losses = closed.filter((e) => e.r < 0);
+      const gp = wins.reduce((s, e) => s + e.r, 0);
+      const gl = Math.abs(losses.reduce((s, e) => s + e.r, 0));
+      const avgWin = wins.length ? gp / wins.length : NaN;
+      const avgLoss = losses.length ? -gl / losses.length : NaN;
+      const expectancy = closed.length ? closed.reduce((s, e) => s + e.r, 0) / closed.length : NaN;
+      const pf = gl > 0 ? gp / gl : (gp > 0 ? Infinity : NaN);
+      const curve = [];
+      let sum = 0, peak = 0, maxDd = 0;
+      closed.forEach((e) => {
+        sum += e.r;
+        curve.push(sum);
+        if (sum > peak) peak = sum;
+        const dd = peak - sum;
+        if (dd > maxDd) maxDd = dd;
+      });
+      return { closed: closed, avgWin: avgWin, avgLoss: avgLoss, expectancy: expectancy, pf: pf, curve: curve, maxDd: maxDd, total: sum };
+    };
+    const drawEquity = (res) => {
+      const cv = J_EQ;
+      if (!cv || !cv.getContext) return;
+      const c2 = cv.getContext('2d');
+      if (!c2) return;
+      const w = Math.max(120, Math.round(cv.clientWidth || 260));
+      const h = 120;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c2.clearRect(0, 0, w, h);
+      c2.fillStyle = '#0f0f14';
+      c2.fillRect(0, 0, w, h);
+      const pts = [0].concat(res.curve);
+      if (pts.length < 3) return;
+      const L = 8, R = 8, T = 12, B = 10;
+      const pw = w - L - R, ph = h - T - B;
+      let lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
+      if (lo > 0) lo = 0;
+      if (hi < 0) hi = 0;
+      if (hi <= lo) { hi += 1; lo -= 1; }
+      const pad = (hi - lo) * 0.12;
+      lo -= pad; hi += pad;
+      const yOf = (v) => h - B - (v - lo) / (hi - lo) * ph;
+      const xOf = (i) => L + i / (pts.length - 1) * pw;
+      c2.setLineDash([2, 3]);
+      c2.strokeStyle = 'rgba(240,243,250,.25)';
+      c2.lineWidth = 1;
+      c2.beginPath();
+      c2.moveTo(L, yOf(0));
+      c2.lineTo(L + pw, yOf(0));
+      c2.stroke();
+      c2.setLineDash([]);
+      const col = res.total >= 0 ? '#c8ff2e' : '#ff2e88';
+      c2.strokeStyle = col;
+      c2.lineWidth = 2;
+      c2.lineJoin = 'round';
+      c2.lineCap = 'round';
+      c2.beginPath();
+      pts.forEach((v, i) => {
+        const x = xOf(i), y = yOf(v);
+        if (i) c2.lineTo(x, y); else c2.moveTo(x, y);
+      });
+      c2.stroke();
+      c2.fillStyle = col;
+      pts.forEach((v, i) => {
+        c2.beginPath();
+        c2.arc(xOf(i), yOf(v), 2.2, 0, Math.PI * 2);
+        c2.fill();
+      });
+      c2.font = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      c2.fillStyle = '#787b86';
+      c2.textAlign = 'left';
+      c2.fillText('R', 3, T);
+      c2.textAlign = 'right';
+      c2.fillStyle = col;
+      c2.fillText(jR(res.total), w - 8, clamp(yOf(res.total), T + 4, h - 4) - 4);
+      try { cv.setAttribute('aria-label', 'Equity curve of running R over ' + res.closed.length + ' closed trades, ending at ' + jR(res.total)); } catch (e) { /* ignore */ }
+    };
+    const renderResults = () => {
+      const res = computeResults();
+      if (J_STATS) {
+        J_STATS.textContent = '';
+        const stat = (label, val, cls) => {
+          const d = document.createElement('div');
+          d.className = 'fx-j-stat';
+          const s = document.createElement('span');
+          s.textContent = label;
+          const b = document.createElement('strong');
+          b.textContent = val;
+          if (cls) b.className = cls;
+          d.appendChild(s);
+          d.appendChild(b);
+          J_STATS.appendChild(d);
+        };
+        const n = res.closed.length;
+        stat('Avg win', n && Number.isFinite(res.avgWin) ? jR(res.avgWin) : '—', Number.isFinite(res.avgWin) ? 'up' : '');
+        stat('Avg loss', n && Number.isFinite(res.avgLoss) ? jR(res.avgLoss) : '—', Number.isFinite(res.avgLoss) ? 'down' : '');
+        stat('Expectancy / trade', n && Number.isFinite(res.expectancy) ? jR(res.expectancy) : '—',
+          Number.isFinite(res.expectancy) ? (res.expectancy > 0 ? 'up' : res.expectancy < 0 ? 'down' : '') : '');
+        const pfTxt = res.pf === Infinity ? '∞ (no losses)' : Number.isFinite(res.pf) ? res.pf.toFixed(2) : '—';
+        stat('Profit factor', pfTxt, Number.isFinite(res.pf) ? (res.pf > 1 ? 'up' : res.pf < 1 ? 'down' : '') : '');
+        stat('Max drawdown', n ? (res.maxDd > 0 ? '−' + res.maxDd.toFixed(2) + 'R' : '0.00R') : '—', res.maxDd > 0 ? 'down' : '');
+      }
+      if (J_RES_NOTE) {
+        const n = res.closed.length;
+        if (n < 5) {
+          setTxt(J_RES_NOTE, 'Too few closed trades to be meaningful — ' + n + ' closed so far. Mark ' + (5 - n) + ' more Win, Loss or Breakeven and these figures will be worth reading.');
+        } else {
+          setTxt(J_RES_NOTE, '');
+        }
+      }
+      if (J_EQ && J_EQ_EMPTY) {
+        if (res.closed.length < 2) {
+          J_EQ.hidden = true;
+          J_EQ_EMPTY.hidden = false;
+          setTxt(J_EQ_EMPTY, 'The equity curve appears once at least two trades are closed (currently ' + res.closed.length + ').');
+        } else {
+          J_EQ.hidden = false;
+          J_EQ_EMPTY.hidden = true;
+          drawEquity(res);
+        }
+      }
     };
     const markTrade = (id, status) => {
       const e = journal.find((x) => x.id === id);
@@ -3211,7 +3343,7 @@
         e.preventDefault();
       }
     });
-    window.addEventListener('resize', () => { resize(); draw(); });
+    window.addEventListener('resize', () => { resize(); draw(); renderResults(); });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) window.clearInterval(timer);
       else { refreshAll(); start(); }
