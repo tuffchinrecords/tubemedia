@@ -39,17 +39,24 @@ const updated = list && list.updated ? list.updated : Date.now();
 let heat = null;
 try { heat = await getJson(BASE + '/api/market?heat=1'); } catch (e) { console.error('Heat map: ' + e.message); }
 
+/* all three ranges, so the fallback chart answers for 1 day, 5 days and 1 month */
+const RANGES = ['1d', '5d', '1mo'];
+const round = (n) => Math.round(n * 1e6) / 1e6;
 const charts = {};
-for (const it of items) {
-  if (!it || !it.symbol) continue;
-  try {
-    const d = await getJson(BASE + '/api/market?symbol=' + encodeURIComponent(it.symbol) + '&range=1d');
-    const pts = d && d.item && Array.isArray(d.item.points)
-      ? d.item.points.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
-    if (pts.length) charts[it.symbol] = pts;
-    await WAIT(120);
-  } catch (e) {
-    console.error(it.symbol + ': ' + e.message);
+RANGES.forEach((r) => { charts[r] = {}; });
+for (const r of RANGES) {
+  for (const it of items) {
+    if (!it || !it.symbol) continue;
+    try {
+      const d = await getJson(BASE + '/api/market?symbol=' + encodeURIComponent(it.symbol) + '&range=' + r);
+      const pts = d && d.item && Array.isArray(d.item.points)
+        ? d.item.points.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0)
+          .map((p) => ({ t: p.t, o: round(p.o), h: round(p.h), l: round(p.l), c: round(p.c), v: p.v })) : [];
+      if (pts.length) charts[r][it.symbol] = pts;
+      await WAIT(120);
+    } catch (e) {
+      console.error(it.symbol + ' ' + r + ': ' + e.message);
+    }
   }
 }
 
@@ -67,6 +74,7 @@ if (!out.items.length && !out.heat.stocks.length) {
   process.exit(1);
 }
 await writeFile(path.join(ROOT, 'market/snapshot.json'), JSON.stringify(out));
+const chartCount = RANGES.reduce((n, r) => n + Object.keys(charts[r]).length, 0);
 console.log('Saved market/snapshot.json: ' + out.items.length + ' watchlist quotes, ' +
-  Object.keys(out.charts).length + ' charts, ' + out.heat.stocks.length + ' companies in ' +
+  chartCount + ' charts (' + RANGES.join(', ') + '), ' + out.heat.stocks.length + ' companies in ' +
   out.heat.sectors.length + ' sectors.');

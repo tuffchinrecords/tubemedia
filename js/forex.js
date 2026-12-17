@@ -468,12 +468,20 @@
       return true;
     };
 
-    /* the chart from the saved snapshot: the same 5-minute candles for 1 day */
+    /* the chart from the saved snapshot, for whichever range was asked for: the
+       snapshot keeps 1 day, 5 days and 1 month for every pair */
+    const snapPoints = (s) => {
+      const by = s && s.charts ? s.charts : null;
+      if (!by) return null;
+      if (by[range] && !Array.isArray(by[range])) return by[range][sel] || null;
+      /* older snapshots held the 1-day candles only, keyed by symbol */
+      if (range === '1d' && Array.isArray(by[sel])) return by[sel];
+      return null;
+    };
     const takeSnapChart = async () => {
-      if (range !== '1d') return false;
       const s = await loadSnap();
       const it = s && Array.isArray(s.items) ? s.items.find((x) => x.symbol === sel) : null;
-      const pts = s && s.charts ? s.charts[sel] : null;
+      const pts = snapPoints(s);
       const clean = Array.isArray(pts) ? pts.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
       if (!it || !clean.length) return false;
       detail = Object.assign({}, it, { points: clean });
