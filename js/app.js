@@ -3520,7 +3520,7 @@
     const KEY = 'tm_cc_v1';
     const platformEl = $('#cc-platform'), titleEl = $('#cc-title'), dateEl = $('#cc-date');
     const statusEl = $('#cc-status'), noteEl = $('#cc-note');
-    const countOut = $('#cc-count'), nextOut = $('#cc-next'), listEl = $('#cc-list');
+    const countOut = $('#cc-count'), weekOut = $('#cc-week'), nextOut = $('#cc-next'), listEl = $('#cc-list');
     const copyBtn = $('#cc-copy'), printBtn = $('#cc-print');
     const msgEl = $('#cc-msg'), cmsgEl = $('#cc-cmsg'), boxEl = $('#cc-box');
     const PLATFORMS = { youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram' };
@@ -3608,7 +3608,23 @@
     };
     const render = () => {
       sortRows();
+      /* this week runs from today to Sunday in local time */
+      const today = todayStr();
+      const now = new Date();
+      const toSun = (7 - now.getDay()) % 7;
+      const sun = new Date(now.getFullYear(), now.getMonth(), now.getDate() + toSun);
+      const weekEnd = sun.getFullYear() + '-' + (sun.getMonth() + 1 < 10 ? '0' : '') + (sun.getMonth() + 1) + '-' + (sun.getDate() < 10 ? '0' : '') + sun.getDate();
+      let weekN = 0, weekOpen = 0;
+      rows.forEach((r) => {
+        if (r.date && r.date >= today && r.date <= weekEnd) {
+          weekN += 1;
+          if (r.status !== 'posted') weekOpen += 1;
+        }
+      });
       setTxt(countOut, rows.length + ' post' + (rows.length === 1 ? '' : 's'));
+      setTxt(weekOut, weekN
+        ? 'This week: ' + weekN + ' post' + (weekN === 1 ? '' : 's') + ' · ' + (weekOpen ? weekOpen + ' still unposted' : 'all posted')
+        : 'This week: no posts');
       setTxt(nextOut, nextLine());
       /* the list changed, so any copied text in the box is out of date */
       if (boxEl) boxEl.hidden = true;
