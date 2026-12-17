@@ -288,6 +288,15 @@
     const CK_MSG = $('#fx-ck-msg');
     const CK_RR = $('#fx-ck-rr');
     const CK_RISK = $('#fx-ck-risk');
+    const AL_DIR_BTNS = $$('[data-fx-al]');
+    const AL_PAIR = $('#fx-al-pair');
+    const AL_PRICE = $('#fx-al-price');
+    const AL_ADD = $('#fx-al-add');
+    const AL_MSG = $('#fx-al-msg');
+    const AL_NOTE = $('#fx-al-note');
+    const AL_LIST = $('#fx-al-list');
+    const AL_NOTIFY = $('#fx-al-notify');
+    const AL_NSTATE = $('#fx-al-nstate');
 
     let items = [];
     let sel = 'XAUUSD=X';
@@ -328,6 +337,10 @@
 
     /* pre-trade checklist: five ticks by hand, two measured from the setup */
     const check = { trend: false, level: false, entry: false, stop: false, session: false };
+
+    /* price alerts: above or below a price, one fire each, this device only */
+    let alerts = [];
+    let alertDir = 'above';
 
     try {
       const q = new URLSearchParams(location.search);
@@ -2019,6 +2032,265 @@
       }
     };
 
+    /* ---- price alerts: above or below a price, one fire each, this device only ---- */
+    const ALERT_KEY = 'tm_fx_alerts_v1';
+    const setAMsg = (t, bad) => {
+      if (!AL_MSG) return;
+      AL_MSG.textContent = t || '';
+      AL_MSG.classList.toggle('is-bad', !!bad);
+    };
+    const notifPerm = () => {
+      if (!('Notification' in window)) return 'unsupported';
+      const p = Notification.permission;
+      return p === 'granted' || p === 'denied' ? p : 'default';
+    };
+    const cleanAlert = (a) => {
+      if (!a || typeof a !== 'object') return null;
+      const sym = pairCode(a.sym || a.symbol || '') || String(a.sym || '').trim().toUpperCase();
+      if (!sym) return null;
+      const price = Number(a.price);
+      if (!Number.isFinite(price) || price <= 0) return null;
+      const dir = a.dir === 'below' ? 'below' : 'above';
+      const status = a.status === 'fired' ? 'fired' : 'active';
+      const digits = Number.isFinite(Number(a.digits)) ? Number(a.digits) : (/XAU|DX-Y/.test(sym) ? 2 : (/JPY/.test(sym) ? 3 : 4));
+      const firedAt = Number(a.firedAt);
+      const firedPrice = Number(a.firedPrice);
+      return {
+        id: String(a.id || '') || ('a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+        sym: sym,
+        dir: dir,
+        price: price,
+        digits: digits,
+        at: Number(a.at) || Date.now(),
+        status: status,
+        firedAt: status === 'fired' && Number.isFinite(firedAt) && firedAt > 0 ? firedAt : null,
+        firedPrice: status === 'fired' && Number.isFinite(firedPrice) ? firedPrice : null
+      };
+    };
+    const loadAlerts = () => {
+      alerts = [];
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(ALERT_KEY) || '[]');
+        if (Array.isArray(raw)) raw.forEach((a) => { const c = cleanAlert(a); if (c) alerts.push(c); });
+      } catch (e) { alerts = []; }
+    };
+    const saveAlerts = () => {
+      try { window.localStorage.setItem(ALERT_KEY, JSON.stringify(alerts)); } catch (e) { /* storage off */ }
+    };
+    const alertPrice = (sym) => {
+      const it = items.find((x) => x.symbol === sym);
+      if (it && Number(it.price) > 0) return Number(it.price);
+      if (detail && detail.symbol === sym && Number(detail.price) > 0) return Number(detail.price);
+      return NaN;
+    };
+    const renderAlerts = () => {
+      if (AL_PAIR) {
+        const it = current();
+        setTxt(AL_PAIR, prettyPair(it ? it.symbol : sel));
+      }
+      if (AL_LIST) {
+        AL_LIST.textContent = '';
+        const sorted = alerts.slice().sort((a, b) => (a.status === b.status ? b.at - a.at : (a.status === 'active' ? -1 : 1)));
+        if (!sorted.length) {
+          const p = document.createElement('p');
+          p.className = 'fx-al-empty';
+          p.textContent = 'No alerts set. Choose Above or Below, enter a price and tap Set alert.';
+          AL_LIST.appendChild(p);
+        }
+        sorted.forEach((a) => {
+          const fired = a.status === 'fired';
+          const row = document.createElement('div');
+          row.className = 'fx-al-row' + (fired ? ' is-fired' : '');
+          const head = document.createElement('div');
+          head.className = 'fx-al-head';
+          const nm = document.createElement('span');
+          nm.className = 'fx-al-nm';
+          nm.textContent = prettyPair(a.sym);
+          const tag = document.createElement('span');
+          tag.className = 'fx-al-tag';
+          tag.textContent = (a.dir === 'above' ? 'Above ' : 'Below ') + fmtPx(a.price, a.digits) + (fired ? ' · Hit' : '');
+          head.appendChild(nm);
+          head.appendChild(tag);
+          const x = document.createElement('button');
+          x.type = 'button';
+          x.className = 'fx-al-x';
+          x.dataset.fxAlX = a.id;
+          x.setAttribute('aria-label', 'Remove the ' + (a.dir === 'above' ? 'above ' : 'below ') + prettyPair(a.sym) + ' alert at ' + fmtPx(a.price, a.digits));
+          x.textContent = 'Remove';
+          const sub = document.createElement('span');
+          sub.className = 'fx-al-sub';
+          const part = (k, v) => {
+            const s = document.createElement('span');
+            const b = document.createElement('b');
+            b.textContent = k;
+            s.appendChild(b);
+            s.appendChild(document.createTextNode(' ' + v));
+            sub.appendChild(s);
+          };
+          const cur = alertPrice(a.sym);
+          part('Live', Number.isFinite(cur) ? fmtPx(cur, a.digits) : '—');
+          if (fired) {
+            part('Hit at', fmtPx(a.firedPrice != null ? a.firedPrice : a.price, a.digits));
+            part('Fired', jDate(a.firedAt || a.at));
+          } else {
+            const step = pipStepOf({ symbol: a.sym });
+            const unit = a.sym === 'DX-Y.NYB' ? 'points' : 'pips';
+            let dist = '—';
+            if (Number.isFinite(cur)) {
+              const away = (a.dir === 'above' ? a.price - cur : cur - a.price) / step;
+              if (away > 0) dist = away.toFixed(1) + ' ' + unit + ' to go';
+              else if (away === 0) dist = 'at the level';
+              else dist = Math.abs(away).toFixed(1) + ' ' + unit + ' past';
+            }
+            part('Distance', dist);
+            part('Set', jDate(a.at));
+          }
+          row.appendChild(head);
+          row.appendChild(x);
+          row.appendChild(sub);
+          AL_LIST.appendChild(row);
+        });
+      }
+      if (AL_NOTE) {
+        let last = null;
+        alerts.forEach((a) => {
+          if (a.status !== 'fired') return;
+          if (!last || (a.firedAt || a.at) > (last.firedAt || last.at)) last = a;
+        });
+        setTxt(AL_NOTE, last
+          ? prettyPair(last.sym) + ' hit ' + (last.dir === 'above' ? 'above ' : 'below ') + fmtPx(last.price, last.digits) +
+            ' — live ' + fmtPx(last.firedPrice != null ? last.firedPrice : last.price, last.digits) + ' at ' + jDate(last.firedAt || last.at)
+          : '');
+      }
+      const perm = notifPerm();
+      if (AL_NSTATE) {
+        setTxt(AL_NSTATE, perm === 'granted' ? 'Browser notifications on'
+          : perm === 'denied' ? 'Browser notifications blocked in browser settings'
+            : perm === 'unsupported' ? 'Browser notifications not offered by this browser'
+              : 'Browser notifications off');
+      }
+      if (AL_NOTIFY) {
+        AL_NOTIFY.disabled = perm === 'unsupported' || perm === 'granted';
+        setTxt(AL_NOTIFY, perm === 'granted' ? 'Notifications on' : 'Enable browser notifications');
+      }
+    };
+    const checkAlerts = () => {
+      if (stale) return;
+      let firedAny = false;
+      alerts.forEach((a) => {
+        if (a.status !== 'active') return;
+        const cur = alertPrice(a.sym);
+        if (!Number.isFinite(cur)) return;
+        const hit = a.dir === 'above' ? cur >= a.price : cur <= a.price;
+        if (!hit) return;
+        a.status = 'fired';
+        a.firedAt = Date.now();
+        a.firedPrice = cur;
+        firedAny = true;
+        if (notifPerm() === 'granted') {
+          try {
+            new Notification(prettyPair(a.sym) + ' hit ' + fmtPx(a.price, a.digits), {
+              body: (a.dir === 'above' ? 'Live rate rose above ' : 'Live rate fell below ') + fmtPx(a.price, a.digits) + ' — now ' + fmtPx(cur, a.digits) + '.',
+              tag: 'fx-alert-' + a.id
+            });
+          } catch (e) { /* notification failed */ }
+        }
+      });
+      if (firedAny) {
+        saveAlerts();
+        renderAlerts();
+        const last = alerts.filter((a) => a.status === 'fired').sort((a, b) => (b.firedAt || 0) - (a.firedAt || 0))[0];
+        if (last) {
+          setAMsg('Alert fired: ' + prettyPair(last.sym) + ' reached ' + (last.dir === 'above' ? 'above ' : 'below ') + fmtPx(last.price, last.digits) + ' — live ' + fmtPx(last.firedPrice, last.digits) + '.', false);
+        }
+      }
+    };
+    const addAlert = () => {
+      const it = current();
+      const sym = it ? it.symbol : sel;
+      if (!sym) return;
+      const price = AL_PRICE ? parseFloat(AL_PRICE.value) : NaN;
+      if (!Number.isFinite(price) || price <= 0) {
+        setAMsg('Enter a price above zero for the ' + prettyPair(sym) + ' alert.', true);
+        return;
+      }
+      if (alerts.some((a) => a.sym === sym && a.dir === alertDir && Math.abs(a.price - price) < 1e-9)) {
+        setAMsg('That ' + alertDir + ' alert is already listed for ' + prettyPair(sym) + '.', true);
+        return;
+      }
+      const a = cleanAlert({
+        sym: sym, dir: alertDir, price: price,
+        digits: it && it.digits != null ? it.digits : null,
+        at: Date.now(), status: 'active'
+      });
+      if (!a) { setAMsg('That alert could not be saved.', true); return; }
+      alerts.push(a);
+      saveAlerts();
+      if (AL_PRICE) AL_PRICE.value = '';
+      setAMsg('Alert set: ' + prettyPair(sym) + ' ' + alertDir + ' ' + fmtPx(price, a.digits) + '. Checked on each 60-second refresh while this page is open.', false);
+      const before = a.status;
+      checkAlerts();
+      if (a.status === before) renderAlerts();
+      track('forex');
+    };
+    const removeAlert = (id) => {
+      const before = alerts.length;
+      alerts = alerts.filter((a) => a.id !== id);
+      if (alerts.length === before) return;
+      saveAlerts();
+      renderAlerts();
+      setAMsg('Alert removed from this device.', false);
+      track('forex');
+    };
+    const wireAlerts = () => {
+      loadAlerts();
+      AL_DIR_BTNS.forEach((b) => b.addEventListener('click', () => {
+        alertDir = b.dataset.fxAl === 'below' ? 'below' : 'above';
+        AL_DIR_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxAl === alertDir)));
+      }));
+      if (AL_ADD) AL_ADD.addEventListener('click', addAlert);
+      if (AL_LIST) {
+        AL_LIST.addEventListener('click', (e) => {
+          const b = e.target && e.target.closest ? e.target.closest('button[data-fx-al-x]') : null;
+          if (b && b.dataset.fxAlX) removeAlert(b.dataset.fxAlX);
+        });
+      }
+      if (AL_NOTIFY) {
+        AL_NOTIFY.addEventListener('click', () => {
+          if (!('Notification' in window)) {
+            setAMsg('This browser does not offer notifications.', true);
+            renderAlerts();
+            return;
+          }
+          if (Notification.permission === 'granted') {
+            setAMsg('Browser notifications are already on.', false);
+            renderAlerts();
+            return;
+          }
+          if (Notification.permission === 'denied') {
+            setAMsg('Notifications are blocked — allow them for this site in your browser’s website settings.', true);
+            renderAlerts();
+            return;
+          }
+          const done = (res) => {
+            setAMsg(res === 'granted' ? 'Browser notifications are on — an alert that fires while this page is open will post one.'
+              : res === 'denied' ? 'Notifications are blocked — allow them for this site in your browser’s website settings.'
+                : 'Browser notifications are still off.', res !== 'granted');
+            renderAlerts();
+          };
+          let called = false;
+          const once = (res) => { if (called) return; called = true; done(res || 'default'); };
+          try {
+            const p = Notification.requestPermission(once);
+            if (p && typeof p.then === 'function') p.then(once, () => once('default'));
+          } catch (e) {
+            setAMsg('Could not ask for notifications in this browser.', true);
+          }
+          track('forex');
+        });
+      }
+    };
+
     /* ---- pre-trade checklist: score, verdict, plan text and share link ---- */
     const CK_W = { trend: 20, level: 15, entry: 15, stop: 15, rr: 15, session: 10, risk: 10 };
     const CK_PASS = 70;
@@ -2462,6 +2734,7 @@
       hover = null;
       resetSetup();
       resetCheck();
+      renderAlerts();
       renderList();
       setHead(pre || (detail && detail.symbol === sel ? detail : items.find((x) => x.symbol === sel)));
       detail = null;
@@ -2531,6 +2804,8 @@
         window.clearTimeout(retryTimer);
         retryTimer = 0;
       }
+      renderAlerts();
+      if (!stale) checkAlerts();
       busy = false;
     };
 
@@ -2869,7 +3144,9 @@
     tickSessions();
     wireJournal();
     wireCheck();
+    wireAlerts();
     SET_SIDE.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxSide === setup.side)));
+    AL_DIR_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxAl === alertDir)));
     syncSetupInputs();
     resize();
     setTool(tool);
@@ -2879,6 +3156,7 @@
     window.setInterval(tickClock, 1000);
     renderSetup();
     renderCheck();
+    renderAlerts();
     draw();
     setStatus('Loading the rates…');
     (async () => {

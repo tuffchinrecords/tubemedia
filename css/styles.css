@@ -559,6 +559,32 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-ck-msg{font-size:.8rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.2em}
 .fx-ck-msg.is-bad{color:var(--orange)}
 
+/* forex price alerts: above or below a level, fires once on the live rate */
+.fx-alerts .sky-row{margin-top:.45rem}
+.fx-alerts .sky-btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+.fx-al-form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-top:.6rem}
+.fx-al-form .field{flex:1 1 150px;margin-top:0}
+.fx-al-form .sky-btn{flex:none}
+.fx-al-msg{font-size:.8rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.2em}
+.fx-al-msg.is-bad{color:var(--orange)}
+.fx-al-note{font-size:.82rem;color:var(--lime);margin:.45rem 0 0;font-weight:600}
+.fx-al-note:empty{display:none}
+.fx-al-list{display:grid;gap:.45rem;margin-top:.7rem}
+.fx-al-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .7rem;align-items:center;background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.55rem .7rem}
+.fx-al-row.is-fired{border-color:var(--line-2)}
+.fx-al-head{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;min-width:0}
+.fx-al-nm{font-family:var(--font-display);font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-al-row.is-fired .fx-al-nm{color:var(--ink-2)}
+.fx-al-tag{display:inline-flex;align-items:center;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--line);border-radius:999px;padding:.2rem .55rem;white-space:nowrap;color:var(--ink-2)}
+.fx-al-row.is-fired .fx-al-tag{color:var(--ink-2);background:var(--panel)}
+.fx-al-sub{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:.1rem .7rem;font-size:.76rem;color:var(--ink-2)}
+.fx-al-sub b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fx-al-x{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.3rem .5rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
+.fx-al-x:hover,.fx-al-x:focus-visible{border-color:var(--pink);color:var(--pink)}
+.fx-al-empty{font-size:.84rem;color:var(--muted);margin:.2rem 0 0}
+.fx-al-notif{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-top:.8rem}
+.fx-al-nstate{font-size:.74rem;color:var(--muted)}
+
 /* chart markup toolbar (in the card; Trader view moves it to the left rail) */
 .fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
 .fx-tools .sky-btn{padding:.36rem .55rem;font-size:.62rem}
