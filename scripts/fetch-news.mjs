@@ -140,7 +140,25 @@ const normalizeTitle = (raw, feed) => {
     // Google News appends " - Source name" to each headline.
     title = title.replace(/\s+-\s+[^\-]+$/, '').trim();
   }
-  return title;
+  // Search Engine Journal and others append "via @sejournal, @handle"
+  title = title.replace(/\s+via\s+@[\w.,\s@]+$/i, '').trim();
+  return title.replace(/\s+/g, ' ').trim();
+};
+
+/* a clean excerpt: no markup, no "The post … appeared first on …" promo, and for
+   Google News — who only repeat the headline and the publisher — nothing at all */
+const cleanExcerpt = (raw, title, source, feed) => {
+  let s = stripHtml(raw)
+    .replace(/\s*The post\s+[\s\S]*appeared first on[^.]*\.?\s*$/i, '')
+    .trim();
+  if (feed.googleNews) {
+    const t = String(title || '').toLowerCase();
+    const so = String(source || '').toLowerCase();
+    if (t && s.toLowerCase().indexOf(t) === 0) s = s.slice(title.length).trim();
+    s = s.replace(/^[\s\-–—|·:]+/, '').trim();
+    if (!s || (so && s.toLowerCase() === so)) return '';
+  }
+  return truncate(s, EXCERPT_LENGTH);
 };
 
 const truncate = (s, len) => {
@@ -177,9 +195,9 @@ const fetchFeed = async (feed) => {
         if (m) link = m[1];
       }
       const date = stripHtml(pick(block, 'pubDate') || pick(block, 'updated') || pick(block, 'published'));
-      const excerpt = truncate(stripHtml(pick(block, 'description') || pick(block, 'summary')), EXCERPT_LENGTH);
-      let source = stripHtml(pickAttrTag(block, 'source'));
-      if (!source || feed.googleNews) source = feed.name;
+      /* every feed says who published the story (Google News too): keep it */
+      const source = stripHtml(pickAttrTag(block, 'source')) || feed.name;
+      const excerpt = cleanExcerpt(pick(block, 'description') || pick(block, 'summary'), title, source, feed);
       return { title, link, source, category: feed.category, date, excerpt };
     })
     .filter((item) => item.title && isHttp(item.link));
@@ -198,11 +216,17 @@ const main = async () => {
   }
 
   const seen = new Set();
+  const titles = new Set();
+  const titleKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const items = collected
     .filter((item) => {
       const key = item.link.replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
       if (seen.has(key)) return false;
       seen.add(key);
+      /* the same story from two feeds: keep the first, drop the copy */
+      const tk = titleKey(item.title);
+      if (tk && titles.has(tk)) return false;
+      if (tk) titles.add(tk);
       return true;
     })
     .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
@@ -239,16 +263,20 @@ const main = async () => {
     return Number.isFinite(t) ? new Date(t).toUTCString() : new Date().toUTCString();
   };
   const buildFeed = (list, title, pageUrl, selfUrl, description) => {
-    const feedItems = list
-      .slice(0, 40)
-      .map((it) => `    <item>
-      <title>${esc(it.title)}</title>
-      <link>${esc(it.link)}</link>
-      <guid isPermaLink="true">${esc(it.link)}</guid>
-      <pubDate>${rssDate(it.date)}</pubDate>
-      <description>${esc(it.excerpt || it.source || '')}</description>
-    </item>`)
-      .join('\n');
+    const itemXml = (it) => {
+      const rows = [
+        '    <item>',
+        '      <title>' + esc(it.title) + '</title>',
+        '      <link>' + esc(it.link) + '</link>',
+        '      <guid isPermaLink="true">' + esc(it.link) + '</guid>',
+        '      <pubDate>' + rssDate(it.date) + '</pubDate>'
+      ];
+      /* no description when the feed only repeated the headline and publisher */
+      if (it.excerpt) rows.push('      <description>' + esc(it.excerpt) + '</description>');
+      rows.push('    </item>');
+      return rows.join('\n');
+    };
+    const feedItems = list.slice(0, 40).map(itemXml).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
