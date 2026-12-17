@@ -1801,6 +1801,7 @@
     const outPip = $('#fxr-out-pip'), outSize = $('#fxr-out-size'), outRR = $('#fxr-out-rr');
     const outProfit = $('#fxr-out-profit'), outProfit2 = $('#fxr-out-profit2'), outTotal = $('#fxr-out-total');
     const outBlend = $('#fxr-out-blend'), warnEl = $('#fxr-warn'), ratesEl = $('#fxr-rates'), noteEl = $('#fxr-note');
+    const boardLink = $('#fxr-board-link');
     let items = [];
     let ratesReady = false;
     const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1928,6 +1929,15 @@
       setTxt(outTotal, Number.isFinite(totalProfit) ? usd(totalProfit) : '—');
       setTxt(outBlend, Number.isFinite(blendRR) ? '1 : ' + blendRR.toFixed(2) : '—');
       setTxt(warnEl, warns.join(' '));
+      if (boardLink) {
+        const qs = new URLSearchParams();
+        qs.set('symbol', sym === 'DX-Y.NYB' ? 'DXY' : sym.replace(/=X$/, ''));
+        if (long !== 0) qs.set('dir', long ? 'long' : 'short');
+        if (hasE) qs.set('entry', String(Math.round(e * 1e6) / 1e6));
+        if (hasS) qs.set('stop', String(Math.round(s * 1e6) / 1e6));
+        if (hasT) qs.set('tp1', String(Math.round(t * 1e6) / 1e6));
+        boardLink.href = '../forex/index.html?' + qs.toString();
+      }
       let note = '';
       if (ratesReady) {
         if (m.index) {

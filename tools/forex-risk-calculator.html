@@ -128,6 +128,7 @@
           </div>
         </div>
         <button class="btn" type="submit">Calculate risk</button>
+        <a class="btn btn--ghost fxr-board" id="fxr-board-link" href="../forex/index.html?symbol=XAUUSD">Open this trade on the forex board</a>
         <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — the page only asks <code>/api/forex</code> for the pair rates.</p>
       </form>
 
@@ -169,6 +170,7 @@
         <p><strong>Position size</strong> is money at risk divided by (stop distance × pip value). The answer is shown in lots and in the units that make up those lots — 100,000 units of the base currency for a currency pair, or 100 troy ounces for gold.</p>
         <p><strong>R:R</strong> is the distance from entry to target 1 divided by the distance from entry to stop-loss. <strong>Profit at target 1</strong> is the position size times the target 1 distance times the pip value. The direction is read from your target: a target above entry is treated as a long, so the stop-loss belongs below entry; a target below entry is treated as a short, so the stop-loss belongs above.</p>
         <p><strong>Two take-profits</strong> — add an optional target 2 beyond target 1 in the trade's direction and choose what share of the position is closed at target 1 (50% by default). Profit at target 1 is that share of the position at target 1, profit at target 2 is the rest of the position at target 2, the blended total profit adds the two together, and the blended R:R weights each target's R:R by the share taken at each one. Leave target 2 blank and the whole position is shown at target 1.</p>
+        <p><strong>Open on the forex board</strong> — the button under the form opens the forex board with the pair, entry, stop-loss, target 1 and direction (read from your target: above entry is a long, below is a short) written into the link, so the board's Trade setup card, checklist and journal all start from the same numbers. Nothing is stored on the way: the numbers travel only in that link.</p>
 
         <h2>Warnings you may see</h2>
         <ul>
