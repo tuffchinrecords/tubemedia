@@ -2414,6 +2414,19 @@
     form.addEventListener('submit', (e) => { e.preventDefault(); calc(); });
     if (copyBtn) copyBtn.addEventListener('click', copyInvoice);
     if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
+    /* a link from the rate card fills the deliverable, fee and currency */
+    try {
+      const q = new URLSearchParams(location.search);
+      const qi = q.get('item');
+      if (itemEl && qi && ITEMS[qi]) itemEl.value = qi;
+      const qf = q.get('fee');
+      if (feeEl && qf != null) {
+        const v = parseFloat(qf);
+        if (Number.isFinite(v) && v >= 0) feeEl.value = String(v);
+      }
+      const qc = q.get('currency');
+      if (curEl && qc && SYM[qc]) curEl.value = qc;
+    } catch (e) { /* ignore a bad link */ }
     calc();
   };
 
@@ -2423,12 +2436,12 @@
     if (!form) return;
     const nameEl = $('#rc-name'), contactEl = $('#rc-contact'), curEl = $('#rc-currency');
     const ROWS = [
-      ['yt-video', 'Dedicated YouTube video', $('#rc-yt-video'), $('#rc-o-yt-video')],
-      ['yt-integration', 'YouTube integration (60–90 seconds)', $('#rc-yt-integration'), $('#rc-o-yt-integration')],
-      ['short', 'YouTube Short', $('#rc-short'), $('#rc-o-short')],
-      ['tiktok', 'TikTok video', $('#rc-tiktok-video'), $('#rc-o-tiktok-video')],
-      ['ig-post', 'Instagram post', $('#rc-ig-post'), $('#rc-o-ig-post')],
-      ['ig-reel', 'Instagram Reel', $('#rc-ig-reel'), $('#rc-o-ig-reel')]
+      ['yt-video', 'Dedicated YouTube video', $('#rc-yt-video'), $('#rc-o-yt-video'), 'yt-dedicated'],
+      ['yt-integration', 'YouTube integration (60–90 seconds)', $('#rc-yt-integration'), $('#rc-o-yt-integration'), 'yt-integration'],
+      ['short', 'YouTube Short', $('#rc-short'), $('#rc-o-short'), 'yt-short'],
+      ['tiktok', 'TikTok video', $('#rc-tiktok-video'), $('#rc-o-tiktok-video'), 'tiktok-video'],
+      ['ig-post', 'Instagram post', $('#rc-ig-post'), $('#rc-o-ig-post'), 'ig-post'],
+      ['ig-reel', 'Instagram Reel', $('#rc-ig-reel'), $('#rc-o-ig-reel'), 'ig-reel']
     ];
     const whoOut = $('#rc-who'), contactOut = $('#rc-contact-out'), noteEl = $('#rc-note');
     const copyBtn = $('#rc-copy'), printBtn = $('#rc-print'), msgEl = $('#rc-msg'), boxEl = $('#rc-box');
@@ -2472,7 +2485,30 @@
       const o = read();
       setTxt(whoOut, o.name || 'Your name');
       setTxt(contactOut, o.contact || 'Your contact line appears here');
-      ROWS.forEach((r) => { setTxt(r[3], money(o.prices[r[0]], o.cur)); });
+      ROWS.forEach((r) => {
+        const dd = r[3];
+        if (!dd) return;
+        const v = o.prices[r[0]];
+        const txt = money(v, o.cur);
+        const fee = Number.isFinite(v) ? String(Math.round(v * 100) / 100) : '';
+        const key = fee
+          ? 'brand-deal-invoice.html?item=' + r[4] + '&fee=' + fee + '&currency=' + o.cur
+          : '';
+        if (dd.dataset.rcKey === txt + '|' + key) return;
+        dd.dataset.rcKey = txt + '|' + key;
+        dd.textContent = '';
+        const price = document.createElement('span');
+        price.className = 'rc-price';
+        price.textContent = txt;
+        dd.appendChild(price);
+        if (key) {
+          const a = document.createElement('a');
+          a.className = 'rc-inv-link';
+          a.href = key;
+          a.textContent = 'Invoice this rate';
+          dd.appendChild(a);
+        }
+      });
       setTxt(noteEl, 'All prices in ' + o.cur + ' — set by you, ready to send to a brand.');
       if (msgEl && msgEl.textContent) { setTxt(msgEl, ''); msgEl.className = 'inv-msg'; }
       if (boxEl && !boxEl.hidden) boxEl.hidden = true;
