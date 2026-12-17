@@ -1376,6 +1376,23 @@
       const c = geo.pts[indexAt(x)];
       return { t: tOfX(x), p: snapY(c, y) };
     };
+    /* a channel: p0->p1 is the base trendline and p2 sets the vertical offset of
+       the parallel rail that runs alongside it */
+    const chanGeo = (d) => {
+      const pts = Array.isArray(d.pts) ? d.pts : [];
+      if (pts.length < 2) return null;
+      const a = pts[0], b = pts[1], c = pts[2] || b;
+      const dt = b.t - a.t;
+      const slope = dt !== 0 ? (b.p - a.p) / dt : 0;
+      const baseAt = (t) => a.p + slope * (t - a.t);
+      return { a: a, b: b, c: c, offset: c.p - baseAt(c.t), baseAt: baseAt };
+    };
+    const chanLabel = (dp, pip, dg, isIndex) => {
+      const v = Math.abs(dp);
+      if (isIndex) return v.toFixed(2) + ' points';
+      if (pip > 0) return (v / pip).toFixed(1) + ' pips';
+      return fmtPx(v, dg);
+    };
     const distSeg = (px, py, x1, y1, x2, y2) => {
       const dx = x2 - x1, dy = y2 - y1;
       const len = dx * dx + dy * dy;
@@ -1411,6 +1428,19 @@
             if (Math.abs(y - yOfP(price)) <= 6) { hit = true; break; }
           }
           if (hit) return { id: d.id, handle: null };
+        } else if (d.kind === 'channel') {
+          const g = chanGeo(d);
+          if (!g) continue;
+          const xa = xOfT(g.a.t), xb = xOfT(g.b.t);
+          const ya1 = yOfP(g.a.p), yb1 = yOfP(g.b.p);
+          const ya2 = yOfP(g.a.p + g.offset), yb2 = yOfP(g.b.p + g.offset);
+          if (distSeg(x, y, xa, ya1, xb, yb1) <= 8 || distSeg(x, y, xa, ya2, xb, yb2) <= 8) return { id: d.id, handle: null };
+          const x1 = Math.min(xa, xb), x2 = Math.max(xa, xb);
+          if (x >= x1 - 4 && x <= x2 + 4) {
+            const t = tOfX(x);
+            const yb = yOfP(g.baseAt(t)), yp = yOfP(g.baseAt(t) + g.offset);
+            if (y >= Math.min(yb, yp) - 4 && y <= Math.max(yb, yp) + 4) return { id: d.id, handle: null };
+          }
         } else if (d.kind === 'pen') {
           for (let j = 1; j < pts.length; j += 1) {
             if (distSeg(x, y, xOfT(pts[j - 1].t), yOfP(pts[j - 1].p), xOfT(pts[j].t), yOfP(pts[j].p)) <= 9) return { id: d.id, handle: null };
@@ -1424,7 +1454,7 @@
       const d = listAll().find((v) => v.id === selectedId);
       if (!d || (d.r || '1d') !== range) return null;
       const pts = Array.isArray(d.pts) ? d.pts : [];
-      const count = d.kind === 'pen' ? 0 : d.kind === 'level' ? 1 : Math.min(2, pts.length);
+      const count = d.kind === 'pen' ? 0 : d.kind === 'level' ? 1 : d.kind === 'channel' ? Math.min(3, pts.length) : Math.min(2, pts.length);
       for (let i = 0; i < count; i += 1) {
         if (Math.hypot(x - xOfT(pts[i].t), y - yOfP(pts[i].p)) <= 11) return 'p' + i;
       }
@@ -1543,6 +1573,35 @@
               if (lx >= padL && lx <= padL + geo.plotW) tag(String(r) + ' · ' + fmtPx(price, dg), lx, y - 15, col);
             }
           });
+        } else if (d.kind === 'channel') {
+          const g = chanGeo(d);
+          if (!g) return;
+          const xa = xOfT(g.a.t), xb = xOfT(g.b.t);
+          const x1 = Math.min(xa, xb), x2 = Math.max(xa, xb);
+          if (x2 < padL - 4 || x1 > padL + geo.plotW + 4) return;
+          const ya1 = yOfP(g.a.p), yb1 = yOfP(g.b.p);
+          const ya2 = yOfP(g.a.p + g.offset), yb2 = yOfP(g.b.p + g.offset);
+          ctx.fillStyle = hexA(col, 0.1);
+          ctx.beginPath();
+          ctx.moveTo(xa, ya1);
+          ctx.lineTo(xb, yb1);
+          ctx.lineTo(xb, yb2);
+          ctx.lineTo(xa, ya2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = sel ? 2 : 1.6;
+          ctx.beginPath();
+          ctx.moveTo(xa, ya1);
+          ctx.lineTo(xb, yb1);
+          ctx.moveTo(xa, ya2);
+          ctx.lineTo(xb, yb2);
+          ctx.stroke();
+          const isIndex = cur && String(cur.symbol || '') === 'DX-Y.NYB';
+          const mx = (xa + xb) / 2;
+          const midP = (g.a.p + g.b.p) / 2;
+          const my = Math.min(yOfP(midP), yOfP(midP + g.offset));
+          if (pts.length >= 3 && mx >= padL && mx <= padL + geo.plotW) tag(chanLabel(g.offset, pip, dg, isIndex), mx - 28, my - 18, col);
         } else if (d.kind === 'pen') {
           if (pts.length >= 2) {
             ctx.strokeStyle = col;
@@ -1558,7 +1617,7 @@
           }
         }
         if (sel && d.kind !== 'pen') {
-          const count = d.kind === 'level' ? 1 : Math.min(2, pts.length);
+          const count = d.kind === 'level' ? 1 : d.kind === 'channel' ? Math.min(3, pts.length) : Math.min(2, pts.length);
           for (let i = 0; i < count; i += 1) dotAt(xOfT(pts[i].t), yOfP(pts[i].p), col);
         }
       });
@@ -4175,9 +4234,10 @@
         draw();
         return;
       }
-      /* trend, zone and fib: tap-tap on the second point, or press-drag-release */
+      /* trend, zone and fib: tap-tap on the second point, or press-drag-release;
+         channel: drag the trendline through two points, then tap to set the rail */
       if (pending && pending.kind === tool) {
-        pending.pts[1] = snapAt(x, y);
+        pending.pts[pending.kind === 'channel' ? 2 : 1] = snapAt(x, y);
         const d = pending;
         pending = null;
         commitMark(d);
@@ -4217,8 +4277,8 @@
         if (!grab.moved && Math.hypot(x - grab.x0, y - grab.y0) < 3) return;
         if (!grab.moved) { pushUndo(); grab.moved = true; }
         const orig = grab.orig;
-        if (grab.handle && (d.kind === 'level' || d.kind === 'trend' || d.kind === 'zone' || d.kind === 'fib')) {
-          const idx = grab.handle === 'p0' ? 0 : 1;
+        if (grab.handle && (d.kind === 'level' || d.kind === 'trend' || d.kind === 'zone' || d.kind === 'fib' || d.kind === 'channel')) {
+          const idx = grab.handle === 'p0' ? 0 : grab.handle === 'p1' ? 1 : 2;
           const sp = snapAt(x, y);
           d.pts[idx] = { t: sp.t, p: sp.p };
         } else if (d.kind === 'level') {
@@ -4249,7 +4309,8 @@
         return;
       }
       if (pending) {
-        pending.pts[1] = snapAt(x, y);
+        if (pending.kind === 'channel') pending.pts[2] = snapAt(x, y);
+        else pending.pts[1] = snapAt(x, y);
         drawSoon();
         return;
       }
@@ -4298,6 +4359,17 @@
         } else if (d.kind === 'pen') {
           if (d.pts.length >= 2) commitMark(d);
           else draw();
+        } else if (d.kind === 'channel') {
+          const a = d.pts[0], b = d.pts[1];
+          const moved = Math.hypot(xOfT(b.t) - xOfT(a.t), yOfP(b.p) - yOfP(a.p)) >= 6;
+          if (moved) {
+            d.pts[2] = { t: b.t, p: b.p };
+            pending = d;
+            syncButtons();
+            draw();
+          } else {
+            draw();
+          }
         } else {
           const a = d.pts[0], b = d.pts[1];
           const moved = Math.hypot(xOfT(b.t) - xOfT(a.t), yOfP(b.p) - yOfP(a.p)) >= 6;
