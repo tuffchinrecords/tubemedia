@@ -702,8 +702,8 @@
       ctx.fillStyle = 'rgba(240,243,250,.38)';
       ctx.fillText('TM', padL + 6, priceBottom - 6);
 
-      /* drawings on the chart */
-      drawMarkup();
+      /* drawings on the chart, clipped to the price pane */
+      clipPlot(priceTop, priceBottom, drawMarkup);
 
       /* crosshair: dashed lines with price and time labels on the axes */
       if (hover != null && hover >= 0 && hover < n) {
