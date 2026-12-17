@@ -32,7 +32,7 @@ jobs:
         run: |
           git config user.name "tubenews-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add news.json feed.xml ai-news.json ai-feed.xml 2>/dev/null || true
+          git add news.json feed.xml ai-news.json ai-feed.xml news.html news/*.html 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No news changes to commit."
           else

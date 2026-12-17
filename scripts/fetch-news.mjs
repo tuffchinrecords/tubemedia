@@ -6,7 +6,7 @@
    Runs in GitHub Actions on a schedule (see .github/workflows/news.yml).
    ============================================================ */
 
-import { writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const FEEDS = [
   {
@@ -310,6 +310,237 @@ ${feedItems}
       'AI tools, AI video generation and AI features on YouTube, TikTok and Instagram, refreshed automatically.'
     ), 'utf8');
     console.log('[news] wrote ai-feed.xml');
+  }
+
+  /* ---- static copies: the wire stays readable (and indexable) without JavaScript.
+     The latest cards go into news.html between markers, and one page is written
+     per category under news/ with its own title, description and ItemList. ---- */
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pad2 = (x) => String(x).padStart(2, '0');
+  const stampUtc = (d) => {
+    const t = Date.parse(d);
+    if (!Number.isFinite(t)) return '';
+    const dt = new Date(t);
+    return pad2(dt.getUTCDate()) + ' ' + monthNames[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear() + ', ' + pad2(dt.getUTCHours()) + ':' + pad2(dt.getUTCMinutes()) + ' UTC';
+  };
+  const isoOf = (d) => {
+    const t = Date.parse(d);
+    return Number.isFinite(t) ? new Date(t).toISOString() : '';
+  };
+  const cardHtml = (it) => {
+    const link = esc(it.link || '#');
+    const title = esc(it.title || 'Untitled story');
+    const src = esc(it.source || 'Wire');
+    const when = stampUtc(it.date);
+    const iso = isoOf(it.date);
+    const excerpt = it.excerpt ? '<p class="news-excerpt">' + esc(it.excerpt) + '</p>' : '';
+    return '<article class="news-card"><div class="news-meta"><span class="news-source">' + src + '</span>' +
+      (when ? '<time datetime="' + iso + '">' + esc(when) + '</time>' : '') +
+      '</div><h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
+      excerpt + '<a class="news-more" href="' + link + '" target="_blank" rel="noopener noreferrer">Read at source ↗</a></article>';
+  };
+
+  const newsHtmlPath = new URL('../news.html', import.meta.url);
+  const newsHtml = await readFile(newsHtmlPath, 'utf8');
+  const cssVer = (newsHtml.match(/styles\.min\.css\?v=([0-9a-f]+)/) || [])[1] || '';
+  const jsVer = (newsHtml.match(/app\.min\.js\?v=([0-9a-f]+)/) || [])[1] || '';
+  const cssHref = '../css/styles.min.css' + (cssVer ? '?v=' + cssVer : '');
+  const jsHref = '../js/app.min.js' + (jsVer ? '?v=' + jsVer : '');
+
+  if (newsHtml.indexOf('<!-- news:start -->') > -1 && newsHtml.indexOf('<!-- news:end -->') > -1) {
+    const cards = items.slice(0, 48).map(cardHtml).join('\n');
+    const nextHtml = newsHtml.replace(/<!-- news:start -->[\s\S]*?<!-- news:end -->/,
+      '<!-- news:start -->\n' + cards + '\n<!-- news:end -->');
+    if (nextHtml !== newsHtml) {
+      await writeFile(newsHtmlPath, nextHtml, 'utf8');
+      console.log(`[news] wrote ${Math.min(48, items.length)} static cards into news.html`);
+    }
+  }
+
+  const CATS = [
+    { slug: 'youtube', key: 'youtube', name: 'YouTube', title: 'YouTube Creator News — Payouts, Partner Program & Shorts | Tube Media', desc: 'YouTube creator news: payouts, the Partner Program, Shorts, mid-rolls and ad revenue headlines, pulled from public RSS feeds several times a day. Every card links to the original story.', h1: 'YouTube <span class="hl-lime">creator news</span>', lead: 'Headlines about YouTube monetisation — payouts, the Partner Program, Shorts, mid-rolls and ad revenue — pulled fresh from public feeds.' },
+    { slug: 'tiktok', key: 'tiktok', name: 'TikTok', title: 'TikTok Creator News — Creator Rewards, Shop & Payouts | Tube Media', desc: 'TikTok creator news: Creator Rewards, qualified views, TikTok Shop, LIVE gifts and payout rules, pulled from public RSS feeds several times a day. Every card links to the original story.', h1: 'TikTok <span class="hl-lime">creator news</span>', lead: 'Headlines about TikTok money — Creator Rewards, qualified views, TikTok Shop, LIVE gifts and payout rules — pulled fresh from public feeds.' },
+    { slug: 'instagram', key: 'instagram', name: 'Instagram', title: 'Instagram Creator News — Reels, Brand Deals & Features | Tube Media', desc: 'Instagram creator news: Reels, brand deals, monetisation features and policy changes, pulled from public RSS feeds several times a day. Every card links to the original story.', h1: 'Instagram <span class="hl-lime">creator news</span>', lead: 'Headlines about Instagram for creators — Reels, brand deals, bonuses and feature changes — pulled fresh from public feeds.' },
+    { slug: 'creator-economy', key: 'creator', name: 'Creator economy', title: 'Creator Economy News — Brand Deals, Platforms & Payouts | Tube Media', desc: 'Creator economy news: brand deals, platform payouts, creator funds and the business of making money online, pulled from public RSS feeds several times a day. Every card links to the original story.', h1: 'Creator economy <span class="hl-lime">news</span>', lead: 'Headlines about the creator economy — brand deals, platform payouts, creator funds and the business of making content — pulled fresh from public feeds.' },
+    { slug: 'ai', key: 'ai', name: 'AI', title: 'AI Creator News — AI Video, Tools & Platform Features | Tube Media', desc: 'AI creator news: AI video tools, AI features on YouTube, TikTok and Instagram, and what they mean for creators, pulled from public RSS feeds several times a day. Every card links to the original story.', h1: 'AI <span class="hl-lime">creator news</span>', lead: 'Headlines about AI for creators — AI video tools, platform features and the rules around them — pulled fresh from public feeds.' }
+  ];
+  const TOOLS = [
+    ['tools/earnings-calculator.html', 'Earnings calculator'],
+    ['tools/sponsorship-calculator.html', 'Brand deal calculator'],
+    ['tools/engagement-calculator.html', 'Engagement rate'],
+    ['tools/forex-risk-calculator.html', 'Forex risk calculator'],
+    ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'],
+    ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'],
+    ['tools/rate-card.html', 'Creator rate card generator'],
+    ['tools/media-kit.html', 'Creator media kit generator'],
+    ['tools/pitch-email.html', 'Creator pitch email generator'],
+    ['tools/pitch-tracker.html', 'Creator pitch tracker'],
+    ['tools/contract-checklist.html', 'Brand deal checklist'],
+    ['tools/content-calendar.html', 'Creator content calendar']
+  ];
+  const GUIDES = [
+    ['guides/creator-money-guide.html', 'Complete creator money guide'],
+    ['guides/youtube-earnings-by-subscribers.html', 'Earnings by subscribers'],
+    ['guides/youtube-rpm-by-niche.html', 'YouTube RPM by niche'],
+    ['guides/tiktok-creator-rewards-payout.html', 'TikTok Creator Rewards'],
+    ['guides/instagram-brand-deal-rates.html', 'Instagram brand deal rates'],
+    ['guides/youtube-earnings-by-country.html', 'YouTube earnings by country']
+  ];
+  const catPage = (c) => {
+    const list = items.filter((it) => (it.category || 'creator') === c.key).slice(0, 48);
+    const cards = list.length
+      ? list.map(cardHtml).join('\n')
+      : '<p class="news-note">No ' + esc(c.name) + ' stories on the feed right now — check back in a few hours.</p>';
+    const tabs = CATS.map((x) => '<a class="chip" href="' + x.slug + '.html">' + esc(x.name) + '</a>').join('\n          ');
+    const jsonLd = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          name: c.name + ' creator news',
+          url: 'https://youtubemedia.com/news/' + c.slug + '.html',
+          description: c.desc,
+          isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: 'https://youtubemedia.com/' }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://youtubemedia.com/' },
+            { '@type': 'ListItem', position: 2, name: 'News', item: 'https://youtubemedia.com/news.html' },
+            { '@type': 'ListItem', position: 3, name: c.name, item: 'https://youtubemedia.com/news/' + c.slug + '.html' }
+          ]
+        }
+      ]
+    });
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(c.title)}</title>
+<meta name="description" content="${esc(c.desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="canonical" href="https://youtubemedia.com/news/${c.slug}.html">
+<meta property="og:title" content="${esc(c.title)}">
+<meta property="og:description" content="${esc(c.desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/news/${c.slug}.html">
+<meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tube Media — free creator money tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(c.title)}">
+<meta name="twitter:description" content="${esc(c.desc)}">
+<meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${cssHref}">
+</head>
+<body data-page="news-category">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/earnings-calculator.html">Earnings</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="../tools/engagement-calculator.html">Engagement</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Creator news ✦ YouTube ✦ TikTok ✦ Instagram ✦ Creator economy ✦ AI ✦ Pulled fresh several times a day ✦</span><span>Creator news ✦ YouTube ✦ TikTok ✦ Instagram ✦ Creator economy ✦ AI ✦ Pulled fresh several times a day ✦</span></div></div>
+</header>
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../news.html">News</a> <span aria-hidden="true">/</span> <span>${esc(c.name)}</span></nav>
+      <span class="kicker">The wire</span>
+      <h1>${c.h1}</h1>
+      <p class="lead">${esc(c.lead)}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="news-filters" role="group" aria-label="News categories">
+          <a class="chip" href="../news.html">All</a>
+          ${tabs}
+      </div>
+      <div class="news-list" id="news-list">
+${cards}
+      </div>
+      <p class="news-note">${list.length} ${esc(c.name)} ${list.length === 1 ? 'story' : 'stories'} in the latest pull · last updated ${esc(stampUtc(out.generatedAt))}. Headlines belong to their publishers; Tube Media republishes the title and a short excerpt with a link back to the source.</p>
+      <p><a class="card-link" href="../news.html">All creator news →</a></p>
+    </div>
+  </section>
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <span>Advertisement</span>
+  </aside>
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>What's on the ${esc(c.name)} wire</h2>
+        <p>This page collects the ${esc(c.name)} headlines the Tube Media news wire pulled from public RSS feeds. The feed is refreshed several times a day by a scheduled job, and every card links to the original story at its publisher.</p>
+        <p>For the whole wire, see <a href="../news.html">creator news</a>. For the numbers behind creator pay, use the <a href="../tools/earnings-calculator.html">earnings calculator</a> and the <a href="../tools/sponsorship-calculator.html">brand deal calculator</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html"><span class="brand-mark" aria-hidden="true">TM</span><span class="brand-text">Tube<em>Media</em></span></a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      ${TOOLS.map((r) => '<a href="../' + r[0] + '">' + r[1] + '</a>').join('\n      ')}
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      ${GUIDES.map((r) => '<a href="../' + r[0] + '">' + r[1] + '</a>').join('\n      ')}
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../answers.html">Answers</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../sky/index.html">Sky</a>
+      <a href="../love/index.html">Love</a>
+      <a href="../market/index.html">Market</a>
+      <a href="../forex/index.html">Forex</a>
+      <a href="../world-university/index.html">World University</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© ${new Date().getUTCFullYear()} Tube Media. Headlines belong to their publishers. Estimates only, not financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+<script type="application/ld+json">
+${jsonLd}
+</script>
+<script src="${jsHref}" defer></script>
+</body>
+</html>
+`;
+  };
+  await mkdir(new URL('../news/', import.meta.url), { recursive: true });
+  for (const c of CATS) {
+    const page = catPage(c);
+    const file = new URL('../news/' + c.slug + '.html', import.meta.url);
+    let old = '';
+    try { old = await readFile(file, 'utf8'); } catch (e) { old = ''; }
+    if (old !== page) {
+      await writeFile(file, page, 'utf8');
+      console.log(`[news] wrote news/${c.slug}.html`);
+    }
   }
 };
 

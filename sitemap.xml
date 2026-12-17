@@ -321,6 +321,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/youtube.html</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/tiktok.html</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/instagram.html</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/creator-economy.html</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/ai.html</loc>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/about.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

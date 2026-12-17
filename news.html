@@ -86,7 +86,7 @@
         </div>
       </div>
 
-      <div class="news-list" id="news-list" aria-live="polite"></div>
+      <div class="news-list" id="news-list" aria-live="polite"><!-- news:start --><!-- news:end --></div>
 
       <p class="news-note">Feed updates automatically via a scheduled GitHub Action that pulls public RSS feeds and rewrites <code>news.json</code>. Headlines belong to their publishers; Tube Media republishes title and a short excerpt with a link back to the source.</p>
     </div>
@@ -155,6 +155,9 @@
   </div>
 </footer>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Creator News Wire — YouTube, TikTok & Instagram News","url":"https://youtubemedia.com/news.html","description":"Headlines about monetisation on YouTube, TikTok and Instagram, pulled from public RSS feeds several times a day. Every card links to the original story.","isPartOf":{"@type":"WebSite","name":"Tube Media","url":"https://youtubemedia.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://youtubemedia.com/"},{"@type":"ListItem","position":2,"name":"News","item":"https://youtubemedia.com/news.html"}]}]}
+</script>
 <script src="js/app.min.js?v=d6905e33f8" defer></script>
 </body>
 </html>
