@@ -1996,12 +1996,9 @@
       });
     };
     /* averaged entry: optional second entry and the share taken at entry 1 */
-    const renderAvg = (A) => {
-      if (!avgCard) return;
+    const avgOf = (A) => {
       const e2 = numOf(e2El);
-      const hasE2 = Number.isFinite(e2);
-      avgCard.hidden = !hasE2;
-      if (!hasE2) return;
+      if (!Number.isFinite(e2)) return null;
       let sharePct = 50;
       if (eShareEl) {
         const raw = String(eShareEl.value ?? '').trim();
@@ -2010,26 +2007,9 @@
           if (Number.isFinite(sv)) sharePct = Math.max(0, Math.min(100, sv));
         }
       }
-      const setAll = (t) => {
-        setTxt(avgStop, t);
-        setTxt(avgPip, t);
-        setTxt(avgSize, t);
-        setTxt(avgRisk, t);
-        setTxt(avgRR, t);
-        setTxt(avgProfit, t);
-      };
-      if (!Number.isFinite(A.e)) {
-        setTxt(avgPrice, '—');
-        setTxt(avgSub, 'Enter entry 1 and entry 2 to see the averaged trade');
-        setAll('—');
-        setTxt(avgWarn, '');
-        return;
-      }
+      if (!Number.isFinite(A.e)) return { e2: e2, sharePct: sharePct, hasAvg: false, warns: [] };
       const share1 = sharePct / 100;
       const avg = share1 * A.e + (1 - share1) * e2;
-      const shareTxt = (v) => String(Math.round(v * 100) / 100);
-      setTxt(avgPrice, priceTxt(avg, A));
-      setTxt(avgSub, shareTxt(sharePct) + '% at ' + priceTxt(A.e, A) + ' · ' + shareTxt(100 - sharePct) + '% at ' + priceTxt(e2, A));
       const m = A.m;
       const s = A.s, t = A.t;
       const hasS = A.hasS, hasT = A.hasT;
@@ -2061,13 +2041,42 @@
       const targetPips = hasT && t !== avg ? Math.abs(t - avg) / m.step : NaN;
       const rr = valid && Number.isFinite(targetPips) && targetPips > 0 ? targetPips / stopPips : NaN;
       const profit = valid && Number.isFinite(lots) && Number.isFinite(targetPips) && Number.isFinite(pipVal) ? lots * targetPips * pipVal : NaN;
-      setTxt(avgStop, stopTxt({ stopPips: stopPips, m: m }));
+      return {
+        e2: e2, sharePct: sharePct, hasAvg: true, avg: avg, m: m,
+        stopPips: stopPips, pipVal: pipVal, riskMoney: riskMoney,
+        lots: lots, units: units, rr: rr, profit: profit, warns: warns
+      };
+    };
+    const renderAvg = (A) => {
+      if (!avgCard) return;
+      const av = avgOf(A);
+      avgCard.hidden = !av;
+      if (!av) return;
+      const setAll = (t) => {
+        setTxt(avgStop, t);
+        setTxt(avgPip, t);
+        setTxt(avgSize, t);
+        setTxt(avgRisk, t);
+        setTxt(avgRR, t);
+        setTxt(avgProfit, t);
+      };
+      if (!av.hasAvg) {
+        setTxt(avgPrice, '—');
+        setTxt(avgSub, 'Enter entry 1 and entry 2 to see the averaged trade');
+        setAll('—');
+        setTxt(avgWarn, '');
+        return;
+      }
+      const shareTxt = (v) => String(Math.round(v * 100) / 100);
+      setTxt(avgPrice, priceTxt(av.avg, A));
+      setTxt(avgSub, shareTxt(av.sharePct) + '% at ' + priceTxt(A.e, A) + ' · ' + shareTxt(100 - av.sharePct) + '% at ' + priceTxt(av.e2, A));
+      setTxt(avgStop, stopTxt({ stopPips: av.stopPips, m: av.m }));
       setTxt(avgPip, pipTxt(A));
-      setTxt(avgSize, sizeTxt({ lots: lots, units: units, m: m }));
-      setTxt(avgRisk, Number.isFinite(riskMoney) ? usd(riskMoney) : '—');
-      setTxt(avgRR, Number.isFinite(rr) ? '1 : ' + rr.toFixed(2) : '—');
-      setTxt(avgProfit, Number.isFinite(profit) ? usd(profit) : '—');
-      setTxt(avgWarn, warns.join(' '));
+      setTxt(avgSize, sizeTxt({ lots: av.lots, units: av.units, m: av.m }));
+      setTxt(avgRisk, Number.isFinite(av.riskMoney) ? usd(av.riskMoney) : '—');
+      setTxt(avgRR, Number.isFinite(av.rr) ? '1 : ' + av.rr.toFixed(2) : '—');
+      setTxt(avgProfit, Number.isFinite(av.profit) ? usd(av.profit) : '—');
+      setTxt(avgWarn, av.warns.join(' '));
     };
     const calc = () => {
       const A = calcCol(colA);
@@ -2147,6 +2156,21 @@
         lines.push('Blended R:R: 1 : ' + o.blendRR.toFixed(2));
       } else {
         lines.push('Profit at target: ' + (Number.isFinite(o.profit1) ? usd(o.profit1) : '—'));
+      }
+      const av = avgOf(o);
+      if (av && av.hasAvg) {
+        const shareTxt = (v) => String(Math.round(v * 100) / 100);
+        lines.push('');
+        lines.push('Averaged entry (' + shareTxt(av.sharePct) + '% at entry 1 · ' + shareTxt(100 - av.sharePct) + '% at entry 2)');
+        lines.push('Entry 2: ' + priceTxt(av.e2, o));
+        lines.push('Averaged entry: ' + priceTxt(av.avg, o));
+        lines.push('Stop distance: ' + stopTxt({ stopPips: av.stopPips, m: av.m }));
+        lines.push('Pip value: ' + pipTxt(o));
+        lines.push('Position size: ' + sizeTxt({ lots: av.lots, units: av.units, m: av.m }));
+        lines.push('Money at risk: ' + (Number.isFinite(av.riskMoney) ? usd(av.riskMoney) : '—'));
+        lines.push('R:R: ' + (Number.isFinite(av.rr) ? '1 : ' + av.rr.toFixed(2) : '—'));
+        lines.push('Profit at target: ' + (Number.isFinite(av.profit) ? usd(av.profit) : '—'));
+        if (av.warns.length) lines.push('Warning: ' + av.warns.join(' '));
       }
       lines.push('Estimates for planning only, not financial advice.');
       return lines.join('\n');
