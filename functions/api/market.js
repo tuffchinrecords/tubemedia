@@ -27,20 +27,27 @@ const HEAT_SCREENERS = [['most_actives', 100], ['undervalued_large_caps', 100], 
 const HEAT_MIN_CAP = 5000000000;
 
 /* short-lived memory inside this worker: a 60-second page refresh, or a second
-   visitor, then costs one Yahoo call instead of five — faster, and far less
-   likely to be throttled by Yahoo */
+   visitor, then costs one Yahoo call instead of a dozen — faster, and far less
+   likely to be throttled by Yahoo. A fresh answer is used at once; if Yahoo
+   cannot be reached, the last good answer is served for up to 15 minutes and
+   marked stale, instead of failing the page. */
 const MEMO = new Map();
-const memo = (key, ttl) => {
+const memo = (key, freshTtl, staleTtl) => {
   const hit = MEMO.get(key);
   if (!hit) return null;
-  if (Date.now() - hit.at > ttl * 1000) { MEMO.delete(key); return null; }
-  return hit.val;
+  const age = Date.now() - hit.at;
+  if (age <= freshTtl * 1000) return { val: hit.val, fresh: true, at: hit.at };
+  if (age <= staleTtl * 1000) return { val: hit.val, fresh: false, at: hit.at };
+  MEMO.delete(key);
+  return null;
 };
 const keep = (key, val) => {
   if (MEMO.size >= 80) MEMO.clear();
-  MEMO.set(key, { at: Date.now(), val: val });
-  return val;
+  const now = Date.now();
+  MEMO.set(key, { at: now, val: val });
+  return { val: val, fresh: true, at: now };
 };
+const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const json = (body, status, maxAge) => new Response(JSON.stringify(body), {
   status: status || 200,
@@ -115,14 +122,15 @@ const YAHOO_HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
 
 async function chart(symbol, range, withPoints) {
   const key = 'c|' + symbol + '|' + range + '|' + (withPoints ? '1' : '0');
-  const hit = memo(key, 25);
-  if (hit) return hit;
+  const hit = memo(key, 25, 900);
+  if (hit && hit.fresh) return hit;
   const interval = RANGES[range] || RANGES['1d'];
   let lastErr = null;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    if (attempt) await delay(300);
     const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5000);
+    const timer = setTimeout(() => ctrl.abort(), 3500);
     try {
       const res = await fetch('https://' + host + '/v8/finance/chart/' + encodeURIComponent(symbol) +
         '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
@@ -140,16 +148,18 @@ async function chart(symbol, range, withPoints) {
       clearTimeout(timer);
     }
   }
+  if (hit) return hit;
   throw lastErr || new Error('failed');
 }
 
 /* One Yahoo screener page of quotes, with sector and market cap for the heat map */
 async function screener(id, count) {
   let lastErr = null;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    if (attempt) await delay(300);
     const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const timer = setTimeout(() => ctrl.abort(), 3500);
     try {
       const res = await fetch('https://' + host + '/v1/finance/screener/predefined/saved?scrIds=' + encodeURIComponent(id) +
         '&count=' + count + '&fields=symbol,shortName,sector,industry,marketCap,regularMarketPrice,regularMarketChangePercent', {
@@ -181,8 +191,8 @@ async function screener(id, count) {
 /* The heat map: large-cap stocks grouped by sector, sized by market cap, coloured by
    today's % move, plus each sector's cap-weighted 1-day performance. */
 async function heat() {
-  const cached = memo('heat', 60);
-  if (cached) return cached;
+  const hit = memo('heat', 60, 1800);
+  if (hit && hit.fresh) return hit;
   const pages = await Promise.all(HEAT_SCREENERS.map(async (pair) => {
     try { return await screener(pair[0], pair[1]); } catch (e) { return null; }
   }));
@@ -203,7 +213,7 @@ async function heat() {
     p: Math.round(r.price * 100) / 100,
     c: Math.round(r.pct * 100) / 100
   })).sort((a, b) => b.cap - a.cap);
-  if (!stocks.length) return null;
+  if (!stocks.length) { if (hit) return hit; return null; }
   const by = new Map();
   stocks.forEach((x) => {
     let g = by.get(x.sec);
@@ -221,18 +231,24 @@ async function heat() {
   return keep('heat', { stocks: stocks, sectors: sectors });
 }
 
-/* the 11 watchlist quotes, in two parallel batches instead of four in a row */
+/* the 11 watchlist quotes, all at once: a throttle on one symbol does not sink the rest */
 async function watchlist() {
-  const hit = memo('list', 20);
-  if (hit) return hit;
-  const out = [];
-  for (let i = 0; i < SYMBOLS.length; i += 6) {
-    const part = await Promise.all(SYMBOLS.slice(i, i + 6).map(async (row) => {
-      try { return await chart(row[0], '1d', false); } catch (e) { return null; }
-    }));
-    part.forEach((it) => { if (it) out.push(it); });
-  }
-  return out.length ? keep('list', out) : null;
+  const hit = memo('list', 20, 900);
+  if (hit && hit.fresh) return hit;
+  let fresh = true;
+  const part = await Promise.all(SYMBOLS.map(async (row) => {
+    try {
+      const r = await chart(row[0], '1d', false);
+      if (!r.fresh) fresh = false;
+      return r.val;
+    } catch (e) {
+      fresh = false;
+      return null;
+    }
+  }));
+  const out = part.filter((it) => it);
+  if (!out.length) return hit || null;
+  return fresh ? keep('list', out) : { val: out, fresh: false, at: hit ? hit.at : Date.now() };
 }
 
 export async function onRequestGet(context) {
@@ -245,7 +261,9 @@ export async function onRequestGet(context) {
     try {
       const h = await heat();
       if (!h) return json({ error: 'The market heat map did not answer just now. Try again in a minute.' }, 502);
-      return json({ updated: Date.now(), source: 'Yahoo Finance', count: h.stocks.length, stocks: h.stocks, sectors: h.sectors }, 200, 60);
+      const body = { updated: h.fresh ? Date.now() : h.at, source: 'Yahoo Finance', count: h.val.stocks.length, stocks: h.val.stocks, sectors: h.val.sectors };
+      if (!h.fresh) body.stale = true;
+      return json(body, 200, h.fresh ? 60 : 5);
     } catch (e) {
       return json({ error: 'The market heat map did not answer just now. Try again in a minute.' }, 502);
     }
@@ -259,27 +277,34 @@ export async function onRequestGet(context) {
     /* the page asks for the chart and the watchlist together: one round trip,
        and one of them failing still hands back the other */
     const withList = url.searchParams.get('watchlist') === '1';
-    const [chartRes, list] = await Promise.all([
-      chart(wanted, range, true).then((item) => ({ item: item }), () => ({ item: null })),
-      withList ? watchlist() : Promise.resolve(null)
+    const [chartRes, listRes] = await Promise.all([
+      chart(wanted, range, true).then((r) => r, () => null),
+      withList ? watchlist().then((r) => r, () => null) : Promise.resolve(null)
     ]);
-    const item = chartRes.item;
-    const listed = list && list.length ? list : null;
+    const item = chartRes ? chartRes.val : null;
+    const listed = listRes && listRes.val && listRes.val.length ? listRes.val : null;
     if (!item && !listed) {
       return json({ error: 'The market feed did not answer just now. Try again in a minute.' }, 502);
     }
+    const fresh = (!chartRes || chartRes.fresh) && (!listRes || listRes.fresh);
     const body = { updated: Date.now(), source: 'Yahoo Finance', range: range };
+    if (!fresh) {
+      body.stale = true;
+      body.updated = Math.min(chartRes ? chartRes.at : Date.now(), listRes ? listRes.at : Date.now());
+    }
     if (item) body.item = item;
     else body.chartError = 'The chart did not answer just now. Tap Refresh to try again.';
     if (listed) { body.items = listed; body.partial = listed.length < SYMBOLS.length; }
-    return json(body, 200, 25);
+    return json(body, 200, fresh ? 25 : 5);
   }
 
   const listed = await watchlist();
   const items = [];
-  if (listed) listed.forEach((it) => items.push(it));
+  if (listed && listed.val) listed.val.forEach((it) => items.push(it));
   if (items.length) {
-    return json({ updated: Date.now(), source: 'Yahoo Finance', range: '1d', partial: items.length < SYMBOLS.length, items: items }, 200, 30);
+    const body = { updated: listed.fresh ? Date.now() : listed.at, source: 'Yahoo Finance', range: '1d', partial: items.length < SYMBOLS.length, items: items };
+    if (!listed.fresh) body.stale = true;
+    return json(body, 200, listed.fresh ? 30 : 5);
   }
   /* fallback: quotes from the screener lists, for whichever watchlist symbols are in them */
   try {

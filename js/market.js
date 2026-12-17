@@ -598,22 +598,26 @@
       busy = true;
       let gotList = false;
       let chartNote = '';
+      let feedLag = false;
       /* one request for both: the chart and the 11 watchlist quotes */
       try {
         const data = await getMarket('symbol=' + encodeURIComponent(sel) + '&range=' + encodeURIComponent(range) + '&watchlist=1');
+        if (data && data.stale) feedLag = true;
         gotList = takeList(data);
         if (!takeChart(data)) {
           detail = null;
           chartNote = (data && data.chartError) || 'The chart did not answer just now.';
-          if (await takeSnapChart()) chartNote = '';
-          else { chartState = 'error'; draw(); renderFacts(); }
         }
       } catch (e) {
         chartNote = (e && e.message) || 'The market feed did not answer just now.';
       }
       /* an older deploy, or a partial answer, can leave the list out: ask for it alone */
       if (!gotList) {
-        try { gotList = takeList(await getMarket('')); } catch (e) { /* handled below */ }
+        try {
+          const data = await getMarket('');
+          if (data && data.stale) feedLag = true;
+          gotList = takeList(data);
+        } catch (e) { /* handled below */ }
       }
       if (!gotList) gotList = await takeSnapList();
       if (!gotList) {
@@ -622,11 +626,19 @@
         busy = false;
         return;
       }
-      if (!detail) setHead(items.find((x) => x.symbol === sel));
+      /* no live chart: show the saved snapshot chart before giving up */
+      if (!detail) {
+        setHead(items.find((x) => x.symbol === sel));
+        if (await takeSnapChart()) chartNote = '';
+        else if (chartState !== 'snap') { chartState = 'error'; draw(); }
+      }
       renderFacts();
       const t = updated || Date.now();
       if (stale) {
         setStatus('Saved snapshot from ' + stamp(t) + ' — the live feed is not answering right now; retrying every 8 seconds');
+        retrySoon();
+      } else if (feedLag) {
+        setStatus('Showing the last live prices from ' + stamp(t) + ' · the feed did not answer just now · retrying every 8 seconds');
         retrySoon();
       } else if (!detail) {
         setStatus('Live quotes · updated ' + stamp(t) + ' — ' + (chartNote || 'the chart did not answer just now') + ' · retrying every 8 seconds');
@@ -1028,8 +1040,20 @@
         if (!d || !Array.isArray(d.stocks)) throw new Error(d && d.error ? d.error : 'The heat map did not answer right now.');
         data = d;
         failed = false;
-        window.clearTimeout(retryTimer);
-        retryTimer = 0;
+        if (d.stale) {
+          if (hstatus) hstatus.textContent = 'Showing the last live prices from ' + stamp(d.updated || Date.now()) + ' · the feed did not answer just now · retrying every 8 seconds';
+          if (bstatus) bstatus.textContent = 'Last live sector performance · ' + data.sectors.length + ' sectors · retrying the live feed every 8 seconds';
+          if (note) note.textContent = 'These are the last live prices (' + stamp(d.updated || Date.now()) + '), because the live feed cannot be reached right now. A live sample of US stocks, not the full S&P 500 list.';
+          if (!retryTimer && !document.hidden) {
+            retryTimer = window.setTimeout(() => { retryTimer = 0; load(); }, 8000);
+          }
+        } else {
+          window.clearTimeout(retryTimer);
+          retryTimer = 0;
+          if (hstatus) hstatus.textContent = 'Live · Yahoo Finance · ' + data.count + ' companies · updated ' + stamp(d.updated || Date.now()) + ' · every 60 seconds';
+          if (bstatus) bstatus.textContent = 'Market-cap weighted move by sector · ' + data.sectors.length + ' sectors · hover or tap a bar to highlight it above';
+          if (note) note.textContent = 'Universe: the most active, large-cap and big movers among US-listed companies that Yahoo Finance screens (worth $5 billion or more) — ' + data.count + ' of them today, a live sample of the market, not the full S&P 500 list. Sizes are market cap; colours are today’s % change. Click (or double-tap) a tile to load its chart above.';
+        }
         if (bs) {
           bs.style.height = Math.max(210, data.sectors.length * 30 + 44) + 'px';
           resize();
@@ -1037,9 +1061,6 @@
         hover = -1;
         drawHeat();
         drawBars();
-        if (hstatus) hstatus.textContent = 'Live · Yahoo Finance · ' + data.count + ' companies · updated ' + stamp(d.updated || Date.now()) + ' · every 60 seconds';
-        if (bstatus) bstatus.textContent = 'Market-cap weighted move by sector · ' + data.sectors.length + ' sectors · hover or tap a bar to highlight it above';
-        if (note) note.textContent = 'Universe: the most active, large-cap and big movers among US-listed companies that Yahoo Finance screens (worth $5 billion or more) — ' + data.count + ' of them today, a live sample of the market, not the full S&P 500 list. Sizes are market cap; colours are today’s % change. Click (or double-tap) a tile to load its chart above.';
       } catch (e) {
         const snap = await getSnapshot('');
         if (snap && snap.heat && Array.isArray(snap.heat.stocks) && snap.heat.stocks.length) {
