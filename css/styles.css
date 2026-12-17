@@ -323,6 +323,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .pt-mark button[aria-pressed="true"]{border-color:var(--lime);background:var(--lime);color:#000}
 .pt-mark button[data-pt-status="passed"][aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#fff}
 .pt-empty{font-size:.84rem;color:#9c9cb0;margin:.3rem 0 0}
+.pt-inv-link{display:inline-flex;align-items:center;font-family:var(--font-body);font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--lime);text-decoration:underline;white-space:nowrap;margin-left:.15rem}
+.pt-inv-link:hover,.pt-inv-link:focus-visible{color:#fff;outline:none}
 .tool-card:nth-child(10){border-top:6px solid var(--yellow)}
 
 /* creator brand deal checklist */

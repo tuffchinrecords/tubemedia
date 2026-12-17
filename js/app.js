@@ -2598,9 +2598,11 @@
     };
     if (remindBtn) remindBtn.addEventListener('click', copyReminder);
     if (printBtn) printBtn.addEventListener('click', () => { try { window.print(); } catch (e) { /* ignore */ } });
-    /* a link from the rate card fills the deliverable, fee and currency */
+    /* a link from the rate card or the pitch tracker fills the brand, deliverable, fee and currency */
     try {
       const q = new URLSearchParams(location.search);
+      const qb = q.get('brand');
+      if (brandEl && qb) brandEl.value = qb.trim().slice(0, 80);
       const qi = q.get('item');
       if (itemEl && qi && ITEMS[qi]) itemEl.value = qi;
       const qf = q.get('fee');
@@ -3230,6 +3232,15 @@
         rm.className = 'pt-remove';
         rm.textContent = 'Remove';
         mark.appendChild(rm);
+        if (r.status === 'agreed') {
+          const parts = ['item=' + encodeURIComponent(r.item), 'brand=' + encodeURIComponent(r.brand)];
+          if (Number.isFinite(r.fee)) parts.push('fee=' + encodeURIComponent(String(Math.round(r.fee * 100) / 100)));
+          const inv = document.createElement('a');
+          inv.className = 'pt-inv-link';
+          inv.href = 'brand-deal-invoice.html?' + parts.join('&');
+          inv.textContent = 'Invoice this deal';
+          mark.appendChild(inv);
+        }
         item.appendChild(mark);
         listEl.appendChild(item);
       });
