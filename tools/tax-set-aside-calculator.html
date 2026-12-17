@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Tax Set-Aside Calculator — How Much to Save for Tax | Tube Media</title>
+<meta name="description" content="Free creator tax set-aside calculator. Enter where you live, your yearly creator income and business costs, and see an estimate of the tax to set aside — yearly tax, monthly set-aside, take-home after tax and effective rate. No sign-up.">
+<meta name="keywords" content="creator tax calculator, tax set-aside calculator, self-employed tax calculator, youtube creator tax estimator, self employment tax calculator, national insurance calculator, income tax brackets calculator, freelancer tax set aside">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creator Tax Set-Aside Calculator — how much to save for tax">
+<meta name="twitter:description" content="Estimate your yearly tax, monthly set-aside, take-home after tax and effective rate from plain published brackets for the US, UK, Canada and Australia.">
+<link rel="canonical" href="https://youtubemedia.com/tools/tax-set-aside-calculator.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<meta property="og:title" content="Creator Tax Set-Aside Calculator — Tube Media">
+<meta property="og:description" content="Estimate the tax to set aside from your creator income — yearly tax, monthly set-aside, take-home after tax and effective rate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/tools/tax-set-aside-calculator.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.min.css?v=7e56fbc451">
+</head>
+<body data-page="tax">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="earnings-calculator.html">Earnings</a>
+      <a href="sponsorship-calculator.html">Brand deals</a>
+      <a href="engagement-calculator.html">Engagement</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Creator tax ✦ Set aside ✦ Income tax ✦ Self-employment tax ✦ National Insurance ✦ Take-home ✦ Not tax advice ✦</span>
+      <span>Creator tax ✦ Set aside ✦ Income tax ✦ Self-employment tax ✦ National Insurance ✦ Take-home ✦ Not tax advice ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <span>Tax set-aside calculator</span>
+      </nav>
+      <span class="kicker">Creator · Tax · Free</span>
+      <h1>Tax set-aside <span class="hl-lime">calculator</span></h1>
+      <p class="lead">Pick where you live, put in your yearly creator income and business costs, and see an estimate of the tax to set aside — yearly tax, monthly set-aside, take-home after tax and the effective rate — worked out in your browser from plain published brackets.</p>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <form class="card calc-form tax-form" id="tax-form" novalidate>
+        <h2 class="form-title">Your year</h2>
+        <div class="tax-grid">
+          <div class="field tax-wide">
+            <label for="tax-country">Where you live</label>
+            <select id="tax-country" name="country">
+              <option value="US" selected>United States — federal, single filer</option>
+              <option value="UK">United Kingdom — England, Wales &amp; Northern Ireland</option>
+              <option value="CA">Canada — federal</option>
+              <option value="AU">Australia — resident</option>
+              <option value="OTHER">Other country</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tax-income">Yearly creator income</label>
+            <input id="tax-income" name="income" type="number" inputmode="decimal" min="0" step="any" placeholder="40000" value="40000">
+          </div>
+          <div class="field">
+            <label for="tax-costs">Yearly business costs</label>
+            <input id="tax-costs" name="costs" type="number" inputmode="decimal" min="0" step="any" placeholder="6000" value="6000">
+          </div>
+        </div>
+        <button class="btn" type="submit">Estimate my tax set-aside</button>
+        <p class="form-note">Runs in your browser. Nothing you type is stored or sent anywhere — no account, no email, no cookies.</p>
+      </form>
+
+      <div class="results-panel">
+        <div class="card tax-out" id="tax-out">
+          <span class="result-label">Monthly set-aside</span>
+          <strong class="tax-big" id="tax-out-month">—</strong>
+          <span class="result-sub" id="tax-out-sub">Enter your yearly income to see the set-aside</span>
+          <dl class="tax-rows">
+            <div class="tax-row"><dt>Yearly tax estimate</dt><dd id="tax-out-year">—</dd></div>
+            <div class="tax-row"><dt>Take-home after tax</dt><dd id="tax-out-home">—</dd></div>
+            <div class="tax-row"><dt>Effective rate</dt><dd id="tax-out-rate">—</dd></div>
+          </dl>
+          <p class="tax-note" id="tax-out-note"></p>
+        </div>
+        <p class="result-note">Estimates only, not tax advice. Brackets, allowances and contribution rates change and every country has rules this page does not model — check your tax office or a qualified adviser before filing.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>How this is worked out</h2>
+        <p>Your <strong>net creator income</strong> is your yearly income minus your yearly business costs — the costs of running the work (equipment, software, hosting, contractor fees). Tax is estimated on that net figure, then the <strong>monthly set-aside</strong> is the yearly tax divided by 12, the <strong>take-home after tax</strong> is your net income minus the tax, and the <strong>effective rate</strong> is the tax as a share of your net income.</p>
+        <p>Everything is worked out in your browser from the plain brackets and contribution rates below. The model is simplified on purpose: it applies one country's main income-tax brackets and self-employment or National Insurance figures, and leaves out the many credits, offsets, deductions, local taxes and edge cases that apply in real life.</p>
+
+        <h2>The brackets used</h2>
+        <ul>
+          <li><strong>United States</strong> (federal, single filer, US dollars) — standard deduction $15,000, then 10% up to $11,925 of taxable income, 12% to $48,475, 22% to $103,350, 24% to $197,300, 32% to $250,525, 35% to $626,350 and 37% above. Self-employment tax 15.3% on 92.35% of net profit (the Social Security part of 12.4% stops at $176,100 of earnings, the rest is 2.9%). State tax is not included.</li>
+          <li><strong>United Kingdom</strong> (England, Wales and Northern Ireland, pounds) — personal allowance £12,570 (reduced by £1 for every £2 of net income above £100,000), then 20% up to £37,700 of taxable income, 40% to £150,000 and 45% above. Class 4 National Insurance: 6% on profits between £12,570 and £50,270 and 2% above £50,270. Scotland has different bands.</li>
+          <li><strong>Canada</strong> (federal, Canadian dollars) — basic personal amount $16,129, then 15% up to $57,375 of taxable income, 20.5% to $114,750, 26% to $177,882, 29% to $253,414 and 33% above. Self-employed CPP 11.9% on net earnings between $3,500 and $71,300. Provincial or territorial tax is not included.</li>
+          <li><strong>Australia</strong> (resident, Australian dollars) — nothing on the first $18,200, then 16% to $45,000, 30% to $135,000, 37% to $190,000 and 45% above, plus the 2% Medicare levy on net income. Offsets and the low-income levy reduction are not included.</li>
+          <li><strong>Other countries</strong> — no estimate: this calculator only carries plain brackets for the four countries above.</li>
+        </ul>
+
+        <h2>Use it with the creator tools</h2>
+        <ul class="link-grid">
+          <li><a href="earnings-calculator.html">Earnings calculator</a></li>
+          <li><a href="sponsorship-calculator.html">Brand deal calculator</a></li>
+          <li><a href="forex-risk-calculator.html">Forex risk calculator</a></li>
+          <li><a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a></li>
+        </ul>
+
+        <h2>Creator tax questions</h2>
+        <div class="faq">
+          <details>
+            <summary>How much should a creator set aside for tax?</summary>
+            <p>A common rule of thumb is 25–30% of net income, but the honest answer depends on where you live and how much you earn: lower earners sit below that and higher earners above it. Put your country, income and costs in the calculator above to see an estimate of your yearly tax and the monthly set-aside.</p>
+          </details>
+          <details>
+            <summary>Does this include self-employment tax or National Insurance?</summary>
+            <p>Yes, for the four countries it covers: US self-employment tax (15.3% on 92.35% of net profit, with the Social Security part capped), UK Class 4 National Insurance (6% between £12,570 and £50,270 and 2% above), Canadian self-employed CPP (11.9% between $3,500 and $71,300) and the Australian 2% Medicare levy.</p>
+          </details>
+          <details>
+            <summary>Why does my country show no estimate?</summary>
+            <p>This calculator only carries plain published brackets for the US, UK, Canada and Australia. For other countries, use your local tax office's rates or ask an accountant — the tool says plainly that it has no estimate rather than guessing.</p>
+          </details>
+          <details>
+            <summary>Is this tax advice?</summary>
+            <p>No. It is a free calculator that runs in your browser, kept for planning only. Brackets, allowances and rates change, every country has credits and local taxes it does not model, and Tube Media is not an accountant or a tax adviser. Nothing you type is stored or sent anywhere.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="earnings-calculator.html">Earnings calculator</a>
+      <a href="sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="engagement-calculator.html">Engagement rate</a>
+      <a href="forex-risk-calculator.html">Forex risk calculator</a>
+      <a href="tax-set-aside-calculator.html">Tax set-aside calculator</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Estimates only, not tax or financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, Instagram or any tax authority named. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much should a creator set aside for tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A common rule of thumb is 25 to 30% of net income, but it depends on where you live and how much you earn. Enter your country, yearly income and business costs in the calculator to see an estimate of the yearly tax and the monthly set-aside." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include self-employment tax or National Insurance?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for the four countries it covers: US self-employment tax (15.3% on 92.35% of net profit, with the Social Security part capped), UK Class 4 National Insurance (6% between 12,570 and 50,270 pounds and 2% above), Canadian self-employed CPP (11.9% between 3,500 and 71,300 Canadian dollars) and the Australian 2% Medicare levy." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my country show no estimate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This calculator only carries plain published brackets for the US, UK, Canada and Australia. For other countries it says plainly that it has no estimate rather than guessing; use your local tax office's rates or ask an accountant." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tax advice?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is a free calculator that runs in your browser, kept for planning only. Brackets, allowances and rates change, every country has credits and local taxes it does not model, and Tube Media is not an accountant or a tax adviser. Nothing you type is stored or sent anywhere." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Tax set-aside calculator", "item": "https://youtubemedia.com/tools/tax-set-aside-calculator.html" }
+  ]
+}
+</script>
+<script src="../js/app.min.js?v=3a56956172" defer></script>
+</body>
+</html>

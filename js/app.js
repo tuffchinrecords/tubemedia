@@ -790,12 +790,14 @@
       add('world-university/index.html', 'World University');
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
-      if (col.querySelector('a[href$="forex-risk-calculator.html"]')) return;
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      const a = document.createElement('a');
-      a.href = prefix + 'tools/forex-risk-calculator.html';
-      a.textContent = 'Forex risk calculator';
-      col.appendChild(a);
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator']].forEach((row) => {
+        if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
+        const a = document.createElement('a');
+        a.href = prefix + row[0];
+        a.textContent = row[1];
+        col.appendChild(a);
+      });
     });
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
@@ -1961,6 +1963,111 @@
     loadRates();
   };
 
+  /* ---------------- tool: creator tax set-aside calculator ---------------- */
+  const initTaxSetAside = () => {
+    const form = $('#tax-form');
+    if (!form) return;
+    const countryEl = $('#tax-country'), incomeEl = $('#tax-income'), costsEl = $('#tax-costs');
+    const outMonth = $('#tax-out-month'), outSub = $('#tax-out-sub'), outYear = $('#tax-out-year');
+    const outHome = $('#tax-out-home'), outRate = $('#tax-out-rate'), outNote = $('#tax-out-note');
+    const setTxt = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+    const numOr = (el, blank) => {
+      if (!el) return blank;
+      const raw = String(el.value ?? '').trim();
+      if (!raw) return blank;
+      const v = parseFloat(raw);
+      return Number.isFinite(v) && v >= 0 ? v : blank;
+    };
+    const taxOn = (amount, bands) => {
+      let tax = 0, prev = 0;
+      for (let i = 0; i < bands.length; i += 1) {
+        const cap = bands[i][0], rate = bands[i][1];
+        if (amount > prev) tax += (Math.min(amount, cap) - prev) * rate;
+        prev = cap;
+        if (amount <= cap) break;
+      }
+      return tax;
+    };
+    const CTRY = {
+      US: { sym: '$', note: 'US federal tax for a single filer, including self-employment tax; state tax is not included.' },
+      UK: { sym: '£', note: 'UK income tax and Class 4 National Insurance for England, Wales and Northern Ireland; Scotland has different bands.' },
+      CA: { sym: 'CA$', note: 'Canadian federal tax and self-employed CPP; provincial or territorial tax is not included.' },
+      AU: { sym: 'A$', note: 'Australian resident income tax plus the 2% Medicare levy; offsets are not included.' },
+      OTHER: { sym: '', note: 'No estimate for other countries — this page only carries plain brackets for the US, UK, Canada and Australia.' }
+    };
+    const fmtMoney = (v, sym) => {
+      if (!Number.isFinite(v)) return '—';
+      try { return (v < 0 ? '−' : '') + sym + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      catch (e) { return (v < 0 ? '−' : '') + sym + Math.abs(v).toFixed(2); }
+    };
+    const calc = () => {
+      const code = countryEl ? countryEl.value : 'US';
+      const c = CTRY[code] || CTRY.US;
+      const income = numOr(incomeEl, NaN);
+      const costs = numOr(costsEl, 0);
+      if (code === 'OTHER') {
+        setTxt(outMonth, '—');
+        setTxt(outSub, 'no brackets for other countries');
+        setTxt(outYear, '—');
+        setTxt(outHome, '—');
+        setTxt(outRate, '—');
+        setTxt(outNote, c.note);
+        return;
+      }
+      if (!Number.isFinite(income)) {
+        setTxt(outMonth, '—');
+        setTxt(outSub, 'Enter your yearly income to see the set-aside');
+        setTxt(outYear, '—');
+        setTxt(outHome, '—');
+        setTxt(outRate, '—');
+        setTxt(outNote, c.note);
+        return;
+      }
+      const net = Math.max(0, income - costs);
+      let tax = 0;
+      if (code === 'US') {
+        const taxable = Math.max(0, net - 15000);
+        tax = taxOn(taxable, [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [Infinity, 0.37]]);
+        const seBase = net * 0.9235;
+        if (seBase > 0) tax += 0.029 * seBase + 0.124 * Math.min(seBase, 176100);
+      } else if (code === 'UK') {
+        let allowance = 12570;
+        if (net > 100000) allowance = Math.max(0, 12570 - (net - 100000) / 2);
+        const taxable = Math.max(0, net - allowance);
+        tax = taxOn(taxable, [[37700, 0.20], [150000, 0.40], [Infinity, 0.45]]);
+        if (net > 12570) tax += (Math.min(net, 50270) - 12570) * 0.06;
+        if (net > 50270) tax += (net - 50270) * 0.02;
+      } else if (code === 'CA') {
+        const taxable = Math.max(0, net - 16129);
+        tax = taxOn(taxable, [[57375, 0.15], [114750, 0.205], [177882, 0.26], [253414, 0.29], [Infinity, 0.33]]);
+        if (net > 3500) tax += (Math.min(net, 71300) - 3500) * 0.119;
+      } else {
+        tax = taxOn(net, [[18200, 0], [45000, 0.16], [135000, 0.30], [190000, 0.37], [Infinity, 0.45]]);
+        tax += net * 0.02;
+      }
+      const monthly = tax / 12;
+      const home = net - tax;
+      const rate = net > 0 ? tax / net * 100 : NaN;
+      setTxt(outMonth, fmtMoney(monthly, c.sym));
+      setTxt(outSub, 'each month · on ' + fmtMoney(net, c.sym) + ' net after costs');
+      setTxt(outYear, fmtMoney(tax, c.sym));
+      setTxt(outHome, fmtMoney(home, c.sym));
+      setTxt(outRate, Number.isFinite(rate) ? rate.toFixed(1) + '%' : '—');
+      let note = c.note;
+      if (net <= 0 && income > 0) note = 'Your business costs are as much as or more than your income, so the estimate shows no tax. ' + c.note;
+      setTxt(outNote, note);
+    };
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calc();
+      const panel = $('.results-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    calc();
+  };
+
   /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
   const initAnalytics = () => {
     /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
@@ -2037,6 +2144,7 @@
   if (page === 'home') initHomeNews();
   if (page === 'downloader') initDownloader();
   if (page === 'forexrisk') initForexRisk();
+  if (page === 'tax') initTaxSetAside();
   initCopy();
   initSiteLinks();
   initAds();
