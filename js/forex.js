@@ -879,23 +879,29 @@
         ctx.fillText(px(v), padL + plotW + 7, y + 3.5);
       }
 
-      /* dotted vertical grid and time labels under the plot */
-      const ticks = Math.min(5, n);
+      /* dotted vertical grid and time labels under the plot: as many labels as fit,
+         skipped where they would overlap, each snapped to the 15-minute bar grid */
+      const longBar = range === '1mo' || range === '4h';
+      const labOf = (t) => (longBar ? day(t) : range === '1d' ? clock(t) : day(t) + ' ' + clock(t));
+      const ticks = Math.max(2, Math.min(5, Math.floor(plotW / 96) + 1, n));
+      let placedRight = -1e9;
       for (let k = 0; k < ticks; k += 1) {
         const i = Math.round(k * (n - 1) / Math.max(1, ticks - 1));
-        const longBar = range === '1mo' || range === '4h';
-        const label = longBar ? day(pts[i].t)
-          : range === '1d' ? clock(pts[i].t)
-            : day(pts[i].t) + ' ' + clock(pts[i].t);
+        const label = labOf(pts[i].t);
         const tx = xOf(i);
         ctx.strokeStyle = 'rgba(240,243,250,.06)';
         ctx.beginPath();
         ctx.moveTo(tx, priceTop);
         ctx.lineTo(tx, chartBottom);
         ctx.stroke();
+        ctx.font = font;
+        ctx.textAlign = 'left';
+        const lw = ctx.measureText(label).width;
+        const lx = clamp(tx - lw / 2, padL + 2, Math.max(padL + 2, padL + plotW - lw - 2));
+        if (lx < placedRight + 8) continue;
+        placedRight = lx + lw;
         ctx.fillStyle = '#787b86';
-        ctx.textAlign = 'center';
-        ctx.fillText(label, clamp(tx, padL + 22, padL + plotW - 22), H - 6);
+        ctx.fillText(label, lx, H - 6);
       }
       dash(false);
 
@@ -1174,7 +1180,8 @@
         ctx.stroke();
         dash(false);
         const stepMs = RANGE_STEP[range] || 86400000;
-        const rem = last.t + stepMs - Date.now();
+        /* the countdown runs on the wall clock to the close of the current bar */
+        const rem = Math.max(0, (Math.floor(Date.now() / stepMs) + 1) * stepMs - Date.now());
         const p2 = (v) => (v < 10 ? '0' + v : String(v));
         let cd = '';
         if (rem > 0) {
@@ -4595,21 +4602,28 @@
         g.fillStyle = '#787b86';
         g.fillText(px(v), pL + plotW2 + 7, y + 3.5);
       }
-      const ticks = Math.min(5, mn);
+      /* time labels under the compare plot: as many as fit, without overlapping */
+      const longBar2 = range === '1mo' || range === '4h';
+      const labOf2 = (t) => (longBar2 ? day(t) : range === '1d' ? clock(t) : day(t) + ' ' + clock(t));
+      const ticks = Math.max(2, Math.min(5, Math.floor(plotW2 / 96) + 1, mn));
+      let placedRight = -1e9;
       for (let k = 0; k < ticks; k += 1) {
         const i = Math.round(k * (mn - 1) / Math.max(1, ticks - 1));
+        const label = labOf2(mt[i].t);
         const tx = geo.xOf(i);
         g.strokeStyle = 'rgba(240,243,250,.06)';
         g.beginPath();
         g.moveTo(tx, pT);
         g.lineTo(tx, chartB2);
         g.stroke();
-        const label = range === '1mo' || range === '4h' ? day(mt[i].t)
-          : range === '1d' ? clock(mt[i].t)
-            : day(mt[i].t) + ' ' + clock(mt[i].t);
+        g.font = font;
+        g.textAlign = 'left';
+        const lw = g.measureText(label).width;
+        const lx = clamp(tx - lw / 2, pL + 2, Math.max(pL + 2, pL + plotW2 - lw - 2));
+        if (lx < placedRight + 8) continue;
+        placedRight = lx + lw;
         g.fillStyle = '#787b86';
-        g.textAlign = 'center';
-        g.fillText(label, clamp(tx, pL + 22, pL + plotW2 - 22), h - 5);
+        g.fillText(label, lx, h - 5);
       }
       dash(false);
       if (cmpDetail && cmpDetail.prev != null) {
