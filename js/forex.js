@@ -302,6 +302,11 @@
     const SESS_NEXT = $('#fx-sess-next');
     const SESS_LIST = $('#fx-sess-list');
     const SESS_OV = $('#fx-sess-ov');
+    const SESS_AL_LIST = $('#fx-sess-al-list');
+    const SESS_AL_MSG = $('#fx-sess-al-msg');
+    const SESS_AL_NOTE = $('#fx-sess-al-note');
+    const SESS_AL_NOTIFY = $('#fx-sess-notify');
+    const SESS_AL_NSTATE = $('#fx-sess-nstate');
     const J_NOTE = $('#fx-j-note');
     const J_SAVE = $('#fx-j-save');
     const J_MSG = $('#fx-j-msg');
@@ -1944,6 +1949,181 @@
       }
     };
 
+    /* ---- session alerts: chosen per session in the Market sessions card, this device only ---- */
+    const SESS_AL_KEY = 'tm_fx_sess_alerts_v1';
+    let sessAlerts = {};
+    let sessPrev = null;
+    let sessNote = '';
+    const loadSessAlerts = () => {
+      sessAlerts = {};
+      try {
+        const raw = JSON.parse(window.localStorage.getItem(SESS_AL_KEY) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          SESSIONS.forEach((s) => {
+            const v = raw[s.key];
+            if (v && typeof v === 'object') {
+              const on = !!v.open, cl = !!v.close;
+              if (on || cl) sessAlerts[s.key] = { open: on, close: cl };
+            }
+          });
+        }
+      } catch (e) { sessAlerts = {}; }
+    };
+    const saveSessAlerts = () => {
+      try { window.localStorage.setItem(SESS_AL_KEY, JSON.stringify(sessAlerts)); } catch (e) { /* storage off */ }
+    };
+    const sessAlertOn = (key, when) => !!(sessAlerts[key] && sessAlerts[key][when]);
+    const setSessMsg = (t, bad) => {
+      if (!SESS_AL_MSG) return;
+      setTxt(SESS_AL_MSG, t);
+      SESS_AL_MSG.classList.toggle('is-bad', !!bad);
+    };
+    const syncSessAlerts = () => {
+      $$('button[data-fx-sess-al]').forEach((b) => {
+        const key = b.dataset.fxSessAl, when = b.dataset.fxSessWhen === 'close' ? 'close' : 'open';
+        b.setAttribute('aria-pressed', String(sessAlertOn(key, when)));
+      });
+      const perm = notifPerm();
+      if (SESS_AL_NSTATE) {
+        setTxt(SESS_AL_NSTATE, perm === 'granted' ? 'Browser notifications on'
+          : perm === 'denied' ? 'Browser notifications blocked in browser settings'
+            : perm === 'unsupported' ? 'Browser notifications not offered by this browser'
+              : 'Browser notifications off');
+      }
+      if (SESS_AL_NOTIFY) {
+        SESS_AL_NOTIFY.disabled = perm === 'unsupported' || perm === 'granted';
+        setTxt(SESS_AL_NOTIFY, perm === 'granted' ? 'Notifications on' : 'Enable browser notifications');
+      }
+      if (SESS_AL_NOTE) setTxt(SESS_AL_NOTE, sessNote);
+    };
+    const buildSessAlerts = () => {
+      if (!SESS_AL_LIST) return;
+      SESS_AL_LIST.textContent = '';
+      SESSIONS.forEach((s) => {
+        const row = document.createElement('div');
+        row.className = 'fx-sess-al-row';
+        const nm = document.createElement('span');
+        nm.className = 'fx-sess-al-nm';
+        nm.textContent = s.name;
+        const bOpen = document.createElement('button');
+        bOpen.type = 'button';
+        bOpen.className = 'sky-btn';
+        bOpen.dataset.fxSessAl = s.key;
+        bOpen.dataset.fxSessWhen = 'open';
+        bOpen.textContent = 'On open';
+        bOpen.setAttribute('aria-label', 'Alert when ' + s.name + ' opens');
+        const bClose = document.createElement('button');
+        bClose.type = 'button';
+        bClose.className = 'sky-btn sky-btn--ghost';
+        bClose.dataset.fxSessAl = s.key;
+        bClose.dataset.fxSessWhen = 'close';
+        bClose.textContent = 'On close';
+        bClose.setAttribute('aria-label', 'Alert when ' + s.name + ' closes');
+        row.appendChild(nm);
+        row.appendChild(bOpen);
+        row.appendChild(bClose);
+        SESS_AL_LIST.appendChild(row);
+      });
+      syncSessAlerts();
+    };
+    /* the session clock's own open test: weekdays in each centre's local time,
+       inside its standard hours, and only while the New York FX week is open */
+    const sessOpenNow = (s, now) => {
+      const ny = localParts('America/New_York', now);
+      const weekOpen = (ny.wd === 0 && ny.mins >= 17 * 60) || (ny.wd >= 1 && ny.wd <= 4) || (ny.wd === 5 && ny.mins < 17 * 60);
+      const lp = localParts(s.tz, now);
+      const weekday = lp.wd >= 1 && lp.wd <= 5;
+      return weekOpen && weekday && lp.mins >= s.open && lp.mins < s.close;
+    };
+    const checkSessAlerts = () => {
+      const now = Date.now();
+      const next = {};
+      let firedNote = '';
+      SESSIONS.forEach((s) => {
+        next[s.key] = sessOpenNow(s, now);
+        if (!sessPrev || sessPrev[s.key] === next[s.key]) return;
+        const kind = next[s.key] ? 'open' : 'close';
+        if (!sessAlertOn(s.key, kind)) return;
+        const at = hmOf(now);
+        firedNote = s.name + ' ' + (kind === 'open' ? 'opened' : 'closed') + ' at ' + at + ' your time.';
+        if (notifPerm() === 'granted') {
+          try {
+            new Notification(s.name + ' session ' + (kind === 'open' ? 'opened' : 'closed'), {
+              body: 'Standard ' + s.name + ' hours ' + (kind === 'open' ? 'started' : 'ended') + ' at ' + at + ' your time.',
+              tag: 'fx-session-' + s.key + '-' + kind
+            });
+          } catch (e) { /* notification failed */ }
+        }
+      });
+      sessPrev = next;
+      if (firedNote) {
+        sessNote = firedNote;
+        if (SESS_AL_NOTE) setTxt(SESS_AL_NOTE, sessNote);
+      }
+    };
+    const wireSessAlerts = () => {
+      loadSessAlerts();
+      buildSessAlerts();
+      if (SESS_AL_LIST) {
+        SESS_AL_LIST.addEventListener('click', (e) => {
+          const b = e.target && e.target.closest ? e.target.closest('button[data-fx-sess-al]') : null;
+          if (!b) return;
+          const key = b.dataset.fxSessAl;
+          const when = b.dataset.fxSessWhen === 'close' ? 'close' : 'open';
+          const s = SESSIONS.find((x) => x.key === key);
+          if (!s) return;
+          const cur = sessAlerts[key] ? { open: !!sessAlerts[key].open, close: !!sessAlerts[key].close } : { open: false, close: false };
+          cur[when] = !cur[when];
+          if (cur.open || cur.close) sessAlerts[key] = cur;
+          else delete sessAlerts[key];
+          saveSessAlerts();
+          if (cur[when]) {
+            setSessMsg('Alert set: ' + s.name + ' ' + (when === 'open' ? 'opens' : 'closes') + ' — it shows on this page and, if browser notifications are on, posts a notification while the page is open.', false);
+          } else {
+            setSessMsg('Alert removed.', false);
+          }
+          syncSessAlerts();
+          track('forex');
+        });
+      }
+      if (SESS_AL_NOTIFY) {
+        SESS_AL_NOTIFY.addEventListener('click', () => {
+          if (!('Notification' in window)) {
+            setSessMsg('This browser does not offer notifications.', true);
+            syncSessAlerts();
+            return;
+          }
+          if (Notification.permission === 'granted') {
+            setSessMsg('Browser notifications are already on.', false);
+            syncSessAlerts();
+            return;
+          }
+          if (Notification.permission === 'denied') {
+            setSessMsg('Notifications are blocked — allow them for this site in your browser’s website settings.', true);
+            syncSessAlerts();
+            return;
+          }
+          const done = (res) => {
+            setSessMsg(res === 'granted' ? 'Browser notifications are on — a session alert that fires while this page is open will post one.'
+              : res === 'denied' ? 'Notifications are blocked — allow them for this site in your browser’s website settings.'
+                : 'Browser notifications are still off.', res !== 'granted');
+            syncSessAlerts();
+            renderAlerts();
+          };
+          let called = false;
+          const once = (res) => { if (called) return; called = true; done(res || 'default'); };
+          try {
+            const p = Notification.requestPermission(once);
+            if (p && typeof p.then === 'function') p.then(once, () => once('default'));
+          } catch (e) {
+            setSessMsg('Could not ask for notifications in this browser.', true);
+          }
+          track('forex');
+        });
+      }
+      checkSessAlerts();
+    };
+
     /* ---- trade journal: saved setups, results and totals, this device only ---- */
     const JOURNAL_KEY = 'tm_fx_journal_v1';
     let journal = [];
@@ -2827,6 +3007,7 @@
               : res === 'denied' ? 'Notifications are blocked — allow them for this site in your browser’s website settings.'
                 : 'Browser notifications are still off.', res !== 'granted');
             renderAlerts();
+            syncSessAlerts();
           };
           let called = false;
           const once = (res) => { if (called) return; called = true; done(res || 'default'); };
@@ -4077,6 +4258,7 @@
         if (CLOCK.textContent !== t) CLOCK.textContent = t;
       }
       if (!document.hidden) { tickSessions(); draw(); }
+      checkSessAlerts();
     };
 
     RANGE_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxRange === range)));
@@ -4086,6 +4268,7 @@
     syncInd();
     buildSessions();
     tickSessions();
+    wireSessAlerts();
     wireJournal();
     wireCheck();
     wireAlerts();

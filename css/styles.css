@@ -495,6 +495,22 @@ body.fx-locked .section{content-visibility:visible}
 .fx-sess-ov strong{color:var(--cyan)}
 .fx-sess-ov.is-on strong{color:var(--lime)}
 
+/* forex session alerts: chosen in the Market sessions card, this device only */
+.fx-sess-al{margin-top:.9rem;border-top:2px solid var(--line);padding-top:.8rem}
+.fx-sess-al-title{font-family:var(--font-body);font-size:.8rem;font-weight:700;color:var(--ink);margin:0}
+.fx-sess-al-title em{font-style:normal;font-weight:600;color:var(--muted)}
+.fx-sess-al-list{display:grid;gap:.4rem;margin-top:.6rem}
+.fx-sess-al-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.45rem .55rem .45rem .7rem}
+.fx-sess-al-nm{flex:1 1 auto;min-width:5rem;font-family:var(--font-display);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-sess-al-row .sky-btn{flex:none;padding:.34rem .55rem;font-size:.62rem;letter-spacing:.04em}
+.fx-sess-al-row .sky-btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime);background:rgba(200,255,46,.1)}
+.fx-sess-al-msg{font-size:.78rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.1em}
+.fx-sess-al-msg.is-bad{color:var(--orange)}
+.fx-sess-al-msg:empty{display:none}
+.fx-sess-al-note{font-size:.8rem;color:var(--lime);font-weight:600;margin:.45rem 0 0}
+.fx-sess-al-note:empty{display:none}
+.fx-sess-al .fx-al-notif{margin-top:.6rem}
+
 /* forex trade journal: saved setups, results and totals, all on this device */
 .fx-journal{margin-top:1rem}
 .fx-j-save{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-top:.75rem}
