@@ -3189,7 +3189,7 @@
     if (!form) return;
     const KEY = 'tm_pt_v1';
     const brandEl = $('#pt-brand'), itemEl = $('#pt-item'), feeEl = $('#pt-fee');
-    const dateEl = $('#pt-date'), statusEl = $('#pt-status'), noteEl = $('#pt-note');
+    const dateEl = $('#pt-date'), statusEl = $('#pt-status'), noteEl = $('#pt-note'), followEl = $('#pt-follow');
     const countOut = $('#pt-count'), agreedOut = $('#pt-agreed'), listEl = $('#pt-list');
     const copyBtn = $('#pt-copy'), printBtn = $('#pt-print');
     const msgEl = $('#pt-msg'), cmsgEl = $('#pt-cmsg'), boxEl = $('#pt-box');
@@ -3232,11 +3232,12 @@
       const feeNum = rawFee == null || String(rawFee).trim() === '' ? NaN : Number(rawFee);
       const fee = Number.isFinite(feeNum) && feeNum >= 0 ? feeNum : NaN;
       const date = /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || '')) ? String(e.date) : '';
+      const follow = /^\d{4}-\d{2}-\d{2}$/.test(String(e.follow || '')) ? String(e.follow) : '';
       const status = STATUS_LABEL[e.status] ? e.status : 'pitched';
       const note = String(e.note == null ? '' : e.note).trim().slice(0, 160);
       const id = String(e.id || '') || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
       const at = Number(e.at) || Date.now();
-      return { id: id, brand: brand, item: item, fee: fee, date: date, status: status, note: note, at: at };
+      return { id: id, brand: brand, item: item, fee: fee, date: date, status: status, note: note, follow: follow, at: at };
     };
     const load = () => {
       rows = [];
@@ -3266,6 +3267,13 @@
       rows.forEach((r) => { if (r.status === 'agreed' && Number.isFinite(r.fee)) sum += r.fee; });
       return sum;
     };
+    /* follow-ups are due once their date is today or has passed */
+    const dueCount = () => {
+      const today = todayStr();
+      let n = 0;
+      rows.forEach((r) => { if (r.follow && r.follow <= today) n += 1; });
+      return n;
+    };
     const listText = () => {
       const lines = [];
       lines.push('Tube Media — brand pitch list');
@@ -3287,8 +3295,12 @@
     };
     const render = () => {
       sortRows();
+      const today = todayStr();
+      const dueN = dueCount();
       setTxt(countOut, rows.length + ' pitch' + (rows.length === 1 ? '' : 'es'));
-      setTxt(agreedOut, rows.length ? 'Agreed value ' + money(agreedSum()) : 'No pitches yet');
+      setTxt(agreedOut, rows.length
+        ? 'Agreed value ' + money(agreedSum()) + (dueN ? ' · ' + dueN + ' follow-up' + (dueN === 1 ? '' : 's') + ' due' : '')
+        : 'No pitches yet');
       if (!listEl) return;
       listEl.textContent = '';
       if (!rows.length) {
@@ -3352,6 +3364,37 @@
           mark.appendChild(inv);
         }
         item.appendChild(mark);
+        const frow = document.createElement('div');
+        frow.className = 'pt-follow';
+        const flbl = document.createElement('label');
+        const fid = 'ptf-' + r.id;
+        flbl.className = 'pt-follow-lbl';
+        flbl.htmlFor = fid;
+        flbl.textContent = 'Follow up';
+        const finp = document.createElement('input');
+        finp.type = 'date';
+        finp.id = fid;
+        finp.className = 'pt-follow-input';
+        finp.dataset.ptFollow = r.id;
+        finp.value = r.follow;
+        finp.setAttribute('aria-label', 'Follow-up date for ' + r.brand);
+        frow.appendChild(flbl);
+        frow.appendChild(finp);
+        if (r.follow) {
+          const fcl = document.createElement('button');
+          fcl.type = 'button';
+          fcl.className = 'pt-follow-clear';
+          fcl.dataset.ptFollowClear = r.id;
+          fcl.textContent = 'Clear';
+          frow.appendChild(fcl);
+        }
+        item.appendChild(frow);
+        if (r.follow && r.follow <= today) {
+          const fnote = document.createElement('p');
+          fnote.className = 'pt-follow-note' + (r.follow < today ? ' is-late' : '');
+          fnote.textContent = r.follow < today ? 'Follow up overdue' : 'Follow up today';
+          item.appendChild(fnote);
+        }
         listEl.appendChild(item);
       });
     };
@@ -3400,6 +3443,7 @@
         date: dateEl ? dateEl.value : '',
         status: statusEl ? statusEl.value : 'pitched',
         note: noteEl ? noteEl.value : '',
+        follow: followEl ? followEl.value : '',
         id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         at: Date.now()
       });
@@ -3410,6 +3454,7 @@
       setMsg('Added ' + e.brand + ' to your pitch list — kept in this browser only.', false);
       if (brandEl) brandEl.value = '';
       if (noteEl) noteEl.value = '';
+      if (followEl) followEl.value = '';
       if (feeEl) feeEl.value = '';
       if (statusEl) statusEl.value = 'pitched';
       if (itemEl) itemEl.selectedIndex = 0;
@@ -3439,7 +3484,26 @@
           save();
           render();
           setMsg('', false);
+          return;
         }
+        const cb = t.closest('button[data-pt-follow-clear]');
+        if (cb) {
+          const id = cb.dataset.ptFollowClear;
+          rows.forEach((r) => { if (r.id === id) r.follow = ''; });
+          save();
+          render();
+          setMsg('', false);
+        }
+      });
+      listEl.addEventListener('change', (e) => {
+        const t = e.target;
+        if (!t || !t.dataset || !t.dataset.ptFollow) return;
+        const id = t.dataset.ptFollow;
+        const v = /^\d{4}-\d{2}-\d{2}$/.test(String(t.value || '')) ? String(t.value) : '';
+        rows.forEach((r) => { if (r.id === id) r.follow = v; });
+        save();
+        render();
+        setMsg('', false);
       });
     }
     if (copyBtn) copyBtn.addEventListener('click', copyList);
