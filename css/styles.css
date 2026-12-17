@@ -442,6 +442,9 @@ html.translated-rtl body{direction:rtl}
 .fx-ohlc{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fx-set-line{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fx-ind-legend{display:block;font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-shade-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;font-family:var(--font-body);font-size:.62rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.15rem;max-width:100%}
+.fx-shade-k{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
+.fx-shade-k i{width:9px;height:9px;border-radius:2px;background:var(--c,#19e7ff);display:inline-block;flex:none}
 
 /* forex indicators: only the best five */
 .fx-ind{position:absolute;right:.5rem;top:.5rem;z-index:7;display:flex;flex-direction:column;gap:.3rem;width:min(14rem,calc(100% - 1rem));padding:.55rem .6rem .6rem;border:1px solid #2a2e39;border-radius:8px;background:rgba(19,23,34,.97);box-shadow:0 10px 26px rgba(0,0,0,.5)}

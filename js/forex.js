@@ -164,6 +164,41 @@
     }
     return now + 7 * 86400000;
   };
+  /* session shading colours and the session each bar timestamp falls in */
+  const SHADE = {
+    sydney: { label: 'Sydney', short: 'Syd', rgb: [25, 231, 255] },
+    tokyo: { label: 'Tokyo', short: 'Tyo', rgb: [123, 92, 255] },
+    london: { label: 'London', short: 'Ldn', rgb: [255, 230, 77] },
+    newyork: { label: 'New York', short: 'NY', rgb: [255, 122, 26] },
+    overlap: { label: 'London–New York', short: 'LDN–NY', rgb: [255, 46, 136] }
+  };
+  const sessionAt = (t) => {
+    const ny = localParts('America/New_York', t);
+    const weekOpen = (ny.wd === 0 && ny.mins >= 17 * 60) || (ny.wd >= 1 && ny.wd <= 4) || (ny.wd === 5 && ny.mins < 17 * 60);
+    if (!weekOpen) return null;
+    const open = [];
+    SESSIONS.forEach((s) => {
+      const lp = localParts(s.tz, t);
+      if (lp.wd >= 1 && lp.wd <= 5 && lp.mins >= s.open && lp.mins < s.close) open.push(s.key);
+    });
+    if (!open.length) return null;
+    if (open.indexOf('london') > -1 && open.indexOf('newyork') > -1) {
+      return { key: 'overlap', label: SHADE.overlap.label, short: SHADE.overlap.short, rgb: SHADE.overlap.rgb };
+    }
+    if (open.length === 1) {
+      const d = SHADE[open[0]];
+      return { key: open[0], label: d.label, short: d.short, rgb: d.rgb };
+    }
+    let r = 0, g = 0, b = 0;
+    open.forEach((k) => { const c = SHADE[k].rgb; r += c[0]; g += c[1]; b += c[2]; });
+    const n = open.length;
+    return {
+      key: open.join('+'),
+      label: open.map((k) => SHADE[k].label).join(' + '),
+      short: open.map((k) => SHADE[k].short).join('+'),
+      rgb: [Math.round(r / n), Math.round(g / n), Math.round(b / n)]
+    };
+  };
 
   const pause = (ms) => new Promise((r) => setTimeout(r, ms));
   /* redraw on the next frame at most: a finger dragging across the chart does
@@ -260,6 +295,8 @@
     const IND_PANEL = $('#fx-ind');
     const IND_BTNS = $$('[data-fx-ind]');
     const IND_LEGEND = $('#fx-ind-legend');
+    const SHADE_BTN = $('#fx-shade-btn');
+    const SHADE_LEGEND = $('#fx-shade-legend');
     const SESS_UTC = $('#fx-sess-utc');
     const SESS_NEXT = $('#fx-sess-next');
     const SESS_LIST = $('#fx-sess-list');
@@ -338,6 +375,10 @@
 
     /* indicators: only the best five, off until switched on */
     const ind = { sma: false, ema: false, bb: false, rsi: false, macd: false };
+
+    /* session shading: off until switched on; computed in the browser only */
+    let shadeSessions = false;
+    let shadeCache = null;
 
     /* pre-trade checklist: five ticks by hand, two measured from the setup */
     const check = { trend: false, level: false, entry: false, stop: false, session: false };
@@ -459,7 +500,7 @@
       padL = full ? 56 : 12;
       padR = 68;
       padT = full ? 12 : 14;
-      padB = 22;
+      padB = shadeSessions ? 36 : 22;
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = '#131722';
       ctx.fillRect(0, 0, W, H);
@@ -473,6 +514,7 @@
         geo = { ok: false };
         if (OHLC) OHLC.hidden = true;
         if (IND_LEGEND) IND_LEGEND.hidden = true;
+        if (SHADE_LEGEND) SHADE_LEGEND.hidden = true;
         ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillStyle = '#b2b5be';
         ctx.textAlign = 'center';
@@ -522,6 +564,31 @@
       const cw = Math.max(1.4, Math.min(9, step * 0.62));
       geo = { ok: true, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf };
 
+      /* session shading: tints each bar by the forex session it falls in */
+      if (shadeSessions) {
+        if (SHADE_LEGEND) SHADE_LEGEND.hidden = false;
+        if (!shadeCache || shadeCache.ref !== detail || shadeCache.n !== n) {
+          shadeCache = { ref: detail, n: n, list: pts.map((p) => sessionAt(p.t)) };
+        }
+        const slist = shadeCache.list;
+        let si = 0;
+        while (si < n) {
+          const info = slist[si];
+          if (!info) { si += 1; continue; }
+          let sj = si + 1;
+          while (sj < n && slist[sj] && slist[sj].key === info.key) sj += 1;
+          const xa = clamp(xOf(si) - cw / 2, padL, padL + plotW);
+          const xb = clamp(xOf(sj - 1) + cw / 2, padL, padL + plotW);
+          if (xb - xa > 0.5) {
+            ctx.fillStyle = 'rgba(' + info.rgb[0] + ',' + info.rgb[1] + ',' + info.rgb[2] + ',.09)';
+            ctx.fillRect(xa, priceTop, xb - xa, priceBottom - priceTop);
+          }
+          si = sj;
+        }
+      } else if (SHADE_LEGEND && !SHADE_LEGEND.hidden) {
+        SHADE_LEGEND.hidden = true;
+      }
+
       /* dotted price grid and right-hand price labels */
       const dash = (on) => { ctx.setLineDash(on ? [2, 3] : []); };
       ctx.font = font;
@@ -559,6 +626,35 @@
         ctx.fillText(label, clamp(tx, padL + 22, padL + plotW - 22), H - 6);
       }
       dash(false);
+
+      /* session names along the bottom of the chart, when shading is on */
+      if (shadeSessions && shadeCache) {
+        const slist = shadeCache.list;
+        ctx.font = '600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        let si = 0;
+        while (si < n) {
+          const info = slist[si];
+          if (!info) { si += 1; continue; }
+          let sj = si + 1;
+          while (sj < n && slist[sj] && slist[sj].key === info.key) sj += 1;
+          const xa = clamp(xOf(si) - cw / 2, padL, padL + plotW);
+          const xb = clamp(xOf(sj - 1) + cw / 2, padL, padL + plotW);
+          const bw = xb - xa;
+          if (bw > 6) {
+            ctx.fillStyle = 'rgba(' + info.rgb[0] + ',' + info.rgb[1] + ',' + info.rgb[2] + ',.28)';
+            ctx.fillRect(xa + 0.5, chartBottom + 2, Math.max(1, bw - 1), 12);
+            let text = '';
+            if (ctx.measureText(info.label).width + 6 <= bw) text = info.label;
+            else if (info.short && ctx.measureText(info.short).width + 6 <= bw) text = info.short;
+            if (text) {
+              ctx.fillStyle = '#f6f3ec';
+              ctx.fillText(text, (xa + xb) / 2, chartBottom + 11, Math.max(10, bw - 6));
+            }
+          }
+          si = sj;
+        }
+      }
 
       /* previous close: dotted blue line */
       if (detail && detail.prev != null) {
@@ -3306,6 +3402,14 @@
         track('forex');
       });
     });
+    if (SHADE_BTN) {
+      SHADE_BTN.addEventListener('click', () => {
+        shadeSessions = !shadeSessions;
+        SHADE_BTN.setAttribute('aria-pressed', String(shadeSessions));
+        draw();
+        track('forex');
+      });
+    }
     if (PICK) {
       PICK.addEventListener('change', () => {
         const v = PICK.value;
@@ -3369,6 +3473,7 @@
     wireAlerts();
     SET_SIDE.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxSide === setup.side)));
     AL_DIR_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxAl === alertDir)));
+    if (SHADE_BTN) SHADE_BTN.setAttribute('aria-pressed', String(shadeSessions));
     syncSetupInputs();
     resize();
     setTool(tool);
