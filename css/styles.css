@@ -522,6 +522,14 @@ body.fx-locked .section{content-visibility:visible}
 .fx-j-nums b{color:var(--ink);font-weight:600}
 .fx-j-meta{font-size:.72rem;color:var(--muted);margin:.35rem 0 0}
 .fx-j-note{font-size:.82rem;color:var(--ink-2);margin:.4rem 0 0;word-break:break-word}
+.fx-j-live{margin-top:.5rem;padding-top:.45rem;border-top:1px dashed var(--line);display:grid;gap:.15rem}
+.fx-j-live.is-quiet{font-size:.76rem;color:var(--muted)}
+.fx-j-live-row{font-size:.78rem;color:var(--ink-2);margin:0;font-variant-numeric:tabular-nums}
+.fx-j-live-row b{font-weight:700}
+.fx-j-live-row.is-quiet{font-size:.74rem;color:var(--muted)}
+.fx-j-live-r.up{color:var(--lime)}
+.fx-j-live-r.down{color:var(--pink)}
+.fx-j-hit{font-size:.78rem;font-weight:600;color:var(--orange);margin:.15rem 0 0}
 .fx-j-mark{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
 .fx-j-mark button{font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.34rem .55rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
 .fx-j-mark button[aria-pressed="true"]{border-color:var(--lime);background:var(--lime);color:#000}

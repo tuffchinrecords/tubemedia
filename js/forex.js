@@ -1614,6 +1614,25 @@
     /* ---- trade journal: saved setups, results and totals, this device only ---- */
     const JOURNAL_KEY = 'tm_fx_journal_v1';
     let journal = [];
+    const openHits = {};
+    const signedNum = (v, d) => (!Number.isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d));
+    /* live result for a still-open trade, against the rate on the board */
+    const liveMetrics = (e) => {
+      if (!e || e.status !== 'open') return null;
+      const cur = alertPrice(e.sym);
+      if (!Number.isFinite(cur)) return null;
+      const step = pipStepOf({ symbol: e.sym });
+      const unit = e.sym === 'DX-Y.NYB' ? 'points' : 'pips';
+      const sign = e.dir === 'short' ? -1 : 1;
+      const pips = sign * (cur - e.entry) / step;
+      const den = e.entry - e.stop;
+      const rNow = den !== 0 ? (cur - e.entry) / den : NaN;
+      const toStop = sign * (cur - e.stop) / step;
+      const toTp = e.tp1 != null ? sign * (e.tp1 - cur) / step : NaN;
+      const hitStop = sign === 1 ? cur <= e.stop : cur >= e.stop;
+      const hitTp = e.tp1 != null ? (sign === 1 ? cur >= e.tp1 : cur <= e.tp1) : false;
+      return { cur: cur, unit: unit, pips: pips, rNow: rNow, toStop: toStop, toTp: toTp, hitStop: hitStop, hitTp: hitTp };
+    };
     const setJMsg = (t, bad) => {
       if (!J_MSG) return;
       J_MSG.textContent = t || '';
@@ -1824,6 +1843,43 @@
           meta.className = 'fx-j-meta';
           meta.textContent = jDate(e.at);
           item.appendChild(meta);
+          if (e.status === 'open') {
+            const live = document.createElement('div');
+            live.className = 'fx-j-live';
+            const lm = liveMetrics(e);
+            if (!lm) {
+              live.classList.add('is-quiet');
+              live.textContent = 'Live result: waiting for a live rate on the board — it updates on the next live refresh.';
+            } else {
+              const row1 = document.createElement('p');
+              row1.className = 'fx-j-live-row';
+              const a = document.createElement('b');
+              a.className = 'fx-j-live-r' + (lm.pips > 0 ? ' up' : lm.pips < 0 ? ' down' : '');
+              a.textContent = signedNum(lm.pips, 1) + ' ' + lm.unit + ' · ' + (Number.isFinite(lm.rNow) ? signedNum(lm.rNow, 2) + 'R' : '—');
+              const b = document.createElement('span');
+              b.textContent = ' · live ' + fmtPx(lm.cur, dg);
+              row1.appendChild(a);
+              row1.appendChild(b);
+              live.appendChild(row1);
+              const row2 = document.createElement('p');
+              row2.className = 'fx-j-live-row is-quiet';
+              const parts = [];
+              parts.push(lm.hitStop ? 'stop reached (' + fmtPx(e.stop, dg) + ')' : 'stop ' + lm.toStop.toFixed(1) + ' ' + lm.unit + ' away');
+              if (e.tp1 != null) parts.push(lm.hitTp ? 'target 1 reached (' + fmtPx(e.tp1, dg) + ')' : 'target 1 ' + lm.toTp.toFixed(1) + ' ' + lm.unit + ' away');
+              row2.textContent = parts.join(' · ');
+              live.appendChild(row2);
+              if (lm.hitStop || lm.hitTp) {
+                const hits = [];
+                if (lm.hitStop) hits.push('the stop-loss (' + fmtPx(e.stop, dg) + ')');
+                if (lm.hitTp) hits.push('target 1 (' + fmtPx(e.tp1, dg) + ')');
+                const hit = document.createElement('p');
+                hit.className = 'fx-j-hit';
+                hit.textContent = 'Reached ' + hits.join(' and ') + ' — live ' + fmtPx(lm.cur, dg) + '. Mark it Win or Loss yourself — nothing is marked for you.';
+                live.appendChild(hit);
+              }
+            }
+            item.appendChild(live);
+          }
           if (e.note) {
             const note = document.createElement('p');
             note.className = 'fx-j-note';
@@ -1852,6 +1908,7 @@
       const e = journal.find((x) => x.id === id);
       if (!e) return;
       e.status = status;
+      if (status !== 'open') delete openHits[e.id];
       if (status === 'open') e.r = null;
       else if (status === 'loss') e.r = -1;
       else if (status === 'be') e.r = 0;
@@ -2204,6 +2261,38 @@
           setAMsg('Alert fired: ' + prettyPair(last.sym) + ' reached ' + (last.dir === 'above' ? 'above ' : 'below ') + fmtPx(last.price, last.digits) + ' — live ' + fmtPx(last.firedPrice, last.digits) + '.', false);
         }
       }
+    };
+    /* when the live rate reaches the stop or target 1 of an open journal trade */
+    const checkOpenTrades = () => {
+      if (stale) return;
+      let changed = false;
+      journal.forEach((e) => {
+        if (e.status !== 'open') {
+          if (openHits[e.id]) delete openHits[e.id];
+          return;
+        }
+        const lm = liveMetrics(e);
+        if (!lm) return;
+        const hitKey = lm.hitStop && lm.hitTp ? 'both' : lm.hitStop ? 'stop' : lm.hitTp ? 'tp1' : '';
+        if (!hitKey) {
+          if (openHits[e.id]) delete openHits[e.id];
+          return;
+        }
+        if (openHits[e.id] === hitKey) return;
+        openHits[e.id] = hitKey;
+        changed = true;
+        if (notifPerm() === 'granted') {
+          const dg = e.digits != null ? e.digits : 4;
+          try {
+            new Notification(prettyPair(e.sym) + ' ' + (e.dir === 'short' ? 'short' : 'long') + ' reached ' +
+              (hitKey === 'stop' ? 'its stop-loss' : hitKey === 'tp1' ? 'target 1' : 'its stop-loss and target 1'), {
+              body: 'Live ' + fmtPx(lm.cur, dg) + ' — mark the trade Win or Loss yourself in the journal.',
+              tag: 'fx-open-' + e.id + '-' + hitKey
+            });
+          } catch (err) { /* notification failed */ }
+        }
+      });
+      if (changed) renderJournal();
     };
     const addAlert = () => {
       const it = current();
@@ -2805,7 +2894,8 @@
         retryTimer = 0;
       }
       renderAlerts();
-      if (!stale) checkAlerts();
+      if (!stale) { checkAlerts(); checkOpenTrades(); }
+      renderJournal();
       busy = false;
     };
 
