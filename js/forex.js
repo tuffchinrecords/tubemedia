@@ -211,23 +211,32 @@
       id = window.requestAnimationFrame(() => { id = 0; fn(); });
     };
   };
+  /* the feed answers at /api/forex, and again at /feed/forex: a content blocker
+     that keeps the browser away from /api/ paths leaves the second one alone */
   const getMarket = async (qs, ms) => {
     let last = null;
+    const query = (base) => base + (qs ? '?' + qs : '') + (qs ? '&' : '?') + '_=' + Date.now();
     for (let attempt = 0; attempt < 2; attempt += 1) {
       if (attempt) await pause(500);
-      const ctrl = new AbortController();
-      const timer = window.setTimeout(() => ctrl.abort(), ms || 15000);
-      try {
-        const url = '/api/forex' + (qs ? '?' + qs : '') + (qs ? '&' : '?') + '_=' + Date.now();
-      const res = await fetch(url, { cache: 'no-store', headers: { accept: 'application/json' }, signal: ctrl.signal });
-        let data = null;
-        try { data = await res.json(); } catch (e) { data = null; }
-        if (res.ok && data) return data;
-        last = data && data.error ? new Error(data.error) : new Error('The forex feed did not answer right now.');
-      } catch (e) {
-        last = new Error('The forex feed did not answer right now.');
-      } finally {
-        window.clearTimeout(timer);
+      for (const base of ['/api/forex', '/feed/forex']) {
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), ms || 15000);
+        let answered = false;
+        try {
+          const res = await fetch(query(base), { cache: 'no-store', headers: { accept: 'application/json' }, signal: ctrl.signal });
+          answered = true;
+          let data = null;
+          try { data = await res.json(); } catch (e) { data = null; }
+          if (res.ok && data) return data;
+          last = data && data.error ? new Error(data.error) : new Error('The forex feed did not answer right now.');
+        } catch (e) {
+          /* no answer at all: the request was blocked or the phone is offline */
+          last = new Error(ctrl.signal.aborted ? 'The forex feed did not answer right now.' : 'The forex feed could not be reached.');
+          if (ctrl.signal.aborted) answered = true;
+        } finally {
+          window.clearTimeout(timer);
+        }
+        if (answered) break;
       }
     }
     throw last || new Error('The forex feed did not answer right now.');
@@ -5316,7 +5325,7 @@
           const data = await getMarket('');
           if (data && data.stale) feedLag = true;
           gotList = takeList(data);
-        } catch (e) { /* handled below */ }
+        } catch (e) { if (!chartNote && e && e.message) chartNote = e.message; }
       }
       if (!gotList) gotList = await takeSnapList();
       renderConv();
@@ -5334,7 +5343,12 @@
       }
       const t = updated || Date.now();
       if (stale) {
-        setStatus('Saved snapshot from ' + stamp(t) + ' — the live feed is not answering right now' + (!detail ? ', and there is no saved chart for this range' : '') + '; retrying every 8 seconds');
+        /* say which way it failed: a blocked request and an answer the feed could
+           not give need different things done about them */
+        const why = chartNote.indexOf('could not be reached') > -1
+          ? 'the live feed could not be reached — the request was blocked or the phone is offline'
+          : 'the live feed is not answering right now';
+        setStatus('Saved snapshot from ' + stamp(t) + ' — ' + why + (!detail ? ', and there is no saved chart for this range' : '') + '; retrying every 8 seconds');
         retrySoon();
       } else if (feedLag) {
         setStatus('Showing the last live rates from ' + stamp(t) + ' · the feed did not answer just now · retrying every 8 seconds');
