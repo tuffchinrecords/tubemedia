@@ -946,7 +946,8 @@
       }
 
       /* the last-price tag: its box is worked out first, so the axis labels and the
-         header keep clear of it. It shows the price and the wall-clock countdown to bar close */
+         header keep clear of it. It shows the price and the wall-clock countdown to
+         bar close, or the saved chart's own last bar time when the feed is down */
       const dash = (on) => { ctx.setLineDash(on ? [2, 3] : []); };
       let lastTag = null;
       let tagBox = null;
@@ -954,13 +955,19 @@
         const last = pts[n - 1];
         const lastCol = last.c >= last.o ? '#26a69a' : '#ef5350';
         const stepMs = RANGE_STEP[range] || 86400000;
-        const rem = Math.max(0, (Math.floor(Date.now() / stepMs) + 1) * stepMs - Date.now());
         const p2 = (v) => (v < 10 ? '0' + v : String(v));
         let cd = '';
-        if (rem > 0) {
-          const s = Math.floor(rem / 1000);
-          const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
-          cd = h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : p2(m) + ':' + p2(ss);
+        if (chartState === 'snap') {
+          /* the saved chart's last bar is not the bar open now: say when its
+             price was, rather than count down to a bar that is not drawn */
+          cd = dayBar(range) ? day(last.t) : clock(last.t);
+        } else {
+          const rem = Math.max(0, (Math.floor(Date.now() / stepMs) + 1) * stepMs - Date.now());
+          if (rem > 0) {
+            const s = Math.floor(rem / 1000);
+            const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+            cd = h > 0 ? h + ':' + p2(m) + ':' + p2(ss) : p2(m) + ':' + p2(ss);
+          }
         }
         const ly = clamp(yOf(last.c), priceTop + 2, priceBottom - 2);
         const tagW = Math.max(44, padR - 6);
