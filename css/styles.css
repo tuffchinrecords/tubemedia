@@ -994,6 +994,15 @@ div.fx-ck-item:hover{border-color:var(--line)}
    shading legend gives way, so the candles are not buried under it */
 .fx-card.is-full .mk-head{gap:0;max-width:calc(100% - 96px)}
 .fx-card.is-full .fx-shade-legend{display:none}
+/* short screens: the Trader view's note tightens so the candles keep their room */
+@media (max-height:660px){
+  .fx-card.is-full .mk-head{gap:0;max-width:calc(100% - 92px);padding:.1rem .32rem}
+  .fx-card.is-full .guide-tag{display:none}
+  .fx-card.is-full .mk-name{font-size:.92rem}
+  .fx-card.is-full .mk-big{font-size:.94rem}
+  .fx-card.is-full .mk-chg{font-size:.8rem}
+  .fx-card.is-full .fx-ohlc,.fx-card.is-full .fx-set-line,.fx-card.is-full .fx-ind-legend,.fx-card.is-full .fx-fib-legend,.fx-card.is-full .fx-sig-legend{font-size:.66rem}
+}
 
 /* chart markup toolbar (in the card; Trader view moves it to the left rail) */
 .fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
