@@ -541,7 +541,7 @@
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     horizon = Math.round(H * (W < 700 ? 0.64 : 0.60));
-    mr = Math.max(30, Math.min(W * 0.115, 78));
+    mr = Math.max(28, Math.min(W * 0.1, 68));
     fadeTop = ctx.createLinearGradient(0, 0, 0, Math.min(72, H * 0.12));
     fadeTop.addColorStop(0, 'rgba(10,10,12,.95)');
     fadeTop.addColorStop(0.6, 'rgba(10,10,12,.34)');
@@ -560,7 +560,7 @@
     const u = ((t % ORBIT_MS) + ORBIT_MS) % ORBIT_MS / ORBIT_MS;
     /* it rises from behind the limb on the right half, climbs to the top and sets off the right,
        clear of the headline */
-    const top = H * 0.13;
+    const top = H * 0.14;
     const arc = Math.max(mr, horizon - mr * 0.55 - top);
     const x = W * (0.58 + u * 0.6);
     const y = horizon - mr * 0.55 - arc * Math.sin(Math.PI * u);
