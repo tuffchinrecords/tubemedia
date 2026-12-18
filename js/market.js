@@ -48,7 +48,8 @@
       const ctrl = new AbortController();
       const timer = window.setTimeout(() => ctrl.abort(), ms || 15000);
       try {
-        const res = await fetch('/api/market' + (qs ? '?' + qs : ''), { cache: 'no-store', headers: { accept: 'application/json' }, signal: ctrl.signal });
+        const url = '/api/market' + (qs ? '?' + qs : '') + (qs ? '&' : '?') + '_=' + Date.now();
+      const res = await fetch(url, { cache: 'no-store', headers: { accept: 'application/json' }, signal: ctrl.signal });
         let data = null;
         try { data = await res.json(); } catch (e) { data = null; }
         if (res.ok && data) return data;
