@@ -8,7 +8,6 @@ on:
   push:
     paths:
       - 'scripts/fetch-forex.mjs'
-      - 'functions/api/forex.js'
       - '.github/workflows/forex.yml'
   workflow_dispatch:
 

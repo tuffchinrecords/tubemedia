@@ -849,7 +849,8 @@
         ctx.textAlign = 'center';
         const msg = chartState === 'loading' ? ['Loading the chart…']
           : chartState === 'ok' ? ['No candles for this range.']
-            : ['The chart did not answer', 'Tap Refresh to try again.'];
+            : stale ? ['No saved chart for this range', 'The rates are the saved snapshot — tap Refresh to try again.']
+              : ['The chart did not answer', 'Tap Refresh to try again.'];
         const y0 = H / 2 - (msg.length - 1) * 8.5 + 4;
         msg.forEach((line, i) => ctx.fillText(line, W / 2, y0 + i * 17, W - 24));
         drawCmp();
@@ -5005,13 +5006,29 @@
     };
 
     /* the chart from the saved snapshot, for whichever range was asked for: the
-       snapshot keeps 1 day, 5 days and 1 month for every pair */
+       snapshot keeps every range for every pair. When a range is missing (an older
+       snapshot, or a run where that one request failed), the daily ranges fall back
+       to a longer saved daily series cut to the same window. */
+    const SNAP_DAYS = { '1mo': 31, '3mo': 93, '6mo': 186, '1y': 370 };
+    const SNAP_LONGER = { '1mo': ['3mo', '6mo', '1y'], '3mo': ['6mo', '1y'], '6mo': ['1y'], '1y': [] };
     const snapPoints = (s) => {
       const by = s && s.charts ? s.charts : null;
       if (!by) return null;
-      if (by[range] && !Array.isArray(by[range])) return by[range][sel] || null;
+      if (by[range] && !Array.isArray(by[range])) {
+        const hit = by[range][sel];
+        if (Array.isArray(hit) && hit.length) return hit;
+      }
       /* older snapshots held the 1-day candles only, keyed by symbol */
       if (range === '1d' && Array.isArray(by[sel])) return by[sel];
+      const longer = SNAP_LONGER[range] || [];
+      for (let k = 0; k < longer.length; k += 1) {
+        const b = by[longer[k]];
+        const pts = b && !Array.isArray(b) ? b[sel] : null;
+        if (!Array.isArray(pts) || pts.length < 2) continue;
+        const cut = pts[pts.length - 1].t - (SNAP_DAYS[range] || 31) * 86400000;
+        const trimmed = pts.filter((p) => p && p.t >= cut);
+        if (trimmed.length >= 2) return trimmed;
+      }
       return null;
     };
     const takeSnapChart = async () => {
@@ -5071,7 +5088,7 @@
         setStatus((stale ? 'Saved snapshot' : 'Live rates') + ' · showing the last saved chart for ' + shareCode(sel) + ' · retrying every 8 seconds');
         retrySoon();
       } else if (chartState === 'error') {
-        setStatus((stale ? 'Saved snapshot from ' + stamp(t) : 'Live rates') + ' · the chart did not answer just now · retrying every 8 seconds');
+        setStatus((stale ? 'Saved snapshot from ' + stamp(t) + ' · no saved chart for this range' : 'Live rates · the chart did not answer just now') + ' · retrying every 8 seconds');
         retrySoon();
       }
     };

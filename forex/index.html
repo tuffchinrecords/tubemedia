@@ -505,7 +505,7 @@
         <div class="faq">
           <details>
             <summary>Are these forex rates live?</summary>
-            <p>The page refreshes about every 60 seconds while it is open, using Yahoo Finance's public chart feed through this site's <code>/api/forex</code> route. Rates can be delayed — what you see is the last rate Yahoo Finance reports, not a streaming tick-by-tick feed. If the feed does not answer, the page says so and keeps the last rates it had.</p>
+            <p>The page refreshes about every 60 seconds while it is open, using Yahoo Finance's public chart feed through this site's <code>/api/forex</code> route. Rates can be delayed — what you see is the last rate Yahoo Finance reports, not a streaming tick-by-tick feed. If the feed does not answer, the page says so, keeps the last rates it had and falls back to the saved snapshot — the pair quotes and the candles for every range, written once an hour — and keeps trying every 8 seconds while it is open. If a range has no saved chart, the page says that too rather than drawing invented candles.</p>
           </details>
           <details>
             <summary>Which pairs are on the board?</summary>
