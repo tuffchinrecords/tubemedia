@@ -624,12 +624,12 @@
   /* ---- the space station, far out in the background: a small dark silhouette
      that drifts slowly, its solar wings catching a little of the Sun ---- */
   const stationAt = (t) => ({
-    x: W * 0.17 + Math.sin(t * 0.000041) * 9,
-    y: H * 0.2 + Math.cos(t * 0.000033) * 5,
-    a: -0.3 + Math.sin(t * 0.000027) * 0.08
+    x: W * 0.14 + Math.sin(t * 0.000041) * 8,
+    y: H * 0.135 + Math.cos(t * 0.000033) * 4,
+    a: -0.24 + Math.sin(t * 0.000027) * 0.08
   });
   const drawStation = (t, st) => {
-    const sc = Math.max(0.72, Math.min(1.35, W / 375));
+    const sc = Math.max(0.6, Math.min(1.1, W / 400));
     ctx.save();
     ctx.translate(st.x, st.y);
     ctx.rotate(st.a);
@@ -637,9 +637,9 @@
     for (let d = -1; d <= 1; d += 2) {
       for (let k = 0; k < 3; k += 1) {
         const wx = d * (14 + k * 14) - (d < 0 ? 12 : 0);
-        ctx.fillStyle = 'rgba(22,40,82,.92)';
+        ctx.fillStyle = 'rgba(20,34,68,.86)';
         ctx.fillRect(wx, -13, 12, 26);
-        ctx.strokeStyle = 'rgba(140,180,255,.42)';
+        ctx.strokeStyle = 'rgba(140,180,255,.32)';
         ctx.lineWidth = 0.7;
         ctx.strokeRect(wx + 0.35, -12.65, 11.3, 25.3);
         ctx.strokeStyle = 'rgba(140,180,255,.18)';
