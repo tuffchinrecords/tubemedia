@@ -5170,7 +5170,7 @@
       }
       const t = updated || Date.now();
       if (stale) {
-        setStatus('Saved snapshot from ' + stamp(t) + ' — the live feed is not answering right now; retrying every 8 seconds');
+        setStatus('Saved snapshot from ' + stamp(t) + ' — the live feed is not answering right now' + (!detail ? ', and there is no saved chart for this range' : '') + '; retrying every 8 seconds');
         retrySoon();
       } else if (feedLag) {
         setStatus('Showing the last live rates from ' + stamp(t) + ' · the feed did not answer just now · retrying every 8 seconds');
