@@ -5151,12 +5151,34 @@
       if (range === '1m' && total > 330) zoom = { a: total - 241, b: total - 1 };
       else if (range === '5m' && total > 360) zoom = { a: total - 289, b: total - 1 };
     };
+    /* the feed's window rolls forward with each refresh: keep the slice being read
+       where it is, and follow the newest candle while the view sits at the edge */
+    const keepView = (list) => {
+      if (!zoom || !geo.ok || !Array.isArray(list) || !list.length) return;
+      const old = geo.all || [];
+      if (!old.length) return;
+      const n = zoom.b - zoom.a + 1;
+      if (n >= list.length || n >= old.length) { zoom = null; return; }
+      if (zoom.b >= old.length - 1) {
+        const b = list.length - 1;
+        zoom = { a: Math.max(0, b - n + 1), b: b };
+        return;
+      }
+      const anchorT = old[zoom.a].t;
+      let i = -1;
+      for (let k = 0; k < list.length; k += 1) { if (list[k].t >= anchorT) { i = k; break; } }
+      if (i < 0) return;
+      let b = i + n - 1;
+      if (b > list.length - 1) { b = list.length - 1; i = Math.max(0, b - n + 1); }
+      zoom = { a: i, b: b };
+    };
     const takeSnapChart = async () => {
       const s = await loadSnap();
       const it = s && Array.isArray(s.items) ? s.items.find((x) => x.symbol === sel) : null;
       const pts = snapPoints(s);
       const clean = Array.isArray(pts) ? pts.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
       if (!it || !clean.length) return false;
+      keepView(clean);
       detail = Object.assign({}, it, { points: clean });
       chartState = 'snap';
       defaultZoom(clean);
@@ -5167,6 +5189,7 @@
 
     const takeChart = (data) => {
       if (!data || !data.item) return false;
+      keepView(data.item.points);
       detail = data.item;
       chartState = 'ok';
       cache.set(range + '|' + sel, { at: Date.now(), item: detail });
@@ -5772,6 +5795,14 @@
         draw();
         shareUrl();
         start();
+        /* the refresh note follows the range: 1m every 20 seconds, 5m every 30 */
+        if (STATUS) {
+          const note = STATUS.textContent || '';
+          if (note.indexOf('refreshes every') > -1) {
+            const next = note.replace(/refreshes every \d+ seconds/, 'refreshes every ' + Math.round(refreshMs() / 1000) + ' seconds');
+            if (next !== note) STATUS.textContent = next;
+          }
+        }
         loadChart(false).then(chartStatus);
         if (cmp) loadCmp(false);
         track('forex');
