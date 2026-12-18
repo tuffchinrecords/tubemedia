@@ -216,7 +216,7 @@
     for (let attempt = 0; attempt < 2; attempt += 1) {
       if (attempt) await pause(500);
       const ctrl = new AbortController();
-      const timer = window.setTimeout(() => ctrl.abort(), ms || 12000);
+      const timer = window.setTimeout(() => ctrl.abort(), ms || 15000);
       try {
         const res = await fetch('/api/forex' + (qs ? '?' + qs : ''), { cache: 'no-store', headers: { accept: 'application/json' }, signal: ctrl.signal });
         let data = null;

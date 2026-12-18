@@ -135,32 +135,40 @@ async function chart(symbol, range, withPoints) {
   const key = 'c|' + symbol + '|' + range + '|' + (withPoints ? '1' : '0');
   const hit = memo(key, 25, 900);
   if (hit && hit.fresh) return hit;
-  const interval = RANGES[range] || RANGES['1d'];
-  let lastErr = null;
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    if (attempt) await delay(300);
-    const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3500);
-    try {
-      const res = await fetch('https://' + host + '/v8/finance/chart/' + encodeURIComponent(symbol) +
-        '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
-        signal: ctrl.signal,
-        headers: { 'user-agent': UA, accept: 'application/json' }
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      const item = parse(symbol, data, withPoints);
-      if (item) return keep(key, item);
-      throw new Error('no data');
-    } catch (e) {
-      lastErr = e;
-    } finally {
-      clearTimeout(timer);
+  return once(key, async () => {
+    const interval = RANGES[range] || RANGES['1d'];
+    /* the tries share one deadline, so a slow Yahoo still lands inside the
+       page's own wait instead of making the page give up on it */
+    const deadline = Date.now() + 7000;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (attempt) {
+        if (Date.now() > deadline - 400) break;
+        await delay(300);
+      }
+      const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), Math.max(500, Math.min(3500, deadline - Date.now())));
+      try {
+        const res = await fetch('https://' + host + '/v8/finance/chart/' + encodeURIComponent(symbol) +
+          '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
+          signal: ctrl.signal,
+          headers: { 'user-agent': UA, accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const item = parse(symbol, data, withPoints);
+        if (item) return keep(key, item);
+        throw new Error('no data');
+      } catch (e) {
+        lastErr = e;
+      } finally {
+        clearTimeout(timer);
+      }
     }
-  }
-  if (hit) return hit;
-  throw lastErr || new Error('failed');
+    if (hit) return hit;
+    throw lastErr || new Error('failed');
+  });
 }
 
 /* One Yahoo screener page of quotes, with sector and market cap for the heat map.
@@ -253,20 +261,24 @@ async function heat() {
 async function watchlist() {
   const hit = memo('list', 20, 900);
   if (hit && hit.fresh) return hit;
-  let fresh = true;
-  const part = await Promise.all(SYMBOLS.map(async (row) => {
-    try {
-      const r = await chart(row[0], '1d', false);
-      if (!r.fresh) fresh = false;
-      return r.val;
-    } catch (e) {
-      fresh = false;
-      return null;
-    }
-  }));
-  const out = part.filter((it) => it);
-  if (!out.length) return hit || null;
-  return fresh ? keep('list', out) : { val: out, fresh: false, at: hit ? hit.at : Date.now() };
+  return once('list', async () => {
+    let fresh = true;
+    const part = await Promise.all(SYMBOLS.map(async (row, i) => {
+      /* a beat apart: eleven chart calls at the same instant is what Yahoo throttles */
+      if (i) await delay(40 * i);
+      try {
+        const r = await chart(row[0], '1d', false);
+        if (!r.fresh) fresh = false;
+        return r.val;
+      } catch (e) {
+        fresh = false;
+        return null;
+      }
+    }));
+    const out = part.filter((it) => it);
+    if (!out.length) return hit || null;
+    return fresh ? keep('list', out) : { val: out, fresh: false, at: hit ? hit.at : Date.now() };
+  });
 }
 
 export async function onRequestGet(context) {

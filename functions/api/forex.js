@@ -95,6 +95,17 @@ const keep = (key, val) => {
 };
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* two visitors (or the page's own retry) asking for the same thing at the same
+   moment share one trip to Yahoo instead of each sending its own burst */
+const INFLIGHT = new Map();
+const once = (key, fn) => {
+  const running = INFLIGHT.get(key);
+  if (running) return running;
+  const run = Promise.resolve().then(fn).finally(() => { INFLIGHT.delete(key); });
+  INFLIGHT.set(key, run);
+  return run;
+};
+
 /* the row a symbol stands for: EURUSD, EUR/USD and EURUSD=X all mean EURUSD=X */
 function resolve(raw) {
   const s = String(raw || '').trim().toUpperCase();
@@ -182,13 +193,20 @@ function parse(symbol, result, withPoints, aggHours) {
   };
 }
 
-async function yahooChart(code, range, interval) {
+/* One Yahoo chart call. Every try stops at the deadline, so a slow Yahoo (or a
+   429) cannot push the whole answer past the page's own wait and make the page
+   give up on a feed that would have answered a moment later. */
+async function yahooChart(code, range, interval, deadline) {
   let lastErr = null;
+  const end = deadline || (Date.now() + 7500);
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    if (attempt) await delay(300);
+    if (attempt) {
+      if (Date.now() > end - 400) break;
+      await delay(300);
+    }
     const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3500);
+    const timer = setTimeout(() => ctrl.abort(), Math.max(500, Math.min(3500, end - Date.now())));
     try {
       const res = await fetch('https://' + host + '/v8/finance/chart/' + encodeURIComponent(code) +
         '?range=' + encodeURIComponent(range) + '&interval=' + interval + '&includePrePost=false', {
@@ -218,10 +236,10 @@ function lastHours(points, keepH) {
 }
 
 /* one chart, trying the wider fallback window when the asked one has no candles */
-async function oneChart(code, spec, symbol, withPoints) {
+async function oneChart(code, spec, symbol, withPoints, deadline) {
   let item = null;
   try {
-    const result = await yahooChart(code, spec.y, spec.i);
+    const result = await yahooChart(code, spec.y, spec.i, deadline);
     item = parse(symbol, result, withPoints, spec.agg);
   } catch (e) {
     return null;
@@ -229,8 +247,9 @@ async function oneChart(code, spec, symbol, withPoints) {
   if (!item) return null;
   if (!withPoints || (item.points && item.points.length)) return item;
   if (!spec.fallback) return item;
+  if (deadline && Date.now() > deadline - 500) return item;
   try {
-    const wider = await yahooChart(code, spec.fallback.y, spec.fallback.i);
+    const wider = await yahooChart(code, spec.fallback.y, spec.fallback.i, deadline);
     const alt = parse(symbol, wider, true, spec.agg);
     const pts = alt && Array.isArray(alt.points) ? lastHours(alt.points, spec.fallback.keepH) : [];
     if (pts.length) return Object.assign({}, item, { points: pts });
@@ -243,34 +262,48 @@ async function chart(symbol, range, withPoints) {
   /* the minute charts change every minute: a shorter memo so a refresh sees the new bar */
   const hit = memo(key, range === '1m' || range === '5m' ? 12 : 25, 900);
   if (hit && hit.fresh) return hit;
-  const spec = RANGES[range] || RANGES['1d'];
-  const codes = [symbol].concat(ALT[symbol] ? [ALT[symbol]] : []);
-  for (const code of codes) {
-    const item = await oneChart(code, spec, symbol, withPoints);
-    if (item) return keep(key, item);
-  }
-  if (hit) return hit;
-  throw new Error('failed');
+  return once(key, async () => {
+    const spec = RANGES[range] || RANGES['1d'];
+    const codes = [symbol].concat(ALT[symbol] ? [ALT[symbol]] : []);
+    /* the retry, the wider fallback window and the alternative symbol all share
+       one deadline: the answer lands inside the page's wait */
+    const deadline = Date.now() + 7500;
+    let best = null;
+    for (const code of codes) {
+      if (Date.now() > deadline - 400) break;
+      const item = await oneChart(code, spec, symbol, withPoints, deadline);
+      if (!item) continue;
+      if (!withPoints || (item.points && item.points.length)) return keep(key, item);
+      if (!best) best = item;
+    }
+    if (best) return keep(key, best);
+    if (hit) return hit;
+    throw new Error('failed');
+  });
 }
 
 /* the 12 quotes, all at once: a throttle on one pair does not sink the rest */
 async function watchlist() {
   const hit = memo('list', 20, 900);
   if (hit && hit.fresh) return hit;
-  let fresh = true;
-  const part = await Promise.all(PAIRS.map(async (row) => {
-    try {
-      const r = await chart(row[0], '1d', false);
-      if (!r.fresh) fresh = false;
-      return r.val;
-    } catch (e) {
-      fresh = false;
-      return null;
-    }
-  }));
-  const out = part.filter((it) => it);
-  if (!out.length) return hit || null;
-  return fresh ? keep('list', out) : { val: out, fresh: false, at: hit ? hit.at : Date.now() };
+  return once('list', async () => {
+    let fresh = true;
+    const part = await Promise.all(PAIRS.map(async (row, i) => {
+      /* a beat apart: twelve chart calls at the same instant is what Yahoo throttles */
+      if (i) await delay(40 * i);
+      try {
+        const r = await chart(row[0], '1d', false);
+        if (!r.fresh) fresh = false;
+        return r.val;
+      } catch (e) {
+        fresh = false;
+        return null;
+      }
+    }));
+    const out = part.filter((it) => it);
+    if (!out.length) return hit || null;
+    return fresh ? keep('list', out) : { val: out, fresh: false, at: hit ? hit.at : Date.now() };
+  });
 }
 
 export async function onRequestGet(context) {
