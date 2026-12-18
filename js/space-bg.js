@@ -458,7 +458,7 @@
   };
 
   /* ---- the Moon's frame: a full sphere, lit by the same Sun, libration-turning ---- */
-  let moonCan = null, moonCtx = null, moonImg = null, moonBox = 0;
+  let moonCan = null, moonCtx = null, moonImg = null, moonBox = 0, moonScale = 1;
   const renderMoon = (cx, cy, spin, tilt) => {
     const ms = Math.min(dpr, lowPower ? 1 : 1.6);
     const R = Math.max(4, mr * ms);
@@ -470,6 +470,7 @@
       moonImg = moonCtx.createImageData(box, box);
       moonBox = box;
     }
+    moonScale = ms;
     const data = moonImg.data;
     const c0 = box / 2;
     const cs = Math.cos(spin), ss = Math.sin(spin);
@@ -628,7 +629,8 @@
     if (!onScreen || document.hidden) return;
     if (now - last < 32) return;
     last = now;
-    const t = performance.now() - t0;
+    /* the loop opens with the Moon already up near the Earth, not off the edge */
+    const t = performance.now() - t0 + ORBIT_MS * 0.42;
     /* clouds creep across the Earth a few times a second */
     if (!lowPower && now - lastCloud > 110) {
       lastCloud = now;
