@@ -233,10 +233,12 @@
   };
 
   /* the saved snapshot (forex/snapshot.json, written by an Action every hour):
-     the page falls back to it when the live feed cannot be reached at all */
+     the page falls back to it when the live feed cannot be reached at all.
+     The time in the address asks for the fresh file, past any edge cache. */
   const getSnapshot = async (url) => {
     try {
-      const res = await fetch(url || 'snapshot.json', { cache: 'no-store', headers: { accept: 'application/json' } });
+      const base = url || 'snapshot.json';
+      const res = await fetch(base + (base.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store', headers: { accept: 'application/json' } });
       if (!res.ok) return null;
       return await res.json();
     } catch (e) { return null; }
