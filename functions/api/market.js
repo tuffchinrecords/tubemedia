@@ -128,9 +128,16 @@ function parse(symbol, data, withPoints) {
   const price = num(meta.regularMarketPrice) != null ? num(meta.regularMarketPrice) : last;
   /* the previous session's close, not the close before the range's window:
      Yahoo's chartPreviousClose moves with every range, so today's change
-     changed with the timeframe */
-  const prev = num(meta.regularMarketPreviousClose) != null ? num(meta.regularMarketPreviousClose)
-    : num(meta.previousClose) != null ? num(meta.previousClose) : num(meta.chartPreviousClose);
+     changed with the timeframe. The longer ranges carry no previous close in
+     the meta, so on a daily chart it is the close of the day before the last
+     candle. */
+  let prev = num(meta.regularMarketPreviousClose) != null ? num(meta.regularMarketPreviousClose)
+    : num(meta.previousClose) != null ? num(meta.previousClose) : null;
+  if (prev == null) {
+    const m = points.length;
+    if (m >= 2 && points[m - 1].t - points[m - 2].t >= 20 * 3600000) prev = points[m - 2].c;
+  }
+  if (prev == null) prev = num(meta.chartPreviousClose);
   const change = price != null && prev ? price - prev : 0;
   const r2 = (n) => (n == null ? null : Math.round(n * 100) / 100);
   return {
