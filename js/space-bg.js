@@ -685,11 +685,11 @@
     for (let i = trail.length - 1; i >= 0; i -= 1) {
       const q = trail[i];
       const age = t - q.t;
-      if (age > 2600 || age < -50) { trail.splice(i, 1); continue; }
-      const f = age / 2600;
-      const rad = 3 + f * 16;
+      if (age > 3200 || age < -50) { trail.splice(i, 1); continue; }
+      const f = age / 3200;
+      const rad = 4 + f * 18;
       const wob = Math.sin(i * 1.9 + age * 0.004) * f * 5;
-      ctx.globalAlpha = (1 - f) * (1 - f) * 0.4;
+      ctx.globalAlpha = (1 - f) * (1 - f) * 0.52;
       ctx.drawImage(smokeSpr, q.x - rad + wob, q.y - rad - f * 3, rad * 2, rad * 2);
     }
     ctx.globalAlpha = 1;
@@ -723,27 +723,27 @@
     }
     /* the flame: flickering, white hot at the core, orange around it */
     const fl = 0.72 + 0.28 * noise2(t * 0.02, 1.7, 5);
-    const fx = pos.x - tx * 7, fy = pos.y - ty * 7;
-    const gr = 12 + 6 * fl;
+    const fx = pos.x - tx * 8, fy = pos.y - ty * 8;
+    const gr = 15 + 7 * fl;
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.68;
+    ctx.globalAlpha = 0.75;
     ctx.drawImage(flameSpr, fx - gr, fy - gr, gr * 2, gr * 2);
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(255,196,96,.82)';
-    ctx.lineWidth = 4.4;
+    ctx.strokeStyle = 'rgba(255,188,84,.88)';
+    ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.moveTo(pos.x - tx * 5, pos.y - ty * 5);
-    ctx.lineTo(pos.x - tx * (5 + 13 * fl), pos.y - ty * (5 + 13 * fl));
+    ctx.moveTo(pos.x - tx * 6, pos.y - ty * 6);
+    ctx.lineTo(pos.x - tx * (6 + 20 * fl), pos.y - ty * (6 + 20 * fl));
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,250,236,.95)';
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = 'rgba(255,252,240,.96)';
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(pos.x - tx * 5, pos.y - ty * 5);
-    ctx.lineTo(pos.x - tx * (5 + 8 * fl), pos.y - ty * (5 + 8 * fl));
+    ctx.moveTo(pos.x - tx * 6, pos.y - ty * 6);
+    ctx.lineTo(pos.x - tx * (6 + 12 * fl), pos.y - ty * (6 + 12 * fl));
     ctx.stroke();
     ctx.globalCompositeOperation = 'source-over';
     /* the rocket: a small bright hull, its nose along the flight */
-    const rs = Math.max(0.85, Math.min(1.5, W / 360));
+    const rs = Math.max(1.25, Math.min(2.1, W / 290));
     const shrink = p > 0.94 ? 1 - (p - 0.94) / 0.06 * 0.6 : 1;
     ctx.save();
     ctx.translate(pos.x, pos.y);
