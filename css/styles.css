@@ -977,18 +977,23 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-cmp-pick{font:inherit;font-family:var(--font-body);font-size:.74rem;font-weight:700;color:#f0f3fa;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.38rem .5rem;max-width:10rem}
 .fx-cmp-pick:focus{border-color:#2962ff;outline:none}
 .fx-cmp{display:none}
-.fx-card .mk-stage.has-cmp{display:flex;flex-direction:column;height:clamp(460px,126vw,800px)}
-.fx-card .mk-stage.has-cmp #fx-canvas{flex:1 1 0;min-height:0;height:auto}
+.fx-card .mk-stage.has-cmp{display:flex;flex-direction:column;height:clamp(520px,142vw,880px)}
+.fx-card .mk-stage.has-cmp #fx-canvas{flex:1.7 1 0;min-height:0;height:auto}
 .fx-card .mk-stage.has-cmp .fx-cmp{display:flex;flex-direction:column;flex:1 1 0;min-height:0;border-top:2px solid #2a2e39}
 .fx-card .mk-stage .fx-cmp-canvas{display:block;width:100%;height:auto;flex:1 1 0;min-height:0;cursor:pointer}
-.fx-cmp-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .55rem;flex:none;padding:.3rem .5rem .1rem;font-family:var(--font-body)}
+.fx-cmp-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .55rem;flex:none;padding:.3rem .5rem .1rem;font-family:var(--font-body);background:#131722;border-bottom:1px solid #2a2e39;position:relative;z-index:2}
 .fx-cmp-nm{font-size:.82rem;font-weight:700;color:#f0f3fa}
 .fx-cmp-px{font-size:.8rem;font-weight:600;color:#d1d4dc}
 .fx-cmp-chg{font-size:.74rem;font-weight:600;color:#d1d4dc}
 .fx-cmp-chg.mk-up{color:#26a69a}
 .fx-cmp-chg.mk-down{color:#ef5350}
 .fx-card.is-full .mk-stage.has-cmp{display:flex;flex-direction:column;height:0}
+.fx-card.is-full .mk-stage.has-cmp #fx-canvas{flex:1.75 1 0}
 .fx-card.is-full .mk-stage.has-cmp .fx-cmp{flex:1 1 0}
+/* in Trader view the chart is taller: the note keeps to what matters and the
+   shading legend gives way, so the candles are not buried under it */
+.fx-card.is-full .mk-head{gap:0;max-width:calc(100% - 96px)}
+.fx-card.is-full .fx-shade-legend{display:none}
 
 /* chart markup toolbar (in the card; Trader view moves it to the left rail) */
 .fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
