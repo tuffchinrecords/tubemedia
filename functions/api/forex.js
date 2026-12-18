@@ -44,6 +44,11 @@ const RANGES = {
   '6mo': { y: '6mo', i: '1d' },
   '1y': { y: '1y', i: '1d' }
 };
+/* the 1-day chart: a 24-hour window of 5-minute candles. Yahoo's own one-day
+   window is the calendar day in New York, which for gold and the other futures
+   opens at midnight and misses the evening session — the move the header
+   reports, and the close it is measured from */
+const DAY_CHART = { y: '5d', i: '5m', keepH: 24, fallback: { y: '1d', i: '5m' } };
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const YAHOO_HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];
 
@@ -294,13 +299,20 @@ async function oneChart(code, spec, symbol, withPoints, deadline) {
       });
     }
   }
-  if (!withPoints || (item.points && item.points.length)) return item;
+  if (!withPoints || (item.points && item.points.length)) {
+    if (withPoints && spec.keepH && Array.isArray(item.points) && item.points.length) {
+      const kept = lastHours(item.points, spec.keepH);
+      if (kept.length) item = Object.assign({}, item, { points: kept });
+    }
+    return item;
+  }
   if (!spec.fallback) return item;
   if (deadline && Date.now() > deadline - 500) return item;
   try {
     const wider = await yahooChart(code, spec.fallback.y, spec.fallback.i, deadline);
     const alt = parse(symbol, wider, true, spec.agg);
-    const pts = alt && Array.isArray(alt.points) ? lastHours(alt.points, spec.fallback.keepH) : [];
+    const pts = alt && Array.isArray(alt.points)
+      ? (spec.fallback.keepH ? lastHours(alt.points, spec.fallback.keepH) : alt.points) : [];
     if (pts.length) return Object.assign({}, item, { points: pts });
   } catch (e) { /* keep the empty chart rather than failing */ }
   return item;
@@ -328,7 +340,7 @@ async function chart(symbol, range, withPoints) {
   const hit = memo(key, range === '1m' || range === '5m' ? 12 : 25, 900);
   if (hit && hit.fresh) return hit;
   return once(key, async () => {
-    const spec = RANGES[range] || RANGES['1d'];
+    const spec = withPoints && range === '1d' ? DAY_CHART : (RANGES[range] || RANGES['1d']);
     const codes = [symbol].concat(ALT[symbol] ? [ALT[symbol]] : []);
     /* the retry, the wider fallback window and the alternative symbol all share
        one deadline: the answer lands inside the page's wait */
