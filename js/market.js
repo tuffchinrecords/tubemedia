@@ -41,14 +41,21 @@
       id = window.requestAnimationFrame(() => { id = 0; fn(); });
     };
   };
-  /* the feed answers at /api/market, and again at /feed/market: a content
-     blocker that keeps the browser away from /api/ paths leaves the second alone */
+  /* on the site itself the feed answers at /api/market and again at /feed/market;
+     the preview copy of the page is a plain static host with no functions, so it
+     asks the live site for the same feed */
+  const getFeedBases = () => {
+    const host = location.hostname;
+    const local = host === 'youtubemedia.com' || /\.youtubemedia\.com$/.test(host);
+    return local ? ['/api/market', '/feed/market'] : ['https://youtubemedia.com/api/market'];
+  };
   const getMarket = async (qs, ms) => {
     let last = null;
+    const bases = getFeedBases();
     const query = (base) => base + (qs ? '?' + qs : '') + (qs ? '&' : '?') + '_=' + Date.now();
     for (let attempt = 0; attempt < 2; attempt += 1) {
       if (attempt) await pause(500);
-      for (const base of ['/api/market', '/feed/market']) {
+      for (const base of bases) {
         const ctrl = new AbortController();
         const timer = window.setTimeout(() => ctrl.abort(), ms || 15000);
         let answered = false;

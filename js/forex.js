@@ -211,14 +211,21 @@
       id = window.requestAnimationFrame(() => { id = 0; fn(); });
     };
   };
-  /* the feed answers at /api/forex, and again at /feed/forex: a content blocker
-     that keeps the browser away from /api/ paths leaves the second one alone */
+  /* on the site itself the feed answers at /api/forex and again at /feed/forex;
+     the preview copy of the page is a plain static host with no functions, so it
+     asks the live site for the same feed */
+  const getFeedBases = () => {
+    const host = location.hostname;
+    const local = host === 'youtubemedia.com' || /\.youtubemedia\.com$/.test(host);
+    return local ? ['/api/forex', '/feed/forex'] : ['https://youtubemedia.com/api/forex'];
+  };
   const getMarket = async (qs, ms) => {
     let last = null;
+    const bases = getFeedBases();
     const query = (base) => base + (qs ? '?' + qs : '') + (qs ? '&' : '?') + '_=' + Date.now();
     for (let attempt = 0; attempt < 2; attempt += 1) {
       if (attempt) await pause(500);
-      for (const base of ['/api/forex', '/feed/forex']) {
+      for (const base of bases) {
         const ctrl = new AbortController();
         const timer = window.setTimeout(() => ctrl.abort(), ms || 15000);
         let answered = false;

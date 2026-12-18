@@ -84,7 +84,9 @@ const json = (body, status, maxAge) => new Response(JSON.stringify(body), {
   headers: {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': maxAge ? 'public, max-age=' + maxAge : 'no-store',
-    'x-content-type-options': 'nosniff'
+    'x-content-type-options': 'nosniff',
+    /* the feed is public: the preview copy of the page (another host) may ask for it too */
+    'access-control-allow-origin': '*'
   }
 });
 
