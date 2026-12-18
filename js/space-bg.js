@@ -447,7 +447,7 @@
     g.putImageData(img, 0, 0);
     /* the Sun's glare where it skims the limb: warm light held over the air */
     const sd = Math.hypot(SUN.x, SUN.y) || 1;
-    const gx = clamp(ecx + SUN.x / sd * R, 10, Math.max(10, W - 10));
+    const gx = Math.max(10, Math.min(Math.max(10, W - 10), ecx + SUN.x / sd * R));
     const gy = ecy - Math.sqrt(Math.max(0, R * R - (gx - ecx) * (gx - ecx)));
     const gl = Math.max(80, R * 0.62);
     const gd = g.createRadialGradient(gx, gy, 0, gx, gy, gl);
