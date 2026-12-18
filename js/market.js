@@ -848,10 +848,10 @@
     /* sector names shortened for the narrow boxes, so a title never has to be
        squeezed into the percentage beside it */
     const SEC_SHORT = {
-      'Communication Services': 'COMM SERV',
+      'Communication Services': 'COMM SV',
       'Consumer Cyclical': 'CONS CYC',
       'Consumer Defensive': 'CONS DEF',
-      'Financial Services': 'FIN SERV',
+      'Financial Services': 'FIN SV',
       'Basic Materials': 'BASIC MAT',
       'Real Estate': 'REAL ESTATE'
     };
