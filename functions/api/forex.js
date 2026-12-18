@@ -195,6 +195,7 @@ function parse(symbol, result, withPoints, aggHours) {
      candle. */
   let prev = num(meta.regularMarketPreviousClose) != null ? num(meta.regularMarketPreviousClose)
     : num(meta.previousClose) != null ? num(meta.previousClose) : null;
+  const prevFromDay = prev != null;
   if (prev == null) {
     const m = points.length;
     if (m >= 2 && points[m - 1].t - points[m - 2].t >= 20 * 3600000) prev = points[m - 2].c;
@@ -221,6 +222,8 @@ function parse(symbol, result, withPoints, aggHours) {
     dayLow: num(meta.regularMarketDayLow),
     w52High: num(meta.fiftyTwoWeekHigh),
     w52Low: num(meta.fiftyTwoWeekLow),
+    /* does this close come from the session before, or from the range's window? */
+    prevSrc: prevFromDay ? 'day' : 'range',
     points: points
   };
 }
@@ -277,6 +280,20 @@ async function oneChart(code, spec, symbol, withPoints, deadline) {
     return null;
   }
   if (!item) return null;
+  /* today's change must read the same on every range: a longer range's meta has
+     no close of the session before, so the 1-day chart's close stands in */
+  if (item.prevSrc !== 'day' && spec.y !== '1d' && !(deadline && Date.now() > deadline - 600)) {
+    const dp = await dayPrev(symbol, deadline);
+    if (dp && dp.prev != null) {
+      const unit = Math.pow(10, item.digits);
+      const change = item.price != null ? Math.round((item.price - dp.prev) * unit) / unit : 0;
+      item = Object.assign({}, item, {
+        prev: Math.round(dp.prev * unit) / unit,
+        change: change,
+        changePct: dp.prev ? Math.round(change / dp.prev * 10000) / 100 : 0
+      });
+    }
+  }
   if (!withPoints || (item.points && item.points.length)) return item;
   if (!spec.fallback) return item;
   if (deadline && Date.now() > deadline - 500) return item;
@@ -287,6 +304,22 @@ async function oneChart(code, spec, symbol, withPoints, deadline) {
     if (pts.length) return Object.assign({}, item, { points: pts });
   } catch (e) { /* keep the empty chart rather than failing */ }
   return item;
+}
+
+/* the close of the session before, remembered per pair: the longer ranges carry
+   no previous close of their own, and today's change must read the same on every
+   range */
+async function dayPrev(symbol, deadline) {
+  const key = 'p|' + symbol;
+  const hit = memo(key, 600, 86400);
+  if (hit && hit.fresh) return hit.val;
+  if (deadline && Date.now() > deadline - 900) return hit ? hit.val : null;
+  try {
+    const day = await chart(symbol, '1d', false);
+    const v = day && day.val ? day.val : null;
+    if (v && v.prev != null) return { prev: v.prev, digits: v.digits };
+  } catch (e) { /* fall through */ }
+  return hit ? hit.val : null;
 }
 
 async function chart(symbol, range, withPoints) {
@@ -305,6 +338,8 @@ async function chart(symbol, range, withPoints) {
       if (Date.now() > deadline - 400) break;
       const item = await oneChart(code, spec, symbol, withPoints, deadline);
       if (!item) continue;
+      if (range === '1d' && item.prevSrc === 'day') keep('p|' + symbol, { prev: item.prev, digits: item.digits });
+      delete item.prevSrc;
       if (!withPoints || (item.points && item.points.length)) return keep(key, item);
       if (!best) best = item;
     }
