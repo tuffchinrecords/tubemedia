@@ -919,7 +919,10 @@ const FOREX_RANGES = {
   '4h': { y: '1mo', i: '60m', agg: 4 },
   '1d': { y: '1d', i: '5m' },
   '5d': { y: '5d', i: '30m' },
-  '1mo': { y: '1mo', i: '1d' }
+  '1mo': { y: '1mo', i: '1d' },
+  '3mo': { y: '3mo', i: '1d' },
+  '6mo': { y: '6mo', i: '1d' },
+  '1y': { y: '1y', i: '1d' }
 };
 function forexAggregate(points, hours) {
   if (!hours || points.length < 2) return points;

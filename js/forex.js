@@ -297,6 +297,8 @@
     const IND_PANEL = $('#fx-ind');
     const IND_BTNS = $$('[data-fx-ind]');
     const IND_LEGEND = $('#fx-ind-legend');
+    const SIG_BTN = $('#fx-sig-btn');
+    const SIG_LEGEND = $('#fx-sig-legend');
     const SHADE_BTN = $('#fx-shade-btn');
     const SHADE_LEGEND = $('#fx-shade-legend');
     const FEXT_LEGEND = $('#fx-fib-legend');
@@ -389,8 +391,20 @@
     let items = [];
     let sel = 'XAUUSD=X';
     let range = '1d';
-    const RANGE_KEYS = ['15m', '1h', '4h', '1d', '5d', '1mo'];
-    const RANGE_STEP = { '15m': 900000, '1h': 3600000, '4h': 14400000, '1d': 300000, '5d': 1800000, '1mo': 86400000 };
+    const RANGE_KEYS = ['15m', '1h', '4h', '1d', '5d', '1mo', '3mo', '6mo', '1y'];
+    const RANGE_STEP = {
+      '15m': 900000, '1h': 3600000, '4h': 14400000, '1d': 300000, '5d': 1800000,
+      '1mo': 86400000, '3mo': 86400000, '6mo': 86400000, '1y': 86400000
+    };
+    /* day-labelled ranges: the time axis shows the date, not a clock time */
+    const dayBar = (r) => r === '4h' || r === '1mo' || r === '3mo' || r === '6mo' || r === '1y';
+    /* ranges over three months: the label carries a short year so the bars stay clear */
+    const wideBar = (r) => r === '3mo' || r === '6mo' || r === '1y';
+    const dayY = (ms) => day(ms) + " '" + String(new Date(ms).getUTCFullYear()).slice(2);
+    const tLab = (t, r) => {
+      const d = wideBar(r) ? dayY(t) : day(t);
+      return dayBar(r) ? d : r === '1d' ? clock(t) : d + ' ' + clock(t);
+    };
     let detail = null;
     let chartState = 'loading';
     let updated = 0;
@@ -434,6 +448,13 @@
 
     /* indicators: only the best five, off until switched on */
     const ind = { sma: false, ema: false, bb: false, rsi: false, macd: false };
+
+    /* buy and sell signals: a simple EMA rule, off until switched on (in memory only) */
+    let sigOn = false;
+    /* the price scale: drag the price axis to stretch or squeeze it; 1 is the default */
+    let yScale = 1;
+    let yScaleDrag = null;
+    let lastAxisTap = 0;
 
     /* session shading: off until switched on; computed in the browser only */
     let shadeSessions = false;
@@ -753,6 +774,35 @@
       });
     };
 
+    /* buy and sell signals: EMA 9 crossing EMA 21 on the closes — a simple, readable
+       rule on past candles (in the browser only); it can be wrong, and is not advice */
+    const emaSeries = (vals, per) => {
+      const out = new Array(vals.length).fill(NaN);
+      if (!vals.length || per < 1) return out;
+      const k = 2 / (per + 1);
+      let prev = vals[0];
+      out[0] = prev;
+      for (let i = 1; i < vals.length; i += 1) {
+        prev = vals[i] * k + prev * (1 - k);
+        out[i] = prev;
+      }
+      return out;
+    };
+    const signalsOf = (list) => {
+      const out = [];
+      if (!Array.isArray(list) || list.length < 24) return out;
+      const closes = list.map((p) => p.c);
+      const fast = emaSeries(closes, 9);
+      const slow = emaSeries(closes, 21);
+      for (let i = 22; i < list.length; i += 1) {
+        const a = fast[i - 1] - slow[i - 1];
+        const b = fast[i] - slow[i];
+        if (a <= 0 && b > 0) out.push({ i: i, kind: 'buy', t: list[i].t });
+        else if (a >= 0 && b < 0) out.push({ i: i, kind: 'sell', t: list[i].t });
+      }
+      return out;
+    };
+
     const draw = () => {
       if (!W || !H) return;
       const full = !!(CARD && CARD.classList.contains('is-full'));
@@ -782,14 +832,18 @@
           syncZoom();
         }
       }
-      const font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
-      const fontB = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      const fs = full ? 11 : 10;
+      const font = '500 ' + fs + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      const fontB = '600 ' + fs + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+      /* the axis ink is a touch brighter in Trader view, where the chart fills the screen */
+      const axisInk = full ? '#a2a6b1' : '#787b86';
       if (!pts.length) {
         geo = { ok: false };
         if (OHLC) OHLC.hidden = true;
         if (IND_LEGEND) IND_LEGEND.hidden = true;
         if (SHADE_LEGEND) SHADE_LEGEND.hidden = true;
         if (FEXT_LEGEND && !FEXT_LEGEND.hidden) FEXT_LEGEND.hidden = true;
+        if (SIG_LEGEND && !SIG_LEGEND.hidden) SIG_LEGEND.hidden = true;
         ctx.font = '500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
         ctx.fillStyle = '#b2b5be';
         ctx.textAlign = 'center';
@@ -833,11 +887,18 @@
       if (hi <= lo) { hi = lo + Math.max(0.5, lo * 0.01); lo -= Math.max(0.5, lo * 0.01); }
       const pad = (hi - lo) * 0.08;
       lo -= pad; hi += pad;
+      /* the price scale: drag the price axis to stretch or squeeze it around the middle */
+      if (yScale !== 1) {
+        const mid = (lo + hi) / 2;
+        const half = (hi - lo) / 2 * yScale;
+        lo = mid - half;
+        hi = mid + half;
+      }
       const yOf = (v) => priceBottom - (v - lo) / (hi - lo) * (priceBottom - priceTop);
       const n = pts.length;
       const step = plotW / Math.max(1, n);
       const xOf = (i) => padL + (i + 0.5) * step;
-      const cw = Math.max(1.4, Math.min(9, step * 0.62));
+      const cw = Math.max(1.4, Math.min(full ? 12 : 9, step * 0.62));
       geo = { ok: true, it: cur, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw, from, all: allPts };
 
       /* session shading: tints each bar by the forex session it falls in */
@@ -904,15 +965,14 @@
         ctx.lineTo(padL + plotW, y);
         ctx.stroke();
         if (tagBox && y + 4.5 > tagBox.y0 && y - 8.5 < tagBox.y1) continue;
-        ctx.fillStyle = '#787b86';
+        ctx.fillStyle = axisInk;
         ctx.fillText(px(v), padL + plotW + 7, y + 3.5);
       }
 
       /* dotted vertical grid and time labels under the plot: each gridline sits on a
          real bar, snapped to a tidy step (every 30 minutes on intraday charts), with
          as many labels as fit and none overlapping */
-      const longBar = range === '1mo' || range === '4h';
-      const labOf = (t) => (longBar ? day(t) : range === '1d' ? clock(t) : day(t) + ' ' + clock(t));
+      const labOf = (t) => tLab(t, range);
       const stepMs = RANGE_STEP[range] || 86400000;
       const snapMs = Math.max(stepMs, Math.ceil(1800000 / stepMs) * stepMs);
       const tStart = pts[0].t, tEnd = pts[n - 1].t;
@@ -938,7 +998,7 @@
         const lx = clamp(tx - lw / 2, padL + 2, Math.max(padL + 2, padL + plotW - lw - 2));
         if (lx < placedRight + 10) continue;
         placedRight = lx + lw;
-        ctx.fillStyle = '#787b86';
+        ctx.fillStyle = axisInk;
         ctx.fillText(label, lx, H - 6);
       }
       dash(false);
@@ -1001,7 +1061,7 @@
         });
         ctx.font = fontB;
         ctx.textAlign = 'left';
-        ctx.fillStyle = '#787b86';
+        ctx.fillStyle = axisInk;
         ctx.fillText('Vol', padL + 4, vp.top + 10);
       }
 
@@ -1232,6 +1292,59 @@
         }
       }
 
+      /* buy and sell signals: an EMA 9/21 cross on the closes, drawn on the candles */
+      if (sigOn) {
+        const sig = signalsOf(allPts);
+        clipPlot(priceTop, priceBottom, () => {
+          for (let j = 0; j < sig.length; j += 1) {
+            const s = sig[j];
+            const vi = s.i - from;
+            if (vi < 0 || vi >= n) continue;
+            const p = pts[vi];
+            const x = xOf(vi);
+            if (s.kind === 'buy') {
+              const y = clamp(yOf(p.l) + 10, priceTop + 10, priceBottom - 2);
+              ctx.fillStyle = '#26a69a';
+              ctx.beginPath();
+              ctx.moveTo(x, y - 6);
+              ctx.lineTo(x - 5, y + 4);
+              ctx.lineTo(x + 5, y + 4);
+              ctx.closePath();
+              ctx.fill();
+              if (step >= 11) {
+                ctx.font = fontB;
+                ctx.textAlign = 'center';
+                ctx.fillText('Buy', x, y + 14);
+              }
+            } else {
+              const y = clamp(yOf(p.h) - 10, priceTop + 2, priceBottom - 10);
+              ctx.fillStyle = '#ef5350';
+              ctx.beginPath();
+              ctx.moveTo(x, y + 6);
+              ctx.lineTo(x - 5, y - 4);
+              ctx.lineTo(x + 5, y - 4);
+              ctx.closePath();
+              ctx.fill();
+              if (step >= 11) {
+                ctx.font = fontB;
+                ctx.textAlign = 'center';
+                ctx.fillText('Sell', x, y - 8);
+              }
+            }
+          }
+        });
+        if (SIG_LEGEND) {
+          const lastSig = sig.length ? sig[sig.length - 1] : null;
+          const txt = 'Signals · EMA 9/21 · ' + (lastSig
+            ? 'last ' + (lastSig.kind === 'buy' ? 'Buy' : 'Sell') + ' · ' + tLab(lastSig.t, range) + ' UTC'
+            : 'no cross in this range') + ' · a simple rule on past candles, not financial advice';
+          if (SIG_LEGEND.textContent !== txt) SIG_LEGEND.textContent = txt;
+          if (SIG_LEGEND.hidden) SIG_LEGEND.hidden = false;
+        }
+      } else if (SIG_LEGEND && !SIG_LEGEND.hidden) {
+        SIG_LEGEND.hidden = true;
+      }
+
       /* drawings on the chart, clipped to the price pane */
       clipPlot(priceTop, priceBottom, drawMarkup);
 
@@ -1284,7 +1397,7 @@
         ctx.fillStyle = '#f0f3fa';
         ctx.textAlign = 'left';
         ctx.fillText(px(p.c), padL + plotW + 7, py + 11.5, tagW - 10);
-        const tLabel = (range === '1mo' || range === '4h' ? day(p.t) : day(p.t) + ' ' + clock(p.t)) + ' UTC';
+        const tLabel = tLab(p.t, range) + ' UTC';
         ctx.font = font;
         const tW = ctx.measureText(tLabel).width + 12;
         const tx = clamp(x - tW / 2, padL, Math.max(padL, padL + plotW - tW));
@@ -4186,7 +4299,10 @@
     /* ---- pre-trade checklist: score, verdict, plan text and share link ---- */
     const CK_W = { trend: 20, level: 15, entry: 15, stop: 15, rr: 15, session: 10, risk: 10 };
     const CK_PASS = 70;
-    const rangeTag = () => ({ '15m': '15m', '1h': '1H', '4h': '4H', '1d': '1D', '5d': '5D', '1mo': '1M' }[range] || '1D');
+    const rangeTag = () => ({
+      '15m': '15m', '1h': '1H', '4h': '4H', '1d': '1D', '5d': '5D',
+      '1mo': '1M', '3mo': '3M', '6mo': '6M', '1y': '1Y'
+    }[range] || '1D');
     const setCMsg = (t, bad) => {
       if (!CK_MSG) return;
       CK_MSG.textContent = t || '';
@@ -4479,6 +4595,8 @@
       hover = null;
       zoom = null;
       zoomDrag = null;
+      yScaleDrag = null;
+      yScale = 1;
       syncZoom();
       resetSetup();
       resetCheck();
@@ -4625,8 +4743,7 @@
         g.fillText(px(v), pL + plotW2 + 7, y + 3.5);
       }
       /* time labels under the compare plot: on real bars, snapped and without overlaps */
-      const longBar2 = range === '1mo' || range === '4h';
-      const labOf2 = (t) => (longBar2 ? day(t) : range === '1d' ? clock(t) : day(t) + ' ' + clock(t));
+      const labOf2 = (t) => tLab(t, range);
       const stepMs2 = RANGE_STEP[range] || 86400000;
       const snapMs2 = Math.max(stepMs2, Math.ceil(1800000 / stepMs2) * stepMs2);
       const want2 = Math.max(2, Math.min(6, Math.floor(plotW2 / 86) + 1, mn));
@@ -4966,6 +5083,8 @@
       hover = null;
       zoom = null;
       zoomDrag = null;
+      yScaleDrag = null;
+      yScale = 1;
       syncZoom();
       resetSetup();
       resetCheck();
@@ -5068,6 +5187,22 @@
       if (!geo.ok) return;
       const at = localPt(e);
       const x = at.x, y = at.y;
+      /* drag the price axis straight up or down to stretch or squeeze the prices */
+      if (x >= padL + geo.plotW - 2 && x <= W + 2 && y >= geo.priceTop - 2 && y <= geo.chartBottom + 2) {
+        const now = Date.now();
+        if (now - lastAxisTap < 320 && Math.abs(yScale - 1) > 0.001) {
+          lastAxisTap = 0;
+          yScale = 1;
+          draw();
+          return;
+        }
+        lastAxisTap = 0;
+        yScaleDrag = { y0: e.clientY, base: yScale, moved: false };
+        canvas.style.cursor = 'ns-resize';
+        capture(e);
+        e.preventDefault();
+        return;
+      }
       if (tool === 'cursor') {
         if (pending) { pending = null; syncButtons(); }
         const h = hitHandle(x, y);
@@ -5176,6 +5311,12 @@
       if (!geo.ok) return;
       const at = localPt(e);
       const x = at.x, y = at.y;
+      if (yScaleDrag) {
+        if (Math.abs(e.clientY - yScaleDrag.y0) > 3) yScaleDrag.moved = true;
+        yScale = clamp(yScaleDrag.base * Math.exp((e.clientY - yScaleDrag.y0) * 0.006), 0.35, 4);
+        drawSoon();
+        return;
+      }
       if (zoomDrag) {
         zoomDrag.x1 = clamp(x, padL, padL + geo.plotW);
         drawSoon();
@@ -5248,6 +5389,13 @@
     });
 
     canvas.addEventListener('pointerup', (e) => {
+      if (yScaleDrag) {
+        if (!yScaleDrag.moved) lastAxisTap = Date.now();
+        yScaleDrag = null;
+        canvas.style.cursor = '';
+        draw();
+        return;
+      }
       if (zoomDrag) {
         const zd = zoomDrag;
         zoomDrag = null;
@@ -5321,7 +5469,8 @@
     });
 
     canvas.addEventListener('pointercancel', () => {
-      if (zoomDrag) { zoomDrag = null; draw(); }
+      if (yScaleDrag) { yScaleDrag = null; canvas.style.cursor = ''; draw(); }
+      else if (zoomDrag) { zoomDrag = null; draw(); }
       else if (measure && !measure.done) { measure = null; draw(); }
       else if (setupGrab) { setupGrab = null; draw(); }
       else if (grab) { if (grab.moved) saveMark(); grab = null; syncButtons(); draw(); }
@@ -5329,6 +5478,7 @@
     });
     canvas.addEventListener('pointerleave', () => {
       if (!grab && !setupGrab && !creating && !pending && hover != null) { hover = null; drawSoon(); }
+      if (!yScaleDrag && canvas.style.cursor) canvas.style.cursor = '';
     });
 
     TOOL_BTNS.forEach((b) => b.addEventListener('click', () => { setTool(b.dataset.fxTool); track('forex'); }));
@@ -5362,6 +5512,8 @@
         hover = null;
         zoom = null;
         zoomDrag = null;
+        yScaleDrag = null;
+        yScale = 1;
         syncZoom();
         detail = null;
         chartState = 'loading';
@@ -5390,6 +5542,14 @@
         CONV_FROM.value = CONV_TO.value;
         CONV_TO.value = a;
         renderConv();
+        track('forex');
+      });
+    }
+    if (SIG_BTN) {
+      SIG_BTN.addEventListener('click', () => {
+        sigOn = !sigOn;
+        SIG_BTN.setAttribute('aria-pressed', String(sigOn));
+        draw();
         track('forex');
       });
     }

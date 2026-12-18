@@ -33,7 +33,10 @@ const RANGES = {
   '4h': { y: '1mo', i: '60m', agg: 4 },
   '1d': { y: '1d', i: '5m' },
   '5d': { y: '5d', i: '30m' },
-  '1mo': { y: '1mo', i: '1d' }
+  '1mo': { y: '1mo', i: '1d' },
+  '3mo': { y: '3mo', i: '1d' },
+  '6mo': { y: '6mo', i: '1d' },
+  '1y': { y: '1y', i: '1d' }
 };
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 const YAHOO_HOSTS = ['query1.finance.yahoo.com', 'query2.finance.yahoo.com'];

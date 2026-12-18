@@ -682,6 +682,7 @@ html.translated-rtl body{direction:rtl}
 .fx-set-line{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fx-ind-legend{display:block;font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fx-fib-legend{display:block;font-family:var(--font-body);font-size:.66rem;font-weight:600;letter-spacing:.01em;color:#c8ff2e;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-sig-legend{display:block;font-family:var(--font-body);font-size:.66rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fx-shade-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;font-family:var(--font-body);font-size:.62rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.15rem;max-width:100%}
 .fx-shade-k{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
 .fx-shade-k i{width:9px;height:9px;border-radius:2px;background:var(--c,#19e7ff);display:inline-block;flex:none}
@@ -1006,7 +1007,12 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-card.is-full .fx-pick{max-width:5.4rem;padding:.3rem .35rem;font-size:.68rem}
 .fx-card.is-full .fx-tools{display:none}
 .fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;border:0;border-radius:0}
-.fx-card.is-full .mk-head{left:56px;top:.55rem;max-width:calc(100% - 150px)}
+.fx-card.is-full .mk-head{left:56px;top:.55rem;max-width:calc(100% - 150px);background:rgba(19,23,34,.78)}
+.fx-card.is-full .mk-name{font-size:1rem}
+.fx-card.is-full .mk-big{font-size:1rem}
+.fx-card.is-full .mk-chg{font-size:.86rem}
+.fx-card.is-full .guide-tag{font-size:.72rem}
+.fx-card.is-full .fx-ohlc,.fx-card.is-full .fx-set-line,.fx-card.is-full .fx-ind-legend,.fx-card.is-full .fx-fib-legend,.fx-card.is-full .fx-sig-legend{font-size:.8rem}
 .fx-card.is-full .fx-rail{display:flex;position:absolute;left:0;top:0;bottom:0;width:46px;z-index:5;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:rgba(19,23,34,.94);border-right:1px solid #2a2e39;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .fx-card.is-full .fx-rail::-webkit-scrollbar{display:none}
 .fx-card.is-full .fx-rail .fx-colors{flex-direction:column;gap:.22rem;margin:.1rem 0}
