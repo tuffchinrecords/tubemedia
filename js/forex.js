@@ -1321,6 +1321,14 @@
       if (sigOn) {
         const sg = signalsOf(allPts);
         const sig = sg.sig;
+        /* on a busy chart the markers would bury the candles: mark the newest 24 in view */
+        const SIG_MAX = 24;
+        const visSig = [];
+        for (let j = 0; j < sig.length; j += 1) {
+          const vi = sig[j].i - from;
+          if (vi >= 0 && vi < n) visSig.push(sig[j]);
+        }
+        const marked = Math.min(visSig.length, SIG_MAX);
         clipPlot(priceTop, priceBottom, () => {
           const strokeEma = (series, col) => {
             if (!Array.isArray(series) || !series.length) return;
@@ -1341,8 +1349,8 @@
           strokeEma(sg.slow, 'rgba(179,136,255,.8)');
           const tri = Math.max(5, Math.min(7.5, step * 1.05));
           const pills = step >= 7.5;
-          for (let j = 0; j < sig.length; j += 1) {
-            const s = sig[j];
+          for (let j = visSig.length - marked; j < visSig.length; j += 1) {
+            const s = visSig[j];
             const vi = s.i - from;
             if (vi < 0 || vi >= n) continue;
             const p = pts[vi];
@@ -1390,16 +1398,17 @@
         });
         if (SIG_LEGEND) {
           let buys = 0, sells = 0, lastSig = null;
-          for (let j = 0; j < sig.length; j += 1) {
-            const vi = sig[j].i - from;
-            if (vi < 0 || vi >= n) continue;
-            if (sig[j].kind === 'buy') buys += 1; else sells += 1;
-            lastSig = sig[j];
+          for (let j = 0; j < visSig.length; j += 1) {
+            if (visSig[j].kind === 'buy') buys += 1; else sells += 1;
+            lastSig = visSig[j];
           }
           const inView = buys + sells;
-          const txt = 'Signals · EMA 9 (amber) · EMA 21 (violet) · ' + (inView && lastSig
-            ? buys + ' buy' + (buys === 1 ? '' : 's') + ', ' + sells + ' sell' + (sells === 1 ? '' : 's') + ' in view · last ' + (lastSig.kind === 'buy' ? 'Buy' : 'Sell') + ' · ' + tLab(lastSig.t, range) + ' UTC'
-            : 'no cross in view') + ' · a past-candle rule, not financial advice';
+          const part = inView && lastSig
+            ? buys + ' buy' + (buys === 1 ? '' : 's') + ', ' + sells + ' sell' + (sells === 1 ? '' : 's') + ' in view' +
+              (marked < inView ? ' · newest ' + marked + ' marked' : '') +
+              ' · last ' + (lastSig.kind === 'buy' ? 'Buy' : 'Sell') + ' · ' + tLab(lastSig.t, range) + ' UTC'
+            : 'no cross in view';
+          const txt = 'Signals · EMA 9/21 · ' + part + ' · not financial advice';
           if (SIG_LEGEND.textContent !== txt) SIG_LEGEND.textContent = txt;
           if (SIG_LEGEND.hidden) SIG_LEGEND.hidden = false;
         }
