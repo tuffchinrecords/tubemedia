@@ -115,9 +115,9 @@
             ht[i] -= cr.depth * 0.45 * bowl * bowl;
           }
           const rim = (t - 1.02) / 0.15;
-          ht[i] += cr.depth * 0.22 * Math.exp(-rim * rim);
+          ht[i] += cr.depth * 0.16 * Math.exp(-rim * rim);
           if (cr.rad > 0.04 && t > 1 && t < 1.9) {
-            eje[i] += 0.05 * (1 - (t - 1) / 0.9) * (0.4 + 0.6 * noise2(u * 0.35, v * 0.35, 3));
+            eje[i] += 0.032 * (1 - (t - 1) / 0.9) * (0.4 + 0.6 * noise2(u * 0.35, v * 0.35, 3));
           }
         }
       }
@@ -137,7 +137,7 @@
       }
     }
     /* map-space bump norms: the height slope turned into the sphere's frame */
-    const K = 9;
+    const K = 6.5;
     for (let v = 0; v < MH; v += 1) {
       const lat = (0.5 - (v + 0.5) / MH) * Math.PI;
       const sl = Math.sin(lat), cl = Math.cos(lat);
@@ -362,13 +362,6 @@
         const j00 = va * EW + ua, j10 = va * EW + ub, j01 = vb * EW + ua, j11 = vb * EW + ub;
         const ocean = (eOcean[j00] * w00 + eOcean[j10] * w10 + eOcean[j01] * w01 + eOcean[j11] * w11) / 255;
         const light = (eLight[j00] * w00 + eLight[j10] * w10 + eLight[j01] * w01 + eLight[j11] * w11) / 255;
-        /* cloud tops drift in from the west: sample the cloud map with a moving offset */
-        const cu = u + cOffset;
-        const cu0 = Math.floor(cu), cfu = cu - cu0;
-        const ca = ((cu0 % EW) + EW) % EW, cb = (ca + 1) % EW;
-        const c00 = (va * EW + ca), c10 = (va * EW + cb), c01 = (vb * EW + ca), c11 = (vb * EW + cb);
-        const cloud = (eCloud[c00] * (1 - cfu) * (1 - fv) + eCloud[c10] * cfu * (1 - fv) +
-          eCloud[c01] * (1 - cfu) * fv + eCloud[c11] * cfu * fv) / 255;
         /* the bump normal, undoing nothing: the Earth's own turning is too slow to see */
         const k00 = j00 * 3, k10 = j10 * 3, k01 = j01 * 3, k11 = j11 * 3;
         let bx = (eNrm[k00] * w00 + eNrm[k10] * w10 + eNrm[k01] * w01 + eNrm[k11] * w11) / 127;
@@ -376,11 +369,10 @@
         let bz = (eNrm[k00 + 2] * w00 + eNrm[k10 + 2] * w10 + eNrm[k01 + 2] * w01 + eNrm[k11 + 2] * w11) / 127;
         let nl = Math.hypot(bx, by, bz) || 1;
         bx /= nl; by /= nl; bz /= nl;
-        /* sunlight on the sphere, with clouds the brighter tops */
+        /* sunlight on the surface: the cloud tops are their own drifting layer */
         const mu0 = Math.max(0, nx * SUN.x + ny * SUN.y + nz * SUN.z);
         const day = Math.pow(mu0, 0.86);
-        const cr = ar + (0.9 - ar) * cloud, cg = ag + (0.92 - ag) * cloud, cb2 = ab + (0.95 - ab) * cloud;
-        let r = cr * day * 1.16, gg = cg * day * 1.16, b = cb2 * day * 1.16;
+        let r = ar * day * 1.16, gg = ag * day * 1.16, b = ab * day * 1.16;
         /* the air on the lit limb: blue scattering, warm where the Sun is low */
         const rim = Math.pow(1 - nz, 2.4);
         const sc = (0.04 + rim * 0.9) * Math.min(1, mu0 * 2.2);
@@ -391,9 +383,9 @@
         const ndh = Math.max(0, nx * HALF.x + ny * HALF.y + nz * HALF.z);
         const glint = ocean * Math.pow(ndh, 70) * 1.5;
         r += glint; gg += glint * 0.94; b += glint * 0.82;
-        /* city lights on the night side, dimmed under cloud */
+        /* city lights on the night side */
         const night = 1 - smooth(0, 0.16, mu0);
-        const city = light * (1 - cloud * 0.8) * night * 0.95;
+        const city = light * night * 0.95;
         r += city; gg += city * 0.72; b += city * 0.36;
         r += 0.003; gg += 0.005; b += 0.01;
         /* a soft shoulder keeps the bright cloud from clipping */
@@ -566,10 +558,11 @@
 
   const moonAt = (t) => {
     const u = ((t % ORBIT_MS) + ORBIT_MS) % ORBIT_MS / ORBIT_MS;
-    /* it rises from behind the limb on the right half, climbs to the top and sets off the right */
+    /* it rises from behind the limb on the right half, climbs to the top and sets off the right,
+       clear of the headline */
     const top = H * 0.13;
     const arc = Math.max(mr, horizon - mr * 0.55 - top);
-    const x = W * (0.46 + u * 0.72);
+    const x = W * (0.58 + u * 0.6);
     const y = horizon - mr * 0.55 - arc * Math.sin(Math.PI * u);
     return { x: x, y: y, u: u };
   };
@@ -621,7 +614,7 @@
   let raf = 0, running = false, onScreen = true, t0 = 0, last = 0, lastCloud = 0;
 
   const still = () => {
-    const t = ORBIT_MS * 0.42;
+    const t = ORBIT_MS * 0.44;
     paint(t, 0);
   };
 
@@ -632,7 +625,7 @@
     if (now - last < 32) return;
     last = now;
     /* the loop opens with the Moon already up near the Earth, not off the edge */
-    const t = performance.now() - t0 + ORBIT_MS * 0.42;
+    const t = performance.now() - t0 + ORBIT_MS * 0.44;
     /* clouds creep across the Earth a few times a second */
     if (!lowPower && now - lastCloud > 110) {
       lastCloud = now;
