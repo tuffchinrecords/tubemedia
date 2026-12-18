@@ -215,10 +215,10 @@
         eAlb[k + 1] = clamp01(g / 255) * 255;
         eAlb[k + 2] = clamp01(b / 255) * 255;
         eOcean[i] = land ? 0 : 255;
-        /* cloud tops: long bands curling in from the ocean and the coast */
-        const wc = fbm(lon * 2.1 + wx * 2.4 + 9, lat * 2.1 + wy * 2.4 + 4, 6, 131);
-        const wisp = fbm(lon * 7 + wy * 3 + 1, lat * 7 + 3, 4, 173);
-        const cov = smooth(0.535, 0.68, wc * 0.82 + wisp * 0.18);
+        /* cloud bands: long east-west streaks, broken up by smaller wisps */
+        const wc = fbm(lon * 1.9 + wx * 2.2 + 9, lat * 3.7 + wy * 2.2 + 4, 5, 131);
+        const wisp = fbm(lon * 6.5 + wy * 3 + 1, lat * 13 + 3, 4, 173);
+        const cov = smooth(0.53, 0.69, wc * 0.78 + wisp * 0.22);
         eCloud[i] = cov * 235;
         /* city lights: clusters on the low land near the coast, scaled by how high the land is */
         if (land && e < 0.62) {
@@ -548,11 +548,11 @@
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    horizon = Math.round(H * (W < 700 ? 0.58 : 0.62));
-    mr = Math.max(26, Math.min(W * 0.105, 76));
-    fadeTop = ctx.createLinearGradient(0, 0, 0, Math.min(120, H * 0.2));
+    horizon = Math.round(H * (W < 700 ? 0.64 : 0.60));
+    mr = Math.max(30, Math.min(W * 0.115, 78));
+    fadeTop = ctx.createLinearGradient(0, 0, 0, Math.min(72, H * 0.12));
     fadeTop.addColorStop(0, 'rgba(10,10,12,.95)');
-    fadeTop.addColorStop(0.55, 'rgba(10,10,12,.42)');
+    fadeTop.addColorStop(0.6, 'rgba(10,10,12,.34)');
     fadeTop.addColorStop(1, 'rgba(10,10,12,0)');
     fadeBot = ctx.createLinearGradient(0, H - Math.min(90, H * 0.16), 0, H);
     fadeBot.addColorStop(0, 'rgba(10,10,12,0)');
@@ -566,8 +566,10 @@
 
   const moonAt = (t) => {
     const u = ((t % ORBIT_MS) + ORBIT_MS) % ORBIT_MS / ORBIT_MS;
-    const arc = Math.min(H * 0.26, mr * 3.4);
-    const x = -mr * 1.4 + u * (W + mr * 2.8);
+    /* it rises from behind the limb on the right half, climbs to the top and sets off the right */
+    const top = H * 0.13;
+    const arc = Math.max(mr, horizon - mr * 0.55 - top);
+    const x = W * (0.46 + u * 0.72);
     const y = horizon - mr * 0.55 - arc * Math.sin(Math.PI * u);
     return { x: x, y: y, u: u };
   };
@@ -610,7 +612,7 @@
     if (clouds) ctx.drawImage(clouds, 0, horizon - 6, W, H - horizon + 10);
     /* blend into the page above and below */
     ctx.fillStyle = fadeTop;
-    ctx.fillRect(0, 0, W, Math.min(120, H * 0.2));
+    ctx.fillRect(0, 0, W, Math.min(72, H * 0.12));
     ctx.fillStyle = fadeBot;
     ctx.fillRect(0, H - Math.min(90, H * 0.16), W, Math.min(90, H * 0.16));
   };
