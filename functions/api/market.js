@@ -49,6 +49,17 @@ const keep = (key, val) => {
 };
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* two visitors (or the page's own retry) asking for the same thing at the same
+   moment share one trip to Yahoo instead of each sending its own burst */
+const INFLIGHT = new Map();
+const once = (key, fn) => {
+  const running = INFLIGHT.get(key);
+  if (running) return running;
+  const run = Promise.resolve().then(fn).finally(() => { INFLIGHT.delete(key); });
+  INFLIGHT.set(key, run);
+  return run;
+};
+
 const json = (body, status, maxAge) => new Response(JSON.stringify(body), {
   status: status || 200,
   headers: {
@@ -152,14 +163,16 @@ async function chart(symbol, range, withPoints) {
   throw lastErr || new Error('failed');
 }
 
-/* One Yahoo screener page of quotes, with sector and market cap for the heat map */
+/* One Yahoo screener page of quotes, with sector and market cap for the heat map.
+   Three tries with a growing pause: Yahoo throttles a burst of calls with a 429,
+   which a moment later answers normally. */
 async function screener(id, count) {
   let lastErr = null;
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    if (attempt) await delay(300);
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    if (attempt) await delay(attempt === 1 ? 300 : 700);
     const host = YAHOO_HOSTS[attempt % YAHOO_HOSTS.length];
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3500);
+    const timer = setTimeout(() => ctrl.abort(), 2500);
     try {
       const res = await fetch('https://' + host + '/v1/finance/screener/predefined/saved?scrIds=' + encodeURIComponent(id) +
         '&count=' + count + '&fields=symbol,shortName,sector,industry,marketCap,regularMarketPrice,regularMarketChangePercent', {
@@ -193,42 +206,47 @@ async function screener(id, count) {
 async function heat() {
   const hit = memo('heat', 60, 1800);
   if (hit && hit.fresh) return hit;
-  const pages = await Promise.all(HEAT_SCREENERS.map(async (pair) => {
-    try { return await screener(pair[0], pair[1]); } catch (e) { return null; }
-  }));
-  const rows = [];
-  pages.forEach((p) => { if (p) p.forEach((r) => rows.push(r)); });
-  const map = new Map();
-  rows.forEach((r) => {
-    if (!r.symbol || !r.sector || !(r.cap >= HEAT_MIN_CAP) || !Number.isFinite(r.pct) || !Number.isFinite(r.price)) return;
-    if (map.has(r.symbol)) return;
-    map.set(r.symbol, r);
+  return once('heat', async () => {
+    /* the four screener pages are asked for a beat apart, not all at once: one
+       burst is what Yahoo throttles */
+    const pages = await Promise.all(HEAT_SCREENERS.map(async (pair, i) => {
+      if (i) await delay(70 * i);
+      try { return await screener(pair[0], pair[1]); } catch (e) { return null; }
+    }));
+    const rows = [];
+    pages.forEach((p) => { if (p) p.forEach((r) => rows.push(r)); });
+    const map = new Map();
+    rows.forEach((r) => {
+      if (!r.symbol || !r.sector || !(r.cap >= HEAT_MIN_CAP) || !Number.isFinite(r.pct) || !Number.isFinite(r.price)) return;
+      if (map.has(r.symbol)) return;
+      map.set(r.symbol, r);
+    });
+    const stocks = Array.from(map.values()).map((r) => ({
+      s: r.symbol,
+      n: r.name.slice(0, 60),
+      sec: r.sector,
+      ind: r.industry.slice(0, 44),
+      cap: Math.round(r.cap),
+      p: Math.round(r.price * 100) / 100,
+      c: Math.round(r.pct * 100) / 100
+    })).sort((a, b) => b.cap - a.cap);
+    if (!stocks.length) { if (hit) return hit; return null; }
+    const by = new Map();
+    stocks.forEach((x) => {
+      let g = by.get(x.sec);
+      if (!g) { g = { name: x.sec, cap: 0, wsum: 0, count: 0 }; by.set(x.sec, g); }
+      g.cap += x.cap;
+      g.wsum += x.cap * x.c;
+      g.count += 1;
+    });
+    const sectors = Array.from(by.values()).map((g) => ({
+      name: g.name,
+      cap: g.cap,
+      count: g.count,
+      pct: g.cap ? Math.round(g.wsum / g.cap * 100) / 100 : 0
+    })).sort((a, b) => b.pct - a.pct);
+    return keep('heat', { stocks: stocks, sectors: sectors });
   });
-  const stocks = Array.from(map.values()).map((r) => ({
-    s: r.symbol,
-    n: r.name.slice(0, 60),
-    sec: r.sector,
-    ind: r.industry.slice(0, 44),
-    cap: Math.round(r.cap),
-    p: Math.round(r.price * 100) / 100,
-    c: Math.round(r.pct * 100) / 100
-  })).sort((a, b) => b.cap - a.cap);
-  if (!stocks.length) { if (hit) return hit; return null; }
-  const by = new Map();
-  stocks.forEach((x) => {
-    let g = by.get(x.sec);
-    if (!g) { g = { name: x.sec, cap: 0, wsum: 0, count: 0 }; by.set(x.sec, g); }
-    g.cap += x.cap;
-    g.wsum += x.cap * x.c;
-    g.count += 1;
-  });
-  const sectors = Array.from(by.values()).map((g) => ({
-    name: g.name,
-    cap: g.cap,
-    count: g.count,
-    pct: g.cap ? Math.round(g.wsum / g.cap * 100) / 100 : 0
-  })).sort((a, b) => b.pct - a.pct);
-  return keep('heat', { stocks: stocks, sectors: sectors });
 }
 
 /* the 11 watchlist quotes, all at once: a throttle on one symbol does not sink the rest */

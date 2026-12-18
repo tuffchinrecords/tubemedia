@@ -844,6 +844,40 @@
       }
     };
 
+    const FAM = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+    /* sector names shortened for the narrow boxes, so a title never has to be
+       squeezed into the percentage beside it */
+    const SEC_SHORT = {
+      'Communication Services': 'COMM SERV',
+      'Consumer Cyclical': 'CONS CYC',
+      'Consumer Defensive': 'CONS DEF',
+      'Financial Services': 'FIN SERV',
+      'Basic Materials': 'BASIC MAT',
+      'Real Estate': 'REAL ESTATE'
+    };
+    /* text that fits a width: it ends with an ellipsis rather than being squashed,
+       and comes back empty when there is no room for it at all */
+    const fitText = (txt, maxW) => {
+      if (!(maxW > 0)) return '';
+      if (hctx.measureText(txt).width <= maxW) return txt;
+      const ell = '…';
+      if (hctx.measureText(ell).width > maxW) return '';
+      let s = txt;
+      while (s.length > 1 && hctx.measureText(s + ell).width > maxW) s = s.slice(0, -1);
+      return (s + ell).trim();
+    };
+    /* the label at the largest size, from maxFs down to 8px, that fits the box */
+    const fitLabel = (txt, maxW, maxFs, weight) => {
+      let fs = maxFs;
+      for (; fs >= 8; fs -= 1) {
+        hctx.font = weight + ' ' + fs + 'px ' + FAM;
+        if (hctx.measureText(txt).width <= maxW) return { txt: txt, fs: fs };
+      }
+      hctx.font = weight + ' 8px ' + FAM;
+      const cut = fitText(txt, maxW);
+      return cut ? { txt: cut, fs: 8 } : null;
+    };
+
     const drawHeat = () => {
       hctx.clearRect(0, 0, HW, HH);
       hctx.fillStyle = '#0a0d14';
@@ -869,21 +903,38 @@
       const sectors = Array.from(secMap.values()).sort((a, b) => b.v - a.v);
       const boxes = squarify(sectors, 0, 0, HW, HH);
       const head = 13;
+      const headFont = '700 9px ' + FAM;
       boxes.forEach((b) => {
         const g = b.it;
         const pct = g.v ? g.wsum / g.v : 0;
-        const sh = Math.min(head, Math.max(0, b.h * 0.3));
         if (b.w > 2 && b.h > 2) secBoxes.push({ x: b.x, y: b.y, w: b.w, h: b.h, name: g.n });
-        hctx.fillStyle = 'rgba(8,12,20,.92)';
-        hctx.fillRect(b.x, b.y, b.w, sh);
-        hctx.font = '700 9px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-        hctx.textAlign = 'left';
-        hctx.fillStyle = 'rgba(240,244,255,.85)';
-        hctx.fillText(g.n.toUpperCase(), b.x + 4, b.y + sh - 3, Math.max(0, b.w - (b.w > 96 ? 46 : 8)));
-        if (b.w > 96) {
-          hctx.textAlign = 'right';
-          hctx.fillStyle = pct > 0 ? '#c8ff2e' : pct < 0 ? '#ff2e88' : 'rgba(220,230,245,.7)';
-          hctx.fillText((pct > 0 ? '+' : '') + pct.toFixed(2) + '%', b.x + b.w - 4, b.y + sh - 3);
+        /* only a box with room for a title gets the dark header strip */
+        const showHead = b.w >= 56 && b.h >= 30;
+        const sh = showHead ? Math.min(head, Math.max(11, Math.round(b.h * 0.3))) : 0;
+        if (showHead) {
+          hctx.fillStyle = 'rgba(8,12,20,.92)';
+          hctx.fillRect(b.x, b.y, b.w, sh);
+          hctx.font = headFont;
+          const pctTxt = (pct > 0 ? '+' : '') + pct.toFixed(2) + '%';
+          const pctW = hctx.measureText(pctTxt).width;
+          const ty = b.y + sh / 2 + 9 * 0.36;
+          const full = g.n.toUpperCase();
+          const short = SEC_SHORT[g.n] || full;
+          const pick = (maxW) => (hctx.measureText(full).width <= maxW ? full
+            : hctx.measureText(short).width <= maxW ? short : fitText(short, maxW));
+          /* the percentage is only drawn when the name still has room beside it */
+          let showPct = b.w >= 108 && pctW + 34 <= b.w;
+          let nameW = b.w - 8 - (showPct ? pctW + 8 : 0);
+          let label = pick(nameW);
+          if (!label && showPct) { showPct = false; nameW = b.w - 8; label = pick(nameW); }
+          hctx.textAlign = 'left';
+          hctx.fillStyle = 'rgba(240,244,255,.85)';
+          if (label) hctx.fillText(label, b.x + 4, ty);
+          if (showPct) {
+            hctx.textAlign = 'right';
+            hctx.fillStyle = pct > 0 ? '#c8ff2e' : pct < 0 ? '#ff2e88' : 'rgba(220,230,245,.7)';
+            hctx.fillText(pctTxt, b.x + b.w - 4, ty);
+          }
         }
         const leaves = squarify(g.list, b.x, b.y + sh, b.w, Math.max(0, b.h - sh));
         leaves.forEach((t) => {
@@ -894,20 +945,26 @@
           hctx.fillStyle = col.fill;
           hctx.fillRect(x, y, w, h);
           tiles.push({ x: x, y: y, w: w, h: h, st: st, sec: st.sec });
-          if (w < 22 || h < 11) return;
-          const fs = clamp(Math.round(Math.min(w / 3.2, h / 2.2)), 8, 15);
+          if (w < 26 || h < 13) return;
           hctx.textAlign = 'center';
           hctx.fillStyle = col.dark ? '#04120a' : '#f6f3ec';
           const cx = x + w / 2;
-          if (h >= 34 && w >= 36) {
-            hctx.font = '700 ' + fs + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-            hctx.fillText(st.s, cx, y + h / 2 - 1, Math.max(0, w - 4));
-            hctx.font = '600 ' + Math.max(8, fs - 2) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-            hctx.fillText((st.c > 0 ? '+' : '') + st.c.toFixed(2) + '%', cx, y + h / 2 + fs + 1, Math.max(0, w - 4));
-          } else {
-            hctx.font = '700 ' + Math.max(8, fs - 1) + 'px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
-            hctx.fillText(st.s, cx, y + h / 2 + 3, Math.max(0, w - 4));
+          if (h >= 34 && w >= 40) {
+            const fs = clamp(Math.round(Math.min(w / 3.2, h / 2.2)), 8, 15);
+            const sym = fitLabel(st.s, w - 4, fs, '700');
+            const chg = fitLabel((st.c > 0 ? '+' : '') + st.c.toFixed(2) + '%', w - 4, Math.max(8, fs - 2), '600');
+            if (sym && chg) {
+              hctx.font = '700 ' + sym.fs + 'px ' + FAM;
+              hctx.fillText(sym.txt, cx, y + h / 2 - 1);
+              hctx.font = '600 ' + chg.fs + 'px ' + FAM;
+              hctx.fillText(chg.txt, cx, y + h / 2 + sym.fs + 1);
+              return;
+            }
           }
+          const one = fitLabel(st.s, w - 4, clamp(Math.round(Math.min(w / 2.6, h * 0.62)), 8, 13), '700');
+          if (!one) return;
+          hctx.font = '700 ' + one.fs + 'px ' + FAM;
+          hctx.fillText(one.txt, cx, y + h / 2 + one.fs * 0.36);
         });
       });
       if (hotSector) {
