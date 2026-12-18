@@ -60,6 +60,25 @@ for (const r of RANGES) {
   }
 }
 
+/* the biggest companies on the heat map are the ones a tile click opens: keep
+   their 1-day candles too, so a heat tile still has a chart when the live feed
+   is down */
+const listed = new Set(items.map((it) => it.symbol));
+const heatStocks = heat && Array.isArray(heat.stocks) ? heat.stocks : [];
+const extra = heatStocks.map((st) => st && st.s).filter((s) => s && !listed.has(s)).slice(0, 12);
+for (const sym of extra) {
+  try {
+    const d = await getJson(BASE + '/api/market?symbol=' + encodeURIComponent(sym) + '&range=1d');
+    const pts = d && d.item && Array.isArray(d.item.points)
+      ? d.item.points.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0)
+        .map((p) => ({ t: p.t, o: round(p.o), h: round(p.h), l: round(p.l), c: round(p.c), v: p.v })) : [];
+    if (pts.length) charts['1d'][sym] = pts;
+    await WAIT(120);
+  } catch (e) {
+    console.error(sym + ' 1d heat: ' + e.message);
+  }
+}
+
 const out = {
   saved: updated,
   source: 'Yahoo Finance',

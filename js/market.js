@@ -515,12 +515,34 @@
       if (range === '1d' && Array.isArray(by[sel])) return by[sel];
       return null;
     };
+    /* the snapshot's quote for a symbol: the watchlist rows, or a company on the
+       saved heat map (a tile click can open any of them) */
+    const snapQuote = (s, sym) => {
+      if (!s) return null;
+      const it = Array.isArray(s.items) ? s.items.find((x) => x.symbol === sym) : null;
+      if (it) return it;
+      const st = s.heat && Array.isArray(s.heat.stocks) ? s.heat.stocks.find((x) => x.s === sym) : null;
+      if (!st) return null;
+      const ch = Math.round(st.p * st.c) / 100;
+      return {
+        symbol: st.s, name: st.n, group: 'stock', label: st.n, currency: 'USD', exchange: st.sec || '',
+        price: st.p, prev: Math.round((st.p - ch) * 100) / 100, change: ch, changePct: st.c,
+        time: s.saved || Date.now(), dayHigh: null, dayLow: null, w52High: null, w52Low: null, volume: null, points: []
+      };
+    };
     const takeSnapChart = async () => {
       const s = await loadSnap();
-      const it = s && Array.isArray(s.items) ? s.items.find((x) => x.symbol === sel) : null;
+      const it = snapQuote(s, sel);
+      if (!it) return false;
       const pts = snapPoints(s);
       const clean = Array.isArray(pts) ? pts.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0) : [];
-      if (!it || !clean.length) return false;
+      if (!clean.length) {
+        /* the quote is saved but this range's candles are not: show the quote */
+        detail = null;
+        setHead(it);
+        renderFacts();
+        return false;
+      }
       detail = Object.assign({}, it, { points: clean });
       chartState = 'snap';
       setHead(detail);
