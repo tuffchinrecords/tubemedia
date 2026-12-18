@@ -910,10 +910,14 @@
       }
       const yOf = (v) => priceBottom - (v - lo) / (hi - lo) * (priceBottom - priceTop);
       const n = pts.length;
-      const step = plotW / Math.max(1, n);
+      /* keep some air between the candles and the price axis on the right, so the
+         latest bars are not pinned against the edge */
+      const rightGap = Math.max(16, Math.min(Math.round(plotW * 0.13), 60));
+      const span = Math.max(10, plotW - rightGap);
+      const step = span / Math.max(1, n);
       const xOf = (i) => padL + (i + 0.5) * step;
       const cw = Math.max(1.4, Math.min(full ? 12 : 9, step * 0.62));
-      geo = { ok: true, it: cur, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw, from, all: allPts };
+      geo = { ok: true, it: cur, pts, step, span, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw, from, all: allPts };
       syncZoom();
 
       /* session shading: tints each bar by the forex session it falls in */
@@ -5536,7 +5540,7 @@
         if (ps.length < 2) return;
         const d1 = Math.max(10, Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y));
         const midX = (ps[0].x + ps[1].x) / 2;
-        const rel = clamp((midX - padL) / Math.max(1, geo.plotW), 0, 1);
+        const rel = clamp((midX - padL) / Math.max(1, geo.span), 0, 1);
         /* the candle between the fingers stays under them as they spread or pinch */
         const i0 = pinch.a0 + rel * (pinch.n0 - 1);
         const minN = Math.min(pinch.total, Math.max(12, Math.round(pinch.total * 0.04)));
@@ -5548,7 +5552,7 @@
       }
       if (panDrag) {
         /* one finger or the mouse on the chart: drag it back into history or forward again */
-        const k = panDrag.n / Math.max(1, geo.plotW);
+        const k = panDrag.n / Math.max(1, geo.span);
         const shift = Math.round((x - panDrag.x) * k);
         const a = panDrag.a - shift;
         setZoomAbs(a, a + panDrag.n - 1);
@@ -5747,7 +5751,7 @@
       const at = localPt(e);
       if (zoom && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         const cur = zoomSlice();
-        const k = cur.n / Math.max(1, geo.plotW);
+        const k = cur.n / Math.max(1, geo.span);
         const a = cur.a + clamp(e.deltaX, -160, 160) * k;
         setZoomAbs(a, a + cur.n - 1);
         draw();

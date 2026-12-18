@@ -912,14 +912,16 @@ const FOREX_ROWS = [
 ];
 /* Yahoo lists gold as the COMEX gold future, not spot: XAUUSD=X has no chart */
 const FOREX_ALT = { 'XAUUSD=X': 'GC=F' };
-/* small hours and the wider ranges: Yahoo range, interval and, for 4h, the aggregation step */
+/* small hours and the wider ranges: Yahoo range, interval and, for 4h, the aggregation step.
+   The 24-hour ranges fall back to a five-day window at the same interval, because
+   Yahoo's 1-day window sometimes answers with no candles at all */
 const FOREX_RANGES = {
-  '1m': { y: '1d', i: '1m' },
+  '1m': { y: '1d', i: '1m', fallback: { y: '5d', i: '1m', keepH: 24 } },
   '5m': { y: '5d', i: '5m' },
   '15m': { y: '5d', i: '15m' },
   '1h': { y: '5d', i: '60m' },
   '4h': { y: '1mo', i: '60m', agg: 4 },
-  '1d': { y: '1d', i: '5m' },
+  '1d': { y: '1d', i: '5m', fallback: { y: '5d', i: '5m', keepH: 24 } },
   '5d': { y: '5d', i: '30m' },
   '1mo': { y: '1mo', i: '1d' },
   '3mo': { y: '3mo', i: '1d' },
@@ -972,16 +974,28 @@ async function forexChart(symbol, range, withPoints) {
   const codes = [symbol].concat(FOREX_ALT[symbol] ? [FOREX_ALT[symbol]] : []);
   let result = null;
   let lastErr = null;
-  for (const code of codes) {
+  let code = null;
+  for (const c of codes) {
     try {
-      const data = await yahooJson('/v8/finance/chart/' + encodeURIComponent(code) +
+      const data = await yahooJson('/v8/finance/chart/' + encodeURIComponent(c) +
         '?range=' + encodeURIComponent(spec.y) + '&interval=' + spec.i + '&includePrePost=false', 5000);
       const r = data && data.chart && Array.isArray(data.chart.result) ? data.chart.result[0] : null;
-      if (r && r.meta) { result = r; break; }
+      if (r && r.meta) { result = r; code = c; break; }
       throw new Error('no data');
     } catch (e) { lastErr = e; }
   }
   if (!result) throw lastErr || new Error('failed');
+  /* Yahoo's 1-day window can come back without candles: the five-day window at
+     the same interval carries the latest session too, so cut it to 24 hours */
+  let trimmed = false;
+  if (withPoints && spec.fallback && !(Array.isArray(result.timestamp) && result.timestamp.length)) {
+    try {
+      const data2 = await yahooJson('/v8/finance/chart/' + encodeURIComponent(code) +
+        '?range=' + encodeURIComponent(spec.fallback.y) + '&interval=' + spec.fallback.i + '&includePrePost=false', 5000);
+      const r2 = data2 && data2.chart && Array.isArray(data2.chart.result) ? data2.chart.result[0] : null;
+      if (r2 && r2.meta && Array.isArray(r2.timestamp) && r2.timestamp.length) { result = r2; trimmed = true; }
+    } catch (e) { /* keep the empty chart */ }
+  }
   const meta = result.meta;
   const quote = result.indicators && result.indicators.quote && result.indicators.quote[0] ? result.indicators.quote[0] : {};
   const ts = Array.isArray(result.timestamp) ? result.timestamp : [];
@@ -1003,7 +1017,12 @@ async function forexChart(symbol, range, withPoints) {
       built.push({ t: Number(ts[i]) * 1000, o: o == null ? c : o, h: h == null ? c : h, l: l == null ? c : l, c: c, v: v == null ? 0 : v });
     }
   }
-  const points = withPoints ? forexAggregate(built, spec.agg) : built;
+  let points = withPoints ? forexAggregate(built, spec.agg) : built;
+  if (trimmed && points.length) {
+    /* the wider window answered: keep its last keepH hours */
+    const lastT = points[points.length - 1].t;
+    points = points.filter((p) => p.t >= lastT - spec.fallback.keepH * 3600000);
+  }
   const last = points.length ? points[points.length - 1].c : pick(close[close.length - 1]);
   const price = pick(meta.regularMarketPrice) != null ? pick(meta.regularMarketPrice) : last;
   const prev = pick(meta.chartPreviousClose) != null ? pick(meta.chartPreviousClose) : pick(meta.previousClose);

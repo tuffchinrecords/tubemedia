@@ -28,14 +28,16 @@ const PAIRS = [
    so the gold row falls back to GC=F and says so in its label */
 const ALT = { 'XAUUSD=X': 'GC=F' };
 /* small hours and the wider ranges: each key is the range the page asks for,
-   with the Yahoo range, its interval and, for 4h, the aggregation step */
+   with the Yahoo range, its interval and, for 4h, the aggregation step.
+   The 24-hour ranges fall back to a five-day window at the same interval,
+   because Yahoo's 1-day window sometimes answers with no candles at all */
 const RANGES = {
-  '1m': { y: '1d', i: '1m' },
+  '1m': { y: '1d', i: '1m', fallback: { y: '5d', i: '1m', keepH: 24 } },
   '5m': { y: '5d', i: '5m' },
   '15m': { y: '5d', i: '15m' },
   '1h': { y: '5d', i: '60m' },
   '4h': { y: '1mo', i: '60m', agg: 4 },
-  '1d': { y: '1d', i: '5m' },
+  '1d': { y: '1d', i: '5m', fallback: { y: '5d', i: '5m', keepH: 24 } },
   '5d': { y: '5d', i: '30m' },
   '1mo': { y: '1mo', i: '1d' },
   '3mo': { y: '3mo', i: '1d' },
@@ -207,6 +209,35 @@ async function yahooChart(code, range, interval) {
   throw lastErr || new Error('failed');
 }
 
+/* the last keepH hours of a series (used when a 1-day window is empty) */
+function lastHours(points, keepH) {
+  if (!Array.isArray(points) || !points.length) return [];
+  const lastT = points[points.length - 1].t;
+  const cut = lastT - keepH * 3600000;
+  return points.filter((p) => p.t >= cut);
+}
+
+/* one chart, trying the wider fallback window when the asked one has no candles */
+async function oneChart(code, spec, symbol, withPoints) {
+  let item = null;
+  try {
+    const result = await yahooChart(code, spec.y, spec.i);
+    item = parse(symbol, result, withPoints, spec.agg);
+  } catch (e) {
+    return null;
+  }
+  if (!item) return null;
+  if (!withPoints || (item.points && item.points.length)) return item;
+  if (!spec.fallback) return item;
+  try {
+    const wider = await yahooChart(code, spec.fallback.y, spec.fallback.i);
+    const alt = parse(symbol, wider, true, spec.agg);
+    const pts = alt && Array.isArray(alt.points) ? lastHours(alt.points, spec.fallback.keepH) : [];
+    if (pts.length) return Object.assign({}, item, { points: pts });
+  } catch (e) { /* keep the empty chart rather than failing */ }
+  return item;
+}
+
 async function chart(symbol, range, withPoints) {
   const key = 'f|' + symbol + '|' + range + '|' + (withPoints ? '1' : '0');
   /* the minute charts change every minute: a shorter memo so a refresh sees the new bar */
@@ -214,18 +245,12 @@ async function chart(symbol, range, withPoints) {
   if (hit && hit.fresh) return hit;
   const spec = RANGES[range] || RANGES['1d'];
   const codes = [symbol].concat(ALT[symbol] ? [ALT[symbol]] : []);
-  let lastErr = null;
   for (const code of codes) {
-    try {
-      const result = await yahooChart(code, spec.y, spec.i);
-      const item = parse(symbol, result, withPoints, spec.agg);
-      if (item) return keep(key, item);
-    } catch (e) {
-      lastErr = e;
-    }
+    const item = await oneChart(code, spec, symbol, withPoints);
+    if (item) return keep(key, item);
   }
   if (hit) return hit;
-  throw lastErr || new Error('failed');
+  throw new Error('failed');
 }
 
 /* the 12 quotes, all at once: a throttle on one pair does not sink the rest */
