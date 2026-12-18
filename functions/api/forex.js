@@ -4,8 +4,10 @@
    No API key, no account, nothing stored: this site only asks for the pair.
    - GET /api/forex                            → every pair's quote
    - GET /api/forex?symbol=EURUSD&range=1d     → one pair, with candles
-     (symbol: EURUSD, EUR/USD or EURUSD=X; DXY; XAUUSD; range: 1d = 5-minute
-      candles, 5d = 30-minute candles, 1mo = daily candles)
+     (symbol: EURUSD, EUR/USD or EURUSD=X; DXY; XAUUSD; range: 1m = 1-minute
+      candles from the latest session, 5m = 5-minute candles over 5 days,
+      15m, 1h, 4h, 1d = 5-minute candles, 5d = 30-minute candles, 1mo/3mo/6mo/1y
+      = daily candles)
    - GET /api/forex?symbol=EURUSD&range=1d&watchlist=1 → the chart and every
      quote together, in one round trip */
 const PAIRS = [
@@ -28,6 +30,8 @@ const ALT = { 'XAUUSD=X': 'GC=F' };
 /* small hours and the wider ranges: each key is the range the page asks for,
    with the Yahoo range, its interval and, for 4h, the aggregation step */
 const RANGES = {
+  '1m': { y: '1d', i: '1m' },
+  '5m': { y: '5d', i: '5m' },
   '15m': { y: '5d', i: '15m' },
   '1h': { y: '5d', i: '60m' },
   '4h': { y: '1mo', i: '60m', agg: 4 },
@@ -205,7 +209,8 @@ async function yahooChart(code, range, interval) {
 
 async function chart(symbol, range, withPoints) {
   const key = 'f|' + symbol + '|' + range + '|' + (withPoints ? '1' : '0');
-  const hit = memo(key, 25, 900);
+  /* the minute charts change every minute: a shorter memo so a refresh sees the new bar */
+  const hit = memo(key, range === '1m' || range === '5m' ? 12 : 25, 900);
   if (hit && hit.fresh) return hit;
   const spec = RANGES[range] || RANGES['1d'];
   const codes = [symbol].concat(ALT[symbol] ? [ALT[symbol]] : []);

@@ -1,5 +1,5 @@
 // Saves a snapshot of the Forex page data — the 12 pair quotes and their
-// candles for every timeframe (15m, 1H, 4H, 1D, 5D, 1M, 3M, 6M, 1Y) — so the
+// candles for every timeframe (1m, 5m, 15m, 1H, 4H, 1D, 5D, 1M, 3M, 6M, 1Y) — so the
 // page still has its chart when the live feed cannot be reached. The data comes
 // from this site's own /api/forex (the same feed the page uses). Runs from
 // .github/workflows/forex.yml every hour and commits forex/snapshot.json.
@@ -57,9 +57,9 @@ if (!items.length) {
   process.exit(1);
 }
 
-/* every timeframe the page offers — the small hours and the wider ranges — so
-   the fallback chart answers for 15m, 1H, 4H, 1D, 5D, 1M, 3M, 6M and 1Y */
-const RANGES = ['15m', '1h', '4h', '1d', '5d', '1mo', '3mo', '6mo', '1y'];
+/* every timeframe the page offers — the lowest minutes through the wider ranges —
+   so the fallback chart answers for 1m, 5m, 15m, 1H, 4H, 1D, 5D, 1M, 3M, 6M and 1Y */
+const RANGES = ['1m', '5m', '15m', '1h', '4h', '1d', '5d', '1mo', '3mo', '6mo', '1y'];
 const round = (n) => Math.round(n * 1e6) / 1e6;
 const charts = {};
 RANGES.forEach((r) => { charts[r] = {}; });

@@ -395,8 +395,11 @@
     let items = [];
     let sel = 'XAUUSD=X';
     let range = '1d';
-    const RANGE_KEYS = ['15m', '1h', '4h', '1d', '5d', '1mo', '3mo', '6mo', '1y'];
+    /* the minute charts change every minute: a shorter wait between refreshes */
+    const refreshMs = () => (range === '1m' ? 20000 : range === '5m' ? 30000 : 60000);
+    const RANGE_KEYS = ['1m', '5m', '15m', '1h', '4h', '1d', '5d', '1mo', '3mo', '6mo', '1y'];
     const RANGE_STEP = {
+      '1m': 60000, '5m': 300000,
       '15m': 900000, '1h': 3600000, '4h': 14400000, '1d': 300000, '5d': 1800000,
       '1mo': 86400000, '3mo': 86400000, '6mo': 86400000, '1y': 86400000
     };
@@ -442,6 +445,8 @@
     let zoomDrag = null;
     /* two fingers on the chart: pinch to zoom into the candles between them */
     let pinch = null;
+    /* drag the chart sideways: move along the candles, back into history or forward again */
+    let panDrag = null;
     const pointers = new Map();
     /* measure: two snap points on the plot; in memory only, never stored */
     let measure = null;
@@ -4357,7 +4362,7 @@
     const CK_W = { trend: 20, level: 15, entry: 15, stop: 15, rr: 15, session: 10, risk: 10 };
     const CK_PASS = 70;
     const rangeTag = () => ({
-      '15m': '15m', '1h': '1H', '4h': '4H', '1d': '1D', '5d': '5D',
+      '1m': '1m', '5m': '5m', '15m': '15m', '1h': '1H', '4h': '4H', '1d': '1D', '5d': '5D',
       '1mo': '1M', '3mo': '3M', '6mo': '6M', '1y': '1Y'
     }[range] || '1D');
     const setCMsg = (t, bad) => {
@@ -4937,6 +4942,7 @@
       setupGrab = null;
       zoomDrag = null;
       measure = null;
+      panDrag = null;
       syncButtons();
     };
 
@@ -5132,6 +5138,19 @@
       }
       return null;
     };
+    /* the minute charts hold a whole session (or five days) of bars: open on the
+       latest stretch of them instead of a solid block of candle wicks, once per
+       pair and range, so Reset zoom still keeps the full view */
+    let autoZoomKey = null;
+    const defaultZoom = (list) => {
+      const key = range + '|' + sel;
+      if (autoZoomKey === key) return;
+      autoZoomKey = key;
+      if (zoom) return;
+      const total = Array.isArray(list) ? list.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0).length : 0;
+      if (range === '1m' && total > 330) zoom = { a: total - 241, b: total - 1 };
+      else if (range === '5m' && total > 360) zoom = { a: total - 289, b: total - 1 };
+    };
     const takeSnapChart = async () => {
       const s = await loadSnap();
       const it = s && Array.isArray(s.items) ? s.items.find((x) => x.symbol === sel) : null;
@@ -5140,6 +5159,7 @@
       if (!it || !clean.length) return false;
       detail = Object.assign({}, it, { points: clean });
       chartState = 'snap';
+      defaultZoom(clean);
       setHead(detail);
       draw();
       return true;
@@ -5150,6 +5170,7 @@
       detail = data.item;
       chartState = 'ok';
       cache.set(range + '|' + sel, { at: Date.now(), item: detail });
+      defaultZoom(detail.points);
       setHead(detail);
       draw();
       return true;
@@ -5281,7 +5302,7 @@
         setStatus('Live rates · updated ' + stamp(t) + ' · the chart is the last saved one; retrying every 8 seconds');
         retrySoon();
       } else {
-        setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every 60 seconds' + (sel && !items.some((x) => x.symbol === sel) ? ' · chart: ' + shareCode(sel) : ''));
+        setStatus('Live · Yahoo Finance · updated ' + stamp(t) + ' · refreshes every ' + Math.round(refreshMs() / 1000) + ' seconds' + (sel && !items.some((x) => x.symbol === sel) ? ' · chart: ' + shareCode(sel) : ''));
         window.clearTimeout(retryTimer);
         retryTimer = 0;
       }
@@ -5295,7 +5316,7 @@
     const start = () => {
       window.clearInterval(timer);
       if (document.hidden) return;
-      timer = window.setInterval(refreshAll, 60000);
+      timer = window.setInterval(refreshAll, refreshMs());
     };
 
     const ptIndex = (e) => {
@@ -5315,7 +5336,7 @@
       const x = at.x, y = at.y;
       pointers.set(e.pointerId, { x: x, y: y });
       /* two fingers on the chart: pinch to zoom into the candles between them */
-      if (pointers.size === 2 && tool === 'cursor' && !pinch) {
+      if (pointers.size === 2 && !pinch) {
         const ps = Array.from(pointers.values());
         const cur = zoomSlice();
         if (cur.total >= 12) {
@@ -5327,6 +5348,7 @@
           measure = null;
           zoomDrag = null;
           yScaleDrag = null;
+          panDrag = null;
           canvas.style.cursor = '';
           syncButtons();
           pinch = {
@@ -5386,6 +5408,17 @@
         if (selectedId) { selectedId = null; syncButtons(); }
         const i = ptIndex(e);
         if (i != null) hover = i;
+        /* zoomed in: drag the chart sideways to move back and forth along the candles */
+        if (zoom) {
+          const cur = zoomSlice();
+          if (cur.n < cur.total) {
+            panDrag = { x: x, a: cur.a, n: cur.n };
+            capture(e);
+            e.preventDefault();
+            draw();
+            return;
+          }
+        }
         draw();
         return;
       }
@@ -5481,6 +5514,15 @@
         drawSoon();
         return;
       }
+      if (panDrag) {
+        /* one finger or the mouse on the chart: drag it back into history or forward again */
+        const k = panDrag.n / Math.max(1, geo.plotW);
+        const shift = Math.round((x - panDrag.x) * k);
+        const a = panDrag.a - shift;
+        setZoomAbs(a, a + panDrag.n - 1);
+        drawSoon();
+        return;
+      }
       if (yScaleDrag) {
         if (Math.abs(e.clientY - yScaleDrag.y0) > 3) yScaleDrag.moved = true;
         yScale = clamp(yScaleDrag.base * Math.exp((e.clientY - yScaleDrag.y0) * 0.006), 0.35, 4);
@@ -5562,6 +5604,11 @@
       pointers.delete(e.pointerId);
       if (pinch) {
         if (pointers.size < 2) { pinch = null; draw(); }
+        return;
+      }
+      if (panDrag) {
+        panDrag = null;
+        draw();
         return;
       }
       if (yScaleDrag) {
@@ -5646,6 +5693,7 @@
     canvas.addEventListener('pointercancel', (e) => {
       if (e && e.pointerId != null) pointers.delete(e.pointerId);
       if (pinch) { if (pointers.size < 2) { pinch = null; draw(); } }
+      else if (panDrag) { panDrag = null; draw(); }
       else if (yScaleDrag) { yScaleDrag = null; canvas.style.cursor = ''; draw(); }
       else if (zoomDrag) { zoomDrag = null; draw(); }
       else if (measure && !measure.done) { measure = null; draw(); }
@@ -5658,15 +5706,24 @@
       if (!grab && !setupGrab && !creating && !pending && hover != null) { hover = null; drawSoon(); }
       if (!yScaleDrag && canvas.style.cursor) canvas.style.cursor = '';
     });
-    /* mouse wheel or trackpad pinch: zoom around the candle under the pointer */
+    /* mouse wheel or trackpad pinch: zoom around the candle under the pointer;
+       a sideways swipe on the trackpad moves back and forth along the candles */
     let wheelTrack = 0;
     canvas.addEventListener('wheel', (e) => {
       if (!geo.ok) return;
       e.preventDefault();
       const at = localPt(e);
-      const idx = geo.from + clamp((at.x - padL) / Math.max(1, geo.step) - 0.5, 0, geo.pts.length - 1);
-      const factor = Math.exp(clamp(e.deltaY, -140, 140) * 0.0025);
-      zoomBy(factor, idx);
+      if (zoom && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        const cur = zoomSlice();
+        const k = cur.n / Math.max(1, geo.plotW);
+        const a = cur.a + clamp(e.deltaX, -160, 160) * k;
+        setZoomAbs(a, a + cur.n - 1);
+        draw();
+      } else {
+        const idx = geo.from + clamp((at.x - padL) / Math.max(1, geo.step) - 0.5, 0, geo.pts.length - 1);
+        const factor = Math.exp(clamp(e.deltaY, -140, 140) * 0.0025);
+        zoomBy(factor, idx);
+      }
       const now = Date.now();
       if (now - wheelTrack > 1200) { wheelTrack = now; track('forex'); }
     }, { passive: false });
@@ -5714,6 +5771,7 @@
         if (cmp) cmpState = 'loading';
         draw();
         shareUrl();
+        start();
         loadChart(false).then(chartStatus);
         if (cmp) loadCmp(false);
         track('forex');
@@ -5838,7 +5896,15 @@
       }
       if (e.key === '+' || e.key === '=') { zoomBy(0.62); e.preventDefault(); return; }
       if (e.key === '-' || e.key === '_') { zoomBy(1.6); e.preventDefault(); return; }
-      if (e.key === '0' && zoom) { resetZoom(); e.preventDefault(); }
+      if (e.key === '0' && zoom) { resetZoom(); e.preventDefault(); return; }
+      if (zoom && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        const cur = zoomSlice();
+        const step = Math.max(1, Math.round(cur.n * 0.2));
+        const a = cur.a + (e.key === 'ArrowLeft' ? -step : step);
+        setZoomAbs(a, a + cur.n - 1);
+        draw();
+        e.preventDefault();
+      }
     });
     window.addEventListener('resize', () => { resize(); draw(); renderResults(); });
     document.addEventListener('visibilitychange', () => {

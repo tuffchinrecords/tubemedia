@@ -914,6 +914,8 @@ const FOREX_ROWS = [
 const FOREX_ALT = { 'XAUUSD=X': 'GC=F' };
 /* small hours and the wider ranges: Yahoo range, interval and, for 4h, the aggregation step */
 const FOREX_RANGES = {
+  '1m': { y: '1d', i: '1m' },
+  '5m': { y: '5d', i: '5m' },
   '15m': { y: '5d', i: '15m' },
   '1h': { y: '5d', i: '60m' },
   '4h': { y: '1mo', i: '60m', agg: 4 },
