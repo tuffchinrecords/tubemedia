@@ -1038,52 +1038,7 @@
       ctx.fillStyle = 'rgba(240,243,250,.22)';
       ctx.fillText('TM', padL + 6, priceBottom - 6);
 
-      /* previous close: dotted blue line */
-      if (detail && detail.prev != null) {
-        const y = yOf(detail.prev);
-        dash(true);
-        ctx.strokeStyle = 'rgba(41,98,255,.75)';
-        ctx.beginPath();
-        ctx.moveTo(padL, y);
-        ctx.lineTo(padL + plotW, y);
-        ctx.stroke();
-        dash(false);
-      }
-
-      /* volume bars in the volume pane, when the feed has any */
-      const vp = panes.vol;
-      if (vp && maxV > 0 && vp.bottom - vp.top > 8) {
-        pts.forEach((p, i) => {
-          const h = (p.v || 0) / maxV * (vp.bottom - vp.top);
-          if (h <= 0.4) return;
-          ctx.fillStyle = p.c >= p.o ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)';
-          ctx.fillRect(xOf(i) - cw / 2, vp.bottom - h, cw, h);
-        });
-        ctx.font = fontB;
-        ctx.textAlign = 'left';
-        ctx.fillStyle = axisInk;
-        ctx.fillText('Vol', padL + 4, vp.top + 10);
-      }
-
-      /* candlesticks: teal up, red down */
-      pts.forEach((p, i) => {
-        const x = xOf(i);
-        const col = p.c >= p.o ? '#26a69a' : '#ef5350';
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x, yOf(p.h));
-        ctx.lineTo(x, yOf(p.l));
-        ctx.stroke();
-        const yO = yOf(p.o), yC = yOf(p.c);
-        const top = Math.min(yO, yC);
-        const bh = Math.max(1, Math.abs(yC - yO));
-        ctx.fillStyle = col;
-        ctx.fillRect(x - cw / 2, top, cw, bh);
-      });
-
-      /* indicators: only the best five, drawn from the same candles */
-      const closes = pts.map((p) => p.c);
+      /* clip a pane to its own box, so stretched candles and lines stay inside it */
       const clipPlot = (top, bottom, fn) => {
         ctx.save();
         ctx.beginPath();
@@ -1092,6 +1047,59 @@
         fn();
         ctx.restore();
       };
+
+      /* previous close: dotted blue line */
+      if (detail && detail.prev != null) {
+        clipPlot(priceTop, priceBottom, () => {
+          const y = yOf(detail.prev);
+          dash(true);
+          ctx.strokeStyle = 'rgba(41,98,255,.75)';
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(padL + plotW, y);
+          ctx.stroke();
+          dash(false);
+        });
+      }
+
+      /* volume bars in the volume pane, when the feed has any */
+      const vp = panes.vol;
+      if (vp && maxV > 0 && vp.bottom - vp.top > 8) {
+        clipPlot(vp.top, vp.bottom, () => {
+          pts.forEach((p, i) => {
+            const h = (p.v || 0) / maxV * (vp.bottom - vp.top);
+            if (h <= 0.4) return;
+            ctx.fillStyle = p.c >= p.o ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)';
+            ctx.fillRect(xOf(i) - cw / 2, vp.bottom - h, cw, h);
+          });
+        });
+        ctx.font = fontB;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = axisInk;
+        ctx.fillText('Vol', padL + 4, vp.top + 10);
+      }
+
+      /* candlesticks: teal up, red down */
+      clipPlot(priceTop, priceBottom, () => {
+        pts.forEach((p, i) => {
+          const x = xOf(i);
+          const col = p.c >= p.o ? '#26a69a' : '#ef5350';
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, yOf(p.h));
+          ctx.lineTo(x, yOf(p.l));
+          ctx.stroke();
+          const yO = yOf(p.o), yC = yOf(p.c);
+          const top = Math.min(yO, yC);
+          const bh = Math.max(1, Math.abs(yC - yO));
+          ctx.fillStyle = col;
+          ctx.fillRect(x - cw / 2, top, cw, bh);
+        });
+      });
+
+      /* indicators: only the best five, drawn from the same candles */
+      const closes = pts.map((p) => p.c);
       const strokeSeries = (series, col, width) => {
         ctx.strokeStyle = col;
         ctx.lineWidth = width || 1.4;
