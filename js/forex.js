@@ -305,6 +305,8 @@
     const SHADE_LEGEND = $('#fx-shade-legend');
     const FEXT_LEGEND = $('#fx-fib-legend');
     const ZRESET = $('#fx-zreset');
+    const ZIN = $('#fx-zin');
+    const ZOUT = $('#fx-zout');
     const SESS_UTC = $('#fx-sess-utc');
     const SESS_NEXT = $('#fx-sess-next');
     const SESS_LIST = $('#fx-sess-list');
@@ -438,6 +440,9 @@
     /* zoom: a slice of candles in view; in memory only, never stored */
     let zoom = null;
     let zoomDrag = null;
+    /* two fingers on the chart: pinch to zoom into the candles between them */
+    let pinch = null;
+    const pointers = new Map();
     /* measure: two snap points on the plot; in memory only, never stored */
     let measure = null;
     const MARK_KEY = 'tm_fx_markup_v1';
@@ -792,7 +797,7 @@
     };
     const signalsOf = (list) => {
       const out = [];
-      if (!Array.isArray(list) || list.length < 24) return out;
+      if (!Array.isArray(list) || list.length < 24) return { sig: out, fast: [], slow: [] };
       const closes = list.map((p) => p.c);
       const fast = emaSeries(closes, 9);
       const slow = emaSeries(closes, 21);
@@ -802,7 +807,7 @@
         if (a <= 0 && b > 0) out.push({ i: i, kind: 'buy', t: list[i].t });
         else if (a >= 0 && b < 0) out.push({ i: i, kind: 'sell', t: list[i].t });
       }
-      return out;
+      return { sig: out, fast: fast, slow: slow };
     };
 
     const draw = () => {
@@ -841,6 +846,7 @@
       const axisInk = full ? '#a2a6b1' : '#787b86';
       if (!pts.length) {
         geo = { ok: false };
+        syncZoom();
         if (OHLC) OHLC.hidden = true;
         if (IND_LEGEND) IND_LEGEND.hidden = true;
         if (SHADE_LEGEND) SHADE_LEGEND.hidden = true;
@@ -903,6 +909,7 @@
       const xOf = (i) => padL + (i + 0.5) * step;
       const cw = Math.max(1.4, Math.min(full ? 12 : 9, step * 0.62));
       geo = { ok: true, it: cur, pts, step, plotW, priceTop, priceBottom, chartBottom, panes, lo, hi, pip: pipSize(cur), xOf, yOf, cw, from, all: allPts };
+      syncZoom();
 
       /* session shading: tints each bar by the forex session it falls in */
       if (shadeSessions) {
@@ -1303,52 +1310,91 @@
         }
       }
 
-      /* buy and sell signals: an EMA 9/21 cross on the closes, drawn on the candles */
+      /* buy and sell signals: an EMA 9/21 cross on the closes, drawn on the candles —
+         the two EMAs faint behind them so the cross can be seen, and a marker with
+         a Buy or Sell pill on every cross */
       if (sigOn) {
-        const sig = signalsOf(allPts);
+        const sg = signalsOf(allPts);
+        const sig = sg.sig;
         clipPlot(priceTop, priceBottom, () => {
+          const strokeEma = (series, col) => {
+            if (!Array.isArray(series) || !series.length) return;
+            ctx.setLineDash([]);
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            let started = false;
+            for (let i = 0; i < n; i += 1) {
+              const v = series[from + i];
+              if (!Number.isFinite(v)) { started = false; continue; }
+              const x = xOf(i), y = yOf(v);
+              if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          };
+          strokeEma(sg.fast, 'rgba(255,183,77,.8)');
+          strokeEma(sg.slow, 'rgba(179,136,255,.8)');
+          const tri = Math.max(4, Math.min(7, step * 0.95));
+          const pills = step >= 14;
           for (let j = 0; j < sig.length; j += 1) {
             const s = sig[j];
             const vi = s.i - from;
             if (vi < 0 || vi >= n) continue;
             const p = pts[vi];
             const x = xOf(vi);
-            if (s.kind === 'buy') {
-              const y = clamp(yOf(p.l) + 10, priceTop + 10, priceBottom - 2);
-              ctx.fillStyle = '#26a69a';
-              ctx.beginPath();
-              ctx.moveTo(x, y - 6);
-              ctx.lineTo(x - 5, y + 4);
-              ctx.lineTo(x + 5, y + 4);
-              ctx.closePath();
-              ctx.fill();
-              if (step >= 11) {
-                ctx.font = fontB;
-                ctx.textAlign = 'center';
-                ctx.fillText('Buy', x, y + 14);
-              }
+            const isBuy = s.kind === 'buy';
+            const col = isBuy ? '#00e5a0' : '#ff4d6d';
+            const y = isBuy ? clamp(yOf(p.l) + tri + 5, priceTop + tri + 2, priceBottom - 3)
+              : clamp(yOf(p.h) - tri - 5, priceTop + 3, priceBottom - tri - 2);
+            ctx.fillStyle = col;
+            ctx.strokeStyle = 'rgba(8,12,18,.9)';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            if (isBuy) {
+              ctx.moveTo(x, y - tri);
+              ctx.lineTo(x - tri * 0.9, y);
+              ctx.lineTo(x + tri * 0.9, y);
             } else {
-              const y = clamp(yOf(p.h) - 10, priceTop + 2, priceBottom - 10);
-              ctx.fillStyle = '#ef5350';
+              ctx.moveTo(x, y + tri);
+              ctx.lineTo(x - tri * 0.9, y);
+              ctx.lineTo(x + tri * 0.9, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            if (pills) {
+              const word = isBuy ? 'Buy' : 'Sell';
+              ctx.font = fontB;
+              const tw = ctx.measureText(word).width + 10;
+              const th = 14;
+              const bx = clamp(x - tw / 2, padL, Math.max(padL, padL + plotW - tw));
+              const by = isBuy ? Math.min(priceBottom - th, y + 4) : Math.max(priceTop, y - th - 4);
+              ctx.fillStyle = isBuy ? 'rgba(0,229,160,.2)' : 'rgba(255,77,109,.2)';
               ctx.beginPath();
-              ctx.moveTo(x, y + 6);
-              ctx.lineTo(x - 5, y - 4);
-              ctx.lineTo(x + 5, y - 4);
-              ctx.closePath();
+              if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 3);
+              else ctx.rect(bx, by, tw, th);
               ctx.fill();
-              if (step >= 11) {
-                ctx.font = fontB;
-                ctx.textAlign = 'center';
-                ctx.fillText('Sell', x, y - 8);
-              }
+              ctx.strokeStyle = col;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = isBuy ? '#b6ffe4' : '#ffd0d9';
+              ctx.textAlign = 'center';
+              ctx.fillText(word, bx + tw / 2, by + 10.5);
             }
           }
         });
         if (SIG_LEGEND) {
-          const lastSig = sig.length ? sig[sig.length - 1] : null;
-          const txt = 'Signals · EMA 9/21 · ' + (lastSig
-            ? 'last ' + (lastSig.kind === 'buy' ? 'Buy' : 'Sell') + ' · ' + tLab(lastSig.t, range) + ' UTC'
-            : 'no cross in this range') + ' · a simple rule on past candles, not financial advice';
+          let buys = 0, sells = 0, lastSig = null;
+          for (let j = 0; j < sig.length; j += 1) {
+            const vi = sig[j].i - from;
+            if (vi < 0 || vi >= n) continue;
+            if (sig[j].kind === 'buy') buys += 1; else sells += 1;
+            lastSig = sig[j];
+          }
+          const inView = buys + sells;
+          const txt = 'Signals · EMA 9 (amber) · EMA 21 (violet) · ' + (inView && lastSig
+            ? buys + ' buy' + (buys === 1 ? '' : 's') + ', ' + sells + ' sell' + (sells === 1 ? '' : 's') + ' in view · last ' + (lastSig.kind === 'buy' ? 'Buy' : 'Sell') + ' · ' + tLab(lastSig.t, range) + ' UTC'
+            : 'no cross in view') + ' · a past-candle rule, not financial advice';
           if (SIG_LEGEND.textContent !== txt) SIG_LEGEND.textContent = txt;
           if (SIG_LEGEND.hidden) SIG_LEGEND.hidden = false;
         }
@@ -4895,8 +4941,17 @@
     };
 
     /* zoom tool: the slice of candles under the drag becomes the visible range */
+    const minZoomCount = () => {
+      const total = geo.ok && Array.isArray(geo.all) ? geo.all.length : 0;
+      return Math.min(total, Math.max(12, Math.round(total * 0.04)));
+    };
     const syncZoom = () => {
-      if (ZRESET) ZRESET.disabled = !zoom;
+      const total = geo.ok && Array.isArray(geo.all) ? geo.all.length : 0;
+      const span = zoom ? zoom.b - zoom.a + 1 : total;
+      const canIn = total > minZoomCount() && span > minZoomCount();
+      if (ZRESET && ZRESET.disabled !== !zoom) ZRESET.disabled = !zoom;
+      if (ZOUT && ZOUT.disabled !== !zoom) ZOUT.disabled = !zoom;
+      if (ZIN && ZIN.disabled !== !canIn) ZIN.disabled = !canIn;
     };
     const applyZoom = (px0, px1) => {
       if (!geo.ok) { draw(); return; }
@@ -4913,6 +4968,50 @@
         measure = null;
         syncZoom();
       }
+      draw();
+    };
+    /* the visible slice in the full series' indexes */
+    const zoomSlice = () => {
+      const total = geo.ok ? geo.all.length : 0;
+      const a = zoom ? zoom.a : 0;
+      const b = zoom ? zoom.b : Math.max(0, total - 1);
+      return { a: a, b: b, total: total, n: Math.max(1, b - a + 1) };
+    };
+    /* set the visible slice (absolute indexes), kept within the series and never
+       narrower than a dozen candles; a slice as wide as the series is no zoom */
+    const setZoomAbs = (a0, b0) => {
+      const total = geo.ok ? geo.all.length : 0;
+      if (total < 12) return;
+      const minN = minZoomCount();
+      let lo = Math.round(Math.min(a0, b0));
+      let hi = Math.round(Math.max(a0, b0));
+      const span = clamp(hi - lo + 1, minN, total);
+      if (span >= total) {
+        zoom = null;
+      } else {
+        if (hi - lo + 1 !== span) {
+          const mid = (lo + hi) / 2;
+          lo = Math.round(mid - (span - 1) / 2);
+          hi = lo + span - 1;
+        }
+        if (lo < 0) { lo = 0; hi = span - 1; }
+        if (hi > total - 1) { hi = total - 1; lo = hi - span + 1; }
+        zoom = { a: lo, b: hi };
+      }
+      hover = null;
+      measure = null;
+      syncZoom();
+    };
+    /* zoom in (factor below 1) or out (above 1) around a point of the full series */
+    const zoomBy = (factor, centerAbs) => {
+      if (!geo.ok) return;
+      const cur = zoomSlice();
+      if (cur.total < 12) return;
+      const c = centerAbs == null ? (cur.a + cur.b) / 2 : clamp(centerAbs, cur.a, cur.b);
+      const span = clamp(Math.round(cur.n * factor), 1, cur.total);
+      const rel = (c - cur.a) / Math.max(1, cur.n - 1);
+      const a = Math.round(c - rel * (span - 1));
+      setZoomAbs(a, a + span - 1);
       draw();
     };
     const resetZoom = () => {
@@ -5214,6 +5313,34 @@
       if (!geo.ok) return;
       const at = localPt(e);
       const x = at.x, y = at.y;
+      pointers.set(e.pointerId, { x: x, y: y });
+      /* two fingers on the chart: pinch to zoom into the candles between them */
+      if (pointers.size === 2 && tool === 'cursor' && !pinch) {
+        const ps = Array.from(pointers.values());
+        const cur = zoomSlice();
+        if (cur.total >= 12) {
+          grab = null;
+          pending = null;
+          setupGrab = null;
+          creating = false;
+          live = null;
+          measure = null;
+          zoomDrag = null;
+          yScaleDrag = null;
+          canvas.style.cursor = '';
+          syncButtons();
+          pinch = {
+            d0: Math.max(10, Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y)),
+            a0: cur.a,
+            n0: cur.n,
+            total: cur.total
+          };
+          capture(e);
+          e.preventDefault();
+          return;
+        }
+      }
+      if (pinch) { capture(e); e.preventDefault(); return; }
       /* drag the price axis straight up or down to stretch or squeeze the prices */
       if (x >= padL + geo.plotW - 2 && x <= W + 2 && y >= geo.priceTop - 2 && y <= geo.chartBottom + 2) {
         const now = Date.now();
@@ -5338,6 +5465,22 @@
       if (!geo.ok) return;
       const at = localPt(e);
       const x = at.x, y = at.y;
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: x, y: y });
+      if (pinch) {
+        const ps = Array.from(pointers.values());
+        if (ps.length < 2) return;
+        const d1 = Math.max(10, Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y));
+        const midX = (ps[0].x + ps[1].x) / 2;
+        const rel = clamp((midX - padL) / Math.max(1, geo.plotW), 0, 1);
+        /* the candle between the fingers stays under them as they spread or pinch */
+        const i0 = pinch.a0 + rel * (pinch.n0 - 1);
+        const minN = Math.min(pinch.total, Math.max(12, Math.round(pinch.total * 0.04)));
+        const n1 = clamp(Math.round(pinch.n0 * pinch.d0 / d1), minN, pinch.total);
+        const a1 = i0 - rel * (n1 - 1);
+        setZoomAbs(a1, a1 + n1 - 1);
+        drawSoon();
+        return;
+      }
       if (yScaleDrag) {
         if (Math.abs(e.clientY - yScaleDrag.y0) > 3) yScaleDrag.moved = true;
         yScale = clamp(yScaleDrag.base * Math.exp((e.clientY - yScaleDrag.y0) * 0.006), 0.35, 4);
@@ -5416,6 +5559,11 @@
     });
 
     canvas.addEventListener('pointerup', (e) => {
+      pointers.delete(e.pointerId);
+      if (pinch) {
+        if (pointers.size < 2) { pinch = null; draw(); }
+        return;
+      }
       if (yScaleDrag) {
         if (!yScaleDrag.moved) lastAxisTap = Date.now();
         yScaleDrag = null;
@@ -5495,18 +5643,33 @@
       }
     });
 
-    canvas.addEventListener('pointercancel', () => {
-      if (yScaleDrag) { yScaleDrag = null; canvas.style.cursor = ''; draw(); }
+    canvas.addEventListener('pointercancel', (e) => {
+      if (e && e.pointerId != null) pointers.delete(e.pointerId);
+      if (pinch) { if (pointers.size < 2) { pinch = null; draw(); } }
+      else if (yScaleDrag) { yScaleDrag = null; canvas.style.cursor = ''; draw(); }
       else if (zoomDrag) { zoomDrag = null; draw(); }
       else if (measure && !measure.done) { measure = null; draw(); }
       else if (setupGrab) { setupGrab = null; draw(); }
       else if (grab) { if (grab.moved) saveMark(); grab = null; syncButtons(); draw(); }
       else if (creating || live) { creating = false; live = null; draw(); }
     });
-    canvas.addEventListener('pointerleave', () => {
+    canvas.addEventListener('pointerleave', (e) => {
+      if (!pinch && e && e.pointerId != null) pointers.delete(e.pointerId);
       if (!grab && !setupGrab && !creating && !pending && hover != null) { hover = null; drawSoon(); }
       if (!yScaleDrag && canvas.style.cursor) canvas.style.cursor = '';
     });
+    /* mouse wheel or trackpad pinch: zoom around the candle under the pointer */
+    let wheelTrack = 0;
+    canvas.addEventListener('wheel', (e) => {
+      if (!geo.ok) return;
+      e.preventDefault();
+      const at = localPt(e);
+      const idx = geo.from + clamp((at.x - padL) / Math.max(1, geo.step) - 0.5, 0, geo.pts.length - 1);
+      const factor = Math.exp(clamp(e.deltaY, -140, 140) * 0.0025);
+      zoomBy(factor, idx);
+      const now = Date.now();
+      if (now - wheelTrack > 1200) { wheelTrack = now; track('forex'); }
+    }, { passive: false });
 
     TOOL_BTNS.forEach((b) => b.addEventListener('click', () => { setTool(b.dataset.fxTool); track('forex'); }));
     COLOR_BTNS.forEach((b) => b.addEventListener('click', () => { setColor(b.dataset.fxColor); track('forex'); }));
@@ -5671,7 +5834,11 @@
         if (!selectedId) return;
         deleteSelected();
         e.preventDefault();
+        return;
       }
+      if (e.key === '+' || e.key === '=') { zoomBy(0.62); e.preventDefault(); return; }
+      if (e.key === '-' || e.key === '_') { zoomBy(1.6); e.preventDefault(); return; }
+      if (e.key === '0' && zoom) { resetZoom(); e.preventDefault(); }
     });
     window.addEventListener('resize', () => { resize(); draw(); renderResults(); });
     document.addEventListener('visibilitychange', () => {
@@ -5704,6 +5871,8 @@
     AL_DIR_BTNS.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.fxAl === alertDir)));
     if (SHADE_BTN) SHADE_BTN.setAttribute('aria-pressed', String(shadeSessions));
     if (ZRESET) ZRESET.addEventListener('click', () => { resetZoom(); track('forex'); });
+    if (ZIN) ZIN.addEventListener('click', () => { zoomBy(0.62); track('forex'); });
+    if (ZOUT) ZOUT.addEventListener('click', () => { zoomBy(1.6); track('forex'); });
     syncSetupInputs();
     resize();
     setTool(tool);

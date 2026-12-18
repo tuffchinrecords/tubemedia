@@ -667,6 +667,7 @@ html.translated-rtl body{direction:rtl}
 .fx-card .sky-row .sky-btn[disabled]:hover,.fx-card .sky-row .sky-btn[disabled]:focus-visible{border-color:#2a2e39;color:#d1d4dc}
 .fx-pick{font:inherit;font-family:var(--font-body);font-size:.74rem;font-weight:700;color:#f0f3fa;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.38rem .5rem;max-width:8rem}
 .fx-pick:focus{border-color:#2962ff;outline:none}
+.fx-card .sky-row .fx-zbtn{min-width:2rem;padding-left:.45rem;padding-right:.45rem;font-size:.86rem;font-weight:700;line-height:1}
 .fx-card .mk-stage{position:relative;border:1px solid #2a2e39;border-radius:6px;overflow:hidden;background:#131722;box-shadow:none;height:clamp(260px,64vw,420px);touch-action:none}
 .fx-card .mk-head{position:absolute;left:.5rem;top:.5rem;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;max-width:calc(100% - 5rem);padding:.15rem .35rem;border-radius:4px;background:rgba(19,23,34,.55);pointer-events:none;margin:0}
 .fx-card .mk-head > div:last-child{text-align:left!important}
@@ -1004,6 +1005,7 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-card.is-full .sky-row{margin:0;flex:none;flex-wrap:wrap;gap:.3rem}
 .fx-card.is-full .sky-row::-webkit-scrollbar{display:none}
 .fx-card.is-full .sky-btn{padding:.34rem .5rem;font-size:.62rem}
+.fx-card.is-full .sky-row .fx-zbtn{min-width:1.5rem;padding:.3rem .35rem;font-size:.74rem}
 .fx-card.is-full .fx-pick{max-width:5.4rem;padding:.3rem .35rem;font-size:.68rem}
 .fx-card.is-full .fx-tools{display:none}
 .fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;border:0;border-radius:0}
