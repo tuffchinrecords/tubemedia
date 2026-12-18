@@ -1,6 +1,54 @@
 {
-  "generatedAt": "2026-12-17T23:28:23.124Z",
+  "generatedAt": "2026-12-18T05:23:37.638Z",
   "items": [
+    {
+      "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-17T21:01:55-05:00",
+      "excerpt": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle…"
+    },
+    {
+      "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+      "link": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Fri, 18 Dec 2026 01:32:25 +0000",
+      "excerpt": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming."
+    },
+    {
+      "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+      "link": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Fri, 18 Dec 2026 01:02:00 +0000",
+      "excerpt": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026."
+    },
+    {
+      "title": "Top Brands Awards Names Thumbsy Best AI Thumbnail Generator Nationwide for 2026",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPd1BFT055M1Z3TXZCRldsMHdNTWVhMHFvVTZkaHE1M3FhTGx3YU0yeTFlaU9lNllNcUpGTHJWWWFuQWhHMUVQOVEwUGRBbkJ1U18weW93Yk1RM1BRbG9YandsaE5XYk1URkljcjdKeVpGbF9TRm43bFpac05tQ3BBdGJxeUZfejRzdzN1bi1wSFhwampfNUlWcWtXOG9oSXhjYjRRWmE1MEhRekx3bENOU19FaGVSSGtPenhXUVZGc3ZvUlRseUNPVWZPSWhVdlJNMTdyX2ZuUGI?oc=5",
+      "source": "The Des Moines Register",
+      "category": "ai",
+      "date": "Fri, 18 Dec 2026 01:01:05 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-17T19:37:57-05:00",
+      "excerpt": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny…"
+    },
+    {
+      "title": "After GPT-6.3 Disrupted the Industry, the AI Video \"Middle Layer\" Is Collapsing",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE04VWRIZGRVRlRkNXdVVEFIZWgtRTlOSldkSzhrc25SYjRRci1vR0ZjaWsycy05NXgzZUtoREtuQk14ODNNOXF1QklDaVlQWGM4NVpR?oc=5",
+      "source": "36Kr",
+      "category": "ai",
+      "date": "Fri, 18 Dec 2026 00:04:17 GMT",
+      "excerpt": ""
+    },
     {
       "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
       "link": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
@@ -74,14 +122,6 @@
       "excerpt": ""
     },
     {
-      "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-17T15:01:21-05:00",
-      "excerpt": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny…"
-    },
-    {
       "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
       "link": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
       "source": "TechCrunch — artificial intelligence",
@@ -128,6 +168,14 @@
       "category": "ai",
       "date": "Thu, 17 Dec 2026 18:29:37 +0000",
       "excerpt": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI…"
+    },
+    {
+      "title": "Devs.ai Launches Superagents as Wild West Ad Draws More Than 5 Million Views",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSTNqaHdvVTYxbnN4U3VFTEhhdW1GcGZWNkRVMVF5ZHNNWThWVGxsdG1iY2N0dGZDZ2lqQWw5QzFlb2N0dEM1b2NrZXhzNk1iSjlBcTFpajRNTEZ5cFlqYW1DYWZQQllkT0JMb0ppYXJsbGEtYWx1RXVOWnVuRWJmeEdHTVdkTjdjOTU0eWVVcGJ6bFZVX2VUSk1wQnpTd2ZG?oc=5",
+      "source": "Roastbrief US",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 18:20:06 GMT",
+      "excerpt": ""
     },
     {
       "title": "Lovable now lets you vibe-code native iOS and Android apps",
@@ -199,6 +247,22 @@
       "source": "openPR.com",
       "category": "ai",
       "date": "Thu, 17 Dec 2026 16:35:26 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "YouTube Adds Music Generation And Comment Controls",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOenY4ODN1a3ZtNWhtVHVMMnUzSVhFSlItalc3dW1yYTJFelViOVhBMllNUV9IbUFrMlN5cmJyY1RqZmVWVV9WaTJRNUtPaUpab2lBczZELWNBNnh5TVE4T29oRTVWeDlxVEtWSWdoSWFOOXVPQ0pGMHpYREhrb1FPb0lKTE5xcVBoZ1pj?oc=5",
+      "source": "TechJuice",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 16:27:42 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Meta launches new AI image and video generation tools via Muse",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUUQ3NC11dmtuMzNiU1R0NW1EZGZYamlkOUZZT2xxdjV5Y0VnRHd5blJKdUVFVWFMZVIwNlhWdlRVMHNYSHZZNXN1OWdiQmpJWGJDZ2Jra0pkYmxpcjRWM3NYTXNYc1lVSWxkdHFURTYtWk82bFVCY0lod0hZNER1RUdqV0psRTl3d2NRdERUMldZV1ZMRGhueHVkaw?oc=5",
+      "source": "entARABI",
+      "category": "ai",
+      "date": "Thu, 17 Dec 2026 16:20:38 GMT",
       "excerpt": ""
     },
     {
@@ -279,46 +343,6 @@
       "source": "Advanced Television",
       "category": "ai",
       "date": "Thu, 17 Dec 2026 14:05:48 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "MorphStudio AI Review: Create Professional Videos With Artificial Intelligence",
-      "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPOVdzQUVqM1N3NEx1anM5dDJ3T1o2aDI1bzNWWGhfOWFUMmhqdU5leTlfSFUzZms0QjVrUk5DNVZfNG8yU0pJMFh1MmFtTWVxQ042eWJSaVh5TFEzelc1VEFSSkd0Vm16NEwxMDJNSlBTWTNROFZEWVMzYmlrUGdHcm5pa0g3Q2xuQkJwUmp5VUdHV3lGZ3MtUlNkX05wOFVVSkFIRzh1M19vOVpncGJGejVPeU9vVG1leUZvMEF1WGxic1VFVHBBNmlxWHp6UjM5S3hmVlBqS3M3ckl2UENkOWRtU01mbUNEbGRjZ0FyU1BqMXBXbFJNTGJObndKaDg?oc=5",
-      "source": "The Arab Tribune",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 14:05:11 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube Music Can Now Identify AI-Generated Songs, but Users Still Can’t Remove Them",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aRWxDNy1vRXZqLVNzNzVONlo4b1JycmdCU2NPYzRfbGVfdndoOG9qZUdGejJ6TnctZTZETEZCMFhwY09FOW1kYTh4bDhxQ3ZjSmNwYnpyeGZyT2p6bWhRM09hZWNxQkU?oc=5",
-      "source": "International Business Times",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 13:41:44 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube Cited More Than Any Other Domain By Google’s AI Search, Study Finds",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVFNLTHY4Q1YzalZhMDM5QW9tZUtEbGdhdkdnQm1CSlFIdEZ1TGhKcEhwQV8xSGRVMkJhZ1dhb05LUlB4cmYyYno1VzRjUlhXbjFvU3BiV3F1TVdUbjVpRDQwT3pueEZhMVp1Tlotc2hVMFFIOUdoRmdKRkR0SmZxLVN4U1pxcGc1bW14NkRVaC1lbnN2MjE5cFlIbER1OTkxOE04cjBKQQ?oc=5",
-      "source": "Net Influencer",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 12:30:05 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Prediction: SMCI Could Be a Major Beneficiary of the Next AI Spending Wave",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYnR6Z2ZUdzhWVUhtWVVUSU1tSXRqc20tZ3RxZFRvTm5jSmJWNk1PQkl0MzQweVZic25sUDl4WTg4ZGkxSEpsdzZSMTBiOUFZTl9LMXB6VTk0dllKNFBkNjNTN0xNY0RJVHlNSGdoNkEwVk5BbTR2T1RPZXVVR2pTVkdkS2UzMDRTUGs4WVJJeFBSTFZnandtWXZPVFh6OHFEbF9Ba2N0VmpSRUR0d1RMX0x5NHJfb0dj?oc=5",
-      "source": "24/7 Wall St.",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 12:17:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Runway Adds Music Maker With MIDI, Its 10th December Update",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWUl4bFh1TTBQRXEybWszbDlCTTROTzlFM01mNG9jb0lFVjZ2QkVWMEJ3Z1BVbElXSlNPSDNpdGo1eXRYOVZ2UllaclVRRXF4dmdzcm0tZkhuT2lIVXYxcmtoRkdlcGM2VkVsYmNRWjZZaTNKYmZ2aDBLb29aazRjUml5bWNyb2xiTWtETXhhZw?oc=5",
-      "source": "FourWeekMBA",
-      "category": "ai",
-      "date": "Thu, 17 Dec 2026 11:02:08 GMT",
       "excerpt": ""
     }
   ]
