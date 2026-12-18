@@ -188,7 +188,11 @@ function parse(symbol, result, withPoints, aggHours) {
   const points = withPoints ? aggregate(built, aggHours) : built;
   const last = points.length ? points[points.length - 1].c : num(close[close.length - 1]);
   const price = num(meta.regularMarketPrice) != null ? num(meta.regularMarketPrice) : last;
-  const prev = num(meta.chartPreviousClose) != null ? num(meta.chartPreviousClose) : num(meta.previousClose);
+  /* the previous session's close, not the close before the range's window:
+     Yahoo's chartPreviousClose moves with every range, so today's change
+     changed with the timeframe */
+  const prev = num(meta.regularMarketPreviousClose) != null ? num(meta.regularMarketPreviousClose)
+    : num(meta.previousClose) != null ? num(meta.previousClose) : num(meta.chartPreviousClose);
   const change = price != null && prev ? price - prev : 0;
   const digits = Math.max(2, Math.min(5, decimals(price != null ? price : prev)));
   const unit = Math.pow(10, digits);
