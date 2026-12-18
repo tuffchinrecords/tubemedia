@@ -525,7 +525,7 @@
       if (!st) return null;
       const ch = Math.round(st.p * st.c) / 100;
       return {
-        symbol: st.s, name: st.n, group: 'stock', label: st.n, currency: 'USD', exchange: st.sec || '',
+        symbol: st.s, name: st.n, group: 'stock', label: st.ind || st.sec || st.n, currency: 'USD', exchange: '',
         price: st.p, prev: Math.round((st.p - ch) * 100) / 100, change: ch, changePct: st.c,
         time: s.saved || Date.now(), dayHigh: null, dayLow: null, w52High: null, w52Low: null, volume: null, points: []
       };
