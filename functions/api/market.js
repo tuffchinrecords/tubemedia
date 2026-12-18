@@ -60,6 +60,25 @@ const once = (key, fn) => {
   return run;
 };
 
+/* the last good answer is kept at the edge for a day: when Yahoo will not
+   answer, the page gets that — with its own time on it — instead of the saved
+   snapshot, which only the hourly Action refreshes */
+const LAST = (key) => 'https://market-last.tubemedia.internal/' + encodeURIComponent(key);
+async function lastGood(key) {
+  try {
+    const hit = await caches.default.match(LAST(key));
+    if (!hit) return null;
+    return await hit.json();
+  } catch (e) { return null; }
+}
+async function keepGood(key, body) {
+  try {
+    await caches.default.put(LAST(key), new Response(JSON.stringify(body), {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'max-age=86400' }
+    }));
+  } catch (e) { /* not stored: the saved snapshot is still there */ }
+}
+
 const json = (body, status, maxAge) => new Response(JSON.stringify(body), {
   status: status || 200,
   headers: {
@@ -290,11 +309,18 @@ export async function onRequestGet(context) {
   if (url.searchParams.get('heat')) {
     try {
       const h = await heat();
-      if (!h) return json({ error: 'The market heat map did not answer just now. Try again in a minute.' }, 502);
+      if (!h) {
+        const prevHeat = await lastGood('heat');
+        if (prevHeat) return json(Object.assign({}, prevHeat, { stale: true }), 200, 5);
+        return json({ error: 'The market heat map did not answer just now. Try again in a minute.' }, 502);
+      }
       const body = { updated: h.fresh ? Date.now() : h.at, source: 'Yahoo Finance', count: h.val.stocks.length, stocks: h.val.stocks, sectors: h.val.sectors };
       if (!h.fresh) body.stale = true;
+      else await keepGood('heat', body);
       return json(body, 200, h.fresh ? 60 : 5);
     } catch (e) {
+      const prevHeat = await lastGood('heat');
+      if (prevHeat) return json(Object.assign({}, prevHeat, { stale: true }), 200, 5);
       return json({ error: 'The market heat map did not answer just now. Try again in a minute.' }, 502);
     }
   }
@@ -313,7 +339,10 @@ export async function onRequestGet(context) {
     ]);
     const item = chartRes ? chartRes.val : null;
     const listed = listRes && listRes.val && listRes.val.length ? listRes.val : null;
+    const qkey = 'one|' + wanted + '|' + range + '|' + (withList ? '1' : '0');
     if (!item && !listed) {
+      const prev = await lastGood(qkey);
+      if (prev) return json(Object.assign({}, prev, { stale: true }), 200, 5);
       return json({ error: 'The market feed did not answer just now. Try again in a minute.' }, 502);
     }
     const fresh = (!chartRes || chartRes.fresh) && (!listRes || listRes.fresh);
@@ -325,6 +354,7 @@ export async function onRequestGet(context) {
     if (item) body.item = item;
     else body.chartError = 'The chart did not answer just now. Tap Refresh to try again.';
     if (listed) { body.items = listed; body.partial = listed.length < SYMBOLS.length; }
+    if (fresh && item && (!withList || listed)) await keepGood(qkey, body);
     return json(body, 200, fresh ? 25 : 5);
   }
 
@@ -334,6 +364,7 @@ export async function onRequestGet(context) {
   if (items.length) {
     const body = { updated: listed.fresh ? Date.now() : listed.at, source: 'Yahoo Finance', range: '1d', partial: items.length < SYMBOLS.length, items: items };
     if (!listed.fresh) body.stale = true;
+    else await keepGood('list', body);
     return json(body, 200, listed.fresh ? 30 : 5);
   }
   /* fallback: quotes from the screener lists, for whichever watchlist symbols are in them */
@@ -354,5 +385,7 @@ export async function onRequestGet(context) {
       return json({ updated: Date.now(), source: 'Yahoo Finance', range: '1d', partial: true, fallback: true, items: items }, 200, 30);
     }
   } catch (e) { /* fall through */ }
+  const prevList = await lastGood('list');
+  if (prevList) return json(Object.assign({}, prevList, { stale: true }), 200, 5);
   return json({ error: 'The market feed did not answer just now. Try again in a minute.' }, 502);
 }
