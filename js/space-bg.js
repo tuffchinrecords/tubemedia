@@ -669,19 +669,79 @@
     ctx.restore();
   };
 
-  /* ---- the rocket: up from behind the Earth's limb, a hot arc to the station,
-     docking in a small bloom, its smoke trail thinning behind ---- */
-  const ROCKET_MS = 44000, FLIGHT_MS = 20000;
+  /* ---- the rocket: a reusable booster like the real thing — it lifts off the
+     pad on the Earth's limb, arcs over, flips and comes back engine-first on a
+     landing burn, legs out, down on the pad again. No explosion: it rests and
+     flies once more ---- */
+  const ROCKET_MS = 48000;
+  const T_UP = 15000, T_COAST = 1600, T_DOWN = 13000;
   const trail = [];
+  const dust = [];
   let lastPuff = 0;
-  const onArc = (p0, p1, p2, u) => {
-    const w = 1 - u;
-    return {
-      x: w * w * p0.x + 2 * w * u * p1.x + u * u * p2.x,
-      y: w * w * p0.y + 2 * w * u * p1.y + u * u * p2.y
-    };
+  const padAt = () => {
+    const R = Math.max(180, Math.min(Math.round(H * (W < 700 ? 0.3 : 0.52)), 640));
+    const ecx = W / 2, ecy = horizon + R;
+    const x = W * 0.62;
+    const dx = (x - ecx) / R;
+    return { x: x, y: ecy - Math.sqrt(Math.max(0.02, 1 - dx * dx)) * R };
   };
-  const drawRocket = (t, st) => {
+  const flight = (cyc) => {
+    const pad = padAt();
+    const arc = W * 0.16;
+    const hA = Math.max(H * 0.22, Math.min(pad.y - H * 0.1, H * 0.46));
+    const apexY = pad.y - hA;
+    const s = { x: pad.x, y: pad.y, rot: 0, flame: 0, legs: 1, pad: pad, u: 0 };
+    if (cyc < T_UP) {
+      /* ascent: straight up off the pad, bending over downrange */
+      const p = cyc / T_UP;
+      const at = (q) => ({
+        x: pad.x + arc * q * q,
+        y: pad.y - hA * Math.sin(q * Math.PI / 2)
+      });
+      const a = at(p), a1 = at(Math.max(0, p - 0.003)), a2 = at(Math.min(1, p + 0.003));
+      s.x = a.x; s.y = a.y;
+      s.rot = Math.atan2(a2.y - a1.y, a2.x - a1.x) + Math.PI / 2;
+      s.flame = p < 0.985 ? 1 : Math.max(0, (1 - p) / 0.015);
+      s.legs = 0;
+      s.u = p;
+      return s;
+    }
+    if (cyc < T_UP + T_COAST) {
+      /* over the top: no burn, the stage turns tail-first to come home */
+      const p = (cyc - T_UP) / T_COAST;
+      const ap = Math.PI * p;
+      s.x = pad.x + arc + Math.min(6, W * 0.02) * Math.sin(ap);
+      s.y = apexY + Math.min(7, H * 0.009) * Math.sin(ap);
+      const dx = Math.cos(ap), dy = Math.sin(ap) * 0.9;
+      const th = Math.atan2(dy, dx);
+      s.rot = th + Math.PI / 2 + Math.PI * smooth(0.25, 0.85, p);
+      s.flame = 0;
+      s.legs = 0;
+      s.u = p;
+      return s;
+    }
+    if (cyc < T_UP + T_COAST + T_DOWN) {
+      /* the way down: engine-first, slowing on the landing burn into the pad */
+      const p = (cyc - T_UP - T_COAST) / T_DOWN;
+      const at = (q) => ({
+        x: pad.x + arc * Math.pow(1 - q, 3),
+        y: apexY + (pad.y - apexY) * (q * q * (3 - 2 * q))
+      });
+      const a = at(p), a1 = at(Math.max(0, p - 0.003)), a2 = at(Math.min(1, p + 0.003));
+      s.x = a.x; s.y = a.y;
+      s.rot = Math.atan2(a2.y - a1.y, a2.x - a1.x) - Math.PI / 2;
+      s.flame = p < 0.6 ? 0 : p < 0.62 ? (p - 0.6) / 0.02 : p < 0.985 ? 1 : Math.max(0, (1 - p) / 0.015);
+      s.legs = smooth(0.8, 0.95, p);
+      s.u = p;
+      return s;
+    }
+    /* down on the pad, legs planted, waiting for the next flight */
+    s.legs = 1;
+    s.flame = 0;
+    s.u = 1;
+    return s;
+  };
+  const drawRocket = (t) => {
     for (let i = trail.length - 1; i >= 0; i -= 1) {
       const q = trail[i];
       const age = t - q.t;
@@ -689,66 +749,89 @@
       const f = age / 3200;
       const rad = 4 + f * 18;
       const wob = Math.sin(i * 1.9 + age * 0.004) * f * 5;
-      ctx.globalAlpha = (1 - f) * (1 - f) * 0.52;
+      ctx.globalAlpha = (1 - f) * (1 - f) * 0.5;
       ctx.drawImage(smokeSpr, q.x - rad + wob, q.y - rad - f * 3, rad * 2, rad * 2);
+    }
+    for (let i = dust.length - 1; i >= 0; i -= 1) {
+      const q = dust[i];
+      const age = t - q.t;
+      if (age > 2400 || age < -50) { dust.splice(i, 1); continue; }
+      const f = age / 2400;
+      const rad = 3 + f * 15;
+      ctx.globalAlpha = (1 - f) * (1 - f) * 0.4;
+      ctx.drawImage(smokeSpr, q.x + q.vx * age - rad, q.y + q.vy * age - rad, rad * 2, rad * 2);
     }
     ctx.globalAlpha = 1;
     const cyc = (((t - RK0) % ROCKET_MS) + ROCKET_MS) % ROCKET_MS;
-    if (cyc >= FLIGHT_MS + 1400) return;
-    if (cyc >= FLIGHT_MS) {
-      /* docked: a small warm bloom where it met the station */
-      const f = (cyc - FLIGHT_MS) / 1400;
-      const r = 8 + f * 22;
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = Math.sin(Math.PI * f) * 0.75;
-      ctx.drawImage(flameSpr, st.x - r, st.y - r, r * 2, r * 2);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 1;
-      return;
+    const s = flight(cyc);
+    const landing = cyc >= T_UP + T_COAST && cyc < T_UP + T_COAST + T_DOWN;
+    const landed = cyc >= T_UP + T_COAST + T_DOWN;
+    /* the landing burn throws dust off the pad, and the touchdown a last puff */
+    if ((s.flame > 0.4 && landing) || (landed && cyc - (T_UP + T_COAST + T_DOWN) < 1300)) {
+      if (!lastPuff || t - lastPuff >= 45) {
+        lastPuff = t;
+        const side = noise2(t * 0.01, 3.3, 7) > 0.5 ? 1 : -1;
+        dust.push({
+          x: s.pad.x + (noise2(t * 0.02, 1.1, 2) - 0.5) * 10,
+          y: s.pad.y + 1,
+          vx: side * (10 + noise2(t * 0.03, 4.4, 9) * 16),
+          vy: -4 - noise2(t * 0.03, 7.7, 4) * 6,
+          t: t
+        });
+        if (dust.length > 70) dust.shift();
+      }
     }
-    const p = cyc / FLIGHT_MS;
-    const p0 = { x: W * 0.44, y: horizon + 12 };
-    const p1 = { x: W * 0.8, y: H * 0.3 };
-    const p2 = { x: st.x, y: st.y };
-    const pos = onArc(p0, p1, p2, p);
-    const a1 = onArc(p0, p1, p2, Math.max(0, p - 0.012));
-    const a2 = onArc(p0, p1, p2, Math.min(1, p + 0.012));
-    let tx = a2.x - a1.x, ty = a2.y - a1.y;
-    const tl = Math.hypot(tx, ty) || 1;
-    tx /= tl; ty /= tl;
-    if (!lastPuff || t - lastPuff >= 40) {
-      lastPuff = t;
-      trail.push({ x: pos.x - tx * 8, y: pos.y - ty * 8, t: t });
-      if (trail.length > 220) trail.shift();
+    /* the exhaust while the engines burn */
+    if (s.flame > 0.05 && !landed) {
+      if (!lastPuff || t - lastPuff >= 40) {
+        lastPuff = t;
+        trail.push({
+          x: s.x - Math.sin(s.rot) * 8,
+          y: s.y + Math.cos(s.rot) * 8,
+          t: t
+        });
+        if (trail.length > 220) trail.shift();
+      }
     }
-    /* the flame: flickering, white hot at the core, orange around it */
-    const fl = 0.72 + 0.28 * noise2(t * 0.02, 1.7, 5);
-    const fx = pos.x - tx * 8, fy = pos.y - ty * 8;
-    const gr = 15 + 7 * fl;
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.75;
-    ctx.drawImage(flameSpr, fx - gr, fy - gr, gr * 2, gr * 2);
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(255,188,84,.88)';
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.moveTo(pos.x - tx * 6, pos.y - ty * 6);
-    ctx.lineTo(pos.x - tx * (6 + 20 * fl), pos.y - ty * (6 + 20 * fl));
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,252,240,.96)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(pos.x - tx * 6, pos.y - ty * 6);
-    ctx.lineTo(pos.x - tx * (6 + 12 * fl), pos.y - ty * (6 + 12 * fl));
-    ctx.stroke();
-    ctx.globalCompositeOperation = 'source-over';
-    /* the rocket: a small bright hull, its nose along the flight */
     const rs = Math.max(1.25, Math.min(2.1, W / 290));
-    const shrink = p > 0.94 ? 1 - (p - 0.94) / 0.06 * 0.6 : 1;
     ctx.save();
-    ctx.translate(pos.x, pos.y);
-    ctx.rotate(Math.atan2(ty, tx) + Math.PI / 2);
-    ctx.scale(rs * shrink, rs * shrink);
+    ctx.translate(s.x, s.y);
+    ctx.rotate(s.rot);
+    ctx.scale(rs, rs);
+    /* the flame: flickering, white hot at the core, orange around it */
+    if (s.flame > 0.02) {
+      const fl = (0.72 + 0.28 * noise2(t * 0.02, 1.7, 5)) * s.flame;
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 0.72 * Math.min(1, s.flame * 1.6);
+      ctx.drawImage(flameSpr, -14, 2, 28, 28);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(255,186,84,.92)';
+      ctx.beginPath();
+      ctx.moveTo(-2.4, 6);
+      ctx.lineTo(0, 6 + 19 * fl);
+      ctx.lineTo(2.4, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,250,236,.97)';
+      ctx.beginPath();
+      ctx.moveTo(-1.4, 6);
+      ctx.lineTo(0, 6 + 11 * fl);
+      ctx.lineTo(1.4, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    /* landing legs: tucked on the way up, planted on the pad */
+    if (s.legs > 0.02) {
+      const lx = 1.2 + s.legs * 2.2;
+      ctx.strokeStyle = '#aeb6c6';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-2.2, 3.2); ctx.lineTo(-2.2 - lx, 6.4 + s.legs * 0.4);
+      ctx.moveTo(2.2, 3.2); ctx.lineTo(2.2 + lx, 6.4 + s.legs * 0.4);
+      ctx.stroke();
+    }
+    /* the hull: a bright booster, its nose up the local -y axis */
     ctx.fillStyle = '#e9ecf4';
     ctx.beginPath();
     ctx.moveTo(0, -10);
@@ -772,8 +855,13 @@
     ctx.lineTo(0, 5.2);
     ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255,240,214,.8)';
+    /* the grid fins near the nose and a hot rim on the lit side */
+    ctx.strokeStyle = 'rgba(96,108,132,.9)';
     ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-2.9, -4.6); ctx.lineTo(2.9, -4.6);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,240,214,.8)';
     ctx.beginPath();
     ctx.moveTo(-1, -8.4);
     ctx.lineTo(-1.7, -2.6);
@@ -839,7 +927,7 @@
     /* the space station far out, and the rocket climbing to dock with it */
     const st = stationAt(t);
     drawStation(t, st);
-    drawRocket(t, st);
+    drawRocket(t);
     /* the Moon, libration-turning near the Earth's limb */
     const mp = moonAt(t);
     /* its soft glow spreads over the sky before the body */
@@ -872,7 +960,7 @@
 
   const still = () => {
     /* the Moon high, and the rocket mid-flight toward the station */
-    paint(RK0 + FLIGHT_MS * 0.55, 0);
+    paint(RK0 + T_UP + T_COAST + T_DOWN * 0.74, 0);
   };
 
   const frame = (now) => {
