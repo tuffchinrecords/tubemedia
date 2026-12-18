@@ -1334,8 +1334,8 @@
           };
           strokeEma(sg.fast, 'rgba(255,183,77,.8)');
           strokeEma(sg.slow, 'rgba(179,136,255,.8)');
-          const tri = Math.max(4, Math.min(7, step * 0.95));
-          const pills = step >= 14;
+          const tri = Math.max(5, Math.min(7.5, step * 1.05));
+          const pills = step >= 10;
           for (let j = 0; j < sig.length; j += 1) {
             const s = sig[j];
             const vi = s.i - from;
