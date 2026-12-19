@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Methodology: public sources turned into a low and high range">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1620"/><stop offset="1" stop-color="#07090e"/></linearGradient>
+    <radialGradient id="g" cx=".8" cy=".2" r=".7"><stop offset="0" stop-color="#19e7ff" stop-opacity=".22"/><stop offset="1" stop-color="#19e7ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <g>
+    <rect x="40" y="120" width="150" height="110" rx="14" fill="#131b24" stroke="#19e7ff" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="62" y="146" width="96" height="12" rx="6" fill="#19e7ff"/>
+    <rect x="62" y="170" width="74" height="10" rx="5" fill="#41505e"/>
+    <rect x="62" y="190" width="86" height="10" rx="5" fill="#41505e"/>
+    <path d="M200 172h30" stroke="#19e7ff" stroke-width="3"/><path d="M224 162l12 10-12 10z" fill="#19e7ff"/>
+    <rect x="240" y="120" width="150" height="110" rx="14" fill="#131b24" stroke="#19e7ff" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="262" y="146" width="106" height="12" rx="6" fill="#c8ff2e"/>
+    <rect x="262" y="170" width="80" height="10" rx="5" fill="#41505e"/>
+    <rect x="262" y="190" width="94" height="10" rx="5" fill="#41505e"/>
+    <path d="M400 172h30" stroke="#19e7ff" stroke-width="3"/><path d="M424 162l12 10-12 10z" fill="#19e7ff"/>
+    <rect x="440" y="120" width="160" height="110" rx="14" fill="#131b24" stroke="#c8ff2e" stroke-width="2"/>
+    <text x="464" y="164" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="26" fill="#f6f3ec">low – high</text>
+    <rect x="464" y="184" width="112" height="10" rx="5" fill="#41505e"/>
+  </g>
+  <text x="40" y="82" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#19e7ff">METHODOLOGY</text>
+  <text x="40" y="292" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0">sources · region multipliers · limits · the update log</text>
+</svg>

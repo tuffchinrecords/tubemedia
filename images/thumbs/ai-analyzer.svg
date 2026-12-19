@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="AI video analyzer: a video frame with a play button and a sparkle">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13111c"/><stop offset="1" stop-color="#08070c"/></linearGradient>
+    <radialGradient id="g" cx=".2" cy=".2" r=".74"><stop offset="0" stop-color="#7b5cff" stop-opacity=".3"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <rect x="52" y="86" width="330" height="190" rx="16" fill="#161228" stroke="#7b5cff" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M52 236l86-72 62 46 58-44 124 96V260a16 16 0 0 1 -16 16H68a16 16 0 0 1 -16 -16z" fill="#7b5cff" fill-opacity=".28"/>
+  <circle cx="112" cy="138" r="20" fill="#19e7ff" fill-opacity=".7"/>
+  <circle cx="217" cy="182" r="34" fill="#f6f3ec"/>
+  <path d="M207 166l30 16-30 16z" fill="#161228"/>
+  <path d="M360 96l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#c8ff2e"/>
+  <text x="418" y="124" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#7b5cff">AI ANALYZER</text>
+  <text x="418" y="168" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">title · thumbnail</text>
+  <text x="418" y="198" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">description · earnings</text>
+  <text x="418" y="238" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">plus a prompt for a deeper read</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Tax set-aside calculator: a bar split into the tax share and take-home pay">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13111c"/><stop offset="1" stop-color="#08070c"/></linearGradient>
+    <radialGradient id="g" cx=".78" cy=".24" r=".7"><stop offset="0" stop-color="#7b5cff" stop-opacity=".28"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <text x="44" y="70" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#7b5cff">TAX SET-ASIDE</text>
+  <text x="40" y="150" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="60" font-weight="900" fill="#f6f3ec">How much to keep</text>
+  <rect x="44" y="196" width="552" height="62" rx="14" fill="#1d1b28"/>
+  <rect x="44" y="196" width="196" height="62" rx="14" fill="#7b5cff"/>
+  <text x="68" y="236" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="22" fill="#ffffff">TAX</text>
+  <text x="272" y="236" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="22" fill="#c8ff2e">TAKE-HOME</text>
+  <path d="M240 196V258" stroke="#08070c" stroke-width="5"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">
+    <circle cx="56" cy="306" r="6" fill="#7b5cff"/>
+    <text x="72" y="312">estimate from published brackets</text>
+    <circle cx="336" cy="306" r="6" fill="#c8ff2e"/>
+    <text x="352" y="312">US · UK · CA · AU</text>
+  </g>
+</svg>

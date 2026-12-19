@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="YouTube earnings by subscribers: four steps from 1K to 1M subscribers">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131810"/><stop offset="1" stop-color="#070907"/></linearGradient>
+    <radialGradient id="g" cx=".78" cy=".2" r=".72"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".22"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <g>
+    <rect x="64" y="240" width="62" height="52" rx="8" fill="#2f3a22"/>
+    <rect x="142" y="200" width="62" height="92" rx="8" fill="#4a5c28"/>
+    <rect x="220" y="146" width="62" height="146" rx="8" fill="#8fbb0a"/>
+    <rect x="298" y="88" width="62" height="204" rx="8" fill="#c8ff2e"/>
+    <path d="M64 214L142 174L220 120L298 62" fill="none" stroke="#f6f3ec" stroke-opacity=".45" stroke-width="3" stroke-dasharray="8 7"/>
+  </g>
+  <g font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="18" fill="#f6f3ec" text-anchor="middle">
+    <text x="95" y="322">1K</text>
+    <text x="173" y="322">10K</text>
+    <text x="251" y="322">100K</text>
+    <text x="329" y="322">1M</text>
+  </g>
+  <text x="404" y="126" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#c8ff2e">BY SUBSCRIBERS</text>
+  <text x="404" y="172" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">what a channel makes</text>
+  <text x="404" y="204" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">at each size</text>
+  <text x="404" y="246" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">ads plus brand deals</text>
+</svg>

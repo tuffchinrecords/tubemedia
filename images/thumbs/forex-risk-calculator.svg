@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Forex risk calculator: candlesticks between a stop and a target line">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14140f"/><stop offset="1" stop-color="#08080a"/></linearGradient>
+    <radialGradient id="g" cx=".2" cy=".18" r=".72"><stop offset="0" stop-color="#ffe64d" stop-opacity=".2"/><stop offset="1" stop-color="#ffe64d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <g stroke="#f6f3ec" stroke-opacity=".07" stroke-width="1"><path d="M0 90H640M0 180H640M0 270H640"/></g>
+  <path d="M36 96H410" stroke="#c8ff2e" stroke-width="2" stroke-dasharray="10 8"/>
+  <path d="M36 286H410" stroke="#ff2e88" stroke-width="2" stroke-dasharray="10 8"/>
+  <g>
+    <path d="M74 226V152" stroke="#19e7ff" stroke-width="3"/>
+    <rect x="62" y="170" width="24" height="46" rx="4" fill="#19e7ff"/>
+    <path d="M126 246V178" stroke="#ff2e88" stroke-width="3"/>
+    <rect x="114" y="196" width="24" height="38" rx="4" fill="#ff2e88"/>
+    <path d="M178 232V140" stroke="#19e7ff" stroke-width="3"/>
+    <rect x="166" y="158" width="24" height="56" rx="4" fill="#19e7ff"/>
+    <path d="M230 214V126" stroke="#19e7ff" stroke-width="3"/>
+    <rect x="218" y="142" width="24" height="52" rx="4" fill="#19e7ff"/>
+    <path d="M282 238V168" stroke="#ff2e88" stroke-width="3"/>
+    <rect x="270" y="186" width="24" height="40" rx="4" fill="#ff2e88"/>
+    <path d="M334 222V140" stroke="#19e7ff" stroke-width="3"/>
+    <rect x="322" y="156" width="24" height="50" rx="4" fill="#19e7ff"/>
+  </g>
+  <rect x="36" y="96" width="8" height="190" fill="#c8ff2e" fill-opacity=".14"/>
+  <text x="440" y="118" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#ffe64d">RISK · R:R</text>
+  <text x="436" y="182" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="62" font-weight="900" fill="#f6f3ec">1 : 2</text>
+  <text x="440" y="218" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#9c9cb0">at least, before a trade</text>
+  <text x="440" y="262" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">stop · position size · pip value</text>
+  <text x="44" y="90" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#c8ff2e">target</text>
+  <text x="44" y="306" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ff2e88">stop</text>
+</svg>

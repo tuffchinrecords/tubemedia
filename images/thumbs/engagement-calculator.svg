@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Engagement calculator: a ring at 3.5% beside the formula likes plus comments over followers">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1620"/><stop offset="1" stop-color="#07090e"/></linearGradient>
+    <radialGradient id="g" cx=".76" cy=".2" r=".72"><stop offset="0" stop-color="#19e7ff" stop-opacity=".26"/><stop offset="1" stop-color="#19e7ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <g transform="translate(210 190)">
+    <circle r="88" fill="none" stroke="#232733" stroke-width="24"/>
+    <circle r="88" fill="none" stroke="#19e7ff" stroke-width="24" stroke-linecap="round" stroke-dasharray="196 553" transform="rotate(-90)"/>
+    <text y="14" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="54" font-weight="900" fill="#f6f3ec">3.5%</text>
+    <text y="46" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0">engagement</text>
+  </g>
+  <text x="372" y="118" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#19e7ff">ENGAGEMENT</text>
+  <text x="372" y="166" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#f6f3ec">likes + comments</text>
+  <text x="372" y="196" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#f6f3ec">÷ followers</text>
+  <rect x="372" y="228" width="196" height="12" rx="6" fill="#232733"/>
+  <rect x="372" y="228" width="122" height="12" rx="6" fill="#19e7ff"/>
+  <rect x="372" y="252" width="196" height="12" rx="6" fill="#232733"/>
+  <rect x="372" y="252" width="66" height="12" rx="6" fill="#c8ff2e"/>
+  <text x="372" y="296" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">benchmarks by platform and size</text>
+</svg>

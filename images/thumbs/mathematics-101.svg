@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Mathematics 101: a cyan book with the course title on the cover">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081820"/><stop offset="1" stop-color="#05080c"/></linearGradient>
+    <radialGradient id="g" cx=".28" cy=".6" r=".68"><stop offset="0" stop-color="#19e7ff" stop-opacity=".26"/><stop offset="1" stop-color="#19e7ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#6fe9ff"/><stop offset="1" stop-color="#0e8fb5"/></linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b7d9e"/><stop offset="1" stop-color="#053b4d"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <ellipse cx="220" cy="316" rx="150" ry="20" fill="#000" fill-opacity=".55" filter="url(#sh)"/>
+  <polygon points="72,96 92,86 92,296 72,306" fill="url(#spine)"/>
+  <polygon points="92,86 356,56 356,266 92,296" fill="url(#cover)"/>
+  <polygon points="356,56 370,64 370,258 356,266" fill="#f2eee3"/>
+  <path d="M108 106L340 80" stroke="#04222c" stroke-opacity=".35" stroke-width="3"/>
+  <text x="118" y="150" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="17" letter-spacing="2" fill="#03202a">MATHEMATICS</text>
+  <text x="112" y="252" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="900" fill="#03202a">101</text>
+  <text x="418" y="130" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#19e7ff">UNIVERSITY EDITION</text>
+  <text x="418" y="176" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">nine lessons</text>
+  <text x="418" y="206" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">14 pages · free PDF</text>
+  <text x="418" y="248" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">with African examples</text>
+</svg>

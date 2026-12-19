@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Biology 101: a green book with the course title on the cover">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1810"/><stop offset="1" stop-color="#060907"/></linearGradient>
+    <radialGradient id="g" cx=".28" cy=".6" r=".68"><stop offset="0" stop-color="#a6f06b" stop-opacity=".24"/><stop offset="1" stop-color="#a6f06b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#b6f57e"/><stop offset="1" stop-color="#3a8f28"/></linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a20"/><stop offset="1" stop-color="#153c0e"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <ellipse cx="220" cy="316" rx="150" ry="20" fill="#000" fill-opacity=".55" filter="url(#sh)"/>
+  <polygon points="72,96 92,86 92,296 72,306" fill="url(#spine)"/>
+  <polygon points="92,86 356,56 356,266 92,296" fill="url(#cover)"/>
+  <polygon points="356,56 370,64 370,258 356,266" fill="#f2eee3"/>
+  <path d="M108 106L340 80" stroke="#12300a" stroke-opacity=".3" stroke-width="3"/>
+  <text x="118" y="150" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="18" letter-spacing="2" fill="#0e2808">BIOLOGY</text>
+  <text x="112" y="252" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="900" fill="#0e2808">101</text>
+  <text x="418" y="130" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#a6f06b">UNIVERSITY EDITION</text>
+  <text x="418" y="176" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">cells to ecosystems</text>
+  <text x="418" y="206" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">14 pages · free PDF</text>
+  <text x="418" y="248" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">grounded in African science</text>
+</svg>

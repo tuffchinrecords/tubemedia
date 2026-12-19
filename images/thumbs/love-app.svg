@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Tube Media Love app: a phone with a chat thread and the wingman">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1019"/><stop offset="1" stop-color="#0a0608"/></linearGradient>
+    <radialGradient id="g" cx=".78" cy=".2" r=".7"><stop offset="0" stop-color="#7b5cff" stop-opacity=".26"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <rect x="72" y="52" width="200" height="330" rx="30" fill="#120d16" stroke="#ff2e88" stroke-opacity=".6" stroke-width="3"/>
+  <rect x="132" y="66" width="80" height="8" rx="4" fill="#3a2630"/>
+  <rect x="96" y="104" width="120" height="44" rx="16" fill="#ff2e88"/>
+  <rect x="126" y="164" width="120" height="44" rx="16" fill="#2a2030"/>
+  <rect x="96" y="224" width="94" height="44" rx="16" fill="#ff2e88" fill-opacity=".7"/>
+  <rect x="96" y="292" width="152" height="40" rx="20" fill="#1d1420" stroke="#7b5cff" stroke-width="2"/>
+  <circle cx="238" cy="312" r="12" fill="#7b5cff"/>
+  <text x="308" y="130" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#ff2e88">LOVE APP</text>
+  <text x="308" y="176" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">matches and chat</text>
+  <text x="308" y="206" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">the wingman</text>
+  <text x="308" y="248" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">openers · replies · check</text>
+</svg>

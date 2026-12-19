@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Creator rate card generator: four rates laid out for brands">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1620"/><stop offset="1" stop-color="#07090e"/></linearGradient>
+    <radialGradient id="g" cx=".8" cy=".2" r=".7"><stop offset="0" stop-color="#19e7ff" stop-opacity=".24"/><stop offset="1" stop-color="#19e7ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <rect x="48" y="62" width="352" height="252" rx="16" fill="#121722" stroke="#22303c" stroke-width="2"/>
+  <text x="72" y="104" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="18" letter-spacing="3" fill="#19e7ff">RATE CARD</text>
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="19">
+    <text x="72" y="148" fill="#f6f3ec">Dedicated video</text>
+    <text x="376" y="148" text-anchor="end" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#c8ff2e">$20–50</text>
+    <path d="M72 162H376" stroke="#f6f3ec" stroke-opacity=".1" stroke-width="1"/>
+    <text x="72" y="192" fill="#f6f3ec">Integration</text>
+    <text x="376" y="192" text-anchor="end" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#c8ff2e">$15–35</text>
+    <path d="M72 206H376" stroke="#f6f3ec" stroke-opacity=".1" stroke-width="1"/>
+    <text x="72" y="236" fill="#f6f3ec">Short</text>
+    <text x="376" y="236" text-anchor="end" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#c8ff2e">$2–8</text>
+    <path d="M72 250H376" stroke="#f6f3ec" stroke-opacity=".1" stroke-width="1"/>
+    <text x="72" y="280" fill="#f6f3ec">TikTok video</text>
+    <text x="376" y="280" text-anchor="end" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#c8ff2e">$3–10</text>
+  </g>
+  <text x="428" y="120" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#19e7ff">RATE CARD</text>
+  <text x="428" y="164" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">per 1,000 views</text>
+  <text x="428" y="194" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">or followers</text>
+  <text x="428" y="238" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">your currency, your prices</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="African History 101: an orange book with the course title on the cover">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1206"/><stop offset="1" stop-color="#0a0805"/></linearGradient>
+    <radialGradient id="g" cx=".28" cy=".6" r=".68"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ffb14a"/><stop offset="1" stop-color="#c25a00"/></linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a84c00"/><stop offset="1" stop-color="#5e2900"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <ellipse cx="220" cy="316" rx="150" ry="20" fill="#000" fill-opacity=".55" filter="url(#sh)"/>
+  <polygon points="72,96 92,86 92,296 72,306" fill="url(#spine)"/>
+  <polygon points="92,86 356,56 356,266 92,296" fill="url(#cover)"/>
+  <polygon points="356,56 370,64 370,258 356,266" fill="#f2eee3"/>
+  <path d="M108 106L340 80" stroke="#3a1c00" stroke-opacity=".35" stroke-width="3"/>
+  <text x="118" y="146" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="18" letter-spacing="2" fill="#2a1400">AFRICAN</text>
+  <text x="118" y="172" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="18" letter-spacing="2" fill="#2a1400">HISTORY</text>
+  <text x="112" y="252" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="900" fill="#2a1400">101</text>
+  <text x="418" y="130" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#ff7a1a">UNIVERSITY EDITION</text>
+  <text x="418" y="176" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">ten lessons</text>
+  <text x="418" y="206" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">16 pages · free PDF</text>
+  <text x="418" y="248" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">print, copy, share</text>
+</svg>

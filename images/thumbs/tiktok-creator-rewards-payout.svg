@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="TikTok Creator Rewards payout: a phone playing a video with a coin beside it">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081a1e"/><stop offset="1" stop-color="#05090c"/></linearGradient>
+    <radialGradient id="g" cx=".2" cy=".3" r=".7"><stop offset="0" stop-color="#19e7ff" stop-opacity=".26"/><stop offset="1" stop-color="#4ee7ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#f2ffc4"/><stop offset="1" stop-color="#7ea600"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <rect x="74" y="40" width="176" height="330" rx="26" fill="#0d151a" stroke="#19e7ff" stroke-opacity=".55" stroke-width="3"/>
+  <rect x="124" y="54" width="76" height="7" rx="4" fill="#22333c"/>
+  <circle cx="162" cy="176" r="38" fill="#f6f3ec"/>
+  <path d="M150 156l30 20-30 20z" fill="#0d151a"/>
+  <rect x="98" y="250" width="128" height="12" rx="6" fill="#22333c"/>
+  <rect x="98" y="276" width="86" height="12" rx="6" fill="#22333c"/>
+  <g transform="translate(262 226)">
+    <path d="M0 20v26a54 22 0 0 0 108 0V20z" fill="#7ea600"/>
+    <ellipse cx="54" cy="20" rx="54" ry="22" fill="url(#face)"/>
+    <text x="54" y="30" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="900" fill="#0f1408">$</text>
+  </g>
+  <text x="396" y="126" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#19e7ff">TIKTOK REWARDS</text>
+  <text x="396" y="172" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">qualified views</text>
+  <text x="396" y="204" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">over one minute</text>
+  <text x="396" y="246" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#9c9cb0">10K followers to join</text>
+</svg>

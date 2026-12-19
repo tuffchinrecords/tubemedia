@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Brand deal checklist: four points to agree in writing, three of them ticked">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131810"/><stop offset="1" stop-color="#070907"/></linearGradient>
+    <radialGradient id="g" cx=".8" cy=".2" r=".72"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".24"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#b)"/>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <g>
+    <rect x="70" y="92" width="34" height="34" rx="8" fill="#c8ff2e"/>
+    <path d="M79 109l6 7 12 -14" fill="none" stroke="#0d1207" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="126" y="101" width="182" height="16" rx="8" fill="#2f3527"/>
+    <rect x="70" y="154" width="34" height="34" rx="8" fill="#c8ff2e"/>
+    <path d="M79 171l6 7 12 -14" fill="none" stroke="#0d1207" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="126" y="163" width="146" height="16" rx="8" fill="#2f3527"/>
+    <rect x="70" y="216" width="34" height="34" rx="8" fill="#c8ff2e"/>
+    <path d="M79 233l6 7 12 -14" fill="none" stroke="#0d1207" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="126" y="225" width="164" height="16" rx="8" fill="#2f3527"/>
+    <rect x="70" y="278" width="34" height="34" rx="8" fill="none" stroke="#c8ff2e" stroke-width="3"/>
+    <rect x="126" y="287" width="120" height="16" rx="8" fill="#2f3527"/>
+  </g>
+  <text x="372" y="122" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="19" letter-spacing="3.5" fill="#c8ff2e">CHECKLIST</text>
+  <text x="372" y="168" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#f6f3ec">what to agree in writing</text>
+  <text x="372" y="204" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" fill="#9c9cb0">fee · rights · exclusivity</text>
+  <text x="372" y="236" font-family="Helvetica Neue, Arial, sans-serif" font-size="19" fill="#9c9cb0">takedown · approval</text>
+</svg>
