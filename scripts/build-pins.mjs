@@ -32,7 +32,11 @@ const PINS = [
   { slug: 'youtube-1-million-views-pay', accent: LIME, kicker: 'YOUTUBE', lines: ['WHAT 1 MILLION', 'VIEWS PAY'], figure: '$400 – $12,000', note: 'long-form · by niche', motif: 'coin' },
   { slug: 'is-tiktok-creator-rewards-worth-it', accent: CYAN, kicker: 'TIKTOK REWARDS', lines: ['IS IT', 'WORTH IT?'], note: 'qualified views · what it pays', motif: 'check' },
   { slug: 'tiktok-brand-deal-rates', accent: PINK, kicker: 'TIKTOK DEALS', lines: ['BRAND DEAL', 'RATES'], figure: '$3 – $10', note: 'per 1,000 views', motif: 'bars' },
-  { slug: 'good-engagement-rate', accent: CYAN, kicker: 'ENGAGEMENT', lines: ['WHAT IS A', 'GOOD RATE?'], note: 'by platform and account size', motif: 'ring' }
+  { slug: 'good-engagement-rate', accent: CYAN, kicker: 'ENGAGEMENT', lines: ['WHAT IS A', 'GOOD RATE?'], note: 'by platform and account size', motif: 'ring' },
+  { slug: 'media-kit-examples', accent: VIOLET, kicker: 'MEDIA KIT', lines: ['MEDIA KIT', 'EXAMPLES'], note: 'audience · engagement · prices', motif: 'book' },
+  { slug: 'rate-card-examples', accent: LIME, kicker: 'RATE CARD', lines: ['RATE CARD', 'EXAMPLES'], figure: '$20 – $50', note: 'per 1,000 views · dedicated', motif: 'bars' },
+  { slug: 'invoice-examples', accent: PINK, kicker: 'INVOICES', lines: ['INVOICE', 'EXAMPLES'], note: 'tax · deposit · late fee', motif: 'check' },
+  { slug: 'tax-set-aside-by-country', accent: ORANGE, kicker: 'CREATOR TAX', lines: ['TAX SET-ASIDE', 'BY COUNTRY'], figure: '16.6% – 23.1%', note: 'at 60,000 net · 4 countries', motif: 'globe' }
 ];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
