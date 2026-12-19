@@ -353,114 +353,292 @@
     return c;
   };
 
-  const renderEarth = (d) => {
-    const c = document.createElement('canvas');
-    c.width = Math.round(W * d);
-    c.height = Math.round(H * d);
-    const g = c.getContext('2d');
-    const img = g.createImageData(c.width, c.height);
-    const data = img.data;
+  /* the Earth turns slowly in view: how the sphere is lit at each screen pixel
+     does not depend on the turn, so it is worked out once; each turn then only
+     samples the Earth's maps at the new longitude */
+  let eR = 0, eHaloW = 0, eRotU = 0, earthTop = 0, earthCtx = null, earthImg = null;
+  const eTurn = { n: 0, o: null, u: null, va: null, vb: null, fv: null, m: null, ar: null, ag: null, ab: null, ga: null, ca: null };
+  const SHOULDER = new Uint8Array(1536);
+  for (let k = 0; k < SHOULDER.length; k += 1) {
+    const v = k / 255;
+    SHOULDER[k] = Math.min(1, v / (1 + v * 0.12)) * 255;
+  }
+
+  const turnEarth = (rotU) => {
+    const t = eTurn;
+    if (!t.n || !earthCtx) return;
+    const data = earthImg.data;
+    for (let k = 0; k < t.n; k += 1) {
+      const uu = t.u[k] + rotU;
+      let u0 = Math.floor(uu);
+      const fu = uu - u0;
+      if (u0 >= EW) u0 -= EW;
+      const ub = u0 + 1 === EW ? 0 : u0 + 1;
+      const fv = t.fv[k] * 0.00392156862745098, gv = 1 - fv;
+      const fu1 = 1 - fu;
+      const w00 = fu1 * gv, w10 = fu * gv, w01 = fu1 * fv, w11 = fu * fv;
+      const ra = t.va[k] * EW, rb = t.vb[k] * EW;
+      const a00 = (ra + u0) * 3, a10 = (ra + ub) * 3, a01 = (rb + u0) * 3, a11 = (rb + ub) * 3;
+      const j00 = ra + u0, j10 = ra + ub, j01 = rb + u0, j11 = rb + ub;
+      const mk = t.m[k] * 9.575e-7;
+      const oc = eOcean[j00] * w00 + eOcean[j10] * w10 + eOcean[j01] * w01 + eOcean[j11] * w11;
+      const gw = oc * t.ga[k] * 1.2207e-4;
+      const ci = (eLight[j00] * w00 + eLight[j10] * w10 + eLight[j01] * w01 + eLight[j11] * w11) * t.ca[k] * 1.2207e-4;
+      const r = (eAlb[a00] * w00 + eAlb[a10] * w10 + eAlb[a01] * w01 + eAlb[a11] * w11) * mk + t.ar[k] * 0.0625 + gw + ci;
+      const g = (eAlb[a00 + 1] * w00 + eAlb[a10 + 1] * w10 + eAlb[a01 + 1] * w01 + eAlb[a11 + 1] * w11) * mk + t.ag[k] * 0.0625 + gw * 0.94 + ci * 0.72;
+      const b = (eAlb[a00 + 2] * w00 + eAlb[a10 + 2] * w10 + eAlb[a01 + 2] * w01 + eAlb[a11 + 2] * w11) * mk + t.ab[k] * 0.0625 + gw * 0.82 + ci * 0.36;
+      const d0 = t.o[k];
+      data[d0] = SHOULDER[r < 0 ? 0 : r >= 1535 ? 1535 : r | 0];
+      data[d0 + 1] = SHOULDER[g < 0 ? 0 : g >= 1535 ? 1535 : g | 0];
+      data[d0 + 2] = SHOULDER[b < 0 ? 0 : b >= 1535 ? 1535 : b | 0];
+      data[d0 + 3] = 255;
+    }
+    earthCtx.putImageData(earthImg, 0, 0);
+  };
+
+  const buildEarthBall = (d) => {
     /* the Earth fills the bottom of the hero as a large ball: its top is the limb */
     const R = Math.max(180, Math.min(Math.round(H * (W < 700 ? 0.3 : 0.52)), 640));
+    eR = R;
     const ecx = W / 2, ecy = horizon + R;
     const haloW = Math.max(14, R * 0.06);
-    for (let py = 0; py < c.height; py += 1) {
-      const y = (py + 0.5) / d;
-      for (let px = 0; px < c.width; px += 1) {
+    eHaloW = haloW;
+    /* the Sun's glare where it skims the limb: warm light held over the air */
+    const sd = Math.hypot(SUN.x, SUN.y) || 1;
+    const sgx = Math.max(10, Math.min(Math.max(10, W - 10), ecx + SUN.x / sd * R));
+    const sgy = ecy - Math.sqrt(Math.max(0, R * R - (sgx - ecx) * (sgx - ecx)));
+    const sgl = Math.max(80, R * 0.62);
+    earthTop = Math.max(0, Math.floor(horizon - Math.max(haloW * 3.2, sgl)));
+    eRotU = 0;
+    const cw = Math.max(1, Math.round(W * d)), ch = Math.max(1, Math.round((H - earthTop) * d));
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    earth = c;
+    earthCtx = c.getContext('2d');
+    earthImg = earthCtx.createImageData(cw, ch);
+    const data = earthImg.data;
+    const cap = cw * ch;
+    const eo = new Uint32Array(cap), eu = new Float32Array(cap), eva = new Uint16Array(cap), evb = new Uint16Array(cap);
+    const efv = new Uint8Array(cap), em = new Uint16Array(cap), ear = new Uint16Array(cap), eag = new Uint16Array(cap);
+    const eab = new Uint16Array(cap), ega = new Uint16Array(cap), eca = new Uint16Array(cap);
+    let n = 0;
+    for (let py = 0; py < ch; py += 1) {
+      const y = earthTop + (py + 0.5) / d;
+      for (let px = 0; px < cw; px += 1) {
         const x = (px + 0.5) / d;
         const dx = (x - ecx) / R, dy = (y - ecy) / R;
         const d2 = dx * dx + dy * dy;
-        const o = (py * c.width + px) * 4;
+        const oi = (py * cw + px) * 4;
+        /* the glare over this pixel, as light added (the canvas adds colour) */
+        const gt = Math.hypot(x - sgx, y - sgy) / sgl;
+        let gR = 0, gG = 0, gB = 0, gA = 0;
+        if (gt < 1) {
+          if (gt <= 0.3) {
+            const k = gt / 0.3;
+            gR = 107.1 - 63.75 * k; gG = 99.96 - 66.64 * k; gB = 87.36 - 63.9 * k;
+            gA = gR;
+          } else {
+            const k = 1 - (gt - 0.3) / 0.7;
+            gR = 43.35 * k; gG = 33.32 * k; gB = 23.46 * k;
+            gA = gR;
+          }
+        }
         if (d2 > 1) {
-          /* the air above the limb: a soft blue haze, warmer where the Sun lies low */
+          /* the air above the limb: it does not turn, so it is baked here */
           const dist = Math.sqrt(d2);
           const hgt = (dist - 1) * R;
-          if (hgt > haloW * 3.2) continue;
-          const nx = dx / dist, ny = dy / dist;
-          const sunSide = Math.max(0, nx * SUN.x + ny * SUN.y);
-          const a = Math.exp(-hgt / (haloW * 0.48)) * (0.1 + 0.42 * sunSide);
-          if (a < 0.004) continue;
-          const warm = Math.exp(-Math.pow((sunSide - 0.12) / 0.2, 2)) * 0.5;
-          data[o] = 96 + 150 * warm;
-          data[o + 1] = 148 - 40 * warm;
-          data[o + 2] = 232 - 120 * warm;
-          data[o + 3] = a * 255;
+          let aA = 0, aR = 0, aG = 0, aB = 0;
+          if (hgt <= haloW * 3.2) {
+            const nx2 = dx / dist, ny2 = dy / dist;
+            const sunSide = Math.max(0, nx2 * SUN.x + ny2 * SUN.y);
+            const a = Math.exp(-hgt / (haloW * 0.48)) * (0.1 + 0.42 * sunSide);
+            if (a >= 0.004) {
+              const warm = Math.exp(-Math.pow((sunSide - 0.12) / 0.2, 2)) * 0.5;
+              aR = 96 + 150 * warm; aG = 148 - 40 * warm; aB = 232 - 120 * warm;
+              aA = a * 255;
+            }
+          }
+          if (aA <= 0 && gA <= 0) continue;
+          const al = Math.min(255, aA + gA);
+          if (al < 1) continue;
+          const pr = (aR * aA) / 255 + gR;
+          const pg = (aG * aA) / 255 + gG;
+          const pb = (aB * aA) / 255 + gB;
+          data[oi] = Math.max(0, Math.min(255, (pr * 255) / al));
+          data[oi + 1] = Math.max(0, Math.min(255, (pg * 255) / al));
+          data[oi + 2] = Math.max(0, Math.min(255, (pb * 255) / al));
+          data[oi + 3] = al;
           continue;
         }
-        /* inside the Earth */
+        /* inside the Earth: keep the lighting for every turn, and sample the maps
+           at where the turn has brought this pixel */
         let nx = dx, ny = dy, nz = 0;
         if (d2 >= 1) { const k = 1 / Math.sqrt(d2); nx = dx * k; ny = dy * k; }
         else nz = Math.sqrt(1 - d2);
-        /* sample the Earth maps at this point, turned to the side put in view */
         const lonM = Math.atan2(nx, nz) + viewLon;
         let latM = Math.asin(ny < -1 ? -1 : ny > 1 ? 1 : ny) + viewLat;
         if (latM > 1.5) latM = 1.5; else if (latM < -1.5) latM = -1.5;
         const u = (lonM / (Math.PI * 2) + 0.5) * EW;
         const v = (0.5 - latM / Math.PI) * EH;
         const u0 = Math.floor(u), v0 = Math.floor(v);
-        const fu = u - u0, fv = v - v0;
-        const ua = ((u0 % EW) + EW) % EW, ub = (ua + 1) % EW;
+        const ua = ((u0 % EW) + EW) % EW;
         const va = v0 < 0 ? 0 : v0 >= EH ? EH - 1 : v0;
-        const vb = va < EH - 1 ? va + 1 : va;
-        const w00 = (1 - fu) * (1 - fv), w10 = fu * (1 - fv), w01 = (1 - fu) * fv, w11 = fu * fv;
-        const i00 = (va * EW + ua) * 3, i10 = (va * EW + ub) * 3, i01 = (vb * EW + ua) * 3, i11 = (vb * EW + ub) * 3;
-        let ar = (eAlb[i00] * w00 + eAlb[i10] * w10 + eAlb[i01] * w01 + eAlb[i11] * w11) / 255;
-        let ag = (eAlb[i00 + 1] * w00 + eAlb[i10 + 1] * w10 + eAlb[i01 + 1] * w01 + eAlb[i11 + 1] * w11) / 255;
-        let ab = (eAlb[i00 + 2] * w00 + eAlb[i10 + 2] * w10 + eAlb[i01 + 2] * w01 + eAlb[i11 + 2] * w11) / 255;
-        const j00 = va * EW + ua, j10 = va * EW + ub, j01 = vb * EW + ua, j11 = vb * EW + ub;
-        const ocean = (eOcean[j00] * w00 + eOcean[j10] * w10 + eOcean[j01] * w01 + eOcean[j11] * w11) / 255;
-        const light = (eLight[j00] * w00 + eLight[j10] * w10 + eLight[j01] * w01 + eLight[j11] * w11) / 255;
-        /* the bump normal, undoing nothing: the Earth's own turning is too slow to see */
-        const k00 = j00 * 3, k10 = j10 * 3, k01 = j01 * 3, k11 = j11 * 3;
-        let bx = (eNrm[k00] * w00 + eNrm[k10] * w10 + eNrm[k01] * w01 + eNrm[k11] * w11) / 127;
-        let by = (eNrm[k00 + 1] * w00 + eNrm[k10 + 1] * w10 + eNrm[k01 + 1] * w01 + eNrm[k11 + 1] * w11) / 127;
-        let bz = (eNrm[k00 + 2] * w00 + eNrm[k10 + 2] * w10 + eNrm[k01 + 2] * w01 + eNrm[k11 + 2] * w11) / 127;
-        let nl = Math.hypot(bx, by, bz) || 1;
-        bx /= nl; by /= nl; bz /= nl;
-        /* sunlight on the surface: the cloud tops are their own drifting layer */
         const mu0 = Math.max(0, nx * SUN.x + ny * SUN.y + nz * SUN.z);
         const day = Math.pow(mu0, 0.86);
-        let r = ar * day * 1.16, gg = ag * day * 1.16, b = ab * day * 1.16;
-        /* the air on the lit limb: blue scattering, warm where the Sun is low */
         const rim = Math.pow(1 - nz, 2.4);
         const sc = (0.04 + rim * 0.9) * Math.min(1, mu0 * 2.2);
-        r += 0.3 * sc; gg += 0.5 * sc; b += 1.0 * sc;
         const warm = Math.exp(-Math.pow((mu0 - 0.07) / 0.13, 2)) * rim;
-        r += 0.62 * warm; gg += 0.24 * warm; b += 0.06 * warm;
-        /* the Sun's glint on open water */
-        const ndh = Math.max(0, nx * HALF.x + ny * HALF.y + nz * HALF.z);
-        const glint = ocean * Math.pow(ndh, 70) * 1.5;
-        r += glint; gg += glint * 0.94; b += glint * 0.82;
-        /* city lights on the night side */
         const night = 1 - smooth(0, 0.16, mu0);
-        const city = light * night * 0.95;
-        r += city; gg += city * 0.72; b += city * 0.36;
-        r += 0.003; gg += 0.005; b += 0.01;
-        /* a soft shoulder keeps the bright cloud from clipping */
-        r = r / (1 + r * 0.12); gg = gg / (1 + gg * 0.12); b = b / (1 + b * 0.12);
-        data[o] = clamp01(r) * 255;
-        data[o + 1] = clamp01(gg) * 255;
-        data[o + 2] = clamp01(b) * 255;
-        data[o + 3] = 255;
+        const ndh = Math.max(0, nx * HALF.x + ny * HALF.y + nz * HALF.z);
+        eo[n] = oi;
+        eu[n] = ua + (u - u0);
+        eva[n] = va;
+        evb[n] = va < EH - 1 ? va + 1 : va;
+        efv[n] = Math.round((v - v0) * 255);
+        em[n] = Math.min(65535, Math.round(day * 1.16 * 4096));
+        ear[n] = Math.min(65535, Math.round(((0.3 * sc + 0.62 * warm + 0.003) * 255 + gR) * 16));
+        eag[n] = Math.min(65535, Math.round(((0.5 * sc + 0.24 * warm + 0.005) * 255 + gG) * 16));
+        eab[n] = Math.min(65535, Math.round(((1.0 * sc + 0.06 * warm + 0.01) * 255 + gB) * 16));
+        ega[n] = Math.min(65535, Math.round(Math.pow(ndh, 70) * 1.5 * 8192));
+        eca[n] = Math.min(65535, Math.round(night * 0.95 * 8192));
+        n += 1;
       }
     }
-    g.putImageData(img, 0, 0);
-    /* the Sun's glare where it skims the limb: warm light held over the air */
-    const sd = Math.hypot(SUN.x, SUN.y) || 1;
-    const gx = Math.max(10, Math.min(Math.max(10, W - 10), ecx + SUN.x / sd * R));
-    const gy = ecy - Math.sqrt(Math.max(0, R * R - (gx - ecx) * (gx - ecx)));
-    const gl = Math.max(80, R * 0.62);
-    const gd = g.createRadialGradient(gx, gy, 0, gx, gy, gl);
-    gd.addColorStop(0, 'rgba(255,238,208,.42)');
-    gd.addColorStop(0.3, 'rgba(255,196,138,.17)');
-    gd.addColorStop(1, 'rgba(255,160,90,0)');
-    g.globalCompositeOperation = 'lighter';
-    g.fillStyle = gd;
-    g.beginPath();
-    g.arc(gx, gy, gl, 0, 6.2832);
-    g.fill();
-    g.globalCompositeOperation = 'source-over';
-    return c;
+    const t = eTurn;
+    t.n = n; t.o = eo; t.u = eu; t.va = eva; t.vb = evb; t.fv = efv;
+    t.m = em; t.ar = ear; t.ag = eag; t.ab = eab; t.ga = ega; t.ca = eca;
+    turnEarth(0);
+  };
+
+  /* ---- a few fireworks far in the sky, and a flying saucer crossing it ---- */
+  const FW_COLS = [[200, 255, 46], [255, 46, 136], [25, 231, 255], [255, 230, 77], [123, 92, 255], [255, 122, 26]];
+  const bursts = [];
+  const burstAt = (now) => {
+    const x = W * (0.08 + rnd() * 0.84);
+    const y = H * 0.1 + rnd() * Math.max(40, horizon * 0.8);
+    const col = FW_COLS[Math.floor(rnd() * FW_COLS.length)];
+    const n = 9 + Math.floor(rnd() * 5);
+    const speed = 15 + rnd() * 14;
+    const sparks = [];
+    for (let i = 0; i < n; i += 1) {
+      const a = (i / n) * Math.PI * 2 + rnd() * 0.6;
+      sparks.push({ a: a, sp: speed * (0.55 + rnd() * 0.55), r: 1 + rnd() * 0.9 });
+    }
+    bursts.push({ x: x, y: y, t0: now, col: col, sparks: sparks, life: 1000 + rnd() * 600, size: 0.75 + rnd() * 0.6 });
+    if (bursts.length > 5) bursts.shift();
+  };
+  const drawFireworks = (now) => {
+    if (!bursts.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = bursts.length - 1; i >= 0; i -= 1) {
+      const b = bursts[i];
+      const age = now - b.t0;
+      if (age >= b.life || age < 0) { bursts.splice(i, 1); continue; }
+      const p = age / b.life;
+      const fade = Math.pow(1 - p, 1.6);
+      const c = b.col;
+      const rgb = c[0] + ',' + c[1] + ',' + c[2] + ',';
+      /* the flash at the heart, swelling and fading */
+      const r0 = Math.max(2, (3 + 26 * Math.pow(p, 0.55)) * b.size);
+      const flash = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r0);
+      flash.addColorStop(0, 'rgba(' + rgb + (0.45 * fade).toFixed(3) + ')');
+      flash.addColorStop(0.5, 'rgba(' + rgb + (0.14 * fade).toFixed(3) + ')');
+      flash.addColorStop(1, 'rgba(' + rgb + '0)');
+      ctx.fillStyle = flash;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, r0, 0, 6.2832);
+      ctx.fill();
+      /* the sparks flying out and dropping a little */
+      for (let j = 0; j < b.sparks.length; j += 1) {
+        const s = b.sparks[j];
+        const d = s.sp * (1 - Math.pow(1 - p, 2.2)) * 2.4;
+        const sx = b.x + Math.cos(s.a) * d;
+        const sy = b.y + Math.sin(s.a) * d + p * p * 16;
+        const a = fade * (0.5 + 0.5 * Math.sin(j * 2.1 + age * 0.02));
+        if (a <= 0.02) continue;
+        ctx.fillStyle = 'rgba(' + rgb + a.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r * (0.6 + 0.5 * (1 - p)), 0, 6.2832);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  };
+
+  const UFO_CYCLE = 64000;
+  const drawUfo = (now) => {
+    const u = (now % UFO_CYCLE) / UFO_CYCLE;
+    if (u > 0.55) return;
+    const p = u / 0.55;
+    const s = Math.max(0.6, Math.min(W / 330, 1.1));
+    const x = -70 * s + p * (W + 140 * s);
+    const bob = Math.sin(now * 0.0011) * 6;
+    const y = horizon - Math.max(60, H * 0.115) + bob;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    /* a faint beam under the disc */
+    const beam = ctx.createLinearGradient(0, 6, 0, 92);
+    beam.addColorStop(0, 'rgba(150,235,255,.16)');
+    beam.addColorStop(1, 'rgba(150,235,255,0)');
+    ctx.fillStyle = beam;
+    ctx.beginPath();
+    ctx.moveTo(-8, 6);
+    ctx.lineTo(8, 6);
+    ctx.lineTo(30, 92);
+    ctx.lineTo(-30, 92);
+    ctx.closePath();
+    ctx.fill();
+    /* a soft glow under the hull */
+    ctx.globalCompositeOperation = 'lighter';
+    const glow = ctx.createRadialGradient(0, 8, 2, 0, 8, 40);
+    glow.addColorStop(0, 'rgba(120,215,255,.2)');
+    glow.addColorStop(1, 'rgba(120,215,255,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.ellipse(0, 8, 40, 16, 0, 0, 6.2832);
+    ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    /* the hull: a dark metal disc with a glass dome */
+    const hull = ctx.createLinearGradient(0, -8, 0, 9);
+    hull.addColorStop(0, '#414c63');
+    hull.addColorStop(0.45, '#1d2433');
+    hull.addColorStop(1, '#0c1017');
+    ctx.fillStyle = hull;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 26, 8, 0, 0, 6.2832);
+    ctx.fill();
+    const dome = ctx.createLinearGradient(0, -13, 0, -4);
+    dome.addColorStop(0, 'rgba(160,240,255,.9)');
+    dome.addColorStop(1, 'rgba(60,130,180,.8)');
+    ctx.fillStyle = dome;
+    ctx.beginPath();
+    ctx.ellipse(0, -4, 10.5, 7.5, 0, Math.PI, 0);
+    ctx.fill();
+    /* a glint on the dome and a rim line on the hull */
+    ctx.fillStyle = 'rgba(235,250,255,.55)';
+    ctx.beginPath();
+    ctx.ellipse(-3.4, -8, 3, 1.6, -0.5, 0, 6.2832);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(170,230,255,.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 26, 8, 0, 0, Math.PI);
+    ctx.stroke();
+    /* the lights around the rim, each blinking on its own beat */
+    for (let i = 0; i < 5; i += 1) {
+      const a = Math.PI * (0.14 + i * 0.18);
+      const lx = Math.cos(a) * 21.5, ly = Math.sin(a) * 6.4 + 1.6;
+      const on = 0.35 + 0.65 * Math.max(0, Math.sin(now * 0.004 + i * 1.9));
+      ctx.fillStyle = i === 2 ? 'rgba(255,80,140,' + (on * 0.9).toFixed(2) + ')'
+        : 'rgba(255,236,150,' + (on * 0.85).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.arc(lx, ly, 1.3, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.restore();
   };
 
   /* the clouds redrawn at a low rate, drifting slowly across the Earth */
@@ -893,7 +1071,7 @@
     fadeBot.addColorStop(0, 'rgba(10,10,12,0)');
     fadeBot.addColorStop(1, 'rgba(10,10,12,.96)');
     stars = buildStars(dpr);
-    earth = renderEarth(Math.min(dpr, lowPower ? 1 : 1.5));
+    buildEarthBall(Math.min(dpr, lowPower ? 1 : 1.5));
     clouds = null;
     cOffset = 0;
     renderClouds(dpr);
@@ -926,7 +1104,8 @@
       }
       ctx.globalCompositeOperation = 'source-over';
     }
-    /* the space station far out, and the rocket climbing to dock with it */
+    /* the fireworks far in the sky, and the space station climbing to dock */
+    drawFireworks(now);
     const st = stationAt(t);
     drawStation(t, st);
     drawRocket(t);
@@ -948,8 +1127,10 @@
     const tilt = 0.065 * Math.sin(t * 0.0000785);
     renderMoon(mp.x, mp.y, spin, tilt);
     /* the Earth covers the Moon when it sets behind the limb */
-    if (earth) ctx.drawImage(earth, 0, 0, W, H);
+    if (earth) ctx.drawImage(earth, 0, earthTop, W, H - earthTop);
     if (clouds) ctx.drawImage(clouds, 0, horizon - 6, W, H - horizon + 10);
+    /* the saucer crossing the sky now and then */
+    drawUfo(now);
     /* blend into the page above and below */
     ctx.fillStyle = fadeTop;
     ctx.fillRect(0, 0, W, Math.min(72, H * 0.12));
@@ -958,7 +1139,7 @@
   };
 
   /* ---- running, paused off-screen and for reduced motion ---- */
-  let raf = 0, running = false, onScreen = true, t0 = 0, last = 0, lastCloud = 0;
+  let raf = 0, running = false, onScreen = true, t0 = 0, last = 0, lastCloud = 0, lastTurn = 0, nextBurst = 0;
 
   const still = () => {
     /* the Moon high, and the rocket mid-flight toward the station */
@@ -973,6 +1154,20 @@
     last = now;
     /* the loop opens with the Moon already up near the Earth and the rocket lifting off */
     const t = performance.now() - t0 + RK0;
+    /* the Earth turns slowly in view, and the clouds drift faster over it */
+    if (now - lastTurn > (lowPower ? 420 : 190)) {
+      lastTurn = now;
+      eRotU += lowPower ? 0.34 : 0.25;
+      if (eRotU >= EW) eRotU -= EW;
+      turnEarth(eRotU);
+    }
+    /* a few fireworks far in the sky now and then */
+    if (!nextBurst) nextBurst = now + 900;
+    if (now > nextBurst) {
+      burstAt(now);
+      if (rnd() < 0.3) burstAt(now);
+      nextBurst = now + (lowPower ? 2600 : 1500) + rnd() * 2600;
+    }
     /* clouds creep across the Earth every sixth of a second */
     if (!lowPower && now - lastCloud > 150) {
       lastCloud = now;
