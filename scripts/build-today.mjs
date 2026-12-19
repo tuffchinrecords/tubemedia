@@ -147,6 +147,25 @@ const readJson = async (file) => {
   }
 };
 
+/* the sitemap's lastmod for a page that was just written, so Google sees the
+   page changed today without anyone editing the sitemap by hand */
+const touchSitemap = async (relPath) => {
+  const file = path.join(ROOT, 'sitemap.xml');
+  let xml = '';
+  try {
+    xml = await readFile(file, 'utf8');
+  } catch (e) {
+    return;
+  }
+  const loc = '(<loc>https://youtubemedia\\.com/' + relPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc>\\s*<lastmod>)(\\d{4}-\\d{2}-\\d{2})(</lastmod>)';
+  const day = new Date().toISOString().slice(0, 10);
+  const next = xml.replace(new RegExp(loc), (m, a, d, b) => a + day + b);
+  if (next !== xml) {
+    await writeFile(file, next);
+    console.log('sitemap.xml: lastmod for ' + relPath + ' set to ' + day + '.');
+  }
+};
+
 let changed = 0;
 /* a bot run writes only its own page: market.yml runs it with "market" and
    forex.yml with "forex", so the two jobs never edit the same file and their
@@ -155,10 +174,16 @@ const only = process.argv.slice(2).filter((a) => a === 'market' || a === 'forex'
 const want = (name) => (only.length ? only.indexOf(name) > -1 : true);
 if (want('market')) {
   const market = await readJson('market/snapshot.json');
-  if (market) changed += await swap('market/index.html', '<!-- mk-today -->', '<!-- /mk-today -->', marketBlock(market));
+  if (market && await swap('market/index.html', '<!-- mk-today -->', '<!-- /mk-today -->', marketBlock(market))) {
+    changed += 1;
+    await touchSitemap('market/index.html');
+  }
 }
 if (want('forex')) {
   const forex = await readJson('forex/snapshot.json');
-  if (forex) changed += await swap('forex/index.html', '<!-- fx-today -->', '<!-- /fx-today -->', forexBlock(forex));
+  if (forex && await swap('forex/index.html', '<!-- fx-today -->', '<!-- /fx-today -->', forexBlock(forex))) {
+    changed += 1;
+    await touchSitemap('forex/index.html');
+  }
 }
 console.log('Done: ' + changed + ' page(s) written.');
