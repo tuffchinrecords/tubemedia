@@ -1,0 +1,49 @@
+name: Draw share cards
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-cards.mjs'
+      - '.github/workflows/cards.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install rsvg-convert
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Draw the cards and turn them into PNG
+        run: |
+          node scripts/build-cards.mjs
+          mkdir -p images/og
+          for f in images/og/*.svg; do
+            rsvg-convert -w 1200 -h 630 "$f" -o "${f%.svg}.png"
+          done
+          ls -la images/og/*.png | head -40
+
+      - name: Commit the cards if they changed
+        run: |
+          git config user.name "tubemedia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add images/og 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No card changes."
+          else
+            git commit -m "Draw the share cards"
+            git pull --rebase origin main || true
+            git push
+          fi
