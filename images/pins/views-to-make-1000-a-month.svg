@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1500" width="1000" height="1500" role="img" aria-label="HOW MANY VIEWS FOR $1,000 — Tube Media">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12121a"/><stop offset="1" stop-color="#07070b"/></linearGradient>
+  <radialGradient id="glow" cx=".84" cy=".12" r=".7"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".26"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1000" height="1500" fill="url(#bg)"/>
+<rect width="1000" height="1500" fill="url(#glow)"/>
+<rect x="80" y="96" width="96" height="96" rx="24" fill="#c8ff2e"/>
+<text x="128" y="164" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="46" font-weight="900" fill="#0d1008">TM</text>
+<text x="200" y="160" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="44" letter-spacing="8" fill="#f6f3ec" textLength="238" lengthAdjust="spacingAndGlyphs">TUBEMEDIA</text>
+<path d="M80 232H920" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="80" y="330" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" letter-spacing="6" fill="#c8ff2e" textLength="286" lengthAdjust="spacingAndGlyphs">CREATOR INCOME</text>
+<text x="80" y="486" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="94" fill="#f6f3ec" textLength="451" lengthAdjust="spacingAndGlyphs">HOW MANY</text>
+  <text x="80" y="584" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="94" fill="#f6f3ec" textLength="508" lengthAdjust="spacingAndGlyphs">VIEWS FOR</text>
+  <text x="80" y="682" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="94" fill="#f6f3ec" textLength="338" lengthAdjust="spacingAndGlyphs">$1,000</text>
+<text x="80" y="746" font-family="Helvetica Neue, Arial, sans-serif" font-size="46" fill="#9c9cb0" textLength="193" lengthAdjust="spacingAndGlyphs">a month</text>
+  <g transform="translate(214 790) scale(0.816)"><circle cx="350" cy="310" r="240" fill="none" stroke="#c8ff2e" stroke-width="16" stroke-opacity=".35"/><circle cx="350" cy="310" r="160" fill="none" stroke="#c8ff2e" stroke-width="16" stroke-opacity=".65"/><circle cx="350" cy="310" r="80" fill="none" stroke="#c8ff2e" stroke-width="16"/><circle cx="350" cy="310" r="26" fill="#c8ff2e"/></g>
+<path d="M80 1320H920" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="80" y="1388" font-family="Helvetica Neue, Arial, sans-serif" font-size="21" fill="#cfcdc4" textLength="693" lengthAdjust="spacingAndGlyphs">youtubemedia.com/guides/views-to-make-1000-a-month.html</text>
+<text x="80" y="1440" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" fill="#9c9cb0" textLength="672" lengthAdjust="spacingAndGlyphs">Free · no sign-up · 2026 estimates, not financial advice</text>
+</svg>
