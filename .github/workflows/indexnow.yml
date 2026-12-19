@@ -35,11 +35,6 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Show the commit being checked
-        run: |
-          git log --oneline -3
-          git diff --name-only HEAD^ HEAD | head -20 || true
-
       - name: Send the changed pages to IndexNow
         env:
           # the commit the branch was at before this push (empty on a manual run)
