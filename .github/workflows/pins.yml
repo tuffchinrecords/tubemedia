@@ -1,0 +1,49 @@
+name: Draw Pinterest pin images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-pins.mjs'
+      - '.github/workflows/pins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install rsvg-convert
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Draw the pins and turn them into PNG
+        run: |
+          node scripts/build-pins.mjs
+          mkdir -p images/pins
+          for f in images/pins/*.svg; do
+            rsvg-convert -w 1000 -h 1500 "$f" -o "${f%.svg}.png"
+          done
+          ls -la images/pins/*.png | head -20
+
+      - name: Commit the pins if they changed
+        run: |
+          git config user.name "tubemedia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add images/pins 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No pin changes."
+          else
+            git commit -m "Draw the Pinterest pins"
+            git pull --rebase origin main || true
+            git push
+          fi
