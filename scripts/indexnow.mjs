@@ -30,8 +30,9 @@ const pageOf = (file) => {
 
 const git = (args) => {
   try {
-    return execFileSync('git', args, { encoding: 'utf8' });
+    return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (e) {
+    console.error('git ' + args.join(' ') + ': ' + String((e && e.message) || e).split('\n')[0]);
     return '';
   }
 };
