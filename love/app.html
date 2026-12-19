@@ -142,7 +142,7 @@
           <div class="chips" id="lv-interests" role="group" aria-label="Your interests" style="margin-top:.6rem"></div>
           <p class="live-result" id="lv-live" aria-live="polite"></p>
           <button class="btn" type="submit">Save profile</button>
-          <p class="form-note">Saved to your account on this site’s server, so your profile, matches and chats come back when you sign in on another device. Only a scrypt hash of your password is kept — never the password itself. You must be 18 or over.</p>
+          <p class="form-note">Saved to your account on this site’s server, so your profile, matches and chats come back when you sign in on another device. Only a salted PBKDF2-SHA256 hash of your password is kept — never the password itself. You must be 18 or over.</p>
           <div class="sky-row">
             <button class="sky-btn" type="button" id="lv-signout">Sign out</button>
             <button class="sky-btn" type="button" id="lv-reset">Reset my Love data</button>
@@ -231,7 +231,7 @@
     <div class="wrap">
       <div class="article">
         <h2>What Tube Media Love is</h2>
-        <p>Tube Media Love is a free dating social network with real email accounts. You sign up with an email address and a password (stored only as a scrypt hash on the site's server, never as text), then fill in a short profile — a name, your age, your city, what you are looking for, a line about you and the interests that matter to you. Your profile, likes, matches and chats are kept with your account, so they come back when you sign in again — including on another device. The people you see in Discover are other Love accounts who filled in a profile, and a mutual like opens a real chat that shows up on their phone.</p>
+        <p>Tube Media Love is a free dating social network with real email accounts. You sign up with an email address and a password (stored only as a salted PBKDF2-SHA256 hash on the site's server, never as text), then fill in a short profile — a name, your age, your city, what you are looking for, a line about you and the interests that matter to you. Your profile, likes, matches and chats are kept with your account, so they come back when you sign in again — including on another device. The people you see in Discover are other Love accounts who filled in a profile, and a mutual like opens a real chat that shows up on their phone.</p>
         <p>Two things make it different: <strong>AI matchmaking</strong> that explains every match with reasons instead of a mysterious order, and an <strong>AI wingman</strong> that writes the sentence you actually send — the opener, the reply, and a check on what you typed before you send it. The AI runs in your browser and is rule-based.</p>
         <h2>The right sentence, not just a message</h2>
         <p>Most conversations on dating apps die in the first line. “Hey” gives the other person nothing to answer; “you are beautiful” gets forgotten; “send me your bank card” ends everything. The wingman flips that around: it looks at what you share, uses the other person's name once, says one specific thing about them and asks one easy question. It stays light, honest and short — and it never pressures anyone.</p>
@@ -311,7 +311,7 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© <span data-year>2026</span> Tube Media. Tube Media Love uses email accounts stored on this site's server: only a scrypt hash of your password is kept, and your profile, matches and chats are kept with your account. The people you see are other accounts who filled in a profile and the AI wingman is rule-based. 18+ only. Never send money to a match. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+    <p>© <span data-year>2026</span> Tube Media. Tube Media Love uses email accounts stored on this site's server: only a salted PBKDF2-SHA256 hash of your password is kept, and your profile, matches and chats are kept with your account. The people you see are other accounts who filled in a profile and the AI wingman is rule-based. 18+ only. Never send money to a match. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
   </div>
 </footer>
 
