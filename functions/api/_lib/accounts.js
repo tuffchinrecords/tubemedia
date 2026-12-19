@@ -5,7 +5,7 @@
 
 export const COOKIE = 'tm_session';
 export const SESSION_DAYS = 30;
-const ITER = 150000;
+const ITER = 100000;
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 
 export const json = (body, status, extra) => new Response(JSON.stringify(body), {
