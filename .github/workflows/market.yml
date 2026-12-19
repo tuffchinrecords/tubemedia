@@ -35,7 +35,7 @@ jobs:
         run: node scripts/fetch-market.mjs
 
       - name: Write today's numbers into the market page
-        run: node scripts/build-today.mjs
+        run: node scripts/build-today.mjs market
 
       - name: Commit market/snapshot.json if it changed
         run: |

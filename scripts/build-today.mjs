@@ -148,8 +148,17 @@ const readJson = async (file) => {
 };
 
 let changed = 0;
-const market = await readJson('market/snapshot.json');
-if (market) changed += await swap('market/index.html', '<!-- mk-today -->', '<!-- /mk-today -->', marketBlock(market));
-const forex = await readJson('forex/snapshot.json');
-if (forex) changed += await swap('forex/index.html', '<!-- fx-today -->', '<!-- /fx-today -->', forexBlock(forex));
+/* a bot run writes only its own page: market.yml runs it with "market" and
+   forex.yml with "forex", so the two jobs never edit the same file and their
+   commits do not collide */
+const only = process.argv.slice(2).filter((a) => a === 'market' || a === 'forex');
+const want = (name) => (only.length ? only.indexOf(name) > -1 : true);
+if (want('market')) {
+  const market = await readJson('market/snapshot.json');
+  if (market) changed += await swap('market/index.html', '<!-- mk-today -->', '<!-- /mk-today -->', marketBlock(market));
+}
+if (want('forex')) {
+  const forex = await readJson('forex/snapshot.json');
+  if (forex) changed += await swap('forex/index.html', '<!-- fx-today -->', '<!-- /fx-today -->', forexBlock(forex));
+}
 console.log('Done: ' + changed + ' page(s) written.');

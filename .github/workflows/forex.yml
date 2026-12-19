@@ -34,7 +34,7 @@ jobs:
         run: node scripts/fetch-forex.mjs
 
       - name: Write today's rates into the forex page
-        run: node scripts/build-today.mjs
+        run: node scripts/build-today.mjs forex
 
       - name: Commit forex/snapshot.json if it changed
         run: |
