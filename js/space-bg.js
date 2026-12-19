@@ -49,9 +49,11 @@
   let seed = 0x9e3779b9;
   const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
 
-  /* the Sun's direction (x right, y down, z towards the reader): upper left, in front */
+  /* the Sun's direction (x right, y down, z towards the reader): upper right, in front —
+     the same side of the sky the Sun is painted on, so the Moon and the Earth are lit
+     from where it actually is */
   const SUN = (() => {
-    const x = -0.52, y = -0.40, z = 0.75, l = Math.hypot(x, y, z);
+    const x = 0.52, y = -0.40, z = 0.75, l = Math.hypot(x, y, z);
     return { x: x / l, y: y / l, z: z / l };
   })();
   /* the half vector for the sun glint on water */
@@ -781,54 +783,73 @@
     ctx.drawImage(moonCan, cx - box / (2 * ms), cy - box / (2 * ms), box / ms, box / ms);
   };
 
-  /* ---- the Sun: a small hot disc far off, with a soft corona that breathes ---- */
-  let sunCan = null, sunCtx = null, sunImg = null, sunBox = 0, sunS = 1;
-  const renderSun = (cx, cy, breathe) => {
+  /* ---- the Sun: a small burning sphere far off — white-hot in the middle and
+     deep orange at the limb, with granulation and two sunspots that turn slowly
+     round with the surface ---- */
+  let sunCan = null, sunCtx = null, sunImg = null, sunBox = 0, sunS = 1, sunAng = 0;
+  const renderSun = (cx, cy, t) => {
     const ms = Math.min(dpr, lowPower ? 1 : 1.6);
     const R = Math.max(4, mr * 0.38 * ms);
     const box = Math.round(R * 2 + 4);
-    if (!sunCan || sunBox !== box) {
+    /* the surface turns about once every five minutes, in small steps */
+    const ang = Math.round(t * 0.000021 * 200) / 200;
+    if (!sunCan || sunBox !== box || sunAng !== ang) {
       sunCan = document.createElement('canvas');
       sunCan.width = box; sunCan.height = box;
       sunCtx = sunCan.getContext('2d');
       sunImg = sunCtx.createImageData(box, box);
       sunBox = box;
       sunS = ms;
+      sunAng = ang;
+      const ca = Math.cos(ang), sa = Math.sin(ang);
       const data = sunImg.data;
       const c0 = box / 2;
+      /* two sunspots: small and cool against the boiling surface */
+      const spots = [[-0.36, -0.28, 0.15], [0.26, 0.32, 0.11]];
       for (let py = 0; py < box; py += 1) {
         const y0 = (py + 0.5 - c0) / R;
         for (let px = 0; px < box; px += 1) {
           const x0 = (px + 0.5 - c0) / R;
           const r2 = x0 * x0 + y0 * y0;
           const o = (py * box + px) * 4;
-          if (r2 > 1.03) { data[o + 3] = 0; continue; }
-          /* limb darkening: the disc is white-hot in the middle and orange at the rim */
+          if (r2 > 1.012) { data[o + 3] = 0; continue; }
+          /* a ball, not a disc: the surface turns away from us at the rim, where
+             its light falls off — white hot in the middle, orange at the edge */
           const k = Math.pow(Math.sqrt(clamp01(1 - r2)), 0.55);
-          /* granulation: brighter cells and darker lanes across the surface */
-          const g = 0.9 + 0.22 * fbm(x0 * 6 + 2.3, y0 * 6 - 1.1, 3, 71);
-          const edge = smooth(1.03, 0.9, r2);
-          data[o] = 255 * clamp01((0.94 + 0.06 * k) * g);
-          data[o + 1] = 255 * clamp01((0.42 + 0.56 * k) * g);
-          data[o + 2] = 255 * clamp01((0.06 + 0.86 * Math.pow(k, 2.2)) * g);
-          data[o + 3] = edge * 255;
+          const hot = smooth(0.15, 0.92, k);
+          const dim = 0.7 + 0.3 * k;
+          /* where this pixel sits on the turning surface */
+          const tx = x0 * ca - y0 * sa, ty = x0 * sa + y0 * ca;
+          let spot = 0;
+          for (let i = 0; i < spots.length; i += 1) {
+            const dx = tx - spots[i][0], dy = ty - spots[i][1];
+            spot = Math.max(spot, 1 - smooth(0.5, 1.05, Math.hypot(dx, dy) / spots[i][2]));
+          }
+          /* granulation: the bright cells and darker lanes of the surface */
+          const gran = 0.955 + 0.09 * fbm(tx * 5 + 4.2, ty * 5 - 2.6, 3, 71);
+          const lift = dim * gran * (1 - 0.4 * spot);
+          data[o] = 255 * clamp01((0.9 + 0.1 * hot) * lift + 0.08 * hot);
+          data[o + 1] = 255 * clamp01((0.62 + 0.36 * hot) * lift + 0.05 * hot);
+          data[o + 2] = 255 * clamp01((0.3 + 0.7 * hot) * lift * (0.8 + 0.2 * hot));
+          data[o + 3] = smooth(1.012, 0.985, r2) * 255;
         }
       }
       sunCtx.putImageData(sunImg, 0, 0);
     }
-    /* the corona spreads over the sky with the light, never over the disc */
+    /* the corona: a tight glare just off the limb, gone within a few radii */
+    const Rc = R / sunS;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.translate(cx, cy);
-    ctx.globalAlpha = breathe;
-    const halo = ctx.createRadialGradient(0, 0, R * 0.7, 0, 0, R * 4.6);
-    halo.addColorStop(0, 'rgba(255,208,124,.5)');
-    halo.addColorStop(0.26, 'rgba(255,172,74,.18)');
-    halo.addColorStop(0.6, 'rgba(255,140,52,.05)');
-    halo.addColorStop(1, 'rgba(255,120,40,0)');
+    const halo = ctx.createRadialGradient(0, 0, Rc * 0.9, 0, 0, Rc * 5.2);
+    halo.addColorStop(0, 'rgba(255,250,232,.46)');
+    halo.addColorStop(0.12, 'rgba(255,236,190,.26)');
+    halo.addColorStop(0.34, 'rgba(255,206,130,.08)');
+    halo.addColorStop(0.7, 'rgba(255,180,96,.02)');
+    halo.addColorStop(1, 'rgba(255,160,80,0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(0, 0, R * 4.6, 0, 6.2832);
+    ctx.arc(0, 0, Rc * 5.2, 0, 6.2832);
     ctx.fill();
     ctx.restore();
     ctx.drawImage(sunCan, cx - box / (2 * sunS), cy - box / (2 * sunS), box / sunS, box / sunS);
@@ -1172,12 +1193,11 @@
       }
       ctx.globalCompositeOperation = 'source-over';
     }
-    /* the Sun, small and far off in the top corner of the sky, its corona
-       breathing slowly */
+    /* the Sun, small and far off in the top corner of the sky */
     const sunR = mr * 0.38;
     const sunX = W - Math.max(18, mr * 0.9);
     const sunY = Math.min(72, H * 0.12) + sunR + 4;
-    renderSun(sunX, sunY, 0.88 + 0.12 * Math.sin(t * 0.0005));
+    renderSun(sunX, sunY, t);
     /* the fireworks far in the sky, and the space station climbing to dock */
     drawFireworks(now);
     const st = stationAt(t);
