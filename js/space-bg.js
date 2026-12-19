@@ -1300,6 +1300,13 @@
   const onResize = () => {
     window.clearTimeout(resized);
     resized = window.setTimeout(() => {
+      /* only a real change of size is worth a new Earth and new stars: a nudge of
+         the hero's box (a card above it changing height) keeps the picture */
+      const r = hero.getBoundingClientRect();
+      const w = Math.max(240, Math.round(hero.clientWidth || r.width || 320));
+      const h = Math.max(220, Math.round(hero.clientHeight || r.height || 420));
+      const d = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.5);
+      if (w === W && h === H && d === dpr) return;
       size();
       if (running) last = 0; else still();
     }, 160);
