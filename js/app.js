@@ -4004,9 +4004,53 @@
     if (ta) ta.value = '<iframe src="https://youtubemedia.com/tools/' + file + '?embed=1" title="Tube Media calculator" width="100%" height="760" style="border:0" loading="lazy"></iframe>';
   };
 
+  /* a guide's own row at the foot: a Pinterest pin of the page (the image search
+     this audience uses) and the embed snippet of the calculator it is built on,
+     so a creator page that uses it links back to the tool */
+  const initGuideShare = () => {
+    if (document.body.dataset.page !== 'guide') return;
+    const main = document.getElementById('main');
+    if (!main) return;
+    const url = location.href.split('#')[0];
+    const title = document.title.replace(/\s*[|—]\s*Tube Media\s*$/, '');
+    const media = 'https://youtubemedia.com/images/og/tube-media.png';
+    const first = document.querySelector('.article-foot a.btn');
+    const href = first && first.getAttribute('href') ? first.getAttribute('href') : '';
+    const tool = (href.match(/([\w-]+)\.html/) || [])[1] || 'earnings-calculator';
+    const toolName = tool.replace(/-/g, ' ');
+    const pin = 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(url)
+      + '&media=' + encodeURIComponent(media) + '&description=' + encodeURIComponent(title);
+    const sec = document.createElement('section');
+    sec.className = 'section';
+    sec.innerHTML = '<div class="wrap"><div class="article">'
+      + '<h2>Pin it, or embed the calculator</h2>'
+      + '<p>Save this guide to a Pinterest board for the next time you price something, or put the '
+      + 'calculator it is built on — the <a href="../tools/' + tool + '.html">' + toolName + '</a> — on your own page '
+      + 'or in a newsletter. The embed opens the calculator on its own, without the rest of Tube Media around it.</p>'
+      + '<div class="sky-row"><a class="sky-btn" href="' + pin + '" target="_blank" rel="noopener">Pin this guide on Pinterest</a></div>'
+      + '<div class="field"><label for="guide-embed-code">Embed code</label>'
+      + '<textarea id="guide-embed-code" class="tpl" rows="3" readonly></textarea></div>'
+      + '<button class="btn btn--sm" type="button" id="guide-embed-copy">Copy embed code</button>'
+      + '</div></div>';
+    main.appendChild(sec);
+    const ta = sec.querySelector('#guide-embed-code');
+    if (ta) ta.value = '<iframe src="https://youtubemedia.com/tools/' + tool + '.html?embed=1" title="Tube Media ' + toolName + '" width="100%" height="760" style="border:0" loading="lazy"></iframe>';
+    const btn = sec.querySelector('#guide-embed-copy');
+    if (btn && ta) {
+      btn.addEventListener('click', () => {
+        copyText(ta.value).then((ok) => {
+          const old = btn.textContent;
+          btn.textContent = ok ? 'Copied' : 'Select and copy';
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+      });
+    }
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
+  initGuideShare();
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();

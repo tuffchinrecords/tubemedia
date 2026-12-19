@@ -1,0 +1,39 @@
+name: Tell IndexNow which pages changed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'news.json'
+      - 'market/snapshot.json'
+      - 'forex/snapshot.json'
+      - 'scripts/indexnow.mjs'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Send every page in sitemap.xml instead of the changed ones'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          # two commits: the one before and the one being pushed
+          fetch-depth: 2
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Send the changed pages to IndexNow
+        run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
