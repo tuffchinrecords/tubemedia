@@ -216,7 +216,15 @@
     const current = () => detail || items.find((x) => x.symbol === sel) || null;
 
     const setHead = (it) => {
-      if (!it) return;
+      if (!it) {
+        /* a symbol that is not in the list and has no chart: name the one that
+           was asked for instead of leaving another name above a blank price */
+        if (NAME) NAME.textContent = sel.replace(/^\^/, '');
+        if (META) META.textContent = sel + ' · USD';
+        if (PRICE) PRICE.textContent = '—';
+        if (CHG) { CHG.textContent = '—'; CHG.className = 'mk-chg'; }
+        return;
+      }
       if (NAME) NAME.textContent = it.name;
       if (META) META.textContent = it.label + (it.exchange ? ' · ' + it.exchange : '') + ' · ' + (it.currency || 'USD');
       if (PRICE) PRICE.textContent = money(it.price, it.currency);
@@ -308,8 +316,14 @@
       });
     };
 
+    let tapeKey = '';
     const renderTape = () => {
       if (!TAPE) return;
+      /* the quotes refresh every minute; when none of them changed the strip is
+         left alone, so its scroll never shifts */
+      const key = items.map((it) => it.symbol + '|' + it.price + '|' + it.changePct).join(' ');
+      if (key === tapeKey) return;
+      tapeKey = key;
       TAPE.textContent = '';
       items.concat(items).forEach((it) => {
         const s = document.createElement('span');

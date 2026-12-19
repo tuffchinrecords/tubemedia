@@ -779,12 +779,18 @@
       renderHeat();
     };
 
+    let tapeKey = '';
     const renderTape = () => {
       if (!TAPE) return;
-      TAPE.textContent = '';
       const first = items.filter((it) => isPinned(it.symbol));
       const after = items.filter((it) => !isPinned(it.symbol));
       const order = first.concat(after);
+      /* the rates refresh every minute; when none of them changed, and the pins
+         are the same, the strip is left alone so its scroll never shifts */
+      const key = order.map((it) => it.symbol + '|' + it.price + '|' + it.changePct).join(' ');
+      if (key === tapeKey) return;
+      tapeKey = key;
+      TAPE.textContent = '';
       order.concat(order).forEach((it) => {
         const dg = it.digits == null ? 4 : it.digits;
         const s = document.createElement('span');
