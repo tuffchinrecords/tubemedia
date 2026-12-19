@@ -1079,12 +1079,21 @@
 
   const moonAt = (t) => {
     const u = ((t % ORBIT_MS) + ORBIT_MS) % ORBIT_MS / ORBIT_MS;
-    /* it rises from behind the limb on the right half, climbs to the top and sets off the right,
-       clear of the headline */
+    /* one pass: it comes up from behind the Earth's limb on the right, climbs to
+       the top of the sky and goes back down behind the limb a little to the left.
+       Both ends are under the limb, so a pass finishes where the next one starts
+       and the Moon never jumps to another place or runs off the edge */
     const top = H * 0.14;
-    const arc = Math.max(mr, horizon - mr * 0.55 - top);
-    const x = W * (0.58 + u * 0.6);
-    const y = horizon - mr * 0.55 - arc * Math.sin(Math.PI * u);
+    const edge = Math.max(4, W * 0.03);
+    const xr = Math.min(W - mr - edge, W / 2 + eR * 0.72);
+    const xl = Math.max(xr - Math.max(W * 0.12, mr * 1.2), mr + 4);
+    const x = xr + (xl - xr) * u;
+    const limbY = (px) => {
+      const dx = px - W / 2;
+      return horizon + eR - Math.sqrt(Math.max(0, eR * eR - dx * dx));
+    };
+    const y0 = Math.max(limbY(xr), limbY(xl)) + mr * 1.25;
+    const y = y0 - (y0 - top) * Math.sin(Math.PI * u);
     return { x: x, y: y, u: u };
   };
 
@@ -1111,9 +1120,11 @@
     drawRocket(t);
     /* the Moon, libration-turning near the Earth's limb */
     const mp = moonAt(t);
-    /* its soft glow spreads over the sky before the body */
+    /* its soft glow spreads over the sky before the body, fading in as it clears
+       the limb and out again as it goes back down behind it */
     ctx.save();
     ctx.translate(mp.x, mp.y);
+    ctx.globalAlpha = Math.min(1, Math.min(mp.u, 1 - mp.u) / 0.06);
     const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
     glow.addColorStop(0, 'rgba(190,214,255,.18)');
     glow.addColorStop(0.5, 'rgba(170,200,255,.06)');
@@ -1146,12 +1157,17 @@
     paint(RK0 + T_UP + T_COAST + T_DOWN * 0.74, 0);
   };
 
+  const STEP = 33;   /* about 30 frames a second, on a steady beat */
   const frame = (now) => {
     if (!running) return;
     raf = window.requestAnimationFrame(frame);
     if (!onScreen || document.hidden) return;
-    if (now - last < 32) return;
-    last = now;
+    /* a late frame does not bunch the next paints together: the beat is kept, and
+       only after a long stall does it start again from now */
+    if (!last) last = now;
+    if (now - last < STEP - 2) return;
+    last += STEP;
+    if (last < now - STEP * 2) last = now;
     /* the loop opens with the Moon already up near the Earth and the rocket lifting off */
     const t = performance.now() - t0 + RK0;
     /* the Earth turns slowly in view, and the clouds drift faster over it */
