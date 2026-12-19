@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="THE COMPLETE CREATOR MONEY GUIDE — Tube Media">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12121a"/><stop offset="1" stop-color="#07070b"/></linearGradient>
+  <radialGradient id="glow" cx=".86" cy=".2" r=".62"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".26"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<rect x="64" y="44" width="68" height="68" rx="18" fill="#c8ff2e"/>
+<text x="98" y="92" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" fill="#0d1008">TM</text>
+<text x="152" y="90" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" letter-spacing="7" fill="#f6f3ec" textLength="184" lengthAdjust="spacingAndGlyphs">TUBEMEDIA</text>
+<path d="M64 140H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="196" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="28" letter-spacing="5" fill="#c8ff2e" textLength="168" lengthAdjust="spacingAndGlyphs">START HERE</text>
+<text x="64" y="268" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="56" fill="#f6f3ec" textLength="403" lengthAdjust="spacingAndGlyphs">THE COMPLETE</text>
+  <text x="64" y="326" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="56" fill="#f6f3ec" textLength="437" lengthAdjust="spacingAndGlyphs">CREATOR MONEY</text>
+  <text x="64" y="384" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="56" fill="#f6f3ec" textLength="168" lengthAdjust="spacingAndGlyphs">GUIDE</text>
+<text x="64" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" fill="#9c9cb0" textLength="470" lengthAdjust="spacingAndGlyphs">every platform, in one place</text>
+  <g transform="translate(700 150) scale(0.620)"><rect x="100" y="60" width="500" height="540" rx="26" fill="#141a10" stroke="#c8ff2e" stroke-width="8"/><path d="M180 60V-20l40 24 40-24v80z" fill="#ff2e88"/><rect x="160" y="160" width="380" height="28" rx="14" fill="#c8ff2e"/><rect x="160" y="230" width="300" height="28" rx="14" fill="#c8ff2e" fill-opacity=".7"/><rect x="160" y="300" width="340" height="28" rx="14" fill="#c8ff2e" fill-opacity=".5"/><rect x="160" y="370" width="250" height="28" rx="14" fill="#c8ff2e" fill-opacity=".32"/><rect x="160" y="440" width="280" height="28" rx="14" fill="#c8ff2e" fill-opacity=".2"/></g>
+<path d="M64 540H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#cfcdc4" textLength="634" lengthAdjust="spacingAndGlyphs">youtubemedia.com/guides/creator-money-guide.html</text>
+<text x="64" y="604" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0" textLength="605" lengthAdjust="spacingAndGlyphs">Free · no sign-up · 2026 estimates, not financial advice</text>
+</svg>

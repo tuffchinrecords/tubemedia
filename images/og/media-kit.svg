@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="MEDIA KIT GENERATOR — Tube Media">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12121a"/><stop offset="1" stop-color="#07070b"/></linearGradient>
+  <radialGradient id="glow" cx=".86" cy=".2" r=".62"><stop offset="0" stop-color="#7b5cff" stop-opacity=".26"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<rect x="64" y="44" width="68" height="68" rx="18" fill="#7b5cff"/>
+<text x="98" y="92" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" fill="#0d1008">TM</text>
+<text x="152" y="90" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" letter-spacing="7" fill="#f6f3ec" textLength="184" lengthAdjust="spacingAndGlyphs">TUBEMEDIA</text>
+<path d="M64 140H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="196" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="28" letter-spacing="5" fill="#7b5cff" textLength="151" lengthAdjust="spacingAndGlyphs">MEDIA KIT</text>
+<text x="64" y="292" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="80" fill="#f6f3ec" textLength="432" lengthAdjust="spacingAndGlyphs">MEDIA KIT</text>
+  <text x="64" y="375" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="80" fill="#f6f3ec" textLength="432" lengthAdjust="spacingAndGlyphs">GENERATOR</text>
+<text x="64" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" fill="#9c9cb0" textLength="504" lengthAdjust="spacingAndGlyphs">audience · engagement · prices</text>
+  <g transform="translate(700 150) scale(0.620)"><rect x="100" y="60" width="500" height="540" rx="26" fill="#141a10" stroke="#7b5cff" stroke-width="8"/><path d="M180 60V-20l40 24 40-24v80z" fill="#ff2e88"/><rect x="160" y="160" width="380" height="28" rx="14" fill="#7b5cff"/><rect x="160" y="230" width="300" height="28" rx="14" fill="#7b5cff" fill-opacity=".7"/><rect x="160" y="300" width="340" height="28" rx="14" fill="#7b5cff" fill-opacity=".5"/><rect x="160" y="370" width="250" height="28" rx="14" fill="#7b5cff" fill-opacity=".32"/><rect x="160" y="440" width="280" height="28" rx="14" fill="#7b5cff" fill-opacity=".2"/></g>
+<path d="M64 540H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#cfcdc4" textLength="488" lengthAdjust="spacingAndGlyphs">youtubemedia.com/tools/media-kit.html</text>
+<text x="64" y="604" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0" textLength="605" lengthAdjust="spacingAndGlyphs">Free · no sign-up · 2026 estimates, not financial advice</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="MEDIA DOWNLOADER — Tube Media">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12121a"/><stop offset="1" stop-color="#07070b"/></linearGradient>
+  <radialGradient id="glow" cx=".86" cy=".2" r=".62"><stop offset="0" stop-color="#19e7ff" stop-opacity=".26"/><stop offset="1" stop-color="#19e7ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<rect x="64" y="44" width="68" height="68" rx="18" fill="#19e7ff"/>
+<text x="98" y="92" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" fill="#0d1008">TM</text>
+<text x="152" y="90" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" letter-spacing="7" fill="#f6f3ec" textLength="184" lengthAdjust="spacingAndGlyphs">TUBEMEDIA</text>
+<path d="M64 140H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="196" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="28" letter-spacing="5" fill="#19e7ff" textLength="84" lengthAdjust="spacingAndGlyphs">MEDIA</text>
+<text x="64" y="292" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="80" fill="#f6f3ec" textLength="240" lengthAdjust="spacingAndGlyphs">MEDIA</text>
+  <text x="64" y="375" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="80" fill="#f6f3ec" textLength="480" lengthAdjust="spacingAndGlyphs">DOWNLOADER</text>
+<text x="64" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" fill="#9c9cb0" textLength="370" lengthAdjust="spacingAndGlyphs">video · audio · images</text>
+  <g transform="translate(700 150) scale(0.620)"><rect x="160" y="20" width="380" height="600" rx="48" fill="#0d151a" stroke="#19e7ff" stroke-width="6"/><rect x="240" y="50" width="220" height="12" rx="6" fill="#22333c"/><circle cx="350" cy="280" r="80" fill="#f6f3ec"/><path d="M326 242l64 38-64 38z" fill="#0d151a"/><rect x="216" y="460" width="268" height="16" rx="8" fill="#22333c"/><rect x="216" y="504" width="180" height="16" rx="8" fill="#22333c"/></g>
+<path d="M64 540H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#cfcdc4" textLength="581" lengthAdjust="spacingAndGlyphs">youtubemedia.com/tools/media-downloader.html</text>
+<text x="64" y="604" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0" textLength="605" lengthAdjust="spacingAndGlyphs">Free · no sign-up · 2026 estimates, not financial advice</text>
+</svg>

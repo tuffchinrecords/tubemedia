@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="DEAL CHECKLIST — Tube Media">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12121a"/><stop offset="1" stop-color="#07070b"/></linearGradient>
+  <radialGradient id="glow" cx=".86" cy=".2" r=".62"><stop offset="0" stop-color="#7b5cff" stop-opacity=".26"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<rect x="64" y="44" width="68" height="68" rx="18" fill="#7b5cff"/>
+<text x="98" y="92" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" fill="#0d1008">TM</text>
+<text x="152" y="90" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" letter-spacing="7" fill="#f6f3ec" textLength="184" lengthAdjust="spacingAndGlyphs">TUBEMEDIA</text>
+<path d="M64 140H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="196" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="28" letter-spacing="5" fill="#7b5cff" textLength="185" lengthAdjust="spacingAndGlyphs">BRAND DEALS</text>
+<text x="64" y="292" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="80" fill="#f6f3ec" textLength="192" lengthAdjust="spacingAndGlyphs">DEAL</text>
+  <text x="64" y="375" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="80" fill="#f6f3ec" textLength="432" lengthAdjust="spacingAndGlyphs">CHECKLIST</text>
+<text x="64" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" fill="#9c9cb0" textLength="504" lengthAdjust="spacingAndGlyphs">six things to agree in writing</text>
+  <g transform="translate(700 150) scale(0.620)"><circle cx="350" cy="310" r="230" fill="none" stroke="#7b5cff" stroke-width="18"/><path d="M246 310l74 78 150-172" fill="none" stroke="#7b5cff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M64 540H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#cfcdc4" textLength="607" lengthAdjust="spacingAndGlyphs">youtubemedia.com/tools/contract-checklist.html</text>
+<text x="64" y="604" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0" textLength="605" lengthAdjust="spacingAndGlyphs">Free · no sign-up · 2026 estimates, not financial advice</text>
+</svg>

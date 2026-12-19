@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="TAX SET-ASIDE BY COUNTRY — Tube Media">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12121a"/><stop offset="1" stop-color="#07070b"/></linearGradient>
+  <radialGradient id="glow" cx=".86" cy=".2" r=".62"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".26"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<rect x="64" y="44" width="68" height="68" rx="18" fill="#ff7a1a"/>
+<text x="98" y="92" text-anchor="middle" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" font-weight="900" fill="#0d1008">TM</text>
+<text x="152" y="90" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="34" letter-spacing="7" fill="#f6f3ec" textLength="184" lengthAdjust="spacingAndGlyphs">TUBEMEDIA</text>
+<path d="M64 140H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="196" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="28" letter-spacing="5" fill="#ff7a1a" textLength="185" lengthAdjust="spacingAndGlyphs">CREATOR TAX</text>
+<text x="64" y="286" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="74" fill="#f6f3ec" textLength="577" lengthAdjust="spacingAndGlyphs">TAX SET-ASIDE</text>
+  <text x="64" y="363" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="74" fill="#f6f3ec" textLength="444" lengthAdjust="spacingAndGlyphs">BY COUNTRY</text>
+<text x="64" y="456" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="64" fill="#ff7a1a" textLength="499" lengthAdjust="spacingAndGlyphs">16.6% – 23.1%</text>
+  <text x="64" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" fill="#9c9cb0" textLength="454" lengthAdjust="spacingAndGlyphs">at 60,000 net · 4 countries</text>
+  <g transform="translate(700 150) scale(0.620)"><circle cx="350" cy="310" r="240" fill="none" stroke="#ff7a1a" stroke-width="16"/><ellipse cx="350" cy="310" rx="120" ry="240" fill="none" stroke="#ff7a1a" stroke-width="16"/><path d="M110 310H590M170 180Q350 240 530 180M170 440Q350 380 530 440" fill="none" stroke="#ff7a1a" stroke-width="16"/></g>
+<path d="M64 540H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
+<text x="64" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#cfcdc4" textLength="700" lengthAdjust="spacingAndGlyphs">youtubemedia.com/guides/tax-set-aside-by-country.html</text>
+<text x="64" y="604" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0" textLength="605" lengthAdjust="spacingAndGlyphs">Free · no sign-up · 2026 estimates, not financial advice</text>
+</svg>
