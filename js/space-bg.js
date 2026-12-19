@@ -793,13 +793,16 @@
     const box = Math.round(R * 2 + 4);
     /* the surface turns about once every five minutes, in small steps */
     const ang = Math.round(t * 0.000021 * 200) / 200;
-    if (!sunCan || sunBox !== box || sunAng !== ang) {
+    if (!sunCan || sunBox !== box) {
       sunCan = document.createElement('canvas');
       sunCan.width = box; sunCan.height = box;
       sunCtx = sunCan.getContext('2d');
       sunImg = sunCtx.createImageData(box, box);
       sunBox = box;
       sunS = ms;
+      sunAng = ang + 1;   /* the disc is painted again below, in the spare canvas */
+    }
+    if (sunAng !== ang) {
       sunAng = ang;
       const ca = Math.cos(ang), sa = Math.sin(ang);
       const data = sunImg.data;
@@ -1196,7 +1199,13 @@
     /* the Sun, small and far off in the top corner of the sky */
     const sunR = mr * 0.38;
     const sunX = W - Math.max(18, mr * 0.9);
-    const sunY = Math.min(72, H * 0.12) + sunR + 4;
+    let sunY = Math.min(72, H * 0.12) + sunR + 4;
+    /* the Moon reaches its highest point in this same part of the sky, so the Sun
+       sits above it and the two discs never cross */
+    const apex = moonAt(ORBIT_MS * 0.5);
+    if (Math.abs(apex.x - sunX) < mr + sunR + 4) {
+      sunY = Math.max(sunR + 3, Math.min(sunY, apex.y - mr - sunR - 8));
+    }
     renderSun(sunX, sunY, t);
     /* the fireworks far in the sky, and the space station climbing to dock */
     drawFireworks(now);
