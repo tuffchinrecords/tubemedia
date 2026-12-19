@@ -39,19 +39,36 @@ const git = (args) => {
 
 /* a page whose only change is the rewritten stylesheet or script hash (?v=…) has
    not changed for a reader, so it is not sent */
-const reallyChanged = (file) => {
+const reallyChanged = (base, file) => {
   if (!/\.html$/.test(file)) return true;
-  const diff = git(['diff', '-U0', 'HEAD^', 'HEAD', '--', file]);
+  const diff = git(['diff', '-U0', base, 'HEAD', '--', file]);
   const lines = diff.split('\n').filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
   return lines.some((l) => !/\?v=[0-9a-f]+/.test(l));
 };
 
+/* what this push brought that the remote did not have: the commit before the push
+   when GitHub says what it was, else the branch that was already on the remote —
+   the second parent of a merge — and only then the first parent */
+const baseOf = () => {
+  const tries = [];
+  const before = String(process.env.BEFORE || '').trim();
+  if (/^[0-9a-f]{40}$/.test(before) && !/^0+$/.test(before)) tries.push(before);
+  const parents = git(['rev-list', '--parents', '-n', '1', 'HEAD']).trim().split(/\s+/).slice(1);
+  if (parents.length > 1) tries.push(parents[1]);
+  if (parents.length) tries.push(parents[0]);
+  for (let i = 0; i < tries.length; i += 1) {
+    const files = git(['diff', '--name-only', tries[i], 'HEAD']).split('\n').map((s) => s.trim()).filter(Boolean);
+    if (files.length) return { base: tries[i], files: files };
+  }
+  return { base: '', files: [] };
+};
+
 const changedPages = () => {
-  const files = git(['diff', '--name-only', 'HEAD^', 'HEAD']).split('\n').map((s) => s.trim()).filter(Boolean);
+  const from = baseOf();
   const out = [];
-  files.forEach((f) => {
+  from.files.forEach((f) => {
     const url = pageOf(f);
-    if (url && reallyChanged(f)) out.push(url);
+    if (url && from.base && reallyChanged(from.base, f)) out.push(url);
   });
   return out;
 };

@@ -21,6 +21,9 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+        with:
+          # two commits, so the step below can see what this run changed
+          fetch-depth: 2
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -42,3 +45,6 @@ jobs:
             git pull --rebase origin main || true
             git push
           fi
+
+      - name: Tell IndexNow which pages changed
+        run: node scripts/indexnow.mjs
