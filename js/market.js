@@ -786,6 +786,9 @@
     setStatus('Loading the market…');
     (async () => {
       await refreshAll();
+      /* a link with a range or a symbol that had to be put right is written back
+         so a copied address says what is actually shown */
+      if (location.search) shareUrl();
       start();
     })();
   };
