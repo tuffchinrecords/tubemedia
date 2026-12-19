@@ -1057,3 +1057,14 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-only{display:none}
 .fx-card.is-full .fx-only{display:inline-flex}
 .fx-card.is-full select.fx-only{display:inline-block}
+
+
+/* a tool embedded in another page (?embed=1): only the form and the results */
+body.is-embed .site-header,body.is-embed .site-footer,body.is-embed .ticker,body.is-embed .ad-slot,body.is-embed .ad-rail,body.is-embed .skip-link,body.is-embed .cta-band,body.is-embed .faq,body.is-embed .article>h2,body.is-embed .article>p,body.is-embed .article>ul,body.is-embed .article>ol,body.is-embed .article-foot{display:none}
+body.is-embed .article{max-width:none}
+body.is-embed .page-hero{padding:1rem 0 .5rem}
+body.is-embed .page-hero .crumbs,body.is-embed .page-hero .kicker,body.is-embed .page-hero .article-meta{display:none}
+body.is-embed .page-hero h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:0}
+body.is-embed .page-hero .lead{font-size:.95rem}
+body.is-embed .calc-section{padding-top:.8rem}
+body.is-embed .section{padding-top:1.4rem}

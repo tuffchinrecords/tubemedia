@@ -3977,8 +3977,36 @@
     else setTimeout(load, 1600);
   };
 
+  /* ---------------- embed ----------------
+     a tool in someone else's page opens at ?embed=1 with the header, footer
+     and ads hidden; on the tool page itself an embed snippet is added to copy */
+  const TOOLS = ['earnings', 'sponsorship', 'engagement', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch', 'pitchtracker', 'calendar', 'checklist', 'ai', 'downloader'];
+  const initEmbed = () => {
+    const embedded = /[?&]embed=1\b/.test(location.search);
+    if (embedded) document.body.classList.add('is-embed');
+    const page = document.body.dataset.page || '';
+    if (embedded || TOOLS.indexOf(page) < 0) return;
+    const main = document.getElementById('main');
+    if (!main) return;
+    const file = location.pathname.split('/').pop();
+    if (!file) return;
+    const sec = document.createElement('section');
+    sec.className = 'section';
+    sec.innerHTML = '<div class="wrap"><div class="article">'
+      + '<h2>Embed this calculator</h2>'
+      + '<p>Put this calculator on your own page or in a newsletter: copy the snippet and paste it into your site. It opens the calculator on its own, without the rest of Tube Media around it.</p>'
+      + '<div class="field"><label for="embed-code">Embed code</label>'
+      + '<textarea id="embed-code" class="tpl" rows="3" readonly></textarea></div>'
+      + '<button class="btn btn--sm" type="button" data-copy="#embed-code">Copy embed code</button>'
+      + '</div></div>';
+    main.appendChild(sec);
+    const ta = sec.querySelector('#embed-code');
+    if (ta) ta.value = '<iframe src="https://youtubemedia.com/tools/' + file + '?embed=1" title="Tube Media calculator" width="100%" height="760" style="border:0" loading="lazy"></iframe>';
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
+  initEmbed();
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
