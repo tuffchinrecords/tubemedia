@@ -1094,7 +1094,9 @@
     };
     const y0 = Math.max(limbY(xr), limbY(xl)) + mr * 1.25;
     const y = y0 - (y0 - top) * Math.sin(Math.PI * u);
-    return { x: x, y: y, u: u };
+    /* how much of the disc has cleared the limb: 0 behind it, 1 well clear */
+    const rise = clamp01((limbY(x) - y + mr) / (mr * 1.6));
+    return { x: x, y: y, u: u, rise: rise };
   };
 
   const paint = (t, now) => {
@@ -1124,7 +1126,7 @@
        the limb and out again as it goes back down behind it */
     ctx.save();
     ctx.translate(mp.x, mp.y);
-    ctx.globalAlpha = Math.min(1, Math.min(mp.u, 1 - mp.u) / 0.06);
+    ctx.globalAlpha = mp.rise;
     const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
     glow.addColorStop(0, 'rgba(190,214,255,.18)');
     glow.addColorStop(0.5, 'rgba(170,200,255,.06)');
@@ -1157,17 +1159,12 @@
     paint(RK0 + T_UP + T_COAST + T_DOWN * 0.74, 0);
   };
 
-  const STEP = 33;   /* about 30 frames a second, on a steady beat */
   const frame = (now) => {
     if (!running) return;
     raf = window.requestAnimationFrame(frame);
     if (!onScreen || document.hidden) return;
-    /* a late frame does not bunch the next paints together: the beat is kept, and
-       only after a long stall does it start again from now */
-    if (!last) last = now;
-    if (now - last < STEP - 2) return;
-    last += STEP;
-    if (last < now - STEP * 2) last = now;
+    if (now - last < 32) return;
+    last = now;
     /* the loop opens with the Moon already up near the Earth and the rocket lifting off */
     const t = performance.now() - t0 + RK0;
     /* the Earth turns slowly in view, and the clouds drift faster over it */
