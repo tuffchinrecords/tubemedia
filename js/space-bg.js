@@ -1,8 +1,9 @@
 /* Motion backdrop for the home page hero: the Moon rising over the Earth's limb,
    slowly libration-turning, with the Earth below — oceans, land, drifting cloud
    tops, city lights on the night side, a blue atmosphere and a sun glint on open
-   water. Everything is painted from procedural textures in a 2D canvas: no
-   images to download and nothing sent anywhere. Decorative only — an
+   water, and a small Sun far off in the sky. Everything is painted from
+   procedural textures in a 2D canvas: no images to download and nothing sent
+   anywhere. Decorative only — an
    illustration, not a simulation. Paused off-screen and when the tab is hidden,
    capped at 30 frames a second, still when the reader prefers reduced motion. */
 (() => {
@@ -780,6 +781,59 @@
     ctx.drawImage(moonCan, cx - box / (2 * ms), cy - box / (2 * ms), box / ms, box / ms);
   };
 
+  /* ---- the Sun: a small hot disc far off, with a soft corona that breathes ---- */
+  let sunCan = null, sunCtx = null, sunImg = null, sunBox = 0, sunS = 1;
+  const renderSun = (cx, cy, breathe) => {
+    const ms = Math.min(dpr, lowPower ? 1 : 1.6);
+    const R = Math.max(4, mr * 0.38 * ms);
+    const box = Math.round(R * 2 + 4);
+    if (!sunCan || sunBox !== box) {
+      sunCan = document.createElement('canvas');
+      sunCan.width = box; sunCan.height = box;
+      sunCtx = sunCan.getContext('2d');
+      sunImg = sunCtx.createImageData(box, box);
+      sunBox = box;
+      sunS = ms;
+      const data = sunImg.data;
+      const c0 = box / 2;
+      for (let py = 0; py < box; py += 1) {
+        const y0 = (py + 0.5 - c0) / R;
+        for (let px = 0; px < box; px += 1) {
+          const x0 = (px + 0.5 - c0) / R;
+          const r2 = x0 * x0 + y0 * y0;
+          const o = (py * box + px) * 4;
+          if (r2 > 1.03) { data[o + 3] = 0; continue; }
+          /* limb darkening: the disc is white-hot in the middle and orange at the rim */
+          const k = Math.pow(Math.sqrt(clamp01(1 - r2)), 0.55);
+          /* granulation: brighter cells and darker lanes across the surface */
+          const g = 0.9 + 0.22 * fbm(x0 * 6 + 2.3, y0 * 6 - 1.1, 3, 71);
+          const edge = smooth(1.03, 0.9, r2);
+          data[o] = 255 * clamp01((0.94 + 0.06 * k) * g);
+          data[o + 1] = 255 * clamp01((0.42 + 0.56 * k) * g);
+          data[o + 2] = 255 * clamp01((0.06 + 0.86 * Math.pow(k, 2.2)) * g);
+          data[o + 3] = edge * 255;
+        }
+      }
+      sunCtx.putImageData(sunImg, 0, 0);
+    }
+    /* the corona spreads over the sky with the light, never over the disc */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.translate(cx, cy);
+    ctx.globalAlpha = breathe;
+    const halo = ctx.createRadialGradient(0, 0, R * 0.7, 0, 0, R * 4.6);
+    halo.addColorStop(0, 'rgba(255,208,124,.5)');
+    halo.addColorStop(0.26, 'rgba(255,172,74,.18)');
+    halo.addColorStop(0.6, 'rgba(255,140,52,.05)');
+    halo.addColorStop(1, 'rgba(255,120,40,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 4.6, 0, 6.2832);
+    ctx.fill();
+    ctx.restore();
+    ctx.drawImage(sunCan, cx - box / (2 * sunS), cy - box / (2 * sunS), box / sunS, box / sunS);
+  };
+
   /* ---- small sprites, painted once: soft smoke, a hot flame and a rocket glow ---- */
   let smokeSpr = null, flameSpr = null;
   const blob = (r, c0, at, c1) => {
@@ -1118,6 +1172,12 @@
       }
       ctx.globalCompositeOperation = 'source-over';
     }
+    /* the Sun, small and far off in the top corner of the sky, its corona
+       breathing slowly */
+    const sunR = mr * 0.38;
+    const sunX = W - Math.max(18, mr * 0.9);
+    const sunY = Math.min(72, H * 0.12) + sunR + 4;
+    renderSun(sunX, sunY, 0.88 + 0.12 * Math.sin(t * 0.0005));
     /* the fireworks far in the sky, and the space station climbing to dock */
     drawFireworks(now);
     const st = stationAt(t);
