@@ -18,7 +18,17 @@ export const json = (body, status, extra) => new Response(JSON.stringify(body), 
   }
 });
 
-export const dbOf = (context) => (context.env && context.env.DB) || null;
+/* the bound D1 database: DB as the docs say, or any binding that is one, so a
+   database bound under another name still switches the accounts on */
+export const dbOf = (context) => {
+  const env = (context && context.env) || {};
+  if (env.DB) return env.DB;
+  for (const k of Object.keys(env)) {
+    const v = env[k];
+    if (v && typeof v.prepare === 'function' && typeof v.batch === 'function') return v;
+  }
+  return null;
+};
 export const notReady = () => json({ error: 'Accounts are not switched on here yet.' }, 503);
 
 const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
