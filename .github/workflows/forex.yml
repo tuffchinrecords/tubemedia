@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - 'scripts/fetch-forex.mjs'
+      - 'scripts/build-today.mjs'
       - '.github/workflows/forex.yml'
   workflow_dispatch:
 
@@ -32,11 +33,14 @@ jobs:
       - name: Fetch pair rates and their candles
         run: node scripts/fetch-forex.mjs
 
+      - name: Write today's rates into the forex page
+        run: node scripts/build-today.mjs
+
       - name: Commit forex/snapshot.json if it changed
         run: |
           git config user.name "tubeforex-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add forex/snapshot.json 2>/dev/null || true
+          git add forex/snapshot.json forex/index.html 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No forex snapshot changes to commit."
           else

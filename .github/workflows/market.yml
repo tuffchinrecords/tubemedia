@@ -8,6 +8,7 @@ on:
   push:
     paths:
       - 'scripts/fetch-market.mjs'
+      - 'scripts/build-today.mjs'
       - 'functions/api/market.js'
       - '.github/workflows/market.yml'
   workflow_dispatch:
@@ -33,11 +34,14 @@ jobs:
       - name: Fetch watchlist quotes, charts and the heat map
         run: node scripts/fetch-market.mjs
 
+      - name: Write today's numbers into the market page
+        run: node scripts/build-today.mjs
+
       - name: Commit market/snapshot.json if it changed
         run: |
           git config user.name "tubemarket-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add market/snapshot.json 2>/dev/null || true
+          git add market/snapshot.json market/index.html 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No market snapshot changes to commit."
           else
