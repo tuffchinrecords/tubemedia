@@ -380,7 +380,7 @@
       const ra = t.va[k] * EW, rb = t.vb[k] * EW;
       const a00 = (ra + u0) * 3, a10 = (ra + ub) * 3, a01 = (rb + u0) * 3, a11 = (rb + ub) * 3;
       const j00 = ra + u0, j10 = ra + ub, j01 = rb + u0, j11 = rb + ub;
-      const mk = t.m[k] * 9.575e-7;
+      const mk = t.m[k] * 0.000244140625;
       const oc = eOcean[j00] * w00 + eOcean[j10] * w10 + eOcean[j01] * w01 + eOcean[j11] * w11;
       const gw = oc * t.ga[k] * 1.2207e-4;
       const ci = (eLight[j00] * w00 + eLight[j10] * w10 + eLight[j01] * w01 + eLight[j11] * w11) * t.ca[k] * 1.2207e-4;
