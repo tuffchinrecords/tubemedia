@@ -433,6 +433,30 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/guides/media-kit-examples.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/guides/rate-card-examples.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/guides/invoice-examples.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/guides/tax-set-aside-by-country.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news.html</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>hourly</changefreq>

@@ -4013,7 +4013,12 @@
     if (!main) return;
     const url = location.href.split('#')[0];
     const title = document.title.replace(/\s*[|—]\s*Tube Media\s*$/, '');
-    const media = 'https://youtubemedia.com/images/og/tube-media.png';
+    /* the tall 2:3 pin drawn for this guide, when it has one; Pinterest takes
+       the page's share image otherwise (each guide here has a pin) */
+    const slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    const media = slug
+      ? 'https://youtubemedia.com/images/pins/' + slug + '.png'
+      : 'https://youtubemedia.com/images/og/tube-media.png';
     const first = document.querySelector('.article-foot a.btn');
     const href = first && first.getAttribute('href') ? first.getAttribute('href') : '';
     const tool = (href.match(/([\w-]+)\.html/) || [])[1] || 'earnings-calculator';
