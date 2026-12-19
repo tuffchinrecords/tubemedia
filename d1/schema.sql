@@ -1,5 +1,5 @@
 -- Tube Media email accounts + Love data (Cloudflare D1).
--- Run this once in the D1 database's console (see d1/README.md).
+-- Optional: the site creates all of these tables on first use (see d1/README.md).
 
 CREATE TABLE IF NOT EXISTS users (
   email   TEXT PRIMARY KEY,

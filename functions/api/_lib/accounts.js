@@ -31,6 +31,22 @@ export const dbOf = (context) => {
 };
 export const notReady = () => json({ error: 'Accounts are not switched on here yet.' }, 503);
 
+/* the account tables: the same ones as d1/schema.sql, made on first use so a
+   fresh database works without pasting the schema into its console */
+const TABLES = [
+  'CREATE TABLE IF NOT EXISTS users (email TEXT PRIMARY KEY, name TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, created INTEGER NOT NULL, love TEXT)',
+  'CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, email TEXT NOT NULL, exp INTEGER NOT NULL)',
+  'CREATE INDEX IF NOT EXISTS sessions_email ON sessions (email)',
+  'CREATE TABLE IF NOT EXISTS attempts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, start INTEGER NOT NULL)'
+];
+let ready = null;
+export function ensureAccounts(db) {
+  if (!ready) {
+    ready = Promise.all(TABLES.map((s) => db.prepare(s).run())).catch((e) => { ready = null; throw e; });
+  }
+  return ready;
+}
+
 const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
 
 const unhex = (s) => {
@@ -96,6 +112,7 @@ export async function currentUser(context) {
   if (!db) return null;
   const token = readCookies(context.request)[COOKIE];
   if (!token || !/^[0-9a-f]{32,128}$/i.test(token)) return null;
+  await ensureAccounts(db);
   const th = await sha256Hex(token);
   const row = await db.prepare('SELECT u.email AS email, u.name AS name FROM sessions s JOIN users u ON u.email = s.email WHERE s.token_hash = ? AND s.exp > ?')
     .bind(th, Date.now()).first();
@@ -104,6 +121,7 @@ export async function currentUser(context) {
 
 export async function startSession(context, email) {
   const db = dbOf(context);
+  await ensureAccounts(db);
   const token = randomHex(32);
   const th = await sha256Hex(token);
   await db.prepare('INSERT INTO sessions (token_hash, email, exp) VALUES (?, ?, ?)')
@@ -113,6 +131,7 @@ export async function startSession(context, email) {
 
 /* 12 tries in 10 minutes per ip + email, same as the Node server */
 export async function tooManyTries(db, key) {
+  await ensureAccounts(db);
   const now = Date.now();
   const row = await db.prepare('SELECT n, start FROM attempts WHERE k = ?').bind(key).first();
   if (!row || now - Number(row.start) > 600000) {

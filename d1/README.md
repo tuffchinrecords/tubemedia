@@ -1,19 +1,18 @@
 # Email accounts on youtubemedia.com (Cloudflare D1)
 
 The Love sign-up/sign-in and the media downloader's server routes run as Cloudflare Pages Functions.
-Accounts need a D1 database bound to the Pages project. Until it is bound, `/api/auth/me` answers 503
-and the Love page falls back to "Continue locally".
+Accounts need a D1 database bound to the Pages project. Until it is bound, the account routes answer 503.
 
-Do these three steps once in the Cloudflare dashboard:
+Do these two steps once in the Cloudflare dashboard:
 
 1. **Create the database** — Storage & Databases → D1 → Create database, name it `tubemedia-accounts`.
-2. **Create the tables** — open the database → Console → paste everything in [`d1/schema.sql`](schema.sql) → Execute.
-3. **Bind it to the site** — Workers & Pages → the `tubemedia` project → Settings → Bindings → Add →
+2. **Bind it to the site** — Workers & Pages → the `tubemedia` project → Settings → Bindings → Add →
    D1 database → variable name `DB` → pick `tubemedia-accounts` → Save (set it for Production and Preview).
 
 Then redeploy (any push, or Deployments → Retry deployment). The next open of
 https://youtubemedia.com/love/app.html will show Create an account / Sign in, and the account and its
-Love data stay saved across visits.
+Love data stay saved across visits. The database starts empty: the site makes its tables itself on first
+use (`d1/schema.sql` is the same set of tables, if you would rather run them by hand).
 
 How it works: `functions/api/auth/*`, `functions/api/love/state.js` and the other `functions/api/love/*` routes
 use the bound `DB`. Passwords are stored as PBKDF2-SHA256 hashes (150,000 iterations, random salt), never plain
