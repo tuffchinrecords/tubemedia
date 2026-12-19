@@ -143,6 +143,10 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .chip--ig[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--black)}
 .card-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime);align-self:flex-start}
 .card-link:hover{color:var(--cyan);border-color:var(--cyan)}
+/* a card's picture: full-bleed at the top, 16:9; drawn as SVG, so it is a few
+   kilobytes of text and nothing extra is downloaded */
+.card-thumb{display:block;margin:-1.35rem -1.35rem 1.05rem;border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0;overflow:hidden;background:#0b0b10;aspect-ratio:16/9;border-bottom:2px solid var(--line)}
+.card-thumb img,.card-thumb svg{display:block;width:100%;height:100%;object-fit:cover}
 .guide-card{text-decoration:none;color:var(--ink)}
 .guide-tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
 .guide-card h3{font-size:1.45rem;line-height:1.05;margin:.3rem 0 .35rem}

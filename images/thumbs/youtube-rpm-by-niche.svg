@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="YouTube RPM by niche: ranked bars from finance at the top to music at the bottom">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1524"/>
+      <stop offset="1" stop-color="#07080d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.16" r="0.7">
+      <stop offset="0" stop-color="#19e7ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#19e7ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <text x="44" y="66" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="20" letter-spacing="3.5" fill="#19e7ff">RPM · PER 1,000 VIEWS</text>
+  <g>
+    <rect x="44" y="96" width="430" height="26" rx="6" fill="#c8ff2e"/>
+    <rect x="44" y="136" width="262" height="26" rx="6" fill="#19e7ff"/>
+    <rect x="44" y="176" width="206" height="26" rx="6" fill="#7b5cff"/>
+    <rect x="44" y="216" width="150" height="26" rx="6" fill="#ff7a1a"/>
+    <rect x="44" y="256" width="86" height="26" rx="6" fill="#ff2e88"/>
+    <rect x="44" y="296" width="42" height="26" rx="6" fill="#3a3a4a"/>
+  </g>
+  <g font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="900" fill="#f6f3ec" text-anchor="end">
+    <text x="604" y="117">$12</text>
+    <text x="604" y="157">$7</text>
+    <text x="604" y="197">$6</text>
+    <text x="604" y="237">$4.5</text>
+    <text x="604" y="277">$2</text>
+    <text x="604" y="317">$1.2</text>
+  </g>
+</svg>

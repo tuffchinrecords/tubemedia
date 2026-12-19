@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="3D solar system: the Sun with planets on their orbits">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.8">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#04050a"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="0.42" cy="0.36" r="0.7">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset="0.45" stop-color="#ffd766"/>
+      <stop offset="0.8" stop-color="#ff8a1a"/>
+      <stop offset="1" stop-color="#a83c00"/>
+    </radialGradient>
+    <radialGradient id="corona" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.4" stop-color="#ffb54a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="earth" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#9be7ff"/>
+      <stop offset="0.55" stop-color="#1f7fd0"/>
+      <stop offset="1" stop-color="#06203c"/>
+    </radialGradient>
+    <radialGradient id="rock" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#ffd9b0"/>
+      <stop offset="0.6" stop-color="#c8763a"/>
+      <stop offset="1" stop-color="#4a2410"/>
+    </radialGradient>
+    <radialGradient id="gas" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#ffe9c2"/>
+      <stop offset="0.6" stop-color="#d29a58"/>
+      <stop offset="1" stop-color="#54321a"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g fill="#ffffff">
+    <circle cx="70" cy="48" r="1.6" fill-opacity=".8"/>
+    <circle cx="150" cy="30" r="1.1" fill-opacity=".55"/>
+    <circle cx="300" cy="52" r="1.4" fill-opacity=".7"/>
+    <circle cx="430" cy="34" r="1" fill-opacity=".5"/>
+    <circle cx="556" cy="60" r="1.6" fill-opacity=".75"/>
+    <circle cx="606" cy="120" r="1.1" fill-opacity=".5"/>
+    <circle cx="520" cy="300" r="1.2" fill-opacity=".55"/>
+    <circle cx="96" cy="330" r="1.3" fill-opacity=".5"/>
+    <circle cx="330" cy="340" r="1" fill-opacity=".45"/>
+    <circle cx="596" cy="316" r="1.1" fill-opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#8fb6ff" stroke-opacity=".28" stroke-width="1.6">
+    <ellipse cx="320" cy="188" rx="170" ry="52" transform="rotate(-12 320 188)"/>
+    <ellipse cx="320" cy="188" rx="246" ry="76" transform="rotate(-12 320 188)"/>
+    <ellipse cx="320" cy="188" rx="326" ry="100" transform="rotate(-12 320 188)"/>
+    <ellipse cx="320" cy="188" rx="404" ry="124" transform="rotate(-12 320 188)"/>
+  </g>
+  <circle cx="320" cy="188" r="104" fill="url(#corona)"/>
+  <circle cx="320" cy="188" r="48" fill="url(#sun)"/>
+  <circle cx="392" cy="146" r="12" fill="url(#rock)"/>
+  <circle cx="206" cy="238" r="17" fill="url(#earth)"/>
+  <circle cx="498" cy="132" r="21" fill="url(#gas)"/>
+  <circle cx="150" cy="128" r="9" fill="url(#gas)"/>
+  <text x="28" y="52" font-family="Arial Black, Impact, Helvetica Neue, Arial, sans-serif" font-size="17" letter-spacing="3.5" fill="#19e7ff">SKY · 3D</text>
+</svg>
