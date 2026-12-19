@@ -19,13 +19,16 @@ export const json = (body, status, extra) => new Response(JSON.stringify(body), 
 });
 
 /* the bound D1 database: DB as the docs say, or any binding that is one, so a
-   database bound under another name still switches the accounts on */
+   database bound under another name still switches the accounts on. A service
+   binding answers for every method it is asked about, so it is skipped by its
+   fetch method, which D1 has not got. */
 export const dbOf = (context) => {
   const env = (context && context.env) || {};
   if (env.DB) return env.DB;
   for (const k of Object.keys(env)) {
     const v = env[k];
-    if (v && typeof v.prepare === 'function' && typeof v.batch === 'function') return v;
+    if (v && typeof v.prepare === 'function' && typeof v.batch === 'function'
+      && typeof v.exec === 'function' && typeof v.fetch !== 'function') return v;
   }
   return null;
 };
