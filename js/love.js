@@ -34,6 +34,8 @@
     let chatTimer = 0;
     let loadingPeople = false;
     let loadingChat = false;
+    let peopleAgain = false;
+    let chatAgain = false;
 
     const api = async (path, body) => {
       const res = await fetch('/api/love/' + path, body === undefined
@@ -44,6 +46,7 @@
       if (!res.ok) {
         const err = new Error((data && data.error) || 'The Love service did not answer.');
         err.status = res.status;
+        if (res.status === 401 && signedIn) sessionEnded('Your session ended — sign in again.');
         throw err;
       }
       return data || {};
@@ -75,7 +78,7 @@
         if (el) el.hidden = k !== name;
       });
       if (name === 'discover') { if (!people.length) loadPeople(); else renderDiscover(); }
-      if (name === 'matches') { loadPeople(); renderMatches(); }
+      if (name === 'matches') { loadPeople(); renderMatches(); if (active) loadChat(true); }
       schedule();
     };
     $$('[data-lv-tab]').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.lvTab); track('love'); }));
@@ -285,7 +288,21 @@
           const done = () => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1500); };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(sugList[i]).then(done).catch(() => {});
+            return;
           }
+          /* no clipboard in an older webview: copy from a field the page cannot show */
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = sugList[i];
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) done();
+          } catch (e) { /* nothing else to try */ }
         });
         row.appendChild(use);
         row.appendChild(copy);
@@ -521,7 +538,8 @@
     };
 
     const loadChat = async (quiet) => {
-      if (!active || loadingChat) return;
+      if (!active) return;
+      if (loadingChat) { chatAgain = true; return; }
       loadingChat = true;
       try {
         const d = await api('chat?peer=' + encodeURIComponent(active));
@@ -541,11 +559,13 @@
         }
       } finally {
         loadingChat = false;
+        if (chatAgain) { chatAgain = false; loadChat(true); }
       }
     };
 
     const loadPeople = async (quiet) => {
-      if (!signedIn || loadingPeople) return;
+      if (!signedIn) return;
+      if (loadingPeople) { peopleAgain = true; return; }
       loadingPeople = true;
       try {
         const d = await api('people');
@@ -559,6 +579,7 @@
         if (!quiet && tab === 'discover') setNotice(err.message || 'The Love service did not answer — try again.');
       } finally {
         loadingPeople = false;
+        if (peopleAgain) { peopleAgain = false; loadPeople(quiet); }
       }
     };
 
@@ -682,6 +703,7 @@
           chosen.clear();
           if (interestBox) $$('button', interestBox).forEach((b) => b.setAttribute('aria-pressed', 'false'));
           ['lv-name', 'lv-age', 'lv-bio'].forEach((id) => { const el = $('#' + id); if (el) el.value = ''; });
+          setNotice('');
           if (live) live.textContent = 'Cleared. Your Love profile, likes, matches and chat messages are gone from your account.';
           if (thread) thread.textContent = '';
           if (chatBox) chatBox.hidden = true;
@@ -739,14 +761,36 @@
       if (AUTH_LOCAL) AUTH_LOCAL.hidden = true;
       if (SIGNOUT) SIGNOUT.hidden = true;
       if (ACCT_WHO) ACCT_WHO.textContent = '';
-      if (AUTH_LIVE && apiDown) AUTH_LIVE.textContent = 'Accounts are not switched on at this address. Open youtubemedia.com/love/app.html to sign in.';
+      if (AUTH_LIVE && apiDown) {
+        AUTH_LIVE.textContent = /(^|\.)youtubemedia\.com$/i.test(location.hostname)
+          ? 'Accounts are not switched on here yet — try again in a little while.'
+          : 'Accounts are not switched on at this address. Open youtubemedia.com/love/app.html to sign in.';
+      }
     };
+
+    /* the account is gone (signed out, or the session ended): back to the gate */
+    function sessionEnded(message) {
+      signedIn = null;
+      state.profile = null;
+      people = [];
+      messages = [];
+      active = '';
+      setNotice('');
+      suggest([]);
+      if (AUTH_FORM) AUTH_FORM.reset();
+      setMode('signin');
+      gateOn(false);
+      if (AUTH_LIVE) AUTH_LIVE.textContent = message || 'You are signed out.';
+      schedule();
+      status();
+    }
 
     const showApp = () => {
       if (AUTH) AUTH.hidden = true;
       if (TABS) TABS.hidden = false;
       if (SIGNOUT) SIGNOUT.hidden = false;
       if (ACCT_WHO) ACCT_WHO.textContent = signedIn ? 'Signed in as ' + signedIn.email : '';
+      setNotice('');
       syncChips();
       loadForm();
       status();
@@ -769,11 +813,12 @@
       try {
         const res = await fetch('/api/auth/me', { cache: 'no-store', headers: { accept: 'application/json' } });
         if (res.status === 401) return { api: true, user: null };
-        if (!res.ok) return { api: false, user: null };
+        if (res.status === 503) return { api: false, down: true, user: null };
+        if (!res.ok) return { api: false, down: false, user: null };
         const data = await res.json();
         return { api: true, user: data && data.email ? data : null };
       } catch (e) {
-        return { api: false, user: null };
+        return { api: false, down: false, user: null };
       }
     };
 
@@ -822,19 +867,7 @@
         try {
           await fetch('/api/auth/signout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
         } catch (e) { /* ignore */ }
-        signedIn = null;
-        state.profile = null;
-        people = [];
-        messages = [];
-        active = '';
-        setNotice('');
-        suggest([]);
-        if (AUTH_FORM) AUTH_FORM.reset();
-        setMode('signin');
-        gateOn(false);
-        if (AUTH_LIVE) AUTH_LIVE.textContent = 'You are signed out.';
-        schedule();
-        status();
+        sessionEnded('You are signed out.');
       });
     }
 
@@ -852,7 +885,11 @@
         status();
         return;
       }
-      gateOn(true);
+      if (r.down) gateOn(true);
+      else {
+        gateOn(false);
+        if (AUTH_LIVE) AUTH_LIVE.textContent = 'The account server did not answer. Check your connection and try again.';
+      }
       status();
     };
     boot();
