@@ -28,6 +28,6 @@ export async function onRequestPost(context) {
     const cookie = await startSession(context, email);
     return json({ email: email, name: name }, 200, { 'set-cookie': cookie });
   } catch (e) {
-    return json({ error: 'The account service failed.' }, 500);
+    return json({ error: 'The account service failed.', detail: String((e && e.message) || e) }, 500);
   }
 }

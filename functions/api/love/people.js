@@ -13,6 +13,6 @@ export async function onRequestGet(context) {
     const out = await peopleOf(db, cleanEmail(who.email));
     return json({ people: out.people });
   } catch (e) {
-    return json({ error: 'The Love service failed.' }, 500);
+    return json({ error: 'The Love service failed.', detail: String((e && e.message) || e) }, 500);
   }
 }
