@@ -1092,7 +1092,10 @@
       const dx = px - W / 2;
       return horizon + eR - Math.sqrt(Math.max(0, eR * eR - dx * dx));
     };
-    const y0 = Math.max(limbY(xr), limbY(xl)) + mr * 1.25;
+    /* the limb falls away from the middle of the Earth, so the Moon's outer edge
+       needs the deepest start: it is then wholly under the surface at both ends */
+    const outer = (px) => limbY(px + (px >= W / 2 ? mr : -mr));
+    const y0 = Math.max(outer(xr), outer(xl)) + mr * 1.08;
     const y = y0 - (y0 - top) * Math.sin(Math.PI * u);
     /* how much of the disc has cleared the limb: 0 behind it, 1 well clear */
     const rise = clamp01((limbY(x) - y + mr) / (mr * 1.6));
