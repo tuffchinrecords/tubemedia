@@ -3,7 +3,8 @@
 The Love sign-up/sign-in and the media downloader's server routes run as Cloudflare Pages Functions.
 Accounts need a D1 database bound to the Pages project. Until it is bound, the account routes answer 503.
 
-Do these two steps once in the Cloudflare dashboard:
+Do these two steps once in the Cloudflare dashboard (done for youtubemedia.com: `tubemedia-accounts`
+is created and bound as `DB` on Production):
 
 1. **Create the database** — Storage & Databases → D1 → Create database, name it `tubemedia-accounts`.
 2. **Bind it to the site** — Workers & Pages → the `tubemedia` project → Settings → Bindings → Add →
