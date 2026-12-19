@@ -60,7 +60,12 @@ if (!items.length) {
 /* every timeframe the page offers — the lowest minutes through the wider ranges —
    so the fallback chart answers for 1m, 5m, 15m, 1H, 4H, 1D, 5D, 1M, 3M, 6M and 1Y */
 const RANGES = ['1m', '5m', '15m', '1h', '4h', '1d', '5d', '1mo', '3mo', '6mo', '1y'];
-const round = (n) => Math.round(n * 1e6) / 1e6;
+/* the snapshot is the fallback chart, not the whole archive: its last 340 bars
+   cover every view the page opens on (and more), where a five-day 5-minute
+   window of 1,130 bars made the file 4 MB to download and commit every hour */
+const TRIM = 340;
+const round = (n) => Math.round(n * 1e5) / 1e5;
+const trim = (pts) => (pts.length > TRIM ? pts.slice(pts.length - TRIM) : pts);
 const charts = {};
 RANGES.forEach((r) => { charts[r] = {}; });
 let kept = 0;
@@ -73,14 +78,14 @@ for (const r of RANGES) {
       const d = await getJson(BASE + '/api/forex?symbol=' + encodeURIComponent(it.symbol) + '&range=' + r);
       const pts = d && d.item && Array.isArray(d.item.points)
         ? d.item.points.filter((p) => p && p.c > 0 && p.h > 0 && p.l > 0)
-          .map((p) => ({ t: p.t, o: round(p.o), h: round(p.h), l: round(p.l), c: round(p.c), v: p.v })) : [];
-      if (pts.length) charts[r][it.symbol] = pts;
-      else if (was) { charts[r][it.symbol] = was; kept += 1; }
+          .map((p) => ({ t: p.t, o: round(p.o), h: round(p.h), l: round(p.l), c: round(p.c), v: Math.round(p.v || 0) })) : [];
+      if (pts.length) charts[r][it.symbol] = trim(pts);
+      else if (was) { charts[r][it.symbol] = trim(was); kept += 1; }
       else missed += 1;
       await WAIT(200);
     } catch (e) {
       console.error(it.symbol + ' ' + r + ': ' + e.message);
-      if (was) { charts[r][it.symbol] = was; kept += 1; }
+      if (was) { charts[r][it.symbol] = trim(was); kept += 1; }
       else missed += 1;
       await WAIT(200);
     }

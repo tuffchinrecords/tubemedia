@@ -877,7 +877,9 @@
     const r = hero.getBoundingClientRect();
     W = Math.max(240, Math.round(hero.clientWidth || r.width || 320));
     H = Math.max(220, Math.round(hero.clientHeight || r.height || 420));
-    dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.5 : 2);
+    /* the backdrop is a soft, slow picture behind the headline: at 1.5x it looks
+       the same and paints a third fewer pixels than at a phone's full 2x */
+    dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.5);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
