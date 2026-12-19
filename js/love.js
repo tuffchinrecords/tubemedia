@@ -1,4 +1,5 @@
-/* Tube Media Love — a dating social network with an AI wingman, all in the browser. */
+/* Tube Media Love — a dating social network with real accounts, real likes and a
+   real chat, plus an AI wingman that runs in the browser. */
 (() => {
   'use strict';
 
@@ -14,67 +15,50 @@
   const initLove = () => {
     const form = $('#lv-form');
     if (!form) return;
-    const KEY = 'tm_love_v1';
     const CITY = ['Kingston, Jamaica', 'London, UK', 'New York, USA', 'Lagos, Nigeria', 'Accra, Ghana', 'Nairobi, Kenya', 'Johannesburg, South Africa', 'Paris, France', 'Dubai, UAE', 'Toronto, Canada', 'São Paulo, Brazil', 'Mumbai, India'];
     const INTERESTS = ['Music', 'Dancehall', 'Cooking', 'Football', 'Reading', 'Travel', 'Film', 'Art', 'Tech', 'Fitness', 'Business', 'Faith', 'Gardening', 'Photography', 'Volunteering', 'Fashion', 'Gaming', 'Podcasts'];
     const LOOKING = { chat: 'someone to talk to first', serious: 'something serious', fun: 'someone to go out with', friends: 'new friends' };
 
-    const PROFILES = [
-      { id: 'amara', name: 'Amara', age: 27, city: 'Kingston, Jamaica', looking: 'chat', interests: ['Music', 'Dancehall', 'Cooking', 'Travel'], bio: 'Designer by day, cook at the weekend. Looking for someone who laughs easily.', likesYou: true },
-      { id: 'kwame', name: 'Kwame', age: 30, city: 'Accra, Ghana', looking: 'serious', interests: ['Football', 'Business', 'Tech', 'Music'], bio: 'I build small apps and play football badly on Saturdays.', likesYou: false },
-      { id: 'zuri', name: 'Zuri', age: 26, city: 'Nairobi, Kenya', looking: 'chat', interests: ['Reading', 'Photography', 'Travel', 'Podcasts'], bio: 'Photographer with a long reading list. Ask me about the first photo I kept.', likesYou: true },
-      { id: 'tariq', name: 'Tariq', age: 32, city: 'London, UK', looking: 'fun', interests: ['Art', 'Film', 'Football', 'Travel'], bio: 'Love a gallery and a late film. Happy to show someone around.', likesYou: false },
-      { id: 'nia', name: 'Nia', age: 29, city: 'London, UK', looking: 'serious', interests: ['Gardening', 'Volunteering', 'Reading', 'Cooking'], bio: 'Grow my own herbs, feed my neighbours, read poetry. Looking for something real.', likesYou: true },
-      { id: 'leila', name: 'Leila', age: 25, city: 'Dubai, UAE', looking: 'chat', interests: ['Fashion', 'Photography', 'Fitness', 'Music'], bio: 'Morning runner, evening storyteller. Start with a good question.', likesYou: false },
-      { id: 'musa', name: 'Musa', age: 28, city: 'Lagos, Nigeria', looking: 'serious', interests: ['Tech', 'Podcasts', 'Business', 'Music'], bio: 'Founder, podcast listener, always planning a trip.', likesYou: true },
-      { id: 'ayo', name: 'Ayo', age: 24, city: 'Lagos, Nigeria', looking: 'fun', interests: ['Music', 'Dancehall', 'Fashion', 'Gaming'], bio: 'Music all day. Will drag you to a dance floor.', likesYou: false },
-      { id: 'thandi', name: 'Thandi', age: 31, city: 'Johannesburg, South Africa', looking: 'serious', interests: ['Fitness', 'Cooking', 'Volunteering', 'Travel'], bio: 'Runs at sunrise, cooks for a crowd, believes in a plan.', likesYou: true },
-      { id: 'diego', name: 'Diego', age: 27, city: 'São Paulo, Brazil', looking: 'fun', interests: ['Music', 'Football', 'Film', 'Gaming'], bio: 'Football on Sunday, cinema on Wednesday.', likesYou: false },
-      { id: 'aisha', name: 'Aisha', age: 28, city: 'Nairobi, Kenya', looking: 'chat', interests: ['Faith', 'Reading', 'Volunteering', 'Cooking'], bio: 'Teaches, reads, and always has room for one more at the table.', likesYou: true },
-      { id: 'sam', name: 'Sam', age: 33, city: 'Toronto, Canada', looking: 'serious', interests: ['Tech', 'Art', 'Reading', 'Gardening'], bio: 'Quiet nerdy, good with plants. Would rather a long talk than a short date.', likesYou: false },
-      { id: 'ravi', name: 'Ravi', age: 29, city: 'Mumbai, India', looking: 'chat', interests: ['Tech', 'Cooking', 'Film', 'Reading'], bio: 'Cook, engineer, film nerd. Ask about my terrible masala recipe.', likesYou: false },
-      { id: 'mei', name: 'Mei', age: 26, city: 'Toronto, Canada', looking: 'friends', interests: ['Art', 'Reading', 'Podcasts', 'Gardening'], bio: 'Illustrator. Here for good conversation and new people.', likesYou: true }
-    ];
-
-    const state = { profile: null, liked: [], passed: [], matched: [], chats: {}, active: '', tone: 'warm' };
-    let signedIn = null;      // { email, name } while signed in to an account
-    let localOnly = false;    // true when there is no account server here (static host)
+    /* the profile and tone live with your account; people, likes and messages
+       live on the site's server, so the chat is with a real person on another
+       phone — nothing here is a sample */
+    const state = { profile: null, tone: 'warm' };
+    let signedIn = null;
+    let people = [];        // everyone else with a profile, as the server sent them
+    let active = '';         // the peer id of the open chat
+    let messages = [];       // the messages with that match
+    let notice = '';
+    let tab = 'profile';
     let saveTimer = 0;
-    const LOCAL_KEY = 'tm_love_local';
+    let pollTimer = 0;
+    let chatTimer = 0;
+    let loadingPeople = false;
+    let loadingChat = false;
+
+    const api = async (path, body) => {
+      const res = await fetch('/api/love/' + path, body === undefined
+        ? { cache: 'no-store', headers: { accept: 'application/json' } }
+        : { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
+      let data = null;
+      try { data = await res.json(); } catch (e) { data = null; }
+      if (!res.ok) {
+        const err = new Error((data && data.error) || 'The Love service did not answer.');
+        err.status = res.status;
+        throw err;
+      }
+      return data || {};
+    };
 
     const save = () => {
-      if (localOnly) {
-        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
-        return;
-      }
       if (!signedIn) return;
       if (saveTimer) clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         saveTimer = 0;
-        fetch('/api/love/state', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ state: state })
-        }).catch(() => { /* the next change will try again */ });
-      }, 350);
+        api('state', { state: { profile: state.profile, tone: state.tone } }).catch(() => { /* the next save tries again */ });
+      }, 300);
     };
 
-    const applyState = (s) => {
-      state.profile = null;
-      state.liked = [];
-      state.passed = [];
-      state.matched = [];
-      state.chats = {};
-      state.active = '';
-      if (!s || typeof s !== 'object') return;
-      if (s.profile && typeof s.profile === 'object') state.profile = s.profile;
-      state.liked = Array.isArray(s.liked) ? s.liked : [];
-      state.passed = Array.isArray(s.passed) ? s.passed : [];
-      state.matched = Array.isArray(s.matched) ? s.matched : [];
-      state.chats = s.chats && typeof s.chats === 'object' ? s.chats : {};
-      state.active = typeof s.active === 'string' ? s.active : '';
-    };
-    const byId = (id) => PROFILES.find((p) => p.id === id) || null;
+    const byId = (id) => people.find((p) => p.id === id) || null;
     const first = (n) => String(n || '').split(' ')[0];
     const swatch = (name) => {
       let h = 0;
@@ -84,13 +68,15 @@
 
     /* ---------- tabs ---------- */
     const showTab = (name) => {
+      tab = name;
       $$('[data-lv-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lvTab === name)));
       ['profile', 'discover', 'matches'].forEach((k) => {
         const el = $('#lv-' + k);
         if (el) el.hidden = k !== name;
       });
-      if (name === 'discover') renderDiscover();
-      if (name === 'matches') renderMatches();
+      if (name === 'discover') { if (!people.length) loadPeople(); else renderDiscover(); }
+      if (name === 'matches') { loadPeople(); renderMatches(); }
+      schedule();
     };
     $$('[data-lv-tab]').forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.lvTab); track('love'); }));
 
@@ -114,7 +100,9 @@
         b.textContent = name;
         b.setAttribute('aria-pressed', String(chosen.has(name)));
         b.addEventListener('click', () => {
-          if (chosen.has(name)) chosen.delete(name); else if (chosen.size >= 8) { $('#lv-live').textContent = 'Pick up to 8 interests.'; return; } else chosen.add(name);
+          if (chosen.has(name)) chosen.delete(name);
+          else if (chosen.size >= 8) { if ($('#lv-live')) $('#lv-live').textContent = 'Pick up to 8 interests.'; return; }
+          else chosen.add(name);
           b.setAttribute('aria-pressed', String(chosen.has(name)));
         });
         interestBox.appendChild(b);
@@ -142,13 +130,15 @@
       if (chosen.size < 2) { if (live) live.textContent = 'Pick at least two interests so matchmaking has something to work with.'; return; }
       state.profile = { name: name, age: Math.round(age), city: city, looking: looking, bio: bio, interests: Array.from(chosen) };
       save();
-      if (live) live.textContent = localOnly ? 'Saved in this browser. Open Discover to see your matches.' : 'Saved to your account. Open Discover to see your matches.';
+      if (live) live.textContent = 'Saved to your account. Open Discover to see who is on Love.';
       status();
+      people = [];
       showTab('discover');
+      loadPeople();
       track('love');
     });
 
-    /* ---------- matchmaking ---------- */
+    /* ---------- matchmaking: the score and the reasons ---------- */
     const rankOf = (p) => {
       const me = state.profile;
       if (!me) return { score: 0, shared: [] };
@@ -165,149 +155,6 @@
       if (state.profile.looking === p.looking) out.push('You are both looking for ' + LOOKING[p.looking] + '.');
       if (!out.length) out.push('New to you — a good reason to say hello first.');
       return out;
-    };
-
-    const card = $('#lv-card');
-    const notice = $('#lv-notice');
-    const setNotice = (text) => {
-      if (!notice) return;
-      notice.textContent = text || '';
-      notice.hidden = !text;
-    };
-
-    const renderDiscover = () => {
-      if (!card) return;
-      card.textContent = '';
-      setNotice('');
-      if (!state.profile) {
-        const h = document.createElement('h3');
-        h.className = 'form-title';
-        h.textContent = 'Save your profile first';
-        const p = document.createElement('p');
-        p.textContent = 'Fill in the Profile tab — a name, your interests and what you are looking for — and the matchmaking starts.';
-        card.appendChild(h);
-        card.appendChild(p);
-        return;
-      }
-      const pool = PROFILES.filter((p) => state.liked.indexOf(p.id) < 0 && state.passed.indexOf(p.id) < 0);
-      if (!pool.length) {
-        const h = document.createElement('h3');
-        h.className = 'form-title';
-        h.textContent = 'That is everyone for now';
-        const p = document.createElement('p');
-        p.textContent = 'You have seen all ' + PROFILES.length + ' sample people. Tap “Reset my Love data” in the Profile tab to start again.';
-        card.appendChild(h);
-        card.appendChild(p);
-        return;
-      }
-      pool.sort((a, b) => rankOf(b).score - rankOf(a).score);
-      const p = pool[0];
-      const r = rankOf(p);
-
-      const head = document.createElement('div');
-      head.className = 'lv-head';
-      const av = document.createElement('div');
-      av.className = 'lv-avatar';
-      av.style.background = swatch(p.name);
-      av.setAttribute('aria-hidden', 'true');
-      av.textContent = p.name.slice(0, 1);
-      const who = document.createElement('div');
-      const h = document.createElement('h3');
-      h.style.margin = '0';
-      h.textContent = p.name + ', ' + p.age;
-      const sub = document.createElement('p');
-      sub.className = 'form-note';
-      sub.style.margin = '0';
-      sub.textContent = p.city + ' · ' + LOOKING[p.looking];
-      who.appendChild(h);
-      who.appendChild(sub);
-      head.appendChild(av);
-      head.appendChild(who);
-      card.appendChild(head);
-
-      const row = document.createElement('div');
-      row.className = 'lv-score-row';
-      const sc = document.createElement('span');
-      sc.className = 'lv-score';
-      sc.textContent = r.score + '% match';
-      const pill = document.createElement('span');
-      pill.className = 'lv-pill';
-      pill.textContent = 'AI matchmaking';
-      row.appendChild(sc);
-      row.appendChild(pill);
-      card.appendChild(row);
-
-      const bio = document.createElement('p');
-      bio.textContent = p.bio;
-      card.appendChild(bio);
-
-      const why = document.createElement('ul');
-      why.className = 'pts';
-      whyOf(p, r.shared).forEach((line) => {
-        const li = document.createElement('li');
-        li.textContent = line;
-        why.appendChild(li);
-      });
-      card.appendChild(why);
-
-      const sharedBox = document.createElement('div');
-      sharedBox.className = 'chips';
-      p.interests.forEach((name) => {
-        const s = document.createElement('span');
-        s.className = 'lv-pill';
-        s.style.borderColor = r.shared.indexOf(name) > -1 ? 'var(--lime)' : 'var(--line)';
-        s.textContent = name;
-        sharedBox.appendChild(s);
-      });
-      card.appendChild(sharedBox);
-
-      const actions = document.createElement('div');
-      actions.className = 'sky-row';
-      const pass = document.createElement('button');
-      pass.type = 'button';
-      pass.className = 'sky-btn';
-      pass.textContent = 'Pass';
-      pass.addEventListener('click', () => {
-        if (state.passed.indexOf(p.id) < 0) state.passed.push(p.id);
-        save();
-        status();
-        renderDiscover();
-      });
-      const like = document.createElement('button');
-      like.type = 'button';
-      like.className = 'btn btn--sm';
-      like.textContent = 'Like';
-      like.addEventListener('click', () => {
-        if (state.liked.indexOf(p.id) < 0) state.liked.push(p.id);
-        if (p.likesYou && state.matched.indexOf(p.id) < 0) state.matched.push(p.id);
-        if (p.likesYou) {
-          if (!state.chats[p.id] || !state.chats[p.id].length) {
-            state.chats[p.id] = [{ from: 'them', text: 'Hey! Good to match — how is your week going?' }];
-          }
-          state.active = p.id;
-          setNotice('It is a match with ' + first(p.name) + '! Open the Matches tab and let the wingman write your first line.');
-        } else {
-          setNotice('Liked ' + first(p.name) + '. If they like you back, they will show up in Matches.');
-        }
-        save();
-        status();
-        renderDiscover();
-        track('love');
-      });
-      const wing = document.createElement('button');
-      wing.type = 'button';
-      wing.className = 'sky-btn';
-      wing.textContent = 'Write my opener';
-      wing.addEventListener('click', () => {
-        state.active = p.id;
-        const tone = $('#lv-tone') ? $('#lv-tone').value : 'warm';
-        suggest(openers(p, tone, ''));
-        showTab('matches');
-      });
-      actions.appendChild(like);
-      actions.appendChild(pass);
-      actions.appendChild(wing);
-      card.appendChild(actions);
     };
 
     /* ---------- the wingman: the right sentence ---------- */
@@ -348,13 +195,11 @@
       }
       return list;
     };
-
     const topicOf = (msg) => {
       const stop = /^(about|after|again|answer|because|before|being|conversation|could|doing|every|first|going|good|great|hear|hello|hey|honest|laugh|little|match|maybe|message|nice|please|question|really|right|share|should|smile|something|someone|sorry|still|talking|thanks|thank|their|there|these|thing|things|think|those|today|tonight|tomorrow|very|week|weekend|where|which|while|would|yesterday|your|yours)$/i;
       const words = String(msg || '').replace(/[^\w\s'-]/g, ' ').split(/\s+/).filter((w) => w.length > 4 && !stop.test(w));
       return words.length ? words[0].toLowerCase() : '';
     };
-
     const replies = (p, tone, theirMsg) => {
       const me = state.profile || { interests: [] };
       const shared = (me.interests || []).filter((i) => (p.interests || []).indexOf(i) > -1);
@@ -385,7 +230,6 @@
       if (/\?/.test(String(theirMsg || ''))) list.unshift('Good question — I am still thinking about it. What would you pick?');
       return list;
     };
-
     const checkSentence = (text, p) => {
       const s = String(text || '').trim();
       const flags = [];
@@ -406,7 +250,7 @@
       if (p && p.name && low.indexOf(first(p.name).toLowerCase()) < 0) tips.push('Use their name once — it reads personal.');
       let better = '';
       if (flags.length) {
-        const target = p || (state.active ? byId(state.active) : null) || { name: 'there', interests: ['your week'] };
+        const target = p || byId(active) || { name: 'there', interests: ['your week'] };
         better = openers(target, state.tone || 'warm', '')[0];
       }
       return { flags: flags, tips: tips, better: better };
@@ -430,10 +274,7 @@
         use.textContent = 'Use this';
         use.addEventListener('click', () => {
           const input = $('#lv-msg-input');
-          if (input) {
-            input.value = text;
-            input.focus();
-          }
+          if (input) { input.value = text; input.focus(); }
           track('love');
         });
         const copy = document.createElement('button');
@@ -455,6 +296,174 @@
       });
     };
 
+    /* ---------- discover ---------- */
+    const card = $('#lv-card');
+    const noticeEl = $('#lv-notice');
+    const setNotice = (text) => {
+      notice = text || '';
+      if (!noticeEl) return;
+      noticeEl.textContent = notice;
+      noticeEl.hidden = !notice;
+    };
+
+    const freshPeople = () => people.filter((p) => !p.liked);
+    const suggestFor = (p) => {
+      if (!p) { suggest([]); return; }
+      const tone = $('#lv-tone') ? $('#lv-tone').value : 'warm';
+      const theirs = messages.filter((m) => m.from === 'them');
+      const last = theirs.length ? theirs[theirs.length - 1].text : '';
+      suggest(last ? replies(p, tone, last) : openers(p, tone, ''));
+    };
+
+    const renderDiscover = () => {
+      if (!card) return;
+      card.textContent = '';
+      if (!state.profile) {
+        const h = document.createElement('h3');
+        h.className = 'form-title';
+        h.textContent = 'Save your profile first';
+        const p = document.createElement('p');
+        p.textContent = 'Fill in the Profile tab — a name, your interests and what you are looking for — and the matchmaking starts.';
+        card.appendChild(h);
+        card.appendChild(p);
+        return;
+      }
+      const pool = freshPeople();
+      if (!pool.length) {
+        const h = document.createElement('h3');
+        h.className = 'form-title';
+        h.textContent = people.length ? 'You have liked everyone for now' : 'Nobody else is here yet';
+        const p = document.createElement('p');
+        p.textContent = people.length
+          ? 'Come back soon — new members show up here as they join, and anyone who likes you back moves to Matches & chat.'
+          : 'Love is growing: when someone else signs up and fills in a profile, they show up here. Share your link and check back soon.';
+        card.appendChild(h);
+        card.appendChild(p);
+        return;
+      }
+      pool.sort((a, b) => rankOf(b).score - rankOf(a).score);
+      const p = pool[0];
+      const r = rankOf(p);
+
+      const head = document.createElement('div');
+      head.className = 'lv-head';
+      const av = document.createElement('div');
+      av.className = 'lv-avatar';
+      av.style.background = swatch(p.name);
+      av.setAttribute('aria-hidden', 'true');
+      av.textContent = p.name.slice(0, 1);
+      const who = document.createElement('div');
+      const h = document.createElement('h3');
+      h.style.margin = '0';
+      h.textContent = p.name + ', ' + p.age;
+      const sub = document.createElement('p');
+      sub.className = 'form-note';
+      sub.style.margin = '0';
+      sub.textContent = p.city + ' · ' + LOOKING[p.looking];
+      who.appendChild(h);
+      who.appendChild(sub);
+      head.appendChild(av);
+      head.appendChild(who);
+      card.appendChild(head);
+
+      const row = document.createElement('div');
+      row.className = 'lv-score-row';
+      const sc = document.createElement('span');
+      sc.className = 'lv-score';
+      sc.textContent = r.score + '% match';
+      const pill = document.createElement('span');
+      pill.className = 'lv-pill';
+      pill.textContent = p.likedBy ? 'Likes you' : 'AI matchmaking';
+      row.appendChild(sc);
+      row.appendChild(pill);
+      card.appendChild(row);
+
+      const bio = document.createElement('p');
+      bio.textContent = p.bio;
+      card.appendChild(bio);
+
+      const why = document.createElement('ul');
+      why.className = 'pts';
+      whyOf(p, r.shared).forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        why.appendChild(li);
+      });
+      card.appendChild(why);
+
+      const sharedBox = document.createElement('div');
+      sharedBox.className = 'chips';
+      p.interests.forEach((name) => {
+        const s = document.createElement('span');
+        s.className = 'lv-pill';
+        s.style.borderColor = r.shared.indexOf(name) > -1 ? 'var(--lime)' : 'var(--line)';
+        s.textContent = name;
+        sharedBox.appendChild(s);
+      });
+      card.appendChild(sharedBox);
+
+      const actions = document.createElement('div');
+      actions.className = 'sky-row';
+      const pass = document.createElement('button');
+      pass.type = 'button';
+      pass.className = 'sky-btn';
+      pass.textContent = 'Pass';
+      pass.addEventListener('click', () => {
+        pass.disabled = true;
+        like.disabled = true;
+        api('like', { peer: p.id, like: false }).then(() => {
+          people = people.filter((x) => x.id !== p.id);
+          renderDiscover();
+          status();
+          track('love');
+        }).catch((err) => {
+          pass.disabled = false;
+          like.disabled = false;
+          setNotice(err.message || 'The Love service did not answer — try again.');
+        });
+      });
+      const like = document.createElement('button');
+      like.type = 'button';
+      like.className = 'btn btn--sm';
+      like.textContent = 'Like';
+      like.addEventListener('click', () => {
+        pass.disabled = true;
+        like.disabled = true;
+        api('like', { peer: p.id, like: true }).then((res) => {
+          p.liked = true;
+          if (res.matched) {
+            p.matched = true;
+            p.likedBy = true;
+            active = p.id;
+            messages = [];
+            setNotice('It is a match with ' + first(p.name) + '! Open Matches &amp; chat and let the wingman write your first line.');
+          } else {
+            setNotice('Liked ' + first(p.name) + '. If they like you back, they will show up in Matches &amp; chat.');
+          }
+          renderDiscover();
+          status();
+          track('love');
+        }).catch((err) => {
+          pass.disabled = false;
+          like.disabled = false;
+          setNotice(err.message || 'The Love service did not answer — try again.');
+        });
+      });
+      const wing = document.createElement('button');
+      wing.type = 'button';
+      wing.className = 'sky-btn';
+      wing.textContent = 'Write my opener';
+      wing.addEventListener('click', () => {
+        const tone = $('#lv-tone') ? $('#lv-tone').value : 'warm';
+        suggest(openers(p, tone, ''));
+        if (p.matched) { active = p.id; showTab('matches'); }
+      });
+      actions.appendChild(like);
+      actions.appendChild(pass);
+      actions.appendChild(wing);
+      card.appendChild(actions);
+    };
+
     /* ---------- matches and chat ---------- */
     const listBox = $('#lv-matches-list');
     const emptyMsg = $('#lv-match-empty');
@@ -467,8 +476,7 @@
     const renderThread = () => {
       if (!thread) return;
       thread.textContent = '';
-      const msgs = state.chats[state.active] || [];
-      msgs.forEach((m) => {
+      messages.forEach((m) => {
         const b = document.createElement('div');
         b.className = 'lv-bubble' + (m.from === 'me' ? ' lv-bubble--me' : '');
         b.textContent = m.text;
@@ -477,88 +485,108 @@
       thread.scrollTop = thread.scrollHeight;
     };
 
-    const refreshMate = () => {
-      const p = byId(state.active);
-      if (!p || !chatBox) return;
-      if (whoEl) whoEl.textContent = 'Chatting with ' + p.name + ', ' + p.age + ' · ' + p.city;
-      renderThread();
-    };
-
     const renderMatches = () => {
+      const matched = people.filter((p) => p.matched);
+      if (!active && matched.length) active = matched[0].id;
+      if (active && !matched.some((p) => p.id === active)) active = matched.length ? matched[0].id : '';
       if (listBox) {
         listBox.textContent = '';
-        state.matched.forEach((id) => {
-          const p = byId(id);
-          if (!p) return;
+        matched.forEach((p) => {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'chip';
-          b.setAttribute('aria-pressed', String(id === state.active));
-          b.textContent = p.name;
+          b.setAttribute('aria-pressed', String(p.id === active));
+          b.textContent = p.name + (p.unread ? ' · ' + p.unread : '');
           b.addEventListener('click', () => {
-            state.active = id;
-            refreshMate();
+            active = p.id;
+            messages = [];
+            if (p.unread) p.unread = 0;
             renderMatches();
-            const tone = $('#lv-tone') ? $('#lv-tone').value : 'warm';
-            const msgs = state.chats[id] || [];
-            const last = msgs.length && msgs[msgs.length - 1].from === 'them' ? msgs[msgs.length - 1].text : '';
-            suggest(last ? replies(p, tone, last) : openers(p, tone, ''));
+            loadChat(true);
+            suggestFor(byId(active));
           });
           listBox.appendChild(b);
         });
       }
-      const has = state.matched.length > 0 && byId(state.active);
-      if (emptyMsg) emptyMsg.hidden = state.matched.length > 0;
+      const has = matched.length > 0 && byId(active);
+      if (emptyMsg) emptyMsg.hidden = matched.length > 0;
       if (chatBox) chatBox.hidden = !has;
-      if (has) refreshMate();
-      if (has && !sugList.length) {
-        const p = byId(state.active);
-        const tone = $('#lv-tone') ? $('#lv-tone').value : 'warm';
-        const msgs = state.chats[state.active] || [];
-        const last = msgs.length && msgs[msgs.length - 1].from === 'them' ? msgs[msgs.length - 1].text : '';
-        suggest(last ? replies(p, tone, last) : openers(p, tone, ''));
+      if (has) {
+        const p = byId(active);
+        if (whoEl) whoEl.textContent = 'Chatting with ' + p.name + ', ' + p.age + ' · ' + p.city + ' · live — new messages show up here within seconds';
+        renderThread();
+        if (!sugList.length) suggestFor(p);
+      } else if (whoEl) whoEl.textContent = '';
+      status();
+    };
+
+    const loadChat = async (quiet) => {
+      if (!active || loadingChat) return;
+      loadingChat = true;
+      try {
+        const d = await api('chat?peer=' + encodeURIComponent(active));
+        const list = Array.isArray(d.messages) ? d.messages : [];
+        const grew = list.length !== messages.length || (list.length && messages.length && list[list.length - 1].id !== messages[messages.length - 1].id);
+        messages = list;
+        const p = byId(active);
+        if (p) p.unread = 0;
+        if (grew) {
+          renderThread();
+          suggestFor(p);
+        } else if (quiet) renderThread();
+      } catch (err) {
+        if (!quiet && feedback) {
+          feedback.textContent = err.message || 'The chat did not answer — trying again.';
+          feedback.hidden = false;
+        }
+      } finally {
+        loadingChat = false;
       }
     };
 
-    const send = () => {
-      if (!input || !state.active) return;
-      const text = input.value.trim().slice(0, 240);
-      if (!text) return;
-      if (!state.chats[state.active]) state.chats[state.active] = [];
-      state.chats[state.active].push({ from: 'me', text: text });
-      input.value = '';
-      if (feedback) feedback.hidden = true;
-      save();
-      renderThread();
-      suggest([]);
-      track('love');
-      const p = byId(state.active);
-      setTimeout(() => {
-        if (!p) return;
-        const msgs = state.chats[state.active] || [];
-        const theirs = msgs.filter((m) => m.from === 'them').length;
-        const pick = [
-          'That made me laugh. Okay, your turn: what is one thing you never skip on a Saturday?',
-          'I like that. Tell me more — what got you into it?',
-          'Good answer. What are you up to this weekend?',
-          'You are easy to talk to. What made you join this app?',
-          'Okay, I am curious now. What is your best trip so far?'
-        ][theirs % 5];
-        state.chats[state.active].push({ from: 'them', text: pick });
-        save();
-        renderThread();
-        const tone = $('#lv-tone') ? $('#lv-tone').value : 'warm';
-        suggest(replies(p, tone, pick));
-      }, 900);
+    const loadPeople = async (quiet) => {
+      if (!signedIn || loadingPeople) return;
+      loadingPeople = true;
+      try {
+        const d = await api('people');
+        const list = Array.isArray(d.people) ? d.people : [];
+        people = list;
+        if (quiet) { if (tab === 'matches') renderMatches(); return; }
+        if (tab === 'discover') renderDiscover();
+        if (tab === 'matches') renderMatches();
+        status();
+      } catch (err) {
+        if (!quiet && tab === 'discover') setNotice(err.message || 'The Love service did not answer — try again.');
+      } finally {
+        loadingPeople = false;
+      }
     };
 
+    const send = async () => {
+      if (!input || !active) return;
+      const text = input.value.trim().slice(0, 240);
+      if (!text) return;
+      if (feedback) feedback.hidden = true;
+      try {
+        await api('chat', { peer: active, text: text });
+        input.value = '';
+        suggest([]);
+        await loadChat(true);
+        track('love');
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = err.message || 'The message did not send — try again.';
+          feedback.hidden = false;
+        }
+      }
+    };
     if ($('#lv-send')) $('#lv-send').addEventListener('click', send);
     if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
 
     if ($('#lv-check')) {
       $('#lv-check').addEventListener('click', () => {
         if (!feedback) return;
-        const res = checkSentence(input ? input.value : '', byId(state.active));
+        const res = checkSentence(input ? input.value : '', byId(active));
         const lines = [];
         res.flags.forEach((f) => lines.push('⚠ ' + f));
         res.tips.forEach((f) => lines.push('· ' + f));
@@ -572,20 +600,44 @@
 
     if ($('#lv-block')) {
       $('#lv-block').addEventListener('click', () => {
-        if (!state.active) return;
-        const id = state.active;
-        if (state.passed.indexOf(id) < 0) state.passed.push(id);
-        state.matched = state.matched.filter((x) => x !== id);
-        delete state.chats[id];
-        state.active = state.matched[0] || '';
-        save();
-        status();
-        renderMatches();
+        if (!active) return;
+        const id = active;
         const p = byId(id);
-        setNotice((p ? 'Blocked ' + p.name : 'Blocked') + '. They are hidden and the chat is gone from this browser.');
-        track('love');
+        api('block', { peer: id }).then(() => {
+          people = people.filter((x) => x.id !== id);
+          messages = [];
+          active = '';
+          if (chatBox) chatBox.hidden = true;
+          if (thread) thread.textContent = '';
+          renderMatches();
+          loadPeople(true);
+          if (p && noticeEl) { setNotice('Blocked ' + p.name + '. They are hidden from each other and the chat is closed.'); }
+          track('love');
+        }).catch((err) => {
+          if (feedback) { feedback.textContent = err.message || 'Could not block — try again.'; feedback.hidden = false; }
+        });
       });
     }
+
+    /* ---------- polling: light, only while the page is open and visible ---------- */
+    const schedule = () => {
+      window.clearInterval(pollTimer);
+      window.clearInterval(chatTimer);
+      pollTimer = 0;
+      chatTimer = 0;
+      if (!signedIn || document.hidden) return;
+      if (tab === 'matches') {
+        pollTimer = window.setInterval(() => loadPeople(true), 10000);
+        chatTimer = window.setInterval(() => loadChat(true), 4000);
+      } else if (tab === 'discover') {
+        pollTimer = window.setInterval(() => loadPeople(true), 15000);
+      }
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { schedule(); return; }
+      if (signedIn) { loadPeople(true); if (active) loadChat(true); }
+      schedule();
+    });
 
     /* ---------- the AI wingman panel ---------- */
     const toneSel = $('#lv-tone');
@@ -593,21 +645,17 @@
       toneSel.value = state.tone || 'warm';
       toneSel.addEventListener('change', () => {
         state.tone = toneSel.value;
-        const p = byId(state.active);
-        if (p) {
-          const msgs = state.chats[state.active] || [];
-          const last = msgs.length && msgs[msgs.length - 1].from === 'them' ? msgs[msgs.length - 1].text : '';
-          suggest(last ? replies(p, state.tone, last) : openers(p, state.tone, ''));
-        }
+        save();
+        if (byId(active)) suggestFor(byId(active));
       });
     }
     if ($('#lv-suggest')) {
       $('#lv-suggest').addEventListener('click', () => {
-        const p = byId(state.active) || { name: 'there', interests: ['your week'], likesYou: true };
+        const p = byId(active) || freshPeople()[0] || { name: 'there', interests: ['your week'] };
         const tone = toneSel ? toneSel.value : 'warm';
         const goal = $('#lv-goal') ? $('#lv-goal').value : '';
-        const msgs = state.chats[state.active] || [];
-        const last = msgs.length && msgs[msgs.length - 1].from === 'them' ? msgs[msgs.length - 1].text : '';
+        const theirs = messages.filter((m) => m.from === 'them');
+        const last = theirs.length ? theirs[theirs.length - 1].text : '';
         suggest(last ? replies(p, tone, last).concat(openers(p, tone, goal)).slice(0, 4) : openers(p, tone, goal));
         if (goal && $('#lv-goal')) $('#lv-goal').value = '';
         track('love');
@@ -618,37 +666,33 @@
       const el = $('#lv-status');
       if (!el) return;
       const who = signedIn ? 'Signed in as ' + signedIn.email + ' · ' : '';
-      if (localOnly) {
-        el.textContent = who + (state.profile
-          ? 'Local only — ' + state.profile.name + ', ' + state.profile.age + ' · ' + state.matched.length + (state.matched.length === 1 ? ' match' : ' matches') + ' · saved in this browser only.'
-          : 'Local only — no account, nothing leaves this browser. Fill in your profile to start.');
-        return;
-      }
       if (!state.profile) { el.textContent = who + 'No Love profile yet — fill in your name, age and interests to start.'; return; }
-      el.textContent = who + 'Profile: ' + state.profile.name + ', ' + state.profile.age + ' · ' + state.matched.length + (state.matched.length === 1 ? ' match' : ' matches') + ' · saved to your account · AI runs in your browser.';
+      const n = people.filter((p) => p.matched).length;
+      el.textContent = who + 'Profile: ' + state.profile.name + ', ' + state.profile.age + ' · ' + n + (n === 1 ? ' match' : ' matches') + ' · kept with your account · the chat is real and stored on the server · the wingman runs in your browser.';
     };
 
     if ($('#lv-reset')) {
       $('#lv-reset').addEventListener('click', () => {
-        try { localStorage.removeItem(KEY); localStorage.removeItem(LOCAL_KEY); } catch (e) { /* ignore */ }
-        state.profile = null;
-        state.liked = [];
-        state.passed = [];
-        state.matched = [];
-        state.chats = {};
-        state.active = '';
-        save();
-        if (live) live.textContent = 'Cleared. Your Love profile, matches and chats are gone from your account.';
-        if (card) renderDiscover();
-        if (thread) thread.textContent = '';
-        if (chatBox) chatBox.hidden = true;
-        if (emptyMsg) emptyMsg.hidden = false;
-        if (listBox) listBox.textContent = '';
-        if (interestBox) {
+        if (!signedIn) return;
+        api('reset', {}).then(() => {
+          state.profile = null;
+          people = [];
+          messages = [];
+          active = '';
           chosen.clear();
-          $$('button', interestBox).forEach((b) => b.setAttribute('aria-pressed', 'false'));
-        }
-        status();
+          if (interestBox) $$('button', interestBox).forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          ['lv-name', 'lv-age', 'lv-bio'].forEach((id) => { const el = $('#' + id); if (el) el.value = ''; });
+          if (live) live.textContent = 'Cleared. Your Love profile, likes, matches and chat messages are gone from your account.';
+          if (thread) thread.textContent = '';
+          if (chatBox) chatBox.hidden = true;
+          if (emptyMsg) emptyMsg.hidden = false;
+          if (listBox) listBox.textContent = '';
+          suggest([]);
+          showTab('profile');
+          status();
+        }).catch((err) => {
+          if (live) live.textContent = err.message || 'Could not reset — try again.';
+        });
       });
     }
 
@@ -675,8 +719,8 @@
       if (AUTH_SWITCH) AUTH_SWITCH.textContent = mode === 'signup' ? 'Sign in instead' : 'Create an account instead';
       if (AUTH_NOTE) {
         AUTH_NOTE.textContent = mode === 'signup'
-          ? 'An email address and a password of 8+ characters with at least one letter and one number. Only a scrypt hash of your password is kept on this site’s server — never the password itself, and no email is sent to you.'
-          : 'Use the email address and password you signed up with. Your Love profile, matches and chats are kept with your account on this site’s server.';
+          ? 'An email address and a password of 8+ characters with at least one letter and one number. Only a hash of your password is kept on this site’s server — never the password itself, and no email is sent to you.'
+          : 'Use the email address and password you signed up with. Your profile, likes, matches and chat messages are kept with your account on this site’s server.';
       }
       if ($('#lv-password')) $('#lv-password').setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
     };
@@ -688,25 +732,25 @@
       if (interestBox) $$('button', interestBox).forEach((b) => b.setAttribute('aria-pressed', String(chosen.has(b.textContent))));
     };
 
-    const gateOn = (allowLocal) => {
+    const gateOn = (apiDown) => {
       if (AUTH) AUTH.hidden = false;
       if (TABS) TABS.hidden = true;
       ['profile', 'discover', 'matches'].forEach((k) => { const el = $('#lv-' + k); if (el) el.hidden = true; });
-      if (AUTH_LOCAL) AUTH_LOCAL.hidden = !allowLocal;
+      if (AUTH_LOCAL) AUTH_LOCAL.hidden = true;
       if (SIGNOUT) SIGNOUT.hidden = true;
       if (ACCT_WHO) ACCT_WHO.textContent = '';
+      if (AUTH_LIVE && apiDown) AUTH_LIVE.textContent = 'Accounts are not switched on at this address. Open youtubemedia.com/love/app.html to sign in.';
     };
 
     const showApp = () => {
       if (AUTH) AUTH.hidden = true;
       if (TABS) TABS.hidden = false;
-      if (SIGNOUT) SIGNOUT.hidden = localOnly;
-      if (ACCT_WHO) ACCT_WHO.textContent = signedIn ? 'Signed in as ' + signedIn.email : (localOnly ? 'Local only — not signed in.' : '');
+      if (SIGNOUT) SIGNOUT.hidden = false;
+      if (ACCT_WHO) ACCT_WHO.textContent = signedIn ? 'Signed in as ' + signedIn.email : '';
       syncChips();
       loadForm();
       status();
       showTab(state.profile ? 'discover' : 'profile');
-      if (state.profile && state.matched.length && !state.active) state.active = state.matched[0];
     };
 
     const loadState = async () => {
@@ -714,8 +758,11 @@
         const res = await fetch('/api/love/state', { cache: 'no-store', headers: { accept: 'application/json' } });
         if (!res.ok) return;
         const data = await res.json();
-        applyState(data && data.state);
-      } catch (e) { /* ignore: the page still works, just without the old data */ }
+        const s = data && data.state;
+        state.profile = s && s.profile && typeof s.profile === 'object' ? s.profile : null;
+        if (s && typeof s.tone === 'string') state.tone = s.tone;
+        if (toneSel) toneSel.value = state.tone || 'warm';
+      } catch (e) { /* the page still works, just without the old profile */ }
     };
 
     const checkMe = async () => {
@@ -758,7 +805,6 @@
             return;
           }
           signedIn = { email: data.email, name: data.name };
-          localOnly = false;
           AUTH_LIVE.textContent = '';
           if ($('#lv-password')) $('#lv-password').value = '';
           await loadState();
@@ -766,21 +812,8 @@
           showApp();
           track('love');
         } catch (err) {
-          AUTH_LIVE.textContent = 'The account server did not answer. Tap Run so the preview runs the site’s server, or check your connection and try again.';
+          AUTH_LIVE.textContent = 'The account server did not answer. Check your connection and try again.';
         }
-      });
-    }
-
-    if (AUTH_LOCAL) {
-      AUTH_LOCAL.addEventListener('click', () => {
-        localOnly = true;
-        if (AUTH) AUTH.hidden = true;
-        if (TABS) TABS.hidden = false;
-        try {
-          const raw = localStorage.getItem(LOCAL_KEY);
-          if (raw) applyState(JSON.parse(raw));
-        } catch (e) { /* ignore */ }
-        showApp();
       });
     }
 
@@ -791,15 +824,16 @@
         } catch (e) { /* ignore */ }
         signedIn = null;
         state.profile = null;
-        state.liked = [];
-        state.passed = [];
-        state.matched = [];
-        state.chats = {};
-        state.active = '';
+        people = [];
+        messages = [];
+        active = '';
+        setNotice('');
+        suggest([]);
         if (AUTH_FORM) AUTH_FORM.reset();
         setMode('signin');
         gateOn(false);
         if (AUTH_LIVE) AUTH_LIVE.textContent = 'You are signed out.';
+        schedule();
         status();
       });
     }
@@ -818,13 +852,7 @@
         status();
         return;
       }
-      /* no account server on this host: offer the older local-only version */
-      localOnly = true;
       gateOn(true);
-      try {
-        const raw = localStorage.getItem(LOCAL_KEY);
-        if (raw) applyState(JSON.parse(raw));
-      } catch (e) { /* ignore */ }
       status();
     };
     boot();

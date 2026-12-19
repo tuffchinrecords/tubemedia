@@ -15,8 +15,10 @@ Then redeploy (any push, or Deployments → Retry deployment). The next open of
 https://youtubemedia.com/love/app.html will show Create an account / Sign in, and the account and its
 Love data stay saved across visits.
 
-How it works: `functions/api/auth/*` and `functions/api/love/state.js` use the bound `DB`. Passwords are
-stored as PBKDF2-SHA256 hashes (150,000 iterations, random salt), never plain text; sessions are random
-tokens stored as SHA-256 hashes in `sessions` with a 30-day HttpOnly cookie `tm_session`. The same routes
-also exist on the small Node preview server (`server.mjs`), which keeps accounts in `data/accounts.json`
-instead — that file is temporary on the preview container.
+How it works: `functions/api/auth/*`, `functions/api/love/state.js` and the other `functions/api/love/*` routes
+use the bound `DB`. Passwords are stored as PBKDF2-SHA256 hashes (150,000 iterations, random salt), never plain
+text; sessions are random tokens stored as SHA-256 hashes in `sessions` with a 30-day HttpOnly cookie `tm_session`.
+Love's likes, passes, blocks and chat messages live in `love_likes`, `love_passes`, `love_blocks` and
+`love_messages` — the pages create those four tables on first use, so a database made before them keeps
+working without running the schema again. The same routes also exist on the small Node preview server
+(`server.mjs`), which keeps accounts in `data/accounts.json` instead — that file is temporary on the preview container.

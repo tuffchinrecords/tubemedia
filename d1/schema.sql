@@ -23,3 +23,38 @@ CREATE TABLE IF NOT EXISTS attempts (
   n     INTEGER NOT NULL,
   start INTEGER NOT NULL
 );
+
+-- Love: real likes, passes, blocks and a chat between accounts. The pages create
+-- these tables on first use too, so a database made before them still works.
+CREATE TABLE IF NOT EXISTS love_likes (
+  a  TEXT NOT NULL,
+  b  TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (a, b)
+);
+
+CREATE TABLE IF NOT EXISTS love_passes (
+  a  TEXT NOT NULL,
+  b  TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (a, b)
+);
+
+CREATE TABLE IF NOT EXISTS love_blocks (
+  a  TEXT NOT NULL,
+  b  TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (a, b)
+);
+
+CREATE TABLE IF NOT EXISTS love_messages (
+  id   INTEGER PRIMARY KEY AUTOINCREMENT,
+  a    TEXT NOT NULL,
+  b    TEXT NOT NULL,
+  text TEXT NOT NULL,
+  at   INTEGER NOT NULL,
+  seen INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS love_messages_to ON love_messages (b, seen);
+CREATE INDEX IF NOT EXISTS love_messages_from ON love_messages (a, at);
