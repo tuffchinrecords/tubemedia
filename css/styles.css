@@ -1028,6 +1028,16 @@ div.fx-ck-item:hover{border-color:var(--line)}
 .fx-card.is-full .sky-row .fx-zbtn{min-width:1.5rem;padding:.3rem .35rem;font-size:.74rem}
 .fx-card.is-full .fx-pick{max-width:5.4rem;padding:.3rem .35rem;font-size:.68rem}
 .fx-card.is-full .fx-tools{display:none}
+/* the minute ranges keep their lowercase m, so 1m (a minute) and 1M (a month)
+   read apart on the same row of buttons */
+.fx-card .sky-btn[data-fx-range="1m"],.fx-card .sky-btn[data-fx-range="5m"],.fx-card .sky-btn[data-fx-range="15m"]{text-transform:none}
+/* on a phone the drawing tools scroll sideways in one row instead of stacking
+   four rows tall between the ranges and the chart */
+@media (max-width:560px){
+  .fx-card .fx-tools{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .fx-card .fx-tools .sky-btn,.fx-card .fx-tools .fx-colors{flex:none}
+  .fx-card .fx-tools::-webkit-scrollbar{display:none}
+}
 .fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;border:0;border-radius:0}
 .fx-card.is-full .mk-head{left:56px;top:.55rem;max-width:calc(100% - 150px);background:rgba(19,23,34,.78)}
 .fx-card.is-full .mk-name{font-size:1rem}
