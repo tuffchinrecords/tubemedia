@@ -6,7 +6,21 @@
     <atom:link href="https://youtubemedia.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>YouTube, TikTok and Instagram creator monetisation headlines, refreshed automatically.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 14:32:55 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 20:05:29 GMT</lastBuildDate>
+    <item>
+      <title>Timothée Chalamet closes SNL with a plea for AI guardrails</title>
+      <link>https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/</guid>
+      <pubDate>Sun, 20 Dec 2026 17:26:34 GMT</pubDate>
+      <description>Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.</description>
+    </item>
+    <item>
+      <title>a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld</title>
+      <link>https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/</link>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/</guid>
+      <pubDate>Sun, 20 Dec 2026 16:10:00 GMT</pubDate>
+      <description>Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a &quot;Weird Science&quot; home.</description>
+    </item>
     <item>
       <title>Google Cloud Tells Sites To Publish Markdown &amp; llms.txt For AI Bots</title>
       <link>https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/</link>
@@ -52,12 +66,6 @@
       <pubDate>Sun, 20 Dec 2026 08:32:54 GMT</pubDate>
     </item>
     <item>
-      <title>New AI Music Video Tool Lets Creators Rewrite Scenes Without Starting Again</title>
-      <link>https://news.google.com/rss/articles/CBMirAFBVV95cUxPdnhTTnl1bEZsMzVtMk9EQllNOHR5VEdCaG5IblBEZDhDUy1LUUhnNVJLOUh6UXZTNnB6RjZUQTJiY3hBNGV4NGY3Qm16cTFnbXdqLUNLMlI1VEgzNTlEajFaMlptS3VTWnVOWDlybW0tUDJOYUdTTTZOTkc2amwzRWNha0JjTWhycTVZYUxRYXdTaDExQmVVYzk0SDhXUDU4UUxydmtNa0lZRTBZ?oc=5</link>
-      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMirAFBVV95cUxPdnhTTnl1bEZsMzVtMk9EQllNOHR5VEdCaG5IblBEZDhDUy1LUUhnNVJLOUh6UXZTNnB6RjZUQTJiY3hBNGV4NGY3Qm16cTFnbXdqLUNLMlI1VEgzNTlEajFaMlptS3VTWnVOWDlybW0tUDJOYUdTTTZOTkc2amwzRWNha0JjTWhycTVZYUxRYXdTaDExQmVVYzk0SDhXUDU4UUxydmtNa0lZRTBZ?oc=5</guid>
-      <pubDate>Sun, 20 Dec 2026 07:12:41 GMT</pubDate>
-    </item>
-    <item>
       <title>&quot;I don't see the AI slop thing that everyone's talking about,&quot; says Microsoft's AI CEO, who built his own podcast app with Claude, not Copilot</title>
       <link>https://news.google.com/rss/articles/CBMihwJBVV95cUxOcGtsVFIySzRmVGQxNzgtQWVsVzJDU2VmSFBEUy1UVUwyckpLeDNIOUNIeWEtejBUS2ItemxZSkRSVEE1U0RWdDV6RzA4S01URFNmdnY3YldiOXZQWVVfZDNidVpIbGdIQXBiLVkyOWtGa3NBS2loUXRJQmhiTVVtSlpfOXk4ZXpHRVFBVk4xWVdmNTc2NEh6cXdEM3RwbnNzM1pHaVk3d2pvWDREbHl0djVvUXlmc3VmZlVhNHczR09hQUJqM2M2c0x2UTROVDVIY09KODFGM2owNEo3RE4zSnNLNkI3MWttSHpoTThIWEFZRThPRU92czJtSV9Eb0VVbi1CMmdaRQ?oc=5</link>
       <guid isPermaLink="true">https://news.google.com/rss/articles/CBMihwJBVV95cUxOcGtsVFIySzRmVGQxNzgtQWVsVzJDU2VmSFBEUy1UVUwyckpLeDNIOUNIeWEtejBUS2ItemxZSkRSVEE1U0RWdDV6RzA4S01URFNmdnY3YldiOXZQWVVfZDNidVpIbGdIQXBiLVkyOWtGa3NBS2loUXRJQmhiTVVtSlpfOXk4ZXpHRVFBVk4xWVdmNTc2NEh6cXdEM3RwbnNzM1pHaVk3d2pvWDREbHl0djVvUXlmc3VmZlVhNHczR09hQUJqM2M2c0x2UTROVDVIY09KODFGM2owNEo3RE4zSnNLNkI3MWttSHpoTThIWEFZRThPRU92czJtSV9Eb0VVbi1CMmdaRQ?oc=5</guid>
@@ -89,6 +97,12 @@
       <pubDate>Sat, 19 Dec 2026 21:10:24 GMT</pubDate>
     </item>
     <item>
+      <title>YouTube Partnership And YODA AI Agent: Can Youdao Unlock Global Ad Growth?</title>
+      <link>https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTFJlM19MSGwtc2NMejh0WFFsS1dMR2wxUzAtLU9FR0VYUHM0WmxrZFMwRzZobDJaVzV6cVZYbjRzV1FRektncUc3ZTM2VGNWdVk3RWNYQ2lWaGtENmNZTTNSOWhCZE1CMkdEb1I2bS1pZzZ5bHppeDZnelp2VzM1YTlTbEJNdWNWTTNQMXhYYzRYY2NVaC1lWHM0dUxLZVpEbGFfYVJDaUhBY3l2blM2YURGZ0R5Q01Ra2NRbmVRbDY5TTlXbEV4a2I5X3ZZS3c3SllycVln?oc=5</link>
+      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTFJlM19MSGwtc2NMejh0WFFsS1dMR2wxUzAtLU9FR0VYUHM0WmxrZFMwRzZobDJaVzV6cVZYbjRzV1FRektncUc3ZTM2VGNWdVk3RWNYQ2lWaGtENmNZTTNSOWhCZE1CMkdEb1I2bS1pZzZ5bHppeDZnelp2VzM1YTlTbEJNdWNWTTNQMXhYYzRYY2NVaC1lWHM0dUxLZVpEbGFfYVJDaUhBY3l2blM2YURGZ0R5Q01Ra2NRbmVRbDY5TTlXbEV4a2I5X3ZZS3c3SllycVln?oc=5</guid>
+      <pubDate>Sat, 19 Dec 2026 21:00:31 GMT</pubDate>
+    </item>
+    <item>
       <title>FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’</title>
       <link>https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/</link>
       <guid isPermaLink="true">https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/</guid>
@@ -101,12 +115,6 @@
       <guid isPermaLink="true">https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/</guid>
       <pubDate>Sat, 19 Dec 2026 20:05:57 GMT</pubDate>
       <description>Anthropic said, &quot;We expect this approach to be unpopular.&quot;</description>
-    </item>
-    <item>
-      <title>AI VTuber &quot;Yumemi Nana&quot; to Premiere Music Video for New Song &quot;Starlight Mine,&quot; Produced by HoneyWorks ー HoneyWorks' First-Ever Song Written for an AI VTuber ー</title>
-      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE1SSDJ0SW1Nb2RMNjlUWi1nQTZ0OGZIQlNpakhlU1BCRXZ6U1FZWjlRS3pQdFhubVB1dEdieVhNcFhJdjdFTjJfMnBuSUdaSEpOQ090SG5tbUlTVlpNNmJqZm5RallrWDJxOFdRZlZfYVVUVUk?oc=5</link>
-      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMic0FVX3lxTE1SSDJ0SW1Nb2RMNjlUWi1nQTZ0OGZIQlNpakhlU1BCRXZ6U1FZWjlRS3pQdFhubVB1dEdieVhNcFhJdjdFTjJfMnBuSUdaSEpOQ090SG5tbUlTVlpNNmJqZm5RallrWDJxOFdRZlZfYVVUVUk?oc=5</guid>
-      <pubDate>Sat, 19 Dec 2026 19:37:10 GMT</pubDate>
     </item>
     <item>
       <title>Our favorite Installer things of 2026</title>
@@ -122,16 +130,16 @@
       <pubDate>Sat, 19 Dec 2026 18:39:19 GMT</pubDate>
     </item>
     <item>
+      <title>YouTube Adds Music Generation And Comment Controls</title>
+      <link>https://news.google.com/rss/articles/CBMiiwFBVV95cUxOenY4ODN1a3ZtNWhtVHVMMnUzSVhFSlItalc3dW1yYTJFelViOVhBMllNUV9IbUFrMlN5cmJyY1RqZmVWVV9WaTJRNUtPaUpab2lBczZELWNBNnh5TVE4T29oRTVWeDlxVEtWSWdoSWFOOXVPQ0pGMHpYREhrb1FPb0lKTE5xcVBoZ1pj?oc=5</link>
+      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMiiwFBVV95cUxOenY4ODN1a3ZtNWhtVHVMMnUzSVhFSlItalc3dW1yYTJFelViOVhBMllNUV9IbUFrMlN5cmJyY1RqZmVWVV9WaTJRNUtPaUpab2lBczZELWNBNnh5TVE4T29oRTVWeDlxVEtWSWdoSWFOOXVPQ0pGMHpYREhrb1FPb0lKTE5xcVBoZ1pj?oc=5</guid>
+      <pubDate>Sat, 19 Dec 2026 18:37:48 GMT</pubDate>
+    </item>
+    <item>
       <title>How to Use Seedance 2.6 Flash for Creative Tennis Video Editing</title>
       <link>https://news.google.com/rss/articles/CBMinAFBVV95cUxNZzlEMzAyZjNkc1ZLbmsteG1YZ1B6Skt2Y096bktzYnMtU1ZFWUI1U1poVVlob2J1dzdjbUNWVXhNR1VZcVlJV2FHQ1pzb1FaMzJEYWY2UFpVNGdEVTZ5NWFBWHZsdktXNEZHQjZ1dVhkaFM2RmZmSk1xdzRlX1lvb0hQMXVKWnRwaWNqRmNqeTA0dnVZX1RYN2h0SWg?oc=5</link>
       <guid isPermaLink="true">https://news.google.com/rss/articles/CBMinAFBVV95cUxNZzlEMzAyZjNkc1ZLbmsteG1YZ1B6Skt2Y096bktzYnMtU1ZFWUI1U1poVVlob2J1dzdjbUNWVXhNR1VZcVlJV2FHQ1pzb1FaMzJEYWY2UFpVNGdEVTZ5NWFBWHZsdktXNEZHQjZ1dVhkaFM2RmZmSk1xdzRlX1lvb0hQMXVKWnRwaWNqRmNqeTA0dnVZX1RYN2h0SWg?oc=5</guid>
       <pubDate>Sat, 19 Dec 2026 18:28:01 GMT</pubDate>
-    </item>
-    <item>
-      <title>How Reza Pahlavi's supporters use AI to send mass Emails to MEPs against the Iranian resistance - YouTube</title>
-      <link>https://news.google.com/rss/articles/CBMiO0FVX3lxTE9LMnAxRk9FTUdVTFBDZzB4WTRnZ2dyTG1ub1lhWElBV3FyRThfLUZzNEQ3YnJ3OXNtdVZJ?oc=5</link>
-      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMiO0FVX3lxTE9LMnAxRk9FTUdVTFBDZzB4WTRnZ2dyTG1ub1lhWElBV3FyRThfLUZzNEQ3YnJ3OXNtdVZJ?oc=5</guid>
-      <pubDate>Sat, 19 Dec 2026 17:10:03 GMT</pubDate>
     </item>
     <item>
       <title>Could Runway’s New AI Music Generator Be The Answer For Independent Filmmakers?</title>
@@ -158,7 +166,7 @@
       <pubDate>Sat, 19 Dec 2026 13:00:01 GMT</pubDate>
     </item>
     <item>
-      <title>2 Core Updates, A Rank Check Wall &amp; GA4’s AI Report – SEO Pulse</title>
+      <title>Fake Dates, Two Core Updates &amp; A Rank Check Wall – SEO Pulse</title>
       <link>https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/</link>
       <guid isPermaLink="true">https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/</guid>
       <pubDate>Sat, 19 Dec 2026 13:00:00 GMT</pubDate>
@@ -171,16 +179,16 @@
       <pubDate>Sat, 19 Dec 2026 12:28:00 GMT</pubDate>
     </item>
     <item>
+      <title>Google Flow is bringing the director’s chair to AI filmmaking</title>
+      <link>https://news.google.com/rss/articles/CBMilwFBVV95cUxPSzI2YUh1aUZMdEM3UWppNkVpbFJERWhhZnNDYVRWdjNMbXUxTjJqQXVrX2FtNlNxSVlsbFcwOV9NUFc1QjlMSnQ3bTRiT2liTG5ZTF9KeXpXT0c0X0Z2OFJKdENtZENHS3R4UWN4RGNKMUhvbWlMLUlfVUdybWtIRVVoaTlBR1RUOGdlNXp0X3NtMlZKLWlF?oc=5</link>
+      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMilwFBVV95cUxPSzI2YUh1aUZMdEM3UWppNkVpbFJERWhhZnNDYVRWdjNMbXUxTjJqQXVrX2FtNlNxSVlsbFcwOV9NUFc1QjlMSnQ3bTRiT2liTG5ZTF9KeXpXT0c0X0Z2OFJKdENtZENHS3R4UWN4RGNKMUhvbWlMLUlfVUdybWtIRVVoaTlBR1RUOGdlNXp0X3NtMlZKLWlF?oc=5</guid>
+      <pubDate>Sat, 19 Dec 2026 10:53:29 GMT</pubDate>
+    </item>
+    <item>
       <title>7 Best Instagram Story Maker Apps for Content Creators in 2026</title>
       <link>https://news.google.com/rss/articles/CBMiogFBVV95cUxOSE8yLUYyTjZ6bXNYS2VDNkJTdnpWaDN1MHg5czRoWkk3OHAyQ0RmdzlLQ3RhUThHeDBVMXJ2QmhnSFdoTkRXUkZ4b2M5R3poamx4SWRxNm5yNENkVkxrQXI5ZDFsQ1VuVlQ3eHc4SjRrRDQ5X21nbmthMUdTdkxmaW0zeWZyVEhPSjJsbEM5Sm52ZFVUejVYWE43cEpZV2RJU0HSAa8BQVVfeXFMT2U5VTlBOWdjdXJmNkM2RU9LbWpoWkhRYnJ1WEhlTVZKRkctbzY0T3VVUkRxR1RHbGJudGVVRHZOSEpfYS1xbVc1QWlEcHlqTjF2RGFvd0x6SkNIWXZ1TWMyb0o4bGh6cUVKM1VwUnNuNW9zRFpkUWZJSWk1RWJwRERwNlVXcHFjRERFU1JEZTRkdzFwTDdNRnNGNEhnTHp2cldkT3ZQaGlkbjR5cVh4bw?oc=5</link>
       <guid isPermaLink="true">https://news.google.com/rss/articles/CBMiogFBVV95cUxOSE8yLUYyTjZ6bXNYS2VDNkJTdnpWaDN1MHg5czRoWkk3OHAyQ0RmdzlLQ3RhUThHeDBVMXJ2QmhnSFdoTkRXUkZ4b2M5R3poamx4SWRxNm5yNENkVkxrQXI5ZDFsQ1VuVlQ3eHc4SjRrRDQ5X21nbmthMUdTdkxmaW0zeWZyVEhPSjJsbEM5Sm52ZFVUejVYWE43cEpZV2RJU0HSAa8BQVVfeXFMT2U5VTlBOWdjdXJmNkM2RU9LbWpoWkhRYnJ1WEhlTVZKRkctbzY0T3VVUkRxR1RHbGJudGVVRHZOSEpfYS1xbVc1QWlEcHlqTjF2RGFvd0x6SkNIWXZ1TWMyb0o4bGh6cUVKM1VwUnNuNW9zRFpkUWZJSWk1RWJwRERwNlVXcHFjRERFU1JEZTRkdzFwTDdNRnNGNEhnTHp2cldkT3ZQaGlkbjR5cVh4bw?oc=5</guid>
       <pubDate>Sat, 19 Dec 2026 10:30:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>What Is Muse Video 2? A Guide to Meta’s AI Video Generator and Its Creative Applications</title>
-      <link>https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQkg4TlZnZkFBSkkzNlFvcG5jRjdlTmdJVzlNSHF0YmN0NFRndGlHVEJoQnlzUW4zZjczQmVnbVoyRXdXOWpmTno2UHBSaUFJVDR6V0FzODFJSndxMTB5X1FRV3htZS1MbGhrdUY0cjFzQnFKd1FVZ1JQQzhtTUpETXJ0dnk2MFQ2TXZ0aC1ySElmekVPUDZHc1BjTXQ2b1dyZGxUcTJZOWRDclpSUU1IZFl2RWI3eUFT?oc=5</link>
-      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQkg4TlZnZkFBSkkzNlFvcG5jRjdlTmdJVzlNSHF0YmN0NFRndGlHVEJoQnlzUW4zZjczQmVnbVoyRXdXOWpmTno2UHBSaUFJVDR6V0FzODFJSndxMTB5X1FRV3htZS1MbGhrdUY0cjFzQnFKd1FVZ1JQQzhtTUpETXJ0dnk2MFQ2TXZ0aC1ySElmekVPUDZHc1BjTXQ2b1dyZGxUcTJZOWRDclpSUU1IZFl2RWI3eUFT?oc=5</guid>
-      <pubDate>Sat, 19 Dec 2026 10:27:17 GMT</pubDate>
     </item>
     <item>
       <title>Microsoft: AI political video network with 7m followers chased ad money</title>
@@ -247,12 +255,6 @@
       <link>https://news.google.com/rss/articles/CBMi4AFBVV95cUxOY210cVItZElrNmxnZmdqMGxYeXE0NW45eVp0VExQOW9FY2hDdU5aempwdDNId1RTOFZKN2FZYnh1UUZrRmJuTUJWbG44dE15bkNRNWlibzZhZ1RyQlVkV0FvQ0JHcDRGdWd4OS02TUFlMHdrVVQ3SWNqcWx3dm5GOEF0M0sweENuRndYVFZ1ZUhsY0NjQ3U3MnNJMXp2LU5nOEhYVFBkdWtTLTZPVW43TVR3U0xSSjV0Q051b2VZTERzLUpHMldGZFo2YXM4MDhnZ1ZSMlBaTWlPQ0Q5TVlaNdIB5gFBVV95cUxPcE1qb282THZmdXJRdjBZV0QxaG1VS1NYZ2hBZFN0OGZjaGdJOF9YanhhSU5kSHU4RDdOY0ZQRU1IckNKRjJnZ1BjM3cyZG51eTdBZHJnOEY1c0p4N1RfcXItX1QxbnVMdk1maXRmanVDd2V4VXdFamIwMURmLU9QRUttSlpJcjVQcmhYcDVSRXNPaGZLQkhRRi1TQlhRSFVvVlJ3STZXdHUzQ29FaXpTbl9jUUpDbjN3dmJXa2ZSU0xQbXRxSE0zbW9mcmxvT2YzbDFUa2djQmdWNnh4aHV3LUdKQ1pTdw?oc=5</link>
       <guid isPermaLink="true">https://news.google.com/rss/articles/CBMi4AFBVV95cUxOY210cVItZElrNmxnZmdqMGxYeXE0NW45eVp0VExQOW9FY2hDdU5aempwdDNId1RTOFZKN2FZYnh1UUZrRmJuTUJWbG44dE15bkNRNWlibzZhZ1RyQlVkV0FvQ0JHcDRGdWd4OS02TUFlMHdrVVQ3SWNqcWx3dm5GOEF0M0sweENuRndYVFZ1ZUhsY0NjQ3U3MnNJMXp2LU5nOEhYVFBkdWtTLTZPVW43TVR3U0xSSjV0Q051b2VZTERzLUpHMldGZFo2YXM4MDhnZ1ZSMlBaTWlPQ0Q5TVlaNdIB5gFBVV95cUxPcE1qb282THZmdXJRdjBZV0QxaG1VS1NYZ2hBZFN0OGZjaGdJOF9YanhhSU5kSHU4RDdOY0ZQRU1IckNKRjJnZ1BjM3cyZG51eTdBZHJnOEY1c0p4N1RfcXItX1QxbnVMdk1maXRmanVDd2V4VXdFamIwMURmLU9QRUttSlpJcjVQcmhYcDVSRXNPaGZLQkhRRi1TQlhRSFVvVlJ3STZXdHUzQ29FaXpTbl9jUUpDbjN3dmJXa2ZSU0xQbXRxSE0zbW9mcmxvT2YzbDFUa2djQmdWNnh4aHV3LUdKQ1pTdw?oc=5</guid>
       <pubDate>Sat, 19 Dec 2026 04:14:45 GMT</pubDate>
-    </item>
-    <item>
-      <title>YouTube teen recommendations: 5 content types it shows less to teens</title>
-      <link>https://news.google.com/rss/articles/CBMipgFBVV95cUxPMlRvdm1FWFA3R2lxOWlVRXFKeUhTZm4yZFRlVDN6aEgtYmJRY3pvbWFqSEJFTHZrXzZETTV2aVdvOEFDbVU5YW1xRG5xU3NsVFprR3JteW1va0Uxd0I3cDhSSUZ4bHVMODU4NmZlbGVaRy1HSXNtdmZaVFVFZDZDaFRRc0pvOXUwelBYMVhaWTNSWENaNHlsQ3FEcXFPYUJrTmpoVTRB0gGmAUFVX3lxTE8yVG92bUVYUDdHaXE5aVVFcUp5SFNmbjJkVGVUM3poSC1iYlFjem9tYWpIQkVMdmtfNkRNNXZpV284QUNtVTlhbXFEbnFTc2xUWmtHcm15bW9rRTF3QjdwOFJJRnhsdUw4NTg2ZmVsZVpHLUdJc212ZlpUVUVkNkNoVFFzSm85dTB6UFgxWFpZM1JYQ1o0eWxDcURxcU9hQmtOamhVNEE?oc=5</link>
-      <guid isPermaLink="true">https://news.google.com/rss/articles/CBMipgFBVV95cUxPMlRvdm1FWFA3R2lxOWlVRXFKeUhTZm4yZFRlVDN6aEgtYmJRY3pvbWFqSEJFTHZrXzZETTV2aVdvOEFDbVU5YW1xRG5xU3NsVFprR3JteW1va0Uxd0I3cDhSSUZ4bHVMODU4NmZlbGVaRy1HSXNtdmZaVFVFZDZDaFRRc0pvOXUwelBYMVhaWTNSWENaNHlsQ3FEcXFPYUJrTmpoVTRB0gGmAUFVX3lxTE8yVG92bUVYUDdHaXE5aVVFcUp5SFNmbjJkVGVUM3poSC1iYlFjem9tYWpIQkVMdmtfNkRNNXZpV284QUNtVTlhbXFEbnFTc2xUWmtHcm15bW9rRTF3QjdwOFJJRnhsdUw4NTg2ZmVsZVpHLUdJc212ZlpUVUVkNkNoVFFzSm85dTB6UFgxWFpZM1JYQ1o0eWxDcURxcU9hQmtOamhVNEE?oc=5</guid>
-      <pubDate>Sat, 19 Dec 2026 04:02:41 GMT</pubDate>
     </item>
   </channel>
 </rss>

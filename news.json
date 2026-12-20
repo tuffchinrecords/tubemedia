@@ -1,6 +1,22 @@
 {
-  "generatedAt": "2026-12-20T14:32:55.289Z",
+  "generatedAt": "2026-12-20T20:05:29.312Z",
   "items": [
+    {
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "link": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 17:26:34 +0000",
+      "excerpt": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry."
+    },
+    {
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "link": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 16:10:00 +0000",
+      "excerpt": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
+    },
     {
       "title": "Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots",
       "link": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/",
@@ -58,14 +74,6 @@
       "excerpt": ""
     },
     {
-      "title": "New AI Music Video Tool Lets Creators Rewrite Scenes Without Starting Again",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdnhTTnl1bEZsMzVtMk9EQllNOHR5VEdCaG5IblBEZDhDUy1LUUhnNVJLOUh6UXZTNnB6RjZUQTJiY3hBNGV4NGY3Qm16cTFnbXdqLUNLMlI1VEgzNTlEajFaMlptS3VTWnVOWDlybW0tUDJOYUdTTTZOTkc2amwzRWNha0JjTWhycTVZYUxRYXdTaDExQmVVYzk0SDhXUDU4UUxydmtNa0lZRTBZ?oc=5",
-      "source": "SoaplandTV",
-      "category": "ai",
-      "date": "Sun, 20 Dec 2026 07:12:41 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "\"I don't see the AI slop thing that everyone's talking about,\" says Microsoft's AI CEO, who built his own podcast app with Claude, not Copilot",
       "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOcGtsVFIySzRmVGQxNzgtQWVsVzJDU2VmSFBEUy1UVUwyckpLeDNIOUNIeWEtejBUS2ItemxZSkRSVEE1U0RWdDV6RzA4S01URFNmdnY3YldiOXZQWVVfZDNidVpIbGdIQXBiLVkyOWtGa3NBS2loUXRJQmhiTVVtSlpfOXk4ZXpHRVFBVk4xWVdmNTc2NEh6cXdEM3RwbnNzM1pHaVk3d2pvWDREbHl0djVvUXlmc3VmZlVhNHczR09hQUJqM2M2c0x2UTROVDVIY09KODFGM2owNEo3RE4zSnNLNkI3MWttSHpoTThIWEFZRThPRU92czJtSV9Eb0VVbi1CMmdaRQ?oc=5",
       "source": "Windows Latest",
@@ -106,6 +114,14 @@
       "excerpt": ""
     },
     {
+      "title": "YouTube Partnership And YODA AI Agent: Can Youdao Unlock Global Ad Growth?",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTFJlM19MSGwtc2NMejh0WFFsS1dMR2wxUzAtLU9FR0VYUHM0WmxrZFMwRzZobDJaVzV6cVZYbjRzV1FRektncUc3ZTM2VGNWdVk3RWNYQ2lWaGtENmNZTTNSOWhCZE1CMkdEb1I2bS1pZzZ5bHppeDZnelp2VzM1YTlTbEJNdWNWTTNQMXhYYzRYY2NVaC1lWHM0dUxLZVpEbGFfYVJDaUhBY3l2blM2YURGZ0R5Q01Ra2NRbmVRbDY5TTlXbEV4a2I5X3ZZS3c3SllycVln?oc=5",
+      "source": "Smartkarma",
+      "category": "ai",
+      "date": "Sat, 19 Dec 2026 21:00:31 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
       "link": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
       "source": "TechCrunch — artificial intelligence",
@@ -120,14 +136,6 @@
       "category": "ai",
       "date": "Sat, 19 Dec 2026 20:05:57 +0000",
       "excerpt": "Anthropic said, \"We expect this approach to be unpopular.\""
-    },
-    {
-      "title": "AI VTuber \"Yumemi Nana\" to Premiere Music Video for New Song \"Starlight Mine,\" Produced by HoneyWorks ー HoneyWorks' First-Ever Song Written for an AI VTuber ー",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1SSDJ0SW1Nb2RMNjlUWi1nQTZ0OGZIQlNpakhlU1BCRXZ6U1FZWjlRS3pQdFhubVB1dEdieVhNcFhJdjdFTjJfMnBuSUdaSEpOQ090SG5tbUlTVlpNNmJqZm5RallrWDJxOFdRZlZfYVVUVUk?oc=5",
-      "source": "KLab.Inc",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 19:37:10 GMT",
-      "excerpt": ""
     },
     {
       "title": "Our favorite Installer things of 2026",
@@ -146,19 +154,19 @@
       "excerpt": ""
     },
     {
+      "title": "YouTube Adds Music Generation And Comment Controls",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOenY4ODN1a3ZtNWhtVHVMMnUzSVhFSlItalc3dW1yYTJFelViOVhBMllNUV9IbUFrMlN5cmJyY1RqZmVWVV9WaTJRNUtPaUpab2lBczZELWNBNnh5TVE4T29oRTVWeDlxVEtWSWdoSWFOOXVPQ0pGMHpYREhrb1FPb0lKTE5xcVBoZ1pj?oc=5",
+      "source": "TechJuice",
+      "category": "instagram",
+      "date": "Sat, 19 Dec 2026 18:37:48 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "How to Use Seedance 2.6 Flash for Creative Tennis Video Editing",
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZzlEMzAyZjNkc1ZLbmsteG1YZ1B6Skt2Y096bktzYnMtU1ZFWUI1U1poVVlob2J1dzdjbUNWVXhNR1VZcVlJV2FHQ1pzb1FaMzJEYWY2UFpVNGdEVTZ5NWFBWHZsdktXNEZHQjZ1dVhkaFM2RmZmSk1xdzRlX1lvb0hQMXVKWnRwaWNqRmNqeTA0dnVZX1RYN2h0SWg?oc=5",
       "source": "World Tennis Magazine",
       "category": "ai",
       "date": "Sat, 19 Dec 2026 18:28:01 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How Reza Pahlavi's supporters use AI to send mass Emails to MEPs against the Iranian resistance - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9LMnAxRk9FTUdVTFBDZzB4WTRnZ2dyTG1ub1lhWElBV3FyRThfLUZzNEQ3YnJ3OXNtdVZJ?oc=5",
-      "source": "Howl.link",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 17:10:03 GMT",
       "excerpt": ""
     },
     {
@@ -194,7 +202,7 @@
       "excerpt": ""
     },
     {
-      "title": "2 Core Updates, A Rank Check Wall & GA4’s AI Report – SEO Pulse",
+      "title": "Fake Dates, Two Core Updates & A Rank Check Wall – SEO Pulse",
       "link": "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/",
       "source": "Search Engine Journal",
       "category": "creator",
@@ -210,19 +218,19 @@
       "excerpt": ""
     },
     {
+      "title": "Google Flow is bringing the director’s chair to AI filmmaking",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSzI2YUh1aUZMdEM3UWppNkVpbFJERWhhZnNDYVRWdjNMbXUxTjJqQXVrX2FtNlNxSVlsbFcwOV9NUFc1QjlMSnQ3bTRiT2liTG5ZTF9KeXpXT0c0X0Z2OFJKdENtZENHS3R4UWN4RGNKMUhvbWlMLUlfVUdybWtIRVVoaTlBR1RUOGdlNXp0X3NtMlZKLWlF?oc=5",
+      "source": "Yahoo Tech",
+      "category": "ai",
+      "date": "Sat, 19 Dec 2026 10:53:29 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "7 Best Instagram Story Maker Apps for Content Creators in 2026",
       "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOSE8yLUYyTjZ6bXNYS2VDNkJTdnpWaDN1MHg5czRoWkk3OHAyQ0RmdzlLQ3RhUThHeDBVMXJ2QmhnSFdoTkRXUkZ4b2M5R3poamx4SWRxNm5yNENkVkxrQXI5ZDFsQ1VuVlQ3eHc4SjRrRDQ5X21nbmthMUdTdkxmaW0zeWZyVEhPSjJsbEM5Sm52ZFVUejVYWE43cEpZV2RJU0HSAa8BQVVfeXFMT2U5VTlBOWdjdXJmNkM2RU9LbWpoWkhRYnJ1WEhlTVZKRkctbzY0T3VVUkRxR1RHbGJudGVVRHZOSEpfYS1xbVc1QWlEcHlqTjF2RGFvd0x6SkNIWXZ1TWMyb0o4bGh6cUVKM1VwUnNuNW9zRFpkUWZJSWk1RWJwRERwNlVXcHFjRERFU1JEZTRkdzFwTDdNRnNGNEhnTHp2cldkT3ZQaGlkbjR5cVh4bw?oc=5",
       "source": "Analytics Insight",
       "category": "instagram",
       "date": "Sat, 19 Dec 2026 10:30:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "What Is Muse Video 2? A Guide to Meta’s AI Video Generator and Its Creative Applications",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQkg4TlZnZkFBSkkzNlFvcG5jRjdlTmdJVzlNSHF0YmN0NFRndGlHVEJoQnlzUW4zZjczQmVnbVoyRXdXOWpmTno2UHBSaUFJVDR6V0FzODFJSndxMTB5X1FRV3htZS1MbGhrdUY0cjFzQnFKd1FVZ1JQQzhtTUpETXJ0dnk2MFQ2TXZ0aC1ySElmekVPUDZHc1BjTXQ2b1dyZGxUcTJZOWRDclpSUU1IZFl2RWI3eUFT?oc=5",
-      "source": "PC Tech Magazine",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 10:27:17 GMT",
       "excerpt": ""
     },
     {
@@ -330,6 +338,14 @@
       "excerpt": ""
     },
     {
+      "title": "How to Connect Claude to YouTube via MCP",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE84WkFoeGpwcmIzbGFoWHY0Nmk3R0dwWmJ3allmdV80X1lmOTlrZUZxTkZxWV9maEpVWU1nUGF4ekJ3QksyZXkzRjRyQTYxcTNVSDBpWnh1Mi00S0RYa2c?oc=5",
+      "source": "Metricool",
+      "category": "ai",
+      "date": "Sat, 19 Dec 2026 03:11:37 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "TikTok’s next original microdrama is a festive fright",
       "link": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
       "source": "Tubefilter",
@@ -359,6 +375,14 @@
       "source": "GamesBeat",
       "category": "ai",
       "date": "Sat, 19 Dec 2026 00:04:09 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Woman Who Donates to Angel Tree Every Christmas Questions Parents After 7-Year-Old’s Wish List Includes Xbox and Adult-Size 10.5 Shoes",
+      "link": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPaUVuRVl2dHhxUDdDZl9YM1o2QW9SODl6UXA4ZFY2eW9QTG9vMEI0bUdOVXh4bmdlZ3U2dC1Fd3I5b3hBVklLSndzaG4wM004M1Brc3loUDNydzFxdHNvUnRoeWtYNWhTVmE4X0QzOEtyZW5lYm56cU5vV0NjUGppZWVqZDhtYkRXcTExUFFpbGJLdWcwcmhJSmd6dnhickRuMXVHaVQwQlJoWFYtR0lveDgwaXp4VWNBZWVmQjR1Wk1kcDEwbXhodElZVnF5Q1E2WUFvTVZtY0dYQ0gxdTlhLVoyMV9CdWR1MkpWcEhIY0tyU01ObkpXaXpKX3FCVm5sc2lHY1o0VVFkN0thLWY2bk4zZ3R6X3o1VHRmT0xCcXozaW0ycUhB?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "category": "youtube",
+      "date": "Fri, 18 Dec 2026 23:56:56 GMT",
       "excerpt": ""
     },
     {
@@ -435,7 +459,7 @@
     },
     {
       "title": "Social media platforms clamp down on AI slop, even as they fuel its rise",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcTNqV1dJcl81VUFTaHU0NHJfVXFvZ2tvbXhRR2djcTQ1R0x3b2t0Smdoc1RzUG5GU0dyVGgwMlRJMFNpVGRnMS1yX2gyaXpXNVpSU0RvajUwTDNRMS1YemtwZHVDT0k2emFNMDFmS1h4c3ROVkN4RlRtbkxBWXBjZ0FZakMxVldXQXNPZFZDVVRpZHJtcHh3TS1xUkRVaTFQTndqNzV4X0txT3N1bW1zRHZxTkVXUEU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUk15QnNsZjZZY0NDOGVwcHQ1SG45NjFLMnV6c3NwMFJxX2RfUG4teHZNMjJ3aVdFMkQ1RVZDR0lQY1VZVjJGRC1lUHEyNWd5YUFZTUFDTU1Wb0ZPX21sTzJNeGV3T3Nac3J2NkJHQ19UXzA4OXR6VWtfZU9FTEktbWRzaWpTRnBfUzlZNzgyNm9od3F6RHJ0M2hQZ04xX2pOb2pINHd4UVc?oc=5",
       "source": "The Straits Times",
       "category": "ai",
       "date": "Fri, 18 Dec 2026 21:00:00 GMT",
@@ -455,30 +479,6 @@
       "source": "Led Zeppelin News",
       "category": "ai",
       "date": "Fri, 18 Dec 2026 20:26:35 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Nathan for burritos: 'You Can See Everything' star is helping Chipotle make it in this competitive world",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVGM1RlJZamdTaVFFcFJELWNxRGN2Wm9UV0JiUVMzUldJMnJHYURoT0tCY3RJVEJ3U3RIVkRDQjdWeTVQS0dnN3lSdWdzNTUxTzBpSXJtekdCeGhid1JlWVc0NkdKMzloSlVyckpQNUtnSnlibE1LZmJISnRpRTVEWUpmRTZzUTJYUGh4LUtuSkhYOEhtQlRqTFlONA?oc=5",
-      "source": "Tubefilter",
-      "category": "creator",
-      "date": "Fri, 18 Dec 2026 19:54:10 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Woman Who Donates to Angel Tree Every Christmas Questions Parents After 7-Year-Old’s Wish List Includes Xbox and Adult-Size 10.5 Shoes",
-      "link": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPaUVuRVl2dHhxUDdDZl9YM1o2QW9SODl6UXA4ZFY2eW9QTG9vMEI0bUdOVXh4bmdlZ3U2dC1Fd3I5b3hBVklLSndzaG4wM004M1Brc3loUDNydzFxdHNvUnRoeWtYNWhTVmE4X0QzOEtyZW5lYm56cU5vV0NjUGppZWVqZDhtYkRXcTExUFFpbGJLdWcwcmhJSmd6dnhickRuMXVHaVQwQlJoWFYtR0lveDgwaXp4VWNBZWVmQjR1Wk1kcDEwbXhodElZVnF5Q1E2WUFvTVZtY0dYQ0gxdTlhLVoyMV9CdWR1MkpWcEhIY0tyU01ObkpXaXpKX3FCVm5sc2lHY1o0VVFkN0thLWY2bk4zZ3R6X3o1VHRmT0xCcXozaW0ycUhB?oc=5",
-      "source": "NewsBreak: Local News & Alerts",
-      "category": "youtube",
-      "date": "Fri, 18 Dec 2026 19:27:26 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "12 Moments That Defined the Creator Economy in 2026 🎬",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbGRSdFgzdkxOUUh0YWtkQ1RIWGl2NkM5d2hEc2x6Q01pbEZmT3BZOUFjb1RRNmRFbU5TaklCNnFQZnFsVDQ3TEdOZXB2aWJtdUgzUmpiNFpvSVNORkxtcG1XeHhWaFNrUk5DNDNpOFJKV2ktOGNUUVBmSGZXZWlGaGxRamg0Yi1rYk9UdkFmVQ?oc=5",
-      "source": "The Publish Press",
-      "category": "creator",
-      "date": "Fri, 18 Dec 2026 18:46:22 GMT",
       "excerpt": ""
     }
   ]
