@@ -577,12 +577,15 @@ body[data-page="love"],body[data-page="love-hub"]{position:relative}
 body[data-page="love"] .lv-bg,body[data-page="love-hub"] .lv-bg{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none}
 body[data-page="love"]>main,body[data-page="love-hub"]>main,body[data-page="love"]>.site-footer,body[data-page="love-hub"]>.site-footer{position:relative;z-index:1}
 body[data-page="love"] .page-hero .wrap,body[data-page="love-hub"] .page-hero .wrap{position:relative}
-.lv-heart{display:none}
-@media (min-width:980px){
-  .lv-heart{display:block;position:absolute;right:1%;top:50%;width:136px;height:auto;margin-top:-68px;transform-origin:50% 72%;pointer-events:none;filter:drop-shadow(0 22px 26px rgba(255,46,136,.45)) drop-shadow(0 0 36px rgba(255,46,136,.32));animation:lvheart 7s ease-in-out infinite}
+.lv-couple{display:block;width:min(100%,360px);height:auto;margin:1.2rem auto 0;pointer-events:none;filter:drop-shadow(0 22px 30px rgba(255,46,136,.32))}
+@media (min-width:1000px){
+  .lv-couple{position:absolute;right:-3%;top:50%;width:min(42%,420px);margin:0;transform:translateY(-50%);animation:lvcouple 8s ease-in-out infinite}
+  body[data-page="love"] .page-hero .wrap,body[data-page="love-hub"] .page-hero .wrap{padding-right:min(44%,440px)}
 }
-@keyframes lvheart{0%,100%{transform:translateY(0) rotate(-7deg) scale(1)}50%{transform:translateY(-11px) rotate(6deg) scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.lv-heart{animation:none}}
+@media (min-width:1000px) and (max-width:1199px){.lv-couple{width:min(36%,320px)}}
+@keyframes lvcouple{0%,100%{translate:0 -8px}50%{translate:0 8px}}
+@media (prefers-reduced-motion:reduce){.lv-couple{animation:none}}
+.lv-card-art{display:block;width:100%;height:auto;margin:.2rem 0 .9rem;border-radius:14px;border:2px solid rgba(255,255,255,.1);background:radial-gradient(120% 100% at 50% 0%,rgba(255,46,136,.16),rgba(123,92,255,.1) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 30px -22px rgba(0,0,0,.95)}
 body[data-page="love"] .page-hero h1,body[data-page="love-hub"] .page-hero h1{text-shadow:0 5px 0 rgba(0,0,0,.55),0 22px 44px rgba(255,46,136,.3)}
 @supports (-webkit-background-clip:text){
   body[data-page="love"] .page-hero .hl-lime,body[data-page="love-hub"] .page-hero .hl-lime{background:linear-gradient(115deg,#ff2e88 4%,#ff7a1a 28%,#c8ff2e 56%,#19e7ff 82%,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5)) drop-shadow(0 16px 28px rgba(255,46,136,.26))}

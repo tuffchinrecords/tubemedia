@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="Two dating profile cards with a glowing heart between them">
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff2e88" stop-opacity=".4"/>
+      <stop offset=".55" stop-color="#7b5cff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7b5cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2b40"/>
+      <stop offset="1" stop-color="#12121b"/>
+    </linearGradient>
+    <linearGradient id="cardB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#272a42"/>
+      <stop offset="1" stop-color="#101018"/>
+    </linearGradient>
+    <linearGradient id="rimA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa8d0"/>
+      <stop offset=".45" stop-color="#ff2e88"/>
+      <stop offset="1" stop-color="#7b5cff"/>
+    </linearGradient>
+    <linearGradient id="rimB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8f5ff"/>
+      <stop offset=".45" stop-color="#19e7ff"/>
+      <stop offset="1" stop-color="#7b5cff"/>
+    </linearGradient>
+    <radialGradient id="photoA" cx=".34" cy=".26" r=".82">
+      <stop offset="0" stop-color="#ffd6e8"/>
+      <stop offset=".5" stop-color="#ff5fa2"/>
+      <stop offset="1" stop-color="#8f0048"/>
+    </radialGradient>
+    <radialGradient id="photoB" cx=".34" cy=".26" r=".82">
+      <stop offset="0" stop-color="#cdf7ff"/>
+      <stop offset=".5" stop-color="#38d3f5"/>
+      <stop offset="1" stop-color="#352a9c"/>
+    </radialGradient>
+    <radialGradient id="heart" cx=".34" cy=".28" r=".84">
+      <stop offset="0" stop-color="#ffe1ee"/>
+      <stop offset=".4" stop-color="#ff5fa2"/>
+      <stop offset=".8" stop-color="#ff2e88"/>
+      <stop offset="1" stop-color="#7d0046"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-60%" width="180%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="heartGlow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="clipA"><rect x="-150" y="-200" width="300" height="400" rx="36"/></clipPath>
+    <clipPath id="clipB"><rect x="-150" y="-200" width="300" height="400" rx="36"/></clipPath>
+    <clipPath id="circleA"><circle cx="0" cy="-78" r="102"/></clipPath>
+    <clipPath id="circleB"><circle cx="0" cy="-78" r="102"/></clipPath>
+  </defs>
+
+  <ellipse cx="450" cy="330" rx="420" ry="300" fill="url(#glow)"/>
+
+  <!-- left profile card -->
+  <g transform="translate(268 336) rotate(-7)">
+    <ellipse cx="4" cy="214" rx="130" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <rect x="-150" y="-200" width="300" height="400" rx="36" fill="url(#cardA)" stroke="url(#rimA)" stroke-width="5"/>
+    <g clip-path="url(#clipA)">
+      <rect x="-150" y="-200" width="300" height="400" rx="36" fill="#fff" opacity=".04"/>
+      <circle cx="0" cy="-78" r="102" fill="url(#photoA)"/>
+      <g clip-path="url(#circleA)">
+        <circle cx="0" cy="-100" r="42" fill="#1b1b28" opacity=".82"/>
+        <path d="M-86 76C-86 14-44-16 0-16s86 30 86 92z" fill="#1b1b28" opacity=".82"/>
+        <ellipse cx="-26" cy="-124" rx="26" ry="13" transform="rotate(-24 -26 -124)" fill="#fff" opacity=".38"/>
+      </g>
+      <circle cx="0" cy="-78" r="102" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+      <rect x="-92" y="52" width="184" height="20" rx="10" fill="#fff" opacity=".2"/>
+      <rect x="-60" y="88" width="120" height="15" rx="8" fill="#fff" opacity=".12"/>
+      <rect x="-94" y="130" width="72" height="26" rx="13" fill="#ff2e88" opacity=".9"/>
+      <rect x="-14" y="130" width="72" height="26" rx="13" fill="#fff" opacity=".13"/>
+    </g>
+  </g>
+
+  <!-- right profile card -->
+  <g transform="translate(632 344) rotate(7)">
+    <ellipse cx="-4" cy="206" rx="130" ry="18" fill="#000" opacity=".5" filter="url(#soft)"/>
+    <rect x="-150" y="-200" width="300" height="400" rx="36" fill="url(#cardB)" stroke="url(#rimB)" stroke-width="5"/>
+    <g clip-path="url(#clipB)">
+      <rect x="-150" y="-200" width="300" height="400" rx="36" fill="#fff" opacity=".04"/>
+      <circle cx="0" cy="-78" r="102" fill="url(#photoB)"/>
+      <g clip-path="url(#circleB)">
+        <path d="M-44 -84c-8-46 14-78 48-78s56 30 46 80c-4 22-12 40-20 50 10-26 8-46-2-58-14 16-44 20-64 10-10 8-14 24-8 46-8-14-14-30-16-50z" fill="#1b1b28" opacity=".82"/>
+        <circle cx="2" cy="-98" r="36" fill="#1b1b28" opacity=".82"/>
+        <path d="M-86 78C-86 16-44-14 0-14s86 30 86 92z" fill="#1b1b28" opacity=".82"/>
+        <ellipse cx="-24" cy="-122" rx="24" ry="12" transform="rotate(-24 -24 -122)" fill="#fff" opacity=".34"/>
+      </g>
+      <circle cx="0" cy="-78" r="102" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+      <rect x="-92" y="52" width="184" height="20" rx="10" fill="#fff" opacity=".2"/>
+      <rect x="-60" y="88" width="120" height="15" rx="8" fill="#fff" opacity=".12"/>
+      <rect x="-94" y="130" width="72" height="26" rx="13" fill="#19e7ff" opacity=".9"/>
+      <rect x="-14" y="130" width="72" height="26" rx="13" fill="#fff" opacity=".13"/>
+    </g>
+  </g>
+
+  <!-- the match: a heart badge over the gap between the two cards -->
+  <g>
+    <circle cx="450" cy="256" r="76" fill="#0f0f18" opacity=".92" filter="url(#soft)"/>
+    <circle cx="450" cy="256" r="66" fill="#12121c" stroke="url(#rimA)" stroke-width="6"/>
+    <g filter="url(#heartGlow)">
+      <path transform="translate(450 262) scale(.92)" d="M0 58C-36 34-54 14-54-8-54-28-40-40-24-40c11 0 19 5 24 14 5-9 13-14 24-14 16 0 30 12 30 32 0 22-18 42-54 66z" fill="url(#heart)"/>
+      <ellipse cx="431" cy="232" rx="15" ry="8" transform="rotate(-22 431 232)" fill="#fff" opacity=".72"/>
+    </g>
+  </g>
+
+  <!-- a few small hearts and sparkles -->
+  <g opacity=".75">
+    <path transform="translate(126 150) scale(.34) rotate(-18)" d="M0 58C-36 34-54 14-54-8-54-28-40-40-24-40c11 0 19 5 24 14 5-9 13-14 24-14 16 0 30 12 30 32 0 22-18 42-54 66z" fill="#ff2e88" opacity=".7"/>
+    <path transform="translate(780 176) scale(.28) rotate(16)" d="M0 58C-36 34-54 14-54-8-54-28-40-40-24-40c11 0 19 5 24 14 5-9 13-14 24-14 16 0 30 12 30 32 0 22-18 42-54 66z" fill="#19e7ff" opacity=".65"/>
+    <circle cx="176" cy="86" r="5" fill="#fff" opacity=".5"/>
+    <circle cx="726" cy="98" r="4" fill="#fff" opacity=".45"/>
+    <circle cx="300" cy="72" r="3" fill="#c8ff2e" opacity=".7"/>
+    <circle cx="614" cy="70" r="3" fill="#ff2e88" opacity=".7"/>
+  </g>
+</svg>
