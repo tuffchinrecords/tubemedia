@@ -4052,6 +4052,39 @@
     }
   };
 
+  /* ---------------- home hero: the art cards tilt in 3D ---------------- */
+  const initHeroArt = () => {
+    const stage = document.querySelector('.hero-art .art-stage');
+    const hero = document.querySelector('.hero');
+    if (!stage || !hero) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    const apply = () => {
+      raf = 0;
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      stage.style.setProperty('--rx', cx.toFixed(2));
+      stage.style.setProperty('--ry', cy.toFixed(2));
+      if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) queue();
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const r = hero.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      ty = (px - 0.5) * 15;
+      tx = (0.5 - py) * 11;
+      queue();
+    }, { passive: true });
+    const rest = () => { tx = 0; ty = 0; queue(); };
+    hero.addEventListener('pointerleave', rest);
+    document.addEventListener('pointercancel', rest);
+    window.addEventListener('blur', rest);
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
@@ -4061,7 +4094,7 @@
   if (page === 'engagement') initEngagement();
   if (page === 'ai') { initAi(); initAiNews(); }
   if (page === 'news') initNews();
-  if (page === 'home') initHomeNews();
+  if (page === 'home') { initHomeNews(); initHeroArt(); }
   if (page === 'downloader') initDownloader();
   if (page === 'forexrisk') initForexRisk();
   if (page === 'tax') initTaxSetAside();
