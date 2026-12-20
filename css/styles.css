@@ -578,6 +578,8 @@ body[data-page="love"] .lv-bg,body[data-page="love-hub"] .lv-bg{position:fixed;i
 body[data-page="love"]>main,body[data-page="love-hub"]>main,body[data-page="love"]>.site-footer,body[data-page="love-hub"]>.site-footer{position:relative;z-index:1}
 body[data-page="love"] .page-hero .wrap,body[data-page="love-hub"] .page-hero .wrap{position:relative}
 .lv-couple{display:block;width:min(100%,360px);height:auto;margin:1.2rem auto 0;pointer-events:none;filter:drop-shadow(0 22px 30px rgba(255,46,136,.32))}
+.lv-scene{aspect-ratio:9 / 8;pointer-events:auto;filter:none;touch-action:pan-y;cursor:grab}
+.lv-scene:active{cursor:grabbing}
 @media (min-width:1000px){
   .lv-couple{position:absolute;right:-3%;top:50%;width:min(42%,420px);margin:0;transform:translateY(-50%);animation:lvcouple 8s ease-in-out infinite}
   body[data-page="love"] .page-hero .wrap,body[data-page="love-hub"] .page-hero .wrap{padding-right:min(44%,440px)}
