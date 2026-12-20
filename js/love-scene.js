@@ -28,7 +28,7 @@
     [24, -40, 40, -40, 54, -28, 54, -8],
     [54, -8, 54, 14, 36, 34, 0, 58]
   ];
-  const STEPS = 7;
+  const STEPS = 9;
   const cubic = (a, b, c, d, t) => {
     const u = 1 - t;
     return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
@@ -46,7 +46,7 @@
   const N = outline.length;
 
   /* ---------- the heart as a solid: rings across its thickness ---------- */
-  const K = 4;
+  const K = 5;
   const THICK = 0.3;
   const verts = [];
   const rings = [];
