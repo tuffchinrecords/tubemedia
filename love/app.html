@@ -32,6 +32,7 @@
 </head>
 <body data-page="love">
 <a class="skip-link" href="#main">Skip to content</a>
+<canvas class="lv-bg" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -64,6 +65,22 @@
 
   <section class="page-hero">
     <div class="wrap">
+      <svg class="lv-heart" viewBox="0 0 120 112" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="lvha" cx=".32" cy=".24" r=".86">
+            <stop offset="0" stop-color="#ffdaea"/>
+            <stop offset=".38" stop-color="#ff5fa2"/>
+            <stop offset=".78" stop-color="#ff2e88"/>
+            <stop offset="1" stop-color="#7d0046"/>
+          </radialGradient>
+          <linearGradient id="lvhb" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".88"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M60 106C24 80 6 58 6 34 6 17 19 6 35 6c11 0 20 6 25 15 5-9 14-15 25-15 16 0 29 11 29 28 0 24-18 46-54 72z" fill="url(#lvha)"/>
+        <ellipse cx="38" cy="30" rx="17" ry="9" transform="rotate(-24 38 30)" fill="url(#lvhb)" opacity=".72"/>
+      </svg>
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
         <a href="index.html">Love</a> <span aria-hidden="true">/</span> <span>App</span>
@@ -327,6 +344,7 @@
 }
 </script>
 <script src="../js/app.min.js?v=3b1a2b8b1a" defer></script>
+<script src="../js/love-bg.js" defer></script>
 <script src="../js/love.min.js?v=4194367e4b" defer></script>
 </body>
 </html>
