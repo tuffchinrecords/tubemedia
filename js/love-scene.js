@@ -96,9 +96,12 @@
   let vx = new Float32Array(verts.length), vy = new Float32Array(verts.length), vz = new Float32Array(verts.length);
 
   const resize = () => {
+    const cw = canvas.clientWidth;
+    const ch = canvas.clientHeight;
+    if (!cw || !ch) return;
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = canvas.clientWidth || 320;
-    Hh = canvas.clientHeight || 280;
+    W = cw;
+    Hh = ch;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(Hh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -325,4 +328,8 @@
 
   resize();
   start();
+  /* the box can settle after the first layout: measure again on the next
+     frame and once the page has loaded, so the canvas is never stretched */
+  requestAnimationFrame(() => { resize(); });
+  window.addEventListener('load', () => { resize(); if (!reduced) start(); });
 })();
