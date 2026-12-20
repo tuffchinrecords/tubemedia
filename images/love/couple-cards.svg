@@ -62,8 +62,8 @@
       <rect x="-150" y="-200" width="300" height="400" rx="36" fill="#fff" opacity=".04"/>
       <circle cx="0" cy="-78" r="102" fill="url(#photoA)"/>
       <g clip-path="url(#circleA)">
-        <circle cx="0" cy="-100" r="42" fill="#1b1b28" opacity=".82"/>
-        <path d="M-86 76C-86 14-44-16 0-16s86 30 86 92z" fill="#1b1b28" opacity=".82"/>
+        <ellipse cx="0" cy="34" rx="82" ry="92" fill="#1b1b28" opacity=".84"/>
+        <circle cx="0" cy="-96" r="44" fill="#1b1b28" opacity=".84"/>
         <ellipse cx="-26" cy="-124" rx="26" ry="13" transform="rotate(-24 -26 -124)" fill="#fff" opacity=".38"/>
       </g>
       <circle cx="0" cy="-78" r="102" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
@@ -82,9 +82,9 @@
       <rect x="-150" y="-200" width="300" height="400" rx="36" fill="#fff" opacity=".04"/>
       <circle cx="0" cy="-78" r="102" fill="url(#photoB)"/>
       <g clip-path="url(#circleB)">
-        <path d="M-44 -84c-8-46 14-78 48-78s56 30 46 80c-4 22-12 40-20 50 10-26 8-46-2-58-14 16-44 20-64 10-10 8-14 24-8 46-8-14-14-30-16-50z" fill="#1b1b28" opacity=".82"/>
-        <circle cx="2" cy="-98" r="36" fill="#1b1b28" opacity=".82"/>
-        <path d="M-86 78C-86 16-44-14 0-14s86 30 86 92z" fill="#1b1b28" opacity=".82"/>
+        <path d="M-46 -70c-8-48 14-80 50-80s58 30 48 84c-4 24-14 42-22 52 10-26 8-46-2-58-14 16-44 20-66 10-10 8-14 24-8 46-8-14-14-30-16-54z" fill="#141422" opacity=".9"/>
+        <ellipse cx="0" cy="38" rx="82" ry="92" fill="#1b1b28" opacity=".84"/>
+        <circle cx="2" cy="-94" r="40" fill="#1b1b28" opacity=".84"/>
         <ellipse cx="-24" cy="-122" rx="24" ry="12" transform="rotate(-24 -24 -122)" fill="#fff" opacity=".34"/>
       </g>
       <circle cx="0" cy="-78" r="102" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
