@@ -586,6 +586,7 @@ body[data-page="love"] .page-hero .wrap,body[data-page="love-hub"] .page-hero .w
 @keyframes lvcouple{0%,100%{translate:0 -8px}50%{translate:0 8px}}
 @media (prefers-reduced-motion:reduce){.lv-couple{animation:none}}
 .lv-card-art{display:block;width:100%;height:auto;margin:.2rem 0 .9rem;border-radius:14px;border:2px solid rgba(255,255,255,.1);background:radial-gradient(120% 100% at 50% 0%,rgba(255,46,136,.16),rgba(123,92,255,.1) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 30px -22px rgba(0,0,0,.95)}
+.lv-article-art{display:block;width:100%;max-width:560px;height:auto;margin:0 auto 1.6rem;border-radius:var(--r);border:2px solid rgba(255,255,255,.1);background:radial-gradient(120% 100% at 50% 0%,rgba(255,179,71,.18),rgba(255,46,136,.14) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 38px -26px rgba(0,0,0,.95)}
 body[data-page="love"] .page-hero h1,body[data-page="love-hub"] .page-hero h1{text-shadow:0 5px 0 rgba(0,0,0,.55),0 22px 44px rgba(255,46,136,.3)}
 @supports (-webkit-background-clip:text){
   body[data-page="love"] .page-hero .hl-lime,body[data-page="love-hub"] .page-hero .hl-lime{background:linear-gradient(115deg,#ff2e88 4%,#ff7a1a 28%,#c8ff2e 56%,#19e7ff 82%,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5)) drop-shadow(0 16px 28px rgba(255,46,136,.26))}
