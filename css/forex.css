@@ -1,0 +1,389 @@
+/* forex chart: a TradingView-style dark chart card, with the legend over the chart */
+.fx-card{background:#131722;border:1px solid #2a2e39;border-radius:8px;box-shadow:none;padding:.55rem .6rem .7rem;gap:.35rem;color:#d1d4dc}
+.fx-card:hover{transform:none;border-color:#2a2e39;box-shadow:none}
+.fx-card .form-note{color:#787b86}
+.fx-card .sky-row{margin-top:.15rem;gap:.35rem}
+.fx-card .sky-btn{font-family:var(--font-body);font-weight:600;font-size:.68rem;letter-spacing:.03em;padding:.42rem .62rem;border:1px solid #2a2e39;border-radius:6px;background:#131722;color:#d1d4dc}
+.fx-card .sky-btn:hover,.fx-card .sky-btn:focus-visible{border-color:#4a4e5c;color:#f0f3fa}
+.fx-card .sky-btn[aria-pressed="true"],.fx-card .sky-btn.is-on{background:#2a2e39;border-color:#363a45;color:#f0f3fa}
+.fx-card .sky-row .sky-btn[disabled]{opacity:.4;cursor:default}
+.fx-card .sky-row .sky-btn[disabled]:hover,.fx-card .sky-row .sky-btn[disabled]:focus-visible{border-color:#2a2e39;color:#d1d4dc}
+.fx-pick{font:inherit;font-family:var(--font-body);font-size:.74rem;font-weight:700;color:#f0f3fa;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.38rem .5rem;max-width:8rem}
+.fx-pick:focus{border-color:#2962ff;outline:none}
+.fx-card .sky-row .fx-zbtn{min-width:2rem;padding-left:.45rem;padding-right:.45rem;font-size:.86rem;font-weight:700;line-height:1}
+.fx-card .mk-stage{position:relative;border:1px solid #2a2e39;border-radius:6px;overflow:hidden;background:#131722;box-shadow:none;height:clamp(260px,64vw,420px);touch-action:none}
+.fx-card .mk-head{position:absolute;left:.5rem;top:.5rem;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:.05rem;max-width:calc(100% - 5rem);padding:.15rem .35rem;border-radius:4px;background:rgba(19,23,34,.55);pointer-events:none;margin:0}
+.fx-card .mk-head > div:last-child{text-align:left!important}
+.fx-card .mk-head br{display:none}
+.fx-card .guide-tag{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-card .guide-tag{font-family:var(--font-body);font-size:.64rem;font-weight:600;letter-spacing:.04em;text-transform:none;color:#787b86}
+.fx-card .mk-name{font-family:var(--font-body);font-weight:700;font-size:.86rem;letter-spacing:0;text-transform:none;margin:0;color:#f0f3fa}
+.fx-card .mk-big{font-family:var(--font-body);font-weight:600;font-size:.86rem;letter-spacing:0;color:#d1d4dc}
+.fx-card .mk-chg{font-family:var(--font-body);font-weight:600;font-size:.78rem;letter-spacing:0;margin:.05rem 0 0}
+.fx-card .mk-chg.mk-up{color:#26a69a}
+.fx-card .mk-chg.mk-down{color:#ef5350}
+.fx-ohlc{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-set-line{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-ind-legend{display:block;font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-fib-legend{display:block;font-family:var(--font-body);font-size:.66rem;font-weight:600;letter-spacing:.01em;color:#c8ff2e;margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fx-sig-legend{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--font-body);font-size:.66rem;font-weight:600;letter-spacing:.01em;line-height:1.3;color:#d1d4dc;margin-top:.1rem;max-width:100%}
+.fx-shade-legend{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .5rem;font-family:var(--font-body);font-size:.62rem;font-weight:600;letter-spacing:.01em;color:#d1d4dc;margin-top:.15rem;max-width:100%}
+.fx-shade-k{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
+.fx-shade-k i{width:9px;height:9px;border-radius:2px;background:var(--c,#19e7ff);display:inline-block;flex:none}
+
+/* forex indicators: only the best five */
+.fx-ind{position:absolute;right:.5rem;top:.5rem;z-index:7;display:flex;flex-direction:column;gap:.3rem;width:min(14rem,calc(100% - 1rem));padding:.55rem .6rem .6rem;border:1px solid #2a2e39;border-radius:8px;background:rgba(19,23,34,.97);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.fx-ind[hidden]{display:none}
+.fx-ind-title{font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f0f3fa;margin:0 0 .1rem}
+.fx-ind-title em{font-style:normal;font-weight:600;letter-spacing:.02em;text-transform:none;color:#787b86}
+.fx-ind-btn{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;font-family:var(--font-body);font-size:.74rem;font-weight:600;color:#d1d4dc;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.42rem .5rem;cursor:pointer}
+.fx-ind-btn:hover,.fx-ind-btn:focus-visible{border-color:#4a4e5c;color:#f0f3fa}
+.fx-ind-btn[aria-pressed="true"]{background:#2a2e39;border-color:#363a45;color:#f0f3fa}
+.fx-ind-dot{width:12px;height:3px;border-radius:2px;background:var(--c,#4c8dff);flex:none}
+.fx-foot{display:flex;flex-direction:column;gap:.15rem}
+.fx-clock{display:none;font-family:var(--font-body);font-size:.72rem;font-weight:600;color:#787b86;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-rail{display:none}
+body.fx-locked{overflow:hidden}
+body.fx-locked .section{content-visibility:visible}
+
+/* forex trade setup card (beside the chart, under the pairs on desktop) */
+.fx-side{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.fx-set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .7rem;margin-top:.7rem}
+.fx-set-grid .field{margin-top:0}
+.fx-set-grid .field label{font-size:.68rem;letter-spacing:.06em}
+.fx-set-grid .field input{padding:.55rem .65rem}
+.fx-setup .sky-row{gap:.45rem}
+.fx-setup .sky-btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+.fx-set-out{display:grid;gap:.35rem;margin-top:.9rem}
+.fx-set-row{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;font-size:.84rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:.35rem}
+.fx-set-row strong{font-family:var(--font-display);font-size:.86rem;letter-spacing:.02em;color:var(--ink);text-align:right}
+.fx-set-warn{font-size:.8rem;color:var(--orange);margin-top:.7rem;font-weight:600}
+.fx-set-warn:empty{display:none}
+
+/* forex market sessions: Sydney, Tokyo, London and New York in your own local time */
+.fx-sess-head{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.fx-sess-head .form-title{margin-bottom:0}
+.fx-sess-clock{font-family:var(--font-display);font-size:.92rem;letter-spacing:.04em;color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-sess-next{font-size:.82rem;color:var(--ink-2);margin:.45rem 0 .6rem;min-height:1.2em}
+.fx-sess-list{display:grid;gap:.45rem}
+.fx-sess-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .8rem;align-items:center;background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.55rem .7rem}
+.fx-sess-row.is-open{border-color:var(--lime)}
+.fx-sess-nm{font-family:var(--font-display);font-size:.88rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-sess-row.is-open .fx-sess-nm{color:var(--lime)}
+.fx-sess-tag{display:inline-flex;align-items:center;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:.2rem .55rem;white-space:nowrap}
+.fx-sess-row.is-open .fx-sess-tag{color:#000;background:var(--lime);border-color:var(--lime)}
+.fx-sess-sub{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.1rem .75rem;font-size:.74rem;color:var(--ink-2)}
+.fx-sess-sub b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.fx-sess-ov{font-size:.78rem;color:var(--ink-2);margin:.7rem 0 0}
+.fx-sess-ov strong{color:var(--cyan)}
+.fx-sess-ov.is-on strong{color:var(--lime)}
+
+/* forex session alerts: chosen in the Market sessions card, this device only */
+.fx-sess-al{margin-top:.9rem;border-top:2px solid var(--line);padding-top:.8rem}
+.fx-sess-al-title{font-family:var(--font-body);font-size:.8rem;font-weight:700;color:var(--ink);margin:0}
+.fx-sess-al-title em{font-style:normal;font-weight:600;color:var(--muted)}
+.fx-sess-al-list{display:grid;gap:.4rem;margin-top:.6rem}
+.fx-sess-al-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.45rem .55rem .45rem .7rem}
+.fx-sess-al-nm{flex:1 1 auto;min-width:5rem;font-family:var(--font-display);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-sess-al-row .sky-btn{flex:none;padding:.34rem .55rem;font-size:.62rem;letter-spacing:.04em}
+.fx-sess-al-row .sky-btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime);background:rgba(200,255,46,.1)}
+.fx-sess-al-msg{font-size:.78rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.1em}
+.fx-sess-al-msg.is-bad{color:var(--orange)}
+.fx-sess-al-msg:empty{display:none}
+.fx-sess-al-note{font-size:.8rem;color:var(--lime);font-weight:600;margin:.45rem 0 0}
+.fx-sess-al-note:empty{display:none}
+.fx-sess-al .fx-al-notif{margin-top:.6rem}
+
+/* forex trade journal: saved setups, results and totals, all on this device */
+.fx-journal{margin-top:1rem}
+.fx-j-save{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-top:.75rem}
+.fx-j-save .field{flex:1 1 220px;margin-top:0}
+.fx-j-msg{font-size:.8rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.2em}
+.fx-j-msg.is-bad{color:var(--orange)}
+.fx-j-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.8rem}
+@media (min-width:640px){.fx-j-totals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fx-j-stat{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.6rem .7rem;min-width:0}
+.fx-j-stat span{display:block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-j-stat strong{display:block;font-family:var(--font-display);font-size:1.2rem;line-height:1.15;margin-top:.2rem;color:var(--ink);word-break:break-word}
+.fx-j-stat strong.up{color:var(--lime)}
+.fx-j-stat strong.down{color:var(--pink)}
+.fx-j-stat em{display:block;font-style:normal;font-family:var(--font-body);font-size:.78rem;font-weight:700;line-height:1.25;margin-top:.15rem;color:var(--ink-2);font-variant-numeric:tabular-nums;word-break:break-word}
+.fx-j-stat em.up{color:var(--lime)}
+.fx-j-stat em.down{color:var(--pink)}
+.fx-j-sub{font-family:var(--font-display);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin:1.1rem 0 .5rem}
+.fx-j-pairs{display:grid;gap:.4rem}
+.fx-j-prow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;font-size:.82rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:.35rem}
+.fx-j-prow strong{color:var(--ink)}
+.fx-j-breakdowns{display:grid;gap:0}
+@media (min-width:680px){.fx-j-breakdowns{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.2rem}}
+.fx-j-groups{display:grid;gap:.4rem}
+.fx-j-weeks{display:grid;gap:.4rem}
+.fx-j-cal{display:grid;gap:.5rem}
+.fx-j-cal-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.fx-j-cal-title{font-family:var(--font-display);font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.fx-j-cal-nav{width:34px;height:34px;border:2px solid var(--line);border-radius:10px;background:var(--bg-2);color:var(--ink);font:inherit;font-size:1rem;line-height:1;cursor:pointer}
+.fx-j-cal-nav:hover,.fx-j-cal-nav:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.fx-j-cal-nav[disabled]{opacity:.35;cursor:default}
+.fx-j-cal-nav[disabled]:hover{border-color:var(--line);color:var(--ink)}
+.fx-j-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+.fx-j-cal-wd{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+.fx-j-cal-blank{min-height:44px}
+.fx-j-cal-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:44px;padding:.2rem .1rem;background:var(--bg-2);border:2px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.fx-j-cal-d:hover,.fx-j-cal-d:focus-visible{border-color:var(--lime);outline:none}
+.fx-j-cal-d.is-on{box-shadow:0 0 0 2px var(--lime)}
+.fx-j-cal-d b{font-family:var(--font-body);font-size:.7rem;font-weight:700;color:var(--ink-2);line-height:1}
+.fx-j-cal-d.has b{color:#f0f3fa}
+.fx-j-cal-d em{font-style:normal;font-family:var(--font-body);font-size:.56rem;font-weight:700;color:#f0f3fa;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.fx-j-cal-hint{font-size:.78rem;color:var(--muted);margin:0}
+.fx-j-cal-sel{font-size:.78rem;font-weight:600;color:var(--ink-2);margin:0 0 .2rem}
+.fx-j-cal-list{display:grid;gap:.4rem}
+.fx-j-cal-d.has-note{position:relative}
+.fx-j-cal-mark{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+.fx-j-cal-note{font-size:.8rem;color:var(--ink);background:var(--bg-2);border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:.45rem .6rem;margin:0;word-break:break-word}
+.fx-j-cal-notebox{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.15rem}
+.fx-j-cal-notein{flex:1 1 200px;min-width:0;font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:10px;padding:.45rem .55rem}
+.fx-j-cal-notein:focus{border-color:var(--lime);outline:none}
+.fx-j-cal-notebtn{font-family:var(--font-body);font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.4rem .6rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
+.fx-j-cal-notebtn:hover,.fx-j-cal-notebtn:focus-visible{border-color:var(--lime);color:var(--lime);outline:none}
+.fx-j-years{display:grid;gap:.4rem}
+.fx-j-weekdays{display:grid;gap:.4rem}
+.fx-j-yrep{display:grid;gap:.5rem;margin-top:.6rem}
+.fx-j-yrep-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.fx-j-yrep-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-j-yrep-year{font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:10px;padding:.4rem .55rem}
+.fx-j-yrep-year:focus{border-color:var(--lime);outline:none}
+.fx-j-yrep-msg{font-size:.8rem;color:var(--ink-2);margin:0;min-height:1.1em}
+.fx-j-yrep-msg:empty{display:none}
+.fx-j-yrep-msg.is-bad{color:var(--orange)}
+.fx-j-yrep-box{width:100%;font:0.78rem/1.5 var(--font-body);color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;resize:vertical}
+.fx-j-yrep-box:focus{border-color:var(--lime);outline:none}
+.fx-j-mrep{display:grid;gap:.5rem;margin-top:.7rem}
+.fx-j-mrep-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.fx-j-mrep-msg{font-size:.8rem;color:var(--ink-2);margin:0;min-height:1.1em}
+.fx-j-mrep-msg:empty{display:none}
+.fx-j-mrep-msg.is-bad{color:var(--orange)}
+.fx-j-mrep-box{width:100%;font:0.78rem/1.5 var(--font-body);color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;resize:vertical}
+.fx-j-mrep-box:focus{border-color:var(--lime);outline:none}
+.fx-j-wrep{display:grid;gap:.5rem;margin-top:.6rem}
+.fx-j-wrep-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.fx-j-wrep-lbl{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fx-j-wrep-week{font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:10px;padding:.4rem .55rem}
+.fx-j-wrep-week:focus{border-color:var(--lime);outline:none}
+.fx-j-wrep-msg{font-size:.8rem;color:var(--ink-2);margin:0;min-height:1.1em}
+.fx-j-wrep-msg:empty{display:none}
+.fx-j-wrep-msg.is-bad{color:var(--orange)}
+.fx-j-wrep-box{width:100%;font:0.78rem/1.5 var(--font-body);color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;resize:vertical}
+.fx-j-wrep-box:focus{border-color:var(--lime);outline:none}
+.fx-j-print{display:none}
+.fx-j-ghead{font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.15rem 0 -.05rem}
+.fx-j-list{display:grid;gap:.6rem}
+.fx-j-item{background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.65rem .75rem;min-width:0}
+.fx-j-head{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;justify-content:space-between}
+.fx-j-who{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.fx-j-pair{font-family:var(--font-display);font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-j-dir{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;border:2px solid var(--line);color:var(--ink-2)}
+.fx-j-dir.is-long{color:#000;background:var(--lime);border-color:var(--lime)}
+.fx-j-dir.is-short{color:#fff;background:var(--pink);border-color:var(--pink)}
+.fx-j-r{font-family:var(--font-display);font-size:.95rem;letter-spacing:.03em;color:var(--ink-2)}
+.fx-j-r.up{color:var(--lime)}
+.fx-j-r.down{color:var(--pink)}
+.fx-j-nums{display:flex;flex-wrap:wrap;gap:.15rem .8rem;font-size:.76rem;color:var(--ink-2);margin-top:.45rem}
+.fx-j-nums b{color:var(--ink);font-weight:600}
+.fx-j-meta{font-size:.72rem;color:var(--muted);margin:.35rem 0 0}
+.fx-j-note{font-size:.82rem;color:var(--ink-2);margin:.4rem 0 0;word-break:break-word}
+.fx-j-live{margin-top:.5rem;padding-top:.45rem;border-top:1px dashed var(--line);display:grid;gap:.15rem}
+.fx-j-live.is-quiet{font-size:.76rem;color:var(--muted)}
+.fx-j-live-row{font-size:.78rem;color:var(--ink-2);margin:0;font-variant-numeric:tabular-nums}
+.fx-j-live-row b{font-weight:700}
+.fx-j-live-row.is-quiet{font-size:.74rem;color:var(--muted)}
+.fx-j-live-r.up{color:var(--lime)}
+.fx-j-live-r.down{color:var(--pink)}
+.fx-j-hit{font-size:.78rem;font-weight:600;color:var(--orange);margin:.15rem 0 0}
+
+/* trade journal results: expectancy numbers and the equity curve of closed trades */
+.fx-j-res{margin-top:1.15rem}
+.fx-j-res .fx-j-sub{margin-top:0}
+.fx-j-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (min-width:680px){.fx-j-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fx-j-res-note{font-size:.78rem;color:var(--orange);margin:.6rem 0 0;font-weight:600}
+.fx-j-res-note:empty{display:none}
+.fx-j-eqwrap{margin-top:.7rem;border:2px solid var(--line);border-radius:12px;background:var(--bg-2);padding:.4rem .5rem}
+.fx-j-eq{display:block;width:100%;height:120px}
+.fx-j-eq-empty{font-size:.8rem;color:var(--muted);margin:.55rem 0 0}
+.fx-j-mark{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.fx-j-mark button{font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.34rem .55rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
+.fx-j-mark button[aria-pressed="true"]{border-color:var(--lime);background:var(--lime);color:#000}
+.fx-j-mark button[data-fx-jmark="loss"][aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#fff}
+.fx-j-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}
+.fx-j-empty{font-size:.84rem;color:var(--muted);margin:.3rem 0 0}
+
+/* forex pre-trade checklist: seven checks, score out of 100 and a plan to share */
+.fx-ck-list{display:grid;gap:.4rem;margin-top:.7rem}
+.fx-ck-item{display:flex;align-items:flex-start;gap:.6rem;width:100%;text-align:left;font:inherit;color:var(--ink-2);background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.55rem .65rem;cursor:pointer}
+div.fx-ck-item{cursor:default}
+.fx-ck-item:hover{border-color:var(--ink)}
+div.fx-ck-item:hover{border-color:var(--line)}
+.fx-ck-item[aria-pressed="true"],.fx-ck-item[data-on="true"]{border-color:var(--lime)}
+.fx-ck-box{width:18px;height:18px;flex:none;margin-top:.1rem;border:2px solid var(--line-2);border-radius:5px;background:var(--bg-2);display:grid;place-items:center}
+.fx-ck-item[aria-pressed="true"] .fx-ck-box,.fx-ck-item[data-on="true"] .fx-ck-box{background:var(--lime);border-color:var(--lime)}
+.fx-ck-item[aria-pressed="true"] .fx-ck-box::after,.fx-ck-item[data-on="true"] .fx-ck-box::after{content:"";width:5px;height:9px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fx-ck-txt{display:flex;flex-direction:column;gap:.1rem;min-width:0;flex:1 1 auto}
+.fx-ck-txt strong{font-family:var(--font-body);font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.25}
+.fx-ck-txt em{font-style:normal;font-size:.76rem;line-height:1.4;color:var(--muted)}
+.fx-ck-pts{font-family:var(--font-display);font-size:.78rem;color:var(--muted);flex:none;margin-top:.15rem}
+.fx-ck-item[aria-pressed="true"] .fx-ck-pts,.fx-ck-item[data-on="true"] .fx-ck-pts{color:var(--lime)}
+.fx-check .field{margin-top:.75rem}
+.fx-check .field input{max-width:9rem}
+.fx-ck-score{margin-top:.8rem}
+.fx-ck-bar{position:relative;height:14px;margin-top:1.15rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);overflow:visible}
+.fx-ck-bar::after{content:"pass 70";position:absolute;left:70%;top:-1.1rem;transform:translateX(-50%);font-family:var(--font-body);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.fx-ck-fill{display:block;height:100%;width:0;border-radius:999px;background:var(--pink);transition:width .16s ease}
+.fx-ck-bar.is-pass .fx-ck-fill{background:var(--lime)}
+.fx-ck-bar::before{content:"";position:absolute;left:70%;top:-4px;bottom:-4px;width:2px;background:var(--ink-2)}
+.fx-ck-num{font-family:var(--font-body);font-size:.82rem;color:var(--ink-2);margin:.85rem 0 0}
+.fx-ck-num strong{font-family:var(--font-display);font-size:1.1rem;color:var(--ink);letter-spacing:.02em}
+.fx-ck-verdict{font-size:.84rem;color:var(--ink);margin:.25rem 0 0;font-weight:600}
+.fx-ck-plan{font:0.76rem/1.5 var(--font-body);color:var(--ink-2);background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin:.8rem 0 0;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+.fx-ck-msg{font-size:.8rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.2em}
+.fx-ck-msg.is-bad{color:var(--orange)}
+
+/* forex price alerts: above or below a level, fires once on the live rate */
+.fx-alerts .sky-row{margin-top:.45rem}
+.fx-alerts .sky-btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+.fx-al-form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-top:.6rem}
+.fx-al-form .field{flex:1 1 150px;margin-top:0}
+.fx-al-form .sky-btn{flex:none}
+.fx-al-msg{font-size:.8rem;color:var(--ink-2);margin:.55rem 0 0;min-height:1.2em}
+.fx-al-msg.is-bad{color:var(--orange)}
+.fx-al-note{font-size:.82rem;color:var(--lime);margin:.45rem 0 0;font-weight:600}
+.fx-al-note:empty{display:none}
+.fx-al-list{display:grid;gap:.45rem;margin-top:.7rem}
+.fx-al-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .7rem;align-items:center;background:var(--panel-2);border:2px solid var(--line);border-radius:12px;padding:.55rem .7rem}
+.fx-al-row.is-fired{border-color:var(--line-2)}
+.fx-al-head{grid-column:1;grid-row:1;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;min-width:0}
+.fx-al-nm{font-family:var(--font-display);font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.fx-al-row.is-fired .fx-al-nm{color:var(--ink-2)}
+.fx-al-tag{display:inline-flex;align-items:center;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--line);border-radius:999px;padding:.2rem .55rem;white-space:nowrap;color:var(--ink-2)}
+.fx-al-row.is-fired .fx-al-tag{color:var(--ink-2);background:var(--panel)}
+.fx-al-sub{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:.1rem .7rem;font-size:.76rem;color:var(--ink-2)}
+.fx-al-sub b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fx-al-x{grid-column:2;grid-row:1 / span 2;align-self:center;font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.3rem .5rem;border:2px solid var(--line);border-radius:999px;background:var(--bg-2);color:var(--ink-2);cursor:pointer}
+.fx-al-x:hover,.fx-al-x:focus-visible{border-color:var(--pink);color:var(--pink)}
+.fx-al-empty{font-size:.84rem;color:var(--muted);margin:.2rem 0 0}
+.fx-al-notif{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-top:.8rem}
+.fx-al-nstate{font-size:.74rem;color:var(--muted)}
+
+/* forex currency converter: amounts between the currencies on the board */
+.fx-conv-form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin-top:.7rem}
+.fx-conv-form .field{flex:1 1 140px;margin-top:0}
+.fx-conv-form .field label{font-size:.68rem;letter-spacing:.06em}
+.fx-conv-form .field input,.fx-conv-form .field select{padding:.55rem .65rem}
+.fx-conv-form .fx-conv-amt{flex:1 1 100%}
+.fx-conv-form .sky-btn{flex:none}
+.fx-conv-out{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.02em;line-height:1.3;color:var(--lime);margin:.8rem 0 0;min-height:1.3em;font-variant-numeric:tabular-nums;word-break:break-word}
+.fx-conv-rate{font-size:.8rem;color:var(--ink-2);margin:.35rem 0 0;min-height:1.2em}
+.fx-conv-msg{font-size:.8rem;color:var(--ink-2);margin:.35rem 0 0;min-height:1.2em}
+.fx-conv-msg:empty{display:none}
+.fx-conv-msg.is-bad{color:var(--orange)}
+
+/* forex heat map: one tile per pair, shaded teal or red by today's change */
+.fx-heat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-bottom:.75rem}
+@media (min-width:420px){.fx-heat{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.fx-heat-t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-width:0;padding:.45rem .2rem;background:var(--bg-2);border:2px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer;font:inherit;overflow:hidden}
+.fx-heat-t:hover,.fx-heat-t:focus-visible{border-color:var(--lime);outline:none}
+.fx-heat-t.is-on{box-shadow:0 0 0 2px var(--lime)}
+.fx-heat-c{font-family:var(--font-display);font-size:.62rem;letter-spacing:.03em;color:rgba(240,243,250,.82);white-space:nowrap}
+.fx-heat-p{font-family:var(--font-body);font-size:.68rem;font-weight:700;color:#f0f3fa;font-variant-numeric:tabular-nums}
+.fx-heat-empty{grid-column:1 / -1;font-size:.8rem;color:var(--muted);margin:0}
+
+/* forex pinned pairs: a Favourites section at the top of the Pairs list */
+.fx-pin-title{font-family:var(--font-display);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin:.2rem 0 -.1rem}
+.fx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:0;width:100%;background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.fx-row:hover,.fx-row:focus-within{border-color:var(--lime)}
+.fx-row--on{border-color:var(--lime);box-shadow:4px 4px 0 var(--black)}
+.fx-row-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem .7rem;align-items:center;width:100%;min-width:0;text-align:left;background:transparent;border:0;border-radius:0;padding:.62rem .4rem .62rem .78rem;color:var(--ink);cursor:pointer;font:inherit;overflow:hidden}
+.fx-row-main:focus{outline:none}
+.fx-row-main:focus-visible{box-shadow:inset 0 0 0 2px var(--lime)}
+.fx-pin{display:grid;place-items:center;width:40px;padding:0;border:0;border-left:2px solid var(--line);border-radius:0;background:transparent;color:var(--ink-2);cursor:pointer}
+.fx-pin svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx-pin:hover,.fx-pin:focus-visible{color:var(--lime);background:rgba(200,255,46,.08);outline:none}
+.fx-pin[aria-pressed="true"]{color:var(--lime);background:rgba(200,255,46,.12)}
+.fx-pin[aria-pressed="true"] svg{fill:currentColor}
+
+/* forex compare view: a second pair stacked under the chart over the same time axis */
+.fx-cmp-pick{font:inherit;font-family:var(--font-body);font-size:.74rem;font-weight:700;color:#f0f3fa;background:#131722;border:1px solid #2a2e39;border-radius:6px;padding:.38rem .5rem;max-width:10rem}
+.fx-cmp-pick:focus{border-color:#2962ff;outline:none}
+.fx-cmp{display:none}
+.fx-card .mk-stage.has-cmp{display:flex;flex-direction:column;height:clamp(520px,142vw,880px)}
+.fx-card .mk-stage.has-cmp #fx-canvas{flex:1.7 1 0;min-height:0;height:auto}
+.fx-card .mk-stage.has-cmp .fx-cmp{display:flex;flex-direction:column;flex:1 1 0;min-height:0;border-top:2px solid #2a2e39}
+.fx-card .mk-stage .fx-cmp-canvas{display:block;width:100%;height:auto;flex:1 1 0;min-height:0;cursor:pointer}
+.fx-cmp-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .55rem;flex:none;padding:.3rem .5rem .1rem;font-family:var(--font-body);background:#131722;border-bottom:1px solid #2a2e39;position:relative;z-index:2}
+.fx-cmp-nm{font-size:.82rem;font-weight:700;color:#f0f3fa}
+.fx-cmp-px{font-size:.8rem;font-weight:600;color:#d1d4dc}
+.fx-cmp-chg{font-size:.74rem;font-weight:600;color:#d1d4dc}
+.fx-cmp-chg.mk-up{color:#26a69a}
+.fx-cmp-chg.mk-down{color:#ef5350}
+.fx-card.is-full .mk-stage.has-cmp{display:flex;flex-direction:column;height:0}
+.fx-card.is-full .mk-stage.has-cmp #fx-canvas{flex:1.75 1 0}
+.fx-card.is-full .mk-stage.has-cmp .fx-cmp{flex:1 1 0}
+/* short screens: the Trader view's note tightens so the candles keep their room */
+@media (max-height:660px){
+  .fx-card.is-full .mk-head{gap:0;max-width:calc(100% - 92px);padding:.1rem .32rem}
+  .fx-card.is-full .guide-tag{display:none}
+  .fx-card.is-full .mk-name{font-size:.92rem}
+  .fx-card.is-full .mk-big{font-size:.94rem}
+  .fx-card.is-full .mk-chg{font-size:.8rem}
+  .fx-card.is-full .fx-ohlc,.fx-card.is-full .fx-set-line,.fx-card.is-full .fx-ind-legend,.fx-card.is-full .fx-fib-legend,.fx-card.is-full .fx-sig-legend{font-size:.66rem}
+}
+
+/* chart markup toolbar (in the card; Trader view moves it to the left rail) */
+.fx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;margin:.15rem 0 .25rem;flex:none}
+.fx-tools .sky-btn{padding:.36rem .55rem;font-size:.62rem}
+.fx-tools .sky-btn[aria-pressed="true"]{background:rgba(41,98,255,.18);border-color:#2962ff;color:#7aa7ff}
+.fx-tools .sky-btn[disabled]{opacity:.4;cursor:default}
+.fx-colors{display:inline-flex;align-items:center;gap:.3rem;margin:0 .15rem}
+.fx-color{width:24px;height:24px;border-radius:50%;border:2px solid #4a4e5c;background:var(--c,#c8ff2e);cursor:pointer;padding:0;flex:none}
+.fx-color[aria-pressed="true"]{border-color:#f0f3fa;box-shadow:0 0 0 2px #2962ff}
+.fx-ico{display:grid;place-items:center;width:36px;height:36px;flex:none;padding:0;border:0;border-radius:6px;background:transparent;color:#b2b5be;cursor:pointer}
+.fx-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fx-ico:hover,.fx-ico:focus-visible{background:#2a2e39;color:#f0f3fa}
+.fx-ico[aria-pressed="true"]{color:#7aa7ff;background:rgba(41,98,255,.16)}
+.fx-ico[disabled]{opacity:.35;cursor:default}
+.fx-rail-sep{width:26px;height:1px;background:#2a2e39;margin:3px 0;flex:none}
+
+/* trader view: the chart fills the screen like a charting platform */
+.fx-card.is-full{position:fixed;inset:0;z-index:200;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:#131722;padding:.35rem .45rem .45rem;display:flex;flex-direction:column;gap:.35rem;overflow:hidden}
+@media (min-height:420px){.fx-card.is-full{height:100dvh}}
+.fx-card.is-full .sky-row{margin:0;flex:none;flex-wrap:wrap;gap:.3rem}
+.fx-card.is-full .sky-row::-webkit-scrollbar{display:none}
+.fx-card.is-full .sky-btn{padding:.34rem .5rem;font-size:.62rem}
+.fx-card.is-full .sky-row .fx-zbtn{min-width:1.5rem;padding:.3rem .35rem;font-size:.74rem}
+.fx-card.is-full .fx-pick{max-width:5.4rem;padding:.3rem .35rem;font-size:.68rem}
+.fx-card.is-full .fx-tools{display:none}
+/* on a phone the drawing tools scroll sideways in one row instead of stacking
+   four rows tall between the ranges and the chart */
+@media (max-width:560px){
+  .fx-card .fx-tools{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .fx-card .fx-tools .sky-btn,.fx-card .fx-tools .fx-colors{flex:none}
+  .fx-card .fx-tools::-webkit-scrollbar{display:none}
+}
+.fx-card.is-full .mk-stage{flex:1 1 0;height:0;min-height:0;border:0;border-radius:0}
+.fx-card.is-full .mk-head{left:56px;top:.55rem;max-width:calc(100% - 150px);background:rgba(19,23,34,.78)}
+.fx-card.is-full .mk-name{font-size:1rem}
+.fx-card.is-full .mk-big{font-size:1rem}
+.fx-card.is-full .mk-chg{font-size:.86rem}
+.fx-card.is-full .guide-tag{font-size:.72rem}
+.fx-card.is-full .fx-ohlc,.fx-card.is-full .fx-set-line,.fx-card.is-full .fx-ind-legend,.fx-card.is-full .fx-fib-legend,.fx-card.is-full .fx-sig-legend{font-size:.74rem}
+.fx-card.is-full .fx-rail{display:flex;position:absolute;left:0;top:0;bottom:0;width:46px;z-index:5;flex-direction:column;align-items:center;gap:2px;padding:4px 0;background:rgba(19,23,34,.94);border-right:1px solid #2a2e39;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fx-card.is-full .fx-rail::-webkit-scrollbar{display:none}
+.fx-card.is-full .fx-rail .fx-colors{flex-direction:column;gap:.22rem;margin:.1rem 0}
+.fx-card.is-full .fx-rail .fx-color{width:22px;height:22px}
+.fx-card.is-full .form-note,.fx-card.is-full .mk-facts{display:none}
+.fx-card.is-full .fx-foot{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:.5rem;flex:none;padding:0 .1rem}
+.fx-card.is-full .mk-status{margin:0;font-size:.66rem;line-height:1.35;color:#787b86;max-width:78%}
+.fx-card.is-full .fx-clock{display:inline-block;font-size:.7rem}
+.fx-card.is-full #fx-full{display:none}
+.fx-only{display:none}
+.fx-card.is-full .fx-only{display:inline-flex}
+.fx-card.is-full select.fx-only{display:inline-block}

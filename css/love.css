@@ -1,0 +1,76 @@
+/* love: dating network + AI wingman */
+.lv-card{display:flex;flex-direction:column;gap:.6rem}
+.lv-head{display:flex;align-items:center;gap:.85rem}
+.lv-avatar{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:1.35rem;color:#000;border:2px solid var(--black);flex:none;box-shadow:3px 3px 0 var(--pink)}
+.lv-score{font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--lime)}
+.lv-pill{display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.22rem .55rem;border:2px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.lv-msg{display:flex;flex-direction:column;gap:.55rem;max-height:320px;overflow:auto;margin:.8rem 0}
+.lv-bubble{max-width:86%;padding:.55rem .8rem;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-size:.92rem;line-height:1.45}
+.lv-bubble--me{margin-left:auto;background:var(--lime);color:#000;border-color:var(--black)}
+.lv-sug{display:flex;flex-direction:column;gap:.35rem;border-left:3px solid var(--lime);padding:.15rem 0 .15rem .7rem}
+.lv-sug p{margin:0;color:var(--ink-2);font-size:.92rem}
+
+/* love: the 3D look on the hub and the app — scoped, so every other page keeps its own style */
+body[data-page="love"],body[data-page="love-hub"]{position:relative}
+body[data-page="love"] .lv-bg,body[data-page="love-hub"] .lv-bg{position:fixed;inset:0;display:block;width:100%;height:100%;z-index:0;pointer-events:none}
+body[data-page="love"]>main,body[data-page="love-hub"]>main,body[data-page="love"]>.site-footer,body[data-page="love-hub"]>.site-footer{position:relative;z-index:1}
+body[data-page="love"] .page-hero .wrap,body[data-page="love-hub"] .page-hero .wrap{position:relative}
+.lv-couple{display:block;width:min(100%,360px);height:auto;margin:1.2rem auto 0;pointer-events:none;filter:drop-shadow(0 22px 30px rgba(255,46,136,.32))}
+.lv-scene-wrap{aspect-ratio:9 / 8}
+.lv-couple.lv-scene-wrap{filter:none}
+.lv-scene{display:block;width:100%;height:100%;pointer-events:auto;touch-action:pan-y;cursor:grab;border-radius:var(--r);-webkit-mask-image:radial-gradient(farthest-side,#000 86%,transparent 100%);mask-image:radial-gradient(farthest-side,#000 86%,transparent 100%)}
+.lv-scene:active{cursor:grabbing}
+@media (min-width:1000px){
+  .lv-couple{position:absolute;right:-3%;top:50%;width:min(42%,420px);margin:0;transform:translateY(-50%);animation:lvcouple 8s ease-in-out infinite}
+  body[data-page="love"] .page-hero .wrap,body[data-page="love-hub"] .page-hero .wrap{padding-right:min(44%,440px)}
+}
+@media (min-width:1000px) and (max-width:1199px){.lv-couple{width:min(36%,320px)}}
+@keyframes lvcouple{0%,100%{translate:0 -8px}50%{translate:0 8px}}
+@media (prefers-reduced-motion:reduce){.lv-couple{animation:none}}
+.lv-card-art{display:block;width:100%;height:auto;margin:.2rem 0 .9rem;border-radius:14px;border:2px solid rgba(255,255,255,.1);background:radial-gradient(120% 100% at 50% 0%,rgba(255,46,136,.16),rgba(123,92,255,.1) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 30px -22px rgba(0,0,0,.95)}
+.lv-article-art{display:block;width:100%;max-width:560px;height:auto;margin:0 auto 1.6rem;border-radius:var(--r);border:2px solid rgba(255,255,255,.1);background:radial-gradient(120% 100% at 50% 0%,rgba(255,179,71,.18),rgba(255,46,136,.14) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 38px -26px rgba(0,0,0,.95)}
+body[data-page="love"] .page-hero h1,body[data-page="love-hub"] .page-hero h1{text-shadow:0 5px 0 rgba(0,0,0,.55),0 22px 44px rgba(255,46,136,.3)}
+@supports (-webkit-background-clip:text){
+  body[data-page="love"] .page-hero .hl-lime,body[data-page="love-hub"] .page-hero .hl-lime{background:linear-gradient(115deg,#ff2e88 4%,#ff7a1a 28%,#c8ff2e 56%,#19e7ff 82%,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5)) drop-shadow(0 16px 28px rgba(255,46,136,.26))}
+}
+/* the cards: a glass panel with depth, a rim light and a soft floor shadow */
+body[data-page="love"] .card,body[data-page="love-hub"] .card{background:linear-gradient(158deg,rgba(34,34,48,.94) 0%,rgba(16,16,24,.96) 100%);border-color:rgba(246,243,236,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 28px 46px -30px rgba(0,0,0,.95),5px 5px 0 rgba(0,0,0,.5);transform-style:preserve-3d;will-change:transform}
+body[data-page="love"] .card:hover,body[data-page="love-hub"] .card:hover{border-color:rgba(255,46,136,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 34px 56px -28px rgba(255,46,136,.32),5px 5px 0 rgba(0,0,0,.6)}
+body[data-page="love"] .note-box,body[data-page="love-hub"] .note-box{background:linear-gradient(158deg,rgba(255,46,136,.14),rgba(123,92,255,.12));border-color:rgba(255,46,136,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 34px -24px rgba(255,46,136,.45)}
+/* the Discover card: the big one — gradients, a sheen that follows the pointer and a deep shadow */
+body[data-page="love"] #lv-card{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 10% 0%,rgba(255,46,136,.24),transparent 55%),radial-gradient(120% 90% at 100% 6%,rgba(123,92,255,.26),transparent 58%),linear-gradient(158deg,#1d1d2b,#0f0f17);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 36px 66px -34px rgba(255,46,136,.6),0 22px 44px -26px rgba(0,0,0,.95),5px 5px 0 rgba(0,0,0,.5)}
+body[data-page="love"] #lv-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px 280px at var(--lv-mx,35%) var(--lv-my,0%),rgba(255,255,255,.16),transparent 68%);opacity:0;transition:opacity .28s ease;pointer-events:none}
+body[data-page="love"] #lv-card:hover::after{opacity:1}
+/* the avatar: a glossy sphere instead of a flat circle */
+body[data-page="love"] .lv-avatar{position:relative;width:66px;height:66px;overflow:hidden;border:0;color:#0d0d12;font-size:1.5rem;text-shadow:0 1px 0 rgba(255,255,255,.4);box-shadow:inset -8px -10px 18px rgba(0,0,0,.4),inset 8px 10px 18px rgba(255,255,255,.34),0 14px 22px -10px rgba(255,46,136,.6),0 0 0 2px rgba(255,255,255,.14);animation:lvfloat 6.5s ease-in-out infinite}
+body[data-page="love"] .lv-avatar::after{content:"";position:absolute;left:16%;top:11%;width:52%;height:38%;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.88),rgba(255,255,255,0) 72%);transform:rotate(-20deg);pointer-events:none}
+@keyframes lvfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){body[data-page="love"] .lv-avatar{animation:none}}
+/* the score, the pills and the interests */
+body[data-page="love"] .lv-score-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .8rem;margin:.15rem 0 .1rem}
+body[data-page="love"] .lv-score{font-size:1.85rem;color:var(--lime);text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 26px rgba(200,255,46,.45)}
+body[data-page="love"] .lv-pill,body[data-page="love-hub"] .lv-pill{background:rgba(255,255,255,.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+body[data-page="love"] .guide-tag,body[data-page="love-hub"] .guide-tag{background:linear-gradient(180deg,rgba(255,46,136,.22),rgba(123,92,255,.18));border:2px solid rgba(255,46,136,.42);border-radius:999px;padding:.2rem .6rem;color:#ffd9ea}
+/* the tabs and the chips: raised keys you can press */
+body[data-page="love"] .tabs,body[data-page="love"] .chips{gap:.5rem}
+body[data-page="love"] .tab{background:linear-gradient(180deg,#232332,#14141c);border-color:rgba(255,255,255,.18);box-shadow:0 5px 0 rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08)}
+body[data-page="love"] .tab:hover{transform:translateY(-1px);box-shadow:0 6px 0 rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1)}
+body[data-page="love"] .tab[aria-selected="true"]{background:linear-gradient(180deg,#eaff9b,#b4ee00);color:#0d1008;border-color:#000;box-shadow:0 5px 0 #000,0 14px 24px -12px rgba(200,255,46,.65)}
+body[data-page="love"] .chip{border-color:rgba(255,255,255,.16);background:linear-gradient(180deg,#252533,#15151e);box-shadow:0 4px 9px -5px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+body[data-page="love"] .chip:hover{transform:translateY(-1px);border-color:var(--pink)}
+body[data-page="love"] .chip[aria-pressed="true"]{background:linear-gradient(180deg,#e8ff92,#b6ef00);color:#0d1008;border-color:#000;box-shadow:0 4px 0 rgba(0,0,0,.85),0 12px 20px -10px rgba(200,255,46,.6)}
+/* the buttons: a thick key with a floor shadow, pressed on tap */
+body[data-page="love"] .btn,body[data-page="love-hub"] .btn{box-shadow:0 6px 0 #000,0 16px 24px -14px rgba(200,255,46,.7)}
+body[data-page="love"] .btn:hover,body[data-page="love-hub"] .btn:hover{box-shadow:0 8px 0 #000,0 20px 28px -14px rgba(200,255,46,.75)}
+body[data-page="love"] .btn:active,body[data-page="love-hub"] .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
+body[data-page="love"] .sky-btn,body[data-page="love-hub"] .sky-btn{background:linear-gradient(180deg,#262635,#14141c);border-color:rgba(255,255,255,.2);box-shadow:0 4px 0 rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+body[data-page="love"] .sky-btn:hover,body[data-page="love"] .sky-btn:focus,body[data-page="love-hub"] .sky-btn:hover,body[data-page="love-hub"] .sky-btn:focus{border-color:var(--pink);color:#ffd9ea}
+body[data-page="love"] .sky-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.8)}
+/* the fields: a recessed input that lights up pink */
+body[data-page="love"] .field input,body[data-page="love"] .field select{background:linear-gradient(180deg,#101018,#16161f);border-color:rgba(255,255,255,.12);box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.05)}
+body[data-page="love"] .field input:focus,body[data-page="love"] .field select:focus{border-color:var(--pink);box-shadow:inset 0 3px 8px rgba(0,0,0,.5),0 0 0 3px rgba(255,46,136,.24)}
+/* the chat: bubbles that sit off the wall, yours in a lime gradient */
+body[data-page="love"] .lv-msg{gap:.6rem;padding-right:.2rem}
+body[data-page="love"] .lv-bubble{background:linear-gradient(160deg,#252534,#171720);border-color:rgba(255,255,255,.15);border-radius:16px 16px 16px 6px;box-shadow:0 10px 18px -12px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.07)}
+body[data-page="love"] .lv-bubble--me{background:linear-gradient(160deg,#dcff72,#a8e000);color:#10140a;border-color:transparent;border-radius:16px 16px 6px 16px;box-shadow:0 12px 20px -12px rgba(200,255,46,.6)}
+body[data-page="love"] .lv-sug{border-left-color:var(--pink)}

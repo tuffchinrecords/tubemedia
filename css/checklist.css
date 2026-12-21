@@ -1,0 +1,42 @@
+/* creator brand deal checklist */
+.ck-out{background:#131722;border-color:#2a2e39;box-shadow:none;padding:1.2rem 1.15rem;gap:.15rem}
+.ck-out:hover{transform:none;border-color:#2a2e39;box-shadow:none}
+.ck-out .result-label,.ck-out .result-sub{color:#787b86}
+.ck-big{font-family:var(--font-display);font-weight:900;font-size:clamp(1.5rem,6.5vw,2.2rem);line-height:1;color:var(--lime);word-break:break-word}
+.ck-list{display:grid;gap:.5rem;margin:.9rem 0 0}
+.ck-item{display:flex;align-items:flex-start;gap:.6rem;background:var(--panel-2);border:2px solid #2a2e39;border-radius:12px;padding:.6rem .7rem;min-width:0}
+.ck-item.is-done{border-color:rgba(200,255,46,.55)}
+.ck-tick{flex:0 0 auto;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-family:var(--font-body);font-size:.9rem;font-weight:700;line-height:1;border:2px solid #2a2e39;border-radius:8px;background:var(--bg-2);color:transparent;cursor:pointer}
+.ck-tick:hover,.ck-tick:focus-visible{border-color:var(--lime);outline:none}
+.ck-tick[aria-pressed="true"]{background:var(--lime);border-color:var(--black);color:#000}
+.ck-txt{min-width:0}
+.ck-txt strong{display:block;font-family:var(--font-display);font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);word-break:break-word}
+.ck-txt p{font-size:.78rem;color:#c7cbd4;margin:.25rem 0 0}
+.ck-note-card{display:flex;flex-direction:column;gap:.3rem}
+.ck-note-card .form-title{margin-bottom:.2rem}
+.ck-note-card p{color:var(--ink-2);font-size:.9rem}
+.tool-card:nth-child(11){border-top:6px solid var(--lime)}
+.tool-card:nth-child(7){border-top:6px solid var(--cyan)}
+.tool-card:nth-child(6){border-top:6px solid var(--orange)}
+.chip--inv{background:var(--orange);color:#000;border-color:var(--black)}
+@media print{
+  .site-header,.site-footer,.page-hero,.ad-slot,.calc-form,.section,.skip-link{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .calc-section{padding:0!important}
+  .calc-grid{display:block!important}
+  .results-panel{gap:.6rem!important}
+  .inv-out{background:#fff!important;border-color:#000!important;box-shadow:none!important;padding:0!important}
+  .inv-out .result-label,.inv-out .result-sub,.inv-big,.rc-who,.rc-inv-link,.inv-row dt,.inv-row dd,.inv-note,.mk-about,.mk-rates-title,.mk-contact,.pe-subject,.pe-body,.pt-brand-out,.pt-meta,.pt-note,.pt-empty,.pt-follow-note,.cc-title-out,.cc-meta,.cc-note,.cc-week,.cc-empty,.result-note{color:#000!important}
+  .pt-item,.cc-item{background:#fff!important;border-color:#000!important}
+  .pt-status-chip,.cc-status-chip{color:#000!important;border-color:#000!important}
+  .pt-mark,.pt-follow,.cc-mark{display:none!important}
+  .inv-row,.inv-row:first-child{border-top:1px solid #000!important}
+  .inv-tools,.inv-msg,.inv-box{display:none!important}
+  .fx-j-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
+  .fx-j-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
+  body[data-page="forexrisk"] .results-panel{display:none!important}
+  .fxr-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
+  .fxr-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
+}
+.tool-card:nth-child(4){border-top:6px solid var(--yellow)}
+.chip--fx{background:var(--lime);color:#000;border-color:var(--black)}
