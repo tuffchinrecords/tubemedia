@@ -210,7 +210,7 @@ for (const p of pages) {
   let html = p.text;
   const before = html;
   const bundle = bundleOf(p.page);
-  const scriptRe = /<script src="([^"]*\/)?app(?:\.min)?\.js(?:\?[^"]*)?" defer><\/script>/;
+  const scriptRe = /<script src="([^"]*\/)?app(?:-[a-z0-9-]+)?(?:\.min)?\.js(?:\?[^"]*)?" defer><\/script>/;
   if (!scriptRe.test(html)) throw new Error('no app script in ' + p.rel);
   html = html.replace(scriptRe, '<script src="' + prefix + 'js/' + bundle + '.js" defer></script>');
   for (const name of pageCss.get(p.rel)) {
