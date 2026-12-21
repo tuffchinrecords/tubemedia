@@ -1,6 +1,134 @@
 {
-  "generatedAt": "2026-12-21T17:55:46.329Z",
+  "generatedAt": "2026-12-21T23:29:09.184Z",
   "items": [
+    {
+      "title": "Nvidia scandal propels Congress to crack down on chip exports",
+      "link": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-21T18:05:26-05:00",
+      "excerpt": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year.…"
+    },
+    {
+      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+      "link": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 21:55:48 +0000",
+      "excerpt": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making."
+    },
+    {
+      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+      "link": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 21:35:40 +0000",
+      "excerpt": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly."
+    },
+    {
+      "title": "He Wants Nothing to Do With AI, So at 64 He Moves His $1 Million 401(k) Into Treasurys Paying Near 5%. The AI Boom He's Fleeing Is What Keeps That 5% Alive in 2027",
+      "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQY2JfV24yQW5LVmJ4UDNZdWttb3RLYnFmVGczRUtqSnlDT3hhOUhNeFdvaGFnSVJ1YmRQSFFDTWsxNnUtOUI3VGpBREwxWEdPMlhBeWFDbENWSmFDdzVIYWFPcjgyeWxNaWpRdEFQaDVObDNsR0ZHWEgwdjdIel9aM1diQTdzd094R0FQU0xROXFjYlBadlA3cHRZd0p6TjFFMU16dGdCb0lnRXpNTnpORUVyZ3BPd1d2NGpUQ0tjUmxqRXd5S3U2dk5Lb1FUNGxKQ2tXVlQ1end2RTdiNDlsUUo3eUE3VktiSGQwN0N4Y0xRTElNbWxzWFV1Q2x3UkRWdTNDdEU3bVg4b0wwdTFETzlvMmZwNVNuRzBIbGhoTFNGRmdtclhLYXVRbkhfSTQ?oc=5",
+      "source": "24/7 Wall St.",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 21:04:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Anthropic debuts new models with controversial restrictions on AI research",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-21T15:35:21-05:00",
+      "excerpt": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest…"
+    },
+    {
+      "title": "OpenAI released 51 AI models this year—nearly one a week—and its newest two are only for customers who apply and get picked",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUVg2c19ob0NJX2NQbkhOM3U3MEpIZm5KT1ItYzlERFhBQUpsQ3JQeGdqQnRqRUJPU2UtSF90TGF1UVlORHdoNGpqZW1qQUZza1ZmRlVpeWpLRmpVdEdocTF5N215UG05ZFFvTERPRWN3UTAzUm5kZjREYTR3WGUwbjFteDhUWDlraGNCOFJ6M1U2QWFaaVoxaXgzUG5SeEM2S3RWN0VmX2FQVF9EczItdnFMLV9ZUE00V0lJaHRDbFVCSHVpazlv?oc=5",
+      "source": "Fortune",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 20:30:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Best Free AI Video Generators 2026: Daily Credits Compared",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE05R1VuQ3ZaMFdnZUJOZTVCc25ibHlfSWJIa0dfTHpabVlaVzdsUXVQeEhpY2VEQzd0b0pRV2dBQTFEUXB5MmVJemphaG1VWUFXY1VPblhOWlN1LUxZd0tn?oc=5",
+      "source": "Fello AI",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 20:20:27 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
+      "link": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 20:14:47 +0000",
+      "excerpt": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance."
+    },
+    {
+      "title": "Google Expands UCP-Powered Checkout to YouTube Ads and More E-Commerce Platforms",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxON1ZqcUNkUXhGMEhVaE9yQzM2UmpEWjZCaUoxVmYwbk9HNG1NODRscXpfVmpKNW1hb1BwbjJZVmJHNzR6bFNnREdHRG9qNGgtNmE5cHRWaEpFWHZXd2s5TVhVbUM4Mno3aEpvSUh4WmVlRXFaWHNnNmxpeHNGdExfUzQya1RrMHU1YlhrejNmVU9KMm5KMURFZXRCSVlkc012MmJEbHo1SG5iS184dFBPakt0eU4yX1lOS1VCWmQzQ2RCVlN0NEE?oc=5",
+      "source": "Retail TouchPoints",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 20:02:12 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-21T14:51:07-05:00",
+      "excerpt": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would…"
+    },
+    {
+      "title": "Imagine Documentaries on Archival Footage, Authenticity and Generative Tools",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9QLVZ5WEpia2ZDX1BXVFNlWkhTNGd5ekd1M3BTaHhwVmJLV1dMdjMyV0VFeVBYT0M3NDVjZHp6cFF1OVNSTGVHelVEbzJmT0tGbXJkM0FiQ0tqOVRvVkNrYlhPSjNZdw?oc=5",
+      "source": "Runway",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 19:32:50 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+      "link": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 19:30:00 +0000",
+      "excerpt": "Pricing will remain the same for both models."
+    },
+    {
+      "title": "Why This Gen Xer Isn't Worried About AI - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9GTzFLbXJrQzhRR1JqNFNYczhkbTRGZ3E0N0tqSjFpalVfbS1RLTFMemNhV0d3X0NYN3Fz?oc=5",
+      "source": "Howl.link",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 19:25:46 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Another AI employee leaves Google over frontier pacing concerns",
+      "link": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 18:13:37 +0000",
+      "excerpt": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing…"
+    },
+    {
+      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "link": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 18:05:35 +0000",
+      "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test."
+    },
+    {
+      "title": "Building a Medieval RPG with AI – Astra 6.3 Ultra, Path Tracing, DLSS 5 & 6x Frame Generation - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1YZHBsa3BtYlRNZUdpNjE1UzVwSVNiOUp4WG5CN3JBek5YZnR0QzQzWkFXTUo4REpGbVdr?oc=5",
+      "source": "Howl.link",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 17:51:38 GMT",
+      "excerpt": ""
+    },
     {
       "title": "Proton takes on Google Translate with a privacy-focused translation service",
       "link": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
@@ -10,12 +138,12 @@
       "excerpt": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models."
     },
     {
-      "title": "Earendil releases Pi Roam, an open-source agentic operating system",
+      "title": "Earendil releases Pi Roam, an open source agentic operating system",
       "link": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
       "source": "TechCrunch — artificial intelligence",
       "category": "ai",
       "date": "Mon, 21 Dec 2026 17:00:00 +0000",
-      "excerpt": "Earendil, the makers of the coding harness Pi, have raised $25 million in seed funding and launched Pi Roam, an open-source agentic operating system."
+      "excerpt": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system."
     },
     {
       "title": "Tim Knight Says the Last AI Mania Just Got Pricked - YouTube",
@@ -26,12 +154,20 @@
       "excerpt": ""
     },
     {
-      "title": "OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence.",
+      "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
       "link": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
       "source": "TechCrunch — artificial intelligence",
       "category": "ai",
       "date": "Mon, 21 Dec 2026 16:42:11 +0000",
       "excerpt": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI…"
+    },
+    {
+      "title": "Top 10 Best AI Video Generators in 2027: The Tools Worth Using After Sora's Shutdown Reshaped the Market",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNnRZZ2E5bEpOODhSUWZ3amFXZElpeGpaeXVUclNURGxxUUNldUh3cU50TmV5dE5Fb2otTm1xNzU0SVJrQTlURUtqTFJPbWY4eXl4T0Z3RWxDSmFDa0hiRUcxZW9zX0FEMFlkX2hGR3FVWVk1Mm5kNXlmLWRHTWFyeXF6aGRfMXpFLUdlUg?oc=5",
+      "source": "International Business Times Australia",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 16:39:32 GMT",
+      "excerpt": ""
     },
     {
       "title": "Seedance 2.6: Specs, Price, Flash and Where to Use It",
@@ -87,10 +223,10 @@
       "source": "TechCrunch — artificial intelligence",
       "category": "ai",
       "date": "Mon, 21 Dec 2026 14:52:36 +0000",
-      "excerpt": "Amazon and Instinct teamed up on agentic commerce-- but Amazon's deal keeps Alexa in the loop."
+      "excerpt": "Amazon and Instinct teamed up on agentic commerce -- but Amazon's deal keeps Alexa in the loop."
     },
     {
-      "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI. Researchers see some blind spots",
+      "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots",
       "link": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
       "source": "TechCrunch — artificial intelligence",
       "category": "ai",
@@ -112,14 +248,6 @@
       "category": "ai",
       "date": "Mon, 21 Dec 2026 14:23:44 GMT",
       "excerpt": ""
-    },
-    {
-      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-21T08:40:01-05:00",
-      "excerpt": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would…"
     },
     {
       "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
@@ -144,118 +272,6 @@
       "category": "ai",
       "date": "2026-12-21T08:30:22-05:00",
       "excerpt": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant…"
-    },
-    {
-      "title": "YouTube Opens AI Likeness Detection To All Signed-In Users On Mobile",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNODBVb0tsWHpOQy1VSWs1eVE5NEwyTUdsX2I4LU9LZC1nd2tfSkJUcFlPRGV0VHZpdjI5VFhwUlZOV2pBRDhHN0xuazJsYjBVMnhXU3NKMEc1bjFsb1pCQkRjcjlVTGpMLUMyMFNRQVZHRE4zLUYyNVMxQ3pFeXd6NGc3a0swU2Q3ejJOQ2pfU1c5UTN3X2xfWmpwMW85eGpJ?oc=5",
-      "source": "Net Influencer",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 13:01:53 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Inside How GPJ Previsualizes Global Events with Runway",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQR2psb1ZodzNtMklzRTdOd1RsMkJYaUJfX3dCNVE2RW1WZ0FtSmhoVkswbWZ0UjdQSElyRXV3WnBqZHEtMnQyX04wR0FLZw?oc=5",
-      "source": "Runway",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 12:34:59 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "7 Best AI Video Dubbing Tools in 2027",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBXalJjQlhxYUFaX3RNMnpzVDBfNlFudlBGTjJjYzNlanoyTzdUZF9Tdk4yN05OTGs0VHFtSE42OHRIbUJvUFlHNXdSRnJxVjFRQmJwVzlIekI5QXNYalpjb3R1VVU?oc=5",
-      "source": "SSBCrack",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 10:52:13 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Roblox acquires Customuse and Flowstate to expand AI capabilities",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZG5RWXZlUFZOQ0JzbXY1TGpBbkF3V0dfcFBjWExVQ29US1hpTktlTjR0bzdGcFVWbEs0U21GNzdxZGd1OUdpakVKeHZuZEdCc0RWZVhYelFfd3FLS0pmbk9qUHZReERmeWtiSG5iS09QNmtWeDBtTVhlVlJJTzRaWVpFbEhxa24zUk1qRWdDNmVVNUNwSGFpWWdn?oc=5",
-      "source": "Pocket Gamer.biz",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 10:50:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Want To Create Avengers: Doomsday Reels Featuring Yourself? Here Are AI Tools That You Can Use| Check How",
-      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNRDdWY3lfSEpwWUNtVUxxYV91X2c3QWNIaG9vQXJOQnRmdUNYRGJKNG5mVXFqLXhySTFjczdjTEJZa3FxbkRuUllVMVlwZXBhYmRJdkxxUGkzZlVfX0FfYXFMQS15WktSc0JYMUFIXzBpVnJ3S2dPR0pnaVRoUVBRWVA0MjdmZjM5WWJtaUo2Zkg0RXFodVc2VTZSMXZVT1l2SFBseVNKUjNCUmVPSWVEcjZDcVZkbkg5U09QWmpYVnNHNy16cl93YWxVUkxtQXdNY0V2MzM3ZFNXbm9CT3ZISU5yWGJlRlJjUGxUdG4yb9IB9gFBVV95cUxPZTQ3S2NDX05nQ25KeWRjWHJLQ3pvTjB4bmVJbF9lZnVJMjU5RUk1aVRvcnlDVmNUQmNTdldsSmtYZjgzRG1GX1MydC1uZGlPUTlEbnZsemZOcmFRbHV2dFp5Q2dFdmVXcTBVc1J3bm9zcEE0d0xzNS1rb1hsM09xUktiOHVfc3lkVEpiVEVmRUpSY3JQRWRCT25uV3NKWlZXeHRNQzU1NHliclMtRkw3dVpoY3BqVFV5akhOYWQ2NmxRQTFmdGVaaC0tbFpac3h0emZPWDV0NHBOXzBOd2lXLWNmNkg5dllpNC0tcnFwbHc3clJKd1E?oc=5",
-      "source": "The Daily Jagran",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 07:49:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Best AI video generators for 2027, compared across 240 clips",
-      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBBWFNMbEhUVFB1UmVzcmJ0ZmJyOGpLSk91WjF2M0NDWmpWRXVDSnI5cS1Sd0FuV2FleDlQUllhVC1RVWNVV1pPSldKVmNWLXBaNFJWb2pOczdpaE5tUWpVUkR3?oc=5",
-      "source": "Kingy AI",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 07:31:15 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Affordable AI with Catnip | Powerful AI Without the Premium Price Tag",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOeUx6eU9lVXVBOGFpOWplbUlrbjRveldWRnJTOWpQQjVCaVNLMmlNLVRfWGNkWV9xVzNmYVQ1ZU1KWFlscjlrWVNLRHVXa2tiMEtodFM0bFVwVFpfRkc0M2FHNjVBTEpDREVPNnc2ejNWSW5oUXg0azJvOUxYajJUT08tNGxCaWNLQVlVdWppN0dFa1VYNXBpbFo2bWpUVlFoYUVBSHpoRHJNalJGQkd5ZXBVVjdLU2k5dmZuRHV0dHBKclFRR2pGakZQenY1ekVo?oc=5",
-      "source": "Facebook",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 07:07:47 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Pokémon TCG AI Battle Challenge Final: Eight Teams, a $50,000 Top Prize and a 1,431-Entry Card List",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE83ZWtMcFJRUTFJTVNlTGNDNHFudy01RTdhZExvVjdoaTNVQ3Y4d1Vhb05LNUcySGRuU1gtNkJiS2NDSWdISVFHTVRpZkRZY1BLdElGLUNGOU5INmIwcVk2S0tjZ3hudU1OMnJIdDd3?oc=5",
-      "source": "Polkastarter",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 07:00:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube adds prompt-based AI tool for creating Shorts effects",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeDZqeTVlWC1IajJDRXN0bG5ZanZ5TEttYVRMN0pBMkV0UVhmdmdfbk5FcUhaT3NGek91dzF2dGpQNHFRcDBZbjM1TVFscHNRYURUWHdpV2gyMHg4YmRXUEg1Zy0xaHVETGVuMjJyMWo1cnZ0VUg2LWNoYnJWQjBfY3VOMGhQTDNzNGNrbzRhcFgyaDZQM1BoWWZFQXpmd9IBngFBVV95cUxQeDZqeTVlWC1IajJDRXN0bG5ZanZ5TEttYVRMN0pBMkV0UVhmdmdfbk5FcUhaT3NGek91dzF2dGpQNHFRcDBZbjM1TVFscHNRYURUWHdpV2gyMHg4YmRXUEg1Zy0xaHVETGVuMjJyMWo1cnZ0VUg2LWNoYnJWQjBfY3VOMGhQTDNzNGNrbzRhcFgyaDZQM1BoWWZFQXpmdw?oc=5",
-      "source": "Social Samosa",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 06:51:38 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How AI Learns to Talk by Guessing the Next Word？ - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5Sb1JPdmY1UUhTTlkzdFhlWGxCXy1zYkUzQ1dfRXRneTVLUnNBVXpVdHFGeUxvTHJOUkw0?oc=5",
-      "source": "Howl.link",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 06:48:13 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "General large models are devouring everything, and this time it is the world model's turn.",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE02dzdROGJiNjVlME5DTGZPdm4xdkF2Szh1Tl9iN18tVjI1TUhxNmYyOHdiZkF1ZUZhakw3bXhXc2JQcmUtY1R0NGxvX3ZWbUtQcVJz?oc=5",
-      "source": "36Kr",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 03:21:34 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
-      "link": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 01:00:00 +0000",
-      "excerpt": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%."
-    },
-    {
-      "title": "Exclusive: Who Will Take Down a Cloned Voice?",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQajAyUmNvTzlRMjl4YVp5SGd4VXRTRFNHcVB1cmVoVGtzUDBHZlhJbDZCam9laGtBWmNRRzBZclJSZXlYLUxhQmpVTVA4cUVjcEZ5M0tYelJneHdQQVVfNk5mX3FyVDJuTkNUNTMzYXNIUmRmdGNwSHg5Sm1xXzdSWDR0ZE52b2JRalptWkNiQ2lwN1RERnFLVm1ENi1HVjBlNlFTeg?oc=5",
-      "source": "Voice Over Herald",
-      "category": "ai",
-      "date": "Mon, 21 Dec 2026 00:00:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "The year AI got better, and the backlash got worse",
-      "link": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-20T18:34:02-05:00",
-      "excerpt": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the…"
     }
   ]
 }
