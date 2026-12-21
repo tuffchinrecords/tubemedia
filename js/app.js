@@ -4064,9 +4064,10 @@
       raf = 0;
       cx += (tx - cx) * 0.22;
       cy += (ty - cy) * 0.22;
+      if (Math.abs(tx - cx) < 0.05 && Math.abs(ty - cy) < 0.05) { cx = tx; cy = ty; }
       stage.style.setProperty('--rx', cx.toFixed(2));
       stage.style.setProperty('--ry', cy.toFixed(2));
-      if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) queue();
+      if (cx !== tx || cy !== ty) queue();
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
     hero.addEventListener('pointermove', (e) => {
