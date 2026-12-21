@@ -1,0 +1,43 @@
+name: Split page bundles
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/split-bundles.mjs'
+      - 'js/app.js'
+      - 'css/styles.css'
+      - '.github/workflows/split-bundles.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build the per-page stylesheets and scripts
+        run: node scripts/split-bundles.mjs
+
+      - name: Commit the bundles if they changed
+        run: |
+          git config user.name "tubemedia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add css js '*.html' '*/*.html' '*/*/*.html' 2>/dev/null || true
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No bundle changes."
+          else
+            git commit -m "Split CSS and JS per page"
+            git pull --rebase origin main || true
+            git push
+          fi
