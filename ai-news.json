@@ -1,6 +1,118 @@
 {
-  "generatedAt": "2026-12-20T14:32:55.289Z",
+  "generatedAt": "2026-12-21T05:40:38.119Z",
   "items": [
+    {
+      "title": "General large models are devouring everything, and this time it is the world model's turn.",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE02dzdROGJiNjVlME5DTGZPdm4xdkF2Szh1Tl9iN18tVjI1TUhxNmYyOHdiZkF1ZUZhakw3bXhXc2JQcmUtY1R0NGxvX3ZWbUtQcVJz?oc=5",
+      "source": "36Kr",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 03:21:34 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-20T21:08:49-05:00",
+      "excerpt": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental…"
+    },
+    {
+      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+      "link": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 01:00:00 +0000",
+      "excerpt": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%."
+    },
+    {
+      "title": "The year AI got better, and the backlash got worse",
+      "link": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-20T18:34:02-05:00",
+      "excerpt": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the…"
+    },
+    {
+      "title": "Roblox buys AI asset creator Customuse and Flowstate technology for game-making tools",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUGhOdW5pNGpCZHRFRG81SVRKalVvUy1aN295cENhalNzUnpKMDFrZlNWYkdGZDFXbVYzVHowVWE3YnUwOVowSEZfOThIU09XWklRNUpPVlMzTjFUU3NwZ0xzWG5oMjNVSXNaVklFNk0zRHRsLW9jV2Ntc0hwbTdQWDNyNzFkZnV4a1VneTFVNnRqeElSMC1JSVgwU2U4cHJOSnBXOWg4M0lMdl9MRENsNUZEeFJLNW5oaHNJ?oc=5",
+      "source": "Superpower Daily",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 22:59:51 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Why AI Alone Can't Run My Strategy Game",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1icmJWeElQRWlaRXhYc2VmZWVHSWVZZUZTNkI1RDF3M0RGMktJLTF0dFBqVkRwVUo2RnRyQkpGcExGUXVBVjhWNE9mTmQxZnctaWE0ZlF1bTRwSXpm?oc=5",
+      "source": "YouTube",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 22:23:28 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "link": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 21:48:42 +0000",
+      "excerpt": "\"If it replaces human creativity, then there's a problem.\""
+    },
+    {
+      "title": "AI 3D Assets Roblox Acquires Customuse",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1OOXRNNGdqS011QUplOVVyYnVkUTR1SDFMdkFNcEZCUDNucjkzTWFrSmlibFRENEl3NjVVMEg1T3hJcXYxTkxWOEFxbVZ4TFYwVTJaQTNkM1hXMll1ZzFhLUE4cExFYUNUaTBCa0ItUU5lb2tyZVBOczNOeGc?oc=5",
+      "source": "App Developer Magazine",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 21:30:07 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "US Senate passes new chip export controls",
+      "link": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 21:05:06 +0000",
+      "excerpt": "The House could take up the bill on Monday."
+    },
+    {
+      "title": "Japanese man earns Guinness record for releasing 250 AI-generated songs in a single day",
+      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOZjZCSUdPRkJyWHFBTWxUOHprTS10dmlzQUdlbzFpYXJETW9DTlBYSEhEUmJzZEt2eF9yZTluV2RMT2JyY1h6OElSamtRNktYMGNCb2VDUlFGdWx6czYteUE0X2NkakhoV01BaGpISGJCTUlaZW0tRm9HTjhhZ3BxOVl4dTNYZXUxZFV4Z3FJQkNYZXhMVGstdEh0dGJVYU52UUdDUUd6WWtxbGtYRk5ZeTlFdlpDT0JqMGhMX2k4d1pPaHBKMTVtcExOWlR2SlFLYjRhaUQ4RVhKZW1FZ0xfcDlhYUpLZ2cxZmc?oc=5",
+      "source": "Japan Today",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 20:00:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Best Runway Alternatives for Turning Still Images Into Cinematic Videos",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQb09fNVdFcTV0VFZsUU5oNGFhdy1FSHdnRWswMi04VVo3YVpWQjhBN3dGNllZcGRxS3hzS1FCN1gyQXVlYXdDaFFVT1FoSmt3bXRmNExIZjBtM0ZWWE1IUFdwM0VjbEUtV1ZrTnBweFZ6UzNiZ2o2aUtHbkw1NmpuaEhfUVNGNlpmRHBGWHBPSW5naVhuZlhzelBlSQ?oc=5",
+      "source": "The Ritz Herald",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 19:21:50 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "link": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 17:26:34 +0000",
+      "excerpt": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry."
+    },
+    {
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "link": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 16:10:00 +0000",
+      "excerpt": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home."
+    },
+    {
+      "title": "The Real Blues Music | No AI | No Nonsense | Vol. 3",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9CaEhIMXB4Z29nOG9mTkpxZFVYN0k1cXlrQ1ZieDRsYVNkWWp6ZmNTODZwcE1KTXY1QlFr?oc=5",
+      "source": "Howl.link",
+      "category": "ai",
+      "date": "Sun, 20 Dec 2026 13:52:11 GMT",
+      "excerpt": ""
+    },
     {
       "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
       "link": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
@@ -18,14 +130,6 @@
       "excerpt": ""
     },
     {
-      "title": "New AI Music Video Tool Lets Creators Rewrite Scenes Without Starting Again",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdnhTTnl1bEZsMzVtMk9EQllNOHR5VEdCaG5IblBEZDhDUy1LUUhnNVJLOUh6UXZTNnB6RjZUQTJiY3hBNGV4NGY3Qm16cTFnbXdqLUNLMlI1VEgzNTlEajFaMlptS3VTWnVOWDlybW0tUDJOYUdTTTZOTkc2amwzRWNha0JjTWhycTVZYUxRYXdTaDExQmVVYzk0SDhXUDU4UUxydmtNa0lZRTBZ?oc=5",
-      "source": "SoaplandTV",
-      "category": "ai",
-      "date": "Sun, 20 Dec 2026 07:12:41 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "\"I don't see the AI slop thing that everyone's talking about,\" says Microsoft's AI CEO, who built his own podcast app with Claude, not Copilot",
       "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOcGtsVFIySzRmVGQxNzgtQWVsVzJDU2VmSFBEUy1UVUwyckpLeDNIOUNIeWEtejBUS2ItemxZSkRSVEE1U0RWdDV6RzA4S01URFNmdnY3YldiOXZQWVVfZDNidVpIbGdIQXBiLVkyOWtGa3NBS2loUXRJQmhiTVVtSlpfOXk4ZXpHRVFBVk4xWVdmNTc2NEh6cXdEM3RwbnNzM1pHaVk3d2pvWDREbHl0djVvUXlmc3VmZlVhNHczR09hQUJqM2M2c0x2UTROVDVIY09KODFGM2owNEo3RE4zSnNLNkI3MWttSHpoTThIWEFZRThPRU92czJtSV9Eb0VVbi1CMmdaRQ?oc=5",
       "source": "Windows Latest",
@@ -34,12 +138,20 @@
       "excerpt": ""
     },
     {
-      "title": "The year AI got better, and the backlash got worse",
-      "link": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "source": "The Verge — AI",
+      "title": "Exclusive: Who Will Take Down a Cloned Voice?",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQajAyUmNvTzlRMjl4YVp5SGd4VXRTRFNHcVB1cmVoVGtzUDBHZlhJbDZCam9laGtBWmNRRzBZclJSZXlYLUxhQmpVTVA4cUVjcEZ5M0tYelJneHdQQVVfNk5mX3FyVDJuTkNUNTMzYXNIUmRmdGNwSHg5Sm1xXzdSWDR0ZE52b2JRalptWkNiQ2lwN1RERnFLVm1ENi1HVjBlNlFTeg?oc=5",
+      "source": "Voice Over Herald",
       "category": "ai",
-      "date": "2026-12-19T19:06:08-05:00",
-      "excerpt": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the…"
+      "date": "Sun, 20 Dec 2026 00:00:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8tY3RRem5TVVRiRXM2bndKbFJDZDNoODA0aF9IY1E4NWRFNTYwVVVtZnZCekh6Yk8yeWhmM25lcGJWUGFrWTVuMEx3UzJXYlRyMHJZQTEwWjhYaGs?oc=5",
+      "source": "BBC",
+      "category": "ai",
+      "date": "Sat, 19 Dec 2026 23:05:29 GMT",
+      "excerpt": ""
     },
     {
       "title": "Loop engineering and the hidden work behind a 24-hour AI app",
@@ -66,14 +178,6 @@
       "excerpt": "Anthropic said, \"We expect this approach to be unpopular.\""
     },
     {
-      "title": "AI VTuber \"Yumemi Nana\" to Premiere Music Video for New Song \"Starlight Mine,\" Produced by HoneyWorks ー HoneyWorks' First-Ever Song Written for an AI VTuber ー",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1SSDJ0SW1Nb2RMNjlUWi1nQTZ0OGZIQlNpakhlU1BCRXZ6U1FZWjlRS3pQdFhubVB1dEdieVhNcFhJdjdFTjJfMnBuSUdaSEpOQ090SG5tbUlTVlpNNmJqZm5RallrWDJxOFdRZlZfYVVUVUk?oc=5",
-      "source": "KLab.Inc",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 19:37:10 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "Our favorite Installer things of 2026",
       "link": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
       "source": "The Verge — AI",
@@ -87,14 +191,6 @@
       "source": "World Tennis Magazine",
       "category": "ai",
       "date": "Sat, 19 Dec 2026 18:28:01 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How Reza Pahlavi's supporters use AI to send mass Emails to MEPs against the Iranian resistance - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9LMnAxRk9FTUdVTFBDZzB4WTRnZ2dyTG1ub1lhWElBV3FyRThfLUZzNEQ3YnJ3OXNtdVZJ?oc=5",
-      "source": "Howl.link",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 17:10:03 GMT",
       "excerpt": ""
     },
     {
@@ -114,6 +210,14 @@
       "excerpt": ""
     },
     {
+      "title": "How Gary Vee's Agency Gets Brands Recommended by AI - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5HMVprZ1MyMnd4TDZsaFlHYmtMVGU3OFBKbTZ6VWxybFg3dmJUaWFvYUlpV0dNNFUteEJj?oc=5",
+      "source": "Howl.link",
+      "category": "ai",
+      "date": "Sat, 19 Dec 2026 13:49:15 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Survey shows 30% AI use in classrooms, Thurston County school board learns",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE94Y2ZZUU5wUjdpZUVmdDBmZnptTmxDZWZIWGJXRW1HYlZsQlZLTUNCTTc1OUlsMFd1Zk1FVkp4OHY5MUJ6NENHLXg0cnpKNTJ3TnF0eGd1MU1HOWRlN0x4Q3h0VGl2Q2MwRGl5U9IBbEFVX3lxTE9FMkNKZEFfRmpoZmtoWnZjRVJ3VkRSaWRfX2Y5OEJXQjlJcXFwdDZ0c3plMWp6V3MyMHFTb3ltY3RhekpUQllEcklrbWlSeEF2TXoxNHJXcXdnRjBDRDNyRTZSMDhWNElzckVMZw?oc=5",
       "source": "The Olympian",
@@ -122,11 +226,11 @@
       "excerpt": ""
     },
     {
-      "title": "What Is Muse Video 2? A Guide to Meta’s AI Video Generator and Its Creative Applications",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQkg4TlZnZkFBSkkzNlFvcG5jRjdlTmdJVzlNSHF0YmN0NFRndGlHVEJoQnlzUW4zZjczQmVnbVoyRXdXOWpmTno2UHBSaUFJVDR6V0FzODFJSndxMTB5X1FRV3htZS1MbGhrdUY0cjFzQnFKd1FVZ1JQQzhtTUpETXJ0dnk2MFQ2TXZ0aC1ySElmekVPUDZHc1BjTXQ2b1dyZGxUcTJZOWRDclpSUU1IZFl2RWI3eUFT?oc=5",
-      "source": "PC Tech Magazine",
+      "title": "Google Flow is bringing the director’s chair to AI filmmaking",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSzI2YUh1aUZMdEM3UWppNkVpbFJERWhhZnNDYVRWdjNMbXUxTjJqQXVrX2FtNlNxSVlsbFcwOV9NUFc1QjlMSnQ3bTRiT2liTG5ZTF9KeXpXT0c0X0Z2OFJKdENtZENHS3R4UWN4RGNKMUhvbWlMLUlfVUdybWtIRVVoaTlBR1RUOGdlNXp0X3NtMlZKLWlF?oc=5",
+      "source": "Yahoo Tech",
       "category": "ai",
-      "date": "Sat, 19 Dec 2026 10:27:17 GMT",
+      "date": "Sat, 19 Dec 2026 10:53:29 GMT",
       "excerpt": ""
     },
     {
@@ -138,123 +242,11 @@
       "excerpt": ""
     },
     {
-      "title": "Meta Targets Brands With New AI Ad Tools and Reels Integrations",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX1ZBbE9PQ2I1MVVkYmliVU5hUGIyQzZ1U1pIMW5uYWFzMUswM19zUE1vOVFqOFlxUW5KZTlTcEVWaFZoTDdWcTQ5d2I4WXZTbUhNN05Ia0tvbUVFRmNMdW40ZW9WVHcyZ2Z2RkFSaWNJWnRaZEo1ZU1ycEJLN3pqcy1veHpGNFRBZjRmZkhRbUxmWVF2VTZHRQ?oc=5",
-      "source": "TechJuice",
+      "title": "Best AI Video Generators For Creators: Comparing Multi-Model Workspaces, Credit Transparency, And Privacy",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeWlqTXNTZ2JQb3VUNVdQSmo1bTdLelBiSnhjMWtlWWtiZGQ0aFlJYXJJVW5uUE5xUldSZFZPSC1XYVdmMXNseXVNR1ZCdEo5aVRldzN5QXFZaHdpUmk0bzhGRjUzU21ielFjVDNtYW1BUXBnSmhranV4R0FuYlptWkRFcjl0aGRLYlVGOWRrQlZnd0NmaWR1OUtnc3pBdHNxaVMzckc3SXZJX3ZrMnhzMy1DVXhrSWtLMndacTJUZExpQlpqd1M3Qjgzbw?oc=5",
+      "source": "Geek Vibes Nation",
       "category": "ai",
-      "date": "Sat, 19 Dec 2026 06:27:49 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Create Avengers: Doomsday-Style AI Videos: Try This Viral Prompt and 5 Websites",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNVFlfRVQweC14ZXl5SFBxdU1jbjJGYU5VckxHVjZHRjlRVnEySURPdk1UV01kSlRORG5EalpaSWM4d3RRVjlZTEJ4VWU2cUdnTk9NRDdTS0doNThXSEljWk9RbEdTbkZnaWg3TjRMdGpyZmNDeW5hTEdxYlRtOHhtYXBZZmpOMjIyd1Z6QnZiaHJxMHBtRUdGNi1IVmpqcTlEWFpNekFCa1ZWUGpOc0dFSTk4Sm5jRVJqd0ludFFMRQ?oc=5",
-      "source": "Sakshi Post",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 04:21:15 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How To Create Viral Avengers: Doomsday Reels Using AI: Prompt And 5 Websites To Try",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOY210cVItZElrNmxnZmdqMGxYeXE0NW45eVp0VExQOW9FY2hDdU5aempwdDNId1RTOFZKN2FZYnh1UUZrRmJuTUJWbG44dE15bkNRNWlibzZhZ1RyQlVkV0FvQ0JHcDRGdWd4OS02TUFlMHdrVVQ3SWNqcWx3dm5GOEF0M0sweENuRndYVFZ1ZUhsY0NjQ3U3MnNJMXp2LU5nOEhYVFBkdWtTLTZPVW43TVR3U0xSSjV0Q051b2VZTERzLUpHMldGZFo2YXM4MDhnZ1ZSMlBaTWlPQ0Q5TVlaNdIB5gFBVV95cUxPcE1qb282THZmdXJRdjBZV0QxaG1VS1NYZ2hBZFN0OGZjaGdJOF9YanhhSU5kSHU4RDdOY0ZQRU1IckNKRjJnZ1BjM3cyZG51eTdBZHJnOEY1c0p4N1RfcXItX1QxbnVMdk1maXRmanVDd2V4VXdFamIwMURmLU9QRUttSlpJcjVQcmhYcDVSRXNPaGZLQkhRRi1TQlhRSFVvVlJ3STZXdHUzQ29FaXpTbl9jUUpDbjN3dmJXa2ZSU0xQbXRxSE0zbW9mcmxvT2YzbDFUa2djQmdWNnh4aHV3LUdKQ1pTdw?oc=5",
-      "source": "Times Now",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 04:14:45 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube Premium's New Features Include Video Queues for TV, AI Playlists for Music",
-      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQb3FIYV96XzRMTGJ3X0dFbnBlRld1amNqb3NZSjdGazEtNzBpLWExRVNtaEJxblNQdnhzcHdldmx0c1dOdVY1NXRKQUh5UzNEaGlFR3BhaU80Z2lUVVlCcEZBTERYVGs1eU9GZ3hsT1lWU0lQd3B0QVR2WUc3bXNYaE1hMXBYMHVqSW4xOGk5cmF6VkV2UFlHLVhHTkVReFctRkQ0ZEk0VW9pOGthdmtrOV9RR3FRSkhneTRiX3J2R01OOEwyV01XdDg5MlpwQ0xzVHd0eDNn?oc=5",
-      "source": "PCMag Middle East",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 03:42:16 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Of course AI can’t make GTA VI",
-      "link": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-18T19:45:16-05:00",
-      "excerpt": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game…"
-    },
-    {
-      "title": "Roblox acquires Customuse and Flowstate to bolster AI-generation capabilities",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc1pKeEg3emQ0UndYVVVGQkJCMlNUV1ZnSjJiWlRfZDhiS1ZBaWFwU3BLMVpUN0ZHTXhzOWNZc3VWenh5RFVZRWZmakdEbm4xQU5LZmRJT1ZwakZ2SHFqSHIwWk9xcHVoNWtmdGhWQWd4RE1DYmJtM0gzMmhSZGpfYUNzeHRrUENCa1J4d3RSTnFNZzk4MDhELUxxZUxJTzVGSWc?oc=5",
-      "source": "GamesBeat",
-      "category": "ai",
-      "date": "Sat, 19 Dec 2026 00:04:09 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
-      "link": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Fri, 18 Dec 2026 23:43:27 +0000",
-      "excerpt": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him."
-    },
-    {
-      "title": "ChatGPT’s Skydive voice control is now on Windows",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-18T18:04:08-05:00",
-      "excerpt": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The…"
-    },
-    {
-      "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
-      "link": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-18T17:37:33-05:00",
-      "excerpt": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade…"
-    },
-    {
-      "title": "Traditional Newsrooms Are Losing Ground to AI, Video and Creators in South Africa",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOb1M0eF96RFgyd0ozZkdsNzlfenViMEg2VW1qRVdtQndHMnhObTlsZ242VGIyeG1XaGE1d1AzWjBIcGRVSDBXdXhWRW5Nck9XR1IyNXlTLXloUGVldTFJRmFwVXZrNFROVWJMd2N4Q21xZ0prODFoZ09USTlJU0JBcHBhUl9COHBnbk16dkVDbF9WZllwbzMzRlRORjRwTVduSEFaWF9DbnBQQTF0bHVudGJhNGZ1WjFKNE1HRTdsRWxSWDk5MGhVMnpsQ1hMeFY2Rzl2MjdJOTBMbVNCYVZ3RmFn?oc=5",
-      "source": "Business explainer",
-      "category": "ai",
-      "date": "Fri, 18 Dec 2026 22:29:34 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
-      "link": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Fri, 18 Dec 2026 22:19:44 +0000",
-      "excerpt": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing."
-    },
-    {
-      "title": "Roblox stock: Customuse and Flowstate acquisitions expand AI push",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQS3dpUHQ0YUItR1JRbUVNTWhRRDN1M041eXRlcTh0MWRyU015YVFsbVJiU2dJSDY0NFJnV1djalF5T3JUNHhvekFqZGhRLWt2cDZBdjM0UGlBX09UTlZqaVdWalhnSXE1dXFYd0VxWG5BNk9yQV9EVGN1ckdPdUNidHB2d3BoU3ZoMHM1X2ZXQ0hmV012cWFGeURuU2hoSFZwZEFDLTQ4amltN0M5ejVKdEpaUW9hVGFoSktsT1E3ZDh4RFdrNmc?oc=5",
-      "source": "AD HOC NEWS",
-      "category": "ai",
-      "date": "Fri, 18 Dec 2026 21:13:29 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Social media platforms clamp down on AI slop, even as they fuel its rise",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcTNqV1dJcl81VUFTaHU0NHJfVXFvZ2tvbXhRR2djcTQ1R0x3b2t0Smdoc1RzUG5GU0dyVGgwMlRJMFNpVGRnMS1yX2gyaXpXNVpSU0RvajUwTDNRMS1YemtwZHVDT0k2emFNMDFmS1h4c3ROVkN4RlRtbkxBWXBjZ0FZakMxVldXQXNPZFZDVVRpZHJtcHh3TS1xUkRVaTFQTndqNzV4X0txT3N1bW1zRHZxTkVXUEU?oc=5",
-      "source": "The Straits Times",
-      "category": "ai",
-      "date": "Fri, 18 Dec 2026 21:00:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
-      "link": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Fri, 18 Dec 2026 20:48:26 +0000",
-      "excerpt": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly…"
-    },
-    {
-      "title": "AI Robert Plant scam goes viral on YouTube with more than 400,000 views in 2 days",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMGJBOF93SnI0bk5tcUtuUnlLeEgtSGl1Q1l2WlJxTVhJajNOaXA2TmtaWTR1UVNOQy1WMEhjaGtTdmVKdFo5ekhkZEs2QnZsajZvYXZWLUFGbnJSN3lXb09GVVRQV0FoVWt6bmlhejhkNUVaLW9FTEdqVGkzTURYay1qOVVGQjg2dURlMXptTk12TEJfeEU1ZUpicWFjendMOEpnMnlRd2dQNXM0SVZaREpzS2M3Zw?oc=5",
-      "source": "Led Zeppelin News",
-      "category": "ai",
-      "date": "Fri, 18 Dec 2026 20:26:35 GMT",
+      "date": "Sat, 19 Dec 2026 08:00:00 GMT",
       "excerpt": ""
     }
   ]
