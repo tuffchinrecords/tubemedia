@@ -15,112 +15,112 @@ const COURSES = [
   {
     slug: 'physics-101', title: 'Physics 101', tag: 'Physics',
     subtitle: 'How things move, heat up, shine, flow and fall — the rules of the physical world, with African examples from solar power to the sky over Nabta Playa.',
-    desc: 'Physics 101, University Edition — measurement, motion and forces, energy, heat, waves, electricity, gravity and the atom, with African examples. Free PDF from Tube Media World University.',
+    desc: 'Physics 101: measurement, motion and forces, energy, heat, waves, electricity, gravity and the atom, with African examples. Free PDF.',
     intro: 'Physics is the study of matter, energy, motion and force — the rules that everything follows, from a falling stone to a satellite. This course is nine lessons long, uses algebra and simple arithmetic only, and pairs every rule with an experiment you can do with everyday objects.',
     lessons: ['Measurement and the physics mindset', 'Motion and forces', 'Energy and work', 'Heat and temperature', 'Waves, sound and light', 'Electricity and magnetism', 'Gravity and the sky', 'Inside the atom', 'Doing physics']
   },
   {
     slug: 'chemistry-101', title: 'Chemistry 101', tag: 'Chemistry',
     subtitle: 'Matter, atoms, reactions and water — and the chemistry behind soap, dyeing, salt, medicine, fermentation and clean water.',
-    desc: 'Chemistry 101, University Edition — matter, atoms, the periodic table, reactions, acids and bases, water, organic chemistry and chemistry in African craft and industry. Free PDF from Tube Media World University.',
+    desc: 'Chemistry 101: matter, atoms, the periodic table, reactions, acids and bases, water, organic chemistry and chemistry in African craft. Free PDF.',
     intro: 'Chemistry is the study of what things are made of and how they change. This course starts from atoms and builds to water, food, medicine, soap, dyeing and the environment, in nine lessons with simple arithmetic and no previous chemistry.',
     lessons: ['Matter and atoms', 'The periodic table', 'Chemical reactions', 'Acids, bases and salts', 'The chemistry of water', 'Organic chemistry', 'The chemistry of life', 'Chemistry in African craft and industry', 'Doing chemistry safely']
   },
   {
     slug: 'earth-climate-101', title: 'Earth and Climate Science 101', tag: 'Earth &amp; climate',
     subtitle: 'Tectonics, rocks, water, weather and the climate crisis — with Africa\'s deserts, rainforests, rift, coasts and the knowledge of the communities that live there.',
-    desc: 'Earth and Climate Science 101, University Edition — plate tectonics, rocks, water, weather, the climate crisis, African environments, energy and hazards. Free PDF from Tube Media World University.',
+    desc: 'Earth and Climate Science 101: plate tectonics, rocks, water, weather, the climate crisis, African environments and energy. Free PDF.',
     intro: 'Earth science studies the planet and its systems — rock, water, air and life — and the climate science in this course is built on the same idea. It is nine lessons on Earth\'s structure, its water and weather, the climate crisis and the environments of Africa.',
     lessons: ['Earth\'s structure and plate tectonics', 'Rocks, minerals and soil', 'Water', 'Weather and climate', 'The climate crisis', 'African environments', 'Energy and resources', 'Hazards and risk', 'Doing Earth science']
   },
   {
     slug: 'computer-science-101', title: 'Computer Science and Digital Skills 101', tag: 'Computing',
     subtitle: 'How computers and the internet work, logic, first programs, data, the web, security and using AI honestly — written for a phone-first learner.',
-    desc: 'Computer Science and Digital Skills 101 — how computers and the internet work, logic and algorithms, first programs, data, the web, security, privacy and using AI honestly. Free PDF from Tube Media World University.',
+    desc: 'Computer Science 101: how computers and the internet work, logic, first programs, data, the web, security and using AI honestly. Free PDF.',
     intro: 'Computer science is not only programming; it is the study of how to solve problems with machines. This course starts with what a computer is and builds to logic, networks, data, the web, security and using AI honestly, in nine lessons.',
     lessons: ['What a computer is', 'Logic and algorithms', 'Networks and the internet', 'Programming basics', 'Data and databases', 'The web', 'Security and privacy', 'AI and automation', 'Your learning plan']
   },
   {
     slug: 'economics-101', title: 'Economics and Cooperative Economics 101', tag: 'Economics',
     subtitle: 'Scarcity, money, trade, the colonial economy, inflation and development — and how cooperatives, tontines, stokvels and mobile money work for ordinary people.',
-    desc: 'Economics and Cooperative Economics 101 — scarcity, money, trade, the colonial economy, inflation, development, cooperatives, tontines, stokvels and mobile money. Free PDF from Tube Media World University.',
+    desc: 'Economics 101: scarcity, money, trade, the colonial economy, inflation, cooperatives, tontines, stokvels and mobile money. Free PDF.',
     intro: 'Economics is how people and societies use scarce things — money, work, land and time — and how those choices are made. This course is nine lessons on value, trade, money, government and development, including cooperatives, tontines and stokvels.',
     lessons: ['What economics is', 'Value, money and markets', 'Production, work and cooperatives', 'Trade and exchange', 'The colonial economy and its legacy', 'Money, banks and public finance', 'Government and the economy', 'Development and inequality', 'Doing economics']
   },
   {
     slug: 'politics-governance-101', title: 'Politics and Governance 101', tag: 'Politics',
     subtitle: 'Power, the state, African political thought, democracy, rights, accountability and peace — and how to take part without hate.',
-    desc: 'Politics and Governance 101 — power and authority, the state, African political thought, democracy, rights, accountability, conflict and peace. Free PDF from Tube Media World University.',
+    desc: 'Politics and Governance 101: power, the state, African political thought, democracy, rights, accountability and peace. Free PDF.',
     intro: 'Politics is how groups of people decide who gets what, who decides, and how disagreements are settled. This course is a nine-lesson introduction to power, the state, African political thought, democracy, rights, accountability and peace.',
     lessons: ['Power and authority', 'The state and its branches', 'African political thought and institutions', 'Colonial rule and the state after independence', 'Democracy and participation', 'Rights, law and courts', 'Corruption and accountability', 'Conflict, peace and security', 'Doing politics']
   },
   {
     slug: 'law-human-rights-101', title: 'Law and Human Rights 101', tag: 'Law',
     subtitle: 'What law is, legal systems in Africa, the African Charter, land and resource rights, access to justice and how rights are defended.',
-    desc: 'Law and Human Rights 101 — what law is, legal systems in Africa, the African Charter, constitutional rights, land and resource rights, access to justice and defending rights. Free PDF from Tube Media World University.',
+    desc: 'Law and Human Rights 101: what law is, legal systems in Africa, the African Charter, land rights, access to justice and defending rights. Free PDF.',
     intro: 'Law is the set of rules a society makes and enforces. Human rights are the protections every person is owed simply for being human. This course is a nine-lesson introduction to both, from legal systems in Africa to land rights and access to justice.',
     lessons: ['What law is', 'Legal systems in Africa', 'Rights — universal and African', 'Colonial law and legal reform', 'Constitutional rights and their limits', 'Everyday law', 'Land and natural resources', 'Access to justice', 'Defending rights']
   },
   {
     slug: 'african-languages-101', title: 'African Languages and Linguistics 101', tag: 'Languages',
     subtitle: 'How language works, Africa\'s languages and their families, sounds, scripts, grammar, multilingualism, literature and learning a language.',
-    desc: 'African Languages and Linguistics 101 — what language is, Africa\'s language families, sounds and writing systems, grammar, language policy and learning an African language. Free PDF from Tube Media World University.',
+    desc: 'African Languages 101: what language is, Africa\'s language families, sounds, writing systems, grammar, policy and learning a language. Free PDF.',
     intro: 'Linguistics is the study of language: sounds, words, grammar, meaning and how people use them. This course is a nine-lesson introduction that starts from what language is, covers Africa\'s languages and their families, and ends with learning an African language.',
     lessons: ['What language is', 'Africa\'s languages and language families', 'Sounds and writing systems', 'Words and grammar', 'Language and society', 'Language policy, education and revival', 'Oral literature and written literature', 'Learning an African language', 'Doing linguistics']
   },
   {
     slug: 'philosophy-ubuntu-101', title: 'Philosophy and Ubuntu 101', tag: 'Philosophy',
     subtitle: 'Philosophy in Africa, Ubuntu and personhood, Maat, ethics, knowledge, liberation philosophy and the philosophy of the future.',
-    desc: 'Philosophy and Ubuntu 101 — African philosophy, Ubuntu and personhood, Maat and harmony, ethics, knowledge, liberation philosophy and the philosophy of the future. Free PDF from Tube Media World University.',
+    desc: 'Philosophy and Ubuntu 101: African philosophy, Ubuntu and personhood, Maat, ethics, knowledge and liberation philosophy. Free PDF.',
     intro: 'Philosophy is the disciplined asking of the hardest questions: what is real, what is good, how do we know, and how should we live together? This course is nine lessons on African philosophy, Ubuntu, Maat, ethics and liberation philosophy.',
     lessons: ['What philosophy is', 'African philosophy', 'Ubuntu and personhood', 'Maat and harmony', 'Ethics', 'Knowledge and reality', 'Freedom and liberation philosophy', 'Philosophy of the future', 'Doing philosophy']
   },
   {
     slug: 'health-medicine-101', title: 'Health and Medicine 101', tag: 'Health',
     subtitle: 'Clean water, nutrition, infections, vaccines, first aid, mental health and health systems — what keeps people well and what to do when they are not.',
-    desc: 'Health and Medicine 101 — clean water and sanitation, nutrition, infections, vaccines and immunity, first aid, mental health and health systems. Free PDF from Tube Media World University.',
+    desc: 'Health and Medicine 101: clean water, nutrition, infections, vaccines, first aid, mental health and health systems. Free PDF.',
     intro: 'Health is not only the absence of illness; it is the ability to live well, work and care for others. This course is nine lessons on the things that decide it: clean water, nutrition, infections, vaccines, first aid, mental health and health systems.',
     lessons: ['What health is', 'The body\'s basics', 'Clean water, sanitation and hygiene', 'Food, nutrition and hunger', 'Infections that still matter', 'Vaccines and immunity', 'First aid and emergencies', 'Mental health and long-term illness', 'Health systems and your part']
   },
   {
     slug: 'agriculture-food-101', title: 'Agriculture and Food Systems 101', tag: 'Food &amp; land',
     subtitle: 'Soil, water, seeds, livestock, markets, storage and the politics of food — how Africa feeds itself, and how it could feed itself better.',
-    desc: 'Agriculture and Food Systems 101 — soil and fertility, water and rain, seeds and crops, livestock, farming as a business, storage, markets, land and agroecology. Free PDF from Tube Media World University.',
+    desc: 'Agriculture and Food Systems 101: soil, water, seeds, livestock, farming as a business, storage, markets and agroecology. Free PDF.',
     intro: 'Agriculture is the science and business of food, and a food system is everything from the seed to the plate to the waste. This course is nine lessons on soil, water, seeds, livestock, markets, storage and the politics of food.',
     lessons: ['What a food system is', 'Soil, land and fertility', 'Water and rain', 'Seeds and crops', 'Livestock and pastoralism', 'Farming as a business', 'Storage, processing and food safety', 'Land, markets and policy', 'Agroecology and the climate']
   },
   {
     slug: 'arts-music-101', title: 'Arts and Music 101', tag: 'Arts',
     subtitle: 'Visual art, textiles, music, dance, film and design — Africa\'s creative traditions, the global music it gave the world, and how to make a living from it.',
-    desc: 'Arts and Music 101 — visual art in Africa, textiles and design, music, performance and dance, film and digital media, the creative economy and heritage. Free PDF from Tube Media World University.',
+    desc: 'Arts and Music 101: visual art in Africa, textiles, music, dance, film, digital media, the creative economy and heritage. Free PDF.',
     intro: 'Art is how people show meaning in form — in an image, a cloth, a song, a dance, a film. This course is nine lessons on Africa\'s art and music: what it is, where it came from, how to look at it and listen to it, and how artists make a living.',
     lessons: ['What art is', 'Visual art of Africa', 'Textiles and design', 'Music', 'Performance, dance and oral art', 'Film, photography and digital media', 'The creative economy', 'Heritage, museums and return', 'Doing art']
   },
   {
     slug: 'literature-oral-traditions-101', title: 'Literature and Oral Traditions 101', tag: 'Literature',
     subtitle: 'Oral epics, proverbs and griots, the first African novels, the writers who told independence, and how to read a story and write your own.',
-    desc: 'Literature and Oral Traditions 101 — oral traditions, African epics, writing in African languages, the first novels, independence and after, and how to read a story and write your own. Free PDF from Tube Media World University.',
+    desc: 'Literature and Oral Traditions 101: oral epics, writing in African languages, the first African novels, and how to read and write a story. Free PDF.',
     intro: 'Literature is language made into art: a story, a poem, a play, an epic sung at a gathering. Africa has one of the oldest and richest literary traditions in the world, and this course is nine lessons on reading and writing it.',
     lessons: ['What literature is', 'Oral traditions', 'African epics', 'Writing in African languages', 'The first novels', 'Independence and after', 'Writing today', 'How to read a story', 'Writing your own']
   },
   {
     slug: 'education-learning-101', title: 'Education and Learning 101', tag: 'Education',
     subtitle: 'How people learn, the study methods that work, teaching, languages of instruction, learning for work — and how to build a learning habit that lasts.',
-    desc: 'Education and Learning 101 — how people learn, study methods that work, reading and writing to learn, languages of instruction, teachers, learning for work and a learning habit. Free PDF from Tube Media World University.',
+    desc: 'Education and Learning 101: how people learn, study methods that work, learning for work and building a learning habit. Free PDF.',
     intro: 'Education is the organised work of helping people learn; learning is what a person actually does. This course is nine lessons on how learning works, the methods that work, and how to build a learning habit that lasts.',
     lessons: ['What learning is', 'Study methods that work', 'Reading and writing to learn', 'Languages of instruction', 'Teachers and teaching', 'Learning outside school', 'Learning for work', 'A learning habit', 'Learning together']
   },
   {
     slug: 'financial-literacy-101', title: 'Financial Literacy 101', tag: 'Money skills',
     subtitle: 'Budgeting, saving, borrowing, banking, mobile money, insurance, income, scams and a one-page money plan — for real life and real prices.',
-    desc: 'Financial Literacy 101 — budgeting, saving and interest, borrowing and debt, banks and mobile money, insurance, earning and records, scams and your rights, and a one-page money plan. Free PDF from Tube Media World University.',
+    desc: 'Financial Literacy 101: budgeting, saving, borrowing, banking, mobile money, insurance, income, scams and a one-page money plan. Free PDF.',
     intro: 'Financial literacy is the knowledge and skill to manage money — to know where it comes from, where it goes, and what to do when it is not enough. This course is nine lessons and a one-page plan, and no jargon. It is general education, not personal financial advice.',
     lessons: ['Money and your goals', 'Budgeting that works', 'Saving and interest', 'Borrowing and debt', 'Banks, mobile money and safety', 'Insurance and risk', 'Earning, enterprise and records', 'Scams and your rights', 'Your one-page money plan']
   },
   {
     slug: 'business-entrepreneurship-101', title: 'Business and Entrepreneurship 101', tag: 'Business',
     subtitle: 'From an idea to a customer, a cost, a price, a record and a plan — a practical nine-lesson guide for small business and enterprise in Africa.',
-    desc: 'Business and Entrepreneurship 101 — finding and testing an idea, costing and pricing, records and money control, customers and selling, suppliers, teams, financing and registration. Free PDF from Tube Media World University.',
+    desc: 'Business and Entrepreneurship 101: testing an idea, costing, pricing, records, customers, suppliers, financing and registration. Free PDF.',
     intro: 'A business is an organisation that sells something people need at a price. This course is nine practical lessons from an idea to a customer, a cost, a price, a record and a plan, for small business and enterprise in Africa.',
     lessons: ['What a business is', 'Finding and testing your idea', 'Costing and pricing', 'Records and money control', 'Customers, marketing and selling', 'Suppliers, stock and operations', 'Teams and work organisation', 'Financing and growth', 'Registration, licences, tax and your plan']
   }

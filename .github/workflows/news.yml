@@ -40,8 +40,11 @@ jobs:
             echo "No news changes to commit."
           else
             git commit -m "Refresh creator news wire"
-            git pull --rebase origin main || true
-            git push
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
           fi
 
       - name: Tell IndexNow which pages changed
