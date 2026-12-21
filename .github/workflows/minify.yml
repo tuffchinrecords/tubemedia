@@ -1,4 +1,7 @@
 name: Minify CSS and JS
+# Runs after any change to js/ or css/ — including the per-page bundles that
+# scripts/split-bundles.mjs writes in its own bot commit, which does not
+# trigger workflows on its own.
 
 on:
   push:
