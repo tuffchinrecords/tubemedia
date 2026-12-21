@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:29:09.184Z",
+  "generatedAt": "2026-12-21T23:56:58.143Z",
   "items": [
     {
       "title": "Nvidia scandal propels Congress to crack down on chip exports",
@@ -120,6 +120,14 @@
       "category": "ai",
       "date": "Mon, 21 Dec 2026 18:05:35 +0000",
       "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test."
+    },
+    {
+      "title": "Susan Rice’s First Long-Form Interview on AI Safety | For Humanity #98",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4wVUFNeUVhNWpvd3R3THJDVXdGc3lEb055M2lQUC1MN1BfbVZjMXhCZm5icERJV0FSblVB?oc=5",
+      "source": "Howl.link",
+      "category": "ai",
+      "date": "Mon, 21 Dec 2026 18:04:38 GMT",
+      "excerpt": ""
     },
     {
       "title": "Building a Medieval RPG with AI – Astra 6.3 Ultra, Path Tracing, DLSS 5 & 6x Frame Generation - YouTube",
