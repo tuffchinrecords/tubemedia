@@ -2,12 +2,13 @@
    only downloads what it uses.
 
    css/styles.css keeps the shared styles; the blocks for a page that only
-   exists once (forex, market, love, the tools) move to css/<name>.css and
-   those pages get one extra <link>. js/app.js stays the source: each page
-   gets js/app-<page>.js holding the shared helpers, its own init(s) and the
-   same boot block, so a calculator page no longer parses every other
-   calculator's code. Every bundle is syntax-checked before anything is
-   written, and a block is only moved when no other page uses its classes.
+   exists once (forex, market, love, the tools) move to css/<name>.css, and a
+   page links the block files that hold the classes its HTML uses. js/app.js
+   stays the source: each page gets js/app-<page>.js holding the shared
+   helpers, its own init(s) and the same boot block, so a calculator page no
+   longer parses every other calculator's code. Every bundle is syntax-checked
+   and every page's classes are checked against what it loads before anything
+   is written.
 
    Runs in GitHub Actions (.github/workflows/split-bundles.yml). The .min
    files and the ?v= hashes in the HTML are written by scripts/minify.mjs
@@ -43,9 +44,15 @@ for (const file of await htmlFiles(ROOT)) {
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const tokensOf = (txt) => new Set(Array.from(txt.matchAll(/\.([a-zA-Z][\w-]*)/g), (m) => m[1]));
-const usesClass = (html, tok) => new RegExp('class="[^"]*(?:^|\\s)' + escapeRe(tok) + '(?:\\s|")').test(html);
+const classTokens = (html) => {
+  const out = new Set();
+  for (const m of html.matchAll(/class="([^"]+)"/g)) {
+    for (const t of m[1].split(/\s+/)) if (t) out.add(t);
+  }
+  return out;
+};
 
-/* ---------------- CSS: pull out the page-only blocks ---------------- */
+/* ---------------- CSS: move the page-only blocks out ---------------- */
 const cssPath = path.join(ROOT, 'css/styles.css');
 const css = await readFile(cssPath, 'utf8');
 const cl = css.split('\n');
@@ -56,21 +63,23 @@ for (let i = 0; i < cl.length; i += 1) {
 }
 sections.push({ from, to: cl.length });
 
+/* ((a block moves only when its classes are the page's own; everything else
+   stays in styles.css — the sky buttons, for one, are injected on many
+   pages by the share row and the embed box)) */
 const CSS_GROUPS = [
-  { name: 'fxrisk', pages: ['forexrisk'], head: /^\/\* forex risk calculator \*\// },
-  { name: 'invoice', pages: ['invoice'], head: /^\/\* brand deal invoice generator \*\// },
-  { name: 'ratecard', pages: ['ratecard'], head: /^\/\* creator rate card generator \*\// },
-  { name: 'mediakit', pages: ['mediakit'], head: /^\/\* creator media kit generator \*\// },
-  { name: 'pitch', pages: ['pitch'], head: /^\/\* creator pitch email generator \*\// },
-  { name: 'pitchtracker', pages: ['pitchtracker'], head: /^\/\* creator pitch tracker \*\// },
-  { name: 'calendar', pages: ['calendar'], head: /^\/\* creator content calendar \*\// },
-  { name: 'checklist', pages: ['checklist'], head: /^\/\* creator brand deal checklist \*\// },
-  { name: 'tax', pages: ['tax'], head: /^\/\* creator tax set-aside calculator \*\// },
-  { name: 'downloader', pages: ['downloader'], head: /^\/\* media downloader \*\// },
-  { name: 'sky', pages: ['sky', 'sky-solar', 'sky-radar'], head: /^\/\* sky: / },
-  { name: 'love', pages: ['love', 'love-hub'], head: /^\/\* (love:|the cards:|the Discover card:|the avatar:|the score,|the tabs and the chips|the buttons:|the fields:|the chat:)/ },
-  { name: 'market', pages: ['market'], head: /^\/\* market: / },
-  { name: 'forex', pages: ['forex'], head: /^\/\* (forex chart|forex indicators|forex trade setup|forex market sessions|forex session alerts|forex trade journal|trade journal results|forex pre-trade checklist|forex price alerts|forex currency converter|forex heat map|forex pinned pairs|forex compare view|short screens: the Trader view|chart markup toolbar|trader view:|on a phone the drawing tools)/ }
+  { name: 'fxrisk', head: /^\/\* forex risk calculator \*\// },
+  { name: 'invoice', head: /^\/\* brand deal invoice generator \*\// },
+  { name: 'ratecard', head: /^\/\* creator rate card generator \*\// },
+  { name: 'mediakit', head: /^\/\* creator media kit generator \*\// },
+  { name: 'pitch', head: /^\/\* creator pitch email generator \*\// },
+  { name: 'pitchtracker', head: /^\/\* creator pitch tracker \*\// },
+  { name: 'calendar', head: /^\/\* creator content calendar \*\// },
+  { name: 'checklist', head: /^\/\* creator brand deal checklist \*\// },
+  { name: 'tax', head: /^\/\* creator tax set-aside calculator \*\// },
+  { name: 'downloader', head: /^\/\* media downloader \*\// },
+  { name: 'love', head: /^\/\* (love:|the cards:|the Discover card:|the avatar:|the score,|the tabs and the chips|the buttons:|the fields:|the chat:)/ },
+  { name: 'market', head: /^\/\* market: / },
+  { name: 'forex', head: /^\/\* (forex chart|forex indicators|forex trade setup|forex market sessions|forex session alerts|forex trade journal|trade journal results|forex pre-trade checklist|forex price alerts|forex currency converter|forex heat map|forex pinned pairs|forex compare view|short screens: the Trader view|chart markup toolbar|trader view:|on a phone the drawing tools)/ }
 ];
 
 const groups = new Map();
@@ -86,58 +95,68 @@ for (const sec of sections) {
   }
 }
 
-const textOf = (secs) => secs.map((s) => cl.slice(s.from, s.to).join('\n')).join('\n');
-const kept = new Set();
-let again = true;
-while (again) {
-  again = false;
-  const keptText = rest.concat(Array.from(kept, (n) => groups.get(n).secs)).map(textOf).join('\n');
-  const known = tokensOf(keptText);
-  for (const [name, info] of groups) {
-    if (kept.has(name)) continue;
-    const body = textOf(info.secs);
-    const novel = Array.from(tokensOf(body)).filter((t) => !known.has(t));
-    const others = pages.filter((p) => !info.def.pages.includes(p.page));
-    const usedElsewhere = novel.find((tok) => others.some((p) => usesClass(p.text, tok)));
-    if (usedElsewhere) {
-      kept.add(name);
-      again = true;
-      console.log('css: keeping ' + name + ' in styles.css (' + usedElsewhere + ' is used on another page)');
-      break;
-    }
-  }
-}
+const blockText = (secs) => secs.map((s) => cl.slice(s.from, s.to).join('\n')).join('\n');
+const restSecs = rest.slice();
+const restNow = () => restSecs.map((s) => cl.slice(s.from, s.to).join('\n')).join('\n').replace(/\s+$/, '') + '\n';
+const restTokens = tokensOf(restNow());
 
 const cssOut = new Map();
+const blockTokens = new Map();
 for (const [name, info] of groups) {
-  if (kept.has(name)) continue;
-  cssOut.set(name, textOf(info.secs).replace(/\s+$/, '') + '\n');
+  const body = blockText(info.secs).replace(/\s+$/, '') + '\n';
+  const toks = tokensOf(body);
+  const novel = Array.from(toks).filter((t) => !restTokens.has(t));
+  if (!novel.length) {
+    console.log('css: ' + name + ' adds nothing that styles.css does not already have — left in styles.css');
+    restSecs.push(...info.secs);
+    continue;
+  }
+  cssOut.set(name, body);
+  blockTokens.set(name, new Set(novel));
 }
-const extracted = new Set(Array.from(groups.keys()).filter((n) => !kept.has(n)));
-const restText = rest.concat(Array.from(kept, (n) => groups.get(n).secs)).map(textOf).join('\n').replace(/\s+$/, '') + '\n';
+const mainText = restNow();
+
+/* which block files each page needs: the ones holding classes its HTML uses */
+const pageCss = new Map();
+for (const p of pages) {
+  const used = classTokens(p.text);
+  const load = [];
+  for (const [name, toks] of blockTokens) {
+    if (Array.from(used).some((t) => toks.has(t))) load.push(name);
+  }
+  pageCss.set(p.rel, load);
+}
+
+/* every class a page uses that a moved block defines must come with it */
+for (const p of pages) {
+  const used = classTokens(p.text);
+  const loaded = new Set(pageCss.get(p.rel));
+  const missing = [];
+  for (const [name, toks] of blockTokens) {
+    if (loaded.has(name)) continue;
+    for (const t of toks) if (used.has(t)) missing.push(name + ':' + t);
+  }
+  if (missing.length) throw new Error('css: ' + p.rel + ' needs ' + missing.slice(0, 4).join(', '));
+}
 
 /* ---------------- JS: one bundle per page type ---------------- */
 const jsPath = path.join(ROOT, 'js/app.js');
 const js = await readFile(jsPath, 'utf8');
 const jl = js.split('\n');
 
-const unitAt = (startTest, single) => {
-  const s = jl.findIndex(startTest);
-  if (s < 0) throw new Error('app.js: unit not found');
-  let e = s;
-  if (!single) {
-    e = -1;
-    for (let i = s + 1; i < jl.length; i += 1) if (jl[i] === '  };') { e = i; break; }
-    if (e < 0) throw new Error('app.js: unit end not found at line ' + (s + 1));
-  }
+const unitAt = (name) => {
+  const s = jl.findIndex((l) => l.startsWith('  const ' + name + ' = '));
+  if (s < 0) throw new Error('app.js: ' + name + ' not found');
+  let e = -1;
+  for (let i = s + 1; i < jl.length; i += 1) if (jl[i] === '  };') { e = i; break; }
+  if (e < 0) throw new Error('app.js: end of ' + name + ' not found');
   let top = s;
   if (top > 0 && /^  \/\* -+/.test(jl[top - 1])) top -= 1;
-  return { name: '', s: top, e };
+  return { name, s: top, e };
 };
 const units = {};
 for (const name of ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initHeroArt', 'initEmbed', 'initGuideShare', 'initAnalytics']) {
-  const u = unitAt((l) => l.startsWith('  const ' + name + ' = '), false);
-  units[name] = Object.assign(u, { name });
+  units[name] = unitAt(name);
 }
 const toolsLine = jl.findIndex((l) => l.startsWith('  const TOOLS = '));
 if (toolsLine < 0) throw new Error('app.js: TOOLS not found');
@@ -186,23 +205,16 @@ const bundleOf = (page) => (BUNDLES.find((b) => b.pages.includes(page)) || BUNDL
 
 /* ---------------- write the HTML changes last, once everything is built ---------------- */
 const writes = [];
-const cssLink = (rel, name) => {
-  const prefix = rel.includes('/') ? '../'.repeat(rel.split('/').length - 1) : '';
-  return '<link rel="stylesheet" href="' + prefix + 'css/' + name + '.css">';
-};
 for (const p of pages) {
+  const prefix = p.rel.includes('/') ? '../'.repeat(p.rel.split('/').length - 1) : '';
   let html = p.text;
   const before = html;
   const bundle = bundleOf(p.page);
-  html = html.replace(/<script src="([^"]*\/)?app(?:\.min)?\.js(?:\?[^"]*)?" defer><\/script>/, (m, pre) => {
-    return '<script src="' + (pre || '') + 'js/' + bundle + '.js" defer></script>';
-  });
-  const cssNames = Array.from(cssOut.keys()).filter((name) => {
-    const g = groups.get(name).def;
-    return g.pages.includes(p.page);
-  });
-  for (const name of cssNames) {
-    const link = cssLink(p.rel, name);
+  const scriptRe = /<script src="([^"]*\/)?app(?:\.min)?\.js(?:\?[^"]*)?" defer><\/script>/;
+  if (!scriptRe.test(html)) throw new Error('no app script in ' + p.rel);
+  html = html.replace(scriptRe, '<script src="' + prefix + 'js/' + bundle + '.js" defer></script>');
+  for (const name of pageCss.get(p.rel)) {
+    const link = '<link rel="stylesheet" href="' + prefix + 'css/' + name + '.css">';
     const tagRe = new RegExp('<link rel="stylesheet" href="[^"]*css/' + escapeRe(name) + '(?:\\.min)?\\.css(?:\\?[^"]*)?"');
     if (tagRe.test(html)) continue;
     html = html.replace(/(<link rel="stylesheet" href="[^"]*styles(?:\.min)?\.css(?:\?[^"]*)?"[^>]*>)/, '$1\n' + link);
@@ -212,8 +224,8 @@ for (const p of pages) {
 
 for (const [name, body] of cssOut) writes.push({ file: path.join(ROOT, 'css', name + '.css'), text: body });
 for (const [name, body] of jsOut) writes.push({ file: path.join(ROOT, 'js', name + '.js'), text: body });
-writes.push({ file: cssPath, text: restText });
+writes.push({ file: cssPath, text: mainText });
 
 for (const w of writes) await writeFile(w.file, w.html !== undefined ? w.html : w.text);
 console.log('Split: ' + cssOut.size + ' stylesheet block(s), ' + jsOut.size + ' JS bundle(s), ' + writes.length + ' files written.');
-console.log('Styles.css now ' + Math.round(restText.length / 1024) + ' KB (was ' + Math.round(css.length / 1024) + ' KB).');
+console.log('styles.css: ' + Math.round(css.length / 1024) + ' KB → ' + Math.round(mainText.length / 1024) + ' KB; app.js: ' + Math.round(js.length / 1024) + ' KB → ' + Math.round(Array.from(jsOut.values()).reduce((n, s) => n + s.length, 0) / jsOut.size / 1024) + ' KB per bundle on average.');

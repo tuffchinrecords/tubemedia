@@ -156,10 +156,11 @@ const GUIDES = [
 ];
 
 const newsHtml = await readFile(path.join(ROOT, 'news.html'), 'utf8');
+const coreHtml = await readFile(path.join(ROOT, 'guides.html'), 'utf8');
 const cssVer = (newsHtml.match(/styles\.min\.css\?v=([0-9a-f]+)/) || [])[1] || '';
-const jsVer = (newsHtml.match(/app\.min\.js\?v=([0-9a-f]+)/) || [])[1] || '';
+const jsVer = (coreHtml.match(/app-core\.min\.js\?v=([0-9a-f]+)/) || [])[1] || '';
 const cssHref = '../css/styles.min.css' + (cssVer ? '?v=' + cssVer : '');
-const jsHref = '../js/app.min.js' + (jsVer ? '?v=' + jsVer : '');
+const jsHref = '../js/app-core.min.js' + (jsVer ? '?v=' + jsVer : '');
 
 const page = (c) => `<!doctype html>
 <html lang="en">

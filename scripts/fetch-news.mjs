@@ -343,9 +343,9 @@ ${feedItems}
   const newsHtmlPath = new URL('../news.html', import.meta.url);
   const newsHtml = await readFile(newsHtmlPath, 'utf8');
   const cssVer = (newsHtml.match(/styles\.min\.css\?v=([0-9a-f]+)/) || [])[1] || '';
-  const jsVer = (newsHtml.match(/app\.min\.js\?v=([0-9a-f]+)/) || [])[1] || '';
+  const jsVer = (newsHtml.match(/app-news\.min\.js\?v=([0-9a-f]+)/) || [])[1] || '';
   const cssHref = '../css/styles.min.css' + (cssVer ? '?v=' + cssVer : '');
-  const jsHref = '../js/app.min.js' + (jsVer ? '?v=' + jsVer : '');
+  const jsHref = '../js/app-news.min.js' + (jsVer ? '?v=' + jsVer : '');
 
   if (newsHtml.indexOf('<!-- news:start -->') > -1 && newsHtml.indexOf('<!-- news:end -->') > -1) {
     const cards = items.slice(0, 48).map(cardHtml).join('\n');
