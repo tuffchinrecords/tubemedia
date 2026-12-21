@@ -195,7 +195,7 @@ for (const b of BUNDLES) {
   const picked = ALWAYS.concat(b.inits).map((n) => units[n]).sort((a, c) => a.s - c.s);
   const body = GEN + skeleton + '\n\n' + picked.map((u) => jl.slice(u.s, u.e + 1).join('\n')).join('\n\n') + '\n\n' + tail;
   try { new Function(body); } catch (e) { throw new Error('bundle ' + b.file + ' does not parse: ' + e.message); }
-  const missing = helperNames.filter((n) => !new RegExp('^  const ' + n + ' = ', 'm').test(body));
+  const missing = helperNames.filter((n) => !new RegExp('^  const ' + escapeRe(n) + ' = ', 'm').test(body));
   if (missing.length) throw new Error('bundle ' + b.file + ' is missing ' + missing.join(', '));
   jsOut.set(b.file, body);
 }
