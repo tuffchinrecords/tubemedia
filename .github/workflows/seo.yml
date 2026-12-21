@@ -45,6 +45,10 @@ jobs:
             echo "Nothing to update."
           else
             git commit -m "Set the share card, static footer links and sitemap lastmod"
-            git pull --rebase origin main || true
-            git push
+            # other bots may be pushing at the same moment: merge and retry
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
           fi
