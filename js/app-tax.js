@@ -194,6 +194,138 @@
     setTimeout(sync, 0);
   };
 
+
+
+
+  /* ---------------- news wire (creator + AI) ---------------- */
+  const FALLBACK_NEWS = [
+    { title: 'YouTube tweaks how Shorts payouts are pooled for smaller channels', link: 'https://www.tubefilter.com/', source: 'Tubefilter', category: 'youtube', date: '2026-11-18T09:00:00Z', excerpt: 'A look at the changes creators are reporting in monthly payout statements.' },
+    { title: 'TikTok expands its Creator Rewards program to more markets', link: 'https://www.socialmediatoday.com/', source: 'Social Media Today', category: 'tiktok', date: '2026-11-17T15:30:00Z', excerpt: 'Eligibility rules, rate ranges and what the expansion means for small creators.' },
+    { title: 'Instagram is testing new branded content tools for Reels', link: 'https://techcrunch.com/', source: 'TechCrunch', category: 'instagram', date: '2026-11-16T11:15:00Z', excerpt: 'Brands get clearer labels and creators get new payout options.' }
+  ];
+  const FALLBACK_AI = [
+    { title: 'AI video tools are changing how creators test thumbnails and titles', link: 'https://techcrunch.com/category/artificial-intelligence/', source: 'TechCrunch', category: 'ai', date: '2026-11-18T10:00:00Z', excerpt: 'Creators are using image models to mock up thumbnails before they shoot.' },
+    { title: 'YouTube and TikTok add more AI tools for creators', link: 'https://www.theverge.com/ai-artificial-intelligence', source: 'The Verge', category: 'ai', date: '2026-11-17T12:00:00Z', excerpt: 'New features for captions, dubbing and clip selection are rolling out to more accounts.' },
+    { title: 'AI video generation gets cheaper for short-form creators', link: 'https://venturebeat.com/category/ai/', source: 'VentureBeat', category: 'ai', date: '2026-11-16T09:30:00Z', excerpt: 'Faster models and lower prices make AI clips a realistic part of a weekly posting mix.' }
+  ];
+  const newsRoot = () => (/\/(tools|guides)\//.test(location.pathname) ? '../' : '');
+  const loadNewsFile = async (file, fallback) => {
+    try {
+      const res = await fetch(newsRoot() + file, { cache: 'no-store', priority: 'low' });
+      if (!res.ok) throw new Error('no news');
+      const data = await res.json();
+      return Array.isArray(data.items) && data.items.length ? data.items : fallback;
+    } catch (e) { return fallback; }
+  };
+  const loadNews = () => loadNewsFile('news.json', FALLBACK_NEWS);
+  const loadAiNews = () => loadNewsFile('ai-news.json', FALLBACK_AI);
+  /* a feed that sends escaped HTML (&lt;a href=…&gt;) would otherwise show the
+     markup in the card — strip any tag that slipped through into the JSON */
+  const cleanText = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const newsCard = (item) => {
+    const card = document.createElement('article');
+    card.className = 'news-card';
+    const meta = document.createElement('div');
+    meta.className = 'news-meta';
+    const src = document.createElement('span');
+    src.className = 'news-source';
+    src.textContent = cleanText(item.source) || 'Wire';
+    meta.appendChild(src);
+    if (item.date) {
+      const t = document.createElement('span');
+      t.textContent = timeAgo(item.date);
+      meta.appendChild(t);
+    }
+    card.appendChild(meta);
+    const h = document.createElement('h3');
+    const a = document.createElement('a');
+    a.href = item.link || '#';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = cleanText(item.title) || 'Untitled story';
+    h.appendChild(a);
+    card.appendChild(h);
+    if (item.excerpt) {
+      const p = document.createElement('p');
+      p.className = 'news-excerpt';
+      p.textContent = cleanText(item.excerpt);
+      card.appendChild(p);
+    }
+    const more = document.createElement('a');
+    more.className = 'news-more';
+    more.href = item.link || '#';
+    more.target = '_blank';
+    more.rel = 'noopener noreferrer';
+    more.textContent = 'Read at source ↗';
+    card.appendChild(more);
+    return card;
+  };
+  const whenIdle = (fn) => {
+    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2500 });
+    else setTimeout(fn, 250);
+  };
+
+
+  /* ---------------- copy buttons, footer + nav links ---------------- */
+  const legacyCopy = (text) => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  };
+  const copyText = (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  };
+
+
+
+  /* ---------------------------------------------------------
+     AdSense — publisher ID and the two ad units created in AdSense.
+     ADSENSE_SLOT:      responsive display unit (in-page boxes)
+     ADSENSE_INARTICLE: fluid in-article unit (between paragraphs)
+     The AdSense loader is already in every page's <head>; this file
+     only builds a unit when its slot nears the screen, so no ad
+     costs a thing on first paint. On desktop the adaptive unit is
+     also placed in two 160×600 side rails (.ad-rail) when the
+     window is wide enough for them beside the content column.
+     --------------------------------------------------------- */
+  const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
+  const ADSENSE_SLOT = '6135921987';
+  const ADSENSE_INARTICLE = '8071965976';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* ---------------- embed ----------------
+     a tool in someone else's page opens at ?embed=1 with the header, footer
+     and ads hidden; on the tool page itself an embed snippet is added to copy */
+  const TOOLS = ['earnings', 'sponsorship', 'engagement', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch', 'pitchtracker', 'calendar', 'checklist', 'ai', 'downloader'];
+
+  /* a guide's own row at the foot: a Pinterest pin of the page (the image search
+     this audience uses) and the embed snippet of the calculator it is built on,
+     so a creator page that uses it links back to the tool */
+
   /* ---------------- YouTube channel embed (autoplay, muted) ---------------- */
   const initChannel = () => {
     const src = (() => {
@@ -1024,8 +1156,6 @@
     if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 4000 });
     else setTimeout(load, 1600);
   };
-
-  const TOOLS = ['earnings', 'sponsorship', 'engagement', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch', 'pitchtracker', 'calendar', 'checklist', 'ai', 'downloader'];
 
   const initEmbed = () => {
     const embedded = /[?&]embed=1\b/.test(location.search);
