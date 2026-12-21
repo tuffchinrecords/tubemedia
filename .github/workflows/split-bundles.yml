@@ -45,3 +45,24 @@ jobs:
               sleep $((i * 4))
             done
           fi
+
+      # a push made with the workflow's own token starts no other workflow, so
+      # the minify step runs here, in the same job, after the bundles exist
+      - name: Minify the new files and point the pages at the minified ones
+        run: node scripts/minify.mjs
+
+      - name: Commit the minified files and updated pages
+        run: |
+          git config user.name "tubemedia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to minify."
+          else
+            git commit -m "Minify CSS and JS, load AdSense on idle"
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
+          fi

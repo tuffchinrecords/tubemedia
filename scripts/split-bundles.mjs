@@ -144,7 +144,9 @@ const jsPath = path.join(ROOT, 'js/app.js');
 const js = await readFile(jsPath, 'utf8');
 const jl = js.split('\n');
 
-const unitAt = (name) => {
+const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initHeroArt', 'initEmbed', 'initGuideShare', 'initAnalytics'];
+const units = {};
+for (const name of INIT_NAMES) {
   const s = jl.findIndex((l) => l.startsWith('  const ' + name + ' = '));
   if (s < 0) throw new Error('app.js: ' + name + ' not found');
   let e = -1;
@@ -152,53 +154,49 @@ const unitAt = (name) => {
   if (e < 0) throw new Error('app.js: end of ' + name + ' not found');
   let top = s;
   if (top > 0 && /^  \/\* -+/.test(jl[top - 1])) top -= 1;
-  return { name, s: top, e };
-};
-const units = {};
-for (const name of ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initHeroArt', 'initEmbed', 'initGuideShare', 'initAnalytics']) {
-  units[name] = unitAt(name);
+  units[name] = { name, s: top, e };
 }
-const toolsLine = jl.findIndex((l) => l.startsWith('  const TOOLS = '));
-if (toolsLine < 0) throw new Error('app.js: TOOLS not found');
-units.TOOLS = { name: 'TOOLS', s: toolsLine, e: toolsLine };
-const newsFrom = jl.findIndex((l) => l.startsWith('  const FALLBACK_NEWS = '));
-const newsTo = jl.findIndex((l) => l.startsWith('  const loadAiNews = '));
-if (newsFrom < 0 || newsTo < 0) throw new Error('app.js: news helpers not found');
-units.newsLib = { name: 'newsLib', s: newsFrom, e: newsTo };
 
 const runLine = jl.findIndex((l) => l.trim() === '/* ---------------- run ---------------- */');
 if (runLine < 0) throw new Error('app.js: run block not found');
-const headEnd = Math.min(...Object.values(units).map((u) => u.s));
-const head = jl.slice(0, headEnd).join('\n');
 const tail = jl.slice(runLine).join('\n');
+
+/* everything that is not an init function — the helpers, constants, the settings
+   and the news loaders — goes into every bundle, so nothing a page needs can be
+   left behind */
+const gone = new Array(runLine).fill(false);
+for (const u of Object.values(units)) for (let i = u.s; i <= u.e && i < runLine; i += 1) gone[i] = true;
+const skeleton = jl.slice(0, runLine).filter((_, i) => !gone[i]).join('\n').replace(/\n+$/, '');
+const helperNames = Array.from(skeleton.matchAll(/^  const ([A-Za-z_$][\w$]*) = /gm), (m) => m[1]);
 
 const ALWAYS = ['initEmbed', 'initGuideShare', 'initCopy', 'initSiteLinks', 'initAds', 'initTranslate', 'initWorkflow', 'initChannel', 'initAnalytics'];
 const BUNDLES = [
-  { file: 'app-core', pages: [], inits: [], news: false },
-  { file: 'app-home', pages: ['home'], inits: ['initHomeNews', 'initHeroArt'], news: true },
-  { file: 'app-news', pages: ['news', 'news-category'], inits: ['initNews'], news: true },
-  { file: 'app-ai', pages: ['ai'], inits: ['initAi', 'initAiNews'], news: true },
-  { file: 'app-earnings', pages: ['earnings'], inits: ['initEarnings'], news: false },
-  { file: 'app-sponsorship', pages: ['sponsorship'], inits: ['initSponsorship'], news: false },
-  { file: 'app-engagement', pages: ['engagement'], inits: ['initEngagement'], news: false },
-  { file: 'app-forexrisk', pages: ['forexrisk'], inits: ['initForexRisk'], news: false },
-  { file: 'app-tax', pages: ['tax'], inits: ['initTaxSetAside'], news: false },
-  { file: 'app-invoice', pages: ['invoice'], inits: ['initInvoice'], news: false },
-  { file: 'app-ratecard', pages: ['ratecard'], inits: ['initRateCard'], news: false },
-  { file: 'app-mediakit', pages: ['mediakit'], inits: ['initMediaKit'], news: false },
-  { file: 'app-pitch', pages: ['pitch'], inits: ['initPitch'], news: false },
-  { file: 'app-pitchtracker', pages: ['pitchtracker'], inits: ['initPitchTracker'], news: false },
-  { file: 'app-calendar', pages: ['calendar'], inits: ['initContentCalendar'], news: false },
-  { file: 'app-checklist', pages: ['checklist'], inits: ['initChecklist'], news: false },
-  { file: 'app-downloader', pages: ['downloader'], inits: ['initDownloader'], news: false }
+  { file: 'app-core', pages: [], inits: [] },
+  { file: 'app-home', pages: ['home'], inits: ['initHomeNews', 'initHeroArt'] },
+  { file: 'app-news', pages: ['news', 'news-category'], inits: ['initNews'] },
+  { file: 'app-ai', pages: ['ai'], inits: ['initAi', 'initAiNews'] },
+  { file: 'app-earnings', pages: ['earnings'], inits: ['initEarnings'] },
+  { file: 'app-sponsorship', pages: ['sponsorship'], inits: ['initSponsorship'] },
+  { file: 'app-engagement', pages: ['engagement'], inits: ['initEngagement'] },
+  { file: 'app-forexrisk', pages: ['forexrisk'], inits: ['initForexRisk'] },
+  { file: 'app-tax', pages: ['tax'], inits: ['initTaxSetAside'] },
+  { file: 'app-invoice', pages: ['invoice'], inits: ['initInvoice'] },
+  { file: 'app-ratecard', pages: ['ratecard'], inits: ['initRateCard'] },
+  { file: 'app-mediakit', pages: ['mediakit'], inits: ['initMediaKit'] },
+  { file: 'app-pitch', pages: ['pitch'], inits: ['initPitch'] },
+  { file: 'app-pitchtracker', pages: ['pitchtracker'], inits: ['initPitchTracker'] },
+  { file: 'app-calendar', pages: ['calendar'], inits: ['initContentCalendar'] },
+  { file: 'app-checklist', pages: ['checklist'], inits: ['initChecklist'] },
+  { file: 'app-downloader', pages: ['downloader'], inits: ['initDownloader'] }
 ];
 
 const jsOut = new Map();
 for (const b of BUNDLES) {
-  const names = ALWAYS.concat(b.inits, b.news ? ['newsLib'] : [], ['TOOLS']);
-  const picked = names.map((n) => units[n]).sort((a, c) => a.s - c.s);
-  const body = GEN + head + '\n' + picked.map((u) => jl.slice(u.s, u.e + 1).join('\n')).join('\n\n') + '\n\n' + tail;
+  const picked = ALWAYS.concat(b.inits).map((n) => units[n]).sort((a, c) => a.s - c.s);
+  const body = GEN + skeleton + '\n\n' + picked.map((u) => jl.slice(u.s, u.e + 1).join('\n')).join('\n\n') + '\n\n' + tail;
   try { new Function(body); } catch (e) { throw new Error('bundle ' + b.file + ' does not parse: ' + e.message); }
+  const missing = helperNames.filter((n) => !new RegExp('^  const ' + n + ' = ', 'm').test(body));
+  if (missing.length) throw new Error('bundle ' + b.file + ' is missing ' + missing.join(', '));
   jsOut.set(b.file, body);
 }
 const bundleOf = (page) => (BUNDLES.find((b) => b.pages.includes(page)) || BUNDLES[0]).file;
