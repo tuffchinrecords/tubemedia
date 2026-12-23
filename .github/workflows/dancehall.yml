@@ -1,0 +1,56 @@
+name: Refresh the dancehall timeline
+
+on:
+  schedule:
+    # every two hours, a few minutes past the hour
+    - cron: '23 */2 * * *'
+  push:
+    paths:
+      - 'scripts/fetch-dancehall.mjs'
+      - 'dancehall/index.html'
+      - '.github/workflows/dancehall.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dancehall:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the dancehall feeds and rewrite the timeline
+        run: node scripts/fetch-dancehall.mjs
+
+      - name: Commit the timeline if it changed
+        id: commit
+        run: |
+          git config user.name "tubemedia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dancehall.json dancehall-feed.xml dancehall/index.html 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No timeline changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Refresh the dancehall timeline"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
+          fi
+
+      - name: Tell IndexNow the timeline changed
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          curl -sS -o /dev/null -w "indexnow: %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"host":"youtubemedia.com","key":"7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3","keyLocation":"https://youtubemedia.com/7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3.txt","urlList":["https://youtubemedia.com/dancehall/index.html"]}'

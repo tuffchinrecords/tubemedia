@@ -47,6 +47,7 @@
 - [Methodology](https://youtubemedia.com/methodology.html): sources, multipliers and limits for every estimate.
 - [Answers](https://youtubemedia.com/answers.html): short answers to the most-searched creator money questions.
 - [Creator news wire](https://youtubemedia.com/news.html): YouTube, TikTok and Instagram monetisation headlines, refreshed several times a day (RSS at https://youtubemedia.com/feed.xml).
+- [Dancehall timeline](https://youtubemedia.com/dancehall/index.html): dancehall artist and music news as a live timeline, every entry credited and linked to its publisher (RSS at https://youtubemedia.com/dancehall-feed.xml).
 - [Creator resource pack](https://youtubemedia.com/resources.html): templates and checklists.
 - [World University](https://youtubemedia.com/world-university/index.html): free 101 courses as PDFs.
 - [Sky](https://youtubemedia.com/sky/index.html): a 3D solar system from real Kepler orbits and a live flight radar.

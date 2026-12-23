@@ -1,0 +1,299 @@
+#!/usr/bin/env node
+/* ============================================================
+   Tube Media — dancehall timeline refresher.
+   Fetches public RSS feeds about dancehall artists and music, keeps
+   the headline, a short excerpt and the publisher it came from, and
+   writes dancehall.json, dancehall-feed.xml and the static timeline
+   in dancehall/index.html. Every entry credits and links its source.
+   No dependencies. Runs in GitHub Actions (.github/workflows/dancehall.yml).
+   ============================================================ */
+
+import { readFile, writeFile } from 'node:fs/promises';
+
+const FEEDS = [
+  {
+    name: 'Google News — dancehall',
+    url: 'https://news.google.com/rss/search?q=dancehall+when:7d&hl=en-US&gl=US&ceid=US:en',
+    googleNews: true
+  },
+  {
+    name: 'Google News — dancehall artists',
+    url: 'https://news.google.com/rss/search?q=dancehall+artist+OR+deejay+OR+riddim+OR+mixtape+OR+album+when:7d&hl=en-US&gl=US&ceid=US:en',
+    googleNews: true
+  },
+  {
+    name: 'Google News — dancehall artists to watch',
+    url: 'https://news.google.com/rss/search?q=Vybz+Kartel+OR+Popcaan+OR+Shenseea+OR+Masicka+OR+Alkaline+OR+Skillibeng+OR+Chronic+Lawson+when:7d&hl=en-US&gl=US&ceid=US:en',
+    googleNews: true
+  },
+  {
+    name: 'Google News — dancehall music',
+    url: 'https://news.google.com/rss/search?q=dancehall+music+OR+song+OR+concert+OR+festival+when:7d&hl=en-US&gl=US&ceid=US:en',
+    googleNews: true
+  },
+  {
+    name: 'Google News — reggae and dancehall',
+    url: 'https://news.google.com/rss/search?q=reggae+dancehall+Jamaica+music+when:7d&hl=en-US&gl=US&ceid=US:en',
+    googleNews: true
+  },
+  { name: 'DancehallMag', url: 'https://www.dancehallmag.com/feed/' }
+];
+
+const MAX_ITEMS = 60;
+const EXCERPT_LENGTH = 190;
+
+/* an item only joins the timeline when it is really about the music and the scene */
+const RELEVANT = /\b(dancehall|reggae|riddim|jamaica|jamaican|vybz|kartel|popcaan|shenseea|masicka|alkaline|skillibeng|chronic lawson|teejay|jahshii|dancehallmag|deejay|selector|sound system|dubplate)\b/i;
+
+/* where a reader goes next, kept in our own pages: rotates one per entry */
+const ECOSYSTEM = [
+  ['../tools/earnings-calculator.html', 'What your views pay'],
+  ['../guides/youtube-rpm-by-niche.html', 'RPM by niche'],
+  ['../guides/tiktok-brand-deal-rates.html', 'TikTok brand deal rates'],
+  ['../guides/instagram-brand-deal-rates.html', 'Instagram brand deal rates'],
+  ['../guides/youtube-integration-pricing.html', 'Integration pricing'],
+  ['../tools/sponsorship-calculator.html', 'Price a brand deal'],
+  ['../guides/views-to-make-1000-a-month.html', 'Views to $1,000 a month'],
+  ['../tools/rate-card.html', 'Build a rate card'],
+  ['../guides/youtube-earnings-by-subscribers.html', 'Earnings by subscribers'],
+  ['../guides/good-engagement-rate.html', 'What a good engagement rate is']
+];
+
+const decode = (s) =>
+  String(s || '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0*39;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&#x0*27;/gi, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, num) => String.fromCodePoint(parseInt(num, 10)))
+    .replace(/&amp;/g, '&');
+
+const stripHtml = (s) => {
+  let out = String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  for (let i = 0; i < 4; i += 1) {
+    const next = decode(out.replace(/<[^>]+>/g, ' ')).replace(/<[^>]+>/g, ' ');
+    if (next === out) break;
+    out = next;
+  }
+  return out.replace(/\s+/g, ' ').trim();
+};
+
+const pick = (xml, tag) => {
+  const re = new RegExp('<' + tag + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + tag + '>', 'i');
+  const m = xml.match(re);
+  return m ? m[1] : '';
+};
+
+const pickAttrTag = (xml, tag) => {
+  const re = new RegExp('<' + tag + '\\s[^>]*>([\\s\\S]*?)<\\/' + tag + '>', 'i');
+  const m = xml.match(re);
+  return m ? m[1] : '';
+};
+
+const truncate = (s, len) => {
+  if (s.length <= len) return s;
+  const cut = s.slice(0, len);
+  const lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > len * 0.6 ? cut.slice(0, lastSpace) : cut).trim() + '…';
+};
+
+const normalizeTitle = (raw, feed) => {
+  let title = stripHtml(raw);
+  if (feed.googleNews) title = title.replace(/\s+-\s+[^\-]+$/, '').trim();
+  return title.replace(/\s+via\s+@[\w.,\s@]+$/i, '').replace(/\s+/g, ' ').trim();
+};
+
+const cleanExcerpt = (raw, title, source, feed) => {
+  let s = stripHtml(raw)
+    .replace(/\s*The post\s+[\s\S]*appeared first on[^.]*\.?\s*$/i, '')
+    .trim();
+  if (feed.googleNews) {
+    const t = String(title || '').toLowerCase();
+    const so = String(source || '').toLowerCase();
+    if (t && s.toLowerCase().indexOf(t) === 0) s = s.slice(title.length).trim();
+    s = s.replace(/^[\s\-–—|·:]+/, '').trim();
+    if (!s || (so && s.toLowerCase() === so)) return '';
+  }
+  return truncate(s, EXCERPT_LENGTH);
+};
+
+const isHttp = (url) => /^https?:\/\//i.test(url || '');
+
+const fetchFeed = async (feed) => {
+  const res = await fetch(feed.url, {
+    headers: {
+      'user-agent': 'TubeMediaDancehallBot/1.0 (+https://youtubemedia.com/dancehall/index.html)',
+      accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
+    },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const xml = await res.text();
+  const blocks = Array.from(xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)).map((m) => m[0]);
+  const entries = blocks.length
+    ? blocks
+    : Array.from(xml.matchAll(/<entry[\s>][\s\S]*?<\/entry>/gi)).map((m) => m[0]);
+
+  return entries
+    .map((block) => {
+      const title = normalizeTitle(pick(block, 'title'), feed);
+      let link = stripHtml(pick(block, 'link'));
+      if (!link) {
+        const m = block.match(/<link[^>]*href=["']([^"']+)["']/i);
+        if (m) link = m[1];
+      }
+      const date = stripHtml(pick(block, 'pubDate') || pick(block, 'updated') || pick(block, 'published'));
+      const source = stripHtml(pickAttrTag(block, 'source')) || feed.name;
+      const excerpt = cleanExcerpt(pick(block, 'description') || pick(block, 'summary'), title, source, feed);
+      return { title, link, source, date, excerpt };
+    })
+    .filter((item) => item.title && isHttp(item.link))
+    .filter((item) => RELEVANT.test(item.title + ' ' + item.excerpt + ' ' + item.source));
+};
+
+const esc = (s) =>
+  String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const pad2 = (x) => String(x).padStart(2, '0');
+const stampUtc = (d) => {
+  const t = Date.parse(d);
+  if (!Number.isFinite(t)) return '';
+  const dt = new Date(t);
+  return pad2(dt.getUTCDate()) + ' ' + monthNames[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear() + ' · ' + pad2(dt.getUTCHours()) + ':' + pad2(dt.getUTCMinutes()) + ' UTC';
+};
+const isoOf = (d) => {
+  const t = Date.parse(d);
+  return Number.isFinite(t) ? new Date(t).toISOString() : '';
+};
+
+const main = async () => {
+  const collected = [];
+  for (const feed of FEEDS) {
+    try {
+      const items = await fetchFeed(feed);
+      console.log(`[dancehall] ${feed.name}: ${items.length} items`);
+      collected.push(...items);
+    } catch (err) {
+      console.warn(`[dancehall] skipped ${feed.name}: ${err.message}`);
+    }
+  }
+
+  const seen = new Set();
+  const titles = new Set();
+  const titleKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const items = collected
+    .filter((item) => {
+      const key = item.link.replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      const tk = titleKey(item.title);
+      if (tk && titles.has(tk)) return false;
+      if (tk) titles.add(tk);
+      return true;
+    })
+    .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
+    .slice(0, MAX_ITEMS);
+
+  if (!items.length) {
+    console.warn('[dancehall] no items fetched — leaving the timeline untouched');
+    return;
+  }
+
+  const out = { generatedAt: new Date().toISOString(), items };
+  await writeFile(new URL('../dancehall.json', import.meta.url), JSON.stringify(out, null, 2) + '\n', 'utf8');
+  console.log(`[dancehall] wrote ${items.length} items to dancehall.json`);
+
+  /* RSS feed: every item carries <source> so a reader shows the credit too */
+  const rssDate = (d) => {
+    const t = Date.parse(d);
+    return Number.isFinite(t) ? new Date(t).toUTCString() : new Date().toUTCString();
+  };
+  const itemXml = (it) => {
+    const rows = [
+      '    <item>',
+      '      <title>' + esc(it.title) + '</title>',
+      '      <link>' + esc(it.link) + '</link>',
+      '      <guid isPermaLink="true">' + esc(it.link) + '</guid>',
+      '      <pubDate>' + rssDate(it.date) + '</pubDate>',
+      '      <source url="' + esc(it.link) + '">' + esc(it.source) + '</source>'
+    ];
+    if (it.excerpt) rows.push('      <description>' + esc(it.excerpt + ' — via ' + it.source) + '</description>');
+    rows.push('    </item>');
+    return rows.join('\n');
+  };
+  const feedXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tube Media — Dancehall Timeline</title>
+    <link>https://youtubemedia.com/dancehall/index.html</link>
+    <atom:link href="https://youtubemedia.com/dancehall-feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Dancehall artist and music headlines, credited and linked to the publisher that ran them.</description>
+    <language>en-us</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items.slice(0, 40).map(itemXml).join('\n')}
+  </channel>
+</rss>
+`;
+  await writeFile(new URL('../dancehall-feed.xml', import.meta.url), feedXml, 'utf8');
+  console.log('[dancehall] wrote dancehall-feed.xml');
+
+  /* the static timeline: readable without JavaScript, and rewritten between the markers */
+  const itemHtml = (it, i) => {
+    const link = esc(it.link || '#');
+    const title = esc(it.title || 'Untitled story');
+    const source = esc(it.source || 'Wire');
+    const when = stampUtc(it.date);
+    const iso = isoOf(it.date);
+    const eco = ECOSYSTEM[i % ECOSYSTEM.length];
+    const excerpt = it.excerpt ? '<p class="dh-excerpt">' + esc(it.excerpt) + '</p>' : '';
+    return '<li class="dh-item">' +
+      (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
+      '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
+      excerpt +
+      '<p class="dh-credit"><span>Source: <a href="' + link + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></span>' +
+      '<span aria-hidden="true">·</span>' +
+      '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a></p>' +
+      '</li>';
+  };
+
+  const pagePath = new URL('../dancehall/index.html', import.meta.url);
+  const page = await readFile(pagePath, 'utf8');
+  if (page.indexOf('<!-- dh:start -->') > -1 && page.indexOf('<!-- dh:end -->') > -1) {
+    const list = items.map((it, i) => itemHtml(it, i)).join('\n');
+    let next = page.replace(/<!-- dh:start -->[\s\S]*?<!-- dh:end -->/,
+      '<!-- dh:start -->\n' + list + '\n<!-- dh:end -->');
+    const ld = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Dancehall timeline',
+      itemListElement: items.slice(0, 20).map((it, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: it.link,
+        name: it.title
+      }))
+    });
+    next = next.replace(/(<script type="application\/ld\+json" id="dh-itemlist">)[\s\S]*?(<\/script>)/,
+      '$1' + ld + '$2');
+    if (next !== page) {
+      await writeFile(pagePath, next, 'utf8');
+      console.log(`[dancehall] wrote ${items.length} entries into dancehall/index.html`);
+    }
+  } else {
+    console.warn('[dancehall] markers not found in dancehall/index.html — page not updated');
+  }
+};
+
+main().catch((err) => {
+  console.error('[dancehall] failed:', err);
+  process.exitCode = 1;
+});
