@@ -278,6 +278,16 @@ td strong{color:var(--ink)}
 .dh-credit a:hover{color:var(--lime)}
 .dh-in{display:inline-flex;align-items:center;gap:.25rem;font-size:.78rem;font-weight:700;color:var(--lime);text-decoration:none;border-bottom:1px dashed rgba(200,255,46,.5)}
 .dh-in:hover{color:var(--cyan);border-color:var(--cyan)}
+/* our own label's videos, rotated into the line-up as promo entries */
+.dh-promo{display:grid;grid-template-columns:132px minmax(0,1fr);gap:.85rem;align-items:start;border-color:rgba(200,255,46,.5);background:linear-gradient(180deg,rgba(200,255,46,.07),rgba(255,46,136,.06)),var(--panel)}
+.dh-promo::before{background:var(--pink)}
+.dh-promo:hover{border-color:var(--lime)}
+@media (min-width:620px){.dh-promo{grid-template-columns:180px minmax(0,1fr)}}
+.dh-thumb{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:var(--black)}
+.dh-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.dh-body{min-width:0}
+.dh-tag{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 .3rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dh-tag span{background:var(--pink);color:var(--ink);border-radius:999px;padding:.1rem .5rem;font-weight:800;letter-spacing:.1em}
 .dh-side{display:flex;flex-direction:column;gap:1rem}
 @media (min-width:900px){.dh-side{position:sticky;top:96px}}
 .dh-side h2{font-size:1.25rem;margin-bottom:.55rem}

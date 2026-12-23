@@ -59,6 +59,15 @@ const ECOSYSTEM = [
   ['../guides/good-engagement-rate.html', 'What a good engagement rate is']
 ];
 
+/* our own label's YouTube channel: its latest uploads take a promo slot in the
+   line-up, one after every PROMO_EVERY stories, with the video's real thumbnail */
+const PROMO = {
+  name: 'TuffChin Records',
+  channelUrl: 'https://www.youtube.com/@TuffChinofficial',
+  feedUrl: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCWKPa5305u5R4SwO9fX9Oxg'
+};
+const PROMO_EVERY = 6;
+
 const decode = (s) =>
   String(s || '')
     .replace(/&lt;/g, '<')
@@ -155,6 +164,30 @@ const fetchFeed = async (feed) => {
     .filter((item) => RELEVANT.test(item.title + ' ' + item.excerpt));
 };
 
+const fetchPromo = async () => {
+  const res = await fetch(PROMO.feedUrl, {
+    headers: {
+      'user-agent': 'TubeMediaDancehallBot/1.0 (+https://youtubemedia.com/dancehall/index.html)',
+      accept: 'application/atom+xml, application/xml, text/xml, */*'
+    },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const xml = await res.text();
+  return Array.from(xml.matchAll(/<entry[\s>][\s\S]*?<\/entry>/gi))
+    .map((m) => {
+      const block = m[0];
+      const id = stripHtml(pick(block, 'yt:videoId'));
+      const title = stripHtml(pick(block, 'title'));
+      const link = id ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(id) : '';
+      const thumbTag = block.match(/<media:thumbnail\s[^>]*url=["']([^"']+)["']/i);
+      const thumb = thumbTag ? decode(thumbTag[1]) : id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+      const date = stripHtml(pick(block, 'published'));
+      return { title, link, source: PROMO.name, date, excerpt: '', thumb, promo: true };
+    })
+    .filter((item) => item.title && isHttp(item.link) && isHttp(item.thumb));
+};
+
 const esc = (s) =>
   String(s || '')
     .replace(/&/g, '&amp;')
@@ -208,9 +241,28 @@ const main = async () => {
     return;
   }
 
-  const out = { generatedAt: new Date().toISOString(), items };
+  /* our label's latest videos, rotated into the line-up as promo entries */
+  let promos = [];
+  try {
+    promos = await fetchPromo();
+    console.log(`[dancehall] ${PROMO.name}: ${promos.length} videos`);
+  } catch (err) {
+    console.warn(`[dancehall] skipped ${PROMO.name}: ${err.message}`);
+  }
+  const lineup = [];
+  let promoIndex = 0;
+  items.forEach((item, i) => {
+    lineup.push(item);
+    const slot = i === 1 || (i > 1 && (i - 1) % PROMO_EVERY === 0);
+    if (promos.length && slot) {
+      lineup.push(promos[promoIndex % promos.length]);
+      promoIndex += 1;
+    }
+  });
+
+  const out = { generatedAt: new Date().toISOString(), items: lineup };
   await writeFile(new URL('../dancehall.json', import.meta.url), JSON.stringify(out, null, 2) + '\n', 'utf8');
-  console.log(`[dancehall] wrote ${items.length} items to dancehall.json`);
+  console.log(`[dancehall] wrote ${lineup.length} items to dancehall.json`);
 
   /* RSS feed: every item carries <source> so a reader shows the credit too */
   const rssDate = (d) => {
@@ -224,9 +276,13 @@ const main = async () => {
       '      <link>' + esc(it.link) + '</link>',
       '      <guid isPermaLink="true">' + esc(it.link) + '</guid>',
       '      <pubDate>' + rssDate(it.date) + '</pubDate>',
-      '      <source url="' + esc(it.link) + '">' + esc(it.source) + '</source>'
+      '      <source url="' + esc(it.promo ? PROMO.channelUrl : it.link) + '">' + esc(it.source) + '</source>'
     ];
-    if (it.excerpt) rows.push('      <description>' + esc(it.excerpt + ' — via ' + it.source) + '</description>');
+    if (it.promo) {
+      rows.push('      <description>' + esc(it.title + ' — from our own label’s YouTube channel, ' + PROMO.name + '.') + '</description>');
+    } else if (it.excerpt) {
+      rows.push('      <description>' + esc(it.excerpt + ' — via ' + it.source) + '</description>');
+    }
     rows.push('    </item>');
     return rows.join('\n');
   };
@@ -239,7 +295,7 @@ const main = async () => {
     <description>Dancehall artist and music headlines, credited and linked to the publisher that ran them.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-${items.slice(0, 40).map(itemXml).join('\n')}
+${lineup.slice(0, 40).map(itemXml).join('\n')}
   </channel>
 </rss>
 `;
@@ -254,6 +310,18 @@ ${items.slice(0, 40).map(itemXml).join('\n')}
     const when = stampUtc(it.date);
     const iso = isoOf(it.date);
     const eco = ECOSYSTEM[i % ECOSYSTEM.length];
+    if (it.promo) {
+      return '<li class="dh-item dh-promo">' +
+        '<a class="dh-thumb" href="' + link + '" target="_blank" rel="noopener noreferrer" tabindex="-1">' +
+        '<img src="' + esc(it.thumb) + '" alt="' + title + '" width="160" height="90" loading="lazy" decoding="async"></a>' +
+        '<div class="dh-body">' +
+        '<p class="dh-tag"><span>Promo</span>' + esc(PROMO.name) + ' · our label</p>' +
+        '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
+        '<p class="dh-credit"><span>Watch: <a href="' + link + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></span>' +
+        '<span aria-hidden="true">·</span>' +
+        '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a></p>' +
+        '</div></li>';
+    }
     const excerpt = it.excerpt ? '<p class="dh-excerpt">' + esc(it.excerpt) + '</p>' : '';
     return '<li class="dh-item">' +
       (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
@@ -270,13 +338,13 @@ ${items.slice(0, 40).map(itemXml).join('\n')}
   const openMark = page.indexOf('<!-- dh:start -->');
   const closeMark = page.indexOf('<!-- dh:end -->');
   if (openMark > -1 && closeMark > openMark) {
-    const list = items.map((it, i) => itemHtml(it, i)).join('\n');
+    const list = lineup.map((it, i) => itemHtml(it, i)).join('\n');
     let next = page.slice(0, openMark) + '<!-- dh:start -->\n' + list + '\n' + page.slice(closeMark);
     const ld = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Dancehall timeline',
-      itemListElement: items.slice(0, 20).map((it, i) => ({
+      itemListElement: lineup.slice(0, 20).map((it, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: it.link,
@@ -293,7 +361,7 @@ ${items.slice(0, 40).map(itemXml).join('\n')}
     }
     if (next !== page) {
       await writeFile(pagePath, next, 'utf8');
-      console.log(`[dancehall] wrote ${items.length} entries into dancehall/index.html`);
+      console.log(`[dancehall] wrote ${lineup.length} entries into dancehall/index.html`);
     }
   } else {
     console.warn('[dancehall] markers not found in dancehall/index.html — page not updated');
