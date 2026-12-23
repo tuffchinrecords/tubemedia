@@ -1,8 +1,8 @@
 /* Tube Media — small technical SEO pass, run in CI (.github/workflows/seo.yml) or
    by hand with `node scripts/seo.mjs`. No dependencies. It is idempotent:
-   1. static footer links (Tools, Guides, Site) on every HTML page, so crawlers
-      that skip JavaScript still see them (the browser script already skips a
-      link that is present);
+   1. the main menu and the static footer links (Tools, Guides, Site) on every
+      HTML page, so crawlers that skip JavaScript still see them (the browser
+      script already skips a link that is present);
    2. one 1200×630 share card — og:image, og:image:width/height/alt and
       twitter:image — on every HTML page;
    3. <lastmod> on every sitemap URL, from the file's last git commit date. */
@@ -39,6 +39,7 @@ const GUIDES = [
   ['guides/youtube-earnings-by-country.html', 'YouTube earnings by country']
 ];
 const SITE_LINKS = [
+  ['dancehall/index.html', 'Dancehall timeline'],
   ['answers.html', 'Answers'],
   ['resources.html', 'Resources'],
   ['tools/media-downloader.html', 'Media downloader'],
@@ -92,6 +93,28 @@ function addLinks(html, label, list, prefix, before) {
   return html.slice(0, b.start) + block + html.slice(b.end);
 }
 
+/* the same short main menu the page script builds, written into the HTML so
+   crawlers and browsers without JavaScript get it too */
+const MAIN_MENU = [
+  ['tools/earnings-calculator.html', 'Earnings'],
+  ['tools/sponsorship-calculator.html', 'Brand deals'],
+  ['guides.html', 'Guides'],
+  ['news.html', 'News'],
+  ['dancehall/index.html', 'Dancehall'],
+  ['about.html', 'About']
+];
+
+function setMainMenu(html, prefix) {
+  const open = '<nav class="site-nav" id="site-nav" aria-label="Main">';
+  const s = html.indexOf(open);
+  if (s < 0) return html;
+  const e = html.indexOf('</nav>', s);
+  if (e < 0) return html;
+  const links = MAIN_MENU.map((row) => '      <a href="' + prefix + row[0] + '">' + row[1] + '</a>').join('\n');
+  const next = html.slice(0, s) + open + '\n' + links + '\n    ' + html.slice(e);
+  return next === html ? html : next;
+}
+
 function addOgImage(html) {
   if (html.indexOf('property="og:image"') > -1) return html;
   const tags = [
@@ -142,6 +165,7 @@ for (const rel of files) {
   html = addLinks(html, 'Tools', TOOLS, prefix, null);
   html = addLinks(html, 'Guides', GUIDES, prefix, null);
   html = addLinks(html, 'Site', SITE_LINKS, prefix, { href: 'terms.html' });
+  html = setMainMenu(html, prefix);
   html = addOgImage(html);
   if (html !== before) {
     await writeFile(file, html, 'utf8');

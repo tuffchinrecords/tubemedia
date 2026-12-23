@@ -41,15 +41,24 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .site-nav a{padding:.58rem .35rem;text-decoration:none;color:var(--ink);font-family:var(--font-display);font-size:1.02rem;letter-spacing:.03em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .site-nav a:last-child{border-bottom:none}
 .site-nav a:hover,.site-nav a:focus,.site-nav a[aria-current="page"]{color:var(--lime)}
+/* the rest of the site, tidied into groups inside the open menu */
+.site-nav .nav-more{border-top:1px solid var(--line);margin-top:.4rem;padding-top:.4rem}
+.nav-group{margin:.55rem 0 .1rem;font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.site-nav .nav-links{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.site-nav .nav-links a{padding:.42rem .2rem;font-family:var(--font-body);font-size:.9rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.site-nav .nav-links a:hover,.site-nav .nav-links a:focus{color:var(--lime)}
+.site-nav .nav-links a[aria-current="page"]{color:var(--lime)}
 @media (min-width:520px) and (max-width:1199px){
   .site-nav.is-open{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+  .site-nav.is-open .nav-more{grid-column:1/-1}
 }
 @media (min-width:1200px){
   .nav-toggle{display:none}
-  .site-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:.6rem;max-height:none;overflow:visible;background:none;border:none;box-shadow:none;padding:0}
+  .site-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:.75rem;max-height:none;overflow:visible;background:none;border:none;box-shadow:none;padding:0}
   .site-nav a{padding:.3rem 0;border-bottom:2px solid transparent;font-family:var(--font-body);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
   .site-nav a:hover,.site-nav a:focus{border-bottom-color:var(--lime);color:var(--lime)}
   .site-nav a[aria-current="page"]{color:var(--lime);border-bottom-color:var(--lime)}
+  .site-nav .nav-more{display:none}
 }
 /* small phones: brand, translate and the menu button must all fit in one row */
 @media (max-width:560px){
