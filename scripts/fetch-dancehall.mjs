@@ -42,8 +42,8 @@ const FEEDS = [
 const MAX_ITEMS = 60;
 const EXCERPT_LENGTH = 190;
 
-/* an item only joins the timeline when it is really about the music and the scene */
-const RELEVANT = /\b(dancehall|reggae|riddim|jamaica|jamaican|vybz|kartel|popcaan|shenseea|masicka|alkaline|skillibeng|chronic lawson|teejay|jahshii|dancehallmag|deejay|selector|sound system|dubplate)\b/i;
+/* an item only joins the timeline when its own headline or excerpt is about the music and the scene */
+const RELEVANT = /\b(dancehall|reggae|riddim|jamaica|jamaican|vybz|kartel|popcaan|shenseea|masicka|alkaline|skillibeng|chronic lawson|teejay|jahshii|deejay|selector|sound system|dubplate)\b/i;
 
 /* where a reader goes next, kept in our own pages: rotates one per entry */
 const ECOSYSTEM = [
@@ -152,7 +152,7 @@ const fetchFeed = async (feed) => {
       return { title, link, source, date, excerpt };
     })
     .filter((item) => item.title && isHttp(item.link))
-    .filter((item) => RELEVANT.test(item.title + ' ' + item.excerpt + ' ' + item.source));
+    .filter((item) => RELEVANT.test(item.title + ' ' + item.excerpt));
 };
 
 const esc = (s) =>
@@ -267,10 +267,11 @@ ${items.slice(0, 40).map(itemXml).join('\n')}
 
   const pagePath = new URL('../dancehall/index.html', import.meta.url);
   const page = await readFile(pagePath, 'utf8');
-  if (page.indexOf('<!-- dh:start -->') > -1 && page.indexOf('<!-- dh:end -->') > -1) {
+  const openMark = page.indexOf('<!-- dh:start -->');
+  const closeMark = page.indexOf('<!-- dh:end -->');
+  if (openMark > -1 && closeMark > openMark) {
     const list = items.map((it, i) => itemHtml(it, i)).join('\n');
-    let next = page.replace(/<!-- dh:start -->[\s\S]*?<!-- dh:end -->/,
-      '<!-- dh:start -->\n' + list + '\n<!-- dh:end -->');
+    let next = page.slice(0, openMark) + '<!-- dh:start -->\n' + list + '\n' + page.slice(closeMark);
     const ld = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -282,8 +283,14 @@ ${items.slice(0, 40).map(itemXml).join('\n')}
         name: it.title
       }))
     });
-    next = next.replace(/(<script type="application\/ld\+json" id="dh-itemlist">)[\s\S]*?(<\/script>)/,
-      '$1' + ld + '$2');
+    const ldOpen = '<script type="application/ld+json" id="dh-itemlist">';
+    const ldStart = next.indexOf(ldOpen);
+    const ldEnd = ldStart > -1 ? next.indexOf('</script>', ldStart + ldOpen.length) : -1;
+    if (ldEnd > -1) {
+      next = next.slice(0, ldStart + ldOpen.length) + ld + next.slice(ldEnd);
+    } else {
+      console.warn('[dancehall] ItemList script tag not found — JSON-LD left as it was');
+    }
     if (next !== page) {
       await writeFile(pagePath, next, 'utf8');
       console.log(`[dancehall] wrote ${items.length} entries into dancehall/index.html`);
