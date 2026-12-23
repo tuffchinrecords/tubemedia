@@ -2,11 +2,12 @@ name: Refresh the dancehall timeline
 
 on:
   schedule:
-    # every two hours, a few minutes past the hour
-    - cron: '23 */2 * * *'
+    # every hour, a few minutes past the hour
+    - cron: '17 * * * *'
   push:
     paths:
       - 'scripts/fetch-dancehall.mjs'
+      - 'scripts/post-social.mjs'
       - 'dancehall/index.html'
       - '.github/workflows/dancehall.yml'
   workflow_dispatch:
@@ -54,3 +55,35 @@ jobs:
           curl -sS -o /dev/null -w "indexnow: %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
             -d '{"host":"youtubemedia.com","key":"7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3","keyLocation":"https://youtubemedia.com/7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3.txt","urlList":["https://youtubemedia.com/dancehall/index.html"]}'
+
+      # posts the newest entry once an hour to the accounts whose credentials
+      # are set as repository secrets; platforms without secrets are skipped
+      - name: Post the newest entry to social media
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
+        run: node scripts/post-social.mjs
+
+      - name: Commit the posting log if it changed
+        run: |
+          git config user.name "tubemedia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add social-state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No posting changes."
+          else
+            git commit -m "Log the dancehall social post"
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
+          fi
