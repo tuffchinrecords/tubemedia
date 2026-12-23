@@ -1,0 +1,52 @@
+# Tube Media
+
+> Free creator money calculators and plain-English guides for YouTube, TikTok and Instagram — what views pay, brand deal rates, tax set-aside, engagement benchmarks, invoicing — plus a creator news wire, a free World University PDF library and a 3D solar system. No sign-up, nothing stored; estimates only, not financial advice.
+
+## Calculators
+
+- [Earnings calculator](https://youtubemedia.com/tools/earnings-calculator.html): what monthly views pay on YouTube long-form, Shorts or TikTok Creator Rewards, and what brand deals mean on Instagram.
+- [Brand deal calculator](https://youtubemedia.com/tools/sponsorship-calculator.html): a price range for a sponsored YouTube video, Short, TikTok video, Instagram post, Reel or Story from average views, followers, niche and audience country.
+- [Engagement rate calculator](https://youtubemedia.com/tools/engagement-calculator.html): likes plus comments over followers, checked against 2026 benchmarks by platform and follower tier.
+- [Forex risk calculator](https://youtubemedia.com/tools/forex-risk-calculator.html): money at risk, stop distance in pips, position size in lots, R:R and profit at target.
+- [Tax set-aside calculator](https://youtubemedia.com/tools/tax-set-aside-calculator.html): estimated tax, monthly set-aside and take-home for creator income in the US, UK, Canada and Australia.
+- [Brand deal invoice generator](https://youtubemedia.com/tools/brand-deal-invoice.html): an invoice with number, dates, tax, deposit, late fee and a payment reminder.
+- [Creator rate card generator](https://youtubemedia.com/tools/rate-card.html): a one-page rate card across six sponsored formats.
+- [Creator media kit generator](https://youtubemedia.com/tools/media-kit.html): one page with audience numbers, engagement rate, prices and contact line.
+- [Creator pitch email generator](https://youtubemedia.com/tools/pitch-email.html): a short brand pitch email with one deliverable and one fee.
+- [Creator pitch tracker](https://youtubemedia.com/tools/pitch-tracker.html): brand pitches, fees, status and follow-ups, kept in the browser.
+- [Brand deal checklist](https://youtubemedia.com/tools/contract-checklist.html): the six things to agree in writing before a sponsored video.
+- [Creator content calendar](https://youtubemedia.com/tools/content-calendar.html): planned posts by date and status, kept in the browser.
+- [YouTube title analyzer](https://youtubemedia.com/tools/ai-analyzer.html): a title score, thumbnail and description checklist and an earnings range for a video's niche.
+- [Media downloader](https://youtubemedia.com/tools/media-downloader.html): downloads the video, image or file a link publishes.
+
+## Guides
+
+- [The complete creator money guide](https://youtubemedia.com/guides/creator-money-guide.html): how YouTube, TikTok and Instagram pay, how to get monetised, price deals and get paid.
+- [YouTube earnings by subscribers](https://youtubemedia.com/guides/youtube-earnings-by-subscribers.html): what a 1K, 10K, 100K and 1M subscriber channel makes per month.
+- [YouTube RPM by niche](https://youtubemedia.com/guides/youtube-rpm-by-niche.html): RPM and CPM by niche, and how the 55/45 split works.
+- [YouTube earnings by country](https://youtubemedia.com/guides/youtube-earnings-by-country.html): RPM by audience country, with worked examples.
+- [What 1 million views pay on YouTube](https://youtubemedia.com/guides/youtube-1-million-views-pay.html): long-form by niche, Shorts, and the split between them.
+- [How much do YouTube Shorts pay?](https://youtubemedia.com/guides/how-much-youtube-shorts-pay.html): about $0.03–$0.10 per 1,000 views before niche.
+- [YouTube integration pricing](https://youtubemedia.com/guides/youtube-integration-pricing.html): $15–$35 per 1,000 average views for a 60–90 second segment.
+- [What TikTok Creator Rewards pays](https://youtubemedia.com/guides/tiktok-creator-rewards-payout.html): qualified views and payouts by niche.
+- [TikTok Creator Rewards eligibility](https://youtubemedia.com/guides/tiktok-creator-rewards-eligibility.html): the 18+, 10,000-follower and 100,000-view rules.
+- [Is TikTok Creator Rewards worth it?](https://youtubemedia.com/guides/is-tiktok-creator-rewards-worth-it.html): what it pays against YouTube Shorts.
+- [TikTok brand deal rates](https://youtubemedia.com/guides/tiktok-brand-deal-rates.html): $3–$10 per 1,000 average views before niche.
+- [Instagram brand deal rates](https://youtubemedia.com/guides/instagram-brand-deal-rates.html): post, Reel and Story rates by follower tier.
+- [Instagram Story pricing](https://youtubemedia.com/guides/instagram-story-pricing.html): what a set of Story frames costs by follower tier.
+- [What is a good engagement rate?](https://youtubemedia.com/guides/good-engagement-rate.html): benchmarks by platform and account size.
+- [How many views to make $1,000 a month](https://youtubemedia.com/guides/views-to-make-1000-a-month.html): the views needed by RPM and niche.
+- [Media kit examples](https://youtubemedia.com/guides/media-kit-examples.html): three filled-in creator media kits.
+- [Rate card examples](https://youtubemedia.com/guides/rate-card-examples.html): three rate cards by channel size.
+- [Invoice examples](https://youtubemedia.com/guides/invoice-examples.html): three filled-in invoices, including an overdue one.
+- [Tax set-aside by country](https://youtubemedia.com/guides/tax-set-aside-by-country.html): US, UK, Canada and Australia worked out at 60,000.
+
+## Reference
+
+- [Creator Pay Report 2026](https://youtubemedia.com/reports/creator-pay-report-2026.html): the full rate tables with the method behind them.
+- [Methodology](https://youtubemedia.com/methodology.html): sources, multipliers and limits for every estimate.
+- [Answers](https://youtubemedia.com/answers.html): short answers to the most-searched creator money questions.
+- [Creator news wire](https://youtubemedia.com/news.html): YouTube, TikTok and Instagram monetisation headlines, refreshed several times a day (RSS at https://youtubemedia.com/feed.xml).
+- [Creator resource pack](https://youtubemedia.com/resources.html): templates and checklists.
+- [World University](https://youtubemedia.com/world-university/index.html): free 101 courses as PDFs.
+- [Sky](https://youtubemedia.com/sky/index.html): a 3D solar system from real Kepler orbits and a live flight radar.

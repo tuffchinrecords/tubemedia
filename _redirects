@@ -1,0 +1,13 @@
+# Old blog posts and API paths from an earlier version of the site, which Google
+# still has on record: send them to the creator news wire instead of a 404.
+/vybz-kartel-*        /news.html   301
+/nigy-boy-*           /news.html   301
+/mike-tyson-*         /news.html   301
+/popcaan-*            /news.html   301
+/api/products         /news.html   301
+/api/products/        /news.html   301
+/api/settings         /news.html   301
+/api/orders           /news.html   301
+
+# one hostname: the canonical pages are all on the bare domain
+https://www.youtubemedia.com/*   https://youtubemedia.com/:splat   301
