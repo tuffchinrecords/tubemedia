@@ -542,27 +542,45 @@
   };
 
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love|market|forex)\//.test(location.pathname);
+    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love|market|forex|dancehall)\//.test(location.pathname);
     /* the 404 page can be served under any path, so its links must start at the root */
     const at404 = document.body.dataset.page === 'not-found';
     const up = at404 ? '/' : (inSub ? '../' : '');
-    /* one clean menu on every page: the same links, in the same order, with the
-       current page marked */
+    /* one clean menu on every page: a short row of the main links, with the
+       current page marked, and the rest tidied into groups inside the open menu */
     const NAV = [
       ['tools/earnings-calculator.html', 'Earnings', 'earnings'],
       ['tools/sponsorship-calculator.html', 'Brand deals', 'sponsorship'],
-      ['tools/engagement-calculator.html', 'Engagement', 'engagement'],
       ['guides.html', 'Guides', 'guides'],
       ['news.html', 'News', 'news'],
-      ['market/index.html', 'Market', 'market'],
-      ['forex/index.html', 'Forex', 'forex'],
-      ['sky/index.html', 'Sky', 'sky'],
-      ['love/index.html', 'Love', 'love'],
-      ['academy.html', 'University', 'academy'],
-      ['world-university/index.html', 'World University', 'world-university'],
-      ['tools/ai-analyzer.html', 'AI', 'ai'],
-      ['tools/media-downloader.html', 'Downloader', 'downloader'],
+      ['dancehall/index.html', 'Dancehall', 'dancehall'],
       ['about.html', 'About', 'about']
+    ];
+    const NAV_GROUPS = [
+      ['Calculators', [
+        ['tools/engagement-calculator.html', 'Engagement', 'engagement'],
+        ['tools/forex-risk-calculator.html', 'Forex risk', 'forexrisk'],
+        ['tools/tax-set-aside-calculator.html', 'Tax set-aside', 'tax'],
+        ['tools/rate-card.html', 'Rate card', 'ratecard'],
+        ['tools/brand-deal-invoice.html', 'Invoice', 'invoice'],
+        ['tools/media-kit.html', 'Media kit', 'mediakit']
+      ]],
+      ['Learn', [
+        ['academy.html', 'University', 'academy'],
+        ['world-university/index.html', 'World University', 'world-university'],
+        ['answers.html', 'Answers', 'answers'],
+        ['resources.html', 'Resources', 'resources'],
+        ['case-studies.html', 'Case studies', 'case-studies'],
+        ['methodology.html', 'Methodology', 'methodology']
+      ]],
+      ['Sections', [
+        ['market/index.html', 'Market', 'market'],
+        ['forex/index.html', 'Forex', 'forex'],
+        ['sky/index.html', 'Sky', 'sky'],
+        ['love/index.html', 'Love', 'love'],
+        ['tools/ai-analyzer.html', 'AI analyzer', 'ai'],
+        ['tools/pitch-tracker.html', 'Pitch tracker', 'pitchtracker']
+      ]]
     ];
     const path = location.pathname;
     const here = (key) => document.body.dataset.page === key || new RegExp('/' + key + '(/|\\.html$)').test(path);
@@ -570,16 +588,30 @@
       $$('.nav-toggle').forEach((b) => b.setAttribute('aria-expanded', 'false'));
       $$('#site-nav').forEach((n) => n.classList.remove('is-open'));
     };
+    const link = (row) => {
+      const a = document.createElement('a');
+      a.href = up + row[0];
+      a.textContent = row[1];
+      if (here(row[2])) a.setAttribute('aria-current', 'page');
+      a.addEventListener('click', closeMenu);
+      return a;
+    };
     $$('#site-nav').forEach((nav) => {
       nav.textContent = '';
-      NAV.forEach((row) => {
-        const a = document.createElement('a');
-        a.href = up + row[0];
-        a.textContent = row[1];
-        if (here(row[2])) a.setAttribute('aria-current', 'page');
-        a.addEventListener('click', closeMenu);
-        nav.appendChild(a);
+      NAV.forEach((row) => nav.appendChild(link(row)));
+      const more = document.createElement('div');
+      more.className = 'nav-more';
+      NAV_GROUPS.forEach((group) => {
+        const title = document.createElement('p');
+        title.className = 'nav-group';
+        title.textContent = group[0];
+        more.appendChild(title);
+        const list = document.createElement('div');
+        list.className = 'nav-links';
+        group[1].forEach((row) => list.appendChild(link(row)));
+        more.appendChild(list);
       });
+      nav.appendChild(more);
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
     document.addEventListener('click', (e) => {
@@ -600,6 +632,7 @@
         a.textContent = label;
         if (terms) col.insertBefore(a, terms); else col.appendChild(a);
       };
+      add('dancehall/index.html', 'Dancehall timeline');
       add('answers.html', 'Answers');
       add('resources.html', 'Resources');
       add('tools/media-downloader.html', 'Media downloader');
