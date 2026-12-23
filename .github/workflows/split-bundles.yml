@@ -66,3 +66,23 @@ jobs:
               sleep $((i * 4))
             done
           fi
+
+      # a merge during the push can bring back the previous pages, so minify
+      # once more on top of whatever won: the last commit then holds the
+      # minified refs and the current styles.min.css together
+      - name: Minify again after any merge
+        run: |
+          node scripts/minify.mjs
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already minified."
+          else
+            git config user.name "tubemedia-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Minify CSS and JS, load AdSense on idle"
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
+          fi

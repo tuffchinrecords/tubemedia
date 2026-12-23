@@ -1,7 +1,9 @@
 // Minifies the site's CSS and JS with esbuild and points every HTML page at the
 // minified files, with a content hash in the address (?v=…) so a new build is
 // fetched at once and old cached files are never shown. Runs in GitHub Actions
-// (.github/workflows/minify.yml) after any change to js/ or css/. The readable
+// (.github/workflows/minify.yml) after any change to js/ or css/, and at the end
+// of the page-split workflow, where a merge during a push could otherwise leave
+// the pages pointing at the readable files again. The readable
 // files in css/ and js/ stay the source of truth; the .min files and the HTML
 // references are written back by the workflow.
 //
