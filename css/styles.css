@@ -303,6 +303,30 @@ td strong{color:var(--ink)}
 .dh-side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
 .dh-side li a{color:var(--ink-2);text-decoration:none;font-size:.92rem}
 .dh-side li a:hover{color:var(--lime)}
+/* the dancehall slide: a bold band of our label's videos with arrow controls */
+.sd-band{margin:1.6rem 0 2.2rem;padding:1.6rem 0 1.9rem;background:linear-gradient(100deg,var(--pink),var(--violet) 52%,#3d2bff 78%,var(--cyan));border-top:3px solid var(--black);border-bottom:3px solid var(--black);overflow:hidden}
+.sd-head{margin-bottom:1rem}
+.sd-head .kicker{background:var(--black);color:var(--lime)}
+.sd-head h2{font-family:var(--font-display);text-transform:uppercase;font-size:clamp(1.8rem,7vw,3.2rem);line-height:.95;margin:.35rem 0 0;color:var(--ink);text-shadow:3px 3px 0 var(--black)}
+.sd-head p{margin:.4rem 0 0;color:rgba(246,243,236,.92);font-size:.95rem}
+.sd-head a{color:var(--lime);font-weight:800;text-decoration:none}
+.sd-head a:hover{color:var(--cyan)}
+.sd-slider{position:relative;display:flex;align-items:center}
+.sd-track{display:flex;gap:1.1rem;width:100%;padding:.4rem clamp(1rem,6vw,4.5rem) 1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+.sd-track::-webkit-scrollbar{display:none}
+.sd-slide{position:relative;flex:0 0 auto;width:clamp(250px,64vw,760px);aspect-ratio:16/9;scroll-snap-align:center;border:3px solid var(--black);border-radius:14px;overflow:hidden;background:var(--black);box-shadow:6px 6px 0 var(--black);text-decoration:none;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease}
+.sd-slide:hover,.sd-slide:focus-visible{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--lime)}
+.sd-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.sd-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(246,243,236,.92);display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.sd-play::after{content:"";width:0;height:0;border-left:20px solid var(--black);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.sd-title{position:absolute;left:0;right:0;bottom:0;padding:1.7rem .9rem .7rem;font-weight:800;font-size:.95rem;line-height:1.25;color:var(--ink);background:linear-gradient(180deg,transparent,rgba(0,0,0,.88));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sd-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;border:3px solid var(--black);border-radius:10px;background:var(--lime);color:var(--black);cursor:pointer;z-index:2;box-shadow:3px 3px 0 var(--black);transition:background .15s ease,transform .15s ease}
+.sd-arrow:hover{background:var(--cyan);transform:translateY(-50%) scale(1.05)}
+.sd-arrow:disabled{opacity:.35;cursor:default;transform:translateY(-50%)}
+.sd-arrow svg{width:20px;height:20px}
+.sd-prev{left:.4rem}
+.sd-next{right:.4rem}
+.sd-empty{margin:0;padding:1rem;color:var(--ink);font-weight:700}
 
 /* CTA + ad + note + video */
 .cta-band{background:var(--violet);color:var(--ink);border:2px solid var(--black);border-radius:var(--r);padding:clamp(1.6rem,5vw,2.8rem);display:grid;gap:1.2rem;align-items:center;box-shadow:6px 6px 0 var(--pink)}

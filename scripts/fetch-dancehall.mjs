@@ -359,6 +359,20 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     } else {
       console.warn('[dancehall] ItemList script tag not found — JSON-LD left as it was');
     }
+    /* the slide of our label's videos, at the top of the page */
+    const slides = promos.map((it) =>
+      '<a class="sd-slide" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="' + esc(it.thumb) + '" alt="' + esc(it.title) + '" width="640" height="360" loading="lazy" decoding="async">' +
+      '<span class="sd-play" aria-hidden="true"></span>' +
+      '<span class="sd-title">' + esc(it.title) + '</span></a>'
+    ).join('\n');
+    const slideStart = next.indexOf('<!-- dh-slider:start -->');
+    const slideEnd = next.indexOf('<!-- dh-slider:end -->');
+    if (slides && slideStart > -1 && slideEnd > slideStart) {
+      next = next.slice(0, slideStart) + '<!-- dh-slider:start -->\n' + slides + '\n' + next.slice(slideEnd);
+    } else if (!slides) {
+      console.warn('[dancehall] no promo videos — the slide left as it was');
+    }
     if (next !== page) {
       await writeFile(pagePath, next, 'utf8');
       console.log(`[dancehall] wrote ${lineup.length} entries into dancehall/index.html`);
