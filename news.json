@@ -1,13 +1,101 @@
 {
-  "generatedAt": "2026-12-23T18:59:52.392Z",
+  "generatedAt": "2026-12-24T00:22:02.513Z",
   "items": [
+    {
+      "title": "Have you heard? LaurenZside’s gender gap, Jesser’s award, and Asmongold’s deep clean.",
+      "link": "https://www.tubefilter.com/2026/12/23/have-you-heard-laurenzside-jesser-asmongold/",
+      "source": "Tubefilter",
+      "category": "youtube",
+      "date": "Thu, 24 Dec 2026 00:07:39 +0000",
+      "excerpt": "Each week, we handpick a selection of stories to give you a snapshot of trends, updates, business moves, and more from around the creator industry. This week, one of YouTube’s top gamers is…"
+    },
+    {
+      "title": "Major Brand Accused Of Prompt Injection Over Its AI Agent File",
+      "link": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Wed, 23 Dec 2026 23:22:03 +0000",
+      "excerpt": "A major guitar brand pulled website instructions that told AI shopping agents to skip dealers and marketplaces. Some were written in the shopper's voice."
+    },
+    {
+      "title": "No human in the loop",
+      "link": "https://www.theverge.com/features/1055139/no-human-in-the-loop",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-23T18:13:56-05:00",
+      "excerpt": "Timeback is \"the single best product I've ever built, in four decades, by far.\" - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student…"
+    },
+    {
+      "title": "Walmart is putting creators to work for major retail brands",
+      "link": "https://www.tubefilter.com/2026/12/23/walmart-creator-for-advertisers-retail-network/",
+      "source": "Tubefilter",
+      "category": "youtube",
+      "date": "Wed, 23 Dec 2026 23:03:30 +0000",
+      "excerpt": "Recent research consistently shows that consumers are more likely to purchase products that are endorsed by creators, so Walmart is bringing those trusted voices to its ad partners. The…"
+    },
+    {
+      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+      "link": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 22:19:38 +0000",
+      "excerpt": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X."
+    },
+    {
+      "title": "Inside How GPJ Previsualizes Global Events with Runway",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQR2psb1ZodzNtMklzRTdOd1RsMkJYaUJfX3dCNVE2RW1WZ0FtSmhoVkswbWZ0UjdQSElyRXV3WnBqZHEtMnQyX04wR0FLZw?oc=5",
+      "source": "Runway",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 21:58:32 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Half Of Self-Hosted WordPress Sites Run 7.2. Some Turn Off /random/",
+      "link": "https://www.searchenginejournal.com/wordpress-7-2-adoption-random-post-redirect/602654/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Wed, 23 Dec 2026 21:34:31 +0000",
+      "excerpt": "WordPress 7.2 is on about half of self-hosted WordPress sites, and some people who manage client sites are turning off its default-on random post redirect."
+    },
+    {
+      "title": "The new 1%: A small proportion of TikTok Live viewers deliver more than 90% of gift value",
+      "link": "https://www.tubefilter.com/2026/12/23/tiktok-live-gift-percentage-tik-monitor/",
+      "source": "Tubefilter",
+      "category": "youtube",
+      "date": "Wed, 23 Dec 2026 21:24:26 +0000",
+      "excerpt": "TikTok Live is projected to reach $77 billion in sales next year, but those earnings are not evenly distributed among the format’s streamers — nor are they doled out by the majority of…"
+    },
+    {
+      "title": "Can a Nigerian podcaster join the Spotify Partner Program? Not yet: Nigeria is not on the list",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNU0EwQVQ0dFlKSS16NzczTXVYOWl0bFlaeGxRR2dwUWFMbVNCRzlWQTdVOXRyWHRWdVgwakhKTkpCaVNTVDZqWnVuVzFCQXJFbW9mYWNHVGw0eVpuckQxdUFNUE1GLVJRUHBVb295b1V3UEg4TEoxWEtpSTQycmVzTnp2MTVkRDFrVzUwNEEwM18yaUpaRTQ0aFBCS096R19fUmdmcEpEdTZvYmlOZnJKcFB6ejlNb2JlbXF1ZkVnZ3NmbDFE?oc=5",
+      "source": "TheRadar",
+      "category": "youtube",
+      "date": "Wed, 23 Dec 2026 20:35:01 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "UAE and Saudi YouTube creators with 500 subscribers can earn commissions on Noon sales",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSlJzb0FHdGZpa0g2Qlh0Y1hhUEYyUWZrNGY0Y05uWkRjM1pNRzFoU29uQThqNzdlUGVtajV3dkNIUnlVcjhoUlo4TWZHamlMU2JlSzY3WGc0N0FuZlQyQV9nQjNLcV9Gd3o4UnlfS0lyamxNWlgxRDdzcE42MFdRNktKZVZyamtvRE1saDh1SWVXSnBZb09CS3FKT01EUUV2bHBBTFNVbnNjb29kY19pMzNERnVpdDBYMlBPQ2hmUERCVW4yYUlNZ0w4MFg5UVk?oc=5",
+      "source": "Arabian Business",
+      "category": "youtube",
+      "date": "Wed, 23 Dec 2026 20:20:20 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Holiday Gift Orders Skew Google Ads Data – 5 Settings To Fix Before January",
+      "link": "https://www.searchenginejournal.com/holiday-gift-orders-skew-google-ads-data-5-settings-to-fix-before-january/602034/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Wed, 23 Dec 2026 20:00:43 +0000",
+      "excerpt": "Gift orders can skew Google Ads targeting. In Data Axle's survey of 1,000 U.S. adults, 69% reported irrelevant gift ads or recommendations."
+    },
     {
       "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
       "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "source": "TechCrunch — artificial intelligence",
       "category": "ai",
       "date": "Wed, 23 Dec 2026 18:51:10 +0000",
-      "excerpt": "Anthropic, the first publicly-traded AI company is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent…"
+      "excerpt": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent…"
     },
     {
       "title": "How to Create an AI Video from Text: What Happens Between Your Prompt and the Clip?",
@@ -26,6 +114,14 @@
       "excerpt": ""
     },
     {
+      "title": "LBank Exchange Listed NEA(NewEraAi)",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdzRUOGlzbXRHV0FIbFVWaDVnUzk3ZG90bkVuTzViTUNmM0FGekVxQU10ZzVLUloyX09rUXJxOERseE43MnZUbjNWdGNkc3hVSF9vTlFBM3VBZVBsdGpCMjFfcVUzaEZIVjgyRTJhSjM3OUhjT1MydEp2Snl3b2ZlQWF6dU8wTE0xc3lBSGZ1cVlUdEt4Z1E?oc=5",
+      "source": "Business Insider",
+      "category": "instagram",
+      "date": "Wed, 23 Dec 2026 18:04:00 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "WorldFlow Generates Video States Before Pixels",
       "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPall2MmdsUXlzdkhnSVNoOGg5WXI1dHZNaTFFbkNYcTBjUVByQkNIbjdOSmRWTkFNVmN5ZjFVNXh5dzVMMTFpNDBKRVRla01iaUJjdVBHMnliRjkxaERrbXJ5cWZzZk9kaDNCdEwwTndSem5IZ0w1ZUR6aDhPaUpQSlJ3?oc=5",
       "source": "remio",
@@ -34,20 +130,20 @@
       "excerpt": ""
     },
     {
-      "title": "No human in the loop",
-      "link": "https://www.theverge.com/features/1055139/no-human-in-the-loop",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-23T13:02:00-05:00",
-      "excerpt": "Timeback is \"the single best product I've ever built, in four decades, by far.\" - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student…"
-    },
-    {
       "title": "Marketing Problem Or Product Problem – We Paused Ads In 12 States To Find Out",
       "link": "https://www.searchenginejournal.com/marketing-problem-or-product-problem-we-paused-ads-in-12-states-to-find-out/599679/",
       "source": "Search Engine Journal",
       "category": "creator",
       "date": "Wed, 23 Dec 2026 18:00:42 +0000",
       "excerpt": "Before buying more traffic, check five signals to see whether stalled growth comes from marketing, the product, or a gap between what customers expect."
+    },
+    {
+      "title": "How Much Does TikTok Pay? One Creator Reported $3.55 per 1,000 Views, Then 10 Cents",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5UOUNWZDFPTUh2WVN4R2Q3MDJ0SmhtZ2hpX193aF94YmRvdTI5LTVxUG51VXMtd3EyNi1KY1M1eV9wel92YVZacDNrUUZSQk1nOW9Lb0prUzBwMU9WWXBB?oc=5",
+      "source": "SQ Magazine",
+      "category": "tiktok",
+      "date": "Wed, 23 Dec 2026 17:20:21 GMT",
+      "excerpt": ""
     },
     {
       "title": "Emily D. Baker on the power of live streaming and memberships",
@@ -98,11 +194,11 @@
       "excerpt": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI…"
     },
     {
-      "title": "CISA orders urgent fix for exploited ServiceNow AI zero-day before Christmas deadline",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQT2s1R3cySU5hUW5GVXJGWVdSdVFWNkZWVm9XYWotN2lVVlNUNU9XTldiZUdEYTIwbWRIY2daUHZ5Y0RqODJqamlQd29YdDJOVGs3NUZIeHBUSEpzUnNnS2ZBazR3QWN0OUt0Z010aHh2VENMRGE2M09SNzlnV3NIcXkwZzE4d0RwNjBNOXJTZlNSamNCeWtlZDBjQW01Y3BCa0JZ?oc=5",
-      "source": "CEO Economy",
+      "title": "Avengers: Doomsday vs. Dune: Are Audiences Over CGI and AI Slop? - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1DSkRFVFZjSFo5MUVCblJpVFVSNml5aHY4aDFReTZBTkJGNC1vc0V1OVg4NU1BLTVPZkZ3?oc=5",
+      "source": "Howl.link",
       "category": "ai",
-      "date": "Wed, 23 Dec 2026 15:35:40 GMT",
+      "date": "Wed, 23 Dec 2026 15:30:19 GMT",
       "excerpt": ""
     },
     {
@@ -128,6 +224,14 @@
       "category": "creator",
       "date": "Wed, 23 Dec 2026 15:00:39 +0000",
       "excerpt": "Move beyond prompt volume to test whether AI recommends your product for real customer needs and reveal gaps in evidence and product fit."
+    },
+    {
+      "title": "Nine Ways Pharma and Health Companies Used AI in 2026",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNS3JVeERDTEpicTBPRGJpODd1RmtJa1oza3BoNV84SE9QMFdieUJsOU5uaG9PWE8wVlJwR2FlX1EtOUNsdWV6cXEzQ0NraWlVam9DSE5RZUlaRVlVaHMxaEp3WVB5VHZDSVVLUW1uQzh0aUxJUFlHWFUtbzNLNngtXzJHS1ZxdDJoUm1IM0dmR29GOGdfdW1lVDRLak1VN3c?oc=5",
+      "source": "AIM Media House",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 15:00:16 GMT",
+      "excerpt": ""
     },
     {
       "title": "Edward Ma, Co-founder & CTO of YouArt, on a future where one-person studios can compete on story, not budget",
@@ -234,22 +338,6 @@
       "excerpt": ""
     },
     {
-      "title": "Take your nudes up a notch: how to make a hot masturbation video",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0wcjJKYmY1V01MaURYTWdLNUlRcVVGZlZOQ1N6c3hlZHRiTUJ5eXBqY2xoMTl2dVRENE5qcE9rNEItLUszQTM0S1Z4NFpveGxTNmVaRGxoZlZ1aEljenVyU0V5Y3dPQkVPSDBqRmNn?oc=5",
-      "source": "Mashable",
-      "category": "youtube",
-      "date": "Wed, 23 Dec 2026 10:00:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "The 6 Best Video-Editing Apps for UGC Creators",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1FcURVLWNvb3lCcnI0S0lYVmFBbzJoMUVtWlVtNnhaVndSTm16NlI3S3JyZUJYald6dVozUGY3aFNCZ0RrVnI1QVFnZWhrb1o2N09INkJOVmtBdXlKZ3lFVURQeURZdlVKbkFheEVsamdsZnAxUFpjQkNvQnpjQQ?oc=5",
-      "source": "Backstage",
-      "category": "youtube",
-      "date": "Wed, 23 Dec 2026 09:55:12 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "How AI Music Video Generators Are Bridging the Gap Between Music Creation and Visual Storytelling",
       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPMEtTdDRpQ1BzVGs2T1RsaEs1VzVwZ2hBM01sNmFYMXB0NS16dkVrSnF1YU1RelZBS284Ym5CdkNzUEdWcWpPaG14MDdIMzF5VGpWbFpqMTRGSVVhd01BSVBvNzhsMVhfQkFGOWtjZENOWklmSFl6bE1oTFBCSi1FT3hrZ2I5YXhnRG5DbkxJQjBsd2J6ZW9GQ25icjhnLUJaSk1oY2xzbVpFM1k5Yll2WC1CMW9DOER5aHJoOGg4b1FDSG1zcWVMQm5oSlZwc2pueVE?oc=5",
       "source": "Cybernews",
@@ -274,6 +362,14 @@
       "excerpt": ""
     },
     {
+      "title": "Kevin Feige Expects AI to Enter Marvel Filmmaking",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9QSGp2SHY4bGUxS09scmdqaEhWazVzRzd2dUVKMTc0b3pvMzJCaEVhVmhza0JkcW1ZVzFLNnZzWHplblhSTzVkZjlVdXJ6MGlsUjhtcHJsdHY3dzNsSi1IWUlSOGdQQ1VNdnc?oc=5",
+      "source": "BeritaJejaring.co.id",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 07:47:20 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "PodShorts Review: Can This AI Tool Turn Long Videos Into Short Clips?",
       "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdU8ybjQzQ0Ric09iQ2RuLVJTcTBLZWQ4SkktRjBCak40VGtWb2thX1lCQnU2ZWhFQWRhNHRCX20wSFREYnIxVlY5MVVsLW9ScTd5X3VLbUFVVWVlaFdsbkZYM25jbmJQdGpCdlB3a2VLd1hLMDY2dTlXV0VDbGYyTVMtS1A1bThnYzk2aWN5aUwyc0RfblJPLU10ejB1ZVBSUXF5bEhtZFY5Y3hobzVBTV9vX0ZzMEJrQ3JDdERTcTQtb1o5d2h2NFMzbUR5LVZSbXptcEhaclJhMkdRcGdpUzVnMldUS3ZaN3pWOUZhenBIUQ?oc=5",
       "source": "The Arab Tribune",
@@ -287,14 +383,6 @@
       "source": "Moneycontrol.com",
       "category": "instagram",
       "date": "Wed, 23 Dec 2026 06:34:32 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "AI Poses Challenge to Nepali Music Industry",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOWhOSE5BeXY4WThueU1Zd1czbGVFNjIxeklZTk1La1ROa19rYy04UjQtX25paDVUcW5MVGFIbV9JWHpJTnhQa1Jzd3RZQ3cxa1BMMlJpc3R1Q0E4b0E1dEdZa2RCb1Q5WWE4Mm9RZFNOejZyQy1kVHYtSzBwQTNpNEFsaDdOMlBZbzNfcTdhZUlnRENPX0dNMzcybEJvRDZEVlowVkk4U1kxRVMxRkJZTmJJSE0?oc=5",
-      "source": "Ratopati",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 06:29:46 GMT",
       "excerpt": ""
     },
     {
@@ -391,94 +479,6 @@
       "source": "Brief IA",
       "category": "ai",
       "date": "Wed, 23 Dec 2026 03:07:13 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Google’s Japan AI recap has Square Enix and paintings that won’t sit still",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5YeXVUTGZiekJRMmNqbGZIdE04eERRLUpfMG1leWxDTDg5ZmxwT0ttNkVOQUJ6TU9HaVkyMzhOMnFyUQ?oc=5",
-      "source": "Digg",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 02:51:20 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNR2JlUWJUNTY2RXFaS3JKWHplN3ZJcnlKVV9VVGI0T1VqVnU0OEIxeDhPakF2ZHpEYjZna0JqSzdZMGU0VFY3OXpmbGpHQ0VlVVJxU3NCRnZKeThycFZINGVjNUQ1UEk0Nm5TUDZ5WTltTWZsQTR6ekFJS1BMZVZ1ak1iZ0RTYzNqdU1qS2piczF4ckJKMDNERlBkMy1HUkZTSlU2T0ZQbDRIREJsdmVRUk9PcnBDSF9pTXJjM3NR?oc=5",
-      "source": "blog.google",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 02:50:18 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Audiomack monetization in Nigeria: how to qualify, get paid",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPellGcG5yOFBFbm8xRGdybjMxVVMzbE5lejRrQUxqUlY5MUlQeXZ3LVVDMmRWVWo1X09pcm9SNDJhVXp5eWNRVVRCcDJZUEh4WGJKbjhaTUlBRDVYV0RnamQ2bGNEWE9lRUJSalpXcW1scFdvdFR6YkpINTB2ZTRTcWdMbUFrVVZMTHJsWVdiS2JDNm5pLVo1TW5mcHFCTnpGeHpBVHdmSnVzV2EybkJfdHUyeU05TGpnN01HS3YxNkZJM0J3Y01kTA?oc=5",
-      "source": "TheRadar",
-      "category": "instagram",
-      "date": "Wed, 23 Dec 2026 02:35:01 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube interview: AI, robotics and the future of mineral exploration with NRED CEO Valentin Saitarli",
-      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOWFZtOHhnbDdscVZlQVhMcGQ2elo3d2lfbzVxYlBKUTlJaXViWjd1NlpEeEFKLVV6dkNaLXl1MUNRVm5uSzBka25JVzJVYU5aMDFLYjJBa0E4NUtOd0hxUlpJTU54amFyTVJCY0FwTktvLUl5Q3VqanZsbS1OUTM2b2R0aG1uSmJQUXNBNGNvUGRrZHItOWIzQVRsS3FhTVhTVkRod3RObmt5MGpweGxuMkppWTVUMjlERW5PQ04wbDhRSkVxVHh1cnRiT2x4R251Z0k2WFZoX1hkSmdZUS03bHlVMFk4ekJscThV?oc=5",
-      "source": "Canadian Mining Journal",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 02:33:18 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Your WordPress New-Tab Links May Still Send No Referrer",
-      "link": "https://www.searchenginejournal.com/your-wordpress-new-tab-links-may-still-send-no-referrer/602700/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Wed, 23 Dec 2026 00:30:00 +0000",
-      "excerpt": "WordPress 7.1 stopped the block editor from adding noreferrer to new-tab links, except in File blocks. Google's Mueller says noopener alone is probably fine."
-    },
-    {
-      "title": "Roblox is facing 200+ lawsuits. The FTC just filed another one.",
-      "link": "https://www.tubefilter.com/2026/12/22/roblox-ftc-lawsuit-child-safety/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Wed, 23 Dec 2026 00:02:20 +0000",
-      "excerpt": "The controversy surrounding Roblox’s child safety practices has hit a boiling point. Today, the Federal Trade Commission announced that it is joining forces with Pennsylvania and Utah to…"
-    },
-    {
-      "title": "28% Of Search Job Titles Now Say AEO, GEO Or AI Search",
-      "link": "https://www.searchenginejournal.com/seo-ai-search-jobs-28-of-titles-now-say-aeo-geo-or-ai-search/602690/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Tue, 22 Dec 2026 23:30:00 +0000",
-      "excerpt": "AI search labels are spreading in search job titles while openings stay about level. Most titles with new labels also name SEO or organic search."
-    },
-    {
-      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-22T18:28:05-05:00",
-      "excerpt": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other…"
-    },
-    {
-      "title": "Gen Z visits to movie theaters are up 35% since 2022, and TikTok is a big reason why",
-      "link": "https://www.tubefilter.com/2026/12/22/gen-z-movie-habits-tiktok-cinema-united/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Tue, 22 Dec 2026 23:22:00 +0000",
-      "excerpt": "The increasing accessibility, scale, and youth appeal of digital entertainment experiences have spawned widespread claims that the theatrical moviegoing experience is in decline. Cinema…"
-    },
-    {
-      "title": "Google adds Connected Apps to AI Mode and Gemini in India",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE16cWFoenlhZXozRFFzdXpSNzlYNElySWRSdTBpYnY5RDZqZEc5S1ktbjJFaG5JdG1tT0hJamNZMDQ4NlpqMi14RTU3OXV1UGVIUXdWS3hDZHpWR2NXU2hJamcwaW1TWUJBZEoyWk5yb2pLdTZ6ekE?oc=5",
-      "source": "Emergent",
-      "category": "ai",
-      "date": "Tue, 22 Dec 2026 23:13:17 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Creators and radio listeners face a changing media landscape",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWmdrNklrY3RLNGxJWFJaLU5OMHRjRzcxNWZpNDVVeDhoaWVVamhReG1PQzVEOEwxZFpMVlZRbkNRRXF3SHp2M3hjbVYxc0M2c1F1LWIzVTF2WUZ5SktsenVFLW8zdEhadDdTcnZKZzF4NEJXbjcwdU5uNWtlOGc2VGFBT3h3QjB0UVVz?oc=5",
-      "source": "Ticker News",
-      "category": "creator",
-      "date": "Tue, 22 Dec 2026 22:45:27 GMT",
       "excerpt": ""
     }
   ]

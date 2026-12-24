@@ -1,13 +1,37 @@
 {
-  "generatedAt": "2026-12-23T18:59:52.392Z",
+  "generatedAt": "2026-12-24T00:22:02.513Z",
   "items": [
+    {
+      "title": "No human in the loop",
+      "link": "https://www.theverge.com/features/1055139/no-human-in-the-loop",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-23T18:13:56-05:00",
+      "excerpt": "Timeback is \"the single best product I've ever built, in four decades, by far.\" - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student…"
+    },
+    {
+      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+      "link": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 22:19:38 +0000",
+      "excerpt": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X."
+    },
+    {
+      "title": "Inside How GPJ Previsualizes Global Events with Runway",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQR2psb1ZodzNtMklzRTdOd1RsMkJYaUJfX3dCNVE2RW1WZ0FtSmhoVkswbWZ0UjdQSElyRXV3WnBqZHEtMnQyX04wR0FLZw?oc=5",
+      "source": "Runway",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 21:58:32 GMT",
+      "excerpt": ""
+    },
     {
       "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
       "link": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "source": "TechCrunch — artificial intelligence",
       "category": "ai",
       "date": "Wed, 23 Dec 2026 18:51:10 +0000",
-      "excerpt": "Anthropic, the first publicly-traded AI company is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent…"
+      "excerpt": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent…"
     },
     {
       "title": "How to Create an AI Video from Text: What Happens Between Your Prompt and the Clip?",
@@ -32,14 +56,6 @@
       "category": "ai",
       "date": "Wed, 23 Dec 2026 18:02:44 GMT",
       "excerpt": ""
-    },
-    {
-      "title": "No human in the loop",
-      "link": "https://www.theverge.com/features/1055139/no-human-in-the-loop",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-23T13:02:00-05:00",
-      "excerpt": "Timeback is \"the single best product I've ever built, in four decades, by far.\" - Joe Liemandt, August 2025 interview with Colossus Imagine you are a newly enrolled elementary grade student…"
     },
     {
       "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
@@ -74,11 +90,11 @@
       "excerpt": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI…"
     },
     {
-      "title": "CISA orders urgent fix for exploited ServiceNow AI zero-day before Christmas deadline",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQT2s1R3cySU5hUW5GVXJGWVdSdVFWNkZWVm9XYWotN2lVVlNUNU9XTldiZUdEYTIwbWRIY2daUHZ5Y0RqODJqamlQd29YdDJOVGs3NUZIeHBUSEpzUnNnS2ZBazR3QWN0OUt0Z010aHh2VENMRGE2M09SNzlnV3NIcXkwZzE4d0RwNjBNOXJTZlNSamNCeWtlZDBjQW01Y3BCa0JZ?oc=5",
-      "source": "CEO Economy",
+      "title": "Avengers: Doomsday vs. Dune: Are Audiences Over CGI and AI Slop? - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1DSkRFVFZjSFo5MUVCblJpVFVSNml5aHY4aDFReTZBTkJGNC1vc0V1OVg4NU1BLTVPZkZ3?oc=5",
+      "source": "Howl.link",
       "category": "ai",
-      "date": "Wed, 23 Dec 2026 15:35:40 GMT",
+      "date": "Wed, 23 Dec 2026 15:30:19 GMT",
       "excerpt": ""
     },
     {
@@ -88,6 +104,14 @@
       "category": "ai",
       "date": "2026-12-23T10:30:08-05:00",
       "excerpt": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the…"
+    },
+    {
+      "title": "Nine Ways Pharma and Health Companies Used AI in 2026",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNS3JVeERDTEpicTBPRGJpODd1RmtJa1oza3BoNV84SE9QMFdieUJsOU5uaG9PWE8wVlJwR2FlX1EtOUNsdWV6cXEzQ0NraWlVam9DSE5RZUlaRVlVaHMxaEp3WVB5VHZDSVVLUW1uQzh0aUxJUFlHWFUtbzNLNngtXzJHS1ZxdDJoUm1IM0dmR29GOGdfdW1lVDRLak1VN3c?oc=5",
+      "source": "AIM Media House",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 15:00:16 GMT",
+      "excerpt": ""
     },
     {
       "title": "Edward Ma, Co-founder & CTO of YouArt, on a future where one-person studios can compete on story, not budget",
@@ -138,19 +162,19 @@
       "excerpt": ""
     },
     {
+      "title": "Kevin Feige Expects AI to Enter Marvel Filmmaking",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9QSGp2SHY4bGUxS09scmdqaEhWazVzRzd2dUVKMTc0b3pvMzJCaEVhVmhza0JkcW1ZVzFLNnZzWHplblhSTzVkZjlVdXJ6MGlsUjhtcHJsdHY3dzNsSi1IWUlSOGdQQ1VNdnc?oc=5",
+      "source": "BeritaJejaring.co.id",
+      "category": "ai",
+      "date": "Wed, 23 Dec 2026 07:47:20 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "PodShorts Review: Can This AI Tool Turn Long Videos Into Short Clips?",
       "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdU8ybjQzQ0Ric09iQ2RuLVJTcTBLZWQ4SkktRjBCak40VGtWb2thX1lCQnU2ZWhFQWRhNHRCX20wSFREYnIxVlY5MVVsLW9ScTd5X3VLbUFVVWVlaFdsbkZYM25jbmJQdGpCdlB3a2VLd1hLMDY2dTlXV0VDbGYyTVMtS1A1bThnYzk2aWN5aUwyc0RfblJPLU10ejB1ZVBSUXF5bEhtZFY5Y3hobzVBTV9vX0ZzMEJrQ3JDdERTcTQtb1o5d2h2NFMzbUR5LVZSbXptcEhaclJhMkdRcGdpUzVnMldUS3ZaN3pWOUZhenBIUQ?oc=5",
       "source": "The Arab Tribune",
       "category": "ai",
       "date": "Wed, 23 Dec 2026 07:45:58 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "AI Poses Challenge to Nepali Music Industry",
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOWhOSE5BeXY4WThueU1Zd1czbGVFNjIxeklZTk1La1ROa19rYy04UjQtX25paDVUcW5MVGFIbV9JWHpJTnhQa1Jzd3RZQ3cxa1BMMlJpc3R1Q0E4b0E1dEdZa2RCb1Q5WWE4Mm9RZFNOejZyQy1kVHYtSzBwQTNpNEFsaDdOMlBZbzNfcTdhZUlnRENPX0dNMzcybEJvRDZEVlowVkk4U1kxRVMxRkJZTmJJSE0?oc=5",
-      "source": "Ratopati",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 06:29:46 GMT",
       "excerpt": ""
     },
     {
@@ -191,46 +215,6 @@
       "source": "Brief IA",
       "category": "ai",
       "date": "Wed, 23 Dec 2026 03:07:13 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Google’s Japan AI recap has Square Enix and paintings that won’t sit still",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5YeXVUTGZiekJRMmNqbGZIdE04eERRLUpfMG1leWxDTDg5ZmxwT0ttNkVOQUJ6TU9HaVkyMzhOMnFyUQ?oc=5",
-      "source": "Digg",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 02:51:20 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNR2JlUWJUNTY2RXFaS3JKWHplN3ZJcnlKVV9VVGI0T1VqVnU0OEIxeDhPakF2ZHpEYjZna0JqSzdZMGU0VFY3OXpmbGpHQ0VlVVJxU3NCRnZKeThycFZINGVjNUQ1UEk0Nm5TUDZ5WTltTWZsQTR6ekFJS1BMZVZ1ak1iZ0RTYzNqdU1qS2piczF4ckJKMDNERlBkMy1HUkZTSlU2T0ZQbDRIREJsdmVRUk9PcnBDSF9pTXJjM3NR?oc=5",
-      "source": "blog.google",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 02:50:18 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube interview: AI, robotics and the future of mineral exploration with NRED CEO Valentin Saitarli",
-      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOWFZtOHhnbDdscVZlQVhMcGQ2elo3d2lfbzVxYlBKUTlJaXViWjd1NlpEeEFKLVV6dkNaLXl1MUNRVm5uSzBka25JVzJVYU5aMDFLYjJBa0E4NUtOd0hxUlpJTU54amFyTVJCY0FwTktvLUl5Q3VqanZsbS1OUTM2b2R0aG1uSmJQUXNBNGNvUGRrZHItOWIzQVRsS3FhTVhTVkRod3RObmt5MGpweGxuMkppWTVUMjlERW5PQ04wbDhRSkVxVHh1cnRiT2x4R251Z0k2WFZoX1hkSmdZUS03bHlVMFk4ekJscThV?oc=5",
-      "source": "Canadian Mining Journal",
-      "category": "ai",
-      "date": "Wed, 23 Dec 2026 02:33:18 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-22T18:28:05-05:00",
-      "excerpt": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other…"
-    },
-    {
-      "title": "Google adds Connected Apps to AI Mode and Gemini in India",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE16cWFoenlhZXozRFFzdXpSNzlYNElySWRSdTBpYnY5RDZqZEc5S1ktbjJFaG5JdG1tT0hJamNZMDQ4NlpqMi14RTU3OXV1UGVIUXdWS3hDZHpWR2NXU2hJamcwaW1TWUJBZEoyWk5yb2pLdTZ6ekE?oc=5",
-      "source": "Emergent",
-      "category": "ai",
-      "date": "Tue, 22 Dec 2026 23:13:17 GMT",
       "excerpt": ""
     }
   ]
