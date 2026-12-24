@@ -1755,6 +1755,7 @@
   if (page === 'pitchtracker') initPitchTracker();
   if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
+  if (page === 'dancehall') initSlider();
   initCopy();
   initSiteLinks();
   initAds();

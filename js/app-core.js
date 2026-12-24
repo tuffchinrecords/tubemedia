@@ -1153,6 +1153,38 @@
     }
   };
 
+  /* ---------------- the dancehall slide: arrows step one card along ---------------- */
+  const initSlider = () => {
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('[data-slider]').forEach((box) => {
+      const track = $('.sd-track', box);
+      const prev = $('.sd-prev', box);
+      const next = $('.sd-next', box);
+      if (!track || !prev || !next) return;
+      const step = () => {
+        const card = track.querySelector('.sd-slide');
+        if (!card) return Math.round(track.clientWidth * 0.8);
+        const gap = parseFloat(window.getComputedStyle(track).columnGap || '0') || 0;
+        return Math.round(card.getBoundingClientRect().width + gap);
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max - 2;
+      };
+      const go = (dir) => track.scrollBy({ left: dir * step(), behavior: calm ? 'auto' : 'smooth' });
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      });
+      window.addEventListener('resize', update);
+      update();
+    });
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
@@ -1173,6 +1205,7 @@
   if (page === 'pitchtracker') initPitchTracker();
   if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
+  if (page === 'dancehall') initSlider();
   initCopy();
   initSiteLinks();
   initAds();
