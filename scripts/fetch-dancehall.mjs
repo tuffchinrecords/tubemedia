@@ -344,6 +344,22 @@ const lightUrl = (url, w, h, q) => {
   const bare = url.replace(/^https?:\/\//i, '');
   return 'https://images.weserv.nl/?url=' + encodeURIComponent(bare) + '&w=' + w + '&h=' + h + '&fit=cover&output=webp&q=' + q;
 };
+/* no picture from the publisher: a made-in-house cover in the site's colours,
+   chosen from the headline so the row does not look stamped out */
+const COVERS = [
+  ['#ff2e88', '#7b5cff'],
+  ['#7b5cff', '#19a7ff'],
+  ['#ff7a1a', '#ff2e88'],
+  ['#7b5cff', '#2a1b5e'],
+  ['#19a7ff', '#7b5cff'],
+  ['#c8ff2e', '#0a7d3f']
+];
+const coverFor = (item) => {
+  const text = String(item.title || '') + ' ' + String(item.source || '');
+  let hash = 0;
+  for (let i = 0; i < text.length; i += 1) hash = (hash * 31 + text.charCodeAt(i)) & 0xffff;
+  return COVERS[hash % COVERS.length];
+};
 const slugFor = (item) => {
   let host = 'story';
   try {
@@ -702,14 +718,16 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
       ? '<a class="dh-in" href="' + localHref + '">Read the story →</a>'
       : '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>';
     const thumb = it.image ? lightUrl(it.image, 640, 360, 64) : '';
+    const cover = coverFor(it);
     const imageHtml = thumb
       ? '<a class="dh-thumb" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true">' +
         '<img src="' + esc(thumb) + '" alt="" width="640" height="360" loading="lazy" decoding="async"></a>'
-      : '';
+      : '<a class="dh-thumb dh-thumb--art" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true" style="--g1:' + cover[0] + ';--g2:' + cover[1] + '">' +
+        '<span class="dh-art-mark">' + source + '</span></a>';
     const meta = '<p class="dh-meta">' +
       (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
       '<span class="dh-src">' + source + '</span></p>';
-    return '<li class="dh-item' + (thumb ? ' has-thumb' : '') + '">' +
+    return '<li class="dh-item has-thumb">' +
       imageHtml +
       '<div class="dh-body">' +
       meta +
