@@ -1292,6 +1292,82 @@
     }
   };
 
+  /* ---------------- motion: scroll state, reveal, pointer glow, ripple ---------------- */
+  const initMotion = () => {
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const header = $('.site-header');
+    const bar = document.createElement('div');
+    bar.className = 'tm-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (header) header.classList.toggle('is-stuck', y > 8);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(3) + ')';
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+    if (reduce) return;
+    /* sections that start below the fold rise in as they scroll up */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+      $$('main > section').forEach((el) => {
+        if (el.classList.contains('hero') || el.classList.contains('page-hero')) return;
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+        el.classList.add('reveal');
+        io.observe(el);
+      });
+    }
+    /* a soft light that follows a mouse across cards and buttons */
+    const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    if (fine) {
+      let lit = null;
+      document.addEventListener('pointermove', (e) => {
+        const t = e.target && e.target.closest ? e.target.closest('.card, .btn, .news-card, .hot-card') : null;
+        if (t !== lit) {
+          if (lit) lit.classList.remove('glow');
+          lit = t;
+          if (lit) lit.classList.add('glow');
+        }
+        if (!lit) return;
+        const r = lit.getBoundingClientRect();
+        lit.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px');
+        lit.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px');
+      }, { passive: true });
+      document.addEventListener('pointerdown', () => {
+        if (lit) { lit.classList.remove('glow'); lit = null; }
+      }, { passive: true });
+    }
+    /* a soft ripple where a button is pressed */
+    document.addEventListener('pointerdown', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('.btn') : null;
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      const size = Math.max(48, Math.round(Math.max(r.width, r.height) * 0.6));
+      const s = document.createElement('span');
+      s.className = 'ripple';
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.round(e.clientX - r.left - size / 2) + 'px';
+      s.style.top = Math.round(e.clientY - r.top - size / 2) + 'px';
+      b.appendChild(s);
+      setTimeout(() => s.remove(), 560);
+    }, { passive: true });
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
@@ -1301,7 +1377,7 @@
   if (page === 'engagement') initEngagement();
   if (page === 'ai') { initAi(); initAiNews(); }
   if (page === 'news') initNews();
-  if (page === 'home') { initHomeNews(); initHeroArt(); }
+  if (page === 'home') { initHomeNews(); initHeroArt(); initHot(); }
   if (page === 'downloader') initDownloader();
   if (page === 'forexrisk') initForexRisk();
   if (page === 'tax') initTaxSetAside();
@@ -1314,6 +1390,7 @@
   if (page === 'checklist') initChecklist();
   if (page === 'dancehall') initSlider();
   initCopy();
+  initMotion();
   initSiteLinks();
   initAds();
   initTranslate();
