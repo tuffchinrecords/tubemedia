@@ -460,6 +460,10 @@ body.is-embed .section{padding-top:1.4rem}
 /* sections rise in as they scroll up; only the ones off screen get this */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .7s var(--spring)}
 .reveal.is-in{opacity:1;transform:none}
+/* a safety net: if the scroll listener never runs, a section still shows itself */
+@keyframes revealIn{to{opacity:1;transform:none}}
+.reveal{animation:revealIn .01s linear 3.5s forwards}
+@media (prefers-reduced-motion:reduce){.reveal{animation:none}}
 /* hot right now band on the home page */
 .hot-band{background:linear-gradient(180deg,rgba(255,46,136,.10),transparent 70%)}
 .hot-grid{display:grid;gap:1rem}
