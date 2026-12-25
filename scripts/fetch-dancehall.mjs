@@ -8,7 +8,7 @@
    No dependencies. Runs in GitHub Actions (.github/workflows/dancehall.yml).
    ============================================================ */
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 
 const FEEDS = [
   {
@@ -312,6 +312,40 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+/* a card shows a short snippet; the whole story lives on its own post page */
+const SNIPPET_CHARS = 180;
+const shorten = (s, len) => {
+  const text = String(s || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= len) return text;
+  const cut = text.slice(0, len);
+  const space = cut.lastIndexOf(' ');
+  return (space > len * 0.6 ? cut.slice(0, space) : cut).replace(/[,.;:\s]+$/, '') + '…';
+};
+const snippetFor = (item) => {
+  if (item.excerpt) return item.excerpt;
+  if (item.body && item.body.length) return shorten(item.body[0], SNIPPET_CHARS);
+  return '';
+};
+const slugFor = (item) => {
+  let host = 'story';
+  try {
+    host = new URL(item.link).hostname.replace(/^www\./, '').split('.')[0];
+  } catch (err) {
+    /* keep the default */
+  }
+  const words = String(item.title || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(' ')
+    .slice(0, 8)
+    .join('-');
+  const days = /^\d{4}-\d{2}-\d{2}/.test(isoOf(item.date)) ? isoOf(item.date) : '';
+  const stamp = days ? '-' + days.slice(0, 10) : '';
+  return (host + '-' + (words || 'story') + stamp).replace(/-+/g, '-').slice(0, 90);
+};
+
+
 const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const pad2 = (x) => String(x).padStart(2, '0');
 const stampUtc = (d) => {
@@ -442,6 +476,133 @@ const main = async () => {
   });
 
   for (const item of lineup) delete item.tags;
+
+  /* each story with its text becomes a post of its own, and the card keeps a
+     one-sentence snippet that points at it */
+  const pagePath = new URL('../dancehall/index.html', import.meta.url);
+  const page = await readFile(pagePath, 'utf8');
+  const postsDir = new URL('../dancehall/posts/', import.meta.url);
+  const up = (s) => String(s || '').replace(/(href|src)="\.\.\//g, '$1="../../');
+  const headerHtml = up((page.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0]);
+  const footerHtml = up((page.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]);
+  const styleHtml = (page.match(/<link rel="stylesheet"[^>]*>/g) || []).join('\n').replace(/\.\.\//g, '../../');
+  const scriptHtml = up((page.match(/<script src="[^"]*app[^"]*" defer><\/script>/g) || []).join('\n'));
+
+  await mkdir(postsDir, { recursive: true });
+  const written = new Set();
+  let postCount = 0;
+  for (const item of lineup) {
+    if (item.promo || !(item.body && item.body.length)) continue;
+    const slug = slugFor(item);
+    const file = slug + '.html';
+    if (written.has(file)) continue;
+    written.add(file);
+    const url = 'https://youtubemedia.com/dancehall/posts/' + file;
+    const title = esc(item.title || 'Story');
+    const source = esc(item.source || 'Wire');
+    const when = stampUtc(item.date);
+    const iso = isoOf(item.date);
+    const desc = esc(shorten(item.body[0], 150));
+    const paras = item.body.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
+    const ld = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: item.title,
+      description: shorten(item.body[0], 150),
+      datePublished: iso,
+      url,
+      mainEntityOfPage: url,
+      articleSection: 'Dancehall',
+      author: { '@type': 'Organization', name: item.source || 'Wire' },
+      publisher: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/' },
+      isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: 'https://youtubemedia.com/' }
+    }).replace(/</g, '\\u003c');
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(shorten(item.title, 70))} | Tube Media Dancehall</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Tube Media">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+${styleHtml}
+<script type="application/ld+json">${ld}</script>
+</head>
+<body data-page="dancehall">
+<a class="skip-link" href="#main">Skip to content</a>
+${headerHtml}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../index.html">Dancehall</a> <span aria-hidden="true">/</span> <span>Story</span>
+      </nav>
+      <span class="kicker">${source}</span>
+      <h1>${title}</h1>
+      <p class="article-meta">${when ? '<time datetime="' + iso + '">' + esc(when) + '</time>' : ''}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <article class="article dh-post">
+${paras}
+        <p class="dh-post-credit">Read the full story at <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${source} ↗</a></p>
+        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+${footerHtml}
+${scriptHtml}
+</body>
+</html>
+`;
+    await writeFile(new URL(file, postsDir), html, 'utf8');
+    item.post = 'posts/' + file;
+    postCount += 1;
+  }
+  try {
+    const existing = await readdir(postsDir);
+    for (const name of existing) {
+      if (/\.html$/.test(name) && !written.has(name)) await unlink(new URL(name, postsDir));
+    }
+  } catch (err) {
+    /* nothing to tidy yet */
+  }
+  if (postCount) console.log(`[dancehall] wrote ${postCount} story pages`);
+
+  /* the story pages join the sitemap, and pages that fell off leave it */
+  try {
+    const smPath = new URL('../sitemap.xml', import.meta.url);
+    let sm = await readFile(smPath, 'utf8');
+    const today = new Date().toISOString().slice(0, 10);
+    const clean = sm.replace(/\n  <url>\n    <loc>https:\/\/youtubemedia\.com\/dancehall\/posts\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '');
+    const entries = Array.from(written);
+    const blocks = entries.map((file) =>
+      '  <url>\n    <loc>https://youtubemedia.com/dancehall/posts/' + file + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
+    ).join('\n');
+    let nextSm = clean;
+    const anchor = clean.indexOf('<loc>https://youtubemedia.com/dancehall/index.html</loc>');
+    const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;
+    if (anchorEnd > -1 && blocks) {
+      nextSm = clean.slice(0, anchorEnd + 6) + '\n' + blocks + clean.slice(anchorEnd + 6);
+    }
+    if (nextSm !== sm) {
+      await writeFile(smPath, nextSm, 'utf8');
+      console.log(`[dancehall] sitemap: ${entries.length} story pages listed`);
+    }
+  } catch (err) {
+    console.warn('[dancehall] sitemap not updated: ' + err.message);
+  }
+
   const out = { generatedAt: new Date().toISOString(), items: lineup };
   await writeFile(new URL('../dancehall.json', import.meta.url), JSON.stringify(out, null, 2) + '\n', 'utf8');
   console.log(`[dancehall] wrote ${lineup.length} items to dancehall.json`);
@@ -452,18 +613,19 @@ const main = async () => {
     return Number.isFinite(t) ? new Date(t).toUTCString() : new Date().toUTCString();
   };
   const itemXml = (it) => {
+    const href = it.post ? 'https://youtubemedia.com/dancehall/' + it.post : it.link;
     const rows = [
       '    <item>',
       '      <title>' + esc(it.title) + '</title>',
-      '      <link>' + esc(it.link) + '</link>',
-      '      <guid isPermaLink="true">' + esc(it.link) + '</guid>',
+      '      <link>' + esc(href) + '</link>',
+      '      <guid isPermaLink="true">' + esc(href) + '</guid>',
       '      <pubDate>' + rssDate(it.date) + '</pubDate>',
       '      <source url="' + esc(it.promo ? PROMO.channelUrl : it.link) + '">' + esc(it.source) + '</source>'
     ];
     if (it.promo) {
       rows.push('      <description>' + esc(it.title + ' — from our own label’s YouTube channel, ' + PROMO.name + '.') + '</description>');
     } else {
-      const desc = (it.body && it.body.length) ? it.body.join(' ') : it.excerpt;
+      const desc = (it.body && it.body.length ? shorten(it.body[0], 300) : it.excerpt) || '';
       if (desc) rows.push('      <description>' + esc(desc + ' — via ' + it.source) + '</description>');
     }
     rows.push('    </item>');
@@ -504,20 +666,23 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
         '<a class="dh-source" href="' + link + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>' +
         '</div></li>';
     }
-    /* most of the story on our page, the publisher's link at the bottom */
-    const paras = (it.body && it.body.length) ? it.body : (it.excerpt ? [it.excerpt] : []);
-    const full = paras.map((p) => '<p class="dh-excerpt">' + esc(p) + '</p>').join('');
+    /* a card keeps a one-line snippet; the story itself is its own post */
+    const localHref = it.post ? esc(it.post) : '';
+    const titleHref = localHref || link;
+    const titleAttrs = localHref ? '' : ' target="_blank" rel="noopener noreferrer"';
+    const snippet = snippetFor(it);
+    const snipHtml = snippet ? '<p class="dh-excerpt">' + esc(localHref ? shorten(snippet, SNIPPET_CHARS) : snippet) + '</p>' : '';
+    const insideHref = localHref || eco[0];
+    const insideLabel = localHref ? 'Read the story →' : esc(eco[1]) + ' →';
     return '<li class="dh-item">' +
       (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
-      '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
-      full +
-      '<p class="dh-credit"><a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>' +
+      '<h3><a href="' + titleHref + '"' + titleAttrs + '>' + title + '</a></h3>' +
+      snipHtml +
+      '<p class="dh-credit"><a class="dh-in" href="' + insideHref + '">' + insideLabel + '</a>' +
       '<a class="dh-source" href="' + link + '" target="_blank" rel="noopener noreferrer">Full story at ' + source + ' ↗</a></p>' +
       '</li>';
   };
 
-  const pagePath = new URL('../dancehall/index.html', import.meta.url);
-  const page = await readFile(pagePath, 'utf8');
   const openMark = page.indexOf('<!-- dh:start -->');
   const closeMark = page.indexOf('<!-- dh:end -->');
   if (openMark > -1 && closeMark > openMark) {
@@ -530,10 +695,10 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
       itemListElement: lineup.slice(0, 20).map((it, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: it.link,
+        url: it.post ? 'https://youtubemedia.com/dancehall/' + it.post : it.link,
         name: it.title
       }))
-    });
+    }).replace(/</g, '\\u003c');
     const ldOpen = '<script type="application/ld+json" id="dh-itemlist">';
     const ldStart = next.indexOf(ldOpen);
     const ldEnd = ldStart > -1 ? next.indexOf('</script>', ldStart + ldOpen.length) : -1;
