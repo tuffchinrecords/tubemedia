@@ -180,10 +180,12 @@ const fetchPromo = async () => {
       const id = stripHtml(pick(block, 'yt:videoId'));
       const title = stripHtml(pick(block, 'title'));
       const link = id ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(id) : '';
+      const alt = (block.match(/<link[^>]*href=["']([^"']+)["']/i) || [])[1] || '';
+      const short = /\/shorts\//i.test(alt);
       const thumbTag = block.match(/<media:thumbnail\s[^>]*url=["']([^"']+)["']/i);
       const thumb = thumbTag ? decode(thumbTag[1]) : id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
       const date = stripHtml(pick(block, 'published'));
-      return { title, link, source: PROMO.name, date, excerpt: '', thumb, promo: true };
+      return { title, link, source: PROMO.name, date, excerpt: '', thumb, promo: true, short };
     })
     .filter((item) => item.title && isHttp(item.link) && isHttp(item.thumb));
 };
@@ -245,6 +247,8 @@ const main = async () => {
   let promos = [];
   try {
     promos = await fetchPromo();
+    /* full releases lead the slide and the promo slots; vertical Shorts come after */
+    promos.sort((a, b) => Number(!!a.short) - Number(!!b.short));
     console.log(`[dancehall] ${PROMO.name}: ${promos.length} videos`);
   } catch (err) {
     console.warn(`[dancehall] skipped ${PROMO.name}: ${err.message}`);
