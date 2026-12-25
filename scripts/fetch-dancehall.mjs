@@ -726,7 +726,8 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
         '<span class="dh-art-mark">' + source + '</span></a>';
     const meta = '<p class="dh-meta">' +
       (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
-      '<span class="dh-src">' + source + '</span></p>';
+      /* the cover already carries the publisher's name, so it is not repeated */
+      (thumb ? '<span class="dh-src">' + source + '</span>' : '') + '</p>';
     return '<li class="dh-item has-thumb">' +
       imageHtml +
       '<div class="dh-body">' +
