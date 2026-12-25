@@ -144,7 +144,7 @@ const jsPath = path.join(ROOT, 'js/app.js');
 const js = await readFile(jsPath, 'utf8');
 const jl = js.split('\n');
 
-const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initHeroArt', 'initSlider', 'initEmbed', 'initGuideShare', 'initAnalytics'];
+const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initHeroArt', 'initSlider', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics'];
 const units = {};
 for (const name of INIT_NAMES) {
   const s = jl.findIndex((l) => l.startsWith('  const ' + name + ' = '));
@@ -169,10 +169,10 @@ for (const u of Object.values(units)) for (let i = u.s; i <= u.e && i < runLine;
 const skeleton = jl.slice(0, runLine).filter((_, i) => !gone[i]).join('\n').replace(/\n+$/, '');
 const helperNames = Array.from(skeleton.matchAll(/^  const ([A-Za-z_$][\w$]*) = /gm), (m) => m[1]);
 
-const ALWAYS = ['initEmbed', 'initGuideShare', 'initCopy', 'initSiteLinks', 'initAds', 'initTranslate', 'initWorkflow', 'initChannel', 'initAnalytics'];
+const ALWAYS = ['initEmbed', 'initGuideShare', 'initCopy', 'initMotion', 'initSiteLinks', 'initAds', 'initTranslate', 'initWorkflow', 'initChannel', 'initAnalytics'];
 const BUNDLES = [
   { file: 'app-core', pages: [], inits: ['initSlider'] },
-  { file: 'app-home', pages: ['home'], inits: ['initHomeNews', 'initHeroArt'] },
+  { file: 'app-home', pages: ['home'], inits: ['initHomeNews', 'initHeroArt', 'initHot'] },
   { file: 'app-news', pages: ['news', 'news-category'], inits: ['initNews'] },
   { file: 'app-ai', pages: ['ai'], inits: ['initAi', 'initAiNews'] },
   { file: 'app-earnings', pages: ['earnings'], inits: ['initEarnings'] },

@@ -436,3 +436,44 @@ body.is-embed .page-hero h1{font-size:clamp(1.5rem,5vw,2.1rem);margin:0}
 body.is-embed .page-hero .lead{font-size:.95rem}
 body.is-embed .calc-section{padding-top:.8rem}
 body.is-embed .section{padding-top:1.4rem}
+
+/* motion: a liquid, reactive layer over the whole site */
+:root{--spring:cubic-bezier(.2,1.3,.35,1);--ease:cubic-bezier(.22,.61,.36,1)}
+.site-header{transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease}
+.site-header.is-stuck{background:rgba(10,10,12,.84);border-bottom-color:var(--line-2);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .site-header.is-stuck{-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25)}
+}
+.tm-progress{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--lime),var(--cyan) 45%,var(--pink));z-index:80;pointer-events:none}
+.btn{position:relative;overflow:hidden;transition:transform .18s var(--spring),box-shadow .18s var(--ease),background-color .18s ease}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:active{transform:translate(2px,2px) scale(.99)}
+.btn .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(0,0,0,.2);pointer-events:none;animation:ripple .55s ease-out forwards}
+.btn--ghost .ripple,.btn--pink .ripple{background:rgba(255,255,255,.28)}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+.card,.news-card{transition:transform .22s var(--spring),border-color .2s ease,box-shadow .22s var(--ease)}
+.card:hover{transform:translateY(-4px)}
+.news-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--black)}
+/* a soft light that follows the pointer across cards and buttons */
+.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .28s ease;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(200,255,46,.16),transparent 62%)}
+.glow:hover::after{opacity:1}
+/* sections rise in as they scroll up; only the ones off screen get this */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .7s var(--spring)}
+.reveal.is-in{opacity:1;transform:none}
+/* hot right now band on the home page */
+.hot-band{background:linear-gradient(180deg,rgba(255,46,136,.10),transparent 70%)}
+.hot-grid{display:grid;gap:1rem}
+@media (min-width:760px){.hot-grid{grid-template-columns:1.2fr 1fr 1fr}}
+.hot-card{position:relative;display:flex;flex-direction:column;gap:.6rem;padding:1.05rem 1.15rem;border:2px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .22s var(--spring),border-color .2s ease,box-shadow .22s var(--ease)}
+.hot-card:hover{transform:translateY(-4px);border-color:var(--lime);box-shadow:6px 6px 0 var(--black)}
+.hot-card strong{font-family:var(--font-body);font-weight:800;font-size:1.06rem;line-height:1.3}
+.hot-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid var(--black);background:var(--black)}
+.hot-card--video{padding:0}
+.hot-card--video .hot-body{padding:.2rem 1.1rem 1.05rem}
+.hot-card--video .hot-play{position:absolute;left:50%;top:33%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(246,243,236,.92);display:grid;place-items:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.hot-card--video .hot-play::after{content:"";width:0;height:0;border-left:18px solid var(--black);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.hot-body{display:flex;flex-direction:column;gap:.45rem}
+.hot-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.hot-card--video .hot-tag{color:var(--lime)}
+.hot-more{font-size:.82rem;font-weight:700;color:var(--lime)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.card:hover,.news-card:hover,.hot-card:hover,.btn:hover,.btn:active{transform:none}}
