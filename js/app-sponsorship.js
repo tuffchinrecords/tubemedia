@@ -573,11 +573,12 @@
   const initSiteLinks = () => {
     /* the 404 page can be served under any path, so its links must start at the root */
     const at404 = document.body.dataset.page === 'not-found';
-    /* one ../ for each folder above the page (dancehall/posts/x.html is two) */
-    const here0 = location.pathname;
-    const trimmed = here0.endsWith('/') ? here0.slice(0, -1) : here0;
-    const isFile = trimmed.slice(trimmed.lastIndexOf('/') + 1).indexOf('.') > -1;
-    const depth = Math.max(0, (trimmed.match(/\//g) || []).length - (isFile ? 1 : 0));
+    /* one ../ for each folder above the page (dancehall/posts/x is two),
+       counted from the URL so clean paths without .html are right too */
+    const segs = (location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname)
+      .split('/')
+      .filter(Boolean);
+    const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
     const up = at404 ? '/' : '../'.repeat(depth);
     /* one clean menu on every page: a short row of the main links, with the
        current page marked, and the rest tidied into groups inside the open menu */
