@@ -176,8 +176,38 @@ const fetchArticleBody = async (url) => {
   return capParagraphs(paragraphsFromHtml(article));
 };
 
-/* a Google News link wraps the publisher's address: find it, then read the story
-   from the publisher itself so the card can show it and link straight there */
+/* a Google News link wraps the publisher's address: find it in the page, then
+   read the story from the publisher so the card can show it and link there */
+const ASSET = /\.(?:jpe?g|png|gif|webp|svg|ico|css|js|json|xml|woff2?|ttf|mp4|webm)$/i;
+const GOOGLE_HOST = /(^|\.)(google\.com|googleusercontent\.com|gstatic\.com|googleadservices\.com|youtube\.com|ytimg\.com|ggpht\.com|schema\.org|w3\.org)$/i;
+
+const pickArticleUrl = (html) => {
+  const text = String(html || '')
+    .replace(/\\u003d/g, '=')
+    .replace(/\\u0026/g, '&')
+    .replace(/\\\//g, '/');
+  const found = new Map();
+  const re = /https?:\/\/[^\s"'<>\\]+/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const raw = m[0].replace(/[),.;]+$/, '');
+    try {
+      const u = new URL(raw);
+      if (GOOGLE_HOST.test(u.hostname)) continue;
+      if (ASSET.test(u.pathname)) continue;
+      if (u.pathname.replace(/\/+$/, '').length < 14) continue;
+      const key = u.origin + u.pathname;
+      const hit = found.get(key);
+      if (hit) hit.count += 1;
+      else found.set(key, { url: raw, count: 1 });
+    } catch (err) {
+      /* not a URL */
+    }
+  }
+  const hits = Array.from(found.values()).sort((a, b) => b.count - a.count || b.url.length - a.url.length);
+  return hits.length ? hits[0].url : '';
+};
+
 const resolveGoogleNews = async (url) => {
   const res = await fetch(url, {
     headers: {
@@ -189,14 +219,15 @@ const resolveGoogleNews = async (url) => {
   });
   if (!res.ok) return { link: url, body: [] };
   const html = await res.text();
-  let target = res.url && !/news\.google\.com/i.test(res.url) ? res.url : '';
+  let target = '';
+  if (res.url && !/news\.google\.com/i.test(res.url)) target = res.url;
   if (!target) {
-    const m = html.match(/data-n-au="(https?:\/\/[^"]+)"/i)
-      || html.match(/href="(https?:\/\/(?!news\.google|www\.google|accounts\.google|policies\.google|support\.google|tools\.google)[^"]+)"/i);
+    const m = html.match(/data-n-au="(https?:\/\/[^"]+)"/i);
     if (m) target = decode(m[1]);
   }
+  if (!target) target = pickArticleUrl(html);
   if (!target) return { link: url, body: [] };
-  target = target.replace(/&amp;/g, '&').replace(/[?&]utm_[^&]+/g, '').replace(/[?&]$/, '');
+  target = target.replace(/&amp;/g, '&').replace(/[?&]utm_[^&=]+=[^&]*/g, '').replace(/[?&]$/, '');
   let body = [];
   try {
     body = await fetchArticleBody(target);
@@ -363,13 +394,14 @@ const main = async () => {
       if (!item) return;
       try {
         const out = await resolveGoogleNews(item.link);
-        if (out.link && out.link !== item.link) {
-          item.link = out.link;
-          links += 1;
-        }
+        /* only move the link when the publisher's page really gave us the story */
         if (out.body.length) {
           item.body = out.body;
           read += 1;
+          if (out.link && out.link !== item.link) {
+            item.link = out.link;
+            links += 1;
+          }
         }
       } catch (err) {
         /* leave the Google link as it came */
