@@ -672,14 +672,15 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     const titleAttrs = localHref ? '' : ' target="_blank" rel="noopener noreferrer"';
     const snippet = snippetFor(it);
     const snipHtml = snippet ? '<p class="dh-excerpt">' + esc(localHref ? shorten(snippet, SNIPPET_CHARS) : snippet) + '</p>' : '';
-    const insideHref = localHref || eco[0];
-    const insideLabel = localHref ? 'Read the story →' : esc(eco[1]) + ' →';
+    /* the card stays on this site: the post holds the publisher's link at its bottom */
+    const credit = localHref
+      ? '<a class="dh-in" href="' + localHref + '">Read the story →</a>'
+      : '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>';
     return '<li class="dh-item">' +
       (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
       '<h3><a href="' + titleHref + '"' + titleAttrs + '>' + title + '</a></h3>' +
       snipHtml +
-      '<p class="dh-credit"><a class="dh-in" href="' + insideHref + '">' + insideLabel + '</a>' +
-      '<a class="dh-source" href="' + link + '" target="_blank" rel="noopener noreferrer">Full story at ' + source + ' ↗</a></p>' +
+      '<p class="dh-credit">' + credit + '</p>' +
       '</li>';
   };
 
