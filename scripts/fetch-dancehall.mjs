@@ -685,7 +685,7 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
         '<a class="dh-thumb" href="' + link + '" target="_blank" rel="noopener noreferrer" tabindex="-1">' +
         '<img src="' + esc(pthumb) + '" alt="' + title + '" width="480" height="270" loading="lazy" decoding="async"></a>' +
         '<div class="dh-body">' +
-        '<p class="dh-tag"><span>Promo</span>' + esc(PROMO.name) + ' · our label</p>' +
+        '<p class="dh-meta"><span class="dh-tag">Promo</span><span class="dh-src">' + esc(PROMO.name) + '</span></p>' +
         '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
         '<p class="dh-credit"><a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>' +
         '<a class="dh-source" href="' + link + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>' +
@@ -701,18 +701,22 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     const credit = localHref
       ? '<a class="dh-in" href="' + localHref + '">Read the story →</a>'
       : '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>';
-    const thumb = it.image ? lightUrl(it.image, 192, 108, 62) : '';
-    const inner = (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
+    const thumb = it.image ? lightUrl(it.image, 640, 360, 64) : '';
+    const imageHtml = thumb
+      ? '<a class="dh-thumb" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true">' +
+        '<img src="' + esc(thumb) + '" alt="" width="640" height="360" loading="lazy" decoding="async"></a>'
+      : '';
+    const meta = '<p class="dh-meta">' +
+      (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
+      '<span class="dh-src">' + source + '</span></p>';
+    return '<li class="dh-item' + (thumb ? ' has-thumb' : '') + '">' +
+      imageHtml +
+      '<div class="dh-body">' +
+      meta +
       '<h3><a href="' + titleHref + '"' + titleAttrs + '>' + title + '</a></h3>' +
       snipHtml +
-      '<p class="dh-credit">' + credit + '</p>';
-    if (thumb) {
-      return '<li class="dh-item has-thumb">' +
-        '<a class="dh-thumb-sm" href="' + titleHref + '" tabindex="-1" aria-hidden="true">' +
-        '<img src="' + esc(thumb) + '" alt="" width="96" height="54" loading="lazy" decoding="async"></a>' +
-        '<div class="dh-text">' + inner + '</div></li>';
-    }
-    return '<li class="dh-item">' + inner + '</li>';
+      '<p class="dh-credit">' + credit + '</p>' +
+      '</div></li>';
   };
 
   const openMark = page.indexOf('<!-- dh:start -->');
