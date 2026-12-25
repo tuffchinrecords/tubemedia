@@ -723,7 +723,8 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
       ? '<a class="dh-thumb" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true">' +
         '<img src="' + esc(thumb) + '" alt="" width="640" height="360" loading="lazy" decoding="async"></a>'
       : '<a class="dh-thumb dh-thumb--art" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true" style="--g1:' + cover[0] + ';--g2:' + cover[1] + '">' +
-        '<span class="dh-art-mark">' + source + '</span></a>';
+        '<span class="dh-art-brand">Tube<em>Media</em></span>' +
+        '<span class="dh-art-src">' + source + '</span></a>';
     const meta = '<p class="dh-meta">' +
       (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
       /* the cover already carries the publisher's name, so it is not repeated */
