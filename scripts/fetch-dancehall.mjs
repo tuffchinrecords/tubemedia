@@ -176,6 +176,36 @@ const fetchArticleBody = async (url) => {
   return capParagraphs(paragraphsFromHtml(article));
 };
 
+/* a Google News link wraps the publisher's address: find it, then read the story
+   from the publisher itself so the card can show it and link straight there */
+const resolveGoogleNews = async (url) => {
+  const res = await fetch(url, {
+    headers: {
+      'user-agent': 'Mozilla/5.0 (compatible; TubeMediaDancehallBot/1.0; +https://youtubemedia.com/dancehall/index.html)',
+      accept: 'text/html,application/xhtml+xml'
+    },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) return { link: url, body: [] };
+  const html = await res.text();
+  let target = res.url && !/news\.google\.com/i.test(res.url) ? res.url : '';
+  if (!target) {
+    const m = html.match(/data-n-au="(https?:\/\/[^"]+)"/i)
+      || html.match(/href="(https?:\/\/(?!news\.google|www\.google|accounts\.google|policies\.google|support\.google|tools\.google)[^"]+)"/i);
+    if (m) target = decode(m[1]);
+  }
+  if (!target) return { link: url, body: [] };
+  target = target.replace(/&amp;/g, '&').replace(/[?&]utm_[^&]+/g, '').replace(/[?&]$/, '');
+  let body = [];
+  try {
+    body = await fetchArticleBody(target);
+  } catch (err) {
+    /* the publisher's page may refuse us: keep its link at least */
+  }
+  return { link: target, body };
+};
+
 const fetchFeed = async (feed) => {
   const res = await fetch(feed.url, {
     headers: {
@@ -322,6 +352,33 @@ const main = async () => {
   await Promise.all(Array.from({ length: 4 }, readStory));
   if (filled) console.log(`[dancehall] read ${filled} full stories from their own pages`);
 
+  /* Google News items: open the wrapped link, find the publisher's page, read it */
+  const gnews = items.filter((it) => /news\.google\.com/i.test(it.link) && !(it.body && it.body.length)).slice(0, 24);
+  const gQueue = gnews.slice();
+  let links = 0;
+  let read = 0;
+  const openWrapped = async () => {
+    for (;;) {
+      const item = gQueue.shift();
+      if (!item) return;
+      try {
+        const out = await resolveGoogleNews(item.link);
+        if (out.link && out.link !== item.link) {
+          item.link = out.link;
+          links += 1;
+        }
+        if (out.body.length) {
+          item.body = out.body;
+          read += 1;
+        }
+      } catch (err) {
+        /* leave the Google link as it came */
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, openWrapped));
+  if (links || read) console.log(`[dancehall] opened ${links} wrapped links, read ${read} stories`);
+
   if (!items.length) {
     console.warn('[dancehall] no items fetched — leaving the timeline untouched');
     return;
@@ -339,7 +396,11 @@ const main = async () => {
   }
   const lineup = [];
   let promoIndex = 0;
+  const seenFinal = new Set();
   items.forEach((item, i) => {
+    const key = item.link.replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
+    if (seenFinal.has(key)) return;
+    seenFinal.add(key);
     lineup.push(item);
     const slot = i === 1 || (i > 1 && (i - 1) % PROMO_EVERY === 0);
     if (promos.length && slot) {
