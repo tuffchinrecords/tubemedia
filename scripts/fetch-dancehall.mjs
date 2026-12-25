@@ -36,7 +36,8 @@ const FEEDS = [
     url: 'https://news.google.com/rss/search?q=reggae+dancehall+Jamaica+music+when:7d&hl=en-US&gl=US&ceid=US:en',
     googleNews: true
   },
-  { name: 'DancehallMag', url: 'https://www.dancehallmag.com/feed/' }
+  { name: 'DancehallMag', url: 'https://www.dancehallmag.com/feed/' },
+  { name: 'Jamaica Observer', url: 'https://www.jamaicaobserver.com/feed/' }
 ];
 
 const MAX_ITEMS = 60;
@@ -132,6 +133,49 @@ const cleanExcerpt = (raw, title, source, feed) => {
 
 const isHttp = (url) => /^https?:\/\//i.test(url || '');
 
+/* most of the story, read on our page: paragraphs from the feed's own content,
+   or from the article page when the feed only sends a teaser */
+const MAX_PARAS = 6;
+const MAX_BODY_CHARS = 1400;
+
+const paragraphsFromHtml = (html) => {
+  const blocks = String(html || '').match(/<p[\s>][\s\S]*?<\/p>/gi) || [];
+  const out = [];
+  for (const block of blocks) {
+    const text = stripHtml(block).replace(/\s+/g, ' ').trim();
+    if (text.length < 45) continue;
+    if (/^(read more|also read|advertisement|copyright|subscribe|follow us)/i.test(text)) continue;
+    out.push(text);
+  }
+  return out;
+};
+
+const capParagraphs = (paras) => {
+  const out = [];
+  let total = 0;
+  for (const p of paras) {
+    if (out.length >= MAX_PARAS || total + p.length > MAX_BODY_CHARS) break;
+    out.push(p);
+    total += p.length;
+  }
+  return out;
+};
+
+const fetchArticleBody = async (url) => {
+  const res = await fetch(url, {
+    headers: {
+      'user-agent': 'TubeMediaDancehallBot/1.0 (+https://youtubemedia.com/dancehall/index.html)',
+      accept: 'text/html,application/xhtml+xml'
+    },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const html = await res.text();
+  const article = (html.match(/<article[\s>][\s\S]*?<\/article>/i) || [])[0] || html;
+  return capParagraphs(paragraphsFromHtml(article));
+};
+
 const fetchFeed = async (feed) => {
   const res = await fetch(feed.url, {
     headers: {
@@ -157,11 +201,21 @@ const fetchFeed = async (feed) => {
       }
       const date = stripHtml(pick(block, 'pubDate') || pick(block, 'updated') || pick(block, 'published'));
       const source = stripHtml(pickAttrTag(block, 'source')) || feed.name;
-      const excerpt = cleanExcerpt(pick(block, 'description') || pick(block, 'summary'), title, source, feed);
-      return { title, link, source, date, excerpt };
+      const raw = pick(block, 'description') || pick(block, 'summary');
+      const excerpt = cleanExcerpt(raw, title, source, feed);
+      /* WordPress feeds carry the whole story in content:encoded */
+      const body = capParagraphs(paragraphsFromHtml(pick(block, 'content:encoded')));
+      const tags = Array.from(block.matchAll(/<category>(?:<!\[CDATA\[)?([^<\]]+)/gi), (m) => m[1].trim()).join(' ');
+      return { title, link, source, date, excerpt, body, tags };
     })
     .filter((item) => item.title && isHttp(item.link))
-    .filter((item) => RELEVANT.test(item.title + ' ' + item.excerpt));
+    .filter((item) => {
+      if (RELEVANT.test(item.title + ' ' + item.excerpt)) return true;
+      /* a general news feed: its music and entertainment desk counts when the
+         story is about a release, a show or an artist */
+      const desk = /entertainment|music/i.test(item.tags || '');
+      return desk && /\b(dancehall|reggae|riddim|song|album|single|concert|festival|tour|artiste|artist|deejay|dj|music)\b/i.test(item.title);
+    });
 };
 
 const fetchPromo = async () => {
@@ -224,6 +278,7 @@ const main = async () => {
 
   const seen = new Set();
   const titles = new Set();
+  const perSource = new Map();
   const titleKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const items = collected
     .filter((item) => {
@@ -236,7 +291,36 @@ const main = async () => {
       return true;
     })
     .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
+    .filter((item) => {
+      /* no single publisher takes over the line-up */
+      const n = (perSource.get(item.source) || 0) + 1;
+      perSource.set(item.source, n);
+      return n <= 12;
+    })
     .slice(0, MAX_ITEMS);
+
+  /* feeds that only send a teaser: read the story from its own page */
+  const queue = items
+    .filter((it) => !(it.body && it.body.length) && !/news\.google\.com/i.test(it.link))
+    .slice(0, 18);
+  let filled = 0;
+  const readStory = async () => {
+    for (;;) {
+      const item = queue.shift();
+      if (!item) return;
+      try {
+        const body = await fetchArticleBody(item.link);
+        if (body.length) {
+          item.body = body;
+          filled += 1;
+        }
+      } catch (err) {
+        /* keep the excerpt it came with */
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, readStory));
+  if (filled) console.log(`[dancehall] read ${filled} full stories from their own pages`);
 
   if (!items.length) {
     console.warn('[dancehall] no items fetched — leaving the timeline untouched');
@@ -264,6 +348,7 @@ const main = async () => {
     }
   });
 
+  for (const item of lineup) delete item.tags;
   const out = { generatedAt: new Date().toISOString(), items: lineup };
   await writeFile(new URL('../dancehall.json', import.meta.url), JSON.stringify(out, null, 2) + '\n', 'utf8');
   console.log(`[dancehall] wrote ${lineup.length} items to dancehall.json`);
@@ -284,8 +369,9 @@ const main = async () => {
     ];
     if (it.promo) {
       rows.push('      <description>' + esc(it.title + ' — from our own label’s YouTube channel, ' + PROMO.name + '.') + '</description>');
-    } else if (it.excerpt) {
-      rows.push('      <description>' + esc(it.excerpt + ' — via ' + it.source) + '</description>');
+    } else {
+      const desc = (it.body && it.body.length) ? it.body.join(' ') : it.excerpt;
+      if (desc) rows.push('      <description>' + esc(desc + ' — via ' + it.source) + '</description>');
     }
     rows.push('    </item>');
     return rows.join('\n');
@@ -317,23 +403,23 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     if (it.promo) {
       return '<li class="dh-item dh-promo">' +
         '<a class="dh-thumb" href="' + link + '" target="_blank" rel="noopener noreferrer" tabindex="-1">' +
-        '<img src="' + esc(it.thumb) + '" alt="' + title + '" width="160" height="90" loading="lazy" decoding="async"></a>' +
+        '<img src="' + esc(it.thumb) + '" alt="' + title + '" width="640" height="360" loading="lazy" decoding="async"></a>' +
         '<div class="dh-body">' +
         '<p class="dh-tag"><span>Promo</span>' + esc(PROMO.name) + ' · our label</p>' +
         '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
-        '<p class="dh-credit"><span>Watch: <a href="' + link + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></span>' +
-        '<span aria-hidden="true">·</span>' +
-        '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a></p>' +
+        '<p class="dh-credit"><a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>' +
+        '<a class="dh-source" href="' + link + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>' +
         '</div></li>';
     }
-    const excerpt = it.excerpt ? '<p class="dh-excerpt">' + esc(it.excerpt) + '</p>' : '';
+    /* most of the story on our page, the publisher's link at the bottom */
+    const paras = (it.body && it.body.length) ? it.body : (it.excerpt ? [it.excerpt] : []);
+    const full = paras.map((p) => '<p class="dh-excerpt">' + esc(p) + '</p>').join('');
     return '<li class="dh-item">' +
       (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
       '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
-      excerpt +
-      '<p class="dh-credit"><span>Source: <a href="' + link + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></span>' +
-      '<span aria-hidden="true">·</span>' +
-      '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a></p>' +
+      full +
+      '<p class="dh-credit"><a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>' +
+      '<a class="dh-source" href="' + link + '" target="_blank" rel="noopener noreferrer">Full story at ' + source + ' ↗</a></p>' +
       '</li>';
   };
 
