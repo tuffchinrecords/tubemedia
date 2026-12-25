@@ -161,7 +161,7 @@ for (const rel of files) {
   let html = await readFile(file, 'utf8');
   const before = html;
   const notFound = /data-page="not-found"/.test(html);
-  const prefix = notFound ? '/' : (rel.indexOf('/') > -1 ? '../' : '');
+  const prefix = notFound ? '/' : '../'.repeat(Math.max(0, rel.split('/').length - 1));
   html = addLinks(html, 'Tools', TOOLS, prefix, null);
   html = addLinks(html, 'Guides', GUIDES, prefix, null);
   html = addLinks(html, 'Site', SITE_LINKS, prefix, { href: 'terms.html' });
