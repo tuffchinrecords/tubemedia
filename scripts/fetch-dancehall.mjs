@@ -173,7 +173,10 @@ const fetchArticleBody = async (url) => {
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const html = await res.text();
   const article = (html.match(/<article[\s>][\s\S]*?<\/article>/i) || [])[0] || html;
-  return capParagraphs(paragraphsFromHtml(article));
+  const og = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+  const image = og ? decode(og[1]) : '';
+  return { body: capParagraphs(paragraphsFromHtml(article)), image: isHttp(image) ? image : '' };
 };
 
 /* a Google News link wraps the publisher's address: find it in the page, then
@@ -229,12 +232,15 @@ const resolveGoogleNews = async (url) => {
   if (!target) return { link: url, body: [] };
   target = target.replace(/&amp;/g, '&').replace(/[?&]utm_[^&=]+=[^&]*/g, '').replace(/[?&]$/, '');
   let body = [];
+  let image = '';
   try {
-    body = await fetchArticleBody(target);
+    const got = await fetchArticleBody(target);
+    body = got.body;
+    image = got.image;
   } catch (err) {
     /* the publisher's page may refuse us: keep its link at least */
   }
-  return { link: target, body };
+  return { link: target, body, image };
 };
 
 const fetchFeed = async (feed) => {
@@ -267,7 +273,11 @@ const fetchFeed = async (feed) => {
       /* WordPress feeds carry the whole story in content:encoded */
       const body = capParagraphs(paragraphsFromHtml(pick(block, 'content:encoded')));
       const tags = Array.from(block.matchAll(/<category>(?:<!\[CDATA\[)?([^<\]]+)/gi), (m) => m[1].trim()).join(' ');
-      return { title, link, source, date, excerpt, body, tags };
+      const media = block.match(/<media:thumbnail\s[^>]*url=["']([^"']+)["']/i)
+        || block.match(/<media:content\s[^>]*url=["']([^"']+)["']/i)
+        || block.match(/<enclosure\s[^>]*url=["']([^"']+)["']/i);
+      const image = media ? decode(media[1]) : '';
+      return { title, link, source, date, excerpt, body, tags, image: isHttp(image) ? image : '' };
     })
     .filter((item) => item.title && isHttp(item.link))
     .filter((item) => {
@@ -298,9 +308,9 @@ const fetchPromo = async () => {
       const alt = (block.match(/<link[^>]*href=["']([^"']+)["']/i) || [])[1] || '';
       const short = /\/shorts\//i.test(alt);
       const thumbTag = block.match(/<media:thumbnail\s[^>]*url=["']([^"']+)["']/i);
-      const thumb = thumbTag ? decode(thumbTag[1]) : id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
+      const rawThumb = thumbTag ? decode(thumbTag[1]) : id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
       const date = stripHtml(pick(block, 'published'));
-      return { title, link, source: PROMO.name, date, excerpt: '', thumb, promo: true, short };
+      return { title, link, source: PROMO.name, date, excerpt: '', thumb: lightUrl(rawThumb, 480, 270, 68) || rawThumb, promo: true, short };
     })
     .filter((item) => item.title && isHttp(item.link) && isHttp(item.thumb));
 };
@@ -325,6 +335,14 @@ const snippetFor = (item) => {
   if (item.excerpt) return item.excerpt;
   if (item.body && item.body.length) return shorten(item.body[0], SNIPPET_CHARS);
   return '';
+};
+/* pictures go through a resizing cache as small WebP files, so a story costs
+   a few kilobytes instead of a full-size JPEG from the publisher */
+const lightUrl = (url, w, h, q) => {
+  if (!/^https?:\/\//i.test(url || '')) return '';
+  if (url.indexOf('images.weserv.nl') > -1) return url;
+  const bare = url.replace(/^https?:\/\//i, '');
+  return 'https://images.weserv.nl/?url=' + encodeURIComponent(bare) + '&w=' + w + '&h=' + h + '&fit=cover&output=webp&q=' + q;
 };
 const slugFor = (item) => {
   let host = 'story';
@@ -404,11 +422,12 @@ const main = async () => {
       const item = queue.shift();
       if (!item) return;
       try {
-        const body = await fetchArticleBody(item.link);
-        if (body.length) {
-          item.body = body;
+        const got = await fetchArticleBody(item.link);
+        if (got.body.length) {
+          item.body = got.body;
           filled += 1;
         }
+        if (got.image && !item.image) item.image = got.image;
       } catch (err) {
         /* keep the excerpt it came with */
       }
@@ -437,6 +456,7 @@ const main = async () => {
             links += 1;
           }
         }
+        if (out.image && !item.image) item.image = out.image;
       } catch (err) {
         /* leave the Google link as it came */
       }
@@ -504,6 +524,8 @@ const main = async () => {
     const iso = isoOf(item.date);
     const desc = esc(shorten(item.body[0], 150));
     const paras = item.body.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
+    const lead = item.image ? lightUrl(item.image, 800, 450, 70) : '';
+    const social = item.image ? lightUrl(item.image, 1200, 630, 72) : 'https://youtubemedia.com/images/og/tube-media.png';
     const ld = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'NewsArticle',
@@ -530,7 +552,9 @@ const main = async () => {
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="${social}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${social}">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 ${styleHtml}
@@ -553,7 +577,7 @@ ${headerHtml}
   <section class="section">
     <div class="wrap wrap--narrow">
       <article class="article dh-post">
-${paras}
+${lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '" alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high"></figure>\n' : ''}${paras}
         <p class="dh-post-credit">Read the full story at <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${source} ↗</a></p>
         <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
       </article>
@@ -656,9 +680,10 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     const iso = isoOf(it.date);
     const eco = ECOSYSTEM[i % ECOSYSTEM.length];
     if (it.promo) {
+      const pthumb = it.thumb || '';
       return '<li class="dh-item dh-promo">' +
         '<a class="dh-thumb" href="' + link + '" target="_blank" rel="noopener noreferrer" tabindex="-1">' +
-        '<img src="' + esc(it.thumb) + '" alt="' + title + '" width="640" height="360" loading="lazy" decoding="async"></a>' +
+        '<img src="' + esc(pthumb) + '" alt="' + title + '" width="480" height="270" loading="lazy" decoding="async"></a>' +
         '<div class="dh-body">' +
         '<p class="dh-tag"><span>Promo</span>' + esc(PROMO.name) + ' · our label</p>' +
         '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
@@ -676,12 +701,18 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     const credit = localHref
       ? '<a class="dh-in" href="' + localHref + '">Read the story →</a>'
       : '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>';
-    return '<li class="dh-item">' +
-      (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
+    const thumb = it.image ? lightUrl(it.image, 192, 108, 62) : '';
+    const inner = (when ? '<time class="dh-when" datetime="' + iso + '">' + esc(when) + '</time>' : '') +
       '<h3><a href="' + titleHref + '"' + titleAttrs + '>' + title + '</a></h3>' +
       snipHtml +
-      '<p class="dh-credit">' + credit + '</p>' +
-      '</li>';
+      '<p class="dh-credit">' + credit + '</p>';
+    if (thumb) {
+      return '<li class="dh-item has-thumb">' +
+        '<a class="dh-thumb-sm" href="' + titleHref + '" tabindex="-1" aria-hidden="true">' +
+        '<img src="' + esc(thumb) + '" alt="" width="96" height="54" loading="lazy" decoding="async"></a>' +
+        '<div class="dh-text">' + inner + '</div></li>';
+    }
+    return '<li class="dh-item">' + inner + '</li>';
   };
 
   const openMark = page.indexOf('<!-- dh:start -->');
