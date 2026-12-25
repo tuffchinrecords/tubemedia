@@ -1254,6 +1254,28 @@
     bar.className = 'tm-progress';
     bar.setAttribute('aria-hidden', 'true');
     document.body.appendChild(bar);
+    /* sections that start below the fold rise in once their top reaches view;
+       the check runs on the same scroll frame, so a section is never left hidden
+       behind a too-tall intersection ratio */
+    const pending = [];
+    if (!reduce) {
+      $$('main > section').forEach((el) => {
+        if (el.classList.contains('hero') || el.classList.contains('page-hero')) return;
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('reveal');
+        pending.push(el);
+      });
+    }
+    const reveal = () => {
+      if (!pending.length) return;
+      const edge = window.innerHeight * 0.96;
+      for (let i = pending.length - 1; i >= 0; i -= 1) {
+        if (pending[i].getBoundingClientRect().top < edge) {
+          pending[i].classList.add('is-in');
+          pending.splice(i, 1);
+        }
+      }
+    };
     let raf = 0;
     const onScroll = () => {
       if (raf) return;
@@ -1263,28 +1285,13 @@
         if (header) header.classList.toggle('is-stuck', y > 8);
         const max = document.documentElement.scrollHeight - window.innerHeight;
         bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(3) + ')';
+        reveal();
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
     if (reduce) return;
-    /* sections that start below the fold rise in as they scroll up */
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          if (!en.isIntersecting) return;
-          en.target.classList.add('is-in');
-          io.unobserve(en.target);
-        });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
-      $$('main > section').forEach((el) => {
-        if (el.classList.contains('hero') || el.classList.contains('page-hero')) return;
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
-        el.classList.add('reveal');
-        io.observe(el);
-      });
-    }
     /* a soft light that follows a mouse across cards and buttons */
     const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
     if (fine) {
