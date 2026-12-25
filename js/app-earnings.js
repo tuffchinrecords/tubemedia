@@ -602,10 +602,14 @@
   };
 
   const initSiteLinks = () => {
-    const inSub = /\/(tools|guides|academy|world-university|reports|sky|love|market|forex|dancehall)\//.test(location.pathname);
     /* the 404 page can be served under any path, so its links must start at the root */
     const at404 = document.body.dataset.page === 'not-found';
-    const up = at404 ? '/' : (inSub ? '../' : '');
+    /* one ../ for each folder above the page (dancehall/posts/x.html is two) */
+    const here0 = location.pathname;
+    const trimmed = here0.endsWith('/') ? here0.slice(0, -1) : here0;
+    const isFile = trimmed.slice(trimmed.lastIndexOf('/') + 1).indexOf('.') > -1;
+    const depth = Math.max(0, (trimmed.match(/\//g) || []).length - (isFile ? 1 : 0));
+    const up = at404 ? '/' : '../'.repeat(depth);
     /* one clean menu on every page: a short row of the main links, with the
        current page marked, and the rest tidied into groups inside the open menu */
     const NAV = [
