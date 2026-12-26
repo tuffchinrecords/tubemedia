@@ -532,7 +532,7 @@ body.is-embed .section{padding-top:1.4rem}
 /* small things that keep the page quiet under the finger and kind to keyboards */
 html{scroll-padding-top:86px}
 a,button,summary,input,select,textarea,[role="button"]{-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .btn:focus-visible,.chip:focus-visible,.sky-loc:focus-visible,.sky-btn:focus-visible,.sky-check input:focus-visible{outline-offset:3px}
 h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .section-head h2,.page-hero h1,.hot-card strong{text-wrap:balance}

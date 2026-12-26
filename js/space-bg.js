@@ -435,8 +435,6 @@
   let earth = null;
   let clouds = null;
   let W = 0, H = 0, dpr = 1, horizon = 0, mr = 0;
-  const ORBIT_MS = 170000;
-  const RK0 = 74800;
   const starList = [];
   const twinkles = [];
 
@@ -1368,31 +1366,6 @@
       clouds = null;
       renderClouds(dpr);
     }
-  };
-
-  /* the Moon's pass across the hero: it comes up from behind the Earth's limb on
-     the right, climbs to the top of the sky and goes back down behind the limb a
-     little to the left. Both ends are under the limb, so a pass finishes where
-     the next one starts and the Moon never jumps or runs off the edge */
-  const moonAt = (t) => {
-    const u = ((t % ORBIT_MS) + ORBIT_MS) % ORBIT_MS / ORBIT_MS;
-    const top = H * 0.14;
-    const edge = Math.max(4, W * 0.03);
-    const xr = Math.min(W - mr - edge, W / 2 + eR * 0.72);
-    const xl = Math.max(xr - Math.max(W * 0.12, mr * 1.2), mr + 4);
-    const x = xr + (xl - xr) * u;
-    const limbY = (px) => {
-      const dx = px - W / 2;
-      return horizon + eR - Math.sqrt(Math.max(0, eR * eR - dx * dx));
-    };
-    /* the limb falls away from the middle of the Earth, so the Moon's outer edge
-       needs the deepest start: it is then wholly under the surface at both ends */
-    const outer = (px) => limbY(px + (px >= W / 2 ? mr : -mr));
-    const y0 = Math.max(outer(xr), outer(xl)) + mr * 1.08;
-    const y = y0 - (y0 - top) * Math.sin(Math.PI * u);
-    /* how much of the disc has cleared the limb: 0 behind it, 1 well clear */
-    const rise = clamp01((limbY(x) - y + mr) / (mr * 1.6));
-    return { x: x, y: y, u: u, rise: rise };
   };
 
   /* a light direction that paints the Moon's real phase — full facing the
