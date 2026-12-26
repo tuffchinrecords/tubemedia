@@ -1369,64 +1369,87 @@
     return unit3(s, -0.16 * Math.sin(ang), Math.cos(ang));
   };
 
-  /* the aurora over the Earth's pole: a green ribbon whose curtains drift round
-     the cap, showing only on the night side the way the real thing does, and
-     drawn as light added over the globe */
+  /* the aurora over the Earth's pole: a glowing oval of green curtains that
+     stand up from the dark side of the cap, drift slowly round the pole and
+     are tallest where the display is strongest, with the faint violet of the
+     high rarefied air at their tops. Painted into a small canvas a few times a
+     second and drawn back up over the globe, so the edges stay soft and the
+     cost stays low */
+  let aurCan = null, aurCtx = null, aurT = -1;
   const drawAurora = (now) => {
     if (!earth || !eR) return;
+    const q = lowPower ? 4 : 3;
+    const aw = Math.max(24, Math.round(W / q));
+    const ah = Math.max(24, Math.round(H / q));
+    if (!aurCan || aurCan.width !== aw || aurCan.height !== ah) {
+      aurCan = document.createElement('canvas');
+      aurCan.width = aw;
+      aurCan.height = ah;
+      aurCtx = aurCan.getContext('2d');
+      aurT = -1;
+    }
     const cx = W / 2, cy = horizon + eR, R = eR;
-    const rho = 0.89;
-    const steps = 48;
-    const span = 1.2;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'butt';
-    for (let i = 0; i < steps; i += 1) {
-      const a = -span + (2 * span) * ((i + 0.5) / steps);
-      const x = cx + Math.sin(a) * R * rho;
-      const y = cy - Math.cos(a) * R * rho;
-      const dx = (x - cx) / R, dy = (y - cy) / R;
-      const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
-      const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
-      const night = 1 - smooth(0, 0.3, lit);
-      if (night < 0.04) continue;
-      const swirl = noise2(a * 1.7 + now * 0.00012, now * 0.00006, 5);
-      const band = Math.pow(0.3 + 0.7 * swirl, 1.7) * night;
-      if (band < 0.04) continue;
+    const at = (a, rr) => ({ x: cx + Math.sin(a) * R * rr, y: cy - Math.cos(a) * R * rr });
+    /* about ten fresh frames a second: the lights move slowly, and the small
+       canvas is stretched over the hero when it is drawn */
+    if (aurT < 0 || now - aurT > 100) {
+      aurT = now;
+      const g = aurCtx;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, aw, ah);
+      g.setTransform(1 / q, 0, 0, 1 / q, 0, 0);
+      g.globalCompositeOperation = 'lighter';
+      g.lineCap = 'round';
+      const steps = 110;
+      const span = 1.24;
       const da = (2 * span) / steps;
-      const a2 = a + da * 1.4;
-      const x2 = cx + Math.sin(a2) * R * rho;
-      const y2 = cy - Math.cos(a2) * R * rho;
-      /* the soft bloom, then the green ribbon itself */
-      ctx.strokeStyle = 'rgba(60,255,150,' + (0.1 * band).toFixed(3) + ')';
-      ctx.lineWidth = Math.max(12, R * 0.11);
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(70,255,165,' + (0.32 * band).toFixed(3) + ')';
-      ctx.lineWidth = Math.max(5, R * 0.045);
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      /* the curtain rays, tall toward the pole and fading out to a violet tip */
-      if (i % 2 === 0) {
-        const h = 0.03 + 0.12 * Math.pow(noise2(a * 3.7 - now * 0.00017, 2.1, 11), 1.4);
-        const xb = cx + Math.sin(a) * R * (rho + h);
-        const yb = cy - Math.cos(a) * R * (rho + h);
-        const grad = ctx.createLinearGradient(x, y, xb, yb);
-        grad.addColorStop(0, 'rgba(95,255,180,' + (0.3 * band).toFixed(3) + ')');
-        grad.addColorStop(0.55, 'rgba(130,255,195,' + (0.13 * band).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(190,130,255,0)');
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = Math.max(2, R * 0.014);
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(xb, yb);
-        ctx.stroke();
+      for (let i = 0; i < steps; i += 1) {
+        const a = -span + da * (i + 0.5);
+        const base = at(a, 0.885 + 0.008 * Math.sin(a * 5 + now * 0.0002));
+        const dx = (base.x - cx) / R, dy = (base.y - cy) / R;
+        const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+        const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
+        const night = 1 - smooth(0, 0.28, lit);
+        if (night < 0.03) continue;
+        /* broad glowing patches that drift round the pole, and a fine shimmer */
+        const patch = noise2(a * 1.35 + now * 0.00009, 3.7, 5);
+        const shimmer = 0.62 + 0.38 * noise2(a * 24 - now * 0.0008, now * 0.00025, 21);
+        const bright = night * Math.pow(0.2 + 0.8 * patch, 1.5) * shimmer;
+        if (bright < 0.03) continue;
+        /* the curtain stands up from the oval, ragged and taller where the
+           display is strong, thin at its base and fading toward space */
+        const hR = (0.02 + 0.19 * Math.pow(patch, 1.25)) * (0.5 + 0.5 * noise2(a * 9 - now * 0.0007, 8.1, 33));
+        const sway = at(a + 0.012 * Math.sin(a * 11 + now * 0.0004), 0.885 + hR);
+        g.strokeStyle = 'rgba(74,255,164,' + (0.42 * bright).toFixed(3) + ')';
+        g.lineWidth = Math.max(1, R * 0.018);
+        g.beginPath();
+        g.moveTo(base.x, base.y);
+        g.lineTo(sway.x, sway.y);
+        g.stroke();
+        /* softer green bloom along the oval itself */
+        const edge = at(a + da, 0.885);
+        g.strokeStyle = 'rgba(64,250,150,' + (0.16 * bright).toFixed(3) + ')';
+        g.lineWidth = Math.max(1.6, R * 0.05);
+        g.beginPath();
+        g.moveTo(base.x, base.y);
+        g.lineTo(edge.x, edge.y);
+        g.stroke();
+        /* the violet of the thin air at the very top of the tallest curtains */
+        if (hR > 0.1) {
+          const mid = at(a, 0.885 + hR * 0.55);
+          g.strokeStyle = 'rgba(168,96,255,' + (0.2 * bright).toFixed(3) + ')';
+          g.lineWidth = Math.max(1, R * 0.012);
+          g.beginPath();
+          g.moveTo(mid.x, mid.y);
+          g.lineTo(sway.x, sway.y);
+          g.stroke();
+        }
       }
     }
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.95;
+    ctx.drawImage(aurCan, 0, 0, W, H);
     ctx.restore();
   };
 
