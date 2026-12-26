@@ -536,3 +536,20 @@ a,button,summary,input,select,textarea,[role="button"]{-webkit-tap-highlight-col
 .btn:focus-visible,.chip:focus-visible,.sky-loc:focus-visible,.sky-btn:focus-visible,.sky-check input:focus-visible{outline-offset:3px}
 h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .section-head h2,.page-hero h1,.hot-card strong{text-wrap:balance}
+/* dancehall Artist 100 chart */
+.a100-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.6rem}
+.a100-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem;align-items:start;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:.8rem .9rem}
+.a100-rank{font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--lime);min-width:2.2ch;text-align:right}
+.a100-body{min-width:0}
+.a100-name{margin:0;font-weight:800;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline}
+.a100-name a{color:var(--ink);text-decoration:none}
+.a100-name a:hover,.a100-name a:focus{color:var(--lime);text-decoration:underline}
+.a100-move{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .42rem;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.a100-move--up{color:var(--lime);border-color:var(--lime)}
+.a100-move--down{color:var(--pink);border-color:var(--pink)}
+.a100-move--new{color:var(--cyan);border-color:var(--cyan)}
+.a100-meta{margin:.2rem 0 0;font-size:.78rem;color:var(--muted)}
+.a100-note{margin:.3rem 0 0;font-size:.86rem;color:var(--ink-2)}
+.a100-tuff{margin-top:1.6rem;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:1.15rem 1.2rem}
+.a100-tuff h3{margin:0 0 .5rem;font-size:1.25rem}
+.a100-tuff p{color:var(--ink-2);font-size:.95rem}
