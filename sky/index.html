@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sky — 3D Solar System &amp; Live Flight Radar, Free | Tube Media</title>
-<meta name="description" content="Sky: a free 3D solar system from real Kepler orbits and a live flight radar on public flight data — both in your browser.">
-<meta name="keywords" content="3d solar system, live flight radar, flight tracker, planet orbits, track flights live, interactive solar system, free sky tools, ads-b radar">
+<title>Sky — 3D Solar System, Live Flight Radar &amp; Moon Phase, Free | Tube Media</title>
+<meta name="description" content="Sky: a free 3D solar system from real Kepler orbits, a live flight radar on public flight data and the real Moon and sky tonight — all in your browser.">
+<meta name="keywords" content="3d solar system, live flight radar, flight tracker, planet orbits, track flights live, interactive solar system, moon phase today, moonrise moonset, sky wheel, free sky tools, ads-b radar">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
@@ -14,8 +14,8 @@
 <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
-<meta property="og:title" content="Sky — 3D Solar System &amp; Live Flight Radar">
-<meta property="og:description" content="Orbit the Sun in 3D and watch live aircraft over any city. Free, no login.">
+<meta property="og:title" content="Sky — 3D Solar System, Live Flight Radar &amp; Moon Phase">
+<meta property="og:description" content="Orbit the Sun in 3D, watch live aircraft over any city and see the Moon as it really is tonight. Free, no login.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://youtubemedia.com/sky/index.html">
 <meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
@@ -26,8 +26,8 @@
 <meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
 <meta name="twitter:image:alt" content="Tube Media — free creator money tools">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sky — 3D Solar System &amp; Live Flight Radar">
-<meta name="twitter:description" content="Two free tools for looking up: a 3D solar system and a live flight radar.">
+<meta name="twitter:title" content="Sky — 3D Solar System, Live Flight Radar &amp; Moon Phase">
+<meta name="twitter:description" content="Three free tools for looking up: a 3D solar system, a live flight radar and the real Moon and sky tonight.">
 <link rel="canonical" href="https://youtubemedia.com/sky/index.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/styles.min.css?v=91374ebe56">
@@ -56,8 +56,8 @@
   </div>
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>Sky ✦ 3D solar system ✦ Live flight radar ✦ Planets ✦ Orbits ✦ Aircraft ✦ ADS-B ✦ Free ✦</span>
-      <span>Sky ✦ 3D solar system ✦ Live flight radar ✦ Planets ✦ Orbits ✦ Aircraft ✦ ADS-B ✦ Free ✦</span>
+      <span>Sky ✦ 3D solar system ✦ Live flight radar ✦ Moon &amp; sky now ✦ Planets ✦ Orbits ✦ Moon phase ✦ Aircraft ✦ ADS-B ✦ Free ✦</span>
+      <span>Sky ✦ 3D solar system ✦ Live flight radar ✦ Moon &amp; sky now ✦ Planets ✦ Orbits ✦ Moon phase ✦ Aircraft ✦ ADS-B ✦ Free ✦</span>
     </div>
   </div>
 </header>
@@ -71,17 +71,18 @@
       </nav>
       <span class="kicker">Sky · Free · No login</span>
       <h1>Tube Media <span class="hl-lime">Sky</span></h1>
-      <p class="lead">Two free tools for looking up: a 3D solar system you can orbit, and a live flight radar that shows the aircraft flying near any city. Both run in your browser, no account, nothing stored.</p>
+      <p class="lead">Three free tools for looking up: a 3D solar system you can orbit, a live flight radar that shows the aircraft flying near any city, and the Moon and sky as they really are tonight. All run in your browser, no account, nothing stored.</p>
       <div class="hero-actions">
         <a class="btn" href="solar-system.html">Open the 3D solar system</a>
         <a class="btn btn--ghost" href="flight-radar.html">Open the live flight radar</a>
+        <a class="btn btn--ghost" href="moon.html">Open the Moon &amp; sky now</a>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="grid grid--2">
+      <div class="grid grid--3">
         <a class="card guide-card" href="solar-system.html">
           <span class="guide-tag">Sky · 3D</span>
           <h3>3D solar system</h3>
@@ -94,14 +95,23 @@
           <p>Pick a city or use your location and see the aircraft flying overhead on a dark map — callsign, altitude, speed, heading and vertical rate. Public ADS-B data, refreshed every 10 seconds.</p>
           <span class="card-link">Open the live flight radar →</span>
         </a>
+        <a class="card guide-card" href="moon.html">
+          <span class="guide-tag">Sky · Moon</span>
+          <h3>Moon &amp; sky now</h3>
+          <canvas id="mn-mini" class="mn-disc mn-mini" width="240" height="240" aria-hidden="true"></canvas>
+          <p class="mn-sub" id="mn-mini-text">Reading the Moon…</p>
+          <p>The Moon's real phase and how much of it is lit right now, when it rises and sets over your place, and a sky wheel that follows the Sun and the Moon with the clock — with a time machine to watch a whole lunar month pass.</p>
+          <span class="card-link">Open the Moon &amp; sky now →</span>
+        </a>
       </div>
 
-      <div class="note-box">Both tools are free and open: no logins, no emails, no tracking of what you do on them. The flight radar sends only the map centre and radius to the public flight feed, and the solar system never leaves your browser.</div>
+      <div class="note-box">All three tools are free and open: no logins, no emails, no tracking of what you do on them. The flight radar sends only the map centre and radius to the public flight feed, the Moon &amp; sky tool asks your browser for an approximate position only if you tap “Use my location”, and the solar system never leaves your browser.</div>
 
       <div class="article" style="margin-top:2rem">
-        <h2>Two ways to look up</h2>
+        <h2>Three ways to look up</h2>
         <p>The <strong>3D solar system</strong> is a working orrery: each planet follows the ellipse its real orbital elements give for the date, solved with Kepler's equation, and the major moons (Titan, Io, Europa, Ganymede, Triton and more) orbit their planets with their real periods. The data panel shows live distance, orbital speed from the vis-viva equation, the next perihelion and physical data for every body. You can run time forwards or backwards and jump to any date.</p>
         <p>The <strong>live flight radar</strong> shows the aircraft that public ADS-B receivers can hear around a place you pick. ADS-B is the signal aeroplanes broadcast with their position, altitude, speed and heading; volunteer receivers feed it to public networks. That means coverage is strong near cities and airports and thin over oceans — it is a view of what is flying, not a certified air traffic display.</p>
+        <p><strong>Moon &amp; sky now</strong> is the sky over your place this moment: the Moon's phase from its age in the 29.53-day lunar month, the next full and new moon, moonrise and moonset, the Sun's height and bearing, and a wheel that places both bodies above the horizon as the clock moves. Run the time machine at a day per second and the phases pass in front of you.</p>
       </div>
     </div>
   </section>
@@ -138,6 +148,7 @@
       <h2 class="footer-title">Guides</h2>
       <a href="../academy.html">University</a>
       <a href="../world-university/index.html">World University</a>
+      <a href="moon.html">Moon &amp; sky now</a>
       <a href="solar-system.html">3D solar system</a>
       <a href="flight-radar.html">Live flight radar</a>
     
@@ -167,13 +178,14 @@
     </nav>
   </div>
   <div class="wrap footer-legal">
-    <p>© <span data-year>2026</span> Tube Media. Flight positions come from public ADS-B feeds (adsb.lol, OpenSky Network) and the dark map tiles from Esri (HERE, Garmin, OpenStreetMap contributors). Not for navigation or safety use. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+    <p>© <span data-year>2026</span> Tube Media. Flight positions come from public ADS-B feeds (adsb.lol, OpenSky Network) and the dark map tiles from Esri (HERE, Garmin, OpenStreetMap contributors); moon phase and rise and set times are approximate. Not for navigation or safety use. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
   </div>
 </footer>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Sky — 3D Solar System & Live Flight Radar","url":"https://youtubemedia.com/sky/index.html","description":"Tube Media Sky: a free 3D solar system from real Kepler orbits and a live flight radar built on public ADS-B data.","isPartOf":{"@type":"WebSite","name":"Tube Media","url":"https://youtubemedia.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://youtubemedia.com/"},{"@type":"ListItem","position":2,"name":"Sky","item":"https://youtubemedia.com/sky/index.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Sky — 3D Solar System, Live Flight Radar & Moon Phase","url":"https://youtubemedia.com/sky/index.html","description":"Tube Media Sky: a free 3D solar system from real Kepler orbits, a live flight radar built on public ADS-B data and the real Moon and sky tonight.","isPartOf":{"@type":"WebSite","name":"Tube Media","url":"https://youtubemedia.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://youtubemedia.com/"},{"@type":"ListItem","position":2,"name":"Sky","item":"https://youtubemedia.com/sky/index.html"}]}]}
 </script>
 <script src="../js/app-core.min.js?v=c10182f46d" defer></script>
+<script src="../js/moon.js" defer></script>
 </body>
 </html>

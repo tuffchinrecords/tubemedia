@@ -412,6 +412,14 @@ td strong{color:var(--ink)}
 .sky-facts h3{font-size:1.5rem;line-height:1.05;margin:.35rem 0 .5rem}
 .ss-h{font-family:var(--font-body);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:1rem 0 .45rem}
 
+/* moon & sky now */
+.sky-stage.mn-stage{touch-action:auto}
+.sky-stage canvas.mn-wheel{cursor:default}
+.mn-disc{display:block;width:100%;max-width:240px;aspect-ratio:1;margin:1rem auto}
+.mn-mini{max-width:132px;margin:1rem auto .5rem}
+.mn-phase{font-family:var(--font-display);font-size:1.15rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin:.2rem 0 0;text-align:center}
+.mn-sub{font-size:.82rem;color:var(--ink-2);margin:.4rem 0 0;text-align:center}
+
 /* footer */
 .site-footer{margin-top:clamp(2.5rem,7vw,4.5rem);border-top:2px solid var(--line);background:var(--bg-2);padding:2.2rem 0 1.4rem;content-visibility:auto;contain-intrinsic-size:auto 420px}
 .footer-grid{display:grid;gap:1.8rem}

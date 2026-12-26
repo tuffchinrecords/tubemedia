@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon &amp; Sky Now — Real Moon Phase, Rise and Set, Live Sky Wheel | Tube Media Sky</title>
+<meta name="description" content="The Moon's real phase and brightness right now, its rise and set times, the Sun's height, and a sky wheel that moves with the clock. Free.">
+<meta name="keywords" content="moon phase today, moon tonight, moonrise moonset, sky now, sun position, moon illumination, lunar calendar, moon age, is the moon up, sky wheel">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<meta property="og:title" content="Moon &amp; Sky Now — Tube Media Sky">
+<meta property="og:description" content="The Moon's real phase, its rise and set, the Sun's height and a live sky wheel that moves with the clock.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/sky/moon.html">
+<meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tube Media — free creator money tools">
+<meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="twitter:image:alt" content="Tube Media — free creator money tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moon &amp; Sky Now — Tube Media Sky">
+<meta name="twitter:description" content="The real moon phase tonight, moonrise and moonset, and the Sun and Moon moving across a sky wheel that follows the clock.">
+<link rel="canonical" href="https://youtubemedia.com/sky/moon.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/styles.min.css?v=91374ebe56">
+</head>
+<body data-page="sky-moon">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/earnings-calculator.html">Earnings</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../dancehall/index.html">Dancehall</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Sky ✦ Moon &amp; sky now ✦ Moon phase ✦ Moonrise ✦ Moonset ✦ Sun height ✦ Sky wheel ✦ Live flight radar ✦ 3D solar system ✦</span>
+      <span>Sky ✦ Moon &amp; sky now ✦ Moon phase ✦ Moonrise ✦ Moonset ✦ Sun height ✦ Sky wheel ✦ Live flight radar ✦ 3D solar system ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+        <a href="index.html">Sky</a> <span aria-hidden="true">/</span> <span>Moon &amp; sky now</span>
+      </nav>
+      <span class="kicker">Sky · Live · Free</span>
+      <h1>Moon &amp; sky <span class="hl-lime">now</span></h1>
+      <p class="lead">The Moon as it really is this moment — its phase and how much of it is lit, when it rises and sets, where the Sun and Moon sit over your place — with a sky wheel and a time machine that move with the real clock.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sky-bar">
+        <p class="sky-stat" id="mn-clock">Reading the clock…</p>
+        <p class="sky-stat" id="mn-date"></p>
+      </div>
+      <div class="sky-stage mn-stage" id="mn-stage">
+        <canvas id="mn-wheel" class="mn-wheel" tabindex="0" aria-label="Sky wheel: the Sun and the Moon above the horizon for a place, drawn from their real positions for the time shown. The centre is the zenith and the rim is the horizon; the ring is marked north, east, south and west."></canvas>
+        <span class="sky-hint">The sky moves with the clock · drag the time slider below</span>
+      </div>
+
+      <div class="sky-panel">
+        <div class="card sky-controls">
+          <h2 class="form-title">Time</h2>
+          <div class="field">
+            <label for="mn-speed">Time speed — <output id="mn-speed-out">Real time</output></label>
+            <input id="mn-speed" type="range" min="0" max="5" step="1" value="0">
+          </div>
+          <div class="sky-row">
+            <button class="sky-btn" type="button" id="mn-now">Back to now</button>
+            <button class="sky-btn" type="button" id="mn-geo">Use my location</button>
+          </div>
+          <p class="form-note">The wheel starts on Kingston, Jamaica. “Use my location” asks your browser for an approximate position so the Sun and Moon are placed over you; the coordinates never leave the page. Drag the time speed up to watch a whole lunar month go by — the phase on the disc grows and shrinks as the days pass.</p>
+        </div>
+
+        <div class="card sky-facts">
+          <span class="guide-tag">The Moon this moment</span>
+          <h3 id="mn-place">Kingston, Jamaica</h3>
+          <canvas id="mn-disc" class="mn-disc" width="240" height="240" aria-hidden="true"></canvas>
+          <p class="mn-phase" id="mn-phase">Working out the phase…</p>
+          <p class="mn-sub" id="mn-illum"></p>
+          <h4 class="ss-h">Live sky data</h4>
+          <ul class="pts" id="mn-readout"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>What the page is showing</h2>
+        <p>The Moon's phase is worked out from how far it has gone through the <strong>synodic month</strong> — the 29.53 days between one new moon and the next — counted from a known new moon on 6 January 2000. That gives its age in days, how much of the disc is lit (0% at new, 50% at the quarters, 100% at full) and the date of the next full and new moon. The lit part of the disc is drawn with the crescent or the gibbous bulge on the side the Moon really shows it: on the right while it grows, on the left as it shrinks.</p>
+        <p>The <strong>sky wheel</strong> is a map of everything above your horizon. The centre is straight up — the zenith — and the outer ring is the horizon, labelled north, east, south and west. The Sun and the Moon sit at the spot that matches their real height (altitude) and compass bearing (azimuth) for the moment shown, so a full moon at midnight sits high and the Sun at noon sits near the middle. The dashed curves are the paths they take across the sky over the day, the sky colour follows the Sun's height — dark at night, blue in daylight, with the stars fading out as the light comes — and the two lines at the bottom left give where each one is now.</p>
+        <p>The positions come from the standard low-precision series for the Sun and the main terms of the lunar theory for the Moon, plus the Moon's distance as it swings between roughly 363,000 and 405,000 km each month. The rise and set times are found by stepping through the next 26 hours and taking the moment each body crosses the horizon. All of it runs in your browser: nothing is uploaded and nothing is stored.</p>
+
+        <h2>How accurate it is, honestly</h2>
+        <p>The phase is right to within a few hours, the Sun's position to about a hundredth of a degree, and the Moon's to about a degree or two on the sky — plenty for knowing whether the Moon is up and where to look, not for navigation or for timing an occultation. Rise and set times are the local clock times, worked out in five-minute steps, so they can be a few minutes off, and they assume a level horizon: hills and buildings will push the real moonrise back. The map of the Moon is a drawing of the phase, not a photograph — it does not turn the maria to the tilt of the real Moon.</p>
+
+        <ul class="link-grid">
+          <li><a href="solar-system.html">3D solar system</a></li>
+          <li><a href="flight-radar.html">Live flight radar</a></li>
+          <li><a href="index.html">Sky hub</a></li>
+          <li><a href="../world-university/earth-climate-101.pdf">Earth and Climate Science 101 — free PDF</a></li>
+        </ul>
+
+        <div class="faq">
+          <details>
+            <summary>Is this the real moon phase right now?</summary>
+            <p>Yes. The phase comes from the Moon's age in the 29.53-day lunar month, counted from a real new moon, and the brightness is the share of the disc that is lit. The drawing shows the same phase you would see in the sky tonight, with the lit side on the right while the Moon is growing and on the left as it shrinks.</p>
+          </details>
+          <details>
+            <summary>Why does the sky wheel show the Sun at night?</summary>
+            <p>It doesn't — when the Sun is below the horizon it is drawn outside the horizon ring, and the sky behind the wheel turns to night colours. Move the time slider up, or run it forward a few hours per second, and you can watch the Sun cross from day into night and the Moon take its place.</p>
+          </details>
+          <details>
+            <summary>How do I see the sky for another place?</summary>
+            <p>Tap “Use my location” and let your browser share an approximate latitude and longitude. That is all the page needs to place the Sun and Moon over you; the coordinates stay in the page and are never sent anywhere.</p>
+          </details>
+          <details>
+            <summary>Can I watch a whole lunar month pass?</summary>
+            <p>Yes. Drag the time speed to “1 day per second” and the discs race through the phases, the Moon age climbs day by day, and the dates of the next full and new moon roll forward — a good way to see how the phase, the moonrise time and the Moon's place in the sky all follow each other.</p>
+          </details>
+          <details>
+            <summary>Is Moon &amp; sky now free?</summary>
+            <p>Yes. It runs in your browser with no account, no app and no payment. The page may show ads that keep the site free, but nothing you do here is stored or sent anywhere.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools, plain-English guides, the free World University library and the Sky tools.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="../tools/earnings-calculator.html">Earnings calculator</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="../tools/engagement-calculator.html">Engagement rate</a>
+      <a href="../tools/ai-analyzer.html">AI video analyzer</a>
+    
+      <a href="../tools/forex-risk-calculator.html">Forex risk calculator</a>
+      <a href="../tools/tax-set-aside-calculator.html">Tax set-aside calculator</a>
+      <a href="../tools/brand-deal-invoice.html">Brand deal invoice generator</a>
+      <a href="../tools/rate-card.html">Creator rate card generator</a>
+      <a href="../tools/media-kit.html">Creator media kit generator</a>
+      <a href="../tools/pitch-email.html">Creator pitch email generator</a>
+      <a href="../tools/pitch-tracker.html">Creator pitch tracker</a>
+      <a href="../tools/contract-checklist.html">Brand deal checklist</a>
+      <a href="../tools/content-calendar.html">Creator content calendar</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../academy.html">University</a>
+      <a href="../world-university/index.html">World University</a>
+      <a href="moon.html">Moon &amp; sky now</a>
+      <a href="solar-system.html">3D solar system</a>
+      <a href="flight-radar.html">Live flight radar</a>
+    
+      <a href="../guides/creator-money-guide.html">Complete creator money guide</a>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+      <a href="../guides/youtube-earnings-by-country.html">YouTube earnings by country</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../answers.html">Answers</a>
+      <a href="../resources.html">Resources</a>
+      <a href="../tools/media-downloader.html">Media downloader</a>
+      <a href="../sky/index.html">Sky</a>
+      <a href="../love/index.html">Love</a>
+      <a href="../market/index.html">Market</a>
+      <a href="../forex/index.html">Forex</a>
+      <a href="../world-university/index.html">World University</a>
+      <a href="../dancehall/index.html">Dancehall timeline</a>
+      <a href="../editorial.html">Editorial standards</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Moon phase, illumination and rise and set times come from the Moon's age in the synodic month and the standard low-precision Sun and Moon series; they are approximate and not for navigation or safety use. Times are your device's local clock. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this the real moon phase right now?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The phase comes from the Moon's age in the 29.53-day lunar month, counted from a real new moon, and the brightness is the share of the disc that is lit. The drawing shows the same phase you would see in the sky tonight, with the lit side on the right while the Moon is growing and on the left as it shrinks." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the sky wheel show the Sun at night?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It does not: when the Sun is below the horizon it sits outside the horizon ring and the sky behind the wheel turns to night colours. Move the time slider up and the Sun crosses from day into night while the Moon takes its place." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I see the sky for another place?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Tap Use my location and let your browser share an approximate latitude and longitude. That is all the page needs to place the Sun and Moon over you; the coordinates stay in the page and are never sent anywhere." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I watch a whole lunar month pass?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drag the time speed to one day per second and the discs race through the phases, the Moon age climbs day by day, and the dates of the next full and new moon roll forward." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Moon & sky now free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. It runs in your browser with no account, no app and no payment, and nothing you do on it is stored or sent anywhere." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Sky", "item": "https://youtubemedia.com/sky/index.html" },
+    { "@type": "ListItem", "position": 3, "name": "Moon & sky now", "item": "https://youtubemedia.com/sky/moon.html" }
+  ]
+}
+</script>
+<script src="../js/app-core.min.js?v=c10182f46d" defer></script>
+<script src="../js/moon.js" defer></script>
+</body>
+</html>
