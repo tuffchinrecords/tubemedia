@@ -1369,101 +1369,91 @@
     return unit3(s, -0.16 * Math.sin(ang), Math.cos(ang));
   };
 
-  /* the aurora over the Earth's pole: a glowing oval of green curtains that
-     stand up from the dark side of the cap, drift slowly round the pole and
-     are tallest where the display is strongest, with the faint violet of the
-     high rarefied air at their tops. Painted into a small canvas a few times a
-     second and drawn back up over the globe, so the edges stay soft and the
-     cost stays low */
-  let aurCan = null, aurCtx = null, aurT = -1;
+  /* the aurora over the Earth's pole: thousands of fine curtains standing out
+     from the dark side of the cap, brightest at their foot in the green of
+     excited oxygen and fading up through teal into the red and violet of the
+     thin air above. Each curtain is one soft ray drawn at the screen's own
+     resolution — 1:1, never scaled — so the edges stay clean, and the whole
+     oval drifts round the pole with bright patches and dark gaps between them */
+  let aurSpr = null, aurSprW = 0, aurSprH = 0, aurSprSc = 1;
+  const buildAuroraRay = () => {
+    const sc = Math.min(window.devicePixelRatio || 1, 2);
+    const cw = Math.max(6, Math.round(eR * 0.05 * sc));
+    const ch = Math.max(24, Math.round(eR * 0.3 * sc));
+    if (aurSpr && aurSprW === cw && aurSprH === ch && aurSprSc === sc) return;
+    aurSprW = cw;
+    aurSprH = ch;
+    aurSprSc = sc;
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    const g = c.getContext('2d');
+    /* the ray from its foot (bottom) up into space (top) */
+    const vg = g.createLinearGradient(0, ch, 0, 0);
+    vg.addColorStop(0, 'rgba(168,255,220,0.95)');
+    vg.addColorStop(0.14, 'rgba(92,255,170,0.85)');
+    vg.addColorStop(0.45, 'rgba(66,244,168,0.36)');
+    vg.addColorStop(0.72, 'rgba(120,180,180,0.16)');
+    vg.addColorStop(0.88, 'rgba(196,84,150,0.1)');
+    vg.addColorStop(1, 'rgba(170,70,200,0)');
+    g.fillStyle = vg;
+    g.fillRect(0, 0, cw, ch);
+    /* soft left and right edges so the curtains melt into one another */
+    const hg = g.createLinearGradient(0, 0, cw, 0);
+    hg.addColorStop(0, 'rgba(0,0,0,0)');
+    hg.addColorStop(0.35, 'rgba(0,0,0,0.75)');
+    hg.addColorStop(0.5, 'rgba(0,0,0,1)');
+    hg.addColorStop(0.65, 'rgba(0,0,0,0.75)');
+    hg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-in';
+    g.fillStyle = hg;
+    g.fillRect(0, 0, cw, ch);
+    aurSpr = c;
+  };
+
   const drawAurora = (now) => {
     if (!earth || !eR) return;
-    const q = lowPower ? 4 : 3;
-    const aw = Math.max(24, Math.round(W / q));
-    const ah = Math.max(24, Math.round(H / q));
-    if (!aurCan || aurCan.width !== aw || aurCan.height !== ah) {
-      aurCan = document.createElement('canvas');
-      aurCan.width = aw;
-      aurCan.height = ah;
-      aurCtx = aurCan.getContext('2d');
-      aurT = -1;
-    }
+    buildAuroraRay();
     const cx = W / 2, cy = horizon + eR, R = eR;
     const at = (a, rr) => ({ x: cx + Math.sin(a) * R * rr, y: cy - Math.cos(a) * R * rr });
-    /* about ten fresh frames a second: the lights move slowly, and the small
-       canvas is stretched over the hero when it is drawn */
-    if (aurT < 0 || now - aurT > 100) {
-      aurT = now;
-      const g = aurCtx;
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, aw, ah);
-      g.setTransform(1 / q, 0, 0, 1 / q, 0, 0);
-      g.globalCompositeOperation = 'lighter';
-      g.lineCap = 'round';
-      const steps = 70;
-      const span = 1.26;
-      const da = (2 * span) / steps;
-      /* two ovals, the bright main one near the limb and a fainter one lower
-         down, the way a display often comes in more than one band */
-      for (let layer = 0; layer < 2; layer += 1) {
-        const rho0 = layer === 0 ? 0.935 : 0.855;
-        const gain = layer === 0 ? 1 : 0.55;
-        for (let i = 0; i < steps; i += 1) {
-          const a = -span + da * (i + 0.5);
-          const base = at(a, rho0 + 0.006 * Math.sin(a * 5 + now * 0.0002 + layer));
-          const dx = (base.x - cx) / R, dy = (base.y - cy) / R;
-          const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
-          const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
-          const night = 1 - smooth(0, 0.28, lit);
-          if (night < 0.03) continue;
-          /* broad glowing patches separated by dark gaps, and a fine shimmer
-             of the rays inside them */
-          const patch = noise2(a * 3 + now * 0.00009 + 1.7 + layer * 2.1, 3.7 + layer, 5);
-          const band = Math.pow(0.25 + 0.75 * patch, 1.6);
-          if (band < 0.04) continue;
-          const shimmer = 0.55 + 0.45 * noise2(a * 26 - now * 0.0008, now * 0.00025, 21);
-          const bright = night * band * shimmer * gain;
-          if (bright < 0.03) continue;
-          /* the curtain stands up and out from the oval, ragged at the top and
-             tallest where the display is strongest, fading out toward space */
-          const hR = (0.02 + 0.13 * Math.pow(band, 1.1)) * (0.45 + 0.55 * noise2(a * 11 - now * 0.0007, 8.1, 33));
-          const sway = at(a + 0.014 * Math.sin(a * 12 + now * 0.0004), rho0 + hR);
-          g.strokeStyle = 'rgba(84,255,166,' + (0.72 * bright).toFixed(3) + ')';
-          g.lineWidth = Math.max(1.2, R * 0.026);
-          g.beginPath();
-          g.moveTo(base.x, base.y);
-          g.lineTo(sway.x, sway.y);
-          g.stroke();
-          /* the soft bloom and the bright lower edge along the oval itself */
-          const edge = at(a + da, rho0);
-          g.strokeStyle = 'rgba(64,250,150,' + (0.24 * bright).toFixed(3) + ')';
-          g.lineWidth = Math.max(2, R * 0.085);
-          g.beginPath();
-          g.moveTo(base.x, base.y);
-          g.lineTo(edge.x, edge.y);
-          g.stroke();
-          g.strokeStyle = 'rgba(150,255,200,' + (0.6 * bright).toFixed(3) + ')';
-          g.lineWidth = Math.max(1, R * 0.011);
-          g.beginPath();
-          g.moveTo(base.x, base.y);
-          g.lineTo(edge.x, edge.y);
-          g.stroke();
-          /* the violet of the thin air at the top of the tallest curtains */
-          if (hR > 0.075) {
-            const mid = at(a, rho0 + hR * 0.5);
-            g.strokeStyle = 'rgba(176,110,255,' + (0.4 * bright).toFixed(3) + ')';
-            g.lineWidth = Math.max(1, R * 0.012);
-            g.beginPath();
-            g.moveTo(mid.x, mid.y);
-            g.lineTo(sway.x, sway.y);
-            g.stroke();
-          }
-        }
-      }
-    }
+    const sprW = aurSprW / aurSprSc, sprH = aurSprH / aurSprSc;
+    const span = 1.34;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.drawImage(aurCan, 0, 0, W, H);
+    /* two ovals, the bright main one near the limb and a fainter one lower
+       down, the way a display often comes in more than one band */
+    for (let layer = 0; layer < 2; layer += 1) {
+      const rho0 = layer === 0 ? 0.94 : 0.865;
+      const gain = layer === 0 ? 1 : 0.5;
+      const steps = layer === 0 ? 150 : 84;
+      const da = (2 * span) / steps;
+      for (let i = 0; i < steps; i += 1) {
+        const a = -span + da * (i + 0.5);
+        const b = at(a, rho0 + 0.005 * Math.sin(a * 5 + now * 0.0002 + layer));
+        if (b.x < -sprW || b.x > W + sprW) continue;
+        const dx = (b.x - cx) / R, dy = (b.y - cy) / R;
+        const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+        const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
+        const night = 1 - smooth(0, 0.26, lit);
+        if (night < 0.03) continue;
+        /* broad glowing patches separated by dark gaps */
+        const patch = noise2(a * 3 + now * 0.00009 + 1.7 + layer * 2.1, 3.7 + layer, 5);
+        const band = Math.pow(0.22 + 0.78 * patch, 1.7);
+        if (band < 0.04) continue;
+        /* each curtain its own height and its own flicker */
+        const tall = noise2(a * 9 - now * 0.0006, 4.4, 21);
+        const flick = noise2(a * 46 + now * 0.0011, 9.1 + layer, 13);
+        const h = sprH * (0.34 + 0.66 * tall) * (0.45 + 0.55 * band) * (layer === 0 ? 1 : 0.72);
+        const alpha = Math.min(1, night * band * gain * (0.3 + 0.7 * flick) * 0.6);
+        if (alpha < 0.02 || h < 2) continue;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(a);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(aurSpr, -sprW / 2, -h, sprW, h);
+        ctx.restore();
+      }
+    }
     ctx.restore();
   };
 
