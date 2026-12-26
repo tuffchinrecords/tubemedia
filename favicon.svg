@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#c8ff2e"/>
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#000" stroke-width="3"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="30" font-weight="900" fill="#000">TM</text>
+  <defs>
+    <radialGradient id="paint" cx="34%" cy="26%" r="82%">
+      <stop offset="0" stop-color="#f6ffd6"/>
+      <stop offset=".26" stop-color="#dcff77"/>
+      <stop offset=".5" stop-color="#c8ff2e"/>
+      <stop offset=".76" stop-color="#8fe000"/>
+      <stop offset="1" stop-color="#4fae00"/>
+    </radialGradient>
+  </defs>
+  <path d="M28 50c0 7 1.6 11 4.4 11 2.7 0 4.2-4 4.2-11Z" fill="#7fce00" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 4c11 0 18.6 5.4 21 13.6 2.2 7.4-.6 12.6 1.2 19.4 1.8 7-2.4 14-9.4 17.6-7.6 3.9-19.4 3.4-26.6-.8C11 49 9 42.6 10.6 36c1.4-6-2.6-9.6-1.6-16C10.6 10.6 20.6 4 32 4Z" fill="url(#paint)" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="23" cy="17" rx="8.4" ry="4.6" fill="#fff" opacity=".62" transform="rotate(-20 23 17)"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial Black, Impact, Helvetica, sans-serif" font-size="25" font-weight="900" fill="#06210b">TM</text>
 </svg>
