@@ -1008,16 +1008,25 @@
     flameSpr = blob(32, 'rgba(255,250,232,1)', 0.3, 'rgba(255,168,70,.55)');
   };
 
-  /* ---- the space station, far out in the background: a small dark silhouette
-     that drifts slowly, its solar wings catching a little of the Sun ---- */
-  const stationAt = (t) => ({
-    x: W * 0.14 + Math.sin(t * 0.000041) * 8,
-    y: H * 0.135 + Math.cos(t * 0.000033) * 4,
-    a: -0.24 + Math.sin(t * 0.000027) * 0.08
-  });
+  /* ---- the space station: one pass across the sky, coming over the left
+     horizon, climbing through the upper sky and leaving on the right, its
+     solar wings catching the Sun as it goes ---- */
+  const STATION_MS = 96000;
+  const stationAt = (t) => {
+    const u = ((t % STATION_MS) + STATION_MS) % STATION_MS / STATION_MS;
+    const x = W * (0.05 + 0.9 * u);
+    const y = horizon - Math.max(46, H * 0.24) - Math.sin(Math.PI * u) * Math.min(H * 0.2, 140);
+    return {
+      x: x,
+      y: y,
+      a: -0.34 + 0.26 * u,
+      vis: smooth(0, 0.07, u) * (1 - smooth(0.93, 1, u))
+    };
+  };
   const drawStation = (t, st) => {
     const sc = Math.max(0.6, Math.min(1.1, W / 400));
     ctx.save();
+    ctx.globalAlpha = st.vis;
     ctx.translate(st.x, st.y);
     ctx.rotate(st.a);
     ctx.scale(sc, sc);
@@ -1149,7 +1158,38 @@
       ctx.drawImage(smokeSpr, q.x + q.vx * age - rad, q.y + q.vy * age - rad, rad * 2, rad * 2);
     }
     ctx.globalAlpha = 1;
-    const cyc = (((t - RK0) % ROCKET_MS) + ROCKET_MS) % ROCKET_MS;
+    const cyc = ((t % ROCKET_MS) + ROCKET_MS) % ROCKET_MS;
+    /* at separation the upper stage carries on up and away to orbit while the
+       booster turns and comes back to the pad */
+    const sep = cyc - T_UP;
+    if (sep > 0 && sep < 9000) {
+      const pad = padAt();
+      const arc = W * 0.16;
+      const hA = Math.max(H * 0.22, Math.min(pad.y - H * 0.1, H * 0.46));
+      const apexY = pad.y - hA;
+      const q = sep / 9000;
+      const sx = pad.x + arc + q * W * 0.55;
+      const sy = apexY - q * H * 0.3 - q * q * H * 0.16;
+      ctx.save();
+      ctx.globalAlpha = 1 - smooth(0.6, 1, q);
+      if (q < 0.45) {
+        ctx.globalCompositeOperation = 'lighter';
+        const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, 12);
+        g.addColorStop(0, 'rgba(255,228,176,.95)');
+        g.addColorStop(0.4, 'rgba(255,196,120,.4)');
+        g.addColorStop(1, 'rgba(255,170,80,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 12, 0, 6.2832);
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+      }
+      ctx.fillStyle = 'rgba(226,236,255,.95)';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 1.5 + 1.3 * (1 - q), 0, 6.2832);
+      ctx.fill();
+      ctx.restore();
+    }
     const s = flight(cyc);
     const landing = cyc >= T_UP + T_COAST && cyc < T_UP + T_COAST + T_DOWN;
     const landed = cyc >= T_UP + T_COAST + T_DOWN;
@@ -1507,7 +1547,9 @@
     if (sky.sunAlt > -0.8) {
       renderSun(Math.max(sunR * 2, Math.min(W - sunR * 2, sunX)), Math.max(sunR * 2, sunY), t);
     }
-    /* no looping shows here: the sky is the sky as it stands this moment */
+    /* the space station on its pass, and the booster flying and coming home */
+    drawStation(t, stationAt(t));
+    drawRocket(t);
     /* the Moon where it really is in the reader's sky at this moment, lit to
        tonight's real phase: a thin crescent near the Sun, full on the far side
        from it, and below the horizon when it has set */
