@@ -1,0 +1,44 @@
+name: Refresh the Artist 100 chart
+
+on:
+  schedule:
+    - cron: '43 5 * * *'   # every morning UTC
+  push:
+    paths:
+      - 'scripts/fetch-artists.mjs'
+      - '.github/workflows/artists.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  artists:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pull the chart and rewrite the pages
+        run: node scripts/fetch-artists.mjs
+
+      - name: Commit the chart if it changed
+        run: |
+          git add dancehall/artists.json dancehall/index.html dancehall/artist-100.html dancehall/tuffchin.html 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "The chart is unchanged."
+          else
+            git config user.name "tubemedia-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Refresh the Artist 100 chart and TuffChin releases"
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
+          fi
