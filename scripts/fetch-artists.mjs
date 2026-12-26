@@ -125,21 +125,16 @@ const moveTag = (m) => (m === 'N' ? '<span class="a100-move a100-move--new">NEW<
   : m > 0 ? '<span class="a100-move a100-move--up">▲ ' + m + '</span>'
   : m < 0 ? '<span class="a100-move a100-move--down">▼ ' + Math.abs(m) + '</span>'
   : '<span class="a100-move a100-move--flat">—</span>');
-const hrefOf = (r) => {
-  const w = wiki[r.name];
-  return w ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(w[0].replace(/ /g, '_'))
-    : 'https://www.dancehallmag.com/artists/' + r.slug;
-};
 const metaOf = (r) => [r.real, r.town].filter(Boolean).join(' · ') + (r.real || r.town ? ' · ' : '') + 'peak ' + r.peak + ' · ' + r.weeks + ' week' + (r.weeks === 1 ? '' : 's') + ' on';
 const rowShort = (r) => '        <li class="a100-row">\n'
   + '          <span class="a100-rank">' + r.rank + '</span>\n'
   + '          <div class="a100-body">\n'
-  + '            <p class="a100-name"><a href="' + hrefOf(r) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>' + moveTag(r.move) + '</p>\n'
+  + '            <p class="a100-name">' + esc(r.name) + moveTag(r.move) + '</p>\n'
   + '            <p class="a100-meta">' + esc(metaOf(r)) + '</p>\n'
   + '          </div>\n'
   + '        </li>';
 const rowLong = (r) => '<li class="a100-row"><span class="a100-rank">' + r.rank + '</span><div class="a100-body">'
-  + '<p class="a100-name"><a href="' + hrefOf(r) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a>' + moveTag(r.move) + '</p>'
+  + '<p class="a100-name">' + esc(r.name) + moveTag(r.move) + '</p>'
   + '<p class="a100-meta">' + esc(metaOf(r)) + '</p>'
   + (wiki[r.name] && wiki[r.name][1] ? '<p class="a100-note">' + esc(wiki[r.name][1]) + '</p>' : '')
   + '</div></li>';

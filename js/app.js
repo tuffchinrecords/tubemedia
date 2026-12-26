@@ -4336,15 +4336,13 @@
     const rowsOf = (data) => {
       const wiki = data.wiki || {};
       return data.rows.slice(10).map((r) => {
-        const rank = r[0], move = r[1], name = r[2], real = r[3], town = r[4], peak = r[5], weeks = r[6], slug = r[7];
-        const w = wiki[name];
-        const href = w ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(w[0].replace(/ /g, '_')) : 'https://www.dancehallmag.com/artists/' + slug;
+        const rank = r[0], move = r[1], name = r[2], real = r[3], town = r[4], peak = r[5], weeks = r[6];
         const mv = move === 'N' ? '<span class="a100-move a100-move--new">NEW</span>'
           : move > 0 ? '<span class="a100-move a100-move--up">▲ ' + move + '</span>'
           : move < 0 ? '<span class="a100-move a100-move--down">▼ ' + Math.abs(move) + '</span>'
           : '<span class="a100-move a100-move--flat">—</span>';
         return '<li class="a100-row"><span class="a100-rank">' + rank + '</span><div class="a100-body">'
-          + '<p class="a100-name"><a href="' + href + '" target="_blank" rel="noopener">' + esc(name) + '</a>' + mv + '</p>'
+          + '<p class="a100-name">' + esc(name) + mv + '</p>'
           + '<p class="a100-meta">' + esc(real) + ' · ' + esc(town) + ' · peak ' + peak + ' · ' + weeks + ' week' + (weeks === 1 ? '' : 's') + ' on</p>'
           + '</div></li>';
       }).join('');
