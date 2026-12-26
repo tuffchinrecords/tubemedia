@@ -578,3 +578,13 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .field input,.field select,.field textarea,.tpl,.nav-toggle,.lang-btn{background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%,rgba(0,0,0,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 1px 0 rgba(0,0,0,.35)}
 .field input:focus,.field select:focus,.field textarea:focus,.tpl:focus{box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 0 3px rgba(200,255,46,.2)}
 .sky-btn,.chip,.hero-trust li,.sky-loc{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,0,.45)}
+/* the logo breathes: a slow liquid shine across the mark, a pulse of glow behind it
+   and a shimmer through the wordmark */
+.brand-mark{background-image:linear-gradient(115deg,#c8ff2e 0%,#eeffb8 24%,#c8ff2e 46%,#a8ff3d 68%,#c8ff2e 100%);background-size:280% 100%;animation:brandLiquid 7s ease-in-out infinite,brandGlow 5.5s ease-in-out infinite}
+.brand-text em{background-image:linear-gradient(90deg,var(--pink) 0%,#ff9ccb 35%,var(--pink) 60%,#ff5aa4 85%,var(--pink) 100%);background-size:220% 100%;animation:brandSheen 6s linear infinite}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .brand-text em{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+}
+@keyframes brandLiquid{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes brandGlow{0%,100%{box-shadow:3px 3px 0 var(--pink)}50%{box-shadow:3px 3px 0 var(--pink),0 0 18px rgba(200,255,46,.5)}}
+@keyframes brandSheen{0%{background-position:0% 50%}100%{background-position:220% 50%}}
