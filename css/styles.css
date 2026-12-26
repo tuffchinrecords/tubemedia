@@ -573,3 +573,8 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .tc-thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .tc-title{color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;line-height:1.3}
 .tc-title:hover,.tc-title:focus{color:var(--lime);text-decoration:underline}
+/* the same wet highlight on every panel and control across the site */
+.card,.news-card,.hot-card,.a100-row,.tc-item,.note-box,.stat{background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 42%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.field input,.field select,.field textarea,.tpl,.nav-toggle,.lang-btn{background-image:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%,rgba(0,0,0,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 1px 0 rgba(0,0,0,.35)}
+.field input:focus,.field select:focus,.field textarea:focus,.tpl:focus{box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 0 3px rgba(200,255,46,.2)}
+.sky-btn,.chip,.hero-trust li,.sky-loc{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,0,.45)}
