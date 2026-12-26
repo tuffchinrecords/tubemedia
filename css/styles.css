@@ -581,10 +581,7 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 /* the logo breathes: a slow liquid shine across the mark, a pulse of glow behind it
    and a shimmer through the wordmark */
 .brand-mark{background-image:linear-gradient(115deg,#c8ff2e 0%,#eeffb8 24%,#c8ff2e 46%,#a8ff3d 68%,#c8ff2e 100%);background-size:280% 100%;animation:brandLiquid 7s ease-in-out infinite,brandGlow 5.5s ease-in-out infinite}
-.brand-text em{background-image:linear-gradient(90deg,var(--pink) 0%,#ff9ccb 35%,var(--pink) 60%,#ff5aa4 85%,var(--pink) 100%);background-size:220% 100%;animation:brandSheen 6s linear infinite}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .brand-text em{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-}
+.brand-text em{animation:brandEmGlow 5.5s ease-in-out infinite}
 @keyframes brandLiquid{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 @keyframes brandGlow{0%,100%{box-shadow:3px 3px 0 var(--pink)}50%{box-shadow:3px 3px 0 var(--pink),0 0 18px rgba(200,255,46,.5)}}
-@keyframes brandSheen{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes brandEmGlow{0%,100%{text-shadow:0 0 0 rgba(255,46,136,0)}50%{text-shadow:0 0 12px rgba(255,46,136,.65)}}
