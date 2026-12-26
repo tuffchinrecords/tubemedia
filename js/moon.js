@@ -7,61 +7,91 @@
 
   const RAD = Math.PI / 180;
   const SYNODIC = 29.530588853; /* days between one new moon and the next */
-  const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14); /* a known new moon */
   const J2000 = 2451545.0;
 
   /* ---------------- the maths ---------------- */
 
   const jdOf = (ms) => ms / 86400000 + 2440587.5;
-
-  const moonAge = (ms) => {
-    const d = (ms - NEW_MOON) / 86400000;
-    return ((d % SYNODIC) + SYNODIC) % SYNODIC;
-  };
-  const illumination = (age) => 0.5 * (1 - Math.cos((2 * Math.PI * age) / SYNODIC));
-  const PHASE_NAMES = [
-    'New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous',
-    'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'
-  ];
-  const phaseName = (age) => {
-    const f = age / SYNODIC;
-    if (f < 0.015 || f > 0.985) return PHASE_NAMES[0];
-    if (Math.abs(f - 0.25) < 0.015) return PHASE_NAMES[2];
-    if (Math.abs(f - 0.5) < 0.015) return PHASE_NAMES[4];
-    if (Math.abs(f - 0.75) < 0.015) return PHASE_NAMES[6];
-    return PHASE_NAMES[f < 0.25 ? 1 : f < 0.5 ? 3 : f < 0.75 ? 5 : 7];
-  };
-
   const norm360 = (x) => ((x % 360) + 360) % 360;
 
   /* Sun: standard low-precision series (good to about 0.01°) */
-  const sunRaDec = (d) => {
+  const sunPos = (d) => {
     const L = 280.460 + 0.9856474 * d;
     const g = (357.528 + 0.9856003 * d) * RAD;
     const lambda = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * RAD;
     const eps = (23.439 - 0.0000004 * d) * RAD;
     const ra = (Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda)) / RAD + 360) % 360;
     const dec = Math.asin(Math.sin(eps) * Math.sin(lambda)) / RAD;
-    return { ra, dec };
+    return { ra, dec, lon: norm360(lambda / RAD) };
   };
 
   /* Moon: the main terms of the lunar longitude and latitude series
      (Meeus, short form) — within a degree or two, plenty for a sky wheel */
-  const moonRaDec = (d) => {
+  const moonPos = (d) => {
     const Lp = 218.316 + 13.176396 * d;
     const Mp = (134.963 + 13.064993 * d) * RAD;
     const F = (93.272 + 13.229350 * d) * RAD;
     const D = (297.850 + 12.190749 * d) * RAD;
     const Ms = (357.529 + 0.98560028 * d) * RAD;
-    const lon = (Lp + 6.289 * Math.sin(Mp) + 1.274 * Math.sin(2 * D - Mp) +
+    const lonDeg = norm360(Lp + 6.289 * Math.sin(Mp) + 1.274 * Math.sin(2 * D - Mp) +
       0.658 * Math.sin(2 * D) + 0.214 * Math.sin(2 * Mp) -
-      0.186 * Math.sin(Ms) - 0.114 * Math.sin(2 * F)) * RAD;
-    const lat = (5.128 * Math.sin(F) + 0.281 * Math.sin(Mp + F) -
-      0.278 * Math.sin(F - Mp) - 0.173 * Math.sin(2 * D - F)) * RAD;
+      0.186 * Math.sin(Ms) - 0.114 * Math.sin(2 * F));
+    const latDeg = 5.128 * Math.sin(F) + 0.281 * Math.sin(Mp + F) -
+      0.278 * Math.sin(F - Mp) - 0.173 * Math.sin(2 * D - F);
+    const lon = lonDeg * RAD;
+    const lat = latDeg * RAD;
     const eps = (23.439 - 0.0000004 * d) * RAD;
     const ra = (Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps), Math.cos(lon)) / RAD + 360) % 360;
     const dec = Math.asin(Math.sin(lat) * Math.cos(eps) + Math.cos(lat) * Math.sin(eps) * Math.sin(lon)) / RAD;
-    return { ra, dec };
+    return { ra, dec, lon: lonDeg, lat: latDeg };
+  };
+
+  /* The Moon's phase is taken from its real elongation from the Sun — 0° new
+     moon, 90° first quarter, 180° full, 270° last quarter — so the disc, the
+     name and the positions on the wheel all agree with each other and with
+     the sky, whatever the Moon's distance is doing that month. */
+  const PHASE_NAMES = [
+    'New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous',
+    'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'
+  ];
+  const phaseName = (f) => {
+    if (f < 0.015 || f > 0.985) return PHASE_NAMES[0];
+    if (Math.abs(f - 0.25) < 0.015) return PHASE_NAMES[2];
+    if (Math.abs(f - 0.5) < 0.015) return PHASE_NAMES[4];
+    if (Math.abs(f - 0.75) < 0.015) return PHASE_NAMES[6];
+    return PHASE_NAMES[f < 0.25 ? 1 : f < 0.5 ? 3 : f < 0.75 ? 5 : 7];
+  };
+  const phaseAt = (ms) => {
+    const d = jdOf(ms) - J2000;
+    const sun = sunPos(d);
+    const moon = moonPos(d);
+    const el = norm360(moon.lon - sun.lon);
+    const cosSep = Math.max(-1, Math.min(1, Math.cos(moon.lat * RAD) * Math.cos(el * RAD)));
+    return {
+      el,
+      k: 0.5 * (1 - cosSep),
+      age: (el / 360) * SYNODIC,
+      waxing: el < 180,
+      name: phaseName(el / 360)
+    };
+  };
+
+  /* The moment the Moon next reaches a phase (0 = new, 180 = full), by a few
+     Newton steps on the real elongation rather than the mean lunar month. */
+  const nextPhase = (ms, target) => {
+    let t = ms;
+    for (let i = 0; i < 5; i += 1) {
+      const nowD = jdOf(t) - J2000;
+      const el = norm360(moonPos(nowD).lon - sunPos(nowD).lon);
+      const delta = norm360(target - el);
+      if (delta < 0.01) return t;
+      const laterD = jdOf(t + 6 * 3600000) - J2000;
+      const el2 = norm360(moonPos(laterD).lon - sunPos(laterD).lon);
+      let rate = ((el2 - el + 540) % 360) - 180; /* degrees moved in six hours */
+      if (rate <= 0) rate = (360 / SYNODIC) * 0.25; /* the mean rate, if it stalls */
+      t += (delta / rate) * 6 * 3600000;
+    }
+    return t;
   };
 
   const moonDistance = (d) => {
@@ -86,8 +116,8 @@
   const bodyAt = (ms, latDeg, lonDeg) => {
     const jd = jdOf(ms);
     const d = jd - J2000;
-    const s = sunRaDec(d);
-    const m = moonRaDec(d);
+    const s = sunPos(d);
+    const m = moonPos(d);
     return {
       sun: horizon(s.ra, s.dec, latDeg, lonDeg, jd),
       moon: horizon(m.ra, m.dec, latDeg, lonDeg, jd),
@@ -95,22 +125,24 @@
     };
   };
 
-  /* next rise or set of a body, by walking the next 26 hours in 5-minute steps */
-  const nextCrossing = (ms, latDeg, lonDeg, body, wantRise) => {
+  /* next rise and set of a body, found in one walk through the next 26 hours
+     in 5-minute steps */
+  const nextRiseSet = (ms, latDeg, lonDeg, body) => {
     const HORIZON = body === 'sun' ? -0.833 : 0.125; /* refraction and the Moon's radius */
     const step = 5 * 60000;
     let prev = null;
-    for (let i = 0; i <= 26 * 12; i += 1) {
+    let rise = null;
+    let set = null;
+    for (let i = 0; i <= 26 * 12 && (rise === null || set === null); i += 1) {
       const t = ms + i * step;
-      const alt = bodyAt(t, latDeg, lonDeg)[body].alt;
+      const up = bodyAt(t, latDeg, lonDeg)[body].alt > HORIZON;
       if (prev !== null) {
-        const up = alt > HORIZON;
-        if (wantRise && !prev && up) return t;
-        if (!wantRise && prev && !up) return t;
+        if (rise === null && !prev && up) rise = t;
+        if (set === null && prev && !up) set = t;
       }
-      prev = alt > HORIZON;
+      prev = up;
     }
-    return null;
+    return { rise, set };
   };
 
   /* ---------------- formatting ---------------- */
@@ -163,12 +195,12 @@
     return { ctx, w, h };
   };
 
-  const drawMoonDisc = (canvas, age) => {
+  const drawMoonDisc = (canvas, phase) => {
     const box = fit(canvas);
     if (!box) return;
     const { ctx, w, h } = box;
-    const k = illumination(age);
-    const waxing = age < SYNODIC / 2;
+    const k = phase.k;
+    const waxing = phase.waxing;
     const r = Math.min(w, h) * 0.42;
     const cx = w / 2;
     const cy = h / 2;
@@ -240,8 +272,11 @@
     const { ctx, w, h } = box;
     const cx = w / 2;
     const cy = h / 2 + (h * 0.02);
-    const R = Math.min(w, h) * 0.42;
+    /* a little smaller than the box so the compass ring and its labels fit
+       inside the canvas on the shortest screens too */
+    const R = Math.min(w, h) * 0.38;
     const pos = bodyAt(ms, latDeg, lonDeg);
+    const ph = phaseAt(ms);
 
     /* sky tint from the Sun's height */
     const sunAlt = pos.sun.alt;
@@ -358,8 +393,7 @@
     if (pos.moon.alt > -1) {
       const p = at(pos.moon.alt, pos.moon.az);
       const mr = Math.max(7, R * 0.07);
-      const age = moonAge(ms);
-      const k = illumination(age);
+      const k = ph.k;
       const g = ctx.createRadialGradient(p.x, p.y, mr * 0.8, p.x, p.y, mr * 3);
       g.addColorStop(0, 'rgba(214,220,255,' + (0.16 + 0.3 * k).toFixed(3) + ')');
       g.addColorStop(1, 'rgba(214,220,255,0)');
@@ -367,10 +401,9 @@
       ctx.arc(p.x, p.y, mr * 3, 0, Math.PI * 2);
       ctx.fillStyle = g;
       ctx.fill();
-      const waxing = age < SYNODIC / 2;
       ctx.save();
       ctx.translate(p.x, p.y);
-      if (!waxing) ctx.scale(-1, 1);
+      if (!ph.waxing) ctx.scale(-1, 1);
       ctx.beginPath();
       ctx.arc(0, 0, mr, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(20,22,32,.85)';
@@ -445,42 +478,39 @@
     };
 
     const paintInfo = (ms) => {
-      const age = moonAge(ms);
-      const k = illumination(age);
-      const waxing = age < SYNODIC / 2;
-      const nextFull = ms + ((SYNODIC / 2 - age + SYNODIC) % SYNODIC) * 86400000;
-      const nextNew = ms + ((SYNODIC - age) % SYNODIC) * 86400000;
+      const ph = phaseAt(ms);
+      const nextFull = nextPhase(ms, 180);
+      const nextNew = nextPhase(ms, 0);
       const pos = bodyAt(ms, lat, lon);
+      const when = (t) => new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
       if (clockEl) clockEl.innerHTML = '<strong>' + clockOf(ms) + '</strong> local';
       if (dateEl) dateEl.textContent = dateOf(ms);
       if (placeEl) placeEl.textContent = placeName;
-      if (phaseEl) phaseEl.textContent = phaseName(age) + (waxing ? ' · growing' : age > SYNODIC / 2 ? ' · shrinking' : '');
-      if (illumEl) illumEl.textContent = Math.round(k * 100) + '% lit · ' + age.toFixed(1) + ' days into the lunar month';
+      if (phaseEl) phaseEl.textContent = ph.name + (ph.waxing ? ' · growing' : ' · shrinking');
+      if (illumEl) illumEl.textContent = Math.round(ph.k * 100) + '% lit · ' + ph.age.toFixed(1) + ' days into the lunar month';
 
       if (readout) {
-        const sunRise = nextCrossing(ms, lat, lon, 'sun', true);
-        const sunSet = nextCrossing(ms, lat, lon, 'sun', false);
-        const moonRise = nextCrossing(ms, lat, lon, 'moon', true);
-        const moonSet = nextCrossing(ms, lat, lon, 'moon', false);
+        const sunRS = nextRiseSet(ms, lat, lon, 'sun');
+        const moonRS = nextRiseSet(ms, lat, lon, 'moon');
         readout.textContent = '';
-        readout.appendChild(row('Moon phase', phaseName(age) + ' — ' + Math.round(k * 100) + '% illuminated'));
-        readout.appendChild(row('Moon age', age.toFixed(1) + ' days since new moon'));
-        readout.appendChild(row('Next full moon', new Date(nextFull).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' (' + agoOf(nextFull) + ')'));
-        readout.appendChild(row('Next new moon', new Date(nextNew).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' (' + agoOf(nextNew) + ')'));
+        readout.appendChild(row('Moon phase', ph.name + ' — ' + Math.round(ph.k * 100) + '% illuminated'));
+        readout.appendChild(row('Moon age', ph.age.toFixed(1) + ' days since new moon'));
+        readout.appendChild(row('Next full moon', when(nextFull) + ' (' + agoOf(nextFull) + ')'));
+        readout.appendChild(row('Next new moon', when(nextNew) + ' (' + agoOf(nextNew) + ')'));
         readout.appendChild(row('Moon now', (pos.moon.alt > 0 ? Math.round(pos.moon.alt) + '° above the horizon, ' + dirOf(pos.moon.az) : Math.round(-pos.moon.alt) + '° below the horizon') + ' · ' + pos.distance.toLocaleString() + ' km away'));
-        readout.appendChild(row('Moonrise', whenOf(moonRise)));
-        readout.appendChild(row('Moonset', whenOf(moonSet)));
+        readout.appendChild(row('Moonrise', whenOf(moonRS.rise)));
+        readout.appendChild(row('Moonset', whenOf(moonRS.set)));
         readout.appendChild(row('Sun now', pos.sun.alt > 0 ? Math.round(pos.sun.alt) + '° above the horizon, ' + dirOf(pos.sun.az) : Math.round(-pos.sun.alt) + '° below the horizon'));
-        readout.appendChild(row('Sunrise', whenOf(sunRise)));
-        readout.appendChild(row('Sunset', whenOf(sunSet)));
+        readout.appendChild(row('Sunrise', whenOf(sunRS.rise)));
+        readout.appendChild(row('Sunset', whenOf(sunRS.set)));
         readout.appendChild(row('Place', placeName + ' · ' + lat.toFixed(2) + '°, ' + lon.toFixed(2) + '°'));
       }
     };
 
     const paintScene = (ms) => {
       if (wheel) drawWheel(wheel, ms, lat, lon);
-      if (disc) drawMoonDisc(disc, moonAge(ms));
+      if (disc) drawMoonDisc(disc, phaseAt(ms));
     };
 
     const paint = (ms) => {
@@ -507,6 +537,7 @@
         speed = SPEEDS[idx].s;
         if (speedOut) speedOut.textContent = SPEEDS[idx].label;
         if (speed === 1) simMs = Date.now();
+        paint(simMs);
       });
     }
     const nowBtn = $('#mn-now');
@@ -536,15 +567,23 @@
           geoBtn.textContent = 'Using your location';
           paint(simMs);
         }, () => {
-          geoBtn.textContent = 'Location blocked — using ' + PLACE.name;
+          geoBtn.textContent = 'Location blocked';
         }, { timeout: 10000, maximumAge: 600000 });
       });
     }
 
     paint(simMs);
+    window.addEventListener('resize', () => paint(simMs));
     if (reduce) {
-      /* one still frame, refreshed every half minute so the clock stays true */
-      setInterval(() => { simMs = Date.now(); paint(simMs); }, 30000);
+      /* a still frame, stepped once a second so the clock, the slider and the
+         dates still move without running an animation */
+      let lastStep = Date.now();
+      setInterval(() => {
+        const now = Date.now();
+        simMs = speed === 1 ? now : simMs + (now - lastStep) * speed;
+        lastStep = now;
+        paint(simMs);
+      }, 1000);
     } else {
       requestAnimationFrame(frame);
     }
@@ -553,16 +592,14 @@
   const setupMini = () => {
     const text = $('#mn-mini-text');
     const paint = () => {
-      const ms = Date.now();
-      drawMoonDisc(miniWheel, moonAge(ms));
-      if (text) {
-        const age = moonAge(ms);
-        text.textContent = phaseName(age) + ' · ' + Math.round(illumination(age) * 100) + '% lit';
-      }
+      const ph = phaseAt(Date.now());
+      drawMoonDisc(miniWheel, ph);
+      if (text) text.textContent = ph.name + ' · ' + Math.round(ph.k * 100) + '% lit';
     };
     paint();
     /* the phase moves slowly, so a refresh once a minute keeps the disc true */
     setInterval(paint, 60000);
+    window.addEventListener('resize', paint);
   };
 
   if (wheel) setup();
