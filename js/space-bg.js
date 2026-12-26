@@ -23,6 +23,16 @@
   const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const lowPower = !!((navigator.deviceMemory && navigator.deviceMemory <= 2)
     || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3));
+  /* how sharp the sky is painted: 2x on a phone that can carry it, so the
+     stars, the Moon and the Earth stay crisp on a retina screen, 1.5x on a
+     modest one and less again on a device that asks for fewer pixels */
+  const pickDpr = () => {
+    const raw = window.devicePixelRatio || 1;
+    if (lowPower) return Math.min(raw, 1.25);
+    const cores = navigator.hardwareConcurrency || 4;
+    const mem = navigator.deviceMemory || 4;
+    return Math.min(raw, mem >= 4 && cores >= 4 ? 2 : 1.5);
+  };
 
   /* ---- the real sky over the reader's place, at this moment ---- */
   const RAD = Math.PI / 180;
@@ -719,10 +729,10 @@
   };
 
   /* ---- the Moon's frame: a full sphere, lit to tonight's phase, libration-turning ---- */
-  let moonCan = null, moonCtx = null, moonImg = null, moonBox = 0, moonScale = 1;
+  let moonCan = null, moonCtx = null, moonImg = null, moonBox = 0, moonScale = 1, moonKey = '';
   const renderMoon = (cx, cy, spin, tilt, light) => {
     const L = light || SUN;
-    const ms = Math.min(dpr, lowPower ? 1 : 1.6);
+    const ms = Math.min(dpr, lowPower ? 1 : 2);
     const R = Math.max(4, mr * ms);
     const box = Math.round(R * 2 + 4);
     if (!moonCan || moonBox !== box) {
@@ -731,8 +741,18 @@
       moonCtx = moonCan.getContext('2d');
       moonImg = moonCtx.createImageData(box, box);
       moonBox = box;
+      moonKey = '';
     }
     moonScale = ms;
+    /* the disc is painted again only when its turn or its light has moved a
+       step worth seeing, so most frames just lay the same picture down */
+    const key = Math.round(spin * 200) + '|' + Math.round(tilt * 200) + '|' +
+      Math.round(L.x * 160) + '|' + Math.round(L.y * 160) + '|' + Math.round(L.z * 160);
+    if (key === moonKey) {
+      ctx.drawImage(moonCan, cx - box / (2 * ms), cy - box / (2 * ms), box / ms, box / ms);
+      return;
+    }
+    moonKey = key;
     const data = moonImg.data;
     const c0 = box / 2;
     const cs = Math.cos(spin), ss = Math.sin(spin);
@@ -803,7 +823,7 @@
      deep orange at the limb, with the faint mottle of its granulation ---- */
   let sunCan = null, sunCtx = null, sunImg = null, sunBox = 0, sunS = 1, sunAng = 0;
   const renderSun = (cx, cy, t) => {
-    const ms = Math.min(dpr, lowPower ? 1 : 1.6);
+    const ms = Math.min(dpr, lowPower ? 1 : 2);
     const R = Math.max(5, mr * 0.44 * ms);
     const box = Math.round(R * 2 + 4);
     /* the surface turns about once every five minutes, in small steps */
@@ -1177,9 +1197,9 @@
     const r = hero.getBoundingClientRect();
     W = Math.max(240, Math.round(hero.clientWidth || r.width || 320));
     H = Math.max(220, Math.round(hero.clientHeight || r.height || 420));
-    /* the backdrop is a soft, slow picture behind the headline: at 1.5x it looks
-       the same and paints a third fewer pixels than at a phone's full 2x */
-    dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.5);
+    /* sharp where the screen can show it: the drawing is capped so a mid-range
+       phone never pays for pixels no one can see */
+    dpr = pickDpr();
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1193,7 +1213,7 @@
     fadeBot.addColorStop(0, 'rgba(10,10,12,0)');
     fadeBot.addColorStop(1, 'rgba(10,10,12,.96)');
     stars = buildStars(dpr);
-    buildEarthBall(Math.min(dpr, lowPower ? 1 : 1.5));
+    buildEarthBall(dpr);
     sky.baked = { x: SUN.x, y: SUN.y, z: SUN.z };
     clouds = null;
     cOffset = 0;
@@ -1233,7 +1253,7 @@
     const b = sky.baked;
     if (earth && (!b || (SUN.x * b.x + SUN.y * b.y + SUN.z * b.z) < 0.9975)) {
       sky.baked = { x: SUN.x, y: SUN.y, z: SUN.z };
-      buildEarthBall(Math.min(dpr, lowPower ? 1 : 1.5));
+      buildEarthBall(dpr);
       clouds = null;
       renderClouds(dpr);
     }
@@ -1305,7 +1325,10 @@
     const at = (a, rr) => ({ x: cx + Math.sin(a) * R * rr, y: cy - Math.cos(a) * R * rr });
     const sprW = aurSprW / aurSprSc, sprH = aurSprH / aurSprSc;
     const span = 1.34;
-    const ow = Math.max(1, Math.round(W * dpr)), oh = Math.max(1, Math.round(H * dpr));
+    /* the curtains are soft light, so they are laid down at 1.5x at most even
+       on a screen painted at 2x: the glow is the same and the fill is smaller */
+    const ad = Math.min(dpr, 1.5);
+    const ow = Math.max(1, Math.round(W * ad)), oh = Math.max(1, Math.round(H * ad));
     if (!aurOff || aurOffW !== ow || aurOffH !== oh) {
       aurOff = document.createElement('canvas');
       aurOff.width = ow;
@@ -1320,7 +1343,7 @@
       const g = aurOffCtx;
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, ow, oh);
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.setTransform(ad, 0, 0, ad, 0, 0);
       g.globalCompositeOperation = 'lighter';
       /* two ovals, the bright main one near the limb and a fainter one lower
          down, the way a display often comes in more than one band */
@@ -1374,7 +1397,7 @@
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, W, H);
     /* stars and the Milky Way: out only while the Sun is down */
-    if (stars) {
+    if (stars && sky.night > 0.01) {
       ctx.globalAlpha = sky.night;
       ctx.drawImage(stars, 0, 0, W, H);
       ctx.globalAlpha = 1;
@@ -1472,12 +1495,14 @@
     if (!running) return;
     raf = window.requestAnimationFrame(frame);
     if (!onScreen || document.hidden) return;
-    if (now - last < (lowPower ? 42 : 32)) return;
+    if (now - last < (lowPower ? 42 : dpr > 1.75 ? 38 : 32)) return;
     last = now;
     /* the loop opens with the Moon already up near the Earth and the rocket lifting off */
     const t = performance.now() - t0;
-    /* the Earth turns slowly in view, and the clouds drift faster over it */
-    if (now - lastTurn > (lowPower ? 420 : 190)) {
+    /* the Earth turns slowly in view, and the clouds drift faster over it;
+       a finely painted Earth is redrawn a little less often so the work per
+       second stays the same as on a coarser screen */
+    if (now - lastTurn > (lowPower ? 420 : dpr > 1.75 ? 250 : 190)) {
       lastTurn = now;
       eRotU += lowPower ? 0.34 : 0.25;
       if (eRotU >= EW) eRotU -= EW;
@@ -1515,7 +1540,7 @@
       const r = hero.getBoundingClientRect();
       const w = Math.max(240, Math.round(hero.clientWidth || r.width || 320));
       const h = Math.max(220, Math.round(hero.clientHeight || r.height || 420));
-      const d = Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.5);
+      const d = pickDpr();
       if (w === W && h === H && d === dpr) return;
       size();
       if (running) last = 0; else still();

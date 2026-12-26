@@ -538,7 +538,7 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .section-head h2,.page-hero h1,.hot-card strong{text-wrap:balance}
 /* dancehall Artist 100 chart */
 .a100-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.6rem}
-.a100-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem;align-items:start;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:.8rem .9rem}
+.a100-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem;align-items:start;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:.8rem .9rem;content-visibility:auto;contain-intrinsic-size:auto 92px}
 .a100-rank{font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--lime);min-width:2.2ch;text-align:right}
 .a100-body{min-width:0}
 .a100-name{margin:0;font-weight:800;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline}

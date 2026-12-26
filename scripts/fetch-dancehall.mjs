@@ -344,6 +344,17 @@ const lightUrl = (url, w, h, q) => {
   const bare = url.replace(/^https?:\/\//i, '');
   return 'https://images.weserv.nl/?url=' + encodeURIComponent(bare) + '&w=' + w + '&h=' + h + '&fit=cover&output=webp&q=' + q;
 };
+/* the same picture at three widths: the browser takes the smallest file that
+   is still sharp on its own screen, so a slow phone stays light while a retina
+   screen gets a crisp cover instead of a stretched one */
+const srcSetFor = (url, w, h, q, small, large) => {
+  if (!/^https?:\/\//i.test(url || '')) return '';
+  if (url.indexOf('images.weserv.nl') > -1) return '';
+  const at = (ww) => lightUrl(url, ww, Math.round((ww * h) / w), q);
+  const list = [[small, at(small)], [w, at(w)], [large, at(large)]];
+  return ' srcset="' + esc(list.map((p) => p[1] + ' ' + p[0] + 'w').join(', ')) +
+    '" sizes="(max-width:620px) 92vw, ' + w + 'px"';
+};
 /* no picture from the publisher: a made-in-house cover in the site's colours,
    chosen from the headline so the row does not look stamped out */
 const COVERS = [
@@ -573,7 +584,7 @@ const main = async () => {
 <meta name="twitter:image" content="${social}">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-${styleHtml}
+${lead ? '<link rel="preconnect" href="https://images.weserv.nl" crossorigin>\n' : ''}${styleHtml}
 <script type="application/ld+json">${ld}</script>
 </head>
 <body data-page="dancehall">
@@ -593,7 +604,7 @@ ${headerHtml}
   <section class="section">
     <div class="wrap wrap--narrow">
       <article class="article dh-post">
-${lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '" alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high"></figure>\n' : ''}${paras}
+${lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '"' + srcSetFor(item.image, 800, 450, 70, 480, 1200) + ' alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high"></figure>\n' : ''}${paras}
         <p class="dh-post-credit">Read the full story at <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${source} ↗</a></p>
         <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
       </article>
@@ -721,7 +732,7 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     const cover = coverFor(it);
     const imageHtml = thumb
       ? '<a class="dh-thumb" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true">' +
-        '<img src="' + esc(thumb) + '" alt="" width="640" height="360" loading="lazy" decoding="async"></a>'
+        '<img src="' + esc(thumb) + '"' + srcSetFor(it.image, 640, 360, 64, 320, 960) + ' alt="" width="640" height="360" loading="lazy" decoding="async"></a>'
       : '<a class="dh-thumb dh-thumb--art" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true" style="--g1:' + cover[0] + ';--g2:' + cover[1] + '">' +
         '<span class="dh-art-brand">Tube<em>Media</em></span>' +
         '<span class="dh-art-src">' + source + '</span></a>';
