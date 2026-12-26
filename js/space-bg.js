@@ -1428,7 +1428,7 @@
              tallest where the display is strongest, fading out toward space */
           const hR = (0.02 + 0.13 * Math.pow(band, 1.1)) * (0.45 + 0.55 * noise2(a * 11 - now * 0.0007, 8.1, 33));
           const sway = at(a + 0.014 * Math.sin(a * 12 + now * 0.0004), rho0 + hR);
-          g.strokeStyle = 'rgba(84,255,166,' + (0.5 * bright).toFixed(3) + ')';
+          g.strokeStyle = 'rgba(84,255,166,' + (0.72 * bright).toFixed(3) + ')';
           g.lineWidth = Math.max(1.2, R * 0.026);
           g.beginPath();
           g.moveTo(base.x, base.y);
@@ -1436,13 +1436,13 @@
           g.stroke();
           /* the soft bloom and the bright lower edge along the oval itself */
           const edge = at(a + da, rho0);
-          g.strokeStyle = 'rgba(64,250,150,' + (0.17 * bright).toFixed(3) + ')';
+          g.strokeStyle = 'rgba(64,250,150,' + (0.24 * bright).toFixed(3) + ')';
           g.lineWidth = Math.max(2, R * 0.085);
           g.beginPath();
           g.moveTo(base.x, base.y);
           g.lineTo(edge.x, edge.y);
           g.stroke();
-          g.strokeStyle = 'rgba(140,255,196,' + (0.42 * bright).toFixed(3) + ')';
+          g.strokeStyle = 'rgba(150,255,200,' + (0.6 * bright).toFixed(3) + ')';
           g.lineWidth = Math.max(1, R * 0.011);
           g.beginPath();
           g.moveTo(base.x, base.y);
@@ -1451,7 +1451,7 @@
           /* the violet of the thin air at the top of the tallest curtains */
           if (hR > 0.075) {
             const mid = at(a, rho0 + hR * 0.5);
-            g.strokeStyle = 'rgba(172,104,255,' + (0.3 * bright).toFixed(3) + ')';
+            g.strokeStyle = 'rgba(176,110,255,' + (0.4 * bright).toFixed(3) + ')';
             g.lineWidth = Math.max(1, R * 0.012);
             g.beginPath();
             g.moveTo(mid.x, mid.y);
