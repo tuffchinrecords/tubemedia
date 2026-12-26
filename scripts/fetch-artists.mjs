@@ -161,13 +161,17 @@ indexHtml = indexHtml.replace(/<p class="form-note" id="a100-src">[^<]*<\/p>/,
 const postPath = path.join(ROOT, 'dancehall/artist-100.html');
 let postHtml = await readFile(postPath, 'utf8');
 postHtml = between(postHtml, '<!-- a100post:start -->', '<!-- a100post:end -->', rows.map(rowLong).join('\n'));
-postHtml = postHtml.replace(/for the week of [A-Za-z]+ \d{1,2}, \d{4}/g, 'for the ' + esc(week.toLowerCase().replace(/^week of /, 'week of ')));
-postHtml = postHtml.replace(/week of [A-Za-z]+ \d{1,2}, \d{4}(?=[^<]*<\/p><\/div>)/, esc(week.toLowerCase()));
+const weekText = week.replace(/^Week of\s+/i, '').trim();   /* "December 21, 2026" */
+postHtml = postHtml.replace(/for the week of [A-Za-z]+ \d{1,2}, \d{4}/g, 'for the week of ' + weekText);
+postHtml = postHtml.replace(/Rankings: Artist 100, week of [A-Za-z]+ \d{1,2}, \d{4}/, 'Rankings: Artist 100, week of ' + weekText);
 
 /* ---------------- TuffChin Records releases ---------------- */
 let feed = [];
-try { feed = JSON.parse(await readFile(path.join(ROOT, 'dancehall.json'), 'utf8')); } catch (e) { feed = []; }
-const tuff = (Array.isArray(feed) ? feed : []).filter((it) => it && it.promo).slice(0, 12);
+try {
+  const raw = JSON.parse(await readFile(path.join(ROOT, 'dancehall.json'), 'utf8'));
+  feed = Array.isArray(raw) ? raw : (raw.items || []);
+} catch (e) { feed = []; }
+const tuff = feed.filter((it) => it && (it.promo || it.source === 'TuffChin Records')).slice(0, 12);
 const chartNames = new Map(rows.map((r) => [r.name.toLowerCase(), r]));
 const collabs = [];
 for (const it of tuff) {
@@ -178,9 +182,12 @@ for (const it of tuff) {
   }
 }
 const tuffRows = tuff.map((it) => {
-  const thumb = it.thumb ? String(it.thumb).replace(/^https?:\/\//, '') : '';
-  const img = thumb ? '<a class="tc-thumb" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">'
-    + '<img src="https://images.weserv.nl/?url=' + encodeURIComponent(thumb) + '&w=320&h=180&fit=cover&output=webp&q=66" alt="' + esc(it.title) + '" width="320" height="180" loading="lazy" decoding="async"></a>' : '';
+  const thumb = it.thumb ? String(it.thumb) : '';
+  const src = /^https:\/\/images\.weserv\.nl\//.test(thumb)
+    ? thumb.replace('&amp;', '&')
+    : (thumb ? 'https://images.weserv.nl/?url=' + encodeURIComponent(thumb.replace(/^https?:\/\//, '')) + '&w=320&h=180&fit=cover&output=webp&q=66' : '');
+  const img = src ? '<a class="tc-thumb" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">'
+    + '<img src="' + esc(src) + '" alt="' + esc(it.title) + '" width="320" height="180" loading="lazy" decoding="async"></a>' : '';
   return '<li class="tc-item">' + img + '<a class="tc-title" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a></li>';
 }).join('\n');
 const collabLine = collabs.length
@@ -197,7 +204,16 @@ if (DRY) {
   console.log(out.rows.slice(0, 5));
   process.exit(0);
 }
-await writeFile(jsonPath, JSON.stringify(out, null, 1) + '\n');
+/* one row per line, so the file stays small and the diffs stay readable */
+const text = '{\n'
+  + '  "week": ' + JSON.stringify(out.week) + ',\n'
+  + '  "source": ' + JSON.stringify(out.source) + ',\n'
+  + '  "about": ' + JSON.stringify(out.about) + ',\n'
+  + '  "rows": [\n' + out.rows.map((r) => '    ' + JSON.stringify(r)).join(',\n') + '\n  ],\n'
+  + '  "wiki": ' + JSON.stringify(out.wiki) + '\n'
+  + '}\n';
+JSON.parse(text);
+await writeFile(jsonPath, text);
 await writeFile(indexPath, indexHtml);
 await writeFile(postPath, postHtml);
 await writeFile(tuffPath, tuffHtml);
