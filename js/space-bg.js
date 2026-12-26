@@ -1621,7 +1621,7 @@
 
   const still = () => {
     /* one true frame for the moment, with no motion at all */
-    paint(0, 0);
+    paint(0, performance.now());
   };
 
   const frame = (now) => {
