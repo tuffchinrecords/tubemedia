@@ -1446,6 +1446,10 @@
     aurSpr = c;
   };
 
+  /* the aurora is drawn into a full-resolution canvas a few times a second and
+     laid over the sky each frame, so the curtains keep moving while the frame
+     cost stays one picture */
+  let aurOff = null, aurOffCtx = null, aurOffW = 0, aurOffH = 0, aurT = -1;
   const drawAurora = (now) => {
     if (!earth || !eR) return;
     /* the lights only come out once it is properly dark where the reader is,
@@ -1457,42 +1461,61 @@
     const at = (a, rr) => ({ x: cx + Math.sin(a) * R * rr, y: cy - Math.cos(a) * R * rr });
     const sprW = aurSprW / aurSprSc, sprH = aurSprH / aurSprSc;
     const span = 1.34;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    /* two ovals, the bright main one near the limb and a fainter one lower
-       down, the way a display often comes in more than one band */
-    for (let layer = 0; layer < 2; layer += 1) {
-      const rho0 = layer === 0 ? 0.94 : 0.865;
-      const gain = layer === 0 ? 1 : 0.5;
-      const steps = layer === 0 ? (lowPower ? 96 : 150) : (lowPower ? 52 : 84);
-      const da = (2 * span) / steps;
-      for (let i = 0; i < steps; i += 1) {
-        const a = -span + da * (i + 0.5);
-        const b = at(a, rho0 + 0.005 * Math.sin(a * 5 + now * 0.0002 + layer));
-        if (b.x < -sprW || b.x > W + sprW) continue;
-        const dx = (b.x - cx) / R, dy = (b.y - cy) / R;
-        const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
-        const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
-        const night = 1 - smooth(0, 0.26, lit);
-        if (night < 0.03) continue;
-        /* broad glowing patches separated by dark gaps */
-        const patch = noise2(a * 3 + now * 0.00009 + 1.7 + layer * 2.1, 3.7 + layer, 5);
-        const band = Math.pow(0.22 + 0.78 * patch, 1.7);
-        if (band < 0.04) continue;
-        /* each curtain its own height and its own flicker */
-        const tall = noise2(a * 9 - now * 0.0006, 4.4, 21);
-        const flick = noise2(a * 46 + now * 0.0011, 9.1 + layer, 13);
-        const h = sprH * (0.34 + 0.66 * tall) * (0.45 + 0.55 * band) * (layer === 0 ? 1 : 0.72);
-        const alpha = Math.min(1, night * band * gain * (0.4 + 0.6 * flick) * 0.85 * vis);
-        if (alpha < 0.02 || h < 2) continue;
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        ctx.rotate(a);
-        ctx.globalAlpha = alpha;
-        ctx.drawImage(aurSpr, -sprW / 2, -h, sprW, h);
-        ctx.restore();
+    const ow = Math.max(1, Math.round(W * dpr)), oh = Math.max(1, Math.round(H * dpr));
+    if (!aurOff || aurOffW !== ow || aurOffH !== oh) {
+      aurOff = document.createElement('canvas');
+      aurOff.width = ow;
+      aurOff.height = oh;
+      aurOffCtx = aurOff.getContext('2d');
+      aurOffW = ow;
+      aurOffH = oh;
+      aurT = -1;
+    }
+    if (aurT < 0 || now - aurT > 66) {
+      aurT = now;
+      const g = aurOffCtx;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, ow, oh);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.globalCompositeOperation = 'lighter';
+      /* two ovals, the bright main one near the limb and a fainter one lower
+         down, the way a display often comes in more than one band */
+      for (let layer = 0; layer < 2; layer += 1) {
+        const rho0 = layer === 0 ? 0.94 : 0.865;
+        const gain = layer === 0 ? 1 : 0.5;
+        const steps = layer === 0 ? (lowPower ? 96 : 150) : (lowPower ? 52 : 84);
+        const da = (2 * span) / steps;
+        for (let i = 0; i < steps; i += 1) {
+          const a = -span + da * (i + 0.5);
+          const b = at(a, rho0 + 0.005 * Math.sin(a * 5 + now * 0.0002 + layer));
+          if (b.x < -sprW || b.x > W + sprW) continue;
+          const dx = (b.x - cx) / R, dy = (b.y - cy) / R;
+          const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+          const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
+          const night = 1 - smooth(0, 0.26, lit);
+          if (night < 0.03) continue;
+          /* broad glowing patches separated by dark gaps */
+          const patch = noise2(a * 3 + now * 0.00009 + 1.7 + layer * 2.1, 3.7 + layer, 5);
+          const band = Math.pow(0.22 + 0.78 * patch, 1.7);
+          if (band < 0.04) continue;
+          /* each curtain its own height and its own flicker */
+          const tall = noise2(a * 9 - now * 0.0006, 4.4, 21);
+          const flick = noise2(a * 46 + now * 0.0011, 9.1 + layer, 13);
+          const h = sprH * (0.34 + 0.66 * tall) * (0.45 + 0.55 * band) * (layer === 0 ? 1 : 0.72);
+          const alpha = Math.min(1, night * band * gain * (0.4 + 0.6 * flick) * 0.85 * vis);
+          if (alpha < 0.02 || h < 2) continue;
+          g.save();
+          g.translate(b.x, b.y);
+          g.rotate(a);
+          g.globalAlpha = alpha;
+          g.drawImage(aurSpr, -sprW / 2, -h, sprW, h);
+          g.restore();
+        }
       }
     }
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.drawImage(aurOff, 0, 0, W, H);
     ctx.restore();
   };
 
@@ -1605,7 +1628,7 @@
     if (!running) return;
     raf = window.requestAnimationFrame(frame);
     if (!onScreen || document.hidden) return;
-    if (now - last < 32) return;
+    if (now - last < (lowPower ? 42 : 32)) return;
     last = now;
     /* the loop opens with the Moon already up near the Earth and the rocket lifting off */
     const t = performance.now() - t0;
@@ -1616,10 +1639,10 @@
       if (eRotU >= EW) eRotU -= EW;
       turnEarth(eRotU);
     }
-    /* clouds creep across the Earth every sixth of a second */
-    if (!lowPower && now - lastCloud > 150) {
+    /* clouds creep across the Earth, a little slower on the smallest phones */
+    if (now - lastCloud > (lowPower ? 520 : 150)) {
       lastCloud = now;
-      cOffset += 0.36;
+      cOffset += lowPower ? 0.7 : 0.36;
       if (cOffset > EW) cOffset -= EW;
       renderClouds(dpr);
     }
