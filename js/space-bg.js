@@ -1390,11 +1390,11 @@
     const g = c.getContext('2d');
     /* the ray from its foot (bottom) up into space (top) */
     const vg = g.createLinearGradient(0, ch, 0, 0);
-    vg.addColorStop(0, 'rgba(168,255,220,0.95)');
-    vg.addColorStop(0.14, 'rgba(92,255,170,0.85)');
-    vg.addColorStop(0.45, 'rgba(66,244,168,0.36)');
-    vg.addColorStop(0.72, 'rgba(120,180,180,0.16)');
-    vg.addColorStop(0.88, 'rgba(196,84,150,0.1)');
+    vg.addColorStop(0, 'rgba(130,255,205,1)');
+    vg.addColorStop(0.16, 'rgba(74,255,158,0.95)');
+    vg.addColorStop(0.52, 'rgba(62,242,164,0.5)');
+    vg.addColorStop(0.78, 'rgba(120,180,180,0.2)');
+    vg.addColorStop(0.9, 'rgba(196,84,150,0.12)');
     vg.addColorStop(1, 'rgba(170,70,200,0)');
     g.fillStyle = vg;
     g.fillRect(0, 0, cw, ch);
@@ -1444,7 +1444,7 @@
         const tall = noise2(a * 9 - now * 0.0006, 4.4, 21);
         const flick = noise2(a * 46 + now * 0.0011, 9.1 + layer, 13);
         const h = sprH * (0.34 + 0.66 * tall) * (0.45 + 0.55 * band) * (layer === 0 ? 1 : 0.72);
-        const alpha = Math.min(1, night * band * gain * (0.3 + 0.7 * flick) * 0.6);
+        const alpha = Math.min(1, night * band * gain * (0.4 + 0.6 * flick) * 1.35);
         if (alpha < 0.02 || h < 2) continue;
         ctx.save();
         ctx.translate(b.x, b.y);
