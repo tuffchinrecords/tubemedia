@@ -614,6 +614,7 @@
         if (terms) col.insertBefore(a, terms); else col.appendChild(a);
       };
       add('dancehall/index.html', 'Dancehall timeline');
+      add('editorial.html', 'Editorial standards');
       add('answers.html', 'Answers');
       add('resources.html', 'Resources');
       add('tools/media-downloader.html', 'Media downloader');
@@ -793,7 +794,7 @@
        enough to hold them without covering content, and never on
        screens with no publisher content (sign-in, legal, 404). */
     const page = document.body.dataset.page || '';
-    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love'];
+    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love', 'sky', 'market', 'forex'];
     if (slotOk && !NO_RAIL.includes(page) && window.matchMedia) {
       const wide = window.matchMedia('(min-width: 1520px) and (min-height: 650px)');
       let built = false;
