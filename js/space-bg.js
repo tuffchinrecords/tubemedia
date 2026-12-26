@@ -451,6 +451,7 @@
     /* stars: many faint, a few bright, a touch of colour */
     const n = Math.round(Math.min(620, Math.max(180, W * H / 1500)));
     starList.length = 0;
+    twinkles.length = 0;
     for (let i = 0; i < n; i += 1) {
       const x = rnd() * W, y = rnd() * H * (horizon / H) + rnd() * H * 0.08;
       const t = rnd();
@@ -1309,9 +1310,9 @@
     sky.night = 1 - smooth(-13, -1, sp.alt);
     sky.warm = Math.exp(-Math.pow(sp.alt / 9, 2));
     const w = sky.warm;
-    sky.top = rgbOf([mixTo(1, 16, sky.day, 70 * w), mixTo(2, 52, sky.day, 18 * w), mixTo(10, 102, sky.day)]);
-    sky.mid = rgbOf([mixTo(4, 34, sky.day, 60 * w), mixTo(10, 92, sky.day, 16 * w), mixTo(23, 156, sky.day)]);
-    sky.bot = rgbOf([mixTo(8, 82, sky.day, 150 * w), mixTo(23, 146, sky.day, 55 * w), mixTo(38, 202, sky.day)]);
+    sky.top = rgbOf([mixTo(1, 9, sky.day, 70 * w), mixTo(2, 34, sky.day, 18 * w), mixTo(10, 72, sky.day)]);
+    sky.mid = rgbOf([mixTo(4, 22, sky.day, 60 * w), mixTo(10, 66, sky.day, 16 * w), mixTo(23, 116, sky.day)]);
+    sky.bot = rgbOf([mixTo(8, 54, sky.day, 150 * w), mixTo(23, 108, sky.day, 55 * w), mixTo(38, 158, sky.day)]);
     aimSun(sp.alt, sp.az);
     /* the Earth's baked lighting follows the Sun: bake it again once the Sun has
        moved a few degrees, which is about a quarter of an hour of real time */
