@@ -524,6 +524,8 @@ body.is-embed .section{padding-top:1.4rem}
 .btn:hover::after{left:115%;opacity:1}
 .btn--ghost{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(0,0,0,.18));box-shadow:4px 4px 0 var(--line-2),inset 0 1px 0 rgba(255,255,255,.4)}
 .btn--ghost:hover{box-shadow:6px 6px 0 var(--line-2),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn--pink{background:linear-gradient(180deg,#ff86ba 0%,#ff2e88 46%,#d21468 100%);color:#fff}
+.btn--sm{box-shadow:3px 3px 0 var(--black),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(0,0,0,.2)}
 .chip,.hero-trust li,.sky-loc,.sky-btn{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 52%,rgba(0,0,0,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 rgba(0,0,0,.45)}
 .card,.hot-card{background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%)}
 @media (prefers-reduced-motion:reduce){.btn::after{display:none}}
