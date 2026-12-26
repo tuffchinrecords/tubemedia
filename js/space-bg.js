@@ -641,7 +641,7 @@
         eva[n] = va;
         evb[n] = va < EH - 1 ? va + 1 : va;
         efv[n] = Math.round((v - v0) * 255);
-        em[n] = Math.min(65535, Math.round(day * 1.16 * 4096));
+        em[n] = Math.min(65535, Math.round(day * 1.22 * 4096));
         ear[n] = Math.min(65535, Math.round(((0.3 * sc + 0.62 * warm + 0.003) * 255 + gR) * 16));
         eag[n] = Math.min(65535, Math.round(((0.5 * sc + 0.24 * warm + 0.005) * 255 + gG) * 16));
         eab[n] = Math.min(65535, Math.round(((1.0 * sc + 0.06 * warm + 0.01) * 255 + gB) * 16));
@@ -829,7 +829,7 @@
         const shade = at(u0 - 16, va, vb, fu, fv);
         const mu0 = Math.max(0, nx * SUN.x + ny * SUN.y + nz * SUN.z);
         const day = Math.pow(mu0, 0.9);
-        const cl = Math.min(1, cloud * (0.06 + day * 1.1));
+        const cl = Math.min(1, cloud * (0.05 + day * 1.22));
         const sh = shade * (1 - cloud) * day * 0.55;
         const a = cl + sh * (1 - cl);
         if (a < 0.012) continue;
@@ -963,8 +963,8 @@
           const gran = 0.965 + 0.07 * fbm(tx * 5 + 4.2, ty * 5 - 2.6, 3, 71);
           const lift = (0.93 + 0.07 * k) * gran;
           data[o] = 255 * clamp01(1);
-          data[o + 1] = 255 * clamp01((0.86 + 0.14 * k) * lift);
-          data[o + 2] = 255 * clamp01((0.55 + 0.45 * k) * lift);
+          data[o + 1] = 255 * clamp01((0.6 + 0.34 * k) * lift);
+          data[o + 2] = 255 * clamp01((0.22 + 0.62 * k) * lift);
           data[o + 3] = smooth(1.012, 0.985, r2) * 255;
         }
       }
@@ -1311,9 +1311,9 @@
     sky.night = 1 - smooth(-13, -1, sp.alt);
     sky.warm = Math.exp(-Math.pow(sp.alt / 9, 2));
     const w = sky.warm;
-    sky.top = rgbOf([mixTo(1, 9, sky.day, 10 * w), mixTo(2, 34, sky.day, 3 * w), mixTo(10, 72, sky.day)]);
-    sky.mid = rgbOf([mixTo(4, 22, sky.day, 30 * w), mixTo(10, 66, sky.day, 8 * w), mixTo(23, 116, sky.day)]);
-    sky.bot = rgbOf([mixTo(8, 54, sky.day, 160 * w), mixTo(23, 108, sky.day, 60 * w), mixTo(38, 158, sky.day)]);
+    sky.top = rgbOf([mixTo(1, 8, sky.day, 6 * w), mixTo(2, 30, sky.day, 2 * w), mixTo(10, 66, sky.day)]);
+    sky.mid = rgbOf([mixTo(4, 18, sky.day, 22 * w), mixTo(10, 56, sky.day, 6 * w), mixTo(23, 104, sky.day)]);
+    sky.bot = rgbOf([mixTo(8, 56, sky.day, 150 * w), mixTo(23, 104, sky.day, 56 * w), mixTo(38, 152, sky.day)]);
     aimSun(sp.alt, sp.az);
     /* the Earth's baked lighting follows the Sun: bake it again once the Sun has
        moved a few degrees, which is about a quarter of an hour of real time */
@@ -1483,14 +1483,22 @@
     const sunX = W / 2 + Math.cos(sky.sunAlt * RAD) * Math.sin(sky.sunAz * RAD) * W * 0.44;
     const sunY = horizon - Math.sin(sky.sunAlt * RAD) * Math.max(40, horizon - Math.max(26, H * 0.06));
     if (sky.warm > 0.02) {
-      const gy = horizon + 4;
-      const gr = Math.max(150, W * 0.62);
-      const glow = ctx.createRadialGradient(sunX, gy, 0, sunX, gy, gr);
-      glow.addColorStop(0, 'rgba(255,168,86,' + (0.5 * sky.warm).toFixed(3) + ')');
-      glow.addColorStop(0.35, 'rgba(255,96,110,' + (0.24 * sky.warm).toFixed(3) + ')');
-      glow.addColorStop(1, 'rgba(255,90,130,0)');
+      /* the glow of the low Sun: a flattened pool of warm light lying along the
+         horizon, not a circle washing over the whole sky */
+      const gy = horizon + 6;
+      const gr = Math.max(150, W * 0.5);
+      ctx.save();
+      ctx.translate(sunX, gy);
+      ctx.scale(1, 0.34);
+      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, gr);
+      glow.addColorStop(0, 'rgba(255,176,92,' + (0.62 * sky.warm).toFixed(3) + ')');
+      glow.addColorStop(0.4, 'rgba(255,120,96,' + (0.26 * sky.warm).toFixed(3) + ')');
+      glow.addColorStop(1, 'rgba(255,96,120,0)');
       ctx.fillStyle = glow;
-      ctx.fillRect(0, Math.max(0, gy - gr), W, gr);
+      ctx.beginPath();
+      ctx.arc(0, 0, gr, 0, 6.2832);
+      ctx.fill();
+      ctx.restore();
     }
     if (sky.sunAlt > -0.8) {
       renderSun(Math.max(sunR * 2, Math.min(W - sunR * 2, sunX)), Math.max(sunR * 2, sunY), t);
