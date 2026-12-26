@@ -1420,16 +1420,23 @@
            display is strong, thin at its base and fading toward space */
         const hR = (0.02 + 0.19 * Math.pow(patch, 1.25)) * (0.5 + 0.5 * noise2(a * 9 - now * 0.0007, 8.1, 33));
         const sway = at(a + 0.012 * Math.sin(a * 11 + now * 0.0004), 0.885 + hR);
-        g.strokeStyle = 'rgba(74,255,164,' + (0.42 * bright).toFixed(3) + ')';
-        g.lineWidth = Math.max(1, R * 0.018);
+        g.strokeStyle = 'rgba(86,255,170,' + (0.8 * bright).toFixed(3) + ')';
+        g.lineWidth = Math.max(1.2, R * 0.022);
         g.beginPath();
         g.moveTo(base.x, base.y);
         g.lineTo(sway.x, sway.y);
         g.stroke();
         /* softer green bloom along the oval itself */
         const edge = at(a + da, 0.885);
-        g.strokeStyle = 'rgba(64,250,150,' + (0.16 * bright).toFixed(3) + ')';
-        g.lineWidth = Math.max(1.6, R * 0.05);
+        g.strokeStyle = 'rgba(70,252,152,' + (0.28 * bright).toFixed(3) + ')';
+        g.lineWidth = Math.max(1.8, R * 0.07);
+        g.beginPath();
+        g.moveTo(base.x, base.y);
+        g.lineTo(edge.x, edge.y);
+        g.stroke();
+        /* the bright lower edge of the curtain */
+        g.strokeStyle = 'rgba(120,255,190,' + (0.5 * bright).toFixed(3) + ')';
+        g.lineWidth = Math.max(1, R * 0.011);
         g.beginPath();
         g.moveTo(base.x, base.y);
         g.lineTo(edge.x, edge.y);
@@ -1437,7 +1444,7 @@
         /* the violet of the thin air at the very top of the tallest curtains */
         if (hR > 0.1) {
           const mid = at(a, 0.885 + hR * 0.55);
-          g.strokeStyle = 'rgba(168,96,255,' + (0.2 * bright).toFixed(3) + ')';
+          g.strokeStyle = 'rgba(170,100,255,' + (0.35 * bright).toFixed(3) + ')';
           g.lineWidth = Math.max(1, R * 0.012);
           g.beginPath();
           g.moveTo(mid.x, mid.y);
@@ -1448,7 +1455,6 @@
     }
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = 0.95;
     ctx.drawImage(aurCan, 0, 0, W, H);
     ctx.restore();
   };
