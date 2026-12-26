@@ -1418,15 +1418,15 @@
           if (night < 0.03) continue;
           /* broad glowing patches separated by dark gaps, and a fine shimmer
              of the rays inside them */
-          const patch = noise2(a * 1.5 + now * 0.00009 + layer * 5.3, 3.7 + layer, 5);
-          const gate = Math.pow(Math.max(0, patch - 0.28) / 0.72, 1.4);
-          if (gate < 0.02) continue;
+          const patch = noise2(a * 3 + now * 0.00009 + 1.7 + layer * 2.1, 3.7 + layer, 5);
+          const band = Math.pow(0.25 + 0.75 * patch, 1.6);
+          if (band < 0.04) continue;
           const shimmer = 0.55 + 0.45 * noise2(a * 26 - now * 0.0008, now * 0.00025, 21);
-          const bright = night * gate * shimmer * gain;
-          if (bright < 0.02) continue;
+          const bright = night * band * shimmer * gain;
+          if (bright < 0.03) continue;
           /* the curtain stands up and out from the oval, ragged at the top and
              tallest where the display is strongest, fading out toward space */
-          const hR = (0.02 + 0.13 * Math.pow(gate, 1.1)) * (0.45 + 0.55 * noise2(a * 11 - now * 0.0007, 8.1, 33));
+          const hR = (0.02 + 0.13 * Math.pow(band, 1.1)) * (0.45 + 0.55 * noise2(a * 11 - now * 0.0007, 8.1, 33));
           const sway = at(a + 0.014 * Math.sin(a * 12 + now * 0.0004), rho0 + hR);
           g.strokeStyle = 'rgba(84,255,166,' + (0.5 * bright).toFixed(3) + ')';
           g.lineWidth = Math.max(1.2, R * 0.026);
