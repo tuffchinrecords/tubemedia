@@ -356,9 +356,6 @@
       const p = at(-11, az);
       ctx.fillText(label, p.x, p.y);
     });
-    ctx.fillStyle = 'rgba(246,243,236,.4)';
-    ctx.font = '600 ' + Math.max(8, Math.round(R * 0.075)) + 'px system-ui, sans-serif';
-    ctx.fillText('zenith', cx, cy - R * 0.06);
 
     /* the day's tracks for the Sun and the Moon */
     const track = (body, color) => {
