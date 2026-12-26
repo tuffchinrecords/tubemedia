@@ -1,11 +1,14 @@
-/* Motion backdrop for the home page hero: the Moon rising over the Earth's limb,
-   slowly libration-turning, with the Earth below — oceans, land, drifting cloud
+/* Motion backdrop for the home page hero: the Moon and the Sun where they really
+   are in the reader's own sky, the Earth below — oceans, land, drifting cloud
    tops, city lights on the night side, a blue atmosphere and a sun glint on open
-   water, and a small Sun far off in the sky. Everything is painted from
-   procedural textures in a 2D canvas: no images to download and nothing sent
-   anywhere. Decorative only — an
-   illustration, not a simulation. Paused off-screen and when the tab is hidden,
-   capped at 30 frames a second, still when the reader prefers reduced motion. */
+   water. The sky turns from night to day with the Sun's real height over the
+   reader's place, so the hero follows the actual day and night and the real
+   lunar phase. Everything is painted from procedural textures in a 2D canvas:
+   no images to download and nothing sent anywhere. Decorative as well as
+   truthful — the positions come from the same low-precision Sun and Moon series
+   the Sky page uses, so times are approximate to a few minutes. Paused
+   off-screen and when the tab is hidden, capped at 30 frames a second, still
+   when the reader prefers reduced motion. */
 (() => {
   const canvas = document.getElementById('space-bg');
   if (!canvas || !canvas.getContext) return;
@@ -17,6 +20,147 @@
   const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const lowPower = !!((navigator.deviceMemory && navigator.deviceMemory <= 2)
     || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3));
+
+  /* ---- the real sky over the reader's place, at this moment ---- */
+  const RAD = Math.PI / 180;
+  const J2000 = 2451545.0;
+  const norm360 = (x) => ((x % 360) + 360) % 360;
+  const jdOf = (ms) => ms / 86400000 + 2440587.5;
+
+  /* the Sun's and Moon's positions — the same low-precision series the Sky
+     moon page uses, good to about a degree and a few minutes in time */
+  const sunPos = (d) => {
+    const L = 280.460 + 0.9856474 * d;
+    const g = (357.528 + 0.9856003 * d) * RAD;
+    const lambda = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * RAD;
+    const eps = (23.439 - 0.0000004 * d) * RAD;
+    const ra = (Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda)) / RAD + 360) % 360;
+    const dec = Math.asin(Math.sin(eps) * Math.sin(lambda)) / RAD;
+    return { ra: ra, dec: dec, lon: norm360(lambda / RAD) };
+  };
+  const moonPos = (d) => {
+    const Lp = 218.316 + 13.176396 * d;
+    const Mp = (134.963 + 13.064993 * d) * RAD;
+    const F = (93.272 + 13.229350 * d) * RAD;
+    const D = (297.850 + 12.190749 * d) * RAD;
+    const Ms = (357.529 + 0.98560028 * d) * RAD;
+    const lonDeg = norm360(Lp + 6.289 * Math.sin(Mp) + 1.274 * Math.sin(2 * D - Mp) +
+      0.658 * Math.sin(2 * D) + 0.214 * Math.sin(2 * Mp) -
+      0.186 * Math.sin(Ms) - 0.114 * Math.sin(2 * F));
+    const latDeg = 5.128 * Math.sin(F) + 0.281 * Math.sin(Mp + F) -
+      0.278 * Math.sin(F - Mp) - 0.173 * Math.sin(2 * D - F);
+    const lon = lonDeg * RAD, lat = latDeg * RAD;
+    const eps = (23.439 - 0.0000004 * d) * RAD;
+    const ra = (Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps), Math.cos(lon)) / RAD + 360) % 360;
+    const dec = Math.asin(Math.sin(lat) * Math.cos(eps) + Math.cos(lat) * Math.sin(eps) * Math.sin(lon)) / RAD;
+    return { ra: ra, dec: dec, lon: lonDeg, lat: latDeg };
+  };
+  /* a body's right ascension and declination to its height and bearing */
+  const inSky = (raDeg, decDeg, latDeg, lonDeg, jd) => {
+    const d = jd - J2000;
+    const gmst = norm360(280.46061837 + 360.98564736629 * d);
+    const H = norm360(gmst + lonDeg - raDeg) * RAD;
+    const lat = latDeg * RAD, dec = decDeg * RAD;
+    const sinAlt = Math.sin(dec) * Math.sin(lat) + Math.cos(dec) * Math.cos(lat) * Math.cos(H);
+    const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt))) / RAD;
+    const az = norm360(Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(lat) - Math.tan(dec) * Math.cos(lat)) / RAD + 180);
+    return { alt: alt, az: az };
+  };
+
+  /* where the reader is: the place saved from the Sky moon page's "Use my
+     location", else the device's own timezone, else the clock's offset from UTC
+     (local noon at the middle of the zone) — approximate, and read on the device */
+  const ZONES = (() => {
+    const out = {};
+    const raw = 'America/Jamaica:18.0,-76.8;America/New_York:40.7,-74.0;America/Chicago:41.9,-87.6;'
+      + 'America/Denver:39.7,-105.0;America/Phoenix:33.4,-112.1;America/Los_Angeles:34.1,-118.2;'
+      + 'America/Anchorage:61.2,-149.9;Pacific/Honolulu:21.3,-157.9;America/Toronto:43.7,-79.4;'
+      + 'America/Vancouver:49.3,-123.1;America/Edmonton:53.5,-113.5;America/Winnipeg:49.9,-97.1;'
+      + 'America/Halifax:44.6,-63.6;America/St_Johns:47.6,-52.7;America/Mexico_City:19.4,-99.1;'
+      + 'America/Tijuana:32.5,-117.0;America/Monterrey:25.7,-100.3;America/Guatemala:14.6,-90.5;'
+      + 'America/Costa_Rica:9.9,-84.1;America/El_Salvador:13.7,-89.2;America/Tegucigalpa:14.1,-87.2;'
+      + 'America/Managua:12.1,-86.3;America/Panama:9.0,-79.5;America/Havana:23.1,-82.4;'
+      + 'America/Nassau:25.1,-77.4;America/Port-au-Prince:18.5,-72.3;America/Santo_Domingo:18.5,-69.9;'
+      + 'America/Puerto_Rico:18.5,-66.1;America/Barbados:13.1,-59.6;America/Port_of_Spain:10.7,-61.5;'
+      + 'America/Kingston:18.0,-76.8;America/Bogota:4.7,-74.1;America/Caracas:10.5,-66.9;'
+      + 'America/Guyana:6.8,-58.2;America/Paramaribo:5.9,-55.2;America/Guayaquil:-2.2,-79.9;'
+      + 'America/Lima:-12.0,-77.0;America/La_Paz:-16.5,-68.1;America/Santiago:-33.4,-70.7;'
+      + 'America/Argentina/Buenos_Aires:-34.6,-58.4;America/Montevideo:-34.9,-56.2;America/Asuncion:-25.3,-57.6;'
+      + 'America/Sao_Paulo:-23.5,-46.6;America/Bahia:-12.9,-38.5;America/Fortaleza:-3.7,-38.5;'
+      + 'America/Manaus:-3.1,-60.0;America/Recife:-8.1,-34.9;Europe/London:51.5,-0.1;'
+      + 'Europe/Dublin:53.3,-6.3;Europe/Paris:48.9,2.4;Europe/Berlin:52.5,13.4;Europe/Madrid:40.4,-3.7;'
+      + 'Europe/Lisbon:38.7,-9.1;Europe/Rome:41.9,12.5;Europe/Amsterdam:52.4,4.9;Europe/Brussels:50.8,4.4;'
+      + 'Europe/Vienna:48.2,16.4;Europe/Zurich:47.4,8.5;Europe/Stockholm:59.3,18.1;Europe/Oslo:59.9,10.8;'
+      + 'Europe/Copenhagen:55.7,12.6;Europe/Helsinki:60.2,24.9;Europe/Warsaw:52.2,21.0;Europe/Prague:50.1,14.4;'
+      + 'Europe/Budapest:47.5,19.0;Europe/Bucharest:44.4,26.1;Europe/Athens:38.0,23.7;Europe/Istanbul:41.0,29.0;'
+      + 'Europe/Kyiv:50.5,30.5;Europe/Moscow:55.8,37.6;Europe/Belgrade:44.8,20.5;Europe/Sofia:42.7,23.3;'
+      + 'Europe/Zagreb:45.8,16.0;Atlantic/Reykjavik:64.1,-21.9;Atlantic/Azores:37.7,-25.7;'
+      + 'Atlantic/Canary:28.1,-15.4;Africa/Cairo:30.0,31.2;Africa/Lagos:6.5,3.4;Africa/Johannesburg:-26.2,28.0;'
+      + 'Africa/Nairobi:-1.3,36.8;Africa/Accra:5.6,-0.2;Africa/Abidjan:5.3,-4.0;Africa/Dakar:14.7,-17.4;'
+      + 'Africa/Casablanca:33.6,-7.6;Africa/Algiers:36.8,3.1;Africa/Tunis:36.8,10.2;Africa/Tripoli:32.9,13.2;'
+      + 'Africa/Khartoum:15.6,32.5;Africa/Addis_Ababa:9.0,38.7;Africa/Kampala:0.3,32.6;'
+      + 'Africa/Dar_es_Salaam:-6.8,39.3;Africa/Kinshasa:-4.3,15.3;Africa/Luanda:-8.8,13.2;'
+      + 'Africa/Harare:-17.8,31.0;Africa/Lusaka:-15.4,28.3;Africa/Maputo:-25.9,32.6;Africa/Windhoek:-22.6,17.1;'
+      + 'Africa/Gaborone:-24.7,25.9;Africa/Mogadishu:2.0,45.3;Indian/Mauritius:-20.2,57.5;'
+      + 'Indian/Maldives:4.2,73.5;Indian/Reunion:-20.9,55.5;Asia/Jerusalem:31.8,35.2;Asia/Beirut:33.9,35.5;'
+      + 'Asia/Amman:31.9,35.9;Asia/Damascus:33.5,36.3;Asia/Baghdad:33.3,44.4;Asia/Kuwait:29.4,48.0;'
+      + 'Asia/Qatar:25.3,51.5;Asia/Dubai:25.2,55.3;Asia/Riyadh:24.7,46.7;Asia/Tehran:35.7,51.4;'
+      + 'Asia/Kabul:34.5,69.2;Asia/Karachi:24.9,67.0;Asia/Kolkata:22.6,88.4;Asia/Calcutta:22.6,88.4;'
+      + 'Asia/Dhaka:23.8,90.4;Asia/Kathmandu:27.7,85.3;Asia/Colombo:6.9,79.9;Asia/Bangkok:13.8,100.5;'
+      + 'Asia/Singapore:1.4,103.8;Asia/Kuala_Lumpur:3.1,101.7;Asia/Jakarta:-6.2,106.8;'
+      + 'Asia/Manila:14.6,121.0;Asia/Ho_Chi_Minh:10.8,106.7;Asia/Hong_Kong:22.3,114.2;'
+      + 'Asia/Shanghai:31.2,121.5;Asia/Beijing:39.9,116.4;Asia/Taipei:25.0,121.5;Asia/Seoul:37.6,127.0;'
+      + 'Asia/Tokyo:35.7,139.7;Asia/Ulaanbaatar:47.9,106.9;Asia/Tbilisi:41.7,44.8;Asia/Yerevan:40.2,44.5;'
+      + 'Asia/Baku:40.4,49.9;Asia/Tashkent:41.3,69.3;Asia/Almaty:43.2,76.9;Asia/Novosibirsk:55.0,82.9;'
+      + 'Asia/Vladivostok:43.1,131.9;Australia/Sydney:-33.9,151.2;Australia/Melbourne:-37.8,145.0;'
+      + 'Australia/Brisbane:-27.5,153.0;Australia/Perth:-31.9,115.9;Australia/Adelaide:-34.9,138.6;'
+      + 'Australia/Darwin:-12.5,130.8;Pacific/Auckland:-36.9,174.8;Pacific/Fiji:-18.1,178.4;'
+      + 'Pacific/Port_Moresby:-9.4,147.2;Pacific/Guam:13.5,144.8;Pacific/Tahiti:-17.5,-149.6;'
+      + 'Pacific/Rarotonga:-21.2,-159.8';
+    raw.split(';').forEach((s) => {
+      const p = s.split(':');
+      if (p.length !== 2) return;
+      const c = p[1].split(',');
+      out[p[0]] = [parseFloat(c[0]), parseFloat(c[1])];
+    });
+    return out;
+  })();
+  const choosePlace = () => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('tm-place') || 'null');
+      if (saved && isFinite(saved.lat) && isFinite(saved.lon)) return { lat: +saved.lat, lon: +saved.lon };
+    } catch (e) { /* no storage: fall through */ }
+    let zone = '';
+    try { zone = (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''; } catch (e) { zone = ''; }
+    if (zone && ZONES[zone]) return { lat: ZONES[zone][0], lon: ZONES[zone][1] };
+    const off = new Date().getTimezoneOffset(); /* minutes behind UTC */
+    return { lat: 18, lon: -off / 4 };
+  };
+  const place = choosePlace();
+
+  /* how the sky stands: the Sun's and Moon's real height and bearing over that
+     place, the Moon's phase, and the colours the sky takes at that Sun height */
+  const sky = {
+    sunAlt: -30, sunAz: 180, moonAlt: -30, moonAz: 0,
+    k: 0, waxing: true, day: 0, night: 1, warm: 0,
+    top: 'rgb(1,2,10)', mid: 'rgb(4,10,23)', bot: 'rgb(8,23,38)',
+    baked: null
+  };
+  const rgbOf = (c) => 'rgb(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ')';
+  const mixTo = (a, b, t, add) => a + (b - a) * t + (add || 0);
+
+  /* the Sun's direction in the scene (x right, y down, z towards the reader)
+     from its real height and bearing: east rises on the right, west sets on the
+     left, and at night the light comes from below and behind the Earth */
+  const unit3 = (x, y, z) => { const l = Math.hypot(x, y, z) || 1; return { x: x / l, y: y / l, z: z / l }; };
+  const halfOf = (s) => unit3(s.x, s.y, s.z + 1);
+  let SUN = unit3(0.52, -0.40, 0.75);
+  let HALF = halfOf(SUN);
+  const aimSun = (altDeg, azDeg) => {
+    const a = altDeg * RAD, A = azDeg * RAD;
+    SUN = { x: Math.cos(a) * Math.sin(A), y: -Math.sin(a), z: -Math.cos(a) * Math.cos(A) };
+    HALF = halfOf(SUN);
+  };
 
   /* ---- noise ---- */
   const hash2 = (x, y, s) => {
@@ -49,18 +193,9 @@
   let seed = 0x9e3779b9;
   const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
 
-  /* the Sun's direction (x right, y down, z towards the reader): upper right, in front —
-     the same side of the sky the Sun is painted on, so the Moon and the Earth are lit
-     from where it actually is */
-  const SUN = (() => {
-    const x = 0.52, y = -0.40, z = 0.75, l = Math.hypot(x, y, z);
-    return { x: x / l, y: y / l, z: z / l };
-  })();
-  /* the half vector for the sun glint on water */
-  const HALF = (() => {
-    const x = SUN.x, y = SUN.y, z = SUN.z + 1, l = Math.hypot(x, y, z);
-    return { x: x / l, y: y / l, z: z / l };
-  })();
+  /* the Sun's direction, its half vector for the glint on water and the place
+     in the sky it stands are all set from the real Sun by aimSun and refreshSky
+     above, so the Moon and the Earth are lit from where the Sun really is */
 
   /* ---- the Moon: albedo and a map-space bump normal, 2:1 around the sphere ---- */
   const MW = lowPower ? 448 : 640, MH = MW >> 1;
@@ -287,7 +422,6 @@
   let earth = null;
   let clouds = null;
   let W = 0, H = 0, dpr = 1, horizon = 0, mr = 0;
-  const ORBIT_MS = 170000;
   const RK0 = 74800;
   const starList = [];
   const twinkles = [];
@@ -298,12 +432,6 @@
     c.height = Math.round(H * d);
     const g = c.getContext('2d');
     g.setTransform(d, 0, 0, d, 0, 0);
-    const sky = g.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#01020a');
-    sky.addColorStop(0.55, '#040a17');
-    sky.addColorStop(1, '#081726');
-    g.fillStyle = sky;
-    g.fillRect(0, 0, W, H);
     /* a faint Milky Way band across the top */
     g.save();
     g.translate(W * 0.52, H * 0.2);
@@ -411,8 +539,9 @@
     const sgx = Math.max(10, Math.min(Math.max(10, W - 10), ecx + SUN.x / sd * R));
     const sgy = ecy - Math.sqrt(Math.max(0, R * R - (sgx - ecx) * (sgx - ecx)));
     const sgl = Math.max(80, R * 0.62);
+    const glintOn = clamp01((sky.sunAlt + 1.5) / 7);
     earthTop = Math.max(0, Math.floor(horizon - Math.max(haloW * 3.2, sgl)));
-    eRotU = 0;
+    if (eRotU >= EW) eRotU = 0;
     const cw = Math.max(1, Math.round(W * d)), ch = Math.max(1, Math.round((H - earthTop) * d));
     const c = document.createElement('canvas');
     c.width = cw;
@@ -439,11 +568,11 @@
         if (gt < 1) {
           if (gt <= 0.3) {
             const k = gt / 0.3;
-            gR = 107.1 - 63.75 * k; gG = 99.96 - 66.64 * k; gB = 87.36 - 63.9 * k;
+            gR = (107.1 - 63.75 * k) * glintOn; gG = (99.96 - 66.64 * k) * glintOn; gB = (87.36 - 63.9 * k) * glintOn;
             gA = gR;
           } else {
             const k = 1 - (gt - 0.3) / 0.7;
-            gR = 43.35 * k; gG = 33.32 * k; gB = 23.46 * k;
+            gR = 43.35 * k * glintOn; gG = 33.32 * k * glintOn; gB = 23.46 * k * glintOn;
             gA = gR;
           }
         }
@@ -1150,45 +1279,72 @@
     fadeBot.addColorStop(1, 'rgba(10,10,12,.96)');
     stars = buildStars(dpr);
     buildEarthBall(Math.min(dpr, lowPower ? 1 : 1.5));
+    sky.baked = { x: SUN.x, y: SUN.y, z: SUN.z };
     clouds = null;
     cOffset = 0;
     renderClouds(dpr);
   };
 
-  const moonAt = (t) => {
-    const u = ((t % ORBIT_MS) + ORBIT_MS) % ORBIT_MS / ORBIT_MS;
-    /* one pass: it comes up from behind the Earth's limb on the right, climbs to
-       the top of the sky and goes back down behind the limb a little to the left.
-       Both ends are under the limb, so a pass finishes where the next one starts
-       and the Moon never jumps to another place or runs off the edge */
-    const top = H * 0.14;
-    const edge = Math.max(4, W * 0.03);
-    const xr = Math.min(W - mr - edge, W / 2 + eR * 0.72);
-    const xl = Math.max(xr - Math.max(W * 0.12, mr * 1.2), mr + 4);
-    const x = xr + (xl - xr) * u;
-    const limbY = (px) => {
-      const dx = px - W / 2;
-      return horizon + eR - Math.sqrt(Math.max(0, eR * eR - dx * dx));
-    };
-    /* the limb falls away from the middle of the Earth, so the Moon's outer edge
-       needs the deepest start: it is then wholly under the surface at both ends */
-    const outer = (px) => limbY(px + (px >= W / 2 ? mr : -mr));
-    const y0 = Math.max(outer(xr), outer(xl)) + mr * 1.08;
-    const y = y0 - (y0 - top) * Math.sin(Math.PI * u);
-    /* how much of the disc has cleared the limb: 0 behind it, 1 well clear */
-    const rise = clamp01((limbY(x) - y + mr) / (mr * 1.6));
-    return { x: x, y: y, u: u, rise: rise };
+  /* the sky over the reader's place at this moment: the Sun's and Moon's real
+     height and bearing, the Moon's phase, and the colours the sky takes then */
+  const refreshSky = () => {
+    const ms = Date.now();
+    const jd = jdOf(ms);
+    const d = jd - J2000;
+    const s = sunPos(d), m = moonPos(d);
+    const sp = inSky(s.ra, s.dec, place.lat, place.lon, jd);
+    const mp = inSky(m.ra, m.dec, place.lat, place.lon, jd);
+    sky.sunAlt = sp.alt;
+    sky.sunAz = sp.az;
+    sky.moonAlt = mp.alt;
+    sky.moonAz = mp.az;
+    const el = norm360(m.lon - s.lon);
+    const cosSep = Math.max(-1, Math.min(1, Math.cos(m.lat * RAD) * Math.cos(el * RAD)));
+    sky.k = 0.5 * (1 - cosSep);
+    sky.waxing = el < 180;
+    /* day and night from the Sun's real height: the sky is blue while it is up,
+       the stars come out as it sinks, and the horizon burns warm through the
+       minutes around sunrise and sunset */
+    sky.day = smooth(-8, 8, sp.alt);
+    sky.night = 1 - smooth(-13, -1, sp.alt);
+    sky.warm = Math.exp(-Math.pow(sp.alt / 9, 2));
+    const w = sky.warm;
+    sky.top = rgbOf([mixTo(1, 16, sky.day, 70 * w), mixTo(2, 52, sky.day, 18 * w), mixTo(10, 102, sky.day)]);
+    sky.mid = rgbOf([mixTo(4, 34, sky.day, 60 * w), mixTo(10, 92, sky.day, 16 * w), mixTo(23, 156, sky.day)]);
+    sky.bot = rgbOf([mixTo(8, 82, sky.day, 150 * w), mixTo(23, 146, sky.day, 55 * w), mixTo(38, 202, sky.day)]);
+    aimSun(sp.alt, sp.az);
+    /* the Earth's baked lighting follows the Sun: bake it again once the Sun has
+       moved a few degrees, which is about a quarter of an hour of real time */
+    const b = sky.baked;
+    if (earth && (!b || (SUN.x * b.x + SUN.y * b.y + SUN.z * b.z) < 0.9975)) {
+      sky.baked = { x: SUN.x, y: SUN.y, z: SUN.z };
+      buildEarthBall(Math.min(dpr, lowPower ? 1 : 1.5));
+      clouds = null;
+      renderClouds(dpr);
+    }
   };
 
   const paint = (t, now) => {
     ctx.clearRect(0, 0, W, H);
-    if (stars) ctx.drawImage(stars, 0, 0, W, H);
+    /* the sky, night to day with the Sun's real height */
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+    skyGrad.addColorStop(0, sky.top);
+    skyGrad.addColorStop(0.55, sky.mid);
+    skyGrad.addColorStop(1, sky.bot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H);
+    /* stars and the Milky Way: out only while the Sun is down */
+    if (stars) {
+      ctx.globalAlpha = sky.night;
+      ctx.drawImage(stars, 0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
     /* the brightest stars twinkle slowly */
-    if (twinkles.length) {
+    if (twinkles.length && sky.night > 0.03) {
       ctx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < twinkles.length; i += 1) {
         const w = twinkles[i];
-        const a = 0.28 + 0.36 * Math.sin(now * 0.001 * w.sp + w.ph);
+        const a = (0.28 + 0.36 * Math.sin(now * 0.001 * w.sp + w.ph)) * sky.night;
         ctx.fillStyle = 'rgba(220,232,255,' + a.toFixed(3) + ')';
         ctx.beginPath();
         ctx.arc(w.x, w.y, w.r, 0, 6.2832);
@@ -1196,42 +1352,61 @@
       }
       ctx.globalCompositeOperation = 'source-over';
     }
-    /* the Sun, small and far off in the top corner of the sky */
+    /* the Sun, where it really is: up in the east (the right side) at sunrise,
+       high over the middle around noon, down to the west (the left) at sunset */
     const sunR = mr * 0.38;
-    const sunX = W - Math.max(18, mr * 0.9);
-    let sunY = Math.min(72, H * 0.12) + sunR + 4;
-    /* the Moon reaches its highest point in this same part of the sky, so the Sun
-       sits above it and the two discs never cross */
-    const apex = moonAt(ORBIT_MS * 0.5);
-    if (Math.abs(apex.x - sunX) < mr + sunR + 4) {
-      sunY = Math.max(sunR + 3, Math.min(sunY, apex.y - mr - sunR - 8));
+    const sunX = W / 2 + Math.cos(sky.sunAlt * RAD) * Math.sin(sky.sunAz * RAD) * W * 0.44;
+    const sunY = horizon - Math.sin(sky.sunAlt * RAD) * Math.max(40, horizon - Math.max(26, H * 0.06));
+    if (sky.warm > 0.02) {
+      const gy = horizon + 4;
+      const gr = Math.max(150, W * 0.62);
+      const glow = ctx.createRadialGradient(sunX, gy, 0, sunX, gy, gr);
+      glow.addColorStop(0, 'rgba(255,168,86,' + (0.5 * sky.warm).toFixed(3) + ')');
+      glow.addColorStop(0.35, 'rgba(255,96,110,' + (0.24 * sky.warm).toFixed(3) + ')');
+      glow.addColorStop(1, 'rgba(255,90,130,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, Math.max(0, gy - gr), W, gr);
     }
-    renderSun(sunX, sunY, t);
-    /* the fireworks far in the sky, and the space station climbing to dock */
-    drawFireworks(now);
+    if (sky.sunAlt > -0.8) {
+      renderSun(Math.max(sunR * 2, Math.min(W - sunR * 2, sunX)), Math.max(sunR * 2, sunY), t);
+    }
+    /* fireworks only show against a dark sky; the station and the rocket go on */
+    if (sky.night > 0.06) {
+      ctx.save();
+      ctx.globalAlpha = sky.night;
+      drawFireworks(now);
+      ctx.restore();
+    }
     const st = stationAt(t);
     drawStation(t, st);
     drawRocket(t);
-    /* the Moon, libration-turning near the Earth's limb */
-    const mp = moonAt(t);
-    /* its soft glow spreads over the sky before the body, fading in as it clears
-       the limb and out again as it goes back down behind it */
-    ctx.save();
-    ctx.translate(mp.x, mp.y);
-    ctx.globalAlpha = mp.rise;
-    const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
-    glow.addColorStop(0, 'rgba(190,214,255,.18)');
-    glow.addColorStop(0.5, 'rgba(170,200,255,.06)');
-    glow.addColorStop(1, 'rgba(160,190,255,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(0, 0, mr * 2.4, 0, 6.2832);
-    ctx.fill();
-    ctx.restore();
-    const spin = 0.115 * Math.sin(t * 0.0001047);
-    const tilt = 0.065 * Math.sin(t * 0.0000785);
-    renderMoon(mp.x, mp.y, spin, tilt);
-    /* the Earth covers the Moon when it sets behind the limb */
+    /* the Moon where it really is, lit by that same Sun, so it shows tonight's
+       real phase: a thin crescent near the Sun, full on the far side from it */
+    if (sky.moonAlt > -1.2) {
+      const moonX = Math.max(mr + 4, Math.min(W - mr - 4,
+        W / 2 + Math.cos(sky.moonAlt * RAD) * Math.sin(sky.moonAz * RAD) * W * 0.44));
+      const moonY = horizon - Math.sin(sky.moonAlt * RAD) * Math.max(40, horizon - (mr * 1.4 + 18));
+      const fade = smooth(-1.2, 2.4, sky.moonAlt) * (0.15 + 0.85 * Math.sqrt(sky.k)) * (1 - 0.32 * sky.day);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.translate(moonX, moonY);
+      const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
+      glow.addColorStop(0, 'rgba(190,214,255,' + (0.18 * sky.k).toFixed(3) + ')');
+      glow.addColorStop(0.5, 'rgba(170,200,255,' + (0.06 * sky.k).toFixed(3) + ')');
+      glow.addColorStop(1, 'rgba(160,190,255,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, mr * 2.4, 0, 6.2832);
+      ctx.fill();
+      ctx.restore();
+      const spin = 0.115 * Math.sin(t * 0.0001047);
+      const tilt = 0.065 * Math.sin(t * 0.0000785);
+      ctx.save();
+      ctx.globalAlpha = fade;
+      renderMoon(moonX, moonY, spin, tilt);
+      ctx.restore();
+    }
+    /* the Earth covers the Moon and the Sun when they set behind the limb */
     if (earth) ctx.drawImage(earth, 0, earthTop, W, H - earthTop);
     if (clouds) ctx.drawImage(clouds, 0, horizon - 6, W, H - horizon + 10);
     /* the saucer crossing the sky now and then */
@@ -1266,11 +1441,13 @@
       if (eRotU >= EW) eRotU -= EW;
       turnEarth(eRotU);
     }
-    /* a few fireworks far in the sky now and then */
+    /* a few fireworks far in the sky now and then, but only once it is dark */
     if (!nextBurst) nextBurst = now + 900;
     if (now > nextBurst) {
-      burstAt(now);
-      if (rnd() < 0.3) burstAt(now);
+      if (sky.night > 0.25) {
+        burstAt(now);
+        if (rnd() < 0.3) burstAt(now);
+      }
       nextBurst = now + (lowPower ? 2600 : 1500) + rnd() * 2600;
     }
     /* clouds creep across the Earth every sixth of a second */
@@ -1324,7 +1501,7 @@
       }, { rootMargin: '80px' }).observe(hero);
     } catch (e) { onScreen = true; }
   }
-  const onVis = () => { if (!document.hidden && onScreen) last = 0; };
+  const onVis = () => { if (!document.hidden && onScreen) { last = 0; refreshSky(); if (!running) still(); } };
   document.addEventListener('visibilitychange', onVis);
   if (motionQuery) {
     const onMotion = () => { if (motionQuery.matches) { stop(); still(); } else start(); };
@@ -1341,8 +1518,15 @@
     pickView();
     buildSprites();
     size();
+    refreshSky();
     canvas.classList.add('is-ready');
     if (motionQuery && motionQuery.matches) still(); else start();
+    /* the sky is worked out again every half minute, so the day turns to night
+       and back on its own while the page is open */
+    window.setInterval(() => {
+      refreshSky();
+      if (!running) still();
+    }, 30000);
   };
   if (window.requestIdleCallback) window.requestIdleCallback(boot, { timeout: 900 });
   else window.setTimeout(boot, 60);

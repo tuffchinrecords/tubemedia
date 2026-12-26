@@ -452,6 +452,15 @@
     let lat = PLACE.lat;
     let lon = PLACE.lon;
     let placeName = PLACE.name;
+    /* a place the reader chose on an earlier visit stays on the device */
+    try {
+      const saved = JSON.parse(window.localStorage.getItem('tm-place') || 'null');
+      if (saved && isFinite(saved.lat) && isFinite(saved.lon)) {
+        lat = +saved.lat;
+        lon = +saved.lon;
+        placeName = 'Your location';
+      }
+    } catch (e) { /* no storage: keep the default */ }
 
     const readout = $('#mn-readout');
     const clockEl = $('#mn-clock');
@@ -580,6 +589,7 @@
           lon = p.coords.longitude;
           placeName = 'Your location';
           geoBtn.textContent = 'Using your location';
+          try { window.localStorage.setItem('tm-place', JSON.stringify({ lat: lat, lon: lon })); } catch (e) { /* nothing kept */ }
           paint(simMs);
         }, () => {
           geoBtn.textContent = 'Location blocked';
