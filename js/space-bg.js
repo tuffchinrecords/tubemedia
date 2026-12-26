@@ -1425,7 +1425,7 @@
     for (let layer = 0; layer < 2; layer += 1) {
       const rho0 = layer === 0 ? 0.94 : 0.865;
       const gain = layer === 0 ? 1 : 0.5;
-      const steps = layer === 0 ? 150 : 84;
+      const steps = layer === 0 ? (lowPower ? 96 : 150) : (lowPower ? 52 : 84);
       const da = (2 * span) / steps;
       for (let i = 0; i < steps; i += 1) {
         const a = -span + da * (i + 0.5);
