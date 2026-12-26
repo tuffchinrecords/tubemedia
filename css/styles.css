@@ -592,6 +592,7 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .brand-mark .bm-i{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.55) rotate(-14deg);animation:brandCycle 20s cubic-bezier(.3,.75,.3,1) infinite;pointer-events:none}
 .brand-mark .bm-i svg{width:56%;height:56%;display:block;fill:currentColor}
 .brand-mark .bm-tm{font-family:var(--font-display);font-size:1em;line-height:1}
+.brand-mark .bm-i:nth-child(1){animation-delay:-.6s}
 .brand-mark .bm-i:nth-child(2){animation-delay:-4s}
 .brand-mark .bm-i:nth-child(3){animation-delay:-8s}
 .brand-mark .bm-i:nth-child(4){animation-delay:-12s}
