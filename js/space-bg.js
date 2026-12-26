@@ -1,7 +1,8 @@
 /* Motion backdrop for the home page hero: the Earth below — oceans, land,
-   drifting cloud tops, city lights on the night side, a blue atmosphere and a
-   sun glint on open water — the Sun where it really is, and the Moon making
-   its pass across the sky in the real phase for the reader's place. Everything
+   drifting cloud tops, city lights on the night side, a blue atmosphere, a
+   sun glint on open water and the green aurora round the pole on the dark
+   side — the Sun where it really is, and the Moon making its pass across the
+   sky in the real phase for the reader's place. Everything
    is timed to the reader's own timezone (the device's, or the place they chose):
    the sky turns from night to day with the Sun's real height, so the hero
    follows the actual day and night. Everything is painted from procedural
@@ -1368,6 +1369,67 @@
     return unit3(s, -0.16 * Math.sin(ang), Math.cos(ang));
   };
 
+  /* the aurora over the Earth's pole: a green ribbon whose curtains drift round
+     the cap, showing only on the night side the way the real thing does, and
+     drawn as light added over the globe */
+  const drawAurora = (now) => {
+    if (!earth || !eR) return;
+    const cx = W / 2, cy = horizon + eR, R = eR;
+    const rho = 0.89;
+    const steps = 36;
+    const span = 1.2;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (let i = 0; i < steps; i += 1) {
+      const a = -span + (2 * span) * ((i + 0.5) / steps);
+      const x = cx + Math.sin(a) * R * rho;
+      const y = cy - Math.cos(a) * R * rho;
+      const dx = (x - cx) / R, dy = (y - cy) / R;
+      const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+      const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
+      const night = 1 - smooth(0, 0.3, lit);
+      if (night < 0.04) continue;
+      const swirl = noise2(a * 2.4 + now * 0.00012, now * 0.00006, 5);
+      const band = Math.pow(0.3 + 0.7 * swirl, 1.7) * night;
+      if (band < 0.04) continue;
+      const da = (2 * span) / steps;
+      const a2 = a + da * 1.4;
+      const x2 = cx + Math.sin(a2) * R * rho;
+      const y2 = cy - Math.cos(a2) * R * rho;
+      /* the soft bloom, then the green ribbon itself */
+      ctx.strokeStyle = 'rgba(60,255,150,' + (0.1 * band).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(12, R * 0.11);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(70,255,165,' + (0.32 * band).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(5, R * 0.045);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      /* the curtain rays, tall toward the pole and fading out to a violet tip */
+      if (i % 2 === 0) {
+        const h = 0.03 + 0.12 * Math.pow(noise2(a * 3.7 - now * 0.00017, 2.1, 11), 1.4);
+        const xb = cx + Math.sin(a) * R * (rho + h);
+        const yb = cy - Math.cos(a) * R * (rho + h);
+        const grad = ctx.createLinearGradient(x, y, xb, yb);
+        grad.addColorStop(0, 'rgba(95,255,180,' + (0.3 * band).toFixed(3) + ')');
+        grad.addColorStop(0.55, 'rgba(130,255,195,' + (0.13 * band).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(190,130,255,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = Math.max(2, R * 0.014);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(xb, yb);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  };
+
   const paint = (t, now) => {
     ctx.clearRect(0, 0, W, H);
     /* the sky, night to day with the Sun's real height */
@@ -1451,6 +1513,8 @@
     /* the Earth covers the Moon and the Sun when they set behind the limb */
     if (earth) ctx.drawImage(earth, 0, earthTop, W, H - earthTop);
     if (clouds) ctx.drawImage(clouds, 0, horizon - 6, W, H - horizon + 10);
+    /* the aurora over the night side of the pole */
+    drawAurora(now);
     /* the saucer crossing the sky now and then */
     drawUfo(now);
     /* blend into the page above and below */
