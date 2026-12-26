@@ -927,12 +927,11 @@
   };
 
   /* ---- the Sun: a small burning sphere far off — white-hot in the middle and
-     deep orange at the limb, with granulation and two sunspots that turn slowly
-     round with the surface ---- */
+     deep orange at the limb, with the faint mottle of its granulation ---- */
   let sunCan = null, sunCtx = null, sunImg = null, sunBox = 0, sunS = 1, sunAng = 0;
   const renderSun = (cx, cy, t) => {
     const ms = Math.min(dpr, lowPower ? 1 : 1.6);
-    const R = Math.max(4, mr * 0.38 * ms);
+    const R = Math.max(5, mr * 0.44 * ms);
     const box = Math.round(R * 2 + 4);
     /* the surface turns about once every five minutes, in small steps */
     const ang = Math.round(t * 0.000021 * 200) / 200;
@@ -950,8 +949,6 @@
       const ca = Math.cos(ang), sa = Math.sin(ang);
       const data = sunImg.data;
       const c0 = box / 2;
-      /* two sunspots: small and cool against the boiling surface */
-      const spots = [[-0.36, -0.28, 0.15], [0.26, 0.32, 0.11]];
       for (let py = 0; py < box; py += 1) {
         const y0 = (py + 0.5 - c0) / R;
         for (let px = 0; px < box; px += 1) {
@@ -959,43 +956,34 @@
           const r2 = x0 * x0 + y0 * y0;
           const o = (py * box + px) * 4;
           if (r2 > 1.012) { data[o + 3] = 0; continue; }
-          /* a ball, not a disc: the surface turns away from us at the rim, where
-             its light falls off — white hot in the middle, orange at the edge */
-          const k = Math.pow(Math.sqrt(clamp01(1 - r2)), 0.55);
-          const hot = smooth(0.15, 0.92, k);
-          const dim = 0.7 + 0.3 * k;
-          /* where this pixel sits on the turning surface */
+          /* a ball, not a disc: white hot across the middle and falling away to
+             the orange of the limb where the surface turns from us */
+          const k = Math.pow(Math.sqrt(clamp01(1 - r2)), 0.5);
           const tx = x0 * ca - y0 * sa, ty = x0 * sa + y0 * ca;
-          let spot = 0;
-          for (let i = 0; i < spots.length; i += 1) {
-            const dx = tx - spots[i][0], dy = ty - spots[i][1];
-            spot = Math.max(spot, 1 - smooth(0.5, 1.05, Math.hypot(dx, dy) / spots[i][2]));
-          }
-          /* granulation: the bright cells and darker lanes of the surface */
-          const gran = 0.955 + 0.09 * fbm(tx * 5 + 4.2, ty * 5 - 2.6, 3, 71);
-          const lift = dim * gran * (1 - 0.4 * spot);
-          data[o] = 255 * clamp01((0.9 + 0.1 * hot) * lift + 0.08 * hot);
-          data[o + 1] = 255 * clamp01((0.62 + 0.36 * hot) * lift + 0.05 * hot);
-          data[o + 2] = 255 * clamp01((0.3 + 0.7 * hot) * lift * (0.8 + 0.2 * hot));
+          const gran = 0.965 + 0.07 * fbm(tx * 5 + 4.2, ty * 5 - 2.6, 3, 71);
+          const lift = (0.93 + 0.07 * k) * gran;
+          data[o] = 255 * clamp01(1);
+          data[o + 1] = 255 * clamp01((0.86 + 0.14 * k) * lift);
+          data[o + 2] = 255 * clamp01((0.55 + 0.45 * k) * lift);
           data[o + 3] = smooth(1.012, 0.985, r2) * 255;
         }
       }
       sunCtx.putImageData(sunImg, 0, 0);
     }
-    /* the corona: a tight glare just off the limb, gone within a few radii */
+    /* the corona: a bright glare just off the limb, fading over several radii */
     const Rc = R / sunS;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.translate(cx, cy);
-    const halo = ctx.createRadialGradient(0, 0, Rc * 0.9, 0, 0, Rc * 5.2);
-    halo.addColorStop(0, 'rgba(255,250,232,.46)');
-    halo.addColorStop(0.12, 'rgba(255,236,190,.26)');
-    halo.addColorStop(0.34, 'rgba(255,206,130,.08)');
-    halo.addColorStop(0.7, 'rgba(255,180,96,.02)');
+    const halo = ctx.createRadialGradient(0, 0, Rc * 0.85, 0, 0, Rc * 6.5);
+    halo.addColorStop(0, 'rgba(255,252,238,.62)');
+    halo.addColorStop(0.1, 'rgba(255,240,198,.34)');
+    halo.addColorStop(0.32, 'rgba(255,212,140,.11)');
+    halo.addColorStop(0.68, 'rgba(255,184,100,.03)');
     halo.addColorStop(1, 'rgba(255,160,80,0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
-    ctx.arc(0, 0, Rc * 5.2, 0, 6.2832);
+    ctx.arc(0, 0, Rc * 6.5, 0, 6.2832);
     ctx.fill();
     ctx.restore();
     ctx.drawImage(sunCan, cx - box / (2 * sunS), cy - box / (2 * sunS), box / sunS, box / sunS);
@@ -1319,13 +1307,13 @@
     /* day and night from the Sun's real height: the sky is blue while it is up,
        the stars come out as it sinks, and the horizon burns warm through the
        minutes around sunrise and sunset */
-    sky.day = smooth(-8, 8, sp.alt);
+    sky.day = smooth(-6, 12, sp.alt);
     sky.night = 1 - smooth(-13, -1, sp.alt);
     sky.warm = Math.exp(-Math.pow(sp.alt / 9, 2));
     const w = sky.warm;
-    sky.top = rgbOf([mixTo(1, 9, sky.day, 70 * w), mixTo(2, 34, sky.day, 18 * w), mixTo(10, 72, sky.day)]);
-    sky.mid = rgbOf([mixTo(4, 22, sky.day, 60 * w), mixTo(10, 66, sky.day, 16 * w), mixTo(23, 116, sky.day)]);
-    sky.bot = rgbOf([mixTo(8, 54, sky.day, 150 * w), mixTo(23, 108, sky.day, 55 * w), mixTo(38, 158, sky.day)]);
+    sky.top = rgbOf([mixTo(1, 9, sky.day, 10 * w), mixTo(2, 34, sky.day, 3 * w), mixTo(10, 72, sky.day)]);
+    sky.mid = rgbOf([mixTo(4, 22, sky.day, 30 * w), mixTo(10, 66, sky.day, 8 * w), mixTo(23, 116, sky.day)]);
+    sky.bot = rgbOf([mixTo(8, 54, sky.day, 160 * w), mixTo(23, 108, sky.day, 60 * w), mixTo(38, 158, sky.day)]);
     aimSun(sp.alt, sp.az);
     /* the Earth's baked lighting follows the Sun: bake it again once the Sun has
        moved a few degrees, which is about a quarter of an hour of real time */
@@ -1462,10 +1450,11 @@
 
   const paint = (t, now) => {
     ctx.clearRect(0, 0, W, H);
-    /* the sky, night to day with the Sun's real height */
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+    /* the sky, night to day with the Sun's real height: the top of the hero is
+       the sky overhead and the warm colour sits down on the horizon */
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, Math.max(1, horizon));
     skyGrad.addColorStop(0, sky.top);
-    skyGrad.addColorStop(0.55, sky.mid);
+    skyGrad.addColorStop(0.45, sky.mid);
     skyGrad.addColorStop(1, sky.bot);
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, W, H);
