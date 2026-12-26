@@ -4346,7 +4346,6 @@
         return '<li class="a100-row"><span class="a100-rank">' + rank + '</span><div class="a100-body">'
           + '<p class="a100-name"><a href="' + href + '" target="_blank" rel="noopener">' + esc(name) + '</a>' + mv + '</p>'
           + '<p class="a100-meta">' + esc(real) + ' · ' + esc(town) + ' · peak ' + peak + ' · ' + weeks + ' week' + (weeks === 1 ? '' : 's') + ' on</p>'
-          + (w && w[1] ? '<p class="a100-note">' + esc(w[1]) + '</p>' : '')
           + '</div></li>';
       }).join('');
     };
