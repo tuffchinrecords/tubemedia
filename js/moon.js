@@ -76,20 +76,29 @@
     };
   };
 
-  /* The moment the Moon next reaches a phase (0 = new, 180 = full), by a few
-     Newton steps on the real elongation rather than the mean lunar month. */
+  /* The moment the Moon next reaches a phase (0 = new, 180 = full). The
+     elongation always grows — about 12.2° a day — so walking it forward in
+     six-hour steps and interpolating the last one finds the crossing without
+     ever jumping a whole month past it. */
   const nextPhase = (ms, target) => {
+    const elong = (t) => {
+      const d = jdOf(t) - J2000;
+      return norm360(moonPos(d).lon - sunPos(d).lon);
+    };
+    const start = elong(ms);
+    const goal = norm360(target - start);
+    if (goal < 0.01) return ms;
+    const step = 6 * 3600000;
     let t = ms;
-    for (let i = 0; i < 5; i += 1) {
-      const nowD = jdOf(t) - J2000;
-      const el = norm360(moonPos(nowD).lon - sunPos(nowD).lon);
-      const delta = norm360(target - el);
-      if (delta < 0.01) return t;
-      const laterD = jdOf(t + 6 * 3600000) - J2000;
-      const el2 = norm360(moonPos(laterD).lon - sunPos(laterD).lon);
-      let rate = ((el2 - el + 540) % 360) - 180; /* degrees moved in six hours */
-      if (rate <= 0) rate = (360 / SYNODIC) * 0.25; /* the mean rate, if it stalls */
-      t += (delta / rate) * 6 * 3600000;
+    let prev = start;
+    let moved = 0;
+    for (let i = 0; i < 140; i += 1) {
+      const next = t + step;
+      const d = norm360(elong(next) - prev);
+      if (moved + d >= goal) return t + step * ((goal - moved) / (d || 1));
+      moved += d;
+      prev = (prev + d) % 360;
+      t = next;
     }
     return t;
   };
