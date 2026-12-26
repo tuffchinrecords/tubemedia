@@ -191,12 +191,13 @@ const tuffRows = tuff.map((it) => {
   return '<li class="tc-item">' + img + '<a class="tc-title" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a></li>';
 }).join('\n');
 const collabLine = collabs.length
-  ? '<p class="form-note">On this week\'s Artist 100: ' + esc(collabs.slice(0, 6).join(', ')) + ' appear on TuffChin releases.</p>'
+  ? 'On this week\'s Artist 100: ' + esc(collabs.slice(0, 6).join(', ')) + ' appear on TuffChin releases.'
   : '';
 
 const tuffPath = path.join(ROOT, 'dancehall/tuffchin.html');
 let tuffHtml = await readFile(tuffPath, 'utf8');
-tuffHtml = between(tuffHtml, '<!-- tc:start -->', '<!-- tc:end -->', tuffRows + '\n' + collabLine);
+tuffHtml = between(tuffHtml, '<!-- tc:start -->', '<!-- tc:end -->', tuffRows);
+tuffHtml = between(tuffHtml, '<!-- tcnote:start -->', '<!-- tcnote:end -->', collabLine);
 
 /* ---------------- write everything ---------------- */
 console.log('[artists] ' + week + ': ' + rows.length + ' artists, ' + Object.keys(wiki).length + ' with a Wikipedia note, ' + tuff.length + ' TuffChin videos');
