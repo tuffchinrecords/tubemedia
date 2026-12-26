@@ -1473,6 +1473,27 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     onScroll();
+    /* pages open sooner when the next one is already on its way: a link the
+       reader points at or taps is fetched once, quietly, in the background */
+    const asked = new Set();
+    const warm = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      let u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      if (u.origin !== location.origin || u.pathname === location.pathname) return;
+      if (/\.(pdf|zip|mp3|mp4|webp|png|jpe?g|gif|svg|xml|json|txt|css|js)$/i.test(u.pathname)) return;
+      const key = u.pathname + u.search;
+      if (asked.has(key) || asked.size >= 8) return;
+      asked.add(key);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = u.href;
+      document.head.appendChild(link);
+    };
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('pointerdown', warm, { passive: true });
+    document.addEventListener('focusin', warm, { passive: true });
     if (reduce) return;
     /* a soft light that follows a mouse across cards and buttons */
     const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
