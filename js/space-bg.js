@@ -369,11 +369,13 @@
         const wisp = fbm(lon * 6.5 + wy * 3 + 1, lat * 13 + 3, 4, 173);
         const cov = smooth(0.53, 0.69, wc * 0.78 + wisp * 0.22);
         eCloud[i] = cov * 235;
-        /* city lights: clusters on the low land near the coast, scaled by how high the land is */
-        if (land && e < 0.62) {
-          const cl = fbm(lon * 46 + 3, lat * 46 + 7, 3, 91);
-          const town = smooth(0.62, 0.72, cl) * (1 - smooth(0.56, 0.62, e) * 0.8);
-          eLight[i] = Math.min(255, town * 255 * (0.55 + 0.45 * detail));
+        /* city lights: broad regions where towns cluster, broken into the
+           street grids and coast towns inside them, dimmed up in the mountains */
+        if (land && e < 0.67) {
+          const region = fbm(lon * 13 + 3, lat * 13 + 7, 4, 91);
+          const cl = fbm(lon * 48 + 5, lat * 48 + 2, 3, 133);
+          const town = smooth(0.5, 0.64, region) * smooth(0.48, 0.68, cl) * (1 - smooth(0.58, 0.67, e) * 0.7);
+          eLight[i] = Math.min(255, town * 255 * (0.62 + 0.5 * detail));
         }
       }
     }
@@ -448,11 +450,12 @@
     g.save();
     g.translate(W * 0.52, H * 0.2);
     g.rotate(-0.52);
-    for (let k = 0; k < 3; k += 1) {
-      const rx = W * (0.85 + k * 0.2), ry = H * (0.06 + k * 0.03);
+    for (let k = 0; k < 4; k += 1) {
+      const rx = W * (0.8 + k * 0.2), ry = H * (0.055 + k * 0.028);
       const gd = g.createRadialGradient(0, 0, 0, 0, 0, rx);
-      gd.addColorStop(0, 'rgba(70,96,150,.13)');
-      gd.addColorStop(0.55, 'rgba(52,74,120,.06)');
+      gd.addColorStop(0, 'rgba(84,112,176,.24)');
+      gd.addColorStop(0.45, 'rgba(66,92,148,.13)');
+      gd.addColorStop(0.78, 'rgba(52,74,124,.05)');
       gd.addColorStop(1, 'rgba(40,60,100,0)');
       g.fillStyle = gd;
       g.beginPath();
@@ -461,32 +464,33 @@
     }
     g.restore();
     /* stars: many faint, a few bright, a touch of colour */
-    const n = Math.round(Math.min(620, Math.max(180, W * H / 1500)));
+    const n = Math.round(Math.min(1500, Math.max(420, W * H / 620)));
     starList.length = 0;
     twinkles.length = 0;
     for (let i = 0; i < n; i += 1) {
       const x = rnd() * W, y = rnd() * H * (horizon / H) + rnd() * H * 0.08;
       const t = rnd();
-      const b = 0.22 + Math.pow(t, 3.2) * 0.78;
-      const r = 0.35 + Math.pow(t, 5) * 0.95;
+      const b = 0.26 + Math.pow(t, 2.6) * 0.74;
+      const r = 0.35 + Math.pow(t, 4.5) * 1.05;
       const warm = rnd();
       const col = warm > 0.82 ? [255, 226, 196] : warm > 0.55 ? [206, 222, 255] : [236, 240, 250];
-      g.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (b * 0.92).toFixed(3) + ')';
+      g.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + (b * 0.95).toFixed(3) + ')';
       g.beginPath();
       g.arc(x, y, r, 0, 6.2832);
       g.fill();
-      if (i < (lowPower ? 8 : 20)) twinkles.push({ x: x, y: y, r: r + 0.2, ph: rnd() * 6.28, sp: 0.45 + rnd() * 1.1 });
+      if (i < (lowPower ? 8 : 26)) twinkles.push({ x: x, y: y, r: r + 0.2, ph: rnd() * 6.28, sp: 0.45 + rnd() * 1.1 });
     }
-    /* the Milky Way's star dust: hundreds of faint pinpricks along the band */
-    const dust = Math.round(Math.min(560, Math.max(170, W * H / 1400)));
+    /* the Milky Way's star dust: thousands of faint pinpricks along the band,
+       thickest down its middle */
+    const dust = Math.round(Math.min(1500, Math.max(420, W * H / 520)));
     for (let i = 0; i < dust; i += 1) {
       const along = (rnd() * 2 - 1) * W * 0.62;
-      const across = (rnd() + rnd() + rnd() - 1.5) * H * 0.055;
+      const across = (rnd() + rnd() + rnd() - 1.5) * H * 0.06;
       const x = W * 0.52 + along * 0.866 + across * 0.497;
       const y = H * 0.2 - along * 0.497 + across * 0.866;
       if (x < -2 || x > W + 2 || y < -2 || y > H) continue;
-      const b = 0.12 + Math.pow(rnd(), 3) * 0.42;
-      const r = 0.25 + Math.pow(rnd(), 4) * 0.55;
+      const b = 0.16 + Math.pow(rnd(), 2.4) * 0.55;
+      const r = 0.25 + Math.pow(rnd(), 3.6) * 0.65;
       const warm = rnd();
       const col = warm > 0.8 ? [255, 228, 204] : [210, 224, 252];
       g.fillStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + b.toFixed(3) + ')';
@@ -634,7 +638,7 @@
         const rim = Math.pow(1 - nz, 2.4);
         const sc = (0.04 + rim * 0.9) * Math.min(1, mu0 * 2.2);
         const warm = Math.exp(-Math.pow((mu0 - 0.07) / 0.13, 2)) * rim;
-        const night = 1 - smooth(0, 0.16, mu0);
+        const night = 1 - smooth(0, 0.22, mu0);
         const ndh = Math.max(0, nx * HALF.x + ny * HALF.y + nz * HALF.z);
         eo[n] = oi;
         eu[n] = ua + (u - u0);
@@ -646,7 +650,7 @@
         eag[n] = Math.min(65535, Math.round(((0.5 * sc + 0.24 * warm + 0.005) * 255 + gG) * 16));
         eab[n] = Math.min(65535, Math.round(((1.0 * sc + 0.06 * warm + 0.01) * 255 + gB) * 16));
         ega[n] = Math.min(65535, Math.round(Math.pow(ndh, 70) * 1.5 * 8192));
-        eca[n] = Math.min(65535, Math.round(night * 0.95 * 8192));
+        eca[n] = Math.min(65535, Math.round(night * 1.2 * 8192));
         n += 1;
       }
     }
