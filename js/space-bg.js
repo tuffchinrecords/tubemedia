@@ -125,18 +125,27 @@
     });
     return out;
   })();
-  const choosePlace = () => {
+  const savedPlace = () => {
     try {
       const saved = JSON.parse(window.localStorage.getItem('tm-place') || 'null');
       if (saved && isFinite(saved.lat) && isFinite(saved.lon)) return { lat: +saved.lat, lon: +saved.lon };
     } catch (e) { /* no storage: fall through */ }
+    return null;
+  };
+  const choosePlace = () => {
+    const saved = savedPlace();
+    if (saved) return saved;
     let zone = '';
     try { zone = (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''; } catch (e) { zone = ''; }
     if (zone && ZONES[zone]) return { lat: ZONES[zone][0], lon: ZONES[zone][1] };
     const off = new Date().getTimezoneOffset(); /* minutes behind UTC */
     return { lat: 18, lon: -off / 4 };
   };
-  const place = choosePlace();
+  let place = choosePlace();
+  const setPlace = (lat, lon) => {
+    place = { lat: +lat, lon: +lon };
+    try { window.localStorage.setItem('tm-place', JSON.stringify(place)); } catch (e) { /* nothing kept */ }
+  };
 
   /* how the sky stands: the Sun's and Moon's real height and bearing over that
      place, the Moon's phase, and the colours the sky takes at that Sun height */
@@ -1511,6 +1520,16 @@
   }
 
   let buildDone = false;
+  const askLocation = (done) => {
+    if (!navigator.geolocation) { if (done) done(false); return; }
+    navigator.geolocation.getCurrentPosition((p) => {
+      setPlace(p.coords.latitude.toFixed(3), p.coords.longitude.toFixed(3));
+      sky.baked = null;
+      refreshSky();
+      if (!running) still();
+      if (done) done(true);
+    }, () => { if (done) done(false); }, { timeout: 10000, maximumAge: 600000 });
+  };
   const boot = () => {
     if (buildDone) return;
     buildDone = true;
@@ -1528,6 +1547,31 @@
       refreshSky();
       if (!running) still();
     }, 30000);
+    /* an exact sky for the reader's own place: asked for only when they tap the
+       button, or silently when the browser has already been allowed */
+    const locBtn = document.getElementById('sky-loc');
+    if (locBtn) {
+      if (savedPlace()) {
+        locBtn.hidden = true;
+      } else {
+        locBtn.hidden = false;
+        locBtn.addEventListener('click', () => {
+          locBtn.disabled = true;
+          locBtn.textContent = 'Finding your sky…';
+          askLocation((ok) => {
+            if (ok) { locBtn.hidden = true; return; }
+            locBtn.disabled = false;
+            locBtn.textContent = 'Location blocked — using your timezone';
+          });
+        });
+      }
+    }
+    if (!savedPlace() && navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then((st) => {
+        if (st.state !== 'granted') return;
+        askLocation((ok) => { if (ok && locBtn) locBtn.hidden = true; });
+      }).catch(() => { /* no permission query: the button stays */ });
+    }
   };
   if (window.requestIdleCallback) window.requestIdleCallback(boot, { timeout: 900 });
   else window.setTimeout(boot, 60);
