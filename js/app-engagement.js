@@ -580,6 +580,26 @@
       .filter(Boolean);
     const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
     const up = at404 ? '/' : '../'.repeat(depth);
+    /* the full name in the header and the mark that keeps changing shape: the
+       letters, an FX candle, a rocket, a microphone and a share sign, each
+       slipping into the paint drop in turn */
+    const BM_ICONS = [
+      '<span class="bm-i bm-tm">TM</span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="4.2" height="9" rx="1"/><rect x="4.5" y="3.4" width="1.2" height="4" rx=".6"/><rect x="4.5" y="15.5" width="1.2" height="4" rx=".6"/><rect x="9.9" y="9.4" width="4.2" height="8" rx="1"/><rect x="11.4" y="6.6" width="1.2" height="3.6" rx=".6"/><rect x="11.4" y="17.4" width="1.2" height="3" rx=".6"/><rect x="16.8" y="4.6" width="4.2" height="10" rx="1"/><rect x="18.3" y="2" width="1.2" height="3.4" rx=".6"/><rect x="18.3" y="14.6" width="1.2" height="4.2" rx=".6"/></svg></span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6c3.1 2.2 4.8 5.6 4.8 9.4 0 2-.5 3.8-1.4 5.3H8.6a12 12 0 0 1-1.4-5.3c0-3.8 1.7-7.2 4.8-9.4Z"/><path d="M8.4 17.4 5.7 20.9c-.6.7.1 1.6.9 1.2l2.6-.9Zm7.2 0 2.7 3.5c.6.7-.1 1.6-.9 1.2l-2.6-.9Z"/><circle cx="12" cy="9.6" r="1.7" fill="#c8ff2e"/><path d="M12 21.2c-1 1-2 1.3-3.2 1.2 1-.8 1.4-1.6 1.6-2.6Z"/></svg></span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="1.8" width="6" height="11.4" rx="3"/><path d="M5.4 11.2h1.9a4.7 4.7 0 0 0 9.4 0h1.9a6.6 6.6 0 0 1-5.4 6.5V21h3v1.9H7.8V21h3v-3.3a6.6 6.6 0 0 1-5.4-6.5Z"/></svg></span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.4l1.1 1.8-6.8 4.1Zm0 3 6.8 4.1-1.1 1.8-6.8-4.1Z"/></svg></span>'
+    ];
+    $$('.brand-mark').forEach((mark) => {
+      if (mark.dataset.bm) return;
+      mark.dataset.bm = '1';
+      mark.innerHTML = BM_ICONS.join('');
+    });
+    $$('.brand-text').forEach((el) => {
+      if (el.dataset.bm) return;
+      el.dataset.bm = '1';
+      el.innerHTML = 'YouTube<em>Media</em>';
+    });
     /* one clean menu on every page: a short row of the main links, with the
        current page marked, and the rest tidied into groups inside the open menu */
     const NAV = [
