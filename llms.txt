@@ -45,6 +45,7 @@
 
 - [Creator Pay Report 2026](https://youtubemedia.com/reports/creator-pay-report-2026.html): the full rate tables with the method behind them.
 - [Methodology](https://youtubemedia.com/methodology.html): sources, multipliers and limits for every estimate.
+- [Editorial standards](https://youtubemedia.com/editorial.html): how Tube Media is written, sourced, updated and corrected.
 - [Answers](https://youtubemedia.com/answers.html): short answers to the most-searched creator money questions.
 - [Creator news wire](https://youtubemedia.com/news.html): YouTube, TikTok and Instagram monetisation headlines, refreshed several times a day (RSS at https://youtubemedia.com/feed.xml).
 - [Dancehall timeline](https://youtubemedia.com/dancehall/index.html): dancehall artist and music news as a live timeline, every entry credited and linked to its publisher (RSS at https://youtubemedia.com/dancehall-feed.xml).
