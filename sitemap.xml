@@ -475,18 +475,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://youtubemedia.com/dancehall/artist-100.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/tuffchin.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-beenie-man-gifts-fans-festive-new-single-beenie-2026-12-26.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -511,6 +499,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-what-does-zeen-mean-jamaican-patois-explained-2026-12-26.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-optimum-jamaica-brings-christmas-cheer-to-gregory-park-2026-12-25.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -529,10 +523,16 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-jamaican-woman-organises-fundraiser-to-restore-water-supply-2026-12-23.html</loc>
+    <loc>https://youtubemedia.com/dancehall/artist-100.html</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/tuffchin.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://youtubemedia.com/news/youtube.html</loc>
