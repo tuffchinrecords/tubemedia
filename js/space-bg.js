@@ -1404,6 +1404,10 @@
 
   const drawAurora = (now) => {
     if (!earth || !eR) return;
+    /* the lights only come out once it is properly dark where the reader is,
+       and fade away again as the Sun comes up */
+    const vis = sky.night;
+    if (vis < 0.03) return;
     buildAuroraRay();
     const cx = W / 2, cy = horizon + eR, R = eR;
     const at = (a, rr) => ({ x: cx + Math.sin(a) * R * rr, y: cy - Math.cos(a) * R * rr });
@@ -1435,7 +1439,7 @@
         const tall = noise2(a * 9 - now * 0.0006, 4.4, 21);
         const flick = noise2(a * 46 + now * 0.0011, 9.1 + layer, 13);
         const h = sprH * (0.34 + 0.66 * tall) * (0.45 + 0.55 * band) * (layer === 0 ? 1 : 0.72);
-        const alpha = Math.min(1, night * band * gain * (0.4 + 0.6 * flick) * 1.35);
+        const alpha = Math.min(1, night * band * gain * (0.4 + 0.6 * flick) * 0.85 * vis);
         if (alpha < 0.02 || h < 2) continue;
         ctx.save();
         ctx.translate(b.x, b.y);
