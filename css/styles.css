@@ -595,11 +595,11 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .brand-mark .bm-i svg{width:56%;height:56%;display:block;fill:currentColor}
 .brand-mark .bm-tm{font-family:var(--font-display);font-size:1em;line-height:1}
 .brand-mark .bm-i:nth-child(1){animation-delay:-3.2s}
-.brand-mark .bm-i:nth-child(2){animation-delay:-8s}
-.brand-mark .bm-i:nth-child(3){animation-delay:-12.8s}
-.brand-mark .bm-i:nth-child(4){animation-delay:-17.6s}
-.brand-mark .bm-i:nth-child(5){animation-delay:-22.4s}
-@keyframes brandCycle{0%{opacity:0;filter:blur(6px);transform:scale(.9) translateY(6%)}1%{opacity:0;filter:blur(6px);transform:scale(.9) translateY(6%)}7%{opacity:.86;filter:blur(1.2px);transform:scale(1.01) translateY(0)}11%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}16%{opacity:1;filter:blur(0);transform:scale(1.03) translateY(-1%)}20%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(-6%)}100%{opacity:0;filter:blur(6px);transform:scale(.9) translateY(6%)}}
+.brand-mark .bm-i:nth-child(2){animation-delay:1.6s}
+.brand-mark .bm-i:nth-child(3){animation-delay:6.4s}
+.brand-mark .bm-i:nth-child(4){animation-delay:11.2s}
+.brand-mark .bm-i:nth-child(5){animation-delay:16s}
+@keyframes brandCycle{0%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}1%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}5%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}16%{opacity:1;filter:blur(0);transform:scale(1.03) translateY(-1%)}20.5%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(-5%)}100%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}}
 @media (prefers-reduced-motion:reduce){.brand-mark,.brand-mark::before,.brand-mark::after,.brand-text em{animation:none}.brand-mark .bm-i{animation:none;opacity:0;filter:none;transform:none}.brand-mark .bm-i:first-child{opacity:1}}
 .brand-text em{animation:brandEmGlow 5.5s ease-in-out infinite}
 @keyframes brandEmGlow{0%,100%{text-shadow:0 0 0 rgba(255,46,136,0)}50%{text-shadow:0 0 12px rgba(255,46,136,.65)}}
