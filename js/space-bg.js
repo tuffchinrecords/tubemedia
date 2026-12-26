@@ -1400,56 +1400,64 @@
       g.setTransform(1 / q, 0, 0, 1 / q, 0, 0);
       g.globalCompositeOperation = 'lighter';
       g.lineCap = 'round';
-      const steps = 110;
-      const span = 1.24;
+      const steps = 70;
+      const span = 1.26;
       const da = (2 * span) / steps;
-      for (let i = 0; i < steps; i += 1) {
-        const a = -span + da * (i + 0.5);
-        const base = at(a, 0.885 + 0.008 * Math.sin(a * 5 + now * 0.0002));
-        const dx = (base.x - cx) / R, dy = (base.y - cy) / R;
-        const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
-        const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
-        const night = 1 - smooth(0, 0.28, lit);
-        if (night < 0.03) continue;
-        /* broad glowing patches that drift round the pole, and a fine shimmer */
-        const patch = noise2(a * 1.35 + now * 0.00009, 3.7, 5);
-        const shimmer = 0.62 + 0.38 * noise2(a * 24 - now * 0.0008, now * 0.00025, 21);
-        const bright = night * Math.pow(0.2 + 0.8 * patch, 1.5) * shimmer;
-        if (bright < 0.03) continue;
-        /* the curtain stands up from the oval, ragged and taller where the
-           display is strong, thin at its base and fading toward space */
-        const hR = (0.02 + 0.19 * Math.pow(patch, 1.25)) * (0.5 + 0.5 * noise2(a * 9 - now * 0.0007, 8.1, 33));
-        const sway = at(a + 0.012 * Math.sin(a * 11 + now * 0.0004), 0.885 + hR);
-        g.strokeStyle = 'rgba(86,255,170,' + (0.8 * bright).toFixed(3) + ')';
-        g.lineWidth = Math.max(1.2, R * 0.022);
-        g.beginPath();
-        g.moveTo(base.x, base.y);
-        g.lineTo(sway.x, sway.y);
-        g.stroke();
-        /* softer green bloom along the oval itself */
-        const edge = at(a + da, 0.885);
-        g.strokeStyle = 'rgba(70,252,152,' + (0.28 * bright).toFixed(3) + ')';
-        g.lineWidth = Math.max(1.8, R * 0.07);
-        g.beginPath();
-        g.moveTo(base.x, base.y);
-        g.lineTo(edge.x, edge.y);
-        g.stroke();
-        /* the bright lower edge of the curtain */
-        g.strokeStyle = 'rgba(120,255,190,' + (0.5 * bright).toFixed(3) + ')';
-        g.lineWidth = Math.max(1, R * 0.011);
-        g.beginPath();
-        g.moveTo(base.x, base.y);
-        g.lineTo(edge.x, edge.y);
-        g.stroke();
-        /* the violet of the thin air at the very top of the tallest curtains */
-        if (hR > 0.1) {
-          const mid = at(a, 0.885 + hR * 0.55);
-          g.strokeStyle = 'rgba(170,100,255,' + (0.35 * bright).toFixed(3) + ')';
-          g.lineWidth = Math.max(1, R * 0.012);
+      /* two ovals, the bright main one near the limb and a fainter one lower
+         down, the way a display often comes in more than one band */
+      for (let layer = 0; layer < 2; layer += 1) {
+        const rho0 = layer === 0 ? 0.935 : 0.855;
+        const gain = layer === 0 ? 1 : 0.55;
+        for (let i = 0; i < steps; i += 1) {
+          const a = -span + da * (i + 0.5);
+          const base = at(a, rho0 + 0.006 * Math.sin(a * 5 + now * 0.0002 + layer));
+          const dx = (base.x - cx) / R, dy = (base.y - cy) / R;
+          const nz = Math.sqrt(Math.max(0, 1 - dx * dx - dy * dy));
+          const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
+          const night = 1 - smooth(0, 0.28, lit);
+          if (night < 0.03) continue;
+          /* broad glowing patches separated by dark gaps, and a fine shimmer
+             of the rays inside them */
+          const patch = noise2(a * 1.5 + now * 0.00009 + layer * 5.3, 3.7 + layer, 5);
+          const gate = Math.pow(Math.max(0, patch - 0.28) / 0.72, 1.4);
+          if (gate < 0.02) continue;
+          const shimmer = 0.55 + 0.45 * noise2(a * 26 - now * 0.0008, now * 0.00025, 21);
+          const bright = night * gate * shimmer * gain;
+          if (bright < 0.02) continue;
+          /* the curtain stands up and out from the oval, ragged at the top and
+             tallest where the display is strongest, fading out toward space */
+          const hR = (0.02 + 0.13 * Math.pow(gate, 1.1)) * (0.45 + 0.55 * noise2(a * 11 - now * 0.0007, 8.1, 33));
+          const sway = at(a + 0.014 * Math.sin(a * 12 + now * 0.0004), rho0 + hR);
+          g.strokeStyle = 'rgba(84,255,166,' + (0.5 * bright).toFixed(3) + ')';
+          g.lineWidth = Math.max(1.2, R * 0.026);
           g.beginPath();
-          g.moveTo(mid.x, mid.y);
+          g.moveTo(base.x, base.y);
           g.lineTo(sway.x, sway.y);
           g.stroke();
+          /* the soft bloom and the bright lower edge along the oval itself */
+          const edge = at(a + da, rho0);
+          g.strokeStyle = 'rgba(64,250,150,' + (0.17 * bright).toFixed(3) + ')';
+          g.lineWidth = Math.max(2, R * 0.085);
+          g.beginPath();
+          g.moveTo(base.x, base.y);
+          g.lineTo(edge.x, edge.y);
+          g.stroke();
+          g.strokeStyle = 'rgba(140,255,196,' + (0.42 * bright).toFixed(3) + ')';
+          g.lineWidth = Math.max(1, R * 0.011);
+          g.beginPath();
+          g.moveTo(base.x, base.y);
+          g.lineTo(edge.x, edge.y);
+          g.stroke();
+          /* the violet of the thin air at the top of the tallest curtains */
+          if (hR > 0.075) {
+            const mid = at(a, rho0 + hR * 0.5);
+            g.strokeStyle = 'rgba(172,104,255,' + (0.3 * bright).toFixed(3) + ')';
+            g.lineWidth = Math.max(1, R * 0.012);
+            g.beginPath();
+            g.moveTo(mid.x, mid.y);
+            g.lineTo(sway.x, sway.y);
+            g.stroke();
+          }
         }
       }
     }
