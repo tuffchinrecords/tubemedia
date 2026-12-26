@@ -1,8 +1,9 @@
 /* Motion backdrop for the home page hero: the Earth below — oceans, land,
    drifting cloud tops, city lights on the night side, a blue atmosphere, a
    sun glint on open water and the green aurora round the pole on the dark
-   side — the Sun where it really is, and the Moon making its pass across the
-   sky in the real phase for the reader's place. Everything
+   side — the Sun where it really is, the Moon where it really is in tonight's
+   real phase, the space station on its pass and a booster launching and
+   landing. Everything
    is timed to the reader's own timezone (the device's, or the place they chose):
    the sky turns from night to day with the Sun's real height, so the hero
    follows the actual day and night. Everything is painted from procedural
@@ -656,136 +657,6 @@
     t.n = n; t.o = eo; t.u = eu; t.va = eva; t.vb = evb; t.fv = efv;
     t.m = em; t.ar = ear; t.ag = eag; t.ab = eab; t.ga = ega; t.ca = eca;
     turnEarth(0);
-  };
-
-  /* ---- a few fireworks far in the sky, and a flying saucer crossing it ---- */
-  const FW_COLS = [[200, 255, 46], [255, 46, 136], [25, 231, 255], [255, 230, 77], [123, 92, 255], [255, 122, 26]];
-  const bursts = [];
-  const burstAt = (now) => {
-    const x = W * (0.08 + rnd() * 0.84);
-    const y = H * 0.1 + rnd() * Math.max(40, horizon * 0.8);
-    const col = FW_COLS[Math.floor(rnd() * FW_COLS.length)];
-    const n = 9 + Math.floor(rnd() * 5);
-    const speed = 15 + rnd() * 14;
-    const sparks = [];
-    for (let i = 0; i < n; i += 1) {
-      const a = (i / n) * Math.PI * 2 + rnd() * 0.6;
-      sparks.push({ a: a, sp: speed * (0.55 + rnd() * 0.55), r: 1 + rnd() * 0.9 });
-    }
-    bursts.push({ x: x, y: y, t0: now, col: col, sparks: sparks, life: 1000 + rnd() * 600, size: 0.75 + rnd() * 0.6 });
-    if (bursts.length > 5) bursts.shift();
-  };
-  const drawFireworks = (now) => {
-    if (!bursts.length) return;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    for (let i = bursts.length - 1; i >= 0; i -= 1) {
-      const b = bursts[i];
-      const age = now - b.t0;
-      if (age >= b.life || age < 0) { bursts.splice(i, 1); continue; }
-      const p = age / b.life;
-      const fade = Math.pow(1 - p, 1.6);
-      const c = b.col;
-      const rgb = c[0] + ',' + c[1] + ',' + c[2] + ',';
-      /* the flash at the heart, swelling and fading */
-      const r0 = Math.max(2, (3 + 26 * Math.pow(p, 0.55)) * b.size);
-      const flash = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r0);
-      flash.addColorStop(0, 'rgba(' + rgb + (0.45 * fade).toFixed(3) + ')');
-      flash.addColorStop(0.5, 'rgba(' + rgb + (0.14 * fade).toFixed(3) + ')');
-      flash.addColorStop(1, 'rgba(' + rgb + '0)');
-      ctx.fillStyle = flash;
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, r0, 0, 6.2832);
-      ctx.fill();
-      /* the sparks flying out and dropping a little */
-      for (let j = 0; j < b.sparks.length; j += 1) {
-        const s = b.sparks[j];
-        const d = s.sp * (1 - Math.pow(1 - p, 2.2)) * 2.4;
-        const sx = b.x + Math.cos(s.a) * d;
-        const sy = b.y + Math.sin(s.a) * d + p * p * 16;
-        const a = fade * (0.5 + 0.5 * Math.sin(j * 2.1 + age * 0.02));
-        if (a <= 0.02) continue;
-        ctx.fillStyle = 'rgba(' + rgb + a.toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.arc(sx, sy, s.r * (0.6 + 0.5 * (1 - p)), 0, 6.2832);
-        ctx.fill();
-      }
-    }
-    ctx.restore();
-  };
-
-  const UFO_CYCLE = 64000;
-  const drawUfo = (now) => {
-    const u = (now % UFO_CYCLE) / UFO_CYCLE;
-    if (u > 0.55) return;
-    const p = u / 0.55;
-    const s = Math.max(0.6, Math.min(W / 330, 1.1));
-    const x = -70 * s + p * (W + 140 * s);
-    const bob = Math.sin(now * 0.0011) * 6;
-    const y = horizon - Math.max(60, H * 0.115) + bob;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(s, s);
-    /* a faint beam under the disc */
-    const beam = ctx.createLinearGradient(0, 6, 0, 92);
-    beam.addColorStop(0, 'rgba(150,235,255,.16)');
-    beam.addColorStop(1, 'rgba(150,235,255,0)');
-    ctx.fillStyle = beam;
-    ctx.beginPath();
-    ctx.moveTo(-8, 6);
-    ctx.lineTo(8, 6);
-    ctx.lineTo(30, 92);
-    ctx.lineTo(-30, 92);
-    ctx.closePath();
-    ctx.fill();
-    /* a soft glow under the hull */
-    ctx.globalCompositeOperation = 'lighter';
-    const glow = ctx.createRadialGradient(0, 8, 2, 0, 8, 40);
-    glow.addColorStop(0, 'rgba(120,215,255,.2)');
-    glow.addColorStop(1, 'rgba(120,215,255,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.ellipse(0, 8, 40, 16, 0, 0, 6.2832);
-    ctx.fill();
-    ctx.globalCompositeOperation = 'source-over';
-    /* the hull: a dark metal disc with a glass dome */
-    const hull = ctx.createLinearGradient(0, -8, 0, 9);
-    hull.addColorStop(0, '#414c63');
-    hull.addColorStop(0.45, '#1d2433');
-    hull.addColorStop(1, '#0c1017');
-    ctx.fillStyle = hull;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 26, 8, 0, 0, 6.2832);
-    ctx.fill();
-    const dome = ctx.createLinearGradient(0, -13, 0, -4);
-    dome.addColorStop(0, 'rgba(160,240,255,.9)');
-    dome.addColorStop(1, 'rgba(60,130,180,.8)');
-    ctx.fillStyle = dome;
-    ctx.beginPath();
-    ctx.ellipse(0, -4, 10.5, 7.5, 0, Math.PI, 0);
-    ctx.fill();
-    /* a glint on the dome and a rim line on the hull */
-    ctx.fillStyle = 'rgba(235,250,255,.55)';
-    ctx.beginPath();
-    ctx.ellipse(-3.4, -8, 3, 1.6, -0.5, 0, 6.2832);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(170,230,255,.28)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 26, 8, 0, 0, Math.PI);
-    ctx.stroke();
-    /* the lights around the rim, each blinking on its own beat */
-    for (let i = 0; i < 5; i += 1) {
-      const a = Math.PI * (0.14 + i * 0.18);
-      const lx = Math.cos(a) * 21.5, ly = Math.sin(a) * 6.4 + 1.6;
-      const on = 0.35 + 0.65 * Math.max(0, Math.sin(now * 0.004 + i * 1.9));
-      ctx.fillStyle = i === 2 ? 'rgba(255,80,140,' + (on * 0.9).toFixed(2) + ')'
-        : 'rgba(255,236,150,' + (on * 0.85).toFixed(2) + ')';
-      ctx.beginPath();
-      ctx.arc(lx, ly, 1.3, 0, 6.2832);
-      ctx.fill();
-    }
-    ctx.restore();
   };
 
   /* the clouds redrawn at a low rate, drifting slowly across the Earth */
@@ -1725,6 +1596,8 @@
       }).catch(() => { /* no permission query: the button stays */ });
     }
   };
-  if (window.requestIdleCallback) window.requestIdleCallback(boot, { timeout: 900 });
-  else window.setTimeout(boot, 60);
+  /* the backdrop waits for the page itself to paint before it builds its
+     textures, so the headline is never held up by the sky */
+  if (window.requestIdleCallback) window.requestIdleCallback(boot, { timeout: 1600 });
+  else window.setTimeout(boot, 140);
 })();
