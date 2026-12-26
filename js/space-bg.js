@@ -152,7 +152,7 @@
   /* how the sky stands: the Sun's and Moon's real height and bearing over that
      place, the Moon's phase, and the colours the sky takes at that Sun height */
   const sky = {
-    sunAlt: -30, sunAz: 180,
+    sunAlt: -30, sunAz: 180, moonAlt: -30, moonAz: 0,
     k: 0, waxing: true, day: 0, night: 1, warm: 0,
     top: 'rgb(1,2,10)', mid: 'rgb(4,10,23)', bot: 'rgb(8,23,38)',
     baked: null
@@ -1307,8 +1307,11 @@
     const d = jd - J2000;
     const s = sunPos(d), m = moonPos(d);
     const sp = inSky(s.ra, s.dec, place.lat, place.lon, jd);
+    const mp = inSky(m.ra, m.dec, place.lat, place.lon, jd);
     sky.sunAlt = sp.alt;
     sky.sunAz = sp.az;
+    sky.moonAlt = mp.alt;
+    sky.moonAz = mp.az;
     const el = norm360(m.lon - s.lon);
     const cosSep = Math.max(-1, Math.min(1, Math.cos(m.lat * RAD) * Math.cos(el * RAD)));
     sky.k = 0.5 * (1 - cosSep);
@@ -1503,47 +1506,39 @@
     if (sky.sunAlt > -0.8) {
       renderSun(Math.max(sunR * 2, Math.min(W - sunR * 2, sunX)), Math.max(sunR * 2, sunY), t);
     }
-    /* fireworks only show against a dark sky; the station and the rocket go on */
-    if (sky.night > 0.06) {
+    /* no looping shows here: the sky is the sky as it stands this moment */
+    /* the Moon where it really is in the reader's sky at this moment, lit to
+       tonight's real phase: a thin crescent near the Sun, full on the far side
+       from it, and below the horizon when it has set */
+    if (sky.moonAlt > -1.2) {
+      const mx = Math.max(mr + 4, Math.min(W - mr - 4,
+        W / 2 + Math.cos(sky.moonAlt * RAD) * Math.sin(sky.moonAz * RAD) * W * 0.44));
+      const my = horizon - Math.sin(sky.moonAlt * RAD) * Math.max(40, horizon - (mr * 1.4 + 18));
+      const moonA = smooth(-1.2, 2.4, sky.moonAlt) * (0.15 + 0.85 * Math.sqrt(sky.k)) * (1 - 0.32 * sky.day);
       ctx.save();
-      ctx.globalAlpha = sky.night;
-      drawFireworks(now);
+      ctx.translate(mx, my);
+      ctx.globalAlpha = moonA;
+      const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
+      glow.addColorStop(0, 'rgba(190,214,255,' + (0.18 * sky.k).toFixed(3) + ')');
+      glow.addColorStop(0.5, 'rgba(170,200,255,' + (0.06 * sky.k).toFixed(3) + ')');
+      glow.addColorStop(1, 'rgba(160,190,255,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, mr * 2.4, 0, 6.2832);
+      ctx.fill();
+      ctx.restore();
+      const spin = 0.115 * Math.sin(sky.moonAlt * 1.1);
+      const tilt = 0.065 * Math.sin(sky.moonAz * 0.9);
+      ctx.save();
+      ctx.globalAlpha = moonA;
+      renderMoon(mx, my, spin, tilt, moonLight(sky.k));
       ctx.restore();
     }
-    const st = stationAt(t);
-    drawStation(t, st);
-    drawRocket(t);
-    /* the Moon in its pass across the sky, lit to tonight's real phase for the
-       reader's place: a thin crescent near new moon, full at full moon, with
-       the lit side on the right while it grows and on the left as it shrinks */
-    const mp = moonAt(t);
-    const moonL = moonLight(sky.k);
-    const moonA = mp.rise * (0.15 + 0.85 * Math.sqrt(sky.k)) * (1 - 0.32 * sky.day);
-    ctx.save();
-    ctx.translate(mp.x, mp.y);
-    ctx.globalAlpha = moonA;
-    const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
-    glow.addColorStop(0, 'rgba(190,214,255,' + (0.18 * sky.k).toFixed(3) + ')');
-    glow.addColorStop(0.5, 'rgba(170,200,255,' + (0.06 * sky.k).toFixed(3) + ')');
-    glow.addColorStop(1, 'rgba(160,190,255,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(0, 0, mr * 2.4, 0, 6.2832);
-    ctx.fill();
-    ctx.restore();
-    const spin = 0.115 * Math.sin(t * 0.0001047);
-    const tilt = 0.065 * Math.sin(t * 0.0000785);
-    ctx.save();
-    ctx.globalAlpha = moonA;
-    renderMoon(mp.x, mp.y, spin, tilt, moonL);
-    ctx.restore();
     /* the Earth covers the Moon and the Sun when they set behind the limb */
     if (earth) ctx.drawImage(earth, 0, earthTop, W, H - earthTop);
     if (clouds) ctx.drawImage(clouds, 0, horizon - 6, W, H - horizon + 10);
     /* the aurora over the night side of the pole */
     drawAurora(now);
-    /* the saucer crossing the sky now and then */
-    drawUfo(now);
     /* blend into the page above and below */
     ctx.fillStyle = fadeTop;
     ctx.fillRect(0, 0, W, Math.min(72, H * 0.12));
@@ -1552,11 +1547,11 @@
   };
 
   /* ---- running, paused off-screen and for reduced motion ---- */
-  let raf = 0, running = false, onScreen = true, t0 = 0, last = 0, lastCloud = 0, lastTurn = 0, nextBurst = 0;
+  let raf = 0, running = false, onScreen = true, t0 = 0, last = 0, lastCloud = 0, lastTurn = 0;
 
   const still = () => {
-    /* the Moon high, and the rocket mid-flight toward the station */
-    paint(RK0 + T_UP + T_COAST + T_DOWN * 0.74, 0);
+    /* one true frame for the moment, with no motion at all */
+    paint(0, 0);
   };
 
   const frame = (now) => {
@@ -1566,22 +1561,13 @@
     if (now - last < 32) return;
     last = now;
     /* the loop opens with the Moon already up near the Earth and the rocket lifting off */
-    const t = performance.now() - t0 + RK0;
+    const t = performance.now() - t0;
     /* the Earth turns slowly in view, and the clouds drift faster over it */
     if (now - lastTurn > (lowPower ? 420 : 190)) {
       lastTurn = now;
       eRotU += lowPower ? 0.34 : 0.25;
       if (eRotU >= EW) eRotU -= EW;
       turnEarth(eRotU);
-    }
-    /* a few fireworks far in the sky now and then, but only once it is dark */
-    if (!nextBurst) nextBurst = now + 900;
-    if (now > nextBurst) {
-      if (sky.night > 0.25) {
-        burstAt(now);
-        if (rnd() < 0.3) burstAt(now);
-      }
-      nextBurst = now + (lowPower ? 2600 : 1500) + rnd() * 2600;
     }
     /* clouds creep across the Earth every sixth of a second */
     if (!lowPower && now - lastCloud > 150) {
