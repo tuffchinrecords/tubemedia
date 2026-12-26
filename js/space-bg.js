@@ -1376,11 +1376,11 @@
     if (!earth || !eR) return;
     const cx = W / 2, cy = horizon + eR, R = eR;
     const rho = 0.89;
-    const steps = 36;
+    const steps = 48;
     const span = 1.2;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
+    ctx.lineCap = 'butt';
     for (let i = 0; i < steps; i += 1) {
       const a = -span + (2 * span) * ((i + 0.5) / steps);
       const x = cx + Math.sin(a) * R * rho;
@@ -1390,7 +1390,7 @@
       const lit = Math.max(0, dx * SUN.x + dy * SUN.y + nz * SUN.z);
       const night = 1 - smooth(0, 0.3, lit);
       if (night < 0.04) continue;
-      const swirl = noise2(a * 2.4 + now * 0.00012, now * 0.00006, 5);
+      const swirl = noise2(a * 1.7 + now * 0.00012, now * 0.00006, 5);
       const band = Math.pow(0.3 + 0.7 * swirl, 1.7) * night;
       if (band < 0.04) continue;
       const da = (2 * span) / steps;
