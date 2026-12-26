@@ -477,6 +477,7 @@
       return li;
     };
 
+    let lastRows = '';
     const paintInfo = (ms) => {
       const ph = phaseAt(ms);
       const nextFull = nextPhase(ms, 180);
@@ -493,18 +494,26 @@
       if (readout) {
         const sunRS = nextRiseSet(ms, lat, lon, 'sun');
         const moonRS = nextRiseSet(ms, lat, lon, 'moon');
-        readout.textContent = '';
-        readout.appendChild(row('Moon phase', ph.name + ' — ' + Math.round(ph.k * 100) + '% illuminated'));
-        readout.appendChild(row('Moon age', ph.age.toFixed(1) + ' days since new moon'));
-        readout.appendChild(row('Next full moon', when(nextFull) + ' (' + agoOf(nextFull) + ')'));
-        readout.appendChild(row('Next new moon', when(nextNew) + ' (' + agoOf(nextNew) + ')'));
-        readout.appendChild(row('Moon now', (pos.moon.alt > 0 ? Math.round(pos.moon.alt) + '° above the horizon, ' + dirOf(pos.moon.az) : Math.round(-pos.moon.alt) + '° below the horizon') + ' · ' + pos.distance.toLocaleString() + ' km away'));
-        readout.appendChild(row('Moonrise', whenOf(moonRS.rise)));
-        readout.appendChild(row('Moonset', whenOf(moonRS.set)));
-        readout.appendChild(row('Sun now', pos.sun.alt > 0 ? Math.round(pos.sun.alt) + '° above the horizon, ' + dirOf(pos.sun.az) : Math.round(-pos.sun.alt) + '° below the horizon'));
-        readout.appendChild(row('Sunrise', whenOf(sunRS.rise)));
-        readout.appendChild(row('Sunset', whenOf(sunRS.set)));
-        readout.appendChild(row('Place', placeName + ' · ' + lat.toFixed(2) + '°, ' + lon.toFixed(2) + '°'));
+        const rows = [
+          ['Moon phase', ph.name + ' — ' + Math.round(ph.k * 100) + '% illuminated'],
+          ['Moon age', ph.age.toFixed(1) + ' days since new moon'],
+          ['Next full moon', when(nextFull) + ' (' + agoOf(nextFull) + ')'],
+          ['Next new moon', when(nextNew) + ' (' + agoOf(nextNew) + ')'],
+          ['Moon now', (pos.moon.alt > 0 ? Math.round(pos.moon.alt) + '° above the horizon, ' + dirOf(pos.moon.az) : Math.round(-pos.moon.alt) + '° below the horizon') + ' · ' + pos.distance.toLocaleString() + ' km away'],
+          ['Moonrise', whenOf(moonRS.rise)],
+          ['Moonset', whenOf(moonRS.set)],
+          ['Sun now', pos.sun.alt > 0 ? Math.round(pos.sun.alt) + '° above the horizon, ' + dirOf(pos.sun.az) : Math.round(-pos.sun.alt) + '° below the horizon'],
+          ['Sunrise', whenOf(sunRS.rise)],
+          ['Sunset', whenOf(sunRS.set)],
+          ['Place', placeName + ' · ' + lat.toFixed(2) + '°, ' + lon.toFixed(2) + '°']
+        ];
+        /* rebuild the list only when something in it has actually changed */
+        const sig = rows.map((r) => r[0] + '=' + r[1]).join('|');
+        if (sig !== lastRows) {
+          lastRows = sig;
+          readout.textContent = '';
+          rows.forEach(([label, value]) => readout.appendChild(row(label, value)));
+        }
       }
     };
 
