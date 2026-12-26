@@ -1,14 +1,15 @@
-/* Motion backdrop for the home page hero: the Moon and the Sun where they really
-   are in the reader's own sky, the Earth below — oceans, land, drifting cloud
-   tops, city lights on the night side, a blue atmosphere and a sun glint on open
-   water. The sky turns from night to day with the Sun's real height over the
-   reader's place, so the hero follows the actual day and night and the real
-   lunar phase. Everything is painted from procedural textures in a 2D canvas:
-   no images to download and nothing sent anywhere. Decorative as well as
-   truthful — the positions come from the same low-precision Sun and Moon series
-   the Sky page uses, so times are approximate to a few minutes. Paused
-   off-screen and when the tab is hidden, capped at 30 frames a second, still
-   when the reader prefers reduced motion. */
+/* Motion backdrop for the home page hero: the Earth below — oceans, land,
+   drifting cloud tops, city lights on the night side, a blue atmosphere and a
+   sun glint on open water — the Sun where it really is, and the Moon making
+   its pass across the sky in the real phase for the reader's place. Everything
+   is timed to the reader's own timezone (the device's, or the place they chose):
+   the sky turns from night to day with the Sun's real height, so the hero
+   follows the actual day and night. Everything is painted from procedural
+   textures in a 2D canvas: no images to download and nothing sent anywhere.
+   Decorative as well as truthful — the positions come from the same
+   low-precision Sun and Moon series the Sky page uses, so times are
+   approximate to a few minutes. Paused off-screen and when the tab is hidden,
+   capped at 30 frames a second, still when the reader prefers reduced motion. */
 (() => {
   const canvas = document.getElementById('space-bg');
   if (!canvas || !canvas.getContext) return;
@@ -150,7 +151,7 @@
   /* how the sky stands: the Sun's and Moon's real height and bearing over that
      place, the Moon's phase, and the colours the sky takes at that Sun height */
   const sky = {
-    sunAlt: -30, sunAz: 180, moonAlt: -30, moonAz: 0,
+    sunAlt: -30, sunAz: 180,
     k: 0, waxing: true, day: 0, night: 1, warm: 0,
     top: 'rgb(1,2,10)', mid: 'rgb(4,10,23)', bot: 'rgb(8,23,38)',
     baked: null
@@ -431,6 +432,7 @@
   let earth = null;
   let clouds = null;
   let W = 0, H = 0, dpr = 1, horizon = 0, mr = 0;
+  const ORBIT_MS = 170000;
   const RK0 = 74800;
   const starList = [];
   const twinkles = [];
@@ -842,9 +844,10 @@
     g.putImageData(img, 0, 0);
   };
 
-  /* ---- the Moon's frame: a full sphere, lit by the same Sun, libration-turning ---- */
+  /* ---- the Moon's frame: a full sphere, lit to tonight's phase, libration-turning ---- */
   let moonCan = null, moonCtx = null, moonImg = null, moonBox = 0, moonScale = 1;
-  const renderMoon = (cx, cy, spin, tilt) => {
+  const renderMoon = (cx, cy, spin, tilt, light) => {
+    const L = light || SUN;
     const ms = Math.min(dpr, lowPower ? 1 : 1.6);
     const R = Math.max(4, mr * ms);
     const box = Math.round(R * 2 + 4);
@@ -899,7 +902,7 @@
         const nl = Math.hypot(xv, yv, zvv) || 1;
         const mx = xv / nl, my = yv / nl, mz = zvv / nl;
         /* sunlight on the rough regolith: Lambert's cosine, wrapped soft at the terminator */
-        const mu0 = mx * SUN.x + my * SUN.y + mz * SUN.z;
+        const mu0 = mx * L.x + my * L.y + mz * L.z;
         const mu = mz > 0 ? mz : 0;
         const lit = mu0 > 0 ? Math.pow(mu0, 0.72) * (0.62 + 0.38 * (2 * mu0) / (mu0 + mu + 0.05)) : 0;
         /* earthshine: the blue Earth below lights the Moon's dark side */
@@ -1303,11 +1306,8 @@
     const d = jd - J2000;
     const s = sunPos(d), m = moonPos(d);
     const sp = inSky(s.ra, s.dec, place.lat, place.lon, jd);
-    const mp = inSky(m.ra, m.dec, place.lat, place.lon, jd);
     sky.sunAlt = sp.alt;
     sky.sunAz = sp.az;
-    sky.moonAlt = mp.alt;
-    sky.moonAz = mp.az;
     const el = norm360(m.lon - s.lon);
     const cosSep = Math.max(-1, Math.min(1, Math.cos(m.lat * RAD) * Math.cos(el * RAD)));
     sky.k = 0.5 * (1 - cosSep);
@@ -1332,6 +1332,40 @@
       clouds = null;
       renderClouds(dpr);
     }
+  };
+
+  /* the Moon's pass across the hero: it comes up from behind the Earth's limb on
+     the right, climbs to the top of the sky and goes back down behind the limb a
+     little to the left. Both ends are under the limb, so a pass finishes where
+     the next one starts and the Moon never jumps or runs off the edge */
+  const moonAt = (t) => {
+    const u = ((t % ORBIT_MS) + ORBIT_MS) % ORBIT_MS / ORBIT_MS;
+    const top = H * 0.14;
+    const edge = Math.max(4, W * 0.03);
+    const xr = Math.min(W - mr - edge, W / 2 + eR * 0.72);
+    const xl = Math.max(xr - Math.max(W * 0.12, mr * 1.2), mr + 4);
+    const x = xr + (xl - xr) * u;
+    const limbY = (px) => {
+      const dx = px - W / 2;
+      return horizon + eR - Math.sqrt(Math.max(0, eR * eR - dx * dx));
+    };
+    /* the limb falls away from the middle of the Earth, so the Moon's outer edge
+       needs the deepest start: it is then wholly under the surface at both ends */
+    const outer = (px) => limbY(px + (px >= W / 2 ? mr : -mr));
+    const y0 = Math.max(outer(xr), outer(xl)) + mr * 1.08;
+    const y = y0 - (y0 - top) * Math.sin(Math.PI * u);
+    /* how much of the disc has cleared the limb: 0 behind it, 1 well clear */
+    const rise = clamp01((limbY(x) - y + mr) / (mr * 1.6));
+    return { x: x, y: y, u: u, rise: rise };
+  };
+
+  /* a light direction that paints the Moon's real phase — full facing the
+     reader, dark from behind, lit on the right while it grows and on the left
+     as it shrinks, so the disc on screen matches the sky over the reader */
+  const moonLight = (k) => {
+    const ang = Math.acos(Math.max(-1, Math.min(1, 2 * k - 1)));
+    const s = Math.sin(ang) * (sky.waxing ? 1 : -1);
+    return unit3(s, -0.16 * Math.sin(ang), Math.cos(ang));
   };
 
   const paint = (t, now) => {
@@ -1390,32 +1424,30 @@
     const st = stationAt(t);
     drawStation(t, st);
     drawRocket(t);
-    /* the Moon where it really is, lit by that same Sun, so it shows tonight's
-       real phase: a thin crescent near the Sun, full on the far side from it */
-    if (sky.moonAlt > -1.2) {
-      const moonX = Math.max(mr + 4, Math.min(W - mr - 4,
-        W / 2 + Math.cos(sky.moonAlt * RAD) * Math.sin(sky.moonAz * RAD) * W * 0.44));
-      const moonY = horizon - Math.sin(sky.moonAlt * RAD) * Math.max(40, horizon - (mr * 1.4 + 18));
-      const fade = smooth(-1.2, 2.4, sky.moonAlt) * (0.15 + 0.85 * Math.sqrt(sky.k)) * (1 - 0.32 * sky.day);
-      ctx.save();
-      ctx.globalAlpha = fade;
-      ctx.translate(moonX, moonY);
-      const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
-      glow.addColorStop(0, 'rgba(190,214,255,' + (0.18 * sky.k).toFixed(3) + ')');
-      glow.addColorStop(0.5, 'rgba(170,200,255,' + (0.06 * sky.k).toFixed(3) + ')');
-      glow.addColorStop(1, 'rgba(160,190,255,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(0, 0, mr * 2.4, 0, 6.2832);
-      ctx.fill();
-      ctx.restore();
-      const spin = 0.115 * Math.sin(t * 0.0001047);
-      const tilt = 0.065 * Math.sin(t * 0.0000785);
-      ctx.save();
-      ctx.globalAlpha = fade;
-      renderMoon(moonX, moonY, spin, tilt);
-      ctx.restore();
-    }
+    /* the Moon in its pass across the sky, lit to tonight's real phase for the
+       reader's place: a thin crescent near new moon, full at full moon, with
+       the lit side on the right while it grows and on the left as it shrinks */
+    const mp = moonAt(t);
+    const moonL = moonLight(sky.k);
+    const moonA = mp.rise * (0.15 + 0.85 * Math.sqrt(sky.k)) * (1 - 0.32 * sky.day);
+    ctx.save();
+    ctx.translate(mp.x, mp.y);
+    ctx.globalAlpha = moonA;
+    const glow = ctx.createRadialGradient(0, 0, mr * 0.9, 0, 0, mr * 2.4);
+    glow.addColorStop(0, 'rgba(190,214,255,' + (0.18 * sky.k).toFixed(3) + ')');
+    glow.addColorStop(0.5, 'rgba(170,200,255,' + (0.06 * sky.k).toFixed(3) + ')');
+    glow.addColorStop(1, 'rgba(160,190,255,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, mr * 2.4, 0, 6.2832);
+    ctx.fill();
+    ctx.restore();
+    const spin = 0.115 * Math.sin(t * 0.0001047);
+    const tilt = 0.065 * Math.sin(t * 0.0000785);
+    ctx.save();
+    ctx.globalAlpha = moonA;
+    renderMoon(mp.x, mp.y, spin, tilt, moonL);
+    ctx.restore();
     /* the Earth covers the Moon and the Sun when they set behind the limb */
     if (earth) ctx.drawImage(earth, 0, earthTop, W, H - earthTop);
     if (clouds) ctx.drawImage(clouds, 0, horizon - 6, W, H - horizon + 10);
