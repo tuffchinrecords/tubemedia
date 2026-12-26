@@ -326,6 +326,13 @@
      this audience uses) and the embed snippet of the calculator it is built on,
      so a creator page that uses it links back to the tool */
 
+
+
+
+
+  /* ---------------- the dancehall Artist 100 chart: the top ten are already on the page,
+     the other ninety load from dancehall/artists.json when the reader asks ---------------- */
+
   /* ---------------- tool 2: brand deals ---------------- */
   const initSponsorship = () => {
     const form = $('#sponsorship-form');
@@ -1345,7 +1352,7 @@
   if (page === 'pitchtracker') initPitchTracker();
   if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
-  if (page === 'dancehall') initSlider();
+  if (page === 'dancehall') { initSlider(); initArtistChart(); }
   initCopy();
   initMotion();
   initSiteLinks();
