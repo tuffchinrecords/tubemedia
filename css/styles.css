@@ -379,6 +379,17 @@ td strong{color:var(--ink)}
 .dh-archive-list a{color:var(--ink);text-decoration:none}
 .dh-archive-list a:hover,.dh-archive-list a:focus{color:var(--lime)}
 .dh-archive-src{flex:none;margin-left:auto;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* on a story: the opening lines as points, and the artist's chart card */
+.dh-points{margin:0 0 1.4rem;padding:1rem 1.1rem;border:2px solid var(--line);border-left:6px solid var(--lime);border-radius:var(--r-sm);background:var(--panel)}
+.dh-points h2{margin:0 0 .7rem;font-size:.86rem;letter-spacing:.12em}
+.dh-points ul{margin:0;padding-left:1.1rem;display:grid;gap:.45rem}
+.dh-points li{font-size:.98rem;line-height:1.5;color:var(--ink-2)}
+.dh-artist{margin:1.6rem 0 0;padding:0;border:2px solid var(--line);border-radius:var(--r-sm);background:var(--panel)}
+.dh-artist a{display:grid;gap:.25rem;padding:1rem 1.1rem;text-decoration:none;color:var(--ink)}
+.dh-artist a:hover strong,.dh-artist a:focus strong{color:var(--lime)}
+.dh-artist-k{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.dh-artist strong{font-family:var(--font-display);font-weight:900;font-size:1.2rem;line-height:1.1;text-transform:none}
+.dh-artist-m{font-size:.84rem;color:var(--ink-2);line-height:1.4}
 /* four more stories at the foot of every post */
 .dh-related{margin:2rem 0 0;padding-top:1.2rem;border-top:2px solid var(--line)}
 .dh-related h2{font-family:var(--font-display);font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin:0 0 .8rem}

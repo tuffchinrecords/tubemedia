@@ -755,6 +755,25 @@ const main = async () => {
   const pagePath = new URL('../dancehall/index.html', import.meta.url);
   const page = await readFile(pagePath, 'utf8');
   const postsDir = new URL('../dancehall/posts/', import.meta.url);
+  /* the weekly chart, so a story about a listed artist can point at their page
+     and say where they stand — the one bit of context only this site has */
+  const chartArtists = [];
+  try {
+    const chart = JSON.parse(await readFile(new URL('../dancehall/artists.json', import.meta.url), 'utf8'));
+    const scrub = (s) => String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const row of chart.rows || []) {
+      const name = String(row[2] || '').trim();
+      if (name.length < 4 || /^(various|unknown)$/i.test(name)) continue;
+      chartArtists.push({
+        name: name,
+        re: scrub(name),
+        slug: row[7] || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
+        rank: row[0], peak: row[5], weeks: row[6]
+      });
+    }
+  } catch (err) {
+    console.warn('[dancehall] chart not read: ' + err.message);
+  }
   const up = (s) => String(s || '').replace(/(href|src)="\.\.\//g, '$1="../../');
   const headerHtml = up((page.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0]);
   const footerHtml = up((page.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]);
@@ -835,6 +854,39 @@ const main = async () => {
       ? shorten(summary + ' Read the full report and the rest of the dancehall timeline on Tube Media.', 155)
       : shorten(summary, 155));
     const paras = teaser.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
+    /* the opening line of the first few paragraphs, kept as points: a reader
+       gets the story at a glance, and no word of it is anything the publisher
+       did not write */
+    const points = [];
+    if (teaser.length >= 2) {
+      for (const para of teaser.slice(0, 4)) {
+        const first = String(para).split(/(?<=[.!?])\s+/)[0].trim();
+        const line = first.length > 24 ? shorten(first, 150) : '';
+        if (line && !points.includes(line)) points.push(line);
+        if (points.length === 3) break;
+      }
+    }
+    const pointsHtml = points.length >= 2
+      ? '        <aside class="dh-points"><h2>Key points</h2><ul>' +
+        points.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul></aside>\n'
+      : '';
+    /* the artist the story is about, when they are on the weekly chart */
+    let artistHit = null;
+    if (!item.promo && chartArtists.length) {
+      const hay = (item.title || '') + ' ' + teaser.slice(0, 2).join(' ');
+      for (const a of chartArtists) {
+        if (new RegExp('(^|[^A-Za-z])' + a.re + '([^A-Za-z]|$)', 'i').test(hay)) { artistHit = a; break; }
+      }
+    }
+    const weeks = artistHit ? Number(artistHit.weeks) || 0 : 0;
+    const artistCard = artistHit
+      ? '        <aside class="dh-artist"><a href="artists/' + esc(artistHit.slug) + '.html">' +
+        '<span class="dh-artist-k">On this week\'s Artist 100</span>' +
+        '<strong>' + esc(artistHit.name) + '</strong>' +
+        '<span class="dh-artist-m">No. ' + esc(String(artistHit.rank)) + ' this week · peak ' + esc(String(artistHit.peak)) +
+        ' · ' + weeks + ' week' + (weeks === 1 ? '' : 's') + ' on the chart ↗</span>' +
+        '</a></aside>\n'
+      : '';
     const lead = item.image ? lightUrl(item.image, 800, 450, 70) : '';
     /* the video itself: a poster that turns into the YouTube player on a tap */
     const poster = video ? 'https://i.ytimg.com/vi/' + video + '/hqdefault.jpg' : '';
@@ -935,9 +987,9 @@ ${headerHtml}
   <section class="section">
     <div class="wrap post-layout">
       <article class="article dh-post">
-${media}${paras}
+${media}${pointsHtml}${paras}
         ${credit}
-${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a> · <a href="../archive.html">All stories</a></p>
+${artistCard}${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a> · <a href="../archive.html">All stories</a></p>
       </article>
       <aside class="post-side" aria-label="More from Tube Media">
         <div class="side-card">
