@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T20:44:32.518Z",
+  "generatedAt": "2026-12-27T20:53:43.954Z",
   "items": [
     {
       "title": "As Jamaica Rebuilds, Masicka Is Betting On The Economic Power Of Dancehall",
@@ -143,7 +143,7 @@
       "link": "https://www.jamaicaobserver.com/2026/12/27/govt-facilitate-voluntary-evacuation-jamaican-students-cuba/",
       "source": "Jamaica Observer",
       "date": "Sun, 27 Dec 2026 15:10:13 +0000",
-      "excerpt": "",
+      "excerpt": "KINGSTON, Jamaica—The Government will facilitate the voluntary evacuation of Jamaican students in Cuba who wish to return home as a precautionary measure amid reports of increased military…",
       "body": [
         "KINGSTON, Jamaica—The Government will facilitate the voluntary evacuation of Jamaican students in Cuba who wish to return home as a precautionary measure amid reports of increased military activity in the vicinity of the island.",
         "In an advisory, the Government said it would cover the cost of the students’ transportation to Jamaica under the arrangements.",
@@ -160,6 +160,7 @@
       ],
       "site": "https://www.jamaicaobserver.com",
       "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/10/1575a9a46fea44c8a1af83f82434a2c4-1024x683.jpg",
+      "deep": true,
       "post": "posts/jamaicaobserver-gov-t-to-facilitate-voluntary-evacuation-of-jamaican-2026-12-27.html"
     },
     {
@@ -184,7 +185,6 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/image-1711.png",
-      "deep": true,
       "post": "posts/dancehallmag-cardi-b-soundtracks-christmas-greeting-with-nesbeth-s-2026-12-27.html"
     },
     {
@@ -221,7 +221,6 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/image-1705.png",
-      "deep": true,
       "post": "posts/dancehallmag-what-does-seen-mean-jamaican-patois-explained-2026-12-27.html"
     },
     {
@@ -246,7 +245,6 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/image-1695.png",
-      "deep": true,
       "post": "posts/dancehallmag-what-does-walk-good-mean-jamaican-patois-explained-2026-12-27.html"
     },
     {
@@ -400,6 +398,7 @@
       ],
       "site": "https://www.jamaicaobserver.com",
       "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/12/36a63c7d9a16f1d1e30e89ed0c632fe4-1024x768.jpg",
+      "deep": true,
       "post": "posts/jamaicaobserver-again-and-again-set-to-rule-wayne-dacosta-2026-12-27.html"
     },
     {
