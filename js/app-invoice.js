@@ -328,6 +328,9 @@
 
 
 
+  /* ---------------- video embeds: a poster that becomes the player when it is
+     tapped, so a page with a video costs one picture until someone asks ---------------- */
+
 
 
   /* ---------------- the dancehall Artist 100 chart: the top ten are already on the page,
@@ -1539,6 +1542,25 @@
     }, { passive: true });
   };
 
+  const initVideoEmbed = () => {
+    $$('.yt-embed').forEach((box) => {
+      const btn = $('.yt-facade', box);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const id = box.getAttribute('data-id');
+        if (!id) return;
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        frame.title = box.getAttribute('data-title') || 'Video';
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('loading', 'eager');
+        box.classList.add('is-playing');
+        box.appendChild(frame);
+      }, { once: true });
+    });
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
@@ -1560,6 +1582,7 @@
   if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
   if (page === 'dancehall') { initSlider(); initArtistChart(); }
+  initVideoEmbed();
   initCopy();
   initMotion();
   initSiteLinks();
