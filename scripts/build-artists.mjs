@@ -25,7 +25,12 @@ const rows = (artists.rows || []).map((r) => ({
   peak: r[5], weeks: r[6], slug: r[7] || slugOf(r[2])
 }));
 const wiki = artists.wiki || {};
-const items = (timeline.items || []).filter((it) => it && it.post && !it.promo);
+/* a story is linked only when its page is really there: the timeline is
+   rewritten every hour and older posts drop off it */
+let postFiles = new Set();
+try { postFiles = new Set(await readdir(new URL('dancehall/posts/', ROOT))); } catch (err) { /* no pages yet */ }
+const items = (timeline.items || []).filter((it) => it && it.post && !it.promo
+  && (!postFiles.size || postFiles.has(String(it.post).replace(/^posts\//, ''))));
 
 /* the chart kept week by week: every run adds this week's positions, so the
    artist pages can show a real rank history once a few weeks have stacked up */

@@ -322,6 +322,19 @@ function ensureHead(html, rel) {
   const notFound = /data-page="not-found"/.test(html);
   const url = pageUrlOf(rel);
   let out = html;
+  /* a title past about 70 characters is cut in a result, so the tail after the
+     last separator goes first: the words a searcher types sit at the front */
+  const tMatch = out.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  if (tMatch) {
+    let t = tMatch[1].trim();
+    const was = t;
+    for (let i = 0; i < 3 && t.length > 70; i += 1) {
+      const sep = Math.max(t.lastIndexOf(' | '), t.lastIndexOf(' — '), t.lastIndexOf(' – '));
+      if (sep < 25) break;
+      t = t.slice(0, sep).trim();
+    }
+    if (t !== was) out = out.replace(tMatch[0], '<title>' + t + '</title>');
+  }
   /* robots */
   const robots = notFound ? 'noindex,follow' : 'index,follow,max-image-preview:large';
   out = addHeadTag(out, 'name="robots"', '<meta name="robots" content="' + robots + '">');
