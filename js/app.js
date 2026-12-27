@@ -4829,15 +4829,24 @@
               const first = nextCard.firstElementChild;
               nextCard.insertBefore(img, first);
             }
-            /* once the card is fully in view and the reader stays there, fade
-               over to the next story; a tap on the card goes at once */
-            let left = false, timer = 0;
+            /* the card sits at the very foot of the page, after the channel
+               block this script adds, so scrolling to the end lands on it */
+            const sec = nextCard.closest('section');
+            const footer = $('.site-footer');
+            if (sec && footer && footer.parentNode) {
+              window.setTimeout(() => { footer.parentNode.insertBefore(sec, footer); }, 0);
+            }
+            /* at the end of the page, with the card in view and the reader
+               stopped there, the page fades over to it; a tap goes at once */
+            let left = false, timer = 0, ticking = false;
             nextCard.addEventListener('click', () => { left = true; });
-            if ('IntersectionObserver' in window && !reduce) {
-              const io = new IntersectionObserver((entries) => {
-                const e = entries[0];
+            if (!reduce) {
+              const arm = () => {
                 if (left) return;
-                if (e.isIntersecting && e.intersectionRatio > 0.85) {
+                const r = nextCard.getBoundingClientRect();
+                const seen = r.height > 0 && (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) > r.height * 0.85;
+                const atEnd = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 140);
+                if (seen && atEnd) {
                   if (timer) return;
                   nextCard.classList.add('is-arming');
                   timer = window.setTimeout(() => {
@@ -4846,12 +4855,18 @@
                     document.body.classList.add('is-leaving');
                     window.setTimeout(() => { location.href = pick.href; }, 300);
                   }, 2200);
-                } else {
-                  if (timer) { window.clearTimeout(timer); timer = 0; }
+                } else if (timer) {
+                  window.clearTimeout(timer);
+                  timer = 0;
                   nextCard.classList.remove('is-arming');
                 }
-              }, { threshold: [0, 0.85, 1] });
-              io.observe(nextCard);
+              };
+              window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(() => { ticking = false; arm(); });
+              }, { passive: true });
+              arm();
             }
           }
         }
