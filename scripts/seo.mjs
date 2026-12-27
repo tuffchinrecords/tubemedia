@@ -140,6 +140,224 @@ function addOgImage(html) {
   return html.slice(0, head) + block + '\n' + html.slice(head);
 }
 
+/* ---- page facts and the missing head tags every page should carry ---- */
+const decodeEnt = (s) =>
+  String(s || '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(parseInt(n, 10)))
+    .replace(/&quot;/g, '"')
+    .replace(/&#0*39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+const textOf = (s) => decodeEnt(String(s || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const attrOf = (html, re) => {
+  const m = html.match(re);
+  return m ? decodeEnt(m[1]) : '';
+};
+const escAttr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const jsonLd = (obj) => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
+
+const pageUrlOf = (rel) => {
+  if (rel.endsWith('/index.html')) return SITE + '/' + rel.replace(/index\.html$/, '');
+  if (rel === 'index.html') return SITE + '/';
+  return SITE + '/' + rel;
+};
+
+/* words for the keyword tag: the page's own title and heading, its section and
+   the plainest phrases a reader would search for */
+const SECTION_TERMS = [
+  ['tools/', ['free creator calculator', 'youtube earnings calculator', 'brand deal calculator', 'no sign-up tool']],
+  ['guides/', ['creator money guide', 'how much does youtube pay', 'tiktok payout guide', '2026 creator rates']],
+  ['world-university/', ['free online course', 'world university', 'free study notes pdf', 'open learning']],
+  ['academy/', ['creator academy', 'free creator course', 'creator business training']],
+  ['dancehall/posts/', ['dancehall news', 'dancehall today', 'reggae news']],
+  ['dancehall/', ['dancehall news', 'dancehall artists', 'reggae releases', 'dancehall songs 2026']],
+  ['news/', ['creator economy news', 'youtube news', 'tiktok news', 'instagram news']],
+  ['reports/', ['creator pay report', 'creator rates 2026']],
+  ['sky/', ['solar system 3d', 'moon phase today', 'flight radar live', 'free sky tool']],
+  ['love/', ['free couples app', 'relationship questions', 'love coupon app']],
+  ['market/', ['live stock market', 'market snapshot today']],
+  ['forex/', ['live forex rates', 'forex risk calculator']]
+];
+function keywordsFor(rel, title, h1) {
+  const out = [];
+  const seen = new Set();
+  const push = (k) => {
+    const v = String(k || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    if (!v || v.length < 3 || v.length > 70 || seen.has(v) || out.length >= 14) return;
+    seen.add(v);
+    out.push(v);
+  };
+  const clean = (s) => s.replace(/\s*[—|]\s*Tube Media.*$/i, '').replace(/\s*—\s*University Edition.*$/i, '').trim();
+  push(clean(h1));
+  push(clean(title));
+  /* the middle words of the heading make the long-tail phrases, with the
+     little joining words left off the ends so a phrase reads like a search */
+  const EDGE = new Set(['the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'for', 'with', 'your', 'you',
+    'it', 'is', 'are', 'be', 'by', 'at', 'from', 'that', 'this', 'as', 'how', 'what', 'why', 'do', 'does']);
+  const words = clean(h1 || title).toLowerCase().replace(/[^a-z0-9'’\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+  for (let n = 2; n <= 3; n += 1) {
+    for (let i = 0; i + n <= words.length && out.length < 7; i += 1) {
+      if (EDGE.has(words[i]) || EDGE.has(words[i + n - 1])) continue;
+      push(words.slice(i, i + n).join(' '));
+    }
+  }
+  for (const [prefix, terms] of SECTION_TERMS) if (rel.startsWith(prefix)) terms.forEach(push);
+  push('tube media');
+  return out.slice(0, 12).join(', ');
+}
+
+const OG = (html) => ({
+  title: attrOf(html, /<meta property="og:title" content="([^"]*)"/) || cleanTitle(html),
+  description: attrOf(html, /<meta property="og:description" content="([^"]*)"/) || descriptionOf(html),
+  url: attrOf(html, /<meta property="og:url" content="([^"]*)"/)
+});
+const cleanTitle = (html) => textOf((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '');
+const descriptionOf = (html) => attrOf(html, /<meta name="description" content="([^"]*)"/);
+const h1Of = (html) => textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
+
+function addHeadTag(html, marker, tag) {
+  if (html.indexOf(marker) > -1) return html;
+  const at = html.indexOf('</head>');
+  if (at < 0) return html;
+  return html.slice(0, at) + tag + '\n' + html.slice(at);
+}
+
+function ensureHead(html, rel) {
+  const notFound = /data-page="not-found"/.test(html);
+  const url = pageUrlOf(rel);
+  let out = html;
+  /* robots */
+  const robots = notFound ? 'noindex,follow' : 'index,follow,max-image-preview:large';
+  out = addHeadTag(out, 'name="robots"', '<meta name="robots" content="' + robots + '">');
+  /* canonical */
+  if (!notFound && out.indexOf('rel="canonical"') < 0) {
+    out = addHeadTag(out, 'rel="canonical"', '<link rel="canonical" href="' + url + '">');
+  }
+  /* keywords */
+  if (out.indexOf('name="keywords"') < 0) {
+    const kw = keywordsFor(rel, cleanTitle(out), h1Of(out));
+    if (kw) out = addHeadTag(out, 'name="keywords"', '<meta name="keywords" content="' + escAttr(kw) + '">');
+  }
+  /* social card */
+  const og = OG(out);
+  const desc = og.description || descriptionOf(out);
+  if (out.indexOf('name="twitter:card"') < 0) {
+    out = addHeadTag(out, 'name="twitter:card"', '<meta name="twitter:card" content="summary_large_image">');
+  }
+  if (out.indexOf('name="twitter:title"') < 0 && og.title) {
+    out = addHeadTag(out, 'name="twitter:title"', '<meta name="twitter:title" content="' + escAttr(og.title) + '">');
+  }
+  if (out.indexOf('name="twitter:description"') < 0 && desc) {
+    out = addHeadTag(out, 'name="twitter:description"', '<meta name="twitter:description" content="' + escAttr(desc) + '">');
+  }
+  if (out.indexOf('property="og:site_name"') < 0) {
+    out = addHeadTag(out, 'property="og:site_name"', '<meta property="og:site_name" content="Tube Media">');
+  }
+  return out;
+}
+
+/* the questions a page already shows as an accordion, marked up so an answer
+   engine can quote them */
+function faqPairs(html) {
+  const at = html.indexOf('class="faq"');
+  if (at < 0) return [];
+  const start = html.lastIndexOf('<div', at);
+  if (start < 0) return [];
+  let i = start;
+  let depth = 0;
+  while (i < html.length) {
+    const open = html.indexOf('<div', i);
+    const close = html.indexOf('</div>', i);
+    if (close < 0) break;
+    if (open > -1 && open < close) { depth += 1; i = open + 4; continue; }
+    depth -= 1;
+    i = close + 6;
+    if (depth === 0) break;
+  }
+  const block = html.slice(start, i);
+  const out = [];
+  const re = /<details[\s\S]*?<\/details>/gi;
+  let m;
+  while ((m = re.exec(block))) {
+    const q = (m[0].match(/<summary[^>]*>([\s\S]*?)<\/summary>/i) || [])[1] || '';
+    const a = m[0].replace(/<summary[^>]*>[\s\S]*?<\/summary>/i, '');
+    const qt = textOf(q);
+    const at2 = textOf(a);
+    if (qt.length > 6 && qt.length < 200 && at2.length > 20) out.push([qt, at2]);
+  }
+  return out;
+}
+
+function breadcrumbsOf(html, url, name) {
+  const m = html.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/i);
+  if (!m) return null;
+  const items = [];
+  const re = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
+  let x;
+  while ((x = re.exec(m[1]))) {
+    const label = textOf(x[2]);
+    if (!label) continue;
+    let href = '';
+    try { href = new URL(x[1], url).href; } catch (err) { continue; }
+    items.push({ '@type': 'ListItem', position: items.length + 1, name: label, item: href });
+  }
+  if (!items.length) return null;
+  items.push({ '@type': 'ListItem', position: items.length + 1, name: name || 'Page', item: url });
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
+}
+
+function ensureSchema(html, rel) {
+  const url = pageUrlOf(rel);
+  const name = cleanTitle(html).replace(/\s*[—|]\s*Tube Media.*$/i, '').trim() || 'Tube Media';
+  const desc = descriptionOf(html);
+  const date = gitDate(rel) || today;
+  const add = [];
+  if (html.indexOf('"FAQPage"') < 0) {
+    const pairs = faqPairs(html);
+    if (pairs.length) {
+      add.push(jsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: pairs.slice(0, 10).map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a }
+        }))
+      }));
+    }
+  }
+  if (html.indexOf('"BreadcrumbList"') < 0) {
+    const crumbs = breadcrumbsOf(html, url, name);
+    if (crumbs) add.push(jsonLd(crumbs));
+  }
+  if (html.indexOf('application/ld+json') < 0) {
+    const node = {
+      '@context': 'https://schema.org',
+      '@type': rel.startsWith('guides/') || rel.startsWith('reports/') ? 'Article' : 'WebPage',
+      name,
+      url,
+      description: desc,
+      inLanguage: 'en',
+      isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: SITE + '/' },
+      publisher: { '@type': 'Organization', name: 'Tube Media', url: SITE + '/' }
+    };
+    if (node['@type'] === 'Article') {
+      node.author = { '@type': 'Organization', name: 'Tube Media', url: SITE + '/' };
+      node.datePublished = date;
+      node.dateModified = date;
+      node.mainEntityOfPage = url;
+    }
+    add.push(jsonLd(node));
+  }
+  if (!add.length) return html;
+  const at = html.indexOf('</head>');
+  if (at < 0) return html;
+  return html.slice(0, at) + add.join('\n') + '\n' + html.slice(at);
+}
+
 function gitDate(rel) {
   try {
     const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], {
@@ -157,6 +375,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const files = await htmlFiles(ROOT, []);
 let changed = 0;
+const added = { robots: 0, canonical: 0, keywords: 0, twitter: 0, schema: 0 };
 for (const rel of files) {
   const file = path.join(ROOT, rel);
   let html = await readFile(file, 'utf8');
@@ -168,6 +387,22 @@ for (const rel of files) {
   html = addLinks(html, 'Site', SITE_LINKS, prefix, { href: 'terms.html' });
   html = setMainMenu(html, prefix);
   html = addOgImage(html);
+  /* the head: robots, canonical, keywords, the social card, structured data */
+  const had = (re) => re.test(html);
+  const flags = {
+    robots: had(/name="robots"/),
+    canonical: had(/rel="canonical"/),
+    keywords: had(/name="keywords"/),
+    twitter: had(/name="twitter:title"/),
+    schema: had(/application\/ld\+json/)
+  };
+  html = ensureHead(html, rel);
+  html = ensureSchema(html, rel);
+  if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;
+  if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;
+  if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;
+  if (!flags.twitter && /name="twitter:title"/.test(html)) added.twitter += 1;
+  if (!flags.schema && /application\/ld\+json/.test(html)) added.schema += 1;
   if (html !== before) {
     await writeFile(file, html, 'utf8');
     changed += 1;
@@ -175,6 +410,8 @@ for (const rel of files) {
   }
 }
 console.log('[seo] footer links + share image: ' + changed + ' of ' + files.length + ' pages updated');
+console.log('[seo] head tags added — robots: ' + added.robots + ', canonical: ' + added.canonical +
+  ', keywords: ' + added.keywords + ', twitter card: ' + added.twitter + ', schema: ' + added.schema);
 
 /* sitemap lastmod from each file's last commit date */
 const smFile = path.join(ROOT, 'sitemap.xml');

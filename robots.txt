@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# Answer engines and their crawlers are welcome. A plain summary of the whole
+# site for them is at https://youtubemedia.com/llms.txt
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://youtubemedia.com/sitemap.xml
