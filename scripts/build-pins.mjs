@@ -21,6 +21,7 @@ const PINS = [
   { slug: 'creator-money-guide', accent: LIME, kicker: 'START HERE', lines: ['THE COMPLETE', 'CREATOR MONEY', 'GUIDE'], note: 'every platform, in one place', motif: 'book' },
   { slug: 'youtube-earnings-by-subscribers', accent: LIME, kicker: 'YOUTUBE', lines: ['WHAT A CHANNEL', 'PAYS BY', 'SUBSCRIBERS'], figure: '1K → 1M', note: 'by subscribers', motif: 'steps' },
   { slug: 'youtube-rpm-by-niche', accent: CYAN, kicker: 'YOUTUBE RPM', lines: ['RPM BY', 'NICHE'], figure: '$1.20 – $12', note: 'per 1,000 views', motif: 'bars' },
+  { slug: 'finance-youtuber-earnings', accent: LIME, kicker: 'FINANCE YOUTUBE', lines: ['WHAT FINANCE', 'CHANNELS', 'EARN'], figure: '$4 – $12', note: 'RPM per 1,000 views', motif: 'bars' },
   { slug: 'how-much-youtube-shorts-pay', accent: LIME, kicker: 'YOUTUBE SHORTS', lines: ['WHAT SHORTS', 'PAY'], figure: '$30 – $100', note: 'for 1 million views', motif: 'phone' },
   { slug: 'tiktok-creator-rewards-eligibility', accent: CYAN, kicker: 'TIKTOK REWARDS', lines: ['CREATOR', 'REWARDS', 'ELIGIBILITY'], figure: '10,000', note: 'followers to qualify', motif: 'check' },
   { slug: 'tiktok-creator-rewards-payout', accent: CYAN, kicker: 'TIKTOK REWARDS', lines: ['WHAT IT', 'PAYS'], figure: '$0.30 – $0.80', note: 'per 1,000 qualified views', motif: 'coin' },
