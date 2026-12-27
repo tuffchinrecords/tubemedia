@@ -34,6 +34,7 @@ const GUIDES = [
   ['guides/creator-money-guide.html', 'Complete creator money guide'],
   ['guides/youtube-earnings-by-subscribers.html', 'Earnings by subscribers'],
   ['guides/youtube-rpm-by-niche.html', 'YouTube RPM by niche'],
+  ['guides/finance-youtuber-earnings.html', 'Finance YouTube earnings'],
   ['guides/tiktok-creator-rewards-payout.html', 'TikTok Creator Rewards'],
   ['guides/instagram-brand-deal-rates.html', 'Instagram brand deal rates'],
   ['guides/youtube-earnings-by-country.html', 'YouTube earnings by country']
