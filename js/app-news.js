@@ -336,6 +336,12 @@
   /* ---------------- the dancehall Artist 100 chart: the top ten are already on the page,
      the other ninety load from dancehall/artists.json when the reader asks ---------------- */
 
+  /* ---------------- alerts and home-screen app ----------------
+     the bell in the header: a pop-up when a new dancehall story or creator
+     news item lands while the site is open, and the home-screen icon. Android
+     and desktop browsers offer an install prompt; the iPhone has none, so there
+     the panel gives the Share > Add to Home Screen steps instead */
+
   const initNews = () => {
     const list = $('#news-list'), filters = $('#news-filters'), search = $('#news-search');
     if (!list) return;
@@ -1345,6 +1351,219 @@
     });
   };
 
+  const initAlerts = () => {
+    const KEY_ON = 'tm_alerts';
+    const KEY_SEEN = 'tm_alerts_seen';
+    const FEEDS = [
+      { file: 'dancehall.json', where: 'Dancehall', url: (it) => 'dancehall/' + (it.post || 'index.html') },
+      { file: 'news.json', where: 'Creator news', url: () => 'news.html' }
+    ];
+    const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+    const at404 = document.body.dataset.page === 'not-found';
+    const segs = (location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname).split('/').filter(Boolean);
+    const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
+    const root = at404 ? '/' : '../'.repeat(depth);
+    const here = (rel) => new URL(root + rel, location.href).href;
+
+    const can = 'Notification' in window;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
+      || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const standalone = () => {
+      try {
+        return ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true);
+      } catch (e) { return false; }
+    };
+
+    let installEvent = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      installEvent = e;
+      render();
+    });
+
+    let reg = null;
+    const worker = () => {
+      if (reg) return reg;
+      if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+      reg = navigator.serviceWorker.register(root + 'sw.js').catch(() => null);
+      return reg;
+    };
+    worker();
+
+    const show = (title, body, rel) => {
+      if (!can || Notification.permission !== 'granted') return;
+      const opts = { body: body, icon: here('favicon.png'), badge: here('favicon.png'), tag: 'tm-story', data: { url: here(rel) } };
+      const plain = () => { try { new Notification(title, opts); } catch (e) { /* nothing more to do */ } };
+      if (!('serviceWorker' in navigator)) { plain(); return; }
+      navigator.serviceWorker.getRegistration().then((r) => {
+        if (r && r.showNotification) r.showNotification(title, opts).catch(plain);
+        else plain();
+      }).catch(plain);
+    };
+
+    /* the feeds carry dates: anything newer than the last story seen pops up,
+       capped at three so a busy hour never floods the screen */
+    const check = () => {
+      if (!can || read(KEY_ON) !== '1' || Notification.permission !== 'granted') return;
+      const seen = Date.parse(read(KEY_SEEN) || '') || 0;
+      let newest = seen;
+      const fresh = [];
+      Promise.all(FEEDS.map((feed) => window.fetch(root + feed.file, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((results) => {
+        results.forEach((data, i) => {
+          const feed = FEEDS[i];
+          const items = data && Array.isArray(data.items) ? data.items : [];
+          items.forEach((it) => {
+            const t = Date.parse(it.date || '') || 0;
+            if (!t) return;
+            if (t > newest) newest = t;
+            if (t > seen && t > Date.now() - 86400000 * 3) fresh.push({ feed: feed, it: it, t: t });
+          });
+        });
+        if (newest > seen) write(KEY_SEEN, new Date(newest).toISOString());
+        fresh.sort((a, b) => b.t - a.t).slice(0, 3).forEach((row) => {
+          const title = String(row.it.title || '').replace(/\s+/g, ' ').trim();
+          if (!title) return;
+          show(title, row.feed.where + (row.it.source ? ' · ' + row.it.source : '') + ' · new to Tube Media', row.feed.url(row.it));
+        });
+      });
+    };
+
+    let poll = 0;
+    const pollOn = () => {
+      if (poll) return;
+      poll = window.setInterval(() => { if (document.visibilityState === 'visible') check(); }, 300000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    };
+    if (read(KEY_ON) === '1') { pollOn(); whenIdle(check); }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'alerts';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'alerts-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'alerts-panel');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.4a6 6 0 0 0-12 0c0 5.2-2.2 6.6-2.2 6.6h16.4S18 13.6 18 8.4Z"/><path d="M10.2 19a2 2 0 0 0 3.6 0"/></svg><span>Alerts</span>';
+
+    const panel = document.createElement('div');
+    panel.className = 'alerts-panel';
+    panel.id = 'alerts-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Alerts and home screen');
+
+    const titleA = document.createElement('h2');
+    titleA.textContent = 'Story alerts';
+    const status = document.createElement('p');
+    const rowA = document.createElement('div');
+    rowA.className = 'alerts-actions';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'btn btn--sm';
+    rowA.appendChild(toggle);
+
+    const titleB = document.createElement('h2');
+    titleB.textContent = 'Home screen app';
+    const installText = document.createElement('p');
+    const rowB = document.createElement('div');
+    rowB.className = 'alerts-actions';
+    const installBtn = document.createElement('button');
+    installBtn.type = 'button';
+    installBtn.className = 'btn btn--sm';
+    installBtn.textContent = 'Add to home screen';
+    rowB.appendChild(installBtn);
+
+    const note = document.createElement('p');
+    note.textContent = 'Alerts pop up while Tube Media is open in the browser or in its home-screen app. No account, no email.';
+    Array.from([titleA, status, rowA, titleB, installText, rowB, note]).forEach((n) => panel.appendChild(n));
+
+    const render = () => {
+      const perm = can ? Notification.permission : 'unsupported';
+      const on = perm === 'granted' && read(KEY_ON) === '1';
+      btn.classList.toggle('is-on', on);
+      if (perm === 'unsupported') status.textContent = 'This browser does not offer site notifications. The home-screen app below is still worth adding.';
+      else if (perm === 'denied') status.textContent = 'Notifications are blocked for Tube Media in this browser. Allow them in the site settings, then reload this page.';
+      else if (on) status.textContent = 'On. A new dancehall story or creator news item pops up while Tube Media is open, and tapping it opens the story.';
+      else if (ios && !standalone()) status.textContent = 'On iPhone, alerts arrive in the home-screen app. Add Tube Media below, open it from the icon, then turn alerts on.';
+      else status.textContent = 'Off. Turn alerts on and a new dancehall story or creator news item pops up while Tube Media is open.';
+      toggle.textContent = on ? 'Turn alerts off' : 'Turn alerts on';
+      toggle.disabled = perm === 'unsupported' || perm === 'denied';
+      if (standalone()) {
+        installText.textContent = 'Tube Media is open as the home-screen app on this device.';
+        rowB.hidden = true;
+      } else if (installEvent) {
+        installText.textContent = 'Put Tube Media on your home screen: its own icon, opens without the browser bars.';
+        rowB.hidden = false;
+      } else if (ios) {
+        installText.textContent = 'On iPhone or iPad: tap Share in Safari, then Add to Home Screen. Tube Media gets its own icon and opens full screen.';
+        rowB.hidden = true;
+      } else {
+        installText.textContent = 'In Chrome or Edge open the browser menu and pick Install app, or Add to Home screen.';
+        rowB.hidden = true;
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      if (!can) return;
+      if (read(KEY_ON) === '1') { write(KEY_ON, '0'); render(); return; }
+      const go = (perm) => {
+        if (perm !== 'granted') { render(); return; }
+        write(KEY_SEEN, new Date().toISOString());
+        write(KEY_ON, '1');
+        pollOn();
+        render();
+        show('Story alerts are on', 'New dancehall stories and creator news pop up here while Tube Media is open.', 'dancehall/index.html');
+      };
+      if (Notification.permission === 'default') {
+        let done = false;
+        const once = (perm) => { if (done) return; done = true; go(perm); };
+        try {
+          const asked = Notification.requestPermission(once);
+          if (asked && asked.then) asked.then(once).catch(() => render());
+        } catch (e) { render(); }
+      } else go(Notification.permission);
+    });
+
+    installBtn.addEventListener('click', () => {
+      const p = installEvent;
+      if (!p) return;
+      installEvent = null;
+      try {
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) p.userChoice.then(render).catch(render);
+        else render();
+      } catch (e) { render(); }
+    });
+
+    btn.addEventListener('click', () => {
+      const showing = panel.hidden;
+      panel.hidden = !showing;
+      btn.setAttribute('aria-expanded', String(showing));
+      if (showing) render();
+    });
+    document.addEventListener('click', (e) => {
+      if (panel.hidden) return;
+      if (wrap.contains(e.target)) return;
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        panel.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    const header = $('.header-inner');
+    if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
+    render();
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
@@ -1372,6 +1591,7 @@
   initSiteLinks();
   initAds();
   initTranslate();
+  initAlerts();
   initWorkflow();
   initChannel();
   initAnalytics();
