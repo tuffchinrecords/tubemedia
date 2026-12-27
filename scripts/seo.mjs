@@ -292,8 +292,8 @@ const cleanTitle = (html) => textOf((html.match(/<title[^>]*>([\s\S]*?)<\/title>
 const descriptionOf = (html) => attrOf(html, /<meta name="description" content="([^"]*)"/);
 const h1Of = (html) => textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
 
-/* two bots can write the same head tag in the same hour (this pass and the
-   story generator): an identical meta or link line is kept once */
+/* two bots can write the same head tag in the same hour (this pass and a page
+   generator): an identical meta, link or JSON-LD line is kept once */
 function dedupeHead(html) {
   const end = html.indexOf('</head>');
   if (end < 0) return html;
@@ -301,7 +301,7 @@ function dedupeHead(html) {
   const kept = [];
   for (const line of html.slice(0, end).split('\n')) {
     const t = line.trim();
-    if (/^<(meta|link)\s/i.test(t)) {
+    if (/^<(meta|link)\s/i.test(t) || /^<script type="application\/ld\+json">.*<\/script>$/i.test(t)) {
       const key = t.toLowerCase().replace(/\s+/g, ' ');
       if (seen.has(key)) continue;
       seen.add(key);
