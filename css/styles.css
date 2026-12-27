@@ -739,15 +739,19 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 @keyframes brandDrip{0%,100%{transform:scaleY(.86) translateY(-1px)}42%{transform:scaleY(1.04) translateY(1px)}58%{transform:scaleY(1.14) translateY(2px)}78%{transform:scaleY(.94) translateY(0)}}
 /* the mark keeps changing shape inside the paint drop: TM, an FX candle, a rocket,
    a microphone, a share sign — each one melts in, holds and melts out again */
-.brand-mark .bm-i{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.9) translateY(4%);animation:brandCycle 24s cubic-bezier(.4,0,.6,1) infinite;pointer-events:none}
+.brand-mark .bm-i{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.92) translateY(4%);animation:brandCycle 30s cubic-bezier(.4,0,.6,1) infinite;pointer-events:none}
 .brand-mark .bm-i svg{width:56%;height:56%;display:block;fill:currentColor}
+.brand-mark .bm-i:first-child{animation-name:brandCycleTM;transform:none}
 .brand-mark .bm-tm{font-family:var(--font-display);font-size:1em;line-height:1}
-.brand-mark .bm-i:nth-child(1){animation-delay:-3.2s}
-.brand-mark .bm-i:nth-child(2){animation-delay:1.6s}
-.brand-mark .bm-i:nth-child(3){animation-delay:6.4s}
-.brand-mark .bm-i:nth-child(4){animation-delay:11.2s}
-.brand-mark .bm-i:nth-child(5){animation-delay:16s}
-@keyframes brandCycle{0%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}2%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}4%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}22%{opacity:1;filter:blur(0);transform:scale(1.03) translateY(-1%)}24.5%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(-5%)}100%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}}
+/* the mark is the letters most of the time; the candle, rocket, microphone and
+   share sign each take one short turn over the rest of the cycle, with no blur
+   between them so the small mark never smears */
+.brand-mark .bm-i:nth-child(2){animation-delay:0s}
+.brand-mark .bm-i:nth-child(3){animation-delay:4.5s}
+.brand-mark .bm-i:nth-child(4){animation-delay:9s}
+.brand-mark .bm-i:nth-child(5){animation-delay:13.5s}
+@keyframes brandCycleTM{0%{opacity:1;transform:scale(1)}39%{opacity:1;transform:scale(1)}40.5%{opacity:0;transform:scale(.94)}100%{opacity:0;transform:scale(.94)}}
+@keyframes brandCycle{0%,39%{opacity:0;transform:scale(.92) translateY(4%)}40.5%{opacity:1;transform:scale(1) translateY(0)}53%{opacity:1;transform:scale(1.03) translateY(-1%)}55%{opacity:0;transform:scale(.92) translateY(-4%)}100%{opacity:0;transform:scale(.92) translateY(4%)}}
 @media (prefers-reduced-motion:reduce){.brand-mark,.brand-mark::before,.brand-mark::after,.brand-text em{animation:none}.brand-mark .bm-i{animation:none;opacity:0;filter:none;transform:none}.brand-mark .bm-i:first-child{opacity:1}}
 .brand-text em{animation:brandEmGlow 5.5s ease-in-out infinite}
 @keyframes brandEmGlow{0%,100%{text-shadow:0 0 0 rgba(255,46,136,0)}50%{text-shadow:0 0 12px rgba(255,46,136,.65)}}
