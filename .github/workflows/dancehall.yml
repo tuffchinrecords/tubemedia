@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "tubemedia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add dancehall.json dancehall-feed.xml dancehall/index.html sitemap.xml 2>/dev/null || true
+          git add dancehall.json dancehall-feed.xml dancehall/index.html dancehall/archive.html sitemap.xml 2>/dev/null || true
           git add dancehall/posts 2>/dev/null || true
           git add dancehall/artists dancehall/artist-history.json 2>/dev/null || true
           if git diff --cached --quiet; then
@@ -59,12 +59,31 @@ jobs:
             done
           fi
 
-      - name: Tell IndexNow the timeline changed
+      # every story page this run wrote, plus the timeline and the archive, so a
+      # new story is offered to the engines the moment it exists
+      - name: Tell IndexNow which dancehall pages changed
         if: steps.commit.outputs.changed == 'true'
         run: |
-          curl -sS -o /dev/null -w "indexnow: %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d '{"host":"youtubemedia.com","key":"7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3","keyLocation":"https://youtubemedia.com/7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3.txt","urlList":["https://youtubemedia.com/dancehall/index.html"]}'
+          node -e '
+            const { execSync } = require("node:child_process");
+            const changed = execSync("git diff --name-only HEAD~1 HEAD -- dancehall", { encoding: "utf8" })
+              .split("\n").map((s) => s.trim()).filter(Boolean)
+              .filter((f) => /^dancehall\/(posts\/[^/]+\.html|archive\.html|index\.html)$/.test(f));
+            let urlList = Array.from(new Set(changed.map((f) => "https://youtubemedia.com/" + f)));
+            if (!urlList.includes("https://youtubemedia.com/dancehall/index.html")) urlList.unshift("https://youtubemedia.com/dancehall/index.html");
+            if (urlList.length > 300) urlList = ["https://youtubemedia.com/dancehall/index.html", "https://youtubemedia.com/dancehall/archive.html"];
+            fetch("https://api.indexnow.org/indexnow", {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify({
+                host: "youtubemedia.com",
+                key: "7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3",
+                keyLocation: "https://youtubemedia.com/7f3c9a1d5b8e4a62c0d9f1e2b6a4c8d3.txt",
+                urlList: urlList
+              })
+            }).then((r) => console.log("indexnow: " + r.status + " for " + urlList.length + " urls"))
+              .catch((e) => console.log("indexnow failed: " + e.message));
+          '
 
       # posts the newest entry once an hour to the accounts whose credentials
       # are set as repository secrets; platforms without secrets are skipped

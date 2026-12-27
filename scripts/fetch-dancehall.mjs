@@ -760,6 +760,11 @@ const main = async () => {
   const footerHtml = up((page.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]);
   const styleHtml = (page.match(/<link rel="stylesheet"[^>]*>/g) || []).join('\n').replace(/\.\.\//g, '../../');
   const scriptHtml = up((page.match(/<script src="[^"]*app[^"]*" defer><\/script>/g) || []).join('\n'));
+  /* the archive sits beside the timeline, one folder up from a post page */
+  const headerRoot = (page.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0];
+  const footerRoot = (page.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
+  const styleRoot = (page.match(/<link rel="stylesheet"[^>]*>/g) || []).join('\n');
+  const scriptRoot = (page.match(/<script src="[^"]*app[^"]*" defer><\/script>/g) || []).join('\n');
 
   await mkdir(postsDir, { recursive: true });
   const written = new Set();
@@ -912,7 +917,7 @@ ${headerHtml}
       <article class="article dh-post">
 ${media}${paras}
         ${credit}
-${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
+${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a> · <a href="../archive.html">All stories</a></p>
       </article>
       <aside class="post-side" aria-label="More from Tube Media">
         <div class="side-card">
@@ -967,35 +972,158 @@ ${scriptHtml}
     await writeFile(new URL(file, postsDir), html, 'utf8');
     postCount += 1;
   }
+  /* every story page ever written stays: the timeline shows the current run,
+     the archive keeps the rest, so a story link that was shared or indexed
+     never falls through to a 404 */
+  const plain = (s) => String(s || '').replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+    .replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ').trim();
+  let archiveRows = [];
   try {
-    const existing = await readdir(postsDir);
-    for (const name of existing) {
-      if (/\.html$/.test(name) && !written.has(name)) await unlink(new URL(name, postsDir));
+    const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n));
+    for (const name of names) {
+      const html = await readFile(new URL(name, postsDir), 'utf8');
+      const head = (html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1];
+      const when = (html.match(/<time datetime="([^"]+)"/) || [])[1] || '';
+      const from = (html.match(/<span class="kicker">([\s\S]*?)<\/span>/) || [])[1];
+      archiveRows.push({ name, title: plain(head) || name.replace(/\.html$/, ''), when, source: plain(from) });
     }
+    archiveRows.sort((a, b) => String(b.when).localeCompare(String(a.when)) || a.name.localeCompare(b.name));
   } catch (err) {
-    /* nothing to tidy yet */
+    console.warn('[dancehall] archive not built: ' + err.message);
   }
-  if (postCount) console.log(`[dancehall] wrote ${postCount} story pages`);
+  if (postCount) console.log(`[dancehall] wrote ${postCount} story pages, ${archiveRows.length} in the archive`);
 
-  /* the story pages join the sitemap, and pages that fell off leave it */
+  if (archiveRows.length) {
+    const months = new Map();
+    for (const row of archiveRows) {
+      const key = /^\d{4}-\d{2}/.test(row.when) ? row.when.slice(0, 7) : 'Earlier';
+      if (!months.has(key)) months.set(key, []);
+      months.get(key).push(row);
+    }
+    const listHtml = Array.from(months.entries()).map(([month, rows]) => {
+      const label = month === 'Earlier' ? 'Earlier stories'
+        : new Date(month + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      return '<h2>' + esc(label) + '</h2>\n<ul class="dh-archive-list">\n' + rows.map((row) => {
+        const day = /^\d{4}-\d{2}-\d{2}/.test(row.when) ? row.when.slice(8, 10) : '';
+        return '  <li>' + (day ? '<span class="dh-archive-day">' + esc(day) + '</span> ' : '')
+          + '<a href="posts/' + esc(row.name) + '">' + esc(row.title) + '</a>'
+          + (row.source ? ' <span class="dh-archive-src">' + esc(row.source) + '</span>' : '') + '</li>';
+      }).join('\n') + '\n</ul>';
+    }).join('\n');
+    const archiveUrl = 'https://youtubemedia.com/dancehall/archive.html';
+    const archiveHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dancehall story archive — every story on Tube Media</title>
+<meta name="description" content="Every dancehall and reggae story Tube Media has carried, newest first, each with a page of its own and a credit to the publisher that reported it.">
+<meta name="keywords" content="dancehall archive, dancehall news archive, reggae news archive, dancehall stories, reggae stories, dancehall timeline, tube media">
+<link rel="canonical" href="${archiveUrl}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dancehall story archive">
+<meta property="og:description" content="Every dancehall and reggae story Tube Media has carried, newest first.">
+<meta property="og:url" content="${archiveUrl}">
+<meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dancehall story archive">
+<meta name="twitter:description" content="Every dancehall and reggae story Tube Media has carried, newest first.">
+<meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+${styleRoot}
+<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Dancehall story archive',
+      url: archiveUrl,
+      description: 'Every dancehall and reggae story Tube Media has carried, newest first.',
+      isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: 'https://youtubemedia.com/' }
+    }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://youtubemedia.com/index.html' },
+        { '@type': 'ListItem', position: 2, name: 'Dancehall', item: 'https://youtubemedia.com/dancehall/index.html' },
+        { '@type': 'ListItem', position: 3, name: 'Archive', item: archiveUrl }
+      ]
+    }).replace(/</g, '\\u003c')}</script>
+</head>
+<body data-page="dancehall">
+<a class="skip-link" href="#main">Skip to content</a>
+${headerRoot}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="index.html">Dancehall</a> <span aria-hidden="true">/</span> <span>Archive</span>
+      </nav>
+      <span class="kicker">Every story</span>
+      <h1>Dancehall story archive</h1>
+      <p class="article-meta">${archiveRows.length} stories · newest first</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <article class="article">
+        <p>Every dancehall and reggae story Tube Media has carried, newest first. Each one credits the publisher that reported it and links to their full report. <a href="index.html">The live timeline</a> holds the current run of stories.</p>
+${listHtml}
+        <p class="dh-post-back"><a href="index.html">← Back to the dancehall timeline</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+${footerRoot}
+${scriptRoot}
+</body>
+</html>
+`;
+    await writeFile(new URL('archive.html', new URL('../dancehall/', import.meta.url)), archiveHtml, 'utf8');
+  }
+
+  /* the story pages join the sitemap and stay there: every story keeps its
+     page, so a link that was shared or indexed never lands on a dead address */
   try {
     const smPath = new URL('../sitemap.xml', import.meta.url);
-    let sm = await readFile(smPath, 'utf8');
+    const sm = await readFile(smPath, 'utf8');
     const today = new Date().toISOString().slice(0, 10);
-    const clean = sm.replace(/\n  <url>\n    <loc>https:\/\/youtubemedia\.com\/dancehall\/posts\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '');
-    const entries = Array.from(written);
-    const blocks = entries.map((file) =>
+    let allFiles = [];
+    try { allFiles = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)); } catch (err) { /* none yet */ }
+    const have = new Set(allFiles);
+    /* pages that are really there keep their entry; ones that are gone leave */
+    let nextSm = sm.replace(/\n  <url>\n    <loc>https:\/\/youtubemedia\.com\/dancehall\/posts\/([^<]+)<\/loc>[\s\S]*?<\/url>/g,
+      (block, name) => (have.has(name) ? block : ''));
+    const fresh = allFiles.filter((n) => nextSm.indexOf('/dancehall/posts/' + n + '<') < 0);
+    const blocks = fresh.map((file) =>
       '  <url>\n    <loc>https://youtubemedia.com/dancehall/posts/' + file + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
     ).join('\n');
-    let nextSm = clean;
-    const anchor = clean.indexOf('<loc>https://youtubemedia.com/dancehall/index.html</loc>');
-    const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;
+    const anchor = nextSm.indexOf('<loc>https://youtubemedia.com/dancehall/index.html</loc>');
+    const anchorEnd = anchor > -1 ? nextSm.indexOf('</url>', anchor) : -1;
     if (anchorEnd > -1 && blocks) {
-      nextSm = clean.slice(0, anchorEnd + 6) + '\n' + blocks + clean.slice(anchorEnd + 6);
+      nextSm = nextSm.slice(0, anchorEnd + 6) + '\n' + blocks + nextSm.slice(anchorEnd + 6);
+    }
+    if (nextSm.indexOf('/dancehall/archive.html<') < 0 && anchorEnd > -1) {
+      const entry = '\n  <url>\n    <loc>https://youtubemedia.com/dancehall/archive.html</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>';
+      nextSm = nextSm.slice(0, anchorEnd + 6) + entry + nextSm.slice(anchorEnd + 6);
     }
     if (nextSm !== sm) {
       await writeFile(smPath, nextSm, 'utf8');
-      console.log(`[dancehall] sitemap: ${entries.length} story pages listed`);
+      console.log(`[dancehall] sitemap: ${allFiles.length} story pages listed`);
     }
   } catch (err) {
     console.warn('[dancehall] sitemap not updated: ' + err.message);
