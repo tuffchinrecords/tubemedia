@@ -4845,8 +4845,7 @@
                 if (left) return;
                 const r = nextCard.getBoundingClientRect();
                 const seen = r.height > 0 && (Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0)) > r.height * 0.85;
-                const atEnd = (window.scrollY + window.innerHeight) >= (document.documentElement.scrollHeight - 140);
-                if (seen && atEnd) {
+                if (seen) {
                   if (timer) return;
                   nextCard.classList.add('is-arming');
                   timer = window.setTimeout(() => {
