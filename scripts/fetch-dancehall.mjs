@@ -768,7 +768,11 @@ const main = async () => {
     const summary = fullText || taster
       ? shorten(teaser[0], 150)
       : (item.title || 'Story') + ' — ' + (item.source || 'Wire') + '.';
-    const desc = esc(summary);
+    /* the search description is never a stub: a short one is given the line
+       that says where the story continues */
+    const desc = esc(summary.length < 70
+      ? shorten(summary + ' Read the full report and the rest of the dancehall timeline on Tube Media.', 155)
+      : shorten(summary, 155));
     const paras = teaser.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
     const lead = item.image ? lightUrl(item.image, 800, 450, 70) : '';
     /* the video itself: a poster that turns into the YouTube player on a tap */
@@ -809,7 +813,7 @@ const main = async () => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(shorten(item.title, 70))} | Tube Media Dancehall</title>
+<title>${esc(shorten(item.title, 46))} | Tube Media Dancehall</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${video ? 'video.other' : 'article'}">

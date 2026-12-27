@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/seo.mjs'
+      - 'scripts/audit.mjs'
       - 'scripts/build-og.mjs'
       - 'scripts/build-editions.mjs'
       - '.github/workflows/seo.yml'
