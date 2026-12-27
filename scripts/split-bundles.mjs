@@ -144,7 +144,7 @@ const jsPath = path.join(ROOT, 'js/app.js');
 const js = await readFile(jsPath, 'utf8');
 const jl = js.split('\n');
 
-const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics'];
+const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initLinks', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics'];
 const units = {};
 for (const name of INIT_NAMES) {
   const s = jl.findIndex((l) => l.startsWith('  const ' + name + ' = '));
@@ -171,7 +171,7 @@ const helperNames = Array.from(skeleton.matchAll(/^  const ([A-Za-z_$][\w$]*) = 
 
 const ALWAYS = ['initVideoEmbed', 'initEmbed', 'initGuideShare', 'initCopy', 'initMotion', 'initSiteLinks', 'initAds', 'initTranslate', 'initAlerts', 'initWorkflow', 'initChannel', 'initAnalytics'];
 const BUNDLES = [
-  { file: 'app-core', pages: [], inits: ['initSlider', 'initArtistChart'] },
+  { file: 'app-core', pages: [], inits: ['initSlider', 'initArtistChart', 'initLinks'] },
   { file: 'app-home', pages: ['home'], inits: ['initHomeNews', 'initHeroArt', 'initHot'] },
   { file: 'app-news', pages: ['news', 'news-category'], inits: ['initNews'] },
   { file: 'app-ai', pages: ['ai'], inits: ['initAi', 'initAiNews'] },

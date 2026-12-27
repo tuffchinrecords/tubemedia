@@ -1201,7 +1201,7 @@
        enough to hold them without covering content, and never on
        screens with no publisher content (sign-in, legal, 404). */
     const page = document.body.dataset.page || '';
-    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love', 'sky', 'market', 'forex'];
+    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love', 'sky', 'market', 'forex', 'links'];
     if (slotOk && !NO_RAIL.includes(page) && window.matchMedia) {
       const wide = window.matchMedia('(min-width: 1520px) and (min-height: 650px)');
       let built = false;
@@ -4629,15 +4629,84 @@
 
     wrap.appendChild(btn);
     wrap.appendChild(panel);
-    const header = $('.header-inner');
-    if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
+    /* the links page has no header, so it names the place the bell goes */
+    const slot = $('[data-alerts-mount]');
+    if (slot) {
+      wrap.classList.add('alerts--inline');
+      slot.appendChild(wrap);
+    } else {
+      const header = $('.header-inner');
+      if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
+      else return;
+    }
     render();
+  };
+
+  /* ---------------- links page: the latest stories row ----------------
+     the link page's Latest rail is built from dancehall.json, so it always
+     holds the newest stories with their own pages; the static link in the
+     rail stays if the feed cannot be read */
+  const initLinks = () => {
+    const rail = $('#lk-latest');
+    if (!rail) return;
+    window.fetch('dancehall.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const items = (data && Array.isArray(data.items) ? data.items : [])
+          .filter((it) => it && it.post && it.title)
+          .slice(0, 12);
+        if (!items.length) return;
+        const frag = document.createDocumentFragment();
+        items.forEach((it) => {
+          const post = String(it.post);
+          const card = document.createElement('a');
+          card.className = 'lk-story';
+          card.href = /^https?:/i.test(post) ? post : 'dancehall/' + post;
+          const ph = document.createElement('span');
+          ph.className = 'lk-story-img';
+          ph.setAttribute('aria-hidden', 'true');
+          card.appendChild(ph);
+          if (it.image) {
+            const img = document.createElement('img');
+            img.className = 'lk-story-img';
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.width = 640;
+            img.height = 400;
+            img.referrerPolicy = 'no-referrer';
+            img.onerror = () => { if (img.parentNode) img.parentNode.replaceChild(ph, img); };
+            img.src = String(it.image);
+            card.replaceChild(img, ph);
+          }
+          const body = document.createElement('span');
+          body.className = 'lk-story-body';
+          const title = document.createElement('strong');
+          title.className = 'lk-story-title';
+          title.textContent = String(it.title).replace(/\s+/g, ' ').trim();
+          const desc = document.createElement('span');
+          desc.className = 'lk-story-desc';
+          desc.textContent = String(it.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+          const view = document.createElement('span');
+          view.className = 'lk-story-btn';
+          view.textContent = 'View';
+          body.appendChild(title);
+          if (desc.textContent) body.appendChild(desc);
+          body.appendChild(view);
+          card.appendChild(body);
+          frag.appendChild(card);
+        });
+        rail.textContent = '';
+        rail.appendChild(frag);
+      })
+      .catch(() => { /* the static link stays */ });
   };
 
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
   initGuideShare();
+  if (page === 'links') initLinks();
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
