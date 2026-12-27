@@ -41,7 +41,10 @@ const written = new Set();
 let built = 0;
 
 for (const a of rows) {
-  const background = (wiki[a.slug] || '').trim();
+  /* the chart file keeps each Wikipedia note under the artist's name, as
+     [article title, extract] */
+  const entry = wiki[a.name] || wiki[a.slug] || wiki[slugOf(a.name)];
+  const background = (Array.isArray(entry) ? String(entry[1] || '') : String(entry || '')).trim();
   const stories = storiesFor(a);
   if (!background && !stories.length) continue;
 
