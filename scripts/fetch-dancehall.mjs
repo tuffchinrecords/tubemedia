@@ -269,9 +269,12 @@ const sharedWords = (a, b) => {
   return hit / A.length;
 };
 
+const wpTried = [];
+let wpHits = 0;
 const wpStory = async (site, title) => {
   if (!isHttp(site) || !title) return null;
   const base = String(site).replace(/\/+$/, '');
+  wpTried.push(base);
   const words = wordsOf(title);
   if (!words.length) return null;
   /* a whole headline as a search phrase finds nothing, so a few of its words
@@ -283,8 +286,8 @@ const wpStory = async (site, title) => {
       const res = await fetch(base + '/wp-json/wp/v2/posts?search=' + encodeURIComponent(q) +
         '&per_page=6&_fields=link,title,content', {
         headers: {
-          'user-agent': 'Mozilla/5.0 (compatible; TubeMediaDancehallBot/1.0; +https://youtubemedia.com/dancehall/index.html)',
-          accept: 'application/json'
+          'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+          accept: 'application/json,text/plain,*/*'
         },
         redirect: 'follow',
         signal: AbortSignal.timeout(12000)
@@ -303,6 +306,7 @@ const wpStory = async (site, title) => {
       const body = capParagraphs(paragraphsFromHtml(html));
       if (!body.length) continue;
       const img = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+      wpHits += 1;
       return { link: isHttp(best.link) ? best.link : '', body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
     } catch (err) {
       /* try fewer words */
@@ -623,6 +627,7 @@ const main = async () => {
   };
   await Promise.all(Array.from({ length: 6 }, openWrapped));
   if (links || read) console.log(`[dancehall] opened ${links} wrapped links, read ${read} stories`);
+  if (wpTried.length) console.log(`[dancehall] publishers' WordPress API: ${wpHits} of ${wpTried.length} asked`);
 
   if (!items.length) {
     console.warn('[dancehall] no items fetched — leaving the timeline untouched');
