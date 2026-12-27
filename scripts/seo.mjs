@@ -232,6 +232,24 @@ function keywordsFor(rel, title, h1) {
   return out.slice(0, 12).join(', ');
 }
 
+/* the pages that earn: written by hand, aimed at the searches with the most
+   intent and the highest-paying audiences (US, UK, Canada, Australia and the
+   finance and business niches that pay the most per view) */
+const KEYWORD_OVERRIDES = {
+  'tools/earnings-calculator.html': 'youtube earnings calculator, how much does youtube pay, youtube rpm calculator, youtube money calculator, youtube pay per 1000 views, tiktok creator rewards calculator, instagram earnings calculator, creator ad revenue calculator, youtube earnings 2026, youtube earnings usa uk canada australia',
+  'tools/sponsorship-calculator.html': 'sponsorship calculator, brand deal calculator, youtube sponsorship rates, influencer sponsorship rates, brand deal price calculator, sponsored video rates 2026, tiktok brand deal calculator, instagram sponsored post calculator',
+  'tools/engagement-calculator.html': 'engagement rate calculator, instagram engagement rate calculator, tiktok engagement rate calculator, youtube engagement rate, influencer engagement rate benchmark 2026',
+  'tools/tax-set-aside-calculator.html': 'creator tax calculator, tax set aside calculator, self employed tax calculator, youtube tax calculator, influencer tax calculator usa uk canada australia, quarterly tax set aside',
+  'tools/brand-deal-invoice.html': 'brand deal invoice template, creator invoice template, influencer invoice generator, freelance invoice generator, invoice with tax and deposit, late fee invoice',
+  'tools/rate-card.html': 'rate card generator, creator rate card template, influencer rate card, youtube rate card, sponsored post rate card 2026',
+  'tools/media-kit.html': 'media kit generator, creator media kit template, influencer media kit, youtube media kit, media kit with engagement rate',
+  'tools/pitch-email.html': 'brand pitch email template, sponsorship pitch email, influencer pitch email template, creator outreach email',
+  'reports/creator-pay-report-2026.html': 'creator pay report 2026, youtube rpm 2026, tiktok creator rewards 2026, influencer rates 2026, creator economy report, youtube cpm 2026',
+  'guides/youtube-earnings-by-country.html': 'youtube rpm by country, youtube rpm usa, youtube rpm uk, youtube rpm canada, youtube rpm australia, youtube rpm germany, youtube earnings by country 2026',
+  'guides/tax-set-aside-by-country.html': 'creator tax by country, creator tax usa, creator tax uk, creator tax canada, creator tax australia, self employment tax for creators, how much tax do youtubers pay',
+  'guides/youtube-rpm-by-niche.html': 'youtube rpm by niche, highest paying youtube niches, youtube rpm finance, youtube rpm business, youtube rpm tech, youtube cpm by niche 2026, high cpm niches'
+};
+
 const OG = (html) => ({
   title: attrOf(html, /<meta property="og:title" content="([^"]*)"/) || cleanTitle(html),
   description: attrOf(html, /<meta property="og:description" content="([^"]*)"/) || descriptionOf(html),
@@ -260,10 +278,15 @@ function ensureHead(html, rel) {
     out = addHeadTag(out, 'rel="canonical"', '<link rel="canonical" href="' + url + '">');
   }
   /* keywords: written once, and rewritten while it is one of ours (they end
-     with the site's own name) so an improved phrase list replaces an old one */
+     with the site's own name) so an improved phrase list replaces an old one;
+     the money pages take their hand-written list instead */
   const kwRe = /<meta name="keywords" content="([^"]*)">/;
   const kwMatch = out.match(kwRe);
-  if (!kwMatch) {
+  const hand = KEYWORD_OVERRIDES[rel];
+  if (hand) {
+    if (!kwMatch) out = addHeadTag(out, 'name="keywords"', '<meta name="keywords" content="' + escAttr(hand) + '">');
+    else if (kwMatch[1] !== hand) out = out.replace(kwRe, '<meta name="keywords" content="' + escAttr(hand) + '">');
+  } else if (!kwMatch) {
     const kw = keywordsFor(rel, cleanTitle(out), h1Of(out));
     if (kw) out = addHeadTag(out, 'name="keywords"', '<meta name="keywords" content="' + escAttr(kw) + '">');
   } else if (/,\s*tube media$/.test(kwMatch[1])) {
