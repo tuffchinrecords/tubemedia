@@ -133,10 +133,16 @@ const cleanExcerpt = (raw, title, source, feed) => {
 
 const isHttp = (url) => /^https?:\/\//i.test(url || '');
 
+/* the id of a YouTube video behind any of its addresses, for the player */
+const ytIdOf = (link) => {
+  const m = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?[^#]*?\bv=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(link || ''));
+  return m ? m[1] : '';
+};
+
 /* most of the story, read on our page: paragraphs from the feed's own content,
    or from the article page when the feed only sends a teaser */
-const MAX_PARAS = 6;
-const MAX_BODY_CHARS = 1400;
+const MAX_PARAS = 12;
+const MAX_BODY_CHARS = 3000;
 
 const paragraphsFromHtml = (html) => {
   const blocks = String(html || '').match(/<p[\s>][\s\S]*?<\/p>/gi) || [];
@@ -310,7 +316,13 @@ const fetchPromo = async () => {
       const thumbTag = block.match(/<media:thumbnail\s[^>]*url=["']([^"']+)["']/i);
       const rawThumb = thumbTag ? decode(thumbTag[1]) : id ? 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' : '';
       const date = stripHtml(pick(block, 'published'));
-      return { title, link, source: PROMO.name, date, excerpt: '', thumb: lightUrl(rawThumb, 480, 270, 68) || rawThumb, promo: true, short };
+      const desc = stripHtml(pick(block, 'media:description'));
+      return {
+        title, link, source: PROMO.name, date,
+        excerpt: desc ? truncate(desc, 280) : '',
+        thumb: lightUrl(rawThumb, 480, 270, 68) || rawThumb,
+        promo: true, short, video: id
+      };
     })
     .filter((item) => item.title && isHttp(item.link) && isHttp(item.thumb));
 };
@@ -439,10 +451,35 @@ const main = async () => {
     })
     .slice(0, MAX_ITEMS);
 
+  /* the stories read on the last run are kept: the same page is not fetched
+     again every hour, and a story keeps its text even if the wire drops it */
+  let prevItems = [];
+  try {
+    const prev = JSON.parse(await readFile(new URL('../dancehall.json', import.meta.url), 'utf8'));
+    prevItems = prev && Array.isArray(prev.items) ? prev.items : [];
+  } catch (err) {
+    /* nothing kept yet */
+  }
+  const keyOf = (link) => String(link || '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
+  const prevByKey = new Map();
+  for (const it of prevItems) {
+    if (it && it.link && it.body && it.body.length) prevByKey.set(keyOf(it.link), it);
+  }
+  let reused = 0;
+  for (const item of items) {
+    if (item.body && item.body.length) continue;
+    const hit = prevByKey.get(keyOf(item.link));
+    if (!hit) continue;
+    item.body = hit.body;
+    if (!item.image && hit.image) item.image = hit.image;
+    reused += 1;
+  }
+  if (reused) console.log(`[dancehall] kept ${reused} story texts from the last run`);
+
   /* feeds that only send a teaser: read the story from its own page */
   const queue = items
     .filter((it) => !(it.body && it.body.length) && !/news\.google\.com/i.test(it.link))
-    .slice(0, 18);
+    .slice(0, 44);
   let filled = 0;
   const readStory = async () => {
     for (;;) {
@@ -460,11 +497,11 @@ const main = async () => {
       }
     }
   };
-  await Promise.all(Array.from({ length: 4 }, readStory));
+  await Promise.all(Array.from({ length: 6 }, readStory));
   if (filled) console.log(`[dancehall] read ${filled} full stories from their own pages`);
 
   /* Google News items: open the wrapped link, find the publisher's page, read it */
-  const gnews = items.filter((it) => /news\.google\.com/i.test(it.link) && !(it.body && it.body.length)).slice(0, 24);
+  const gnews = items.filter((it) => /news\.google\.com/i.test(it.link) && !(it.body && it.body.length)).slice(0, 44);
   const gQueue = gnews.slice();
   let links = 0;
   let read = 0;
@@ -489,7 +526,7 @@ const main = async () => {
       }
     }
   };
-  await Promise.all(Array.from({ length: 4 }, openWrapped));
+  await Promise.all(Array.from({ length: 6 }, openWrapped));
   if (links || read) console.log(`[dancehall] opened ${links} wrapped links, read ${read} stories`);
 
   if (!items.length) {
@@ -539,32 +576,51 @@ const main = async () => {
   const written = new Set();
   let postCount = 0;
   for (const item of lineup) {
-    if (item.promo) continue;
     const slug = slugFor(item);
     let file = slug + '.html';
     for (let n = 2; written.has(file); n += 1) file = slug + '-' + n + '.html';
     written.add(file);
     /* every story gets a page of its own, even the ones the wire only sent a
        teaser for: the teaser it came with, and the publisher's full report a
-       tap away at the bottom */
+       tap away at the bottom. A video gets its player on the page */
+    const video = item.video || ytIdOf(item.link);
     const fullText = !!(item.body && item.body.length);
-    const teaser = fullText ? item.body : [snippetFor(item) || ((item.source || 'The publisher') + ' ran this story — the full report is one tap away below.')];
+    const taster = snippetFor(item);
+    const fallback = item.promo
+      ? ('A release from our own label, ' + PROMO.name + ' — the video plays above.')
+      : ((item.source || 'The publisher') + ' ran this story — the full report is one tap away below.');
+    const teaser = fullText ? item.body : [taster || fallback];
     const url = 'https://youtubemedia.com/dancehall/posts/' + file;
     const title = esc(item.title || 'Story');
     const source = esc(item.source || 'Wire');
     const when = stampUtc(item.date);
     const iso = isoOf(item.date);
-    const summary = fullText || snippetFor(item)
+    const summary = fullText || taster
       ? shorten(teaser[0], 150)
       : (item.title || 'Story') + ' — ' + (item.source || 'Wire') + '.';
     const desc = esc(summary);
     const paras = teaser.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
     const lead = item.image ? lightUrl(item.image, 800, 450, 70) : '';
-    const social = item.image ? lightUrl(item.image, 1200, 630, 72) : 'https://youtubemedia.com/images/og/tube-media.png';
-    const ld = JSON.stringify({
+    /* the video itself: a poster that turns into the YouTube player on a tap */
+    const poster = video ? 'https://i.ytimg.com/vi/' + video + '/hqdefault.jpg' : '';
+    const media = video
+      ? '        <figure class="dh-post-fig yt-embed" data-id="' + esc(video) + '" data-title="' + title + '">' +
+        '<button class="yt-facade" type="button" aria-label="Play the video">' +
+        '<img src="' + esc(lightUrl(poster, 800, 450, 72)) + '"' + srcSetFor(poster, 800, 450, 72, 480, 1280) +
+        ' alt="" width="800" height="450" loading="eager" decoding="async">' +
+        '<span class="yt-play" aria-hidden="true"></span></button></figure>\n'
+      : (lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '"' + srcSetFor(item.image, 800, 450, 70, 480, 1200) + ' alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high"></figure>\n' : '');
+    const credit = item.promo
+      ? '<p class="dh-post-credit">Watch it on <a href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></p>'
+      : '<p class="dh-post-credit">Read the full story at <a href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>';
+    const social = item.image ? lightUrl(item.image, 1200, 630, 72)
+      : video ? lightUrl(poster, 1200, 630, 72)
+      : 'https://youtubemedia.com/images/og/tube-media.png';
+    const ld = JSON.stringify(Object.assign({
       '@context': 'https://schema.org',
-      '@type': 'NewsArticle',
+      '@type': video ? 'VideoObject' : 'NewsArticle',
       headline: item.title,
+      name: item.title,
       description: summary,
       datePublished: iso,
       url,
@@ -573,7 +629,11 @@ const main = async () => {
       author: { '@type': 'Organization', name: item.source || 'Wire' },
       publisher: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/' },
       isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: 'https://youtubemedia.com/' }
-    }).replace(/</g, '\\u003c');
+    }, video ? {
+      uploadDate: iso,
+      thumbnailUrl: [poster],
+      embedUrl: 'https://www.youtube.com/embed/' + video
+    } : {})).replace(/</g, '\\u003c');
     const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -582,7 +642,7 @@ const main = async () => {
 <title>${esc(shorten(item.title, 70))} | Tube Media Dancehall</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${video ? 'video.other' : 'article'}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${url}">
@@ -612,8 +672,8 @@ ${headerHtml}
   <section class="section">
     <div class="wrap wrap--narrow">
       <article class="article dh-post">
-${lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '"' + srcSetFor(item.image, 800, 450, 70, 480, 1200) + ' alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high"></figure>\n' : ''}${paras}
-        <p class="dh-post-credit">Read the full story at <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${source} ↗</a></p>
+${media}${paras}
+        ${credit}
         <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
       </article>
     </div>
@@ -716,13 +776,19 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     const eco = ECOSYSTEM[i % ECOSYSTEM.length];
     if (it.promo) {
       const pthumb = it.thumb || '';
+      /* our own video has a page too, with the player on it */
+      const pHref = it.post ? esc(it.post) : link;
+      const pAttrs = it.post ? '' : ' target="_blank" rel="noopener noreferrer"';
+      const pCredit = it.post
+        ? '<a class="dh-in" href="' + esc(it.post) + '">Watch the video →</a>'
+        : '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>';
       return '<li class="dh-item dh-promo">' +
-        '<a class="dh-thumb" href="' + link + '" target="_blank" rel="noopener noreferrer" tabindex="-1">' +
+        '<a class="dh-thumb" href="' + pHref + '"' + pAttrs + ' tabindex="-1">' +
         '<img src="' + esc(pthumb) + '" alt="' + title + '" width="480" height="270" loading="lazy" decoding="async"></a>' +
         '<div class="dh-body">' +
         '<p class="dh-meta"><span class="dh-tag">Promo</span><span class="dh-src">' + esc(PROMO.name) + '</span></p>' +
-        '<h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
-        '<p class="dh-credit"><a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>' +
+        '<h3><a href="' + pHref + '"' + pAttrs + '>' + title + '</a></h3>' +
+        '<p class="dh-credit">' + pCredit +
         '<a class="dh-source" href="' + link + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>' +
         '</div></li>';
     }
