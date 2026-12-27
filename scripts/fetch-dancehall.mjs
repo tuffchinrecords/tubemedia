@@ -249,6 +249,43 @@ const resolveGoogleNews = async (url) => {
   return { link: target, body, image };
 };
 
+/* most of the publishers here run WordPress, whose public API hands over the
+   story's own text and its address — even when the Google News wrapper cannot
+   be opened and the page itself turns our bot away */
+const normTitle = (s) =>
+  String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+const wpStory = async (site, title) => {
+  if (!isHttp(site) || !title) return null;
+  const base = String(site).replace(/\/+$/, '');
+  const api = base + '/wp-json/wp/v2/posts?search=' + encodeURIComponent(title) +
+    '&per_page=4&_fields=link,title,content';
+  try {
+    const res = await fetch(api, {
+      headers: {
+        'user-agent': 'Mozilla/5.0 (compatible; TubeMediaDancehallBot/1.0; +https://youtubemedia.com/dancehall/index.html)',
+        accept: 'application/json'
+      },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!res.ok) return null;
+    const list = await res.json();
+    if (!Array.isArray(list) || !list.length) return null;
+    const want = normTitle(title);
+    const hit = list.find((p) => p && p.title && normTitle(decode(p.title.rendered)) === want)
+      || list.find((p) => p && p.title && normTitle(decode(p.title.rendered)).indexOf(want.slice(0, 40)) === 0);
+    if (!hit) return null;
+    const html = hit.content && hit.content.rendered ? hit.content.rendered : '';
+    const body = capParagraphs(paragraphsFromHtml(html));
+    if (!body.length) return null;
+    const img = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+    return { link: isHttp(hit.link) ? hit.link : '', body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
+  } catch (err) {
+    return null;
+  }
+};
+
 const fetchFeed = async (feed) => {
   const res = await fetch(feed.url, {
     headers: {
@@ -279,11 +316,14 @@ const fetchFeed = async (feed) => {
       /* WordPress feeds carry the whole story in content:encoded */
       const body = capParagraphs(paragraphsFromHtml(pick(block, 'content:encoded')));
       const tags = Array.from(block.matchAll(/<category>(?:<!\[CDATA\[)?([^<\]]+)/gi), (m) => m[1].trim()).join(' ');
+      /* the publisher's own address, which Google News puts on its <source> */
+      const srcTag = block.match(/<source[^>]*url=["']([^"']+)["']/i);
+      const site = srcTag ? decode(srcTag[1]) : '';
       const media = block.match(/<media:thumbnail\s[^>]*url=["']([^"']+)["']/i)
         || block.match(/<media:content\s[^>]*url=["']([^"']+)["']/i)
         || block.match(/<enclosure\s[^>]*url=["']([^"']+)["']/i);
       const image = media ? decode(media[1]) : '';
-      return { title, link, source, date, excerpt, body, tags, image: isHttp(image) ? image : '' };
+      return { title, link, source, date, excerpt, body, tags, site: isHttp(site) ? site : '', image: isHttp(image) ? image : '' };
     })
     .filter((item) => item.title && isHttp(item.link))
     .filter((item) => {
@@ -482,7 +522,7 @@ const main = async () => {
   /* feeds that only send a teaser: read the story from its own page */
   const queue = items
     .filter((it) => (!(it.body && it.body.length) || it.reopen) && !/news\.google\.com/i.test(it.link))
-    .slice(0, 44);
+    .slice(0, 60);
   let filled = 0;
   const readStory = async () => {
     for (;;) {
@@ -498,6 +538,14 @@ const main = async () => {
       } catch (err) {
         /* keep the excerpt it came with */
       }
+      if ((!item.body || !item.body.length) && item.site) {
+        const wp = await wpStory(item.site, item.title);
+        if (wp && wp.body.length) {
+          item.body = wp.body;
+          if (wp.image && !item.image) item.image = wp.image;
+          filled += 1;
+        }
+      }
       if (item.reopen) item.deep = true;
     }
   };
@@ -505,7 +553,7 @@ const main = async () => {
   if (filled) console.log(`[dancehall] read ${filled} full stories from their own pages`);
 
   /* Google News items: open the wrapped link, find the publisher's page, read it */
-  const gnews = items.filter((it) => /news\.google\.com/i.test(it.link) && (!(it.body && it.body.length) || it.reopen)).slice(0, 44);
+  const gnews = items.filter((it) => /news\.google\.com/i.test(it.link) && (!(it.body && it.body.length) || it.reopen)).slice(0, 60);
   const gQueue = gnews.slice();
   let links = 0;
   let read = 0;
@@ -527,6 +575,18 @@ const main = async () => {
         if (out.image && !item.image) item.image = out.image;
       } catch (err) {
         /* leave the Google link as it came */
+      }
+      if ((!item.body || !item.body.length) && item.site) {
+        const wp = await wpStory(item.site, item.title);
+        if (wp && wp.body.length) {
+          item.body = wp.body;
+          if (wp.link && wp.link !== item.link) {
+            item.link = wp.link;
+            links += 1;
+          }
+          if (wp.image && !item.image) item.image = wp.image;
+          read += 1;
+        }
       }
       if (item.reopen) item.deep = true;
     }
