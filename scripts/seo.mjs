@@ -116,6 +116,35 @@ function setMainMenu(html, prefix) {
   return next === html ? html : next;
 }
 
+/* AdSense: the account meta tag, the preconnect and the loader that waits for
+   the page to be idle. Every page carries them, so the site is verified by the
+   ad code itself and ads can serve anywhere once the account is approved */
+const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
+const ADSENSE_META = '<meta name="google-adsense-account" content="' + ADSENSE_CLIENT + '">';
+const ADSENSE_LOADER = '<script>(function(){var go=function(){var s=document.createElement(\'script\');s.async=true;' +
+  's.src=\'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT + '\';' +
+  's.crossOrigin=\'anonymous\';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});' +
+  'else setTimeout(go,1200);})();</script>';
+
+function ensureAdsense(html) {
+  let out = html;
+  if (out.indexOf('name="google-adsense-account"') < 0) {
+    out = addHeadTag(out, 'name="google-adsense-account"', ADSENSE_META);
+  }
+  if (out.indexOf('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js') < 0) {
+    out = addHeadTag(out, 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', ADSENSE_LOADER);
+  }
+  if (out.indexOf('href="https://pagead2.googlesyndication.com"') < 0) {
+    out = out.replace(/<meta name="google-adsense-account"[^>]*>\n?/,
+      (m) => m + '<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>\n');
+  }
+  if (out.indexOf('href="https://www.googletagmanager.com"') < 0) {
+    out = out.replace(/<meta name="google-adsense-account"[^>]*>\n?/,
+      (m) => m + '<link rel="preconnect" href="https://www.googletagmanager.com">\n');
+  }
+  return out;
+}
+
 function addOgImage(html) {
   if (html.indexOf('property="og:image"') > -1) return html;
   const tags = [
@@ -451,6 +480,7 @@ for (const rel of files) {
   };
   html = ensureHead(html, rel);
   html = ensureSchema(html, rel);
+  html = ensureAdsense(html);
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;
   if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;
   if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;

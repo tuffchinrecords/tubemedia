@@ -878,6 +878,9 @@ const main = async () => {
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${social}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 ${lead ? '<link rel="preconnect" href="https://images.weserv.nl" crossorigin>\n' : ''}${styleHtml}
 <script type="application/ld+json">${ld}</script>
