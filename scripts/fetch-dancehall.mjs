@@ -473,12 +473,15 @@ const main = async () => {
     item.body = hit.body;
     if (!item.image && hit.image) item.image = hit.image;
     reused += 1;
+    /* a text kept under the old, shorter cap is read once more so the page
+       can carry more of the story */
+    if (hit.deep !== true && hit.body.length >= 6) item.reopen = true;
   }
   if (reused) console.log(`[dancehall] kept ${reused} story texts from the last run`);
 
   /* feeds that only send a teaser: read the story from its own page */
   const queue = items
-    .filter((it) => !(it.body && it.body.length) && !/news\.google\.com/i.test(it.link))
+    .filter((it) => (!(it.body && it.body.length) || it.reopen) && !/news\.google\.com/i.test(it.link))
     .slice(0, 44);
   let filled = 0;
   const readStory = async () => {
@@ -487,7 +490,7 @@ const main = async () => {
       if (!item) return;
       try {
         const got = await fetchArticleBody(item.link);
-        if (got.body.length) {
+        if (got.body.length && (!item.body || got.body.length >= item.body.length)) {
           item.body = got.body;
           filled += 1;
         }
@@ -495,13 +498,14 @@ const main = async () => {
       } catch (err) {
         /* keep the excerpt it came with */
       }
+      if (item.reopen) item.deep = true;
     }
   };
   await Promise.all(Array.from({ length: 6 }, readStory));
   if (filled) console.log(`[dancehall] read ${filled} full stories from their own pages`);
 
   /* Google News items: open the wrapped link, find the publisher's page, read it */
-  const gnews = items.filter((it) => /news\.google\.com/i.test(it.link) && !(it.body && it.body.length)).slice(0, 44);
+  const gnews = items.filter((it) => /news\.google\.com/i.test(it.link) && (!(it.body && it.body.length) || it.reopen)).slice(0, 44);
   const gQueue = gnews.slice();
   let links = 0;
   let read = 0;
@@ -512,7 +516,7 @@ const main = async () => {
       try {
         const out = await resolveGoogleNews(item.link);
         /* only move the link when the publisher's page really gave us the story */
-        if (out.body.length) {
+        if (out.body.length && (!item.body || out.body.length >= item.body.length)) {
           item.body = out.body;
           read += 1;
           if (out.link && out.link !== item.link) {
@@ -524,6 +528,7 @@ const main = async () => {
       } catch (err) {
         /* leave the Google link as it came */
       }
+      if (item.reopen) item.deep = true;
     }
   };
   await Promise.all(Array.from({ length: 6 }, openWrapped));
@@ -559,7 +564,7 @@ const main = async () => {
     }
   });
 
-  for (const item of lineup) delete item.tags;
+  for (const item of lineup) { delete item.tags; delete item.reopen; }
 
   /* each story, with its text or its teaser, becomes a post of its own, and
      every card on the timeline points at its page */
