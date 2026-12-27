@@ -547,15 +547,17 @@ const main = async () => {
     /* every story gets a page of its own, even the ones the wire only sent a
        teaser for: the teaser it came with, and the publisher's full report a
        tap away at the bottom */
-    const teaser = item.body && item.body.length
-      ? item.body
-      : [snippetFor(item) || ('Read the full report at ' + (item.source || 'the publisher') + '.')];
+    const fullText = !!(item.body && item.body.length);
+    const teaser = fullText ? item.body : [snippetFor(item) || ((item.source || 'The publisher') + ' ran this story — the full report is one tap away below.')];
     const url = 'https://youtubemedia.com/dancehall/posts/' + file;
     const title = esc(item.title || 'Story');
     const source = esc(item.source || 'Wire');
     const when = stampUtc(item.date);
     const iso = isoOf(item.date);
-    const desc = esc(shorten(teaser[0], 150));
+    const summary = fullText || snippetFor(item)
+      ? shorten(teaser[0], 150)
+      : (item.title || 'Story') + ' — ' + (item.source || 'Wire') + '.';
+    const desc = esc(summary);
     const paras = teaser.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
     const lead = item.image ? lightUrl(item.image, 800, 450, 70) : '';
     const social = item.image ? lightUrl(item.image, 1200, 630, 72) : 'https://youtubemedia.com/images/og/tube-media.png';
@@ -563,7 +565,7 @@ const main = async () => {
       '@context': 'https://schema.org',
       '@type': 'NewsArticle',
       headline: item.title,
-      description: shorten(teaser[0], 150),
+      description: summary,
       datePublished: iso,
       url,
       mainEntityOfPage: url,
