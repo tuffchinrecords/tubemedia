@@ -768,16 +768,36 @@ const main = async () => {
 
   await mkdir(postsDir, { recursive: true });
   const written = new Set();
+  /* a story that already has a page keeps the one it has: the feed sometimes
+     sends the same story twice under a different source (Google News first,
+     the publisher itself later), and that is one page, not two */
+  const pagesByHeadline = new Map();
+  try {
+    for (const name of (await readdir(postsDir)).filter((n) => /\.html$/.test(n))) {
+      const html = await readFile(new URL(name, postsDir), 'utf8');
+      const head = (html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1];
+      if (head && !pagesByHeadline.has(head)) pagesByHeadline.set(head, name);
+    }
+  } catch (err) { /* first run */ }
   /* every entry in the line-up gets its page first, so each page can point at
      the others as it is written */
   const postFile = new Map();
   for (const item of lineup) {
+    const head = esc(item.title || 'Story');
+    const already = pagesByHeadline.get(head);
+    if (already && !written.has(already)) {
+      written.add(already);
+      postFile.set(item, already);
+      item.post = 'posts/' + already;
+      continue;
+    }
     const slug = slugFor(item);
     let file = slug + '.html';
     for (let n = 2; written.has(file); n += 1) file = slug + '-' + n + '.html';
     written.add(file);
     postFile.set(item, file);
     item.post = 'posts/' + file;
+    pagesByHeadline.set(head, file);
   }
   let postCount = 0;
   for (const item of lineup) {
@@ -972,6 +992,30 @@ ${scriptHtml}
     await writeFile(new URL(file, postsDir), html, 'utf8');
     postCount += 1;
   }
+  if (postCount) console.log(`[dancehall] wrote ${postCount} story pages`);
+
+  /* one page per story: a second file with the same headline is the same story
+     arriving from another feed, so the spare goes and the survivor stays */
+  try {
+    const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n));
+    const byHead = new Map();
+    for (const name of names) {
+      const html = await readFile(new URL(name, postsDir), 'utf8');
+      const head = (html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1];
+      if (!head) continue;
+      if (!byHead.has(head)) { byHead.set(head, name); continue; }
+      const prev = byHead.get(head);
+      const keep = written.has(name) && !written.has(prev) ? name : prev;
+      const drop = keep === name ? prev : name;
+      byHead.set(head, keep);
+      if (!written.has(drop)) {
+        try { await unlink(new URL(drop, postsDir)); } catch (err) { /* already gone */ }
+      }
+    }
+  } catch (err) {
+    console.warn('[dancehall] duplicate pages not tidied: ' + err.message);
+  }
+
   /* every story page ever written stays: the timeline shows the current run,
      the archive keeps the rest, so a story link that was shared or indexed
      never falls through to a 404 */
