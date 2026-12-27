@@ -205,6 +205,20 @@ function keywordsFor(rel, title, h1) {
     }
   }
   for (const [prefix, terms] of SECTION_TERMS) if (rel.startsWith(prefix)) terms.forEach(push);
+  /* phrases built from the page's own subject, so a "Biology 101" page also
+     answers "biology 101 notes", "learn biology" and the like */
+  const topic = clean(h1 || title).replace(/\b101\b/gi, '').replace(/\buniversity edition\b/gi, '').trim().toLowerCase();
+  if (topic) {
+    if (rel.startsWith('world-university/')) {
+      [`${topic} 101 notes`, `learn ${topic}`, `${topic} study notes pdf`, `free ${topic} course`].forEach(push);
+    } else if (rel.startsWith('tools/')) {
+      [`${topic} calculator`, `${topic} 2026`, `free ${topic} tool`].forEach(push);
+    } else if (rel.startsWith('guides/')) {
+      [`${topic} 2026`, `how much does ${topic} pay`].forEach(push);
+    } else if (rel.startsWith('dancehall/') || rel.startsWith('news/')) {
+      [`${topic} today`, `${topic} news`].forEach(push);
+    }
+  }
   push('tube media');
   return out.slice(0, 12).join(', ');
 }
@@ -236,10 +250,16 @@ function ensureHead(html, rel) {
   if (!notFound && out.indexOf('rel="canonical"') < 0) {
     out = addHeadTag(out, 'rel="canonical"', '<link rel="canonical" href="' + url + '">');
   }
-  /* keywords */
-  if (out.indexOf('name="keywords"') < 0) {
+  /* keywords: written once, and rewritten while it is one of ours (they end
+     with the site's own name) so an improved phrase list replaces an old one */
+  const kwRe = /<meta name="keywords" content="([^"]*)">/;
+  const kwMatch = out.match(kwRe);
+  if (!kwMatch) {
     const kw = keywordsFor(rel, cleanTitle(out), h1Of(out));
     if (kw) out = addHeadTag(out, 'name="keywords"', '<meta name="keywords" content="' + escAttr(kw) + '">');
+  } else if (/,\s*tube media$/.test(kwMatch[1])) {
+    const kw = keywordsFor(rel, cleanTitle(out), h1Of(out));
+    if (kw && kw !== kwMatch[1]) out = out.replace(kwRe, '<meta name="keywords" content="' + escAttr(kw) + '">');
   }
   /* social card */
   const og = OG(out);
@@ -403,6 +423,7 @@ for (const rel of files) {
   if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;
   if (!flags.twitter && /name="twitter:title"/.test(html)) added.twitter += 1;
   if (!flags.schema && /application\/ld\+json/.test(html)) added.schema += 1;
+  else if (flags.schema && (html.match(/application\/ld\+json/g) || []).length > 1) added.schema += 1;
   if (html !== before) {
     await writeFile(file, html, 'utf8');
     changed += 1;
