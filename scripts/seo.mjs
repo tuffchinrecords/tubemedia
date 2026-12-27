@@ -340,6 +340,18 @@ function ensureHead(html, rel) {
   if (out.indexOf('property="og:site_name"') < 0) {
     out = addHeadTag(out, 'property="og:site_name"', '<meta property="og:site_name" content="Tube Media">');
   }
+  /* installable app: the manifest that gives the home-screen icon its name and
+     colours, the icon itself, and the iPhone tags that open it without Safari's bars */
+  const prefix = rel.includes('/') ? '../'.repeat(rel.split('/').length - 1) : '';
+  if (out.indexOf('rel="manifest"') < 0) {
+    out = addHeadTag(out, 'rel="manifest"', '<link rel="manifest" href="' + prefix + 'manifest.json">');
+  }
+  if (out.indexOf('rel="apple-touch-icon"') < 0) {
+    out = addHeadTag(out, 'rel="apple-touch-icon"', '<link rel="apple-touch-icon" href="' + prefix + 'apple-touch-icon.png">');
+  }
+  if (out.indexOf('name="apple-mobile-web-app-capable"') < 0) {
+    out = addHeadTag(out, 'name="apple-mobile-web-app-capable"', '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Tube Media">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">');
+  }
   return out;
 }
 

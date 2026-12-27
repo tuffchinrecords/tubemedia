@@ -1,0 +1,23 @@
+{
+  "name": "Tube Media",
+  "short_name": "Tube Media",
+  "description": "Free creator money calculators and plain-English guides for YouTube, TikTok and Instagram.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "categories": ["finance", "news", "productivity"],
+  "icons": [
+    { "src": "/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Earnings calculator", "url": "/tools/earnings-calculator" },
+    { "name": "Brand deal calculator", "url": "/tools/sponsorship-calculator" },
+    { "name": "Dancehall", "url": "/dancehall/" },
+    { "name": "News", "url": "/news.html" }
+  ]
+}
