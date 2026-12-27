@@ -259,6 +259,38 @@ const pickArticleUrl = (html) => {
   return hits.length ? hits[0].url : '';
 };
 
+/* a Google News RSS link is a wrapper: the story it points at is hidden behind
+   Google's own redirect, and a reader who taps it can land on Google's "we're
+   sorry" page instead of the story. This asks Google's own decoder for the
+   publisher's address, the same call the Google News web page makes */
+const decodeGoogleId = async (id, html) => {
+  const sig = (html.match(/data-n-a-sg="([^"]+)"/) || [])[1] || '';
+  const ts = (html.match(/data-n-a-ts="([^"]+)"/) || [])[1] || '';
+  if (!id || !sig || !ts) return '';
+  const inner = JSON.stringify([
+    'garturlreq',
+    [['X', 'X', ['X', 'X'], null, null, 1, 1, 'US:en', null, 1, null, null, null, null, null, 0, 1],
+      'X', 'X', 1, [1, 1, 1], 1, 1, null, 0, 0, null, 0],
+    id, Number(ts), sig
+  ]);
+  const body = 'f.req=' + encodeURIComponent(JSON.stringify([[['Fbv4je', inner, null, 'generic']]]));
+  const res = await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je', {
+    method: 'POST',
+    headers: {
+      'user-agent': BROWSER_UA,
+      'content-type': 'application/x-www-form-urlencoded;charset=UTF-8',
+      accept: '*/*'
+    },
+    body,
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) return '';
+  const text = await res.text();
+  const m = text.match(/garturlres\\?"\s*,\s*\\?"(https?:[^"\\]+)/) || text.match(/"(https?:\/\/(?!news\.google\.)[^"]+)"/);
+  if (!m) return '';
+  return m[1].replace(/\\u003d/g, '=').replace(/\\u0026/g, '&').replace(/\\\//g, '/');
+};
+
 const resolveGoogleNews = async (url) => {
   const res = await fetch(url, {
     headers: {
@@ -273,11 +305,15 @@ const resolveGoogleNews = async (url) => {
   let target = '';
   if (res.url && !/news\.google\.com/i.test(res.url)) target = res.url;
   if (!target) {
+    const id = (url.match(/\/articles\/([^?]+)/) || [])[1] || '';
+    try { target = await decodeGoogleId(id, html); } catch (err) { target = ''; }
+  }
+  if (!target) {
     const m = html.match(/data-n-au="(https?:\/\/[^"]+)"/i);
     if (m) target = decode(m[1]);
   }
   if (!target) target = pickArticleUrl(html);
-  if (!target) return { link: url, body: [] };
+  if (!target || /news\.google\.com/i.test(target)) return { link: url, body: [] };
   target = target.replace(/&amp;/g, '&').replace(/[?&]utm_[^&=]+=[^&]*/g, '').replace(/[?&]$/, '');
   let body = [];
   let image = '';
@@ -784,9 +820,23 @@ const main = async () => {
         ' alt="" width="800" height="450" loading="eager" decoding="async">' +
         '<span class="yt-play" aria-hidden="true"></span></button></figure>\n'
       : (lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '"' + srcSetFor(item.image, 800, 450, 70, 480, 1200) + ' alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high"></figure>\n' : '');
+    /* a reader must never be sent into Google's redirect: while the address
+       behind a wrapped link is still unknown, send them to the publisher's own
+       search for the headline instead of to a page Google may block */
+    let readLink = item.link;
+    let viaSearch = false;
+    if (!item.promo && /news\.google\.com/i.test(item.link || '')) {
+      const site = String(item.site || '').replace(/\/+$/, '');
+      if (site) {
+        readLink = site + '/?s=' + encodeURIComponent(item.title || '');
+        viaSearch = true;
+      }
+    }
     const credit = item.promo
       ? '<p class="dh-post-credit">Watch it on <a href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></p>'
-      : '<p class="dh-post-credit">Read the full story at <a href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>';
+      : viaSearch
+        ? '<p class="dh-post-credit">Find this story on <a href="' + esc(readLink) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>'
+        : '<p class="dh-post-credit">Read the full story at <a href="' + esc(readLink) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>';
     const social = item.image ? lightUrl(item.image, 1200, 630, 72)
       : video ? lightUrl(poster, 1200, 630, 72)
       : 'https://youtubemedia.com/images/og/tube-media.png';
