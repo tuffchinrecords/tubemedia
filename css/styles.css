@@ -557,7 +557,7 @@ td strong{color:var(--ink)}
 @media (min-width:1000px){
   .post-layout{grid-template-columns:minmax(0,820px) 300px;justify-content:center;gap:2.5rem}
   .post-layout>.article{max-width:none}
-  .post-side{display:block;position:sticky;top:96px}
+  .post-side{display:block}
   .post-side .ad-slot{width:300px;min-height:600px;margin:0}
 }
 .post-rail-sec{padding-top:.5rem}
@@ -568,6 +568,33 @@ td strong{color:var(--ink)}
 .rail-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--line-2);background:var(--bg-2);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer}
 .rail-btn:hover,.rail-btn:focus,.rail-btn:active{border-color:var(--lime);color:var(--lime)}
 .rail-btn:disabled{opacity:.45;cursor:default}
+/* the sidebar beside a story: the latest stories, then the ad, which stays in
+   view while the story scrolls past it */
+.side-card{background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:1rem;margin:0 0 1rem}
+.side-title{margin:0 0 .85rem;font-size:1rem}
+.side-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.side-list a{display:grid;grid-template-columns:84px 1fr;gap:.7rem;align-items:start;text-decoration:none;color:var(--ink)}
+.side-list img,.side-thumb{display:block;width:84px;height:56px;object-fit:cover;border-radius:10px;background:var(--panel-2)}
+.side-list strong{display:block;font-family:var(--font-display);font-weight:900;font-size:.86rem;line-height:1.25;text-transform:none}
+.side-list .side-src{display:block;margin-top:.25rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.side-list a:hover strong,.side-list a:focus strong{color:var(--lime)}
+.post-side .ad-slot{position:sticky;top:96px}
+/* the foot of a story: the next one, with the page fading over to it once the
+   reader has scrolled all the way down and stopped */
+.next-story{display:grid;gap:.65rem;padding:1.1rem;border:2px solid var(--line);border-radius:var(--r);background:var(--panel);text-decoration:none;color:var(--ink)}
+.next-story:hover,.next-story:focus{border-color:var(--lime)}
+.next-story-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--panel-2)}
+.next-kicker{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.next-title{font-family:var(--font-display);font-weight:900;font-size:1.25rem;line-height:1.15;text-transform:none}
+.next-go{font-weight:800;font-size:.92rem;color:var(--lime)}
+.next-auto{display:none;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.next-story.is-arming .next-auto{display:block}
+body.is-leaving{opacity:0;transition:opacity .28s ease}
+@media (prefers-reduced-motion:reduce){body.is-leaving{transition:none}}
+.lk-story-ph{position:relative;display:block;width:100%;aspect-ratio:16/10;border-radius:0;background:linear-gradient(135deg,#1b2030,#232833 55%,#15171c)}
+.lk-story-ph::after{content:"TM";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:1.5rem;letter-spacing:.08em;color:rgba(200,255,46,.4)}
+.lk-story-ph--sm{aspect-ratio:auto;width:84px;height:56px;border-radius:10px}
+.lk-story-ph--sm::after{font-size:.9rem}
 #google_translate_element,.goog-te-gadget{display:none!important}
 .goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
 body{top:0!important}
@@ -720,7 +747,7 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .brand-mark .bm-i:nth-child(3){animation-delay:6.4s}
 .brand-mark .bm-i:nth-child(4){animation-delay:11.2s}
 .brand-mark .bm-i:nth-child(5){animation-delay:16s}
-@keyframes brandCycle{0%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}1%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}5%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}16%{opacity:1;filter:blur(0);transform:scale(1.03) translateY(-1%)}20.5%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(-5%)}100%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}}
+@keyframes brandCycle{0%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}2%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}4%{opacity:1;filter:blur(0);transform:scale(1) translateY(0)}22%{opacity:1;filter:blur(0);transform:scale(1.03) translateY(-1%)}24.5%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(-5%)}100%{opacity:0;filter:blur(6px);transform:scale(.92) translateY(5%)}}
 @media (prefers-reduced-motion:reduce){.brand-mark,.brand-mark::before,.brand-mark::after,.brand-text em{animation:none}.brand-mark .bm-i{animation:none;opacity:0;filter:none;transform:none}.brand-mark .bm-i:first-child{opacity:1}}
 .brand-text em{animation:brandEmGlow 5.5s ease-in-out infinite}
 @keyframes brandEmGlow{0%,100%{text-shadow:0 0 0 rgba(255,46,136,0)}50%{text-shadow:0 0 12px rgba(255,46,136,.65)}}

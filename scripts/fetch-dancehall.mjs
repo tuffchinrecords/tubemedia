@@ -914,7 +914,13 @@ ${media}${paras}
         ${credit}
 ${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
       </article>
-      <aside class="post-side" aria-label="Advertisement">
+      <aside class="post-side" aria-label="More from Tube Media">
+        <div class="side-card">
+          <h2 class="side-title">Latest in dancehall</h2>
+          <ol class="side-list" data-side-list>
+            <li><a href="../index.html"><span class="side-thumb lk-story-ph lk-story-ph--sm" aria-hidden="true"></span><strong>The dancehall timeline</strong></a></li>
+          </ol>
+        </div>
         <div class="ad-slot post-side-ad">Advertisement</div>
       </aside>
     </div>
@@ -931,7 +937,7 @@ ${related}        <p class="dh-post-back"><a href="../index.html">← Back to th
         </div>
         <div class="lk-rail" data-posts-rail>
           <a class="lk-story" href="../index.html">
-            <span class="lk-story-img" aria-hidden="true"></span>
+            <span class="lk-story-img lk-story-ph" aria-hidden="true"></span>
             <span class="lk-story-body">
               <strong class="lk-story-title">Every dancehall story on one timeline</strong>
               <span class="lk-story-desc">Newest first, each with its own page.</span>
@@ -940,6 +946,16 @@ ${related}        <p class="dh-post-back"><a href="../index.html">← Back to th
           </a>
         </div>
       </div>
+    </div>
+  </section>
+  <section class="section next-story-sec">
+    <div class="wrap">
+      <a class="next-story" data-next-story href="../index.html">
+        <span class="next-kicker">Next story</span>
+        <span class="next-title">The dancehall timeline</span>
+        <span class="next-go">Read the next story →</span>
+        <span class="next-auto">opening shortly</span>
+      </a>
     </div>
   </section>
 </main>
