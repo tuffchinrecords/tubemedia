@@ -1306,7 +1306,7 @@
     if (embedded || TOOLS.indexOf(page) < 0) return;
     const main = document.getElementById('main');
     if (!main) return;
-    const file = location.pathname.split('/').pop();
+    const file = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
     if (!file) return;
     const sec = document.createElement('section');
     sec.className = 'section';
