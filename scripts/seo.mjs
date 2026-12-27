@@ -193,8 +193,11 @@ function keywordsFor(rel, title, h1) {
   const clean = (s) => s.replace(/\s*[—|]\s*Tube Media.*$/i, '').replace(/\s*—\s*University Edition.*$/i, '').trim();
   /* the short head of the heading, before any dash, is the phrase people type */
   const head = clean(h1).split(/\s+[—|]\s+/)[0].trim();
+  const titleClean = clean(title);
+  const titleHead = titleClean.split(/\s+[—|]\s+/)[0].trim();
   push(head);
-  push(clean(title));
+  push(titleHead);
+  if (titleClean.length <= 60) push(titleClean);
   /* the middle words of the heading make the long-tail phrases, with the
      little joining words left off the ends so a phrase reads like a search */
   const EDGE = new Set(['the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'for', 'with', 'your', 'you',
