@@ -167,10 +167,39 @@ const capParagraphs = (paras) => {
   return out;
 };
 
+/* the whole of a story the page itself declares, as structured data */
+const structuredBody = (html) => {
+  const re = /<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+  const chunks = [];
+  let m;
+  while ((m = re.exec(html))) chunks.push(m[1]);
+  const find = (node) => {
+    if (!node || typeof node !== 'object') return '';
+    if (Array.isArray(node)) {
+      for (const n of node) { const r = find(n); if (r) return r; }
+      return '';
+    }
+    if (typeof node.articleBody === 'string' && node.articleBody.length > 120) return node.articleBody;
+    for (const k of Object.keys(node)) { const r = find(node[k]); if (r) return r; }
+    return '';
+  };
+  for (const chunk of chunks) {
+    try {
+      const body = find(JSON.parse(chunk.trim()));
+      if (body) return body;
+    } catch (err) {
+      /* not the JSON we hoped for */
+    }
+  }
+  return '';
+};
+
+const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
 const fetchArticleBody = async (url) => {
   const res = await fetch(url, {
     headers: {
-      'user-agent': 'TubeMediaDancehallBot/1.0 (+https://youtubemedia.com/dancehall/index.html)',
+      'user-agent': BROWSER_UA,
       accept: 'text/html,application/xhtml+xml'
     },
     redirect: 'follow',
@@ -182,7 +211,20 @@ const fetchArticleBody = async (url) => {
   const og = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)
     || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
   const image = og ? decode(og[1]) : '';
-  return { body: capParagraphs(paragraphsFromHtml(article)), image: isHttp(image) ? image : '' };
+  const stated = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i);
+  let body = capParagraphs(paragraphsFromHtml(article));
+  if (!body.length) {
+    const full = structuredBody(html);
+    if (full) {
+      body = capParagraphs(full.split(/\n+/).map((p) => p.trim()).filter((p) => p.length >= 45));
+    }
+  }
+  return {
+    body,
+    image: isHttp(image) ? image : '',
+    summary: stated ? decode(stated[1]).replace(/\s+/g, ' ').trim() : ''
+  };
 };
 
 /* a Google News link wraps the publisher's address: find it in the page, then
@@ -220,7 +262,7 @@ const pickArticleUrl = (html) => {
 const resolveGoogleNews = async (url) => {
   const res = await fetch(url, {
     headers: {
-      'user-agent': 'Mozilla/5.0 (compatible; TubeMediaDancehallBot/1.0; +https://youtubemedia.com/dancehall/index.html)',
+      'user-agent': BROWSER_UA,
       accept: 'text/html,application/xhtml+xml'
     },
     redirect: 'follow',
@@ -239,14 +281,16 @@ const resolveGoogleNews = async (url) => {
   target = target.replace(/&amp;/g, '&').replace(/[?&]utm_[^&=]+=[^&]*/g, '').replace(/[?&]$/, '');
   let body = [];
   let image = '';
+  let summary = '';
   try {
     const got = await fetchArticleBody(target);
     body = got.body;
     image = got.image;
+    summary = got.summary || '';
   } catch (err) {
     /* the publisher's page may refuse us: keep its link at least */
   }
-  return { link: target, body, image };
+  return { link: target, body, image, summary };
 };
 
 /* most of the publishers here run WordPress, whose public API hands over the
@@ -496,6 +540,9 @@ const main = async () => {
       const items = await fetchFeed(feed);
       console.log(`[dancehall] ${feed.name}: ${items.length} items`);
       collected.push(...items);
+      /* the feeds are asked one at a time, with a breath between them: Google
+         News answers a burst with a 429 */
+      await new Promise((r) => setTimeout(r, 700));
     } catch (err) {
       console.warn(`[dancehall] skipped ${feed.name}: ${err.message}`);
     }
@@ -569,6 +616,7 @@ const main = async () => {
           filled += 1;
         }
         if (got.image && !item.image) item.image = got.image;
+        if (got.summary && !item.excerpt) item.excerpt = truncate(got.summary, EXCERPT_LENGTH);
       } catch (err) {
         /* keep the excerpt it came with */
       }
@@ -607,6 +655,7 @@ const main = async () => {
           }
         }
         if (out.image && !item.image) item.image = out.image;
+        if (out.summary && !item.excerpt) item.excerpt = truncate(out.summary, EXCERPT_LENGTH);
       } catch (err) {
         /* leave the Google link as it came */
       }
