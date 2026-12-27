@@ -342,6 +342,11 @@
      and desktop browsers offer an install prompt; the iPhone has none, so there
      the panel gives the Share > Add to Home Screen steps instead */
 
+  /* ---------------- links page: the latest stories row ----------------
+     the link page's Latest rail is built from dancehall.json, so it always
+     holds the newest stories with their own pages; the static link in the
+     rail stays if the feed cannot be read */
+
   /* ---------------- YouTube channel embed (autoplay, muted) ---------------- */
   const initChannel = () => {
     const src = (() => {
@@ -821,7 +826,7 @@
        enough to hold them without covering content, and never on
        screens with no publisher content (sign-in, legal, 404). */
     const page = document.body.dataset.page || '';
-    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love', 'sky', 'market', 'forex'];
+    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love', 'sky', 'market', 'forex', 'links'];
     if (slotOk && !NO_RAIL.includes(page) && window.matchMedia) {
       const wide = window.matchMedia('(min-width: 1520px) and (min-height: 650px)');
       let built = false;
@@ -1775,8 +1780,16 @@
 
     wrap.appendChild(btn);
     wrap.appendChild(panel);
-    const header = $('.header-inner');
-    if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
+    /* the links page has no header, so it names the place the bell goes */
+    const slot = $('[data-alerts-mount]');
+    if (slot) {
+      wrap.classList.add('alerts--inline');
+      slot.appendChild(wrap);
+    } else {
+      const header = $('.header-inner');
+      if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
+      else return;
+    }
     render();
   };
 
@@ -1784,6 +1797,7 @@
   const page = document.body.dataset.page || '';
   initEmbed();
   initGuideShare();
+  if (page === 'links') initLinks();
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
