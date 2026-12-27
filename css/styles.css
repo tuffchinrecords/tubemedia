@@ -245,6 +245,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .article-meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1.3rem}
 .article-foot{margin-top:2.5rem;padding-top:1.4rem;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;gap:.8rem}
 .table-wrap{overflow-x:auto;margin:1.2rem 0 1.4rem;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
+/* code and pasted snippets: a wrapped block, never a sideways scroll on a phone */
+pre{margin:0 0 .7rem;padding:.85rem .95rem;border:2px solid var(--line);border-radius:12px;background:var(--panel-2);color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre code{font:inherit;color:inherit;background:none;padding:0;border:0}
 table{width:100%;border-collapse:collapse;font-size:.94rem;min-width:520px}
 th{font-family:var(--font-display);font-weight:900;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;text-align:left;padding:.72rem .9rem;background:var(--panel-2);color:var(--ink)}
 td{padding:.68rem .9rem;border-top:1px solid var(--line);color:var(--ink-2);vertical-align:top}
