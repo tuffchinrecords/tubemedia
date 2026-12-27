@@ -1036,9 +1036,10 @@
       const age = t - q.t;
       if (age > 3200 || age < -50) { trail.splice(i, 1); continue; }
       const f = age / 3200;
-      const rad = 4 + f * 18;
+      const rad = 3 + f * 14;
       const wob = Math.sin(i * 1.9 + age * 0.004) * f * 5;
-      ctx.globalAlpha = (1 - f) * (1 - f) * 0.5;
+      /* in thin air there is no billowing smoke: a thin, quick-fading plume */
+      ctx.globalAlpha = (1 - f) * (1 - f) * 0.3;
       ctx.drawImage(smokeSpr, q.x - rad + wob, q.y - rad - f * 3, rad * 2, rad * 2);
     }
     for (let i = dust.length - 1; i >= 0; i -= 1) {
