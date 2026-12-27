@@ -148,6 +148,7 @@ for (const a of rows) {
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
 <meta property="og:type" content="profile">
@@ -165,6 +166,13 @@ for (const a of rows) {
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0a0a0c">
 ${styleHtml}
 <script type="application/ld+json">${JSON.stringify(ldPerson).replace(/</g, '\\u003c')}</script>
 <script type="application/ld+json">${JSON.stringify(ldBread).replace(/</g, '\\u003c')}</script>
@@ -228,6 +236,7 @@ const hubHtml = `<!doctype html>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${hubUrl}">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
 <meta property="og:type" content="website">
@@ -241,6 +250,13 @@ const hubHtml = `<!doctype html>
 <meta name="twitter:description" content="Every artist on the weekly Artist 100 chart with a page of their own.">
 <meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0a0a0c">
 ${styleHtml}
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',

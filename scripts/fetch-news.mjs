@@ -421,6 +421,9 @@ ${feedItems}
 <meta name="description" content="${esc(c.desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <link rel="canonical" href="https://youtubemedia.com/news/${c.slug}.html">
 <meta property="og:title" content="${esc(c.title)}">
 <meta property="og:description" content="${esc(c.desc)}">
@@ -436,6 +439,13 @@ ${feedItems}
 <meta name="twitter:description" content="${esc(c.desc)}">
 <meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0a0a0c">
 <link rel="stylesheet" href="${cssHref}">
 </head>
 <body data-page="news-category">
