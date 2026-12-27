@@ -1,0 +1,281 @@
+/* Tube Media — one page per Artist 100 name.
+   Reads the chart in dancehall/artists.json and the timeline in dancehall.json
+   and writes dancehall/artists/<slug>.html plus a hub page listing them.
+   No dependencies. Runs from the GitHub Action, or by hand with
+   `node scripts/build-artists.mjs`. */
+import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+
+const SITE = 'https://youtubemedia.com';
+const ROOT = new URL('../', import.meta.url);
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const slugOf = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const artists = JSON.parse(await readFile(new URL('dancehall/artists.json', ROOT), 'utf8'));
+const timeline = JSON.parse(await readFile(new URL('dancehall.json', ROOT), 'utf8'));
+const page = await readFile(new URL('dancehall/index.html', ROOT), 'utf8');
+const up = (s) => String(s || '').replace(/(href|src)="\.\.\//g, '$1="../../');
+const headerHtml = up((page.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0]);
+const footerHtml = up((page.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]);
+const styleHtml = (page.match(/<link rel="stylesheet"[^>]*>/g) || []).join('\n').replace(/\.\.\//g, '../../');
+const scriptHtml = up((page.match(/<script src="[^"]*app[^"]*" defer><\/script>/g) || []).join('\n'));
+
+const rows = (artists.rows || []).map((r) => ({
+  rank: r[0], move: r[1], name: r[2], real: r[3] || '', town: r[4] || '',
+  peak: r[5], weeks: r[6], slug: r[7] || slugOf(r[2])
+}));
+const wiki = artists.wiki || {};
+const items = (timeline.items || []).filter((it) => it && it.post && !it.promo);
+
+const storiesFor = (a) => {
+  const keys = [a.name, a.real].filter(Boolean).map((s) => String(s).toLowerCase());
+  return items.filter((it) => {
+    const t = String(it.title || '').toLowerCase();
+    return keys.some((k) => k.length > 3 && t.includes(k));
+  }).slice(0, 8);
+};
+
+const dir = new URL('dancehall/artists/', ROOT);
+await mkdir(dir, { recursive: true });
+const written = new Set();
+let built = 0;
+
+for (const a of rows) {
+  const background = (wiki[a.slug] || '').trim();
+  const stories = storiesFor(a);
+  if (!background && !stories.length) continue;
+
+  const rankWord = a.rank === 1 ? 'No. 1' : 'No. ' + a.rank;
+  const moveText = a.move === 'N' || a.move === undefined ? 'New this week'
+    : a.move > 0 ? 'Up ' + a.move + ' this week'
+    : a.move < 0 ? 'Down ' + Math.abs(a.move) + ' this week'
+    : 'Holding steady this week';
+  const fallback = a.name + ' is ' + rankWord + ' on the Artist 100, the weekly dancehall and reggae chart, ' +
+    moveText.toLowerCase() + (a.town ? ', from ' + a.town : '') + '.';
+  const lead = background || fallback;
+  const desc = (lead.length > 60 ? lead : fallback).slice(0, 155);
+  const url = SITE + '/dancehall/artists/' + a.slug + '.html';
+  const neighbours = rows
+    .filter((o) => o.slug !== a.slug && Math.abs(o.rank - a.rank) <= 3)
+    .sort((x, y) => Math.abs(x.rank - a.rank) - Math.abs(y.rank - a.rank))
+    .slice(0, 4);
+
+  const storyHtml = stories.length
+    ? '        <h2>On the dancehall timeline</h2>\n        <ul class="link-grid">\n' +
+      stories.map((it) => '          <li><a href="../' + esc(it.post) + '">' + esc(it.title) + '</a></li>').join('\n') +
+      '\n        </ul>\n'
+    : '';
+  const aroundHtml = neighbours.length
+    ? '        <h2>Around them on the chart</h2>\n        <ul class="link-grid">\n' +
+      neighbours.map((o) => '          <li><a href="' + esc(o.slug) + '.html">' + esc(o.name) + ' — No. ' + o.rank + '</a></li>').join('\n') +
+      '\n        </ul>\n'
+    : '';
+
+  const ldPerson = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: a.name,
+    alternateName: a.real || undefined,
+    description: desc,
+    url,
+    jobTitle: 'Dancehall and reggae artist',
+    homeLocation: a.town ? { '@type': 'Place', name: a.town } : undefined,
+    subjectOf: stories.slice(0, 5).map((it) => ({ '@type': 'NewsArticle', name: it.title, url: SITE + '/dancehall/' + it.post })),
+    isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: SITE + '/' }
+  };
+  const ldBread = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Dancehall', item: SITE + '/dancehall/index.html' },
+      { '@type': 'ListItem', position: 3, name: 'Artist 100', item: SITE + '/dancehall/artist-100.html' },
+      { '@type': 'ListItem', position: 4, name: a.name, item: url }
+    ]
+  };
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(a.name)} — Artist 100 chart ${rankWord} | Tube Media</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="keywords" content="${esc([a.name, a.name + ' artist 100', a.name + ' chart', a.name + ' dancehall', 'artist 100', 'dancehall chart', 'reggae chart', 'tube media'].join(', ').toLowerCase())}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${url}">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<meta property="og:type" content="profile">
+<meta property="og:title" content="${esc(a.name)} — Artist 100">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tube Media — Artist 100">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(a.name)} — Artist 100">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+${styleHtml}
+<script type="application/ld+json">${JSON.stringify(ldPerson).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(ldBread).replace(/</g, '\\u003c')}</script>
+</head>
+<body data-page="dancehall">
+<a class="skip-link" href="#main">Skip to content</a>
+${headerHtml}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../index.html">Dancehall</a> <span aria-hidden="true">/</span> <a href="../artist-100.html">Artist 100</a> <span aria-hidden="true">/</span> <span>${esc(a.name)}</span>
+      </nav>
+      <span class="kicker">${esc(artists.week || 'Artist 100')}</span>
+      <h1>${esc(a.name)}</h1>
+      <p class="lead">${esc(lead)}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:.6rem">
+    <div class="wrap wrap--narrow">
+      <div class="card">
+        <span class="guide-tag">Artist 100 · this week</span>
+        <h2>Chart record</h2>
+        <ul>
+          <li><strong>This week:</strong> ${rankWord} (${esc(moveText.toLowerCase())})</li>
+          <li><strong>Peak:</strong> No. ${a.peak}</li>
+          <li><strong>Weeks on chart:</strong> ${a.weeks}</li>
+          ${a.real ? '<li><strong>Real name:</strong> ' + esc(a.real) + '</li>' : ''}
+          ${a.town ? '<li><strong>From:</strong> ' + esc(a.town) + '</li>' : ''}
+        </ul>
+      </div>
+      <div class="article">
+        <h2>Background</h2>
+        <p>${esc(background || fallback)}</p>
+${storyHtml}${aroundHtml}        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly; the background line is from Wikipedia (CC BY-SA). <a href="../artist-100.html">See all 100 artists</a> · <a href="../index.html">Dancehall timeline</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+${footerHtml}
+${scriptHtml}
+</body>
+</html>
+`;
+  await writeFile(new URL(a.slug + '.html', dir), html, 'utf8');
+  written.add(a.slug + '.html');
+  built += 1;
+}
+
+/* the hub page listing every artist that has one */
+const listed = rows.filter((a) => written.has(a.slug + '.html'));
+const hubUrl = SITE + '/dancehall/artists/index.html';
+const hubHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist 100 artists — chart position, hometown and story | Tube Media</title>
+<meta name="description" content="Every artist on the weekly Artist 100 chart with a page of their own: chart record, real name, hometown and the dancehall stories about them.">
+<meta name="keywords" content="artist 100 artists, dancehall artists list, reggae artists list, dancehall chart artists, dancehall artists 2026, tube media">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${hubUrl}">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Artist 100 artists — chart position, hometown and story">
+<meta property="og:description" content="Every artist on the weekly Artist 100 chart with a page of their own.">
+<meta property="og:url" content="${hubUrl}">
+<meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Artist 100 artists">
+<meta name="twitter:description" content="Every artist on the weekly Artist 100 chart with a page of their own.">
+<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+${styleHtml}
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Artist 100 artists',
+  url: hubUrl,
+  description: 'Every artist on the weekly Artist 100 chart with a page of their own.',
+  isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: SITE + '/' }
+}).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Dancehall', item: SITE + '/dancehall/index.html' },
+    { '@type': 'ListItem', position: 3, name: 'Artist 100', item: SITE + '/dancehall/artist-100.html' },
+    { '@type': 'ListItem', position: 4, name: 'Artists', item: hubUrl }
+  ]
+}).replace(/</g, '\\u003c')}</script>
+</head>
+<body data-page="dancehall">
+<a class="skip-link" href="#main">Skip to content</a>
+${headerHtml}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../index.html">Dancehall</a> <span aria-hidden="true">/</span> <a href="../artist-100.html">Artist 100</a> <span aria-hidden="true">/</span> <span>Artists</span>
+      </nav>
+      <span class="kicker">${esc(artists.week || 'Artist 100')}</span>
+      <h1>Artist 100 <span class="hl-lime">artists</span></h1>
+      <p class="lead">Every artist on the weekly chart that has a page here: their chart record, where they are from, and the dancehall stories about them.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:.6rem">
+    <div class="wrap">
+      <ul class="link-grid">
+${listed.map((a) => '        <li><a href="' + esc(a.slug) + '.html">' + esc(a.name) + ' — No. ' + a.rank + '</a></li>').join('\n')}
+      </ul>
+      <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="../artist-100.html">The full Artist 100 chart</a> · <a href="../index.html">Dancehall timeline</a>.</p>
+    </div>
+  </section>
+</main>
+${footerHtml}
+${scriptHtml}
+</body>
+</html>
+`;
+await writeFile(new URL('index.html', dir), hubHtml, 'utf8');
+
+/* tidy away pages for artists who fell off the chart */
+try {
+  const existing = await readdir(dir);
+  for (const name of existing) {
+    if (/\.html$/.test(name) && name !== 'index.html' && !written.has(name)) await unlink(new URL(name, dir));
+  }
+} catch (err) { /* nothing to tidy */ }
+
+/* the sitemap lists the hub and every artist page */
+try {
+  const smPath = new URL('sitemap.xml', ROOT);
+  let sm = await readFile(smPath, 'utf8');
+  const today = new Date().toISOString().slice(0, 10);
+  const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artists\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '');
+  const urls = [hubUrl].concat(Array.from(written).sort().map((f) => SITE + '/dancehall/artists/' + f));
+  const blocks = urls.map((u) =>
+    '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
+  ).join('\n');
+  const anchor = clean.indexOf('<loc>' + SITE + '/dancehall/artist-100.html</loc>');
+  const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;
+  let next = clean;
+  if (anchorEnd > -1) next = clean.slice(0, anchorEnd + 6) + '\n' + blocks + clean.slice(anchorEnd + 6);
+  if (next !== sm) {
+    await writeFile(smPath, next, 'utf8');
+    console.log('[artists] sitemap: ' + urls.length + ' artist addresses listed');
+  }
+} catch (err) {
+  console.warn('[artists] sitemap not updated: ' + err.message);
+}
+
+console.log('[artists] wrote ' + built + ' artist pages and the hub');

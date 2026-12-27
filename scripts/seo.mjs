@@ -119,8 +119,7 @@ function setMainMenu(html, prefix) {
 /* AdSense: the account meta tag, the preconnect and the loader that waits for
    the page to be idle. Every page carries them, so the site is verified by the
    ad code itself and ads can serve anywhere once the account is approved */
-const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
-const ADSENSE_META = '<meta name="google-adsense-account" content="' + ADSENSE_CLIENT + '">';
+const ADSENSE_CLIENT = 'ca-pub-4854876269185064';const ADSENSE_META = '<meta name="google-adsense-account" content="' + ADSENSE_CLIENT + '">';
 const ADSENSE_LOADER = '<script>(function(){var go=function(){var s=document.createElement(\'script\');s.async=true;' +
   's.src=\'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT + '\';' +
   's.crossOrigin=\'anonymous\';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});' +
@@ -454,6 +453,27 @@ function gitDate(rel) {
 
 const today = new Date().toISOString().slice(0, 10);
 
+/* search-console ownership tokens live in verify.json at the repository root:
+   {"google": "…", "bing": "…"}. While a value is empty its tag is left off. */
+let VERIFY = {};
+try {
+  VERIFY = JSON.parse(await readFile(path.join(ROOT, 'verify.json'), 'utf8')) || {};
+} catch (err) {
+  VERIFY = {};
+}
+const VERIFY_TAGS = [
+  ['google-site-verification', String(VERIFY.google || '').trim()],
+  ['msvalidate.01', String(VERIFY.bing || '').trim()]
+].filter((row) => row[1]);
+function ensureVerify(html) {
+  let out = html;
+  for (const [name, token] of VERIFY_TAGS) {
+    if (out.indexOf('name="' + name + '"') > -1) continue;
+    out = addHeadTag(out, 'name="' + name + '"', '<meta name="' + name + '" content="' + escAttr(token) + '">');
+  }
+  return out;
+}
+
 const files = await htmlFiles(ROOT, []);
 let changed = 0;
 const added = { robots: 0, canonical: 0, keywords: 0, twitter: 0, schema: 0 };
@@ -481,6 +501,7 @@ for (const rel of files) {
   html = ensureHead(html, rel);
   html = ensureSchema(html, rel);
   html = ensureAdsense(html);
+  html = ensureVerify(html);
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;
   if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;
   if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;
