@@ -342,10 +342,12 @@
      and desktop browsers offer an install prompt; the iPhone has none, so there
      the panel gives the Share > Add to Home Screen steps instead */
 
-  /* ---------------- links page: the latest stories row ----------------
-     the link page's Latest rail is built from dancehall.json, so it always
-     holds the newest stories with their own pages; the static link in the
-     rail stays if the feed cannot be read */
+  /* ---------------- story rail: every post, scrolling on its own ----------------
+     the link page's Latest row and the More stories row under a story page are
+     both built from dancehall.json, so they always hold every story with its
+     own page. The row steps along by itself, stops while a finger, pointer or
+     wheel is on it, and the arrows step it one card at a time. A static link
+     stays in the row if the feed cannot be read. */
 
   /* ---------------- YouTube channel embed (autoplay, muted) ---------------- */
   const initChannel = () => {
@@ -2130,7 +2132,7 @@
   const page = document.body.dataset.page || '';
   initEmbed();
   initGuideShare();
-  if (page === 'links') initLinks();
+  if (page === 'links' || page === 'dancehall') initLinks();
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
