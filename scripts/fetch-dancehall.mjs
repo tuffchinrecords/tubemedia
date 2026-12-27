@@ -815,6 +815,7 @@ const main = async () => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(shorten(item.title, 46))} | Tube Media Dancehall</title>
 <meta name="description" content="${desc}">
+<meta name="keywords" content="${esc([item.title, item.source || 'dancehall', 'dancehall news', 'dancehall today', 'reggae news', 'tube media'].filter(Boolean).join(', ').toLowerCase().slice(0, 220))}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${video ? 'video.other' : 'article'}">
 <meta property="og:title" content="${title}">
@@ -823,8 +824,10 @@ const main = async () => {
 <meta property="og:site_name" content="Tube Media">
 <meta property="og:image" content="${social}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(shorten(item.title, 60))}">
+<meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${social}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 ${lead ? '<link rel="preconnect" href="https://images.weserv.nl" crossorigin>\n' : ''}${styleHtml}
 <script type="application/ld+json">${ld}</script>

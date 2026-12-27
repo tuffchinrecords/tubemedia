@@ -9,6 +9,10 @@ on:
       - 'scripts/build-og.mjs'
       - 'scripts/build-editions.mjs'
       - '.github/workflows/seo.yml'
+  # after the hourly news and timeline refreshes, so the tags they rewrite come
+  # back and the audit report stays current
+  schedule:
+    - cron: '35 * * * *'
   workflow_dispatch:
 
 permissions:
