@@ -322,38 +322,42 @@ const wpStory = async (site, title) => {
   const words = wordsOf(title);
   if (!words.length) return null;
   /* a whole headline as a search phrase finds nothing, so a few of its words
-     are asked for and the answer is checked against the headline itself */
-  for (const n of [6, 4, 3]) {
+     are asked for and the answer is checked against the headline itself; the
+     plain ?rest_route= address is tried too, for the hosts that close
+     /wp-json/ at their firewall */
+  const qs = (q) => 'search=' + encodeURIComponent(q) + '&per_page=6&_fields=link,title,content';
+  for (const n of [6, 4]) {
     const q = words.slice(0, n).join(' ');
     if (!q) continue;
-    try {
-      const res = await fetch(base + '/wp-json/wp/v2/posts?search=' + encodeURIComponent(q) +
-        '&per_page=6&_fields=link,title,content', {
-        headers: {
-          'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-          accept: 'application/json,text/plain,*/*'
-        },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(12000)
-      });
-      if (!res.ok) continue;
-      const list = await res.json();
-      if (!Array.isArray(list) || !list.length) continue;
-      let best = null, bestScore = 0;
-      for (const p of list) {
-        if (!p || !p.title) continue;
-        const score = sharedWords(title, decode(p.title.rendered));
-        if (score > bestScore) { bestScore = score; best = p; }
+    for (const url of [base + '/wp-json/wp/v2/posts?' + qs(q), base + '/?rest_route=/wp/v2/posts&' + qs(q)]) {
+      try {
+        const res = await fetch(url, {
+          headers: {
+            'user-agent': BROWSER_UA,
+            accept: 'application/json,text/plain,*/*'
+          },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(12000)
+        });
+        if (!res.ok) continue;
+        const list = await res.json();
+        if (!Array.isArray(list) || !list.length) continue;
+        let best = null, bestScore = 0;
+        for (const p of list) {
+          if (!p || !p.title) continue;
+          const score = sharedWords(title, decode(p.title.rendered));
+          if (score > bestScore) { bestScore = score; best = p; }
+        }
+        if (!best || bestScore < 0.5) continue;
+        const html = best.content && best.content.rendered ? best.content.rendered : '';
+        const body = capParagraphs(paragraphsFromHtml(html));
+        if (!body.length) continue;
+        const img = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+        wpHits += 1;
+        return { link: isHttp(best.link) ? best.link : '', body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
+      } catch (err) {
+        /* try the next address, then fewer words */
       }
-      if (!best || bestScore < 0.5) continue;
-      const html = best.content && best.content.rendered ? best.content.rendered : '';
-      const body = capParagraphs(paragraphsFromHtml(html));
-      if (!body.length) continue;
-      const img = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-      wpHits += 1;
-      return { link: isHttp(best.link) ? best.link : '', body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
-    } catch (err) {
-      /* try fewer words */
     }
   }
   return null;
