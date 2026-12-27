@@ -6,6 +6,7 @@ Every page is plain HTML with its own title, description, keywords and structure
 
 ## Calculators
 
+- [Embed a calculator](https://youtubemedia.com/embed.html): every calculator's embed code (`?embed=1`) for use on other sites.
 - [Earnings calculator](https://youtubemedia.com/tools/earnings-calculator.html): what monthly views pay on YouTube long-form, Shorts or TikTok Creator Rewards, and what brand deals mean on Instagram.
 - [Brand deal calculator](https://youtubemedia.com/tools/sponsorship-calculator.html): a price range for a sponsored YouTube video, Short, TikTok video, Instagram post, Reel or Story from average views, followers, niche and audience country.
 - [Engagement rate calculator](https://youtubemedia.com/tools/engagement-calculator.html): likes plus comments over followers, checked against 2026 benchmarks by platform and follower tier.

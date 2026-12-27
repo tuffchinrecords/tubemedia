@@ -46,6 +46,7 @@ const SITE_LINKS = [
   ['answers.html', 'Answers'],
   ['editorial.html', 'Editorial standards'],
   ['resources.html', 'Resources'],
+  ['embed.html', 'Embed a calculator'],
   ['tools/media-downloader.html', 'Media downloader'],
   ['sky/index.html', 'Sky'],
   ['love/index.html', 'Love'],
