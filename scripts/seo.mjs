@@ -292,6 +292,25 @@ const cleanTitle = (html) => textOf((html.match(/<title[^>]*>([\s\S]*?)<\/title>
 const descriptionOf = (html) => attrOf(html, /<meta name="description" content="([^"]*)"/);
 const h1Of = (html) => textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
 
+/* two bots can write the same head tag in the same hour (this pass and the
+   story generator): an identical meta or link line is kept once */
+function dedupeHead(html) {
+  const end = html.indexOf('</head>');
+  if (end < 0) return html;
+  const seen = new Set();
+  const kept = [];
+  for (const line of html.slice(0, end).split('\n')) {
+    const t = line.trim();
+    if (/^<(meta|link)\s/i.test(t)) {
+      const key = t.toLowerCase().replace(/\s+/g, ' ');
+      if (seen.has(key)) continue;
+      seen.add(key);
+    }
+    kept.push(line);
+  }
+  return kept.join('\n') + html.slice(end);
+}
+
 function addHeadTag(html, marker, tag) {
   if (html.indexOf(marker) > -1) return html;
   const at = html.indexOf('</head>');
@@ -356,7 +375,7 @@ function ensureHead(html, rel) {
   if (out.indexOf('name="theme-color"') < 0) {
     out = addHeadTag(out, 'name="theme-color"', '<meta name="theme-color" content="#0a0a0c">');
   }
-  return out;
+  return dedupeHead(out);
 }
 
 /* the questions a page already shows as an accordion, marked up so an answer
