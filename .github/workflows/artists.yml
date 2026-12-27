@@ -33,7 +33,7 @@ jobs:
 
       - name: Commit the chart if it changed
         run: |
-          git add dancehall/artists.json dancehall/index.html dancehall/artist-100.html dancehall/tuffchin.html sitemap.xml 2>/dev/null || true
+          git add dancehall/artists.json dancehall/artist-history.json dancehall/index.html dancehall/artist-100.html dancehall/tuffchin.html sitemap.xml 2>/dev/null || true
           git add dancehall/artists 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "The chart is unchanged."

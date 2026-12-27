@@ -27,6 +27,26 @@ const rows = (artists.rows || []).map((r) => ({
 const wiki = artists.wiki || {};
 const items = (timeline.items || []).filter((it) => it && it.post && !it.promo);
 
+/* the chart kept week by week: every run adds this week's positions, so the
+   artist pages can show a real rank history once a few weeks have stacked up */
+const historyUrl = new URL('dancehall/artist-history.json', ROOT);
+let history = { weeks: [] };
+try {
+  const kept = JSON.parse(await readFile(historyUrl, 'utf8'));
+  if (kept && Array.isArray(kept.weeks)) history = kept;
+} catch (err) { /* the first run */ }
+const weekLabel = artists.week || new Date().toISOString().slice(0, 10);
+const ranksNow = {};
+for (const r of rows) ranksNow[r.slug] = r.rank;
+history.weeks = history.weeks.filter((w) => w && w.week !== weekLabel);
+history.weeks.unshift({ week: weekLabel, ranks: ranksNow });
+history.weeks = history.weeks.slice(0, 52);
+await writeFile(historyUrl, JSON.stringify(history, null, 1) + '\n', 'utf8');
+
+const historyFor = (slug) => history.weeks
+  .map((w) => ({ week: w.week, rank: w.ranks ? w.ranks[slug] : undefined }))
+  .filter((w) => typeof w.rank === 'number');
+
 const storiesFor = (a) => {
   const keys = [a.name, a.real].filter(Boolean).map((s) => String(s).toLowerCase());
   return items.filter((it) => {
@@ -75,6 +95,13 @@ for (const a of rows) {
     ? '        <h2>On the dancehall timeline</h2>\n        <ul class="link-grid">\n' +
       stories.map((it) => '          <li><a href="../' + esc(it.post) + '">' + esc(it.title) + '</a></li>').join('\n') +
       '\n        </ul>\n'
+    : '';
+  /* rank week by week, shown once the chart has been kept for two weeks or more */
+  const weeks = historyFor(a.slug);
+  const historyHtml = weeks.length > 1
+    ? '        <h2>Chart history</h2>\n        <div class="table-wrap"><table><thead><tr><th>Week</th><th>Position</th></tr></thead><tbody>\n' +
+      weeks.slice(0, 26).map((w) => '          <tr><td>' + esc(w.week) + '</td><td>No. ' + w.rank + '</td></tr>').join('\n') +
+      '\n        </tbody></table></div>\n'
     : '';
   const aroundHtml = neighbours.length
     ? '        <h2>Around them on the chart</h2>\n        <ul class="link-grid">\n' +
@@ -167,7 +194,7 @@ ${headerHtml}
       <div class="article">
         <h2>Background</h2>
         <p>${esc(background || fallback)}</p>
-${storyHtml}${aroundHtml}        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly; the background line is from Wikipedia (CC BY-SA). <a href="../artist-100.html">See all 100 artists</a> · <a href="../index.html">Dancehall timeline</a>.</p>
+${historyHtml}${storyHtml}${aroundHtml}        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly; the background line is from Wikipedia (CC BY-SA). <a href="../artist-100.html">See all 100 artists</a> · <a href="../index.html">Dancehall timeline</a>.</p>
       </div>
     </div>
   </section>
