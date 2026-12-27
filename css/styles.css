@@ -496,7 +496,7 @@ td strong{color:var(--ink)}
   .header-inner .alerts-btn span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .alerts-panel{right:-.35rem;width:min(300px,calc(100vw - 1.2rem))}
 }
-.alerts--inline{position:static;margin:0 0 .8rem}
+.alerts--inline{position:relative;margin:0 0 .8rem}
 .alerts--inline .alerts-btn{font-size:.95rem;line-height:1;padding:.7rem 1.1rem;border-radius:12px;background:#0a0a0c;border-color:#0a0a0c;color:#fff}
 .alerts--inline .alerts-btn:hover,.alerts--inline .alerts-btn:focus,.alerts--inline .alerts-btn[aria-expanded="true"]{border-color:#0a0a0c;color:var(--lime)}
 .alerts--inline .alerts-panel{left:0;right:auto;top:calc(100% + .5rem);width:min(320px,calc(100vw - 3.2rem))}
