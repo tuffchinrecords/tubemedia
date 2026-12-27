@@ -1689,14 +1689,14 @@
             card.className = 'lk-story';
             card.href = href;
             const ph = document.createElement('span');
-            ph.className = 'lk-story-img';
+            ph.className = 'lk-story-img lk-story-ph';
             ph.setAttribute('aria-hidden', 'true');
             card.appendChild(ph);
             if (it.image) {
               const img = document.createElement('img');
               img.className = 'lk-story-img';
               img.alt = '';
-              img.loading = 'lazy';
+              img.loading = added < 3 ? 'eager' : 'lazy';
               img.decoding = 'async';
               img.width = 640;
               img.height = 400;
@@ -1729,6 +1729,110 @@
           /* the arrows have something to move now, and the row has a width */
           pause(rail, 1500);
         });
+
+        /* the story page: the sidebar list and the story that follows this one.
+           Reading to the very bottom and stopping there fades over to it. */
+        const rows = items.map((it) => {
+          const post = String(it.post);
+          const href = /^https?:/i.test(post) ? post : root + 'dancehall/' + post;
+          let path = href;
+          try { path = new URL(href, location.href).pathname; } catch (e) { /* keep href */ }
+          return { it: it, href: href, path: path };
+        });
+        const hereAt = rows.findIndex((row) => row.path === herePath);
+        const side = $('[data-side-list]');
+        if (side) {
+          const list = document.createDocumentFragment();
+          rows.filter((row) => row.path !== herePath).slice(0, 6).forEach((row) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = row.href;
+            const thumb = document.createElement('span');
+            thumb.className = 'side-thumb lk-story-ph lk-story-ph--sm';
+            thumb.setAttribute('aria-hidden', 'true');
+            if (row.it.image) {
+              const img = document.createElement('img');
+              img.className = 'side-thumb';
+              img.alt = '';
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              img.width = 84;
+              img.height = 56;
+              img.referrerPolicy = 'no-referrer';
+              img.onerror = () => { if (img.parentNode) img.parentNode.replaceChild(thumb, img); };
+              img.src = String(row.it.image);
+              a.appendChild(img);
+            } else {
+              a.appendChild(thumb);
+            }
+            const body = document.createElement('span');
+            body.className = 'side-body';
+            const title = document.createElement('strong');
+            title.textContent = String(row.it.title).replace(/\s+/g, ' ').trim();
+            const src = document.createElement('span');
+            src.className = 'side-src';
+            src.textContent = String(row.it.source || 'Dancehall').trim();
+            body.appendChild(title);
+            body.appendChild(src);
+            a.appendChild(body);
+            li.appendChild(a);
+            list.appendChild(li);
+          });
+          if (list.childNodes.length) {
+            side.textContent = '';
+            side.appendChild(list);
+          }
+        }
+        const nextCard = $('[data-next-story]');
+        if (nextCard && rows.length > 1) {
+          const pick = rows[(hereAt >= 0 ? hereAt + 1 : 0) % rows.length];
+          if (pick && pick.path !== herePath) {
+            nextCard.href = pick.href;
+            const title = nextCard.querySelector('.next-title');
+            if (title) title.textContent = String(pick.it.title).replace(/\s+/g, ' ').trim();
+            const kicker = nextCard.querySelector('.next-kicker');
+            if (kicker) kicker.textContent = 'Next story · ' + String(pick.it.source || 'Dancehall').trim();
+            const old = nextCard.querySelector('.next-story-img');
+            if (old) old.remove();
+            if (pick.it.image) {
+              const img = document.createElement('img');
+              img.className = 'next-story-img';
+              img.alt = '';
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              img.width = 800;
+              img.height = 450;
+              img.referrerPolicy = 'no-referrer';
+              img.src = String(pick.it.image);
+              const first = nextCard.firstElementChild;
+              nextCard.insertBefore(img, first);
+            }
+            /* once the card is fully in view and the reader stays there, fade
+               over to the next story; a tap on the card goes at once */
+            let left = false, timer = 0;
+            nextCard.addEventListener('click', () => { left = true; });
+            if ('IntersectionObserver' in window && !reduce) {
+              const io = new IntersectionObserver((entries) => {
+                const e = entries[0];
+                if (left) return;
+                if (e.isIntersecting && e.intersectionRatio > 0.85) {
+                  if (timer) return;
+                  nextCard.classList.add('is-arming');
+                  timer = window.setTimeout(() => {
+                    if (left) return;
+                    left = true;
+                    document.body.classList.add('is-leaving');
+                    window.setTimeout(() => { location.href = pick.href; }, 300);
+                  }, 2200);
+                } else {
+                  if (timer) { window.clearTimeout(timer); timer = 0; }
+                  nextCard.classList.remove('is-arming');
+                }
+              }, { threshold: [0, 0.85, 1] });
+              io.observe(nextCard);
+            }
+          }
+        }
       })
       .catch(() => { /* the static link in the row stays */ });
   };
