@@ -191,13 +191,15 @@ function keywordsFor(rel, title, h1) {
     out.push(v);
   };
   const clean = (s) => s.replace(/\s*[—|]\s*Tube Media.*$/i, '').replace(/\s*—\s*University Edition.*$/i, '').trim();
-  push(clean(h1));
+  /* the short head of the heading, before any dash, is the phrase people type */
+  const head = clean(h1).split(/\s+[—|]\s+/)[0].trim();
+  push(head);
   push(clean(title));
   /* the middle words of the heading make the long-tail phrases, with the
      little joining words left off the ends so a phrase reads like a search */
   const EDGE = new Set(['the', 'a', 'an', 'of', 'to', 'in', 'on', 'and', 'or', 'for', 'with', 'your', 'you',
     'it', 'is', 'are', 'be', 'by', 'at', 'from', 'that', 'this', 'as', 'how', 'what', 'why', 'do', 'does']);
-  const words = clean(h1 || title).toLowerCase().replace(/[^a-z0-9'’\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+  const words = clean(head || title).toLowerCase().replace(/[^a-z0-9'’\s]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
   for (let n = 2; n <= 3; n += 1) {
     for (let i = 0; i + n <= words.length && out.length < 7; i += 1) {
       if (EDGE.has(words[i]) || EDGE.has(words[i + n - 1])) continue;
@@ -207,7 +209,7 @@ function keywordsFor(rel, title, h1) {
   for (const [prefix, terms] of SECTION_TERMS) if (rel.startsWith(prefix)) terms.forEach(push);
   /* phrases built from the page's own subject, so a "Biology 101" page also
      answers "biology 101 notes", "learn biology" and the like */
-  const topic = clean(h1 || title).replace(/\b101\b/gi, '').replace(/\buniversity edition\b/gi, '').trim().toLowerCase();
+  const topic = clean(head || title).replace(/\b101\b/gi, '').replace(/\buniversity edition\b/gi, '').trim().toLowerCase();
   if (topic) {
     if (rel.startsWith('world-university/')) {
       [`${topic} 101 notes`, `learn ${topic}`, `${topic} study notes pdf`, `free ${topic} course`].forEach(push);
@@ -216,7 +218,11 @@ function keywordsFor(rel, title, h1) {
     } else if (rel.startsWith('guides/')) {
       [`${topic} 2026`, `how much does ${topic} pay`].forEach(push);
     } else if (rel.startsWith('dancehall/') || rel.startsWith('news/')) {
-      [`${topic} today`, `${topic} news`].forEach(push);
+      const short = topic.split(' ').slice(0, 4).join(' ');
+      if (short) {
+        push(short);
+        if (!/\bnews$/.test(short)) push(short + ' today');
+      }
     }
   }
   push('tube media');
@@ -409,12 +415,13 @@ for (const rel of files) {
   html = addOgImage(html);
   /* the head: robots, canonical, keywords, the social card, structured data */
   const had = (re) => re.test(html);
+  const schemasBefore = (html.match(/application\/ld\+json/g) || []).length;
   const flags = {
     robots: had(/name="robots"/),
     canonical: had(/rel="canonical"/),
     keywords: had(/name="keywords"/),
     twitter: had(/name="twitter:title"/),
-    schema: had(/application\/ld\+json/)
+    schema: schemasBefore > 0
   };
   html = ensureHead(html, rel);
   html = ensureSchema(html, rel);
@@ -422,8 +429,7 @@ for (const rel of files) {
   if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;
   if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;
   if (!flags.twitter && /name="twitter:title"/.test(html)) added.twitter += 1;
-  if (!flags.schema && /application\/ld\+json/.test(html)) added.schema += 1;
-  else if (flags.schema && (html.match(/application\/ld\+json/g) || []).length > 1) added.schema += 1;
+  if ((html.match(/application\/ld\+json/g) || []).length > schemasBefore) added.schema += 1;
   if (html !== before) {
     await writeFile(file, html, 'utf8');
     changed += 1;
