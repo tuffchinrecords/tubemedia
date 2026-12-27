@@ -524,8 +524,8 @@ const main = async () => {
 
   for (const item of lineup) delete item.tags;
 
-  /* each story with its text becomes a post of its own, and the card keeps a
-     one-sentence snippet that points at it */
+  /* each story, with its text or its teaser, becomes a post of its own, and
+     every card on the timeline points at its page */
   const pagePath = new URL('../dancehall/index.html', import.meta.url);
   const page = await readFile(pagePath, 'utf8');
   const postsDir = new URL('../dancehall/posts/', import.meta.url);
@@ -539,25 +539,31 @@ const main = async () => {
   const written = new Set();
   let postCount = 0;
   for (const item of lineup) {
-    if (item.promo || !(item.body && item.body.length)) continue;
+    if (item.promo) continue;
     const slug = slugFor(item);
-    const file = slug + '.html';
-    if (written.has(file)) continue;
+    let file = slug + '.html';
+    for (let n = 2; written.has(file); n += 1) file = slug + '-' + n + '.html';
     written.add(file);
+    /* every story gets a page of its own, even the ones the wire only sent a
+       teaser for: the teaser it came with, and the publisher's full report a
+       tap away at the bottom */
+    const teaser = item.body && item.body.length
+      ? item.body
+      : [snippetFor(item) || ('Read the full report at ' + (item.source || 'the publisher') + '.')];
     const url = 'https://youtubemedia.com/dancehall/posts/' + file;
     const title = esc(item.title || 'Story');
     const source = esc(item.source || 'Wire');
     const when = stampUtc(item.date);
     const iso = isoOf(item.date);
-    const desc = esc(shorten(item.body[0], 150));
-    const paras = item.body.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
+    const desc = esc(shorten(teaser[0], 150));
+    const paras = teaser.map((p) => '        <p>' + esc(p) + '</p>').join('\n');
     const lead = item.image ? lightUrl(item.image, 800, 450, 70) : '';
     const social = item.image ? lightUrl(item.image, 1200, 630, 72) : 'https://youtubemedia.com/images/og/tube-media.png';
     const ld = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'NewsArticle',
       headline: item.title,
-      description: shorten(item.body[0], 150),
+      description: shorten(teaser[0], 150),
       datePublished: iso,
       url,
       mainEntityOfPage: url,
