@@ -255,35 +255,60 @@ const resolveGoogleNews = async (url) => {
 const normTitle = (s) =>
   String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+/* words that say nothing about which story this is */
+const STOP = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'his', 'her', 'are', 'was',
+  'were', 'has', 'have', 'but', 'not', 'you', 'out', 'new', 'after', 'over', 'into', 'about', 'will',
+  'its', 'their', 'they', 'she', 'him', 'who', 'why', 'how', 'what', 'when', 'all', 'off', 'now']);
+const wordsOf = (s) => normTitle(s).split(' ').filter((w) => w.length > 2 && !STOP.has(w));
+const sharedWords = (a, b) => {
+  const A = wordsOf(a);
+  const B = new Set(wordsOf(b));
+  if (!A.length) return 0;
+  let hit = 0;
+  for (const w of A) if (B.has(w)) hit += 1;
+  return hit / A.length;
+};
+
 const wpStory = async (site, title) => {
   if (!isHttp(site) || !title) return null;
   const base = String(site).replace(/\/+$/, '');
-  const api = base + '/wp-json/wp/v2/posts?search=' + encodeURIComponent(title) +
-    '&per_page=4&_fields=link,title,content';
-  try {
-    const res = await fetch(api, {
-      headers: {
-        'user-agent': 'Mozilla/5.0 (compatible; TubeMediaDancehallBot/1.0; +https://youtubemedia.com/dancehall/index.html)',
-        accept: 'application/json'
-      },
-      redirect: 'follow',
-      signal: AbortSignal.timeout(12000)
-    });
-    if (!res.ok) return null;
-    const list = await res.json();
-    if (!Array.isArray(list) || !list.length) return null;
-    const want = normTitle(title);
-    const hit = list.find((p) => p && p.title && normTitle(decode(p.title.rendered)) === want)
-      || list.find((p) => p && p.title && normTitle(decode(p.title.rendered)).indexOf(want.slice(0, 40)) === 0);
-    if (!hit) return null;
-    const html = hit.content && hit.content.rendered ? hit.content.rendered : '';
-    const body = capParagraphs(paragraphsFromHtml(html));
-    if (!body.length) return null;
-    const img = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-    return { link: isHttp(hit.link) ? hit.link : '', body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
-  } catch (err) {
-    return null;
+  const words = wordsOf(title);
+  if (!words.length) return null;
+  /* a whole headline as a search phrase finds nothing, so a few of its words
+     are asked for and the answer is checked against the headline itself */
+  for (const n of [6, 4, 3]) {
+    const q = words.slice(0, n).join(' ');
+    if (!q) continue;
+    try {
+      const res = await fetch(base + '/wp-json/wp/v2/posts?search=' + encodeURIComponent(q) +
+        '&per_page=6&_fields=link,title,content', {
+        headers: {
+          'user-agent': 'Mozilla/5.0 (compatible; TubeMediaDancehallBot/1.0; +https://youtubemedia.com/dancehall/index.html)',
+          accept: 'application/json'
+        },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!res.ok) continue;
+      const list = await res.json();
+      if (!Array.isArray(list) || !list.length) continue;
+      let best = null, bestScore = 0;
+      for (const p of list) {
+        if (!p || !p.title) continue;
+        const score = sharedWords(title, decode(p.title.rendered));
+        if (score > bestScore) { bestScore = score; best = p; }
+      }
+      if (!best || bestScore < 0.5) continue;
+      const html = best.content && best.content.rendered ? best.content.rendered : '';
+      const body = capParagraphs(paragraphsFromHtml(html));
+      if (!body.length) continue;
+      const img = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+      return { link: isHttp(best.link) ? best.link : '', body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
+    } catch (err) {
+      /* try fewer words */
+    }
   }
+  return null;
 };
 
 const fetchFeed = async (feed) => {
@@ -316,9 +341,13 @@ const fetchFeed = async (feed) => {
       /* WordPress feeds carry the whole story in content:encoded */
       const body = capParagraphs(paragraphsFromHtml(pick(block, 'content:encoded')));
       const tags = Array.from(block.matchAll(/<category>(?:<!\[CDATA\[)?([^<\]]+)/gi), (m) => m[1].trim()).join(' ');
-      /* the publisher's own address, which Google News puts on its <source> */
+      /* the publisher's own address: Google News puts it on its <source>, and
+         a direct feed item already carries the publisher's link */
       const srcTag = block.match(/<source[^>]*url=["']([^"']+)["']/i);
-      const site = srcTag ? decode(srcTag[1]) : '';
+      let site = srcTag ? decode(srcTag[1]) : '';
+      if (!site && isHttp(link) && !/news\.google\.com/i.test(link)) {
+        try { site = new URL(link).origin; } catch (err) { site = ''; }
+      }
       const media = block.match(/<media:thumbnail\s[^>]*url=["']([^"']+)["']/i)
         || block.match(/<media:content\s[^>]*url=["']([^"']+)["']/i)
         || block.match(/<enclosure\s[^>]*url=["']([^"']+)["']/i);
@@ -512,6 +541,7 @@ const main = async () => {
     if (!hit) continue;
     item.body = hit.body;
     if (!item.image && hit.image) item.image = hit.image;
+    if (!item.site && hit.site) item.site = hit.site;
     reused += 1;
     /* a text kept under the old, shorter cap is read once more so the page
        can carry more of the story */
