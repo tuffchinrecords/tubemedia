@@ -4642,71 +4642,124 @@
     render();
   };
 
-  /* ---------------- links page: the latest stories row ----------------
-     the link page's Latest rail is built from dancehall.json, so it always
-     holds the newest stories with their own pages; the static link in the
-     rail stays if the feed cannot be read */
+  /* ---------------- story rail: every post, scrolling on its own ----------------
+     the link page's Latest row and the More stories row under a story page are
+     both built from dancehall.json, so they always hold every story with its
+     own page. The row steps along by itself, stops while a finger, pointer or
+     wheel is on it, and the arrows step it one card at a time. A static link
+     stays in the row if the feed cannot be read. */
   const initLinks = () => {
-    const rail = $('#lk-latest');
-    if (!rail) return;
-    window.fetch('dancehall.json', { cache: 'no-store' })
+    const rails = $$('[data-posts-rail], #lk-latest');
+    if (!rails.length) return;
+    const at404 = document.body.dataset.page === 'not-found';
+    const segs = (location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname).split('/').filter(Boolean);
+    const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
+    const root = at404 ? '/' : '../'.repeat(depth);
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const holds = new WeakMap();
+    const pause = (rail, ms) => { holds.set(rail, Date.now() + ms); };
+    const step = (rail, dir) => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (max <= 8) return;
+      const first = rail.firstElementChild;
+      const by = first ? first.getBoundingClientRect().width + 14 : Math.max(240, rail.clientWidth * 0.8);
+      const how = reduce ? 'auto' : 'smooth';
+      if (dir > 0 && rail.scrollLeft >= max - 8) rail.scrollTo({ left: 0, behavior: how });
+      else if (dir < 0 && rail.scrollLeft <= 8) rail.scrollTo({ left: max, behavior: how });
+      else rail.scrollBy({ left: by * dir, behavior: how });
+    };
+    const wire = (rail) => {
+      ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => {
+        rail.addEventListener(ev, () => pause(rail, 12000), { passive: true });
+      });
+      rail.addEventListener('pointerenter', () => pause(rail, 6000));
+      rail.addEventListener('focusin', () => pause(rail, 20000));
+      if (reduce) return;
+      window.setInterval(() => {
+        if (document.hidden) return;
+        if (Date.now() < (holds.get(rail) || 0)) return;
+        step(rail, 1);
+      }, 4000);
+    };
+    rails.forEach(wire);
+    $$('[data-rail-wrap]').forEach((box) => {
+      const rail = box.querySelector('.lk-rail');
+      if (!rail) return;
+      const prev = box.querySelector('[data-rail-prev]');
+      const next = box.querySelector('[data-rail-next]');
+      if (prev) prev.addEventListener('click', () => { pause(rail, 12000); step(rail, -1); });
+      if (next) next.addEventListener('click', () => { pause(rail, 12000); step(rail, 1); });
+    });
+
+    window.fetch(root + 'dancehall.json', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         const items = (data && Array.isArray(data.items) ? data.items : [])
-          .filter((it) => it && it.post && it.title)
-          .slice(0, 12);
+          .filter((it) => it && it.post && it.title);
         if (!items.length) return;
-        const frag = document.createDocumentFragment();
-        items.forEach((it) => {
-          const post = String(it.post);
-          const card = document.createElement('a');
-          card.className = 'lk-story';
-          card.href = /^https?:/i.test(post) ? post : 'dancehall/' + post;
-          const ph = document.createElement('span');
-          ph.className = 'lk-story-img';
-          ph.setAttribute('aria-hidden', 'true');
-          card.appendChild(ph);
-          if (it.image) {
-            const img = document.createElement('img');
-            img.className = 'lk-story-img';
-            img.alt = '';
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            img.width = 640;
-            img.height = 400;
-            img.referrerPolicy = 'no-referrer';
-            img.onerror = () => { if (img.parentNode) img.parentNode.replaceChild(ph, img); };
-            img.src = String(it.image);
-            card.replaceChild(img, ph);
-          }
-          const body = document.createElement('span');
-          body.className = 'lk-story-body';
-          const title = document.createElement('strong');
-          title.className = 'lk-story-title';
-          title.textContent = String(it.title).replace(/\s+/g, ' ').trim();
-          const desc = document.createElement('span');
-          desc.className = 'lk-story-desc';
-          desc.textContent = String(it.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 140);
-          const view = document.createElement('span');
-          view.className = 'lk-story-btn';
-          view.textContent = 'View';
-          body.appendChild(title);
-          if (desc.textContent) body.appendChild(desc);
-          body.appendChild(view);
-          card.appendChild(body);
-          frag.appendChild(card);
+        const herePath = location.pathname;
+        rails.forEach((rail) => {
+          const frag = document.createDocumentFragment();
+          let added = 0;
+          items.forEach((it) => {
+            const post = String(it.post);
+            const href = /^https?:/i.test(post) ? post : root + 'dancehall/' + post;
+            let path = href;
+            try { path = new URL(href, location.href).pathname; } catch (e) { /* keep href */ }
+            if (!at404 && path === herePath) return;
+            const card = document.createElement('a');
+            card.className = 'lk-story';
+            card.href = href;
+            const ph = document.createElement('span');
+            ph.className = 'lk-story-img';
+            ph.setAttribute('aria-hidden', 'true');
+            card.appendChild(ph);
+            if (it.image) {
+              const img = document.createElement('img');
+              img.className = 'lk-story-img';
+              img.alt = '';
+              img.loading = 'lazy';
+              img.decoding = 'async';
+              img.width = 640;
+              img.height = 400;
+              img.referrerPolicy = 'no-referrer';
+              img.onerror = () => { if (img.parentNode) img.parentNode.replaceChild(ph, img); };
+              img.src = String(it.image);
+              card.replaceChild(img, ph);
+            }
+            const body = document.createElement('span');
+            body.className = 'lk-story-body';
+            const title = document.createElement('strong');
+            title.className = 'lk-story-title';
+            title.textContent = String(it.title).replace(/\s+/g, ' ').trim();
+            const desc = document.createElement('span');
+            desc.className = 'lk-story-desc';
+            desc.textContent = String(it.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 140);
+            const view = document.createElement('span');
+            view.className = 'lk-story-btn';
+            view.textContent = 'View';
+            body.appendChild(title);
+            if (desc.textContent) body.appendChild(desc);
+            body.appendChild(view);
+            card.appendChild(body);
+            frag.appendChild(card);
+            added += 1;
+          });
+          if (!added) return;
+          rail.textContent = '';
+          rail.appendChild(frag);
+          /* the arrows have something to move now, and the row has a width */
+          pause(rail, 1500);
         });
-        rail.textContent = '';
-        rail.appendChild(frag);
       })
-      .catch(() => { /* the static link stays */ });
+      .catch(() => { /* the static link in the row stays */ });
   };
 
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
   initGuideShare();
-  if (page === 'links') initLinks();
+  if (page === 'links' || page === 'dancehall') initLinks();
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();

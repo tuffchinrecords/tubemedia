@@ -900,12 +900,38 @@ ${headerHtml}
     </div>
   </section>
   <section class="section">
-    <div class="wrap wrap--narrow">
+    <div class="wrap post-layout">
       <article class="article dh-post">
 ${media}${paras}
         ${credit}
 ${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
       </article>
+      <aside class="post-side" aria-label="Advertisement">
+        <div class="ad-slot post-side-ad">Advertisement</div>
+      </aside>
+    </div>
+  </section>
+  <section class="section post-rail-sec">
+    <div class="wrap">
+      <div class="rail-wrap" data-rail-wrap>
+        <div class="rail-head">
+          <h2>More dancehall stories</h2>
+          <div class="rail-nav">
+            <button class="rail-btn" type="button" data-rail-prev aria-label="Previous stories">‹</button>
+            <button class="rail-btn" type="button" data-rail-next aria-label="Next stories">›</button>
+          </div>
+        </div>
+        <div class="lk-rail" data-posts-rail>
+          <a class="lk-story" href="../index.html">
+            <span class="lk-story-img" aria-hidden="true"></span>
+            <span class="lk-story-body">
+              <strong class="lk-story-title">Every dancehall story on one timeline</strong>
+              <span class="lk-story-desc">Newest first, each with its own page.</span>
+              <span class="lk-story-btn">View</span>
+            </span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </main>

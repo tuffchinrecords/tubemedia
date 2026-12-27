@@ -550,6 +550,24 @@ td strong{color:var(--ink)}
   .lk-story{width:300px}
   .lk-tile{width:250px}
 }
+/* a story page: the story column, the ad banner beside it on wide screens,
+   and the auto-scrolling row of every story under the article */
+.post-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}
+.post-side{display:none}
+@media (min-width:1000px){
+  .post-layout{grid-template-columns:minmax(0,820px) 300px;justify-content:center;gap:2.5rem}
+  .post-layout>.article{max-width:none}
+  .post-side{display:block;position:sticky;top:96px}
+  .post-side .ad-slot{width:300px;min-height:600px;margin:0}
+}
+.post-rail-sec{padding-top:.5rem}
+.rail-wrap{min-width:0}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 .9rem}
+.rail-head h2{margin:0;font-size:1.08rem}
+.rail-nav{display:flex;gap:.4rem;flex:none}
+.rail-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--line-2);background:var(--bg-2);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer}
+.rail-btn:hover,.rail-btn:focus,.rail-btn:active{border-color:var(--lime);color:var(--lime)}
+.rail-btn:disabled{opacity:.45;cursor:default}
 #google_translate_element,.goog-te-gadget{display:none!important}
 .goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
 body{top:0!important}
