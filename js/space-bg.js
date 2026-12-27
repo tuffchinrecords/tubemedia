@@ -1289,12 +1289,12 @@
     const g = c.getContext('2d');
     /* the ray from its foot (bottom) up into space (top) */
     const vg = g.createLinearGradient(0, ch, 0, 0);
-    vg.addColorStop(0, 'rgba(130,255,205,1)');
-    vg.addColorStop(0.16, 'rgba(74,255,158,0.95)');
-    vg.addColorStop(0.52, 'rgba(62,242,164,0.5)');
-    vg.addColorStop(0.78, 'rgba(120,180,180,0.2)');
-    vg.addColorStop(0.9, 'rgba(196,84,150,0.12)');
-    vg.addColorStop(1, 'rgba(170,70,200,0)');
+    vg.addColorStop(0, 'rgba(118,255,196,0.82)');
+    vg.addColorStop(0.16, 'rgba(78,236,168,0.56)');
+    vg.addColorStop(0.52, 'rgba(66,214,158,0.3)');
+    vg.addColorStop(0.78, 'rgba(108,166,180,0.13)');
+    vg.addColorStop(0.9, 'rgba(180,84,150,0.07)');
+    vg.addColorStop(1, 'rgba(160,70,190,0)');
     g.fillStyle = vg;
     g.fillRect(0, 0, cw, ch);
     /* soft left and right edges so the curtains melt into one another */
@@ -1369,7 +1369,7 @@
           const tall = noise2(a * 9 - now * 0.0006, 4.4, 21);
           const flick = noise2(a * 46 + now * 0.0011, 9.1 + layer, 13);
           const h = sprH * (0.34 + 0.66 * tall) * (0.45 + 0.55 * band) * (layer === 0 ? 1 : 0.72);
-          const alpha = Math.min(1, night * band * gain * (0.4 + 0.6 * flick) * 0.85 * vis);
+          const alpha = Math.min(1, night * band * gain * (0.4 + 0.6 * flick) * 0.52 * vis);
           if (alpha < 0.02 || h < 2) continue;
           g.save();
           g.translate(b.x, b.y);
@@ -1387,7 +1387,8 @@
   };
 
   const paint = (t, now) => {
-    ctx.clearRect(0, 0, W, H);
+    /* the sky colour below covers the whole picture, so there is no need to
+       clear the canvas first */
     /* the sky, night to day with the Sun's real height: the top of the hero is
        the sky overhead and the warm colour sits down on the horizon */
     const skyGrad = ctx.createLinearGradient(0, 0, 0, Math.max(1, horizon));
@@ -1495,7 +1496,7 @@
     if (!running) return;
     raf = window.requestAnimationFrame(frame);
     if (!onScreen || document.hidden) return;
-    if (now - last < (lowPower ? 42 : dpr > 1.75 ? 38 : 32)) return;
+    if (now - last < (lowPower ? 42 : 32)) return;
     last = now;
     /* the loop opens with the Moon already up near the Earth and the rocket lifting off */
     const t = performance.now() - t0;

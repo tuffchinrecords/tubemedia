@@ -104,6 +104,12 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 @media (prefers-reduced-motion:reduce){.space-bg{transition:none}}
 .hero-grid{display:grid;gap:2.2rem}
 @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;align-items:center;gap:2.5rem}}
+/* a soft pool of shade behind the words, so the sky and the pass of the rocket
+   and the station can never make the copy hard to read */
+.hero-copy{position:relative;z-index:0}
+.hero-copy::before{content:"";position:absolute;inset:-1.1rem -1rem -1.3rem;z-index:-1;border-radius:26px;background:radial-gradient(125% 115% at 24% 38%,rgba(10,10,12,.88),rgba(10,10,12,.6) 44%,rgba(10,10,12,.2) 66%,rgba(10,10,12,0) 84%);pointer-events:none}
+@media (min-width:900px){.hero-copy::before{inset:-1.8rem -2.4rem -1.8rem -1.2rem}}
+.hero .lead{text-shadow:0 1px 14px rgba(0,0,0,.85)}
 .hero h1{font-size:clamp(3rem,13vw,6.2rem);line-height:.92;letter-spacing:.005em;margin:.55rem 0 1.1rem}
 .hero h1 .line{display:block}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
