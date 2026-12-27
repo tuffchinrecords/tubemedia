@@ -43,8 +43,11 @@ jobs:
           else
             git commit -m "Refresh the dancehall timeline"
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            # other bots push after every edit too: take their changes, keep
+            # this run's fresh pages where the two sides touch the same lines
             for i in 1 2 3 4 5; do
-              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              git fetch origin main
+              git merge --no-edit -X ours origin/main >/dev/null 2>&1 || { git merge --abort >/dev/null 2>&1 || true; sleep $((i * 4)); continue; }
               if git push; then break; fi
               sleep $((i * 4))
             done
@@ -83,7 +86,8 @@ jobs:
           else
             git commit -m "Log the dancehall social post"
             for i in 1 2 3 4 5; do
-              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              git fetch origin main
+              git merge --no-edit -X ours origin/main >/dev/null 2>&1 || { git merge --abort >/dev/null 2>&1 || true; sleep $((i * 4)); continue; }
               if git push; then break; fi
               sleep $((i * 4))
             done
