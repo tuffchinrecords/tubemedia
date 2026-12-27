@@ -353,6 +353,9 @@ function ensureHead(html, rel) {
   if (out.indexOf('name="apple-mobile-web-app-capable"') < 0) {
     out = addHeadTag(out, 'name="apple-mobile-web-app-capable"', '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Tube Media">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">');
   }
+  if (out.indexOf('name="theme-color"') < 0) {
+    out = addHeadTag(out, 'name="theme-color"', '<meta name="theme-color" content="#0a0a0c">');
+  }
   return out;
 }
 
