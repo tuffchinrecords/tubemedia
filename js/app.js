@@ -746,6 +746,11 @@
       mark.dataset.bm = '1';
       mark.innerHTML = BM_ICONS.join('');
     });
+    $$('.brand-text').forEach((el) => {
+      if (el.dataset.bm) return;
+      el.dataset.bm = '1';
+      el.innerHTML = 'YouTube<em>Media</em>';
+    });
     /* one clean menu on every page: a short row of the main links, with the
        current page marked, and the rest tidied into groups inside the open menu */
     const NAV = [
