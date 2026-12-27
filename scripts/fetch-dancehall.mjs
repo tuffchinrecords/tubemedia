@@ -579,12 +579,29 @@ const main = async () => {
 
   await mkdir(postsDir, { recursive: true });
   const written = new Set();
-  let postCount = 0;
+  /* every entry in the line-up gets its page first, so each page can point at
+     the others as it is written */
+  const postFile = new Map();
   for (const item of lineup) {
     const slug = slugFor(item);
     let file = slug + '.html';
     for (let n = 2; written.has(file); n += 1) file = slug + '-' + n + '.html';
     written.add(file);
+    postFile.set(item, file);
+    item.post = 'posts/' + file;
+  }
+  let postCount = 0;
+  for (const item of lineup) {
+    const file = postFile.get(item);
+    /* four more stories from the timeline, the publisher's own first */
+    const others = lineup.filter((o) => o !== item && o.post && !o.promo);
+    const sameSource = others.filter((o) => o.source === item.source);
+    const picks = sameSource.concat(others.filter((o) => o.source !== item.source)).slice(0, 4);
+    const related = picks.length
+      ? '        <aside class="dh-related"><h2>More from the timeline</h2><ul>' +
+        picks.map((o) => '<li><a href="' + esc(o.post.replace(/^posts\//, '')) + '">' + esc(o.title) + '</a> <span>' + esc(o.source || 'Wire') + '</span></li>').join('') +
+        '</ul></aside>\n'
+      : '';
     /* every story gets a page of its own, even the ones the wire only sent a
        teaser for: the teaser it came with, and the publisher's full report a
        tap away at the bottom. A video gets its player on the page */
@@ -679,7 +696,7 @@ ${headerHtml}
       <article class="article dh-post">
 ${media}${paras}
         ${credit}
-        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
+${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a></p>
       </article>
     </div>
   </section>
@@ -690,7 +707,6 @@ ${scriptHtml}
 </html>
 `;
     await writeFile(new URL(file, postsDir), html, 'utf8');
-    item.post = 'posts/' + file;
     postCount += 1;
   }
   try {
