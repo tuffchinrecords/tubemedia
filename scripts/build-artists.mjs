@@ -40,11 +40,19 @@ await mkdir(dir, { recursive: true });
 const written = new Set();
 let built = 0;
 
+/* which artists will have a page: only those link to each other */
+const entryOf = (a) => {
+  const e = wiki[a.name] || wiki[a.slug] || wiki[slugOf(a.name)];
+  return (Array.isArray(e) ? String(e[1] || '') : String(e || '')).trim();
+};
+const hasPage = new Set(rows
+  .filter((a) => entryOf(a) || storiesFor(a).length)
+  .map((a) => a.slug));
+
 for (const a of rows) {
   /* the chart file keeps each Wikipedia note under the artist's name, as
      [article title, extract] */
-  const entry = wiki[a.name] || wiki[a.slug] || wiki[slugOf(a.name)];
-  const background = (Array.isArray(entry) ? String(entry[1] || '') : String(entry || '')).trim();
+  const background = entryOf(a);
   const stories = storiesFor(a);
   if (!background && !stories.length) continue;
 
@@ -59,7 +67,7 @@ for (const a of rows) {
   const desc = (lead.length > 60 ? lead : fallback).slice(0, 155);
   const url = SITE + '/dancehall/artists/' + a.slug + '.html';
   const neighbours = rows
-    .filter((o) => o.slug !== a.slug && Math.abs(o.rank - a.rank) <= 3)
+    .filter((o) => o.slug !== a.slug && hasPage.has(o.slug) && Math.abs(o.rank - a.rank) <= 3)
     .sort((x, y) => Math.abs(x.rank - a.rank) - Math.abs(y.rank - a.rank))
     .slice(0, 4);
 
