@@ -1375,6 +1375,20 @@
   /* ---------------- motion: scroll state, reveal, pointer glow, ripple ---------------- */
   const initMotion = () => {
     const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    /* a publisher's picture can stop answering (hot-link block, moved file):
+       when it fails the broken frame goes — a story's figure is hidden, a
+       card falls back to its placeholder — so no page shows the dead icon */
+    const fixImg = (img) => {
+      if (!img || img.tagName !== 'IMG' || img.dataset.imgBroken) return;
+      img.dataset.imgBroken = '1';
+      const fig = img.closest('.dh-post-fig');
+      if (fig) { fig.classList.add('img-broken'); return; }
+      img.classList.add('img-broken');
+      const holder = img.closest('.dh-thumb, .side-list a, .next-story, .lk-story, .hot-card');
+      if (holder) holder.classList.add('img-broken');
+    };
+    document.addEventListener('error', (e) => { fixImg(e.target); }, true);
+    $$('img').forEach((img) => { if (img.complete && img.naturalWidth === 0) fixImg(img); });
     const header = $('.site-header');
     const bar = document.createElement('div');
     bar.className = 'tm-progress';
