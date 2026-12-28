@@ -438,6 +438,100 @@ ${scriptRoot}
 </html>`;
 await writeFile(new URL('artist-100-data.html', new URL('../dancehall/', import.meta.url)), dataHtml, 'utf8');
 
+/* the week's movement: who rose, who is new and who slipped, straight from the
+   chart's own move column — no invented claims, no streams, just the ranking */
+const moversUrl = SITE + '/dancehall/artist-100-movers.html';
+const risers = rows.filter((r) => typeof r.move === 'number' && r.move > 0).sort((a, b) => b.move - a.move).slice(0, 20);
+const newOnes = rows.filter((r) => r.move === 'N' || r.move === undefined).slice(0, 20);
+const drops = rows.filter((r) => typeof r.move === 'number' && r.move < 0).sort((a, b) => a.move - b.move).slice(0, 20);
+const steady = rows.filter((r) => r.move === 0).length;
+const moverLink = (r) => '<li><a href="artists/' + esc(r.slug) + '.html">' + esc(r.name) + '</a> — No. ' + r.rank + '</li>';
+const moverList = (list, note) => (list.length
+  ? '        <ul class="link-grid">\n' + list.map((r) => '          ' + moverLink(r)).join('\n') + '\n        </ul>\n'
+  : '        <p>' + note + '</p>\n');
+const moversHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist 100 movers — this week's risers, new entries and drops</title>
+<meta name="description" content="Who moved on this week's Artist 100 dancehall and reggae chart: the biggest risers, the new entries and the artists who slipped, with each artist's chart record.">
+<meta name="keywords" content="artist 100 movers, dancehall chart risers, reggae chart new entries, dancehall chart this week, artist 100, dancehall chart, tube media">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${moversUrl}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Artist 100 movers — this week's risers, new entries and drops">
+<meta property="og:description" content="The biggest risers, the new entries and the drops on this week's Artist 100 dancehall and reggae chart.">
+<meta property="og:url" content="${moversUrl}">
+<meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Artist 100 movers">
+<meta name="twitter:description" content="Risers, new entries and drops on this week's Artist 100 dancehall and reggae chart.">
+<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+${styleRoot}
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Artist 100 movers',
+  url: moversUrl,
+  description: 'The biggest risers, new entries and drops on the weekly Artist 100 dancehall and reggae chart.',
+  isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: SITE + '/' }
+}).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Dancehall', item: SITE + '/dancehall/index.html' },
+    { '@type': 'ListItem', position: 3, name: 'Artist 100', item: SITE + '/dancehall/artist-100.html' },
+    { '@type': 'ListItem', position: 4, name: 'Movers', item: moversUrl }
+  ]
+}).replace(/</g, '\\u003c')}</script>
+</head>
+<body data-page="dancehall">
+<a class="skip-link" href="#main">Skip to content</a>
+${headerRoot}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="index.html">Dancehall</a> <span aria-hidden="true">/</span> <a href="artist-100.html">Artist 100</a> <span aria-hidden="true">/</span> <span>Movers</span>
+      </nav>
+      <span class="kicker">${esc(weekLabel || 'Artist 100')}</span>
+      <h1>Artist 100 <span class="hl-lime">movers</span></h1>
+      <p class="lead">Who moved on this week's chart for the week of ${esc(String(weekLabel || '').replace(/^Week of\s+/i, ''))} — the biggest risers, the new entries and the artists who slipped. Positions are the Artist 100's own scoring; every name links to its chart page.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="article">
+        <h2>Biggest risers</h2>
+${moverList(risers, 'No artist moved up this week.')}        <h2>New this week</h2>
+${moverList(newOnes, 'No new entries this week.')}        <h2>Artists who slipped</h2>
+${moverList(drops, 'No artist moved down this week.')}        <h2>Holding steady</h2>
+        <p>${steady} artist${steady === 1 ? '' : 's'} stayed at the same position as last week.</p>
+        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="artist-100.html">The full Artist 100 chart</a> · <a href="artist-100-data.html">Chart data (CSV)</a> · <a href="artists/index.html">Every artist</a> · <a href="index.html">Dancehall timeline</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+${footerRoot}
+${scriptRoot}
+</body>
+</html>
+`;
+await writeFile(new URL('artist-100-movers.html', new URL('../dancehall/', import.meta.url)), moversHtml, 'utf8');
+
 /* tidy away pages for artists who fell off the chart */
 try {
   const existing = await readdir(dir);
@@ -452,8 +546,9 @@ try {
   let sm = await readFile(smPath, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
   const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artists\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '')
-    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-data\.html<\/loc>[\s\S]*?<\/url>/g, '');
-  const urls = [hubUrl, SITE + '/dancehall/artist-100-data.html'].concat(Array.from(written).sort().map((f) => SITE + '/dancehall/artists/' + f));
+    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-data\.html<\/loc>[\s\S]*?<\/url>/g, '')
+    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-movers\.html<\/loc>[\s\S]*?<\/url>/g, '');
+  const urls = [hubUrl, SITE + '/dancehall/artist-100-data.html', moversUrl].concat(Array.from(written).sort().map((f) => SITE + '/dancehall/artists/' + f));
   const blocks = urls.map((u) =>
     '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
   ).join('\n');

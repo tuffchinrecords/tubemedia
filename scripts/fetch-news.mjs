@@ -6,7 +6,7 @@
    Runs in GitHub Actions on a schedule (see .github/workflows/news.yml).
    ============================================================ */
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 
 const FEEDS = [
   {
@@ -170,6 +170,169 @@ const truncate = (s, len) => {
 
 const isHttp = (url) => /^https?:\/\//i.test(url || '');
 
+/* ---- reading the story itself ----
+   A headline alone makes a thin page, so the publisher's article is read the
+   same way the dancehall wire reads its stories: the page's paragraphs, or the
+   articleBody it declares. A story whose text cannot be read gets no page and
+   keeps linking out to the publisher. */
+const MAX_PARAS = 12;
+const MAX_BODY_CHARS = 3000;
+const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
+const paragraphsFromHtml = (html) => {
+  const blocks = String(html || '').match(/<p[\s>][\s\S]*?<\/p>/gi) || [];
+  const out = [];
+  for (const block of blocks) {
+    const text = stripHtml(block).replace(/\s+/g, ' ').trim();
+    if (text.length < 45) continue;
+    if (/^(read more|also read|advertisement|copyright|subscribe|follow us)/i.test(text)) continue;
+    out.push(text);
+  }
+  return out;
+};
+
+const capParagraphs = (paras) => {
+  const out = [];
+  let total = 0;
+  for (const p of paras) {
+    if (out.length >= MAX_PARAS || total + p.length > MAX_BODY_CHARS) break;
+    out.push(p);
+    total += p.length;
+  }
+  return out;
+};
+
+const structuredBody = (html) => {
+  const re = /<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+  const chunks = [];
+  let m;
+  while ((m = re.exec(html))) chunks.push(m[1]);
+  const find = (node) => {
+    if (!node || typeof node !== 'object') return '';
+    if (Array.isArray(node)) {
+      for (const n of node) { const r = find(n); if (r) return r; }
+      return '';
+    }
+    if (typeof node.articleBody === 'string' && node.articleBody.length > 120) return node.articleBody;
+    for (const k of Object.keys(node)) { const r = find(node[k]); if (r) return r; }
+    return '';
+  };
+  for (const chunk of chunks) {
+    try {
+      const body = find(JSON.parse(chunk.trim()));
+      if (body) return body;
+    } catch (err) {
+      /* not the JSON we hoped for */
+    }
+  }
+  return '';
+};
+
+const fetchArticleBody = async (url) => {
+  const res = await fetch(url, {
+    headers: { 'user-agent': BROWSER_UA, accept: 'text/html,application/xhtml+xml' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const html = await res.text();
+  const article = (html.match(/<article[\s>][\s\S]*?<\/article>/i) || [])[0] || html;
+  const stated = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)
+    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i);
+  let body = capParagraphs(paragraphsFromHtml(article));
+  if (!body.length) {
+    const full = structuredBody(html);
+    if (full) body = capParagraphs(full.split(/\n+/).map((p) => p.trim()).filter((p) => p.length >= 45));
+  }
+  return { body, summary: stated ? decode(stated[1]).replace(/\s+/g, ' ').trim() : '' };
+};
+
+/* a Google News link wraps the publisher's address; ask Google's own decoder
+   for the real one, then read the story there */
+const ASSET = /\.(?:jpe?g|png|gif|webp|svg|ico|css|js|json|xml|woff2?|ttf|mp4|webm)$/i;
+const GOOGLE_HOST = /(^|\.)(google\.com|googleusercontent\.com|gstatic\.com|googleadservices\.com|youtube\.com|ytimg\.com|ggpht\.com|schema\.org|w3\.org)$/i;
+
+const pickArticleUrl = (html) => {
+  const text = String(html || '').replace(/\\u003d/g, '=').replace(/\\u0026/g, '&').replace(/\\\//g, '/');
+  const found = new Map();
+  const re = /https?:\/\/[^\s"'<>\\]+/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const raw = m[0].replace(/[),.;]+$/, '');
+    try {
+      const u = new URL(raw);
+      if (GOOGLE_HOST.test(u.hostname)) continue;
+      if (ASSET.test(u.pathname)) continue;
+      if (u.pathname.replace(/\/+$/, '').length < 14) continue;
+      const key = u.origin + u.pathname;
+      const hit = found.get(key);
+      if (hit) hit.count += 1;
+      else found.set(key, { url: raw, count: 1 });
+    } catch (err) {
+      /* not a URL */
+    }
+  }
+  const hits = Array.from(found.values()).sort((a, b) => b.count - a.count || b.url.length - a.url.length);
+  return hits.length ? hits[0].url : '';
+};
+
+const decodeGoogleId = async (id, html) => {
+  const sig = (html.match(/data-n-a-sg="([^"]+)"/) || [])[1] || '';
+  const ts = (html.match(/data-n-a-ts="([^"]+)"/) || [])[1] || '';
+  if (!id || !sig || !ts) return '';
+  const inner = JSON.stringify([
+    'garturlreq',
+    [['X', 'X', ['X', 'X'], null, null, 1, 1, 'US:en', null, 1, null, null, null, null, null, 0, 1],
+      'X', 'X', 1, [1, 1, 1], 1, 1, null, 0, 0, null, 0],
+    id, Number(ts), sig
+  ]);
+  const body = 'f.req=' + encodeURIComponent(JSON.stringify([[['Fbv4je', inner, null, 'generic']]]));
+  const res = await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je', {
+    method: 'POST',
+    headers: {
+      'user-agent': BROWSER_UA,
+      'content-type': 'application/x-www-form-urlencoded;charset=UTF-8',
+      accept: '*/*'
+    },
+    body,
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) return '';
+  const text = await res.text();
+  const m = text.match(/garturlres\\?"\s*,\s*\\?"(https?:[^"\\]+)/) || text.match(/"(https?:\/\/(?!news\.google\.)[^"]+)"/);
+  if (!m) return '';
+  return m[1].replace(/\\u003d/g, '=').replace(/\\u0026/g, '&').replace(/\\\//g, '/');
+};
+
+const resolveGoogleNews = async (url) => {
+  const res = await fetch(url, {
+    headers: { 'user-agent': BROWSER_UA, accept: 'text/html,application/xhtml+xml' },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) return { link: url, body: [], summary: '' };
+  const html = await res.text();
+  let target = '';
+  if (res.url && !/news\.google\.com/i.test(res.url)) target = res.url;
+  if (!target) {
+    const id = (url.match(/\/articles\/([^?]+)/) || [])[1] || '';
+    try { target = await decodeGoogleId(id, html); } catch (err) { target = ''; }
+  }
+  if (!target) {
+    const m = html.match(/data-n-au="(https?:\/\/[^"]+)"/i);
+    if (m) target = decode(m[1]);
+  }
+  if (!target) target = pickArticleUrl(html);
+  if (!target || /news\.google\.com/i.test(target)) return { link: url, body: [], summary: '' };
+  target = target.replace(/&amp;/g, '&').replace(/[?&]utm_[^&=]+=[^&]*/g, '').replace(/[?&]$/, '');
+  try {
+    const got = await fetchArticleBody(target);
+    return { link: target, body: got.body, summary: got.summary || '' };
+  } catch (err) {
+    return { link: target, body: [], summary: '' };
+  }
+};
+
 const fetchFeed = async (feed) => {
   const res = await fetch(feed.url, {
     headers: {
@@ -235,6 +398,264 @@ const main = async () => {
   if (!items.length) {
     console.warn('[news] no items fetched — leaving news.json untouched');
     return;
+  }
+
+  /* ---- the story's own page: read the article, keep a page when the text is
+     really there, and leave the card pointing at the publisher when it is not ---- */
+  const escHtml = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const pad = (x) => String(x).padStart(2, '0');
+  const stampOf = (d) => {
+    const t = Date.parse(d);
+    if (!Number.isFinite(t)) return '';
+    const dt = new Date(t);
+    return pad(dt.getUTCDate()) + ' ' + MONTHS[dt.getUTCMonth()] + ' ' + dt.getUTCFullYear() + ', ' + pad(dt.getUTCHours()) + ':' + pad(dt.getUTCMinutes()) + ' UTC';
+  };
+  const isoOfDate = (d) => {
+    const t = Date.parse(d);
+    return Number.isFinite(t) ? new Date(t).toISOString() : '';
+  };
+  const CAT_INFO = {
+    youtube: ['YouTube', 'youtube', 'YouTube creator news'],
+    tiktok: ['TikTok', 'tiktok', 'TikTok creator news'],
+    instagram: ['Instagram', 'instagram', 'Instagram creator news'],
+    creator: ['Creator economy', 'creator-economy', 'Creator economy news'],
+    ai: ['AI', 'ai', 'AI creator news']
+  };
+  const postsDir = new URL('../news/posts/', import.meta.url);
+  await mkdir(postsDir, { recursive: true });
+  const keyOf = (link) => String(link || '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
+  const prevByKey = new Map();
+  try {
+    const old = JSON.parse(await readFile(new URL('../news.json', import.meta.url), 'utf8'));
+    for (const it of old.items || []) if (it && it.link) prevByKey.set(keyOf(it.link), it);
+  } catch (err) { /* first run */ }
+  /* a story read on an earlier run keeps its page and its text: only the new
+     headlines cost a fetch */
+  for (const it of items) {
+    const hit = prevByKey.get(keyOf(it.link));
+    if (!hit) continue;
+    if (Array.isArray(hit.body) && hit.body.length) it.body = hit.body;
+    if (hit.post) it.post = hit.post;
+  }
+  const toRead = items.filter((it) => !(Array.isArray(it.body) && it.body.length)).slice(0, 45);
+  let readCount = 0;
+  const wake = async () => {
+    for (;;) {
+      const item = toRead.shift();
+      if (!item) return;
+      try {
+        if (/news\.google\.com/i.test(item.link)) {
+          const out = await resolveGoogleNews(item.link);
+          if (out.body.length) {
+            item.body = out.body;
+            if (out.link && out.link !== item.link && !/news\.google\.com/i.test(out.link)) item.link = out.link;
+            readCount += 1;
+          }
+          if (out.summary && !item.excerpt) item.excerpt = truncate(out.summary, EXCERPT_LENGTH);
+        } else {
+          const got = await fetchArticleBody(item.link);
+          if (got.body.length) {
+            item.body = got.body;
+            readCount += 1;
+          }
+          if (got.summary && !item.excerpt) item.excerpt = truncate(got.summary, EXCERPT_LENGTH);
+        }
+      } catch (err) {
+        /* the publisher may refuse us: the card keeps linking out */
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 5 }, wake));
+  if (readCount) console.log(`[news] read ${readCount} full stories from their publishers`);
+
+  /* only a story with real text gets a page — a headline alone is a thin page */
+  let existingFiles = [];
+  try { existingFiles = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)); } catch (err) { /* none yet */ }
+  const onDisk = new Set(existingFiles);
+  const slugTaken = new Set();
+  const postOf = new Map();
+  for (const it of items) {
+    const hasText = Array.isArray(it.body) && it.body.length >= 2;
+    if (!hasText) { delete it.post; continue; }
+    let file = it.post ? String(it.post).replace(/^posts\//, '') : '';
+    if (!file || !onDisk.has(file)) {
+      const host = (() => {
+        try { return new URL(it.link).hostname.replace(/^www\./, '').split('.')[0]; } catch (err) { return 'news'; }
+      })();
+      const words = String(it.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).slice(0, 7).join('-');
+      const stamp = isoOfDate(it.date).slice(0, 10) || new Date().toISOString().slice(0, 10);
+      let slug = (host + '-' + (words || 'story') + '-' + stamp).replace(/^-+|-+$/g, '').slice(0, 90);
+      let n = 2;
+      while (slugTaken.has(slug)) { slug = slug.replace(/-\d+$/, '') + '-' + n; n += 1; }
+      slugTaken.add(slug);
+      file = slug + '.html';
+      let m = 2;
+      while (onDisk.has(file) && ![...postOf.values()].includes(file)) { file = slug + '-' + m + '.html'; m += 1; }
+    } else {
+      slugTaken.add(file.replace(/\.html$/, ''));
+    }
+    it.post = 'posts/' + file;
+    postOf.set(it, file);
+  }
+
+  const newsPagePath = new URL('../news.html', import.meta.url);
+  const newsPage = await readFile(newsPagePath, 'utf8');
+  const makeRoot = (s) => String(s || '').replace(/(href|src)="(?!https?:|mailto:|#|\/\/|data:)([^"]*)"/g, (m, a, b) => a + '="../../' + b + '"');
+  const headerRoot = makeRoot((newsPage.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0]);
+  const footerRoot = makeRoot((newsPage.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]);
+  const cssVerN = (newsPage.match(/styles\.min\.css\?v=([0-9a-f]+)/) || [])[1] || '';
+  const jsVerN = (newsPage.match(/app-news\.min\.js\?v=([0-9a-f]+)/) || [])[1] || '';
+  const cssRoot = '../../css/styles.min.css' + (cssVerN ? '?v=' + cssVerN : '');
+  const jsRoot = '../../js/app-news.min.js' + (jsVerN ? '?v=' + jsVerN : '');
+  const lazyAd = (newsPage.match(/<script>\(function\(\)\{var go=function\(\)\{var s=document\.createElement\('script'\);[\s\S]*?<\/script>/) || [''])[0];
+
+  let wrote = 0;
+  for (const it of items) {
+    const file = postOf.get(it);
+    if (!file) continue;
+    const link = it.link || '';
+    const source = it.source || 'the publisher';
+    const title = it.title || 'Untitled story';
+    const cat = CAT_INFO[it.category || 'creator'] || CAT_INFO.creator;
+    const url = 'https://youtubemedia.com/news/posts/' + file;
+    const when = stampOf(it.date);
+    const iso = isoOfDate(it.date);
+    const summary = it.excerpt ? String(it.excerpt).slice(0, 155) : (it.body[0] || '').slice(0, 155);
+    const others = items.filter((o) => o !== it && o.post && o.post !== it.post
+      && (o.category || 'creator') === (it.category || 'creator')).slice(0, 4);
+    const picks = others.length ? others : items.filter((o) => o !== it && o.post && o.post !== it.post).slice(0, 4);
+    const related = picks.length
+      ? '        <aside class="dh-related"><h2>More creator news</h2><ul>' +
+        picks.map((o) => '<li><a href="' + escHtml(String(o.post).replace(/^posts\//, '')) + '">' + escHtml(o.title) + '</a> <span>' + escHtml(o.source || 'Wire') + '</span></li>').join('') +
+        '</ul></aside>\n'
+      : '';
+    const ld = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'NewsArticle',
+          headline: title,
+          description: summary,
+          datePublished: iso || undefined,
+          dateModified: iso || undefined,
+          articleSection: cat[0],
+          url,
+          mainEntityOfPage: url,
+          author: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/' },
+          publisher: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/', sameAs: ['https://www.youtube.com/@TuffChinofficial', 'https://instagram.com/tuffchin_', 'https://facebook.com/tuffchinrecords', 'https://x.com/tuffchinrecords'] }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://youtubemedia.com/' },
+            { '@type': 'ListItem', position: 2, name: 'News', item: 'https://youtubemedia.com/news.html' },
+            { '@type': 'ListItem', position: 3, name: cat[0], item: 'https://youtubemedia.com/news/' + cat[1] + '.html' },
+            { '@type': 'ListItem', position: 4, name: title, item: url }
+          ]
+        }
+      ]
+    }).replace(/</g, '\\u003c');
+    const bodyHtml = it.body.map((p) => '        <p>' + escHtml(p) + '</p>').join('\n');
+    const pageHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escHtml(title)} | Tube Media</title>
+<meta name="description" content="${escHtml(summary)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${escHtml(title)}">
+<meta property="og:description" content="${escHtml(summary)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tube Media — free creator money tools">
+<meta property="og:site_name" content="Tube Media">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escHtml(title)}">
+<meta name="twitter:description" content="${escHtml(summary)}">
+<meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+${lazyAd}
+<link rel="stylesheet" href="${cssRoot}">
+<script type="application/ld+json">${ld}</script>
+</head>
+<body data-page="news">
+<a class="skip-link" href="#main">Skip to content</a>
+${headerRoot}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../../news.html">News</a> <span aria-hidden="true">/</span> <a href="../${cat[1]}.html">${escHtml(cat[0])}</a> <span aria-hidden="true">/</span> <span>Story</span>
+      </nav>
+      <span class="kicker">${escHtml(cat[0])} · ${escHtml(source)}</span>
+      <h1>${escHtml(title)}</h1>
+      <p class="article-meta"><span class="byline">By <a href="../../about.html#team" rel="author">the Tube Media desk</a> · <a href="../../methodology.html">the method</a>${when ? ' · <time datetime="' + escHtml(iso) + '">' + escHtml(when) + '</time>' : ''}</span></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap post-layout">
+      <article class="article dh-post">
+${bodyHtml}
+        <p class="dh-post-credit">Read the full story at <a href="${escHtml(link)}" target="_blank" rel="noopener noreferrer">${escHtml(source)} ↗</a></p>
+${related}        <p class="dh-post-back"><a href="../../news.html">← Back to the news wire</a> · <a href="../${cat[1]}.html">More ${escHtml(cat[0].toLowerCase())} news</a></p>
+      </article>
+      <aside class="post-side" aria-label="Advertisement">
+        <div class="ad-slot post-side-ad"><span>Advertisement</span></div>
+      </aside>
+    </div>
+  </section>
+</main>
+${footerRoot}
+<script src="${jsRoot}" defer></script>
+</body>
+</html>
+`;
+    const dest = new URL(file, postsDir);
+    let old = '';
+    try { old = await readFile(dest, 'utf8'); } catch (err) { old = ''; }
+    if (old !== pageHtml) await writeFile(dest, pageHtml, 'utf8');
+    wrote += 1;
+  }
+  if (wrote) console.log(`[news] ${wrote} story page(s) on the wire`);
+
+  /* list the story pages in the sitemap so a search engine finds them (an
+     older story's page stays on disk once it was written) */
+  try {
+    const smPath = new URL('../sitemap.xml', import.meta.url);
+    let sm = await readFile(smPath, 'utf8');
+    const today = new Date().toISOString().slice(0, 10);
+    const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/posts\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '');
+    const urls = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)).sort()
+      .map((f) => 'https://youtubemedia.com/news/posts/' + f);
+    const blocks = urls.map((u) => '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.6</priority>\n  </url>').join('\n');
+    const anchor = clean.indexOf('<loc>https://youtubemedia.com/news.html</loc>');
+    const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;
+    let next = clean;
+    if (anchorEnd > -1 && blocks) next = clean.slice(0, anchorEnd + 6) + '\n' + blocks + clean.slice(anchorEnd + 6);
+    if (next !== sm) {
+      await writeFile(smPath, next, 'utf8');
+      console.log(`[news] sitemap: ${urls.length} story page(s) listed`);
+    }
+  } catch (err) {
+    console.warn('[news] sitemap not updated: ' + err.message);
   }
 
   const out = {
@@ -327,8 +748,11 @@ ${feedItems}
     const t = Date.parse(d);
     return Number.isFinite(t) ? new Date(t).toISOString() : '';
   };
-  const cardHtml = (it) => {
-    const link = esc(it.link || '#');
+  const cardHtml = (it, prefix = 'news/') => {
+    /* a story with a page of its own opens on Tube Media; the rest link out */
+    const local = it.post ? prefix + String(it.post) : '';
+    const link = local ? esc(local) : esc(it.link || '#');
+    const attrs = local ? '' : ' target="_blank" rel="noopener noreferrer"';
     const title = esc(it.title || 'Untitled story');
     const src = esc(it.source || 'Wire');
     const when = stampUtc(it.date);
@@ -336,8 +760,8 @@ ${feedItems}
     const excerpt = it.excerpt ? '<p class="news-excerpt">' + esc(it.excerpt) + '</p>' : '';
     return '<article class="news-card"><div class="news-meta"><span class="news-source">' + src + '</span>' +
       (when ? '<time datetime="' + iso + '">' + esc(when) + '</time>' : '') +
-      '</div><h3><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a></h3>' +
-      excerpt + '<a class="news-more" href="' + link + '" target="_blank" rel="noopener noreferrer">Read at source ↗</a></article>';
+      '</div><h3><a href="' + link + '"' + attrs + '>' + title + '</a></h3>' +
+      excerpt + '<a class="news-more" href="' + link + '"' + attrs + '>' + (local ? 'Read the story →' : 'Read at source ↗') + '</a></article>';
   };
 
   const newsHtmlPath = new URL('../news.html', import.meta.url);
@@ -389,7 +813,7 @@ ${feedItems}
   const catPage = (c) => {
     const list = items.filter((it) => (it.category || 'creator') === c.key).slice(0, 48);
     const cards = list.length
-      ? list.map(cardHtml).join('\n')
+      ? list.map((it) => cardHtml(it, '../news/')).join('\n')
       : '<p class="news-note">No ' + esc(c.name) + ' stories on the feed right now — check back in a few hours.</p>';
     const tabs = CATS.map((x) => '<a class="chip" href="' + x.slug + '.html">' + esc(x.name) + '</a>').join('\n          ');
     const jsonLd = JSON.stringify({

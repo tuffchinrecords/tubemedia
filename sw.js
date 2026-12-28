@@ -72,16 +72,23 @@ self.addEventListener('notificationclick', (e) => {
   }));
 });
 
-/* real push from a sender added later: the payload is {title, body, url} */
+/* real push from the site's own sender: with a payload it reads {title, body,
+   url}; a push without one asks the site what the newest story is */
 self.addEventListener('push', (e) => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) { data = {}; }
-  const title = data.title || 'Tube Media';
-  e.waitUntil(self.registration.showNotification(title, {
-    body: data.body || 'A new story is on Tube Media.',
+  const show = (d) => self.registration.showNotification((d && d.title) || 'Tube Media', {
+    body: (d && d.body) || 'A new story is on Tube Media.',
     icon: '/favicon.png',
     badge: '/favicon.png',
     tag: 'tm-story',
-    data: { url: data.url || '/' }
-  }));
+    data: { url: (d && d.url) || '/' }
+  });
+  if (data && (data.title || data.body)) { e.waitUntil(show(data)); return; }
+  e.waitUntil(
+    fetch('/api/push?latest=1', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => show(d))
+      .catch(() => show({}))
+  );
 });

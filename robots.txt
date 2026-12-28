@@ -22,3 +22,4 @@ User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://youtubemedia.com/sitemap.xml
+Sitemap: https://youtubemedia.com/news-sitemap.xml

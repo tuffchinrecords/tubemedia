@@ -35,12 +35,15 @@ jobs:
       - name: Rebuild the artist pages against the stories that still exist
         run: node scripts/build-artists.mjs
 
+      - name: Refresh the Google News sitemap
+        run: node scripts/build-news-sitemap.mjs
+
       - name: Commit the timeline if it changed
         id: commit
         run: |
           git config user.name "tubemedia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add dancehall.json dancehall-feed.xml dancehall/index.html dancehall/archive.html sitemap.xml 2>/dev/null || true
+          git add dancehall.json dancehall-feed.xml dancehall/index.html dancehall/archive.html sitemap.xml news-sitemap.xml 2>/dev/null || true
           git add dancehall/posts 2>/dev/null || true
           git add dancehall/artists dancehall/artist-history.json 2>/dev/null || true
           if git diff --cached --quiet; then
@@ -100,6 +103,13 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SOCIAL_WEBHOOK_URL: ${{ secrets.SOCIAL_WEBHOOK_URL }}
         run: node scripts/post-social.mjs
+
+      # only sends when the newest story is one the site has not announced yet
+      - name: Send a background alert if a new story landed
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          PUSH_SEND_KEY: ${{ secrets.PUSH_SEND_KEY }}
+        run: node scripts/push-notify.mjs
 
       - name: Commit the posting log if it changed
         run: |

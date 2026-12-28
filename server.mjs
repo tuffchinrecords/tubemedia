@@ -8,6 +8,7 @@ import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
+import { ensureKeys, publicKeyOf, sendPush } from './functions/api/_lib/push.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8080;
@@ -1224,6 +1225,114 @@ function send404(req, res) {
 
 const API = new Set(['/api/auth/me', '/api/auth/signup', '/api/auth/signin', '/api/auth/signout', '/api/love/state']);
 
+/* ------------------------- background alerts (web push) -------------------------
+   The bell's background alerts: a browser hands over an anonymous push address,
+   it is kept in data/push.json, and a new headline on either wire is pushed to
+   every subscribed device with no payload (the service worker fetches the
+   newest story from /api/push?latest=1). No account, no email. */
+const PUSH_FILE = path.join(DATA_DIR, 'push.json');
+const pushStore = { subs: {}, vapid: null, seen: '' };
+let pushSaving = Promise.resolve();
+
+async function loadPush() {
+  try {
+    const raw = await readFile(PUSH_FILE, 'utf8');
+    const p = JSON.parse(raw);
+    if (p && typeof p === 'object') {
+      pushStore.subs = p.subs && typeof p.subs === 'object' ? p.subs : {};
+      pushStore.vapid = p.vapid || null;
+      pushStore.seen = typeof p.seen === 'string' ? p.seen : '';
+    }
+  } catch (e) { /* first run */ }
+}
+
+function savePush() {
+  const data = JSON.stringify(pushStore, null, 1);
+  pushSaving = pushSaving.then(async () => {
+    try {
+      await mkdir(DATA_DIR, { recursive: true });
+      await writeFile(PUSH_FILE + '.tmp', data, { mode: 0o600 });
+      await rename(PUSH_FILE + '.tmp', PUSH_FILE);
+    } catch (e) { /* ignore disk errors */ }
+  });
+  return pushSaving;
+}
+
+const pushMeta = {
+  get: async (k) => (k === 'vapid' ? pushStore.vapid : null),
+  set: async (k, v) => { if (k === 'vapid') { pushStore.vapid = v; await savePush(); } }
+};
+
+const newestStory = async () => {
+  for (const [file, base] of [['dancehall.json', '/dancehall/'], ['news.json', '/news/']]) {
+    try {
+      const data = JSON.parse(await readFile(path.join(ROOT, file), 'utf8'));
+      const list = data.items || [];
+      const it = list.find((x) => x && x.post && x.title && !x.promo) || list.find((x) => x && x.post && x.title);
+      if (!it) continue;
+      return {
+        id: String(it.post) + '|' + String(it.title),
+        title: it.title,
+        body: (it.excerpt || '').slice(0, 140) || (it.source ? it.source + ' on Tube Media' : 'A new story is on Tube Media.'),
+        url: base + String(it.post).replace(/^\/+/, '')
+      };
+    } catch (e) { /* try the next wire */ }
+  }
+  return { id: '', title: 'Tube Media', body: 'A new story is on Tube Media.', url: '/' };
+};
+
+async function sendToAll() {
+  const jwk = await ensureKeys(pushMeta);
+  let sent = 0;
+  let gone = 0;
+  const subs = Object.values(pushStore.subs);
+  for (const s of subs) {
+    try {
+      const status = await sendPush(s, jwk);
+      if (status >= 200 && status < 300) sent += 1;
+      else if (status === 404 || status === 410) { gone += 1; delete pushStore.subs[String(s.endpoint)]; }
+    } catch (e) { /* keep the subscription for the next send */ }
+  }
+  if (gone) await savePush();
+  return { sent: sent, gone: gone, total: subs.length };
+}
+
+async function pushRoute(req, res, url) {
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    if (url.searchParams.get('latest')) {
+      const s = await newestStory();
+      sendJson(res, { title: s.title, body: s.body, url: s.url });
+      return;
+    }
+    const jwk = await ensureKeys(pushMeta);
+    sendJson(res, { key: publicKeyOf(jwk), ready: true, count: Object.keys(pushStore.subs).length });
+    return;
+  }
+  const body = (await readJson(req)) || {};
+  if (body.subscription && body.subscription.endpoint) {
+    const s = body.subscription;
+    if (!s.keys || !s.keys.auth || !s.keys.p256dh) { sendJson(res, { error: 'A subscription needs endpoint and keys' }, 400); return; }
+    pushStore.subs[String(s.endpoint)] = s;
+    await savePush();
+    sendJson(res, { ok: true, count: Object.keys(pushStore.subs).length });
+    return;
+  }
+  if (body.unsubscribe || body.endpoint) {
+    delete pushStore.subs[String(body.unsubscribe || body.endpoint)];
+    await savePush();
+    sendJson(res, { ok: true, count: Object.keys(pushStore.subs).length });
+    return;
+  }
+  if (body.notify) {
+    const want = process.env.PUSH_SEND_KEY || '';
+    if (want && req.headers['x-push-key'] !== want) { sendJson(res, { error: 'Forbidden' }, 403); return; }
+    const out = await sendToAll();
+    sendJson(res, { ok: true, sent: out.sent, gone: out.gone, total: out.total });
+    return;
+  }
+  sendJson(res, { error: 'Send a subscription or notify:true' }, 400);
+}
+
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST') {
     res.writeHead(405, { ...SECURITY, allow: 'GET, HEAD, POST', 'content-type': 'text/plain; charset=utf-8' });
@@ -1273,6 +1382,12 @@ const server = http.createServer((req, res) => {
     }).catch(() => sendJson(res, { error: 'The account service failed.' }, 500));
     return;
   }
+  if (url.pathname === '/api/push') {
+    pushRoute(req, res, url).catch(() => {
+      try { sendJson(res, { error: 'The push service failed.' }, 500); } catch (e) { /* ignore */ }
+    });
+    return;
+  }
   if (req.method === 'POST') {
     res.writeHead(404, { ...SECURITY, 'content-type': 'text/plain; charset=utf-8' });
     res.end('Not found');
@@ -1284,8 +1399,23 @@ const server = http.createServer((req, res) => {
   }).catch(() => send404(req, res));
 });
 
-loadDb().then(() => {
+loadDb().then(() => loadPush()).then(() => {
   server.listen(PORT, HOST, () => {
-    console.log('Tube Media on http://' + HOST + ':' + PORT + ' — accounts at /api/auth, flights at /api/flights, media at /api/media, market at /api/market, forex at /api/forex');
+    console.log('Tube Media on http://' + HOST + ':' + PORT + ' — accounts at /api/auth, flights at /api/flights, media at /api/media, market at /api/market, forex at /api/forex, alerts at /api/push');
   });
+  /* a new headline on either wire goes out to subscribed devices; the first
+     check only records what is already there */
+  const watchStories = async () => {
+    try {
+      if (!Object.keys(pushStore.subs).length) return;
+      const s = await newestStory();
+      if (!s.id || s.id === pushStore.seen) return;
+      const first = !pushStore.seen;
+      pushStore.seen = s.id;
+      await savePush();
+      if (!first) await sendToAll();
+    } catch (e) { /* leave it for the next pass */ }
+  };
+  setTimeout(watchStories, 6000);
+  setInterval(watchStories, 240000);
 });

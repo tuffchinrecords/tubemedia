@@ -31,11 +31,14 @@ jobs:
       - name: Fetch public RSS feeds and write news.json
         run: node scripts/fetch-news.mjs
 
+      - name: Refresh the Google News sitemap
+        run: node scripts/build-news-sitemap.mjs
+
       - name: Commit news.json if it changed
         run: |
           git config user.name "tubenews-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add news.json feed.xml ai-news.json ai-feed.xml news.html news/*.html 2>/dev/null || true
+          git add news.json feed.xml ai-news.json ai-feed.xml news.html news/*.html news/posts sitemap.xml news-sitemap.xml 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No news changes to commit."
           else
@@ -49,3 +52,9 @@ jobs:
 
       - name: Tell IndexNow which pages changed
         run: node scripts/indexnow.mjs
+
+      # only sends when the newest story is one the site has not announced yet
+      - name: Send a background alert if a new story landed
+        env:
+          PUSH_SEND_KEY: ${{ secrets.PUSH_SEND_KEY }}
+        run: node scripts/push-notify.mjs
