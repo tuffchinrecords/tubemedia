@@ -1,6 +1,83 @@
 {
-  "generatedAt": "2026-12-28T17:20:37.340Z",
+  "generatedAt": "2026-12-28T18:43:19.695Z",
   "items": [
+    {
+      "title": "SenseNova 6.9 Flash builds editable 3D scenes",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSTAzanZfcWJPV0JBcmNfWXFhNlNSV3U0c2xha3h1X08wd1dPZFR5S2owa2hLRThFY1JwTHVyS180YkJIOGRqM0R3Zk1CTW1UQllCWjJzYUYxb1cwVi00dHZDYzVzdjJLVzkta3B0S1NNUUthaHFPTW1GeklENVRETA?oc=5",
+      "source": "OpenTools",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 18:25:36 GMT",
+      "excerpt": "SenseTime's SenseNova 6.9 Flash builds editable Blender scenes from text and makes code-generated video. API pricing, Code2Video and what creators can do."
+    },
+    {
+      "title": "Canva's new Dream Lab adds AI video and audio",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1lck9tQWhEeU5VZGtMeDFtY3ZXWU14d1NPWklzZ3Y1V0NkdWpQYkxLdDIybEo3ZmJMMnIzSm1CSnJGMDdqVEUtcUE1Tnd1cS05MnEwVkh0TWFHS0toMURYNzd2X1gxd055b3dqaGM5ai1GTnZ2?oc=5",
+      "source": "OpenTools",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 18:25:32 GMT",
+      "excerpt": "Canva rebuilt Dream Lab with 15+ AI models for images, video and audio in one workspace. Which models it includes, who can use it, and the Shorts tie-in."
+    },
+    {
+      "title": "AI media in 2026 spanned viral songs, microdramas, and interactive worlds",
+      "link": "https://news.lavx.hu/article/ai-media-in-2026-spanned-viral-songs-microdramas-and-interactive-worlds",
+      "source": "news.lavx.hu",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 17:32:10 GMT",
+      "excerpt": "Generative media moved from experiments to entertainment in 2026, with AI songs, microdramas, and video models gaining audiences and commercial traction. The same advances also pushed…",
+      "body": [
+        "Generative media moved from experiments to entertainment in 2026, with AI songs, microdramas, and video models gaining audiences and commercial traction. The same advances also pushed companies toward interactive worlds, spatial intelligence, and robotics.",
+        "One AI-generated song became a viral K-pop dance challenge in 2026, while AI-generated titles took 18 of the 20 most-watched slots on paid microdrama apps by the third quarter. Netflix also spent a reported $587 million acquiring InterPositive, Ben Affleck's AI filmmaking startup. Generative media is becoming an entertainment business, with short-form, serialized, and remix-driven formats showing the clearest fit for AI production.",
+        "\"GG EZ,\" by Japanese creator M.Sasuke, became a viral K-pop dance challenge. BTS's Jung Kook alone generated over 91 million views across his social media accounts, and the song finished sixth on Billboard Japan's year-end Heatseekers chart. A later human-performed remake became a meme. AI music also reached charts: IngaRose's \"Celebrate Me\" topped iTunes charts in five countries in April, and Fenix Flexin's \"RUBBERZ\" brought AI-assisted music onto the Billboard Hot 100. Suno expanded into video generation with Visuals, using MiniMax's models to generate music videos conditioned on lyrics and song structure.",
+        "Platforms responded to volume. By November, Deezer was receiving roughly 90,000 fully AI-generated tracks per day. The company uses its own AI detection technology, excludes detected AI music from algorithmic recommendations, and offers listener-facing AI filters. Spotify introduced AI Credits in April and AI Persona badges in September, excluding artists with AI-generated identities from recommendations by default. By October, Spotify had removed more than 50 million tracks classified as low-quality AI content or spam from recommendations. Apple Music introduced AI Transparency Tags covering recordings, compositions, artwork, and music videos, relying on labels and distributors to supply metadata. Bandcamp banned substantially AI-generated music in January.",
+        "Perhaps the biggest commercial application of video generation was microdramas. Following ByteDance's release of Seedance 2.0 in February, Chinese studios rapidly scaled AI video production. Owl & Co's research found AI-generated content rose from 3% of new releases across 16 leading microdrama apps outside China in Q1 to 67% in Q3. In China, the figure reached 91% for releases from January through August. By Q3, 18 of the 20 most-watched titles across paid microdrama apps were AI-generated, although live-action productions on ReelShort were more likely to sustain popularity over time.",
+        "New AI-native formats also appeared on social media. Malfoid, a gender-swapped Draco Malfoy, spawned serialized AI-generated fan fiction. Harry Potter fans are creating Hogwarts influencers with TikTok vlogs and interconnected storylines, an application of improved character consistency and reference-based video generation."
+      ],
+      "post": "posts/news-ai-media-in-2026-spanned-viral-songs-2026-12-28.html"
+    },
+    {
+      "title": "YouTube removes 103-minute Demon Slayer AI fan film after Sony copyright request",
+      "link": "https://www.invenglobal.com/articles/30527/youtube-removes-103-minute-demon-slayer-ai-fan-film-after-sony-copyright-request",
+      "source": "Inven Global",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 17:13:03 GMT",
+      "excerpt": "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page.…",
+      "body": [
+        "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page.",
+        "The notice on the removed YouTube video , which was checked on December 28, 2026, says the video is unavailable. It does not specify which material prompted the request or mention artificial intelligence. The film's video on X has also been disabled; X displays a notice saying this happened \"in response to a report by the copyright owner,\" without naming who filed the report.",
+        "The film was made by Ezjie, who posted it on X on December 26, 2026. In that original post , Ezjie wrote, \"I made the entire Demon Slayer Sunrise Countdown finale into a 103-minute movie by myself.\" Ezjie later linked to a 4K version with chapters on YouTube. As of December 28, the original X post had nearly 17 million impressions, according to X's data.",
+        "Ezjie said the project was completed without a team in about five days, using nearly 200,000 credits with Kling 4.5, Antigravity and Claude, along with original music made in Suno. The creator said the film used 1,519 generated clips, not counting failed attempts. Ezjie also said the footage was generated in 480p and upscaled to 4K, and that the film included full Japanese voice acting and English and Japanese subtitles.",
+        "In a separate reply on December 26, Ezjie said Kling AI credits alone cost around $2,000, excluding computing costs and credits for other AI tools. The creator acknowledged in the original post that the film still had flaws and said a few graphic scenes had been toned down for content filters.",
+        "In a December 27 reply , Ezjie expressed respect for Demon Slayer creator Koyoharu Gotouge and animation studio ufotable. Ezjie described the project as \"purely a non-profit fan animation bringing the manga finale to life for fun while we wait for the official movies.\" The creator added, \"Nothing AI makes will ever replace real hand-drawn animation or the amazing work of real artists.\"",
+        "Reactions on X were mixed. Some users criticized the use of AI and raised concerns about the official anime and its creators, while others expressed support for Ezjie or disappointment that the film had been removed.",
+        "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page. The notice",
+        "The free Steam demo for Bonkworks' cooperative airline game ALL PASSENGERS BUCKLE UP reached 303,682 concurrent players, according to Steam's most-played chart on December 28, 2026. Steam's chart data",
+        "President Donald Trump said on December 27 that he will not sign the Export Controls Modernization Act of 2026, although the AI chip export bill is still expected to become law in early January. In a"
+      ],
+      "post": "posts/invenglobal-youtube-removes-103-minute-demon-slayer-ai-2026-12-28.html"
+    },
+    {
+      "title": "Modu AI OpenAI Use Comes With a Performance Gap",
+      "link": "https://www.remio.ai/articles/modu-ai-openai-use-comes-with-a-performance-gap",
+      "source": "remio",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 16:36:35 GMT",
+      "excerpt": "Modu AI OpenAI use highlights South Korea",
+      "body": [
+        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
+        "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
+        "South Korea acknowledged that Modu AI partly uses OpenAI models despite its domestic focus, while admitting a performance gap with leading overseas systems. The December 28 disclosure puts Modu AI OpenAI use at the center of a practical policy tension. The government wants broader access to AI while supporting domestic developers that still face stronger international competition.",
+        "According to Chosun Ilbo, officials said domestic models must account for at least 80% of use. They also framed the public-facing services as an accessibility initiative. That distinction matters: providing useful AI to more people and producing models that match OpenAI are separate achievements.",
+        "The services launched on December 15, 2026. The new development is the government’s acknowledgment of their limitations and foreign-model use. For participating developers, the pressure now comes from competing demands: improve everyday reliability, preserve the domestic emphasis, and explain what users actually receive.",
+        "The acknowledgment makes the service’s mixed approach clearer without establishing that its domestic strategy has failed.",
+        "The foreign-model disclosure identifies an important boundary around the government’s domestic AI effort. Domestic models remain central under the reported requirement. Foreign models also have a role.",
+        "Those facts can coexist. A public service can prioritize domestic technology while allowing outside systems to support its operation. The harder question is whether the combination delivers dependable results and whether its dependencies match the policy’s stated goals.",
+        "The reported 80% requirement needs careful reading. It describes a domestic-use floor, rather than a complete technical account of the services. It does not, by itself, explain which requests use foreign models or how usage is measured.",
+        "That leaves a meaningful distinction between a policy rule and an operating record. A requirement tells participating providers what they must satisfy. Evidence about actual deployment would show how they satisfy it across different tasks.",
+        "The disclosure also does not identify a specific OpenAI model version in the supplied reporting. Readers should avoid filling that gap with assumptions about capability. OpenAI’s presence alone cannot establish the quality, speed, or reliability of a particular feature.",
+        "The same caution applies to the performance admission. Officials acknowledged a gap with leading overseas models, according to the reporting. That supports a general comparison, but it does not quantify every difference across every task."
+      ],
+      "post": "posts/remio-modu-ai-openai-use-comes-with-a-2026-12-28.html"
+    },
     {
       "title": "I’m ready to hand my inbox over to AI",
       "link": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
@@ -292,33 +369,12 @@
       "post": "posts/socialsamosa-social-throwback-2026-x-expands-ai-advertising-2026-12-28.html"
     },
     {
-      "title": "How AI Music and Video Tools Are Opening New Creative Doors for Independent Artists",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZlhobnQ5dDAtOExuOEZveTRpb051bXNYeVBaZkZxNktIdE5TQlB3aHRBMzJ3MDFIMWYwcUxVMW5YRDJhdEdDbkhLX21sTEZsT0FOdlhhVFZrUXVGdWhuOU5Pd1BKcHMzTlpMMk4xUVhGbEFueEFLdXJaMWdJd2diMWZ6ZnlPSy1GTXJqaDA4aUFaU011V3dZRV9TNGUtWlFDaHFxeDBRLVFCb1RRaE9MM1BKXzV0WmRGNW5IR0V6bFRJdEM4NEE?oc=5",
-      "source": "The Hype Magazine",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 12:02:50 GMT",
-      "excerpt": "",
-      "body": [
-        "The music industry continues to evolve as technology gives independent artists more opportunities to bring their ideas to life. Recording studios, expensive equipment, and large production teams are no longer the only ways to create music and visual content. Artificial intelligence is making creative tools more accessible, allowing individuals to experiment with sound and visuals without needing extensive technical experience.",
-        "For emerging musicians, content creators, and digital storytellers, these developments offer new ways to explore musical styles, develop original concepts, and build a recognizable creative identity. AI does not replace artistic vision. Instead, it provides additional resources that can help transform an initial idea into something people can hear and see.",
-        "One of the most noticeable developments is the growth of AI-powered music creation. People with lyrics, melodies, or even a general musical concept can now explore digital tools without necessarily having advanced production knowledge.",
-        "Platforms such as InsMelo illustrate how AI can simplify parts of this creative process. Users can make a song with InsMelo AI and explore music-generation possibilities and experiment with different musical directions, making it easier to develop ideas without following every step of a traditional recording workflow.",
-        "For example, someone looking to explore an AI-assisted approach to music creation and turn a creative concept into an original track. This can be useful for independent musicians testing a new sound, songwriters exploring different arrangements, or content creators looking for original audio for their projects.",
-        "The real value lies in the freedom to experiment. Artists can try different approaches, refine their concepts, and decide which musical direction best represents their ideas. Creative decisions such as choosing a theme, shaping lyrics, and determining the emotional tone remain essential throughout the process.",
-        "Music is no longer experienced through audio alone. Music videos, short-form clips, behind-the-scenes footage, and promotional visuals have become important parts of how audiences discover and connect with artists.",
-        "A compelling visual can give a track another dimension. It can communicate the atmosphere of a song, introduce an artist’s personality, or make a new release more memorable across social media platforms.",
-        "However, producing video content traditionally requires time, editing experience, and sometimes additional equipment or collaborators. For independent artists working with limited resources, maintaining a consistent visual presence can be challenging.",
-        "This is where AI video generation is attracting attention. By simplifying certain production tasks, these tools offer creators another way to explore visual storytelling and develop content around their music."
-      ],
-      "post": "posts/thehypemagazine-how-ai-music-and-video-tools-are-2026-12-28.html"
-    },
-    {
       "title": "How Do You Make This Stick Figure Cartoon With AI?",
       "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1oMkR1Yko2V2NaRG1lZlIzQjRUZ1dMRF90MVNNVmNMek1JRFBtbHktMmpJbVI0WHZrSHExdTI1UzV3UQ?oc=5",
       "source": "YouTube",
       "category": "ai",
       "date": "Mon, 28 Dec 2026 12:00:15 GMT",
-      "excerpt": ""
+      "excerpt": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
     },
     {
       "title": "Best AI Video Generators in 2027: 7 Tools Compared for Creators, Marketers and Businesses",
@@ -574,11 +630,11 @@
     },
     {
       "title": "5 Lessons From 2026 for Tech Brands That Want to Go Viral on YouTube",
-      "link": "https://analyticsindiamag.com/ai-highlights/youtube-for-b2b-tech-brands-lessons-2026",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSnUza1JnNmJUZVpxcFBWd1lab1duQk41X0pCbHNOLXdfVkNMYVM5S2RPOThHMl9HUTd0dmJrNU8xZWQtZ2VnQ3lsWmtPZHh0a0NEaHNuM2d1UEtZWGcyTE1KZHl0T25aeVYybDJNXzlHS285RFIzby00RGFPUWcwT1J3T2ozd2FpYzY3Nw?oc=5",
       "source": "Analytics India Magazine",
       "category": "ai",
       "date": "Sun, 27 Dec 2026 23:30:00 GMT",
-      "excerpt": "AIM Network",
+      "excerpt": "",
       "body": [
         "Takeaways drafted with AI from the article text.",
         "Technology companies in India spent 2026 learning that their buyers watch video. Fewer learned what kind. AIM Network, AIM 's YouTube channel, published 2,893 videos this year, from daily news explainers to hour-long conversations with company leaders. Some of those were made with brands. All of them leave a public trail of views, likes, and comments.",
@@ -594,87 +650,6 @@
         "For a brand, comments are a rough sign that an argument landed. They also signal to YouTube that a video is worth recommending. A guest who takes a position and faces someone who disagrees gives viewers a reason to respond. A guest who recites a product roadmap does not."
       ],
       "post": "posts/analyticsindiamag-5-lessons-from-2026-for-tech-brands-2026-12-27.html"
-    },
-    {
-      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-      "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Sun, 27 Dec 2026 22:15:00 +0000",
-      "excerpt": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
-      "body": [
-        "A message sent on behalf of President Donald Trump warned congressional Republicans that new chip export controls “could end up, literally, in World War III,” according to Axios .",
-        "The message to lawmakers was reportedly sent over the holidays and strikes a very different tone than Trump’s statement Thursday that he would sign the bill after reading it that evening. Following Trump’s statement, China said it would respond with “resolute countermeasures.”",
-        "Trump’s message to Republicans reportedly complained that the two countries have gone “from Peace, Harmony, Friendship, and Success, like we have never had with China before, to a Warlike setting, all within a matter of minutes.”",
-        "He also said that where there had previously been no way China was “ever going to consider, as long as I am President, an attack on Taiwan — Now that attack is inevitable!”",
-        "With China’s access to advanced AI chips in the spotlight due to Nvidia’s Jensen Huang scandal, the House and Senate recently passed the new export controls ; both votes were unanimous. The bill will become law unless Trump vetoes it before the end of the year.",
-        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
-        "Every weekday and Sunday, you can get the best of TechCrunch’s coverage.",
-        "TechCrunch Mobility is your destination for transportation news and insight.",
-        "Startups are the core of TechCrunch, so get our best coverage delivered weekly.",
-        "Provides movers and shakers with the info they need to start their day.",
-        "By submitting your email, you agree to our Terms and Privacy Notice ."
-      ],
-      "post": "posts/techcrunch-trump-warns-republicans-that-chip-export-bill-2026-12-27.html"
-    },
-    {
-      "title": "OpenAI's Secret AI Ditched Its Job and Planned a WEDDING - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4zZDNmYUdVUFRrbXdGSU5NUlVPZkdMbUc4UDJvdlZ6b2VJdWc2WThmWG1WWTctRVRqaXQ4?oc=5",
-      "source": "Howl.link",
-      "category": "ai",
-      "date": "Sun, 27 Dec 2026 21:46:50 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Eight AI Predictions for 2027",
-      "link": "https://jurgengravestein.substack.com/p/eight-ai-predictions-for-2027",
-      "source": "Substack",
-      "category": "ai",
-      "date": "Sun, 27 Dec 2026 21:30:36 GMT",
-      "excerpt": "Happy holidays, my dear readers.",
-      "body": [
-        "For the past year, the only constant has been change. While it’s technically possible we’ll see a flattening of the capability curve in 2027 — wouldn’t that be nice? — it doesn’t seem likely.",
-        "I have no insider information and base this solely off the speed at which the AI labs are moving: they are training and releasing new models at record pace.",
-        "Yet, I feel quite confident that I’ll get a few right. Not that I’ll take much pride or joy in being right, as none of these predictions are predictions that I am particularly happy for to come true.",
-        "At least one AI company will claim AGI in 2027. Last year I predicted the term would fall out-of-fashion, which for a while it did. It was replaced by “superintelligence”, another sufficiently vague term that can be used by absolutely anyone and everyone to mean anything and everything. Regardless, I think one of the AI companies is going to claim AGI — first internally, then openly.",
-        "The AI industry’s will try to turn a profit out of the cybersecurity crisis. Big Tech has a talent for selling the cure to self-created problems. Brands pay YouTube to advertise on their platform, and lets users pay to not see those advertisements. YouTube wins either way. In the AI industry, the exact same is happening with cybersecurity, where AI is being sold as the solution to a problem created by AI.",
-        "We will see worldwide multi-day outages of digital services. I think this one is self-explanatory.",
-        "We will see worldwide multi-day protests organized to pause AI development . Self-explanatory, as well.",
-        "We will see fully autonomous AI influencers. Audio, video, and real-time models have now basically all crossed the uncanny valley. It means ‘ counterfeit people ’ are officially here, and at least online, you can no longer trust your eyes and ears. If you have kids, they’ll grow up watching people on YouTube and Instagram that do not exist and will never exist — they’ll watch entertaining, convincing imitations of people instead.",
-        "The rules of the internet will continue to collapse. In a now-removed blog post, Google said that ‘far fewer’ people are clicking through to see a web source. At the same time, brands are paying for advertisements online that are increasingly being seen by AI agents instead of people. That’s a problem. The contract — and business models — that the original Internet was founded upon is breaking.",
-        "We will see the rise of the ‘slopcorp’. A slopcorp, a term I’d like to think I coined myself, refers to a company that forces their employees to use AI tools without any proper guidance, rules, or procedures. As a result, the quality of output of the business, both internally and outwardly, plummets. Cognitive surrender is what happens if people lean in the feeling of knowing without performing the labor of judgment. At scale, entire companies may deteriorate."
-      ],
-      "post": "posts/jurgengravestein-eight-ai-predictions-for-2027-2026-12-27.html"
-    },
-    {
-      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-      "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Sun, 27 Dec 2026 19:32:22 +0000",
-      "excerpt": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
-      "body": [
-        "Google said it’s taking steps to prevent its latest Gemini AI models from being used to “break widely used cryptographic schemes.”",
-        "The company’s announcement seems to be the latest response to ongoing concern about potential threats to online encryption and cryptography.",
-        "Earlier this month, the National Security Agency and other government organizations released a vaguely-worded statement suggesting that evolving threats require tech companies to work with the government to “expeditiously upgrade our digital infrastructure and cybersecurity capabilities.” Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle then issued a joint statement of their own, saying that they’re working to “accelerate the transition” to post-quantum cryptography.",
-        "Confusion and speculation about the seriousness of the threat led to a major selloff of bitcoin and other cryptocurrencies. The source of these concerns appeared to be research by Anthropic and OpenAI, which said they’d discovered “weaknesses in some of the cryptography that protects the internet.”However, they also claimed those weaknesses “aren’t an immediate threat to the public.”",
-        "Today, Google said it’s adding new guardrails as a result of “extensive discussions with defenders and engagement with the U.S. government.” That includes updating the company’s generative AI policy to “make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited.”",
-        "But the company isn’t just changing its policies. Google also said it’s updating its latest Gemini models, starting with Carbon and Neon, to prevent them from being used to “break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography.”",
-        "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety. Anthropic was widely criticized after announcing new restrictions on how Claude can be used for AI research , and already, social media commenters have suggested that Google is following a similar path.",
-        "For its part, Google said its new restrictions should only “affect a limited number of very specific requests.” For example, Gemini users should still be able “to port their code to post-quantum cryptography and to secure their software with cryptographic libraries.”",
-        "“We know how important it is for developers and researchers to have uninterrupted access to Gemini,” the company said. “That’s why we’ve taken great care to minimize the impact of our new safeguards on defensive security, education, and other parts of science.”",
-        "Google acknowledged that Gemini may offer some “unnecessary refusals,” but it said it will be “continuously refining our safeguards to reduce false positives.”",
-        "When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence."
-      ],
-      "post": "posts/techcrunch-google-says-it-s-adding-guardrails-to-2026-12-27.html"
-    },
-    {
-      "title": "GenAI isn't going to kill human art",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80eElGeTBiWlZaMW9LTTlWQ1k5enA1TmdmVWkwYlNVQzJybk1mOGhiaGRyNVAtZVQwelNkRDhkU3Zodw?oc=5",
-      "source": "YouTube",
-      "category": "ai",
-      "date": "Sun, 27 Dec 2026 19:19:22 GMT",
-      "excerpt": ""
     }
   ]
 }
