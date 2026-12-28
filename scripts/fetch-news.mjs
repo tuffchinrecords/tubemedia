@@ -565,7 +565,7 @@ const main = async () => {
           articleSection: cat[0],
           url,
           mainEntityOfPage: url,
-          author: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/' },
+          author: { '@type': 'Person', name: 'Sean C.', url: 'https://youtubemedia.com/about.html#sean-c' },
           publisher: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/', sameAs: ['https://www.youtube.com/@TuffChinofficial', 'https://instagram.com/tuffchin_', 'https://facebook.com/tuffchinrecords', 'https://x.com/tuffchinrecords'] }
         },
         {
@@ -629,7 +629,7 @@ ${headerRoot}
       </nav>
       <span class="kicker">${escHtml(cat[0])} · ${escHtml(source)}</span>
       <h1>${escHtml(title)}</h1>
-      <p class="article-meta"><span class="byline">By <a href="../../about.html#team" rel="author">the Tube Media desk</a> · <a href="../../methodology.html">the method</a>${when ? ' · <time datetime="' + escHtml(iso) + '">' + escHtml(when) + '</time>' : ''}</span></p>
+      <p class="article-meta"><span class="byline">By <a href="../../about.html#sean-c" rel="author">Sean C.</a> · <a href="../../methodology.html">the method</a>${when ? ' · <time datetime="' + escHtml(iso) + '">' + escHtml(when) + '</time>' : ''}</span></p>
     </div>
   </section>
   <section class="section">

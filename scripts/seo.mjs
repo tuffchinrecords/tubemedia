@@ -320,17 +320,20 @@ const SAME_AS = [
   'https://x.com/tuffchinrecords'
 ];
 
-/* a guide or a tool says who stands behind it and when it was last checked:
-   the byline links to the editorial standards, the date to the method */
+/* a guide, a tool or a wire story says who stands behind it and when it was
+   last checked: the byline names the writer and links to who they are, the
+   date to the method */
 function ensureByline(html, rel) {
-  if (!/^(guides|tools|reports)\//.test(rel)) return html;
-  /* the byline names the desk behind the page and links to who they are */
+  const cover = /^(guides|tools|reports)\//.test(rel) || /^news\/posts\//.test(rel);
+  if (!cover) return html;
+  const up = '../'.repeat(rel.split('/').length - 1);
+  const author = '<a href="' + up + 'about.html#sean-c" rel="author">Sean C.</a>';
   if (html.indexOf('rel="author"') > -1) {
-    return html.replace(/href="[^"]*" rel="author"/, 'href="../about.html#team" rel="author"');
+    return html.replace(/<a href="[^"]*" rel="author">[^<]*<\/a>/, author);
   }
   const date = gitDate(rel) || today;
-  const by = '<span class="byline">By <a href="../about.html#team" rel="author">the Tube Media desk</a>'
-    + ' · checked against <a href="../methodology.html">the method</a>'
+  const by = '<span class="byline">By ' + author
+    + ' · checked against <a href="' + up + 'methodology.html">the method</a>'
     + ' · updated <time datetime="' + date + '">' + date + '</time></span>';
   const meta = html.match(/<div class="article-meta">[\s\S]*?<\/div>/);
   if (meta) return html.replace(meta[0], meta[0].replace(/<\/div>\s*$/, '<span>·</span>' + by + '</div>'));
