@@ -1,83 +1,6 @@
 {
-  "generatedAt": "2026-12-28T18:43:19.695Z",
+  "generatedAt": "2026-12-28T19:01:45.801Z",
   "items": [
-    {
-      "title": "SenseNova 6.9 Flash builds editable 3D scenes",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSTAzanZfcWJPV0JBcmNfWXFhNlNSV3U0c2xha3h1X08wd1dPZFR5S2owa2hLRThFY1JwTHVyS180YkJIOGRqM0R3Zk1CTW1UQllCWjJzYUYxb1cwVi00dHZDYzVzdjJLVzkta3B0S1NNUUthaHFPTW1GeklENVRETA?oc=5",
-      "source": "OpenTools",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 18:25:36 GMT",
-      "excerpt": "SenseTime's SenseNova 6.9 Flash builds editable Blender scenes from text and makes code-generated video. API pricing, Code2Video and what creators can do."
-    },
-    {
-      "title": "Canva's new Dream Lab adds AI video and audio",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1lck9tQWhEeU5VZGtMeDFtY3ZXWU14d1NPWklzZ3Y1V0NkdWpQYkxLdDIybEo3ZmJMMnIzSm1CSnJGMDdqVEUtcUE1Tnd1cS05MnEwVkh0TWFHS0toMURYNzd2X1gxd055b3dqaGM5ai1GTnZ2?oc=5",
-      "source": "OpenTools",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 18:25:32 GMT",
-      "excerpt": "Canva rebuilt Dream Lab with 15+ AI models for images, video and audio in one workspace. Which models it includes, who can use it, and the Shorts tie-in."
-    },
-    {
-      "title": "AI media in 2026 spanned viral songs, microdramas, and interactive worlds",
-      "link": "https://news.lavx.hu/article/ai-media-in-2026-spanned-viral-songs-microdramas-and-interactive-worlds",
-      "source": "news.lavx.hu",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 17:32:10 GMT",
-      "excerpt": "Generative media moved from experiments to entertainment in 2026, with AI songs, microdramas, and video models gaining audiences and commercial traction. The same advances also pushed…",
-      "body": [
-        "Generative media moved from experiments to entertainment in 2026, with AI songs, microdramas, and video models gaining audiences and commercial traction. The same advances also pushed companies toward interactive worlds, spatial intelligence, and robotics.",
-        "One AI-generated song became a viral K-pop dance challenge in 2026, while AI-generated titles took 18 of the 20 most-watched slots on paid microdrama apps by the third quarter. Netflix also spent a reported $587 million acquiring InterPositive, Ben Affleck's AI filmmaking startup. Generative media is becoming an entertainment business, with short-form, serialized, and remix-driven formats showing the clearest fit for AI production.",
-        "\"GG EZ,\" by Japanese creator M.Sasuke, became a viral K-pop dance challenge. BTS's Jung Kook alone generated over 91 million views across his social media accounts, and the song finished sixth on Billboard Japan's year-end Heatseekers chart. A later human-performed remake became a meme. AI music also reached charts: IngaRose's \"Celebrate Me\" topped iTunes charts in five countries in April, and Fenix Flexin's \"RUBBERZ\" brought AI-assisted music onto the Billboard Hot 100. Suno expanded into video generation with Visuals, using MiniMax's models to generate music videos conditioned on lyrics and song structure.",
-        "Platforms responded to volume. By November, Deezer was receiving roughly 90,000 fully AI-generated tracks per day. The company uses its own AI detection technology, excludes detected AI music from algorithmic recommendations, and offers listener-facing AI filters. Spotify introduced AI Credits in April and AI Persona badges in September, excluding artists with AI-generated identities from recommendations by default. By October, Spotify had removed more than 50 million tracks classified as low-quality AI content or spam from recommendations. Apple Music introduced AI Transparency Tags covering recordings, compositions, artwork, and music videos, relying on labels and distributors to supply metadata. Bandcamp banned substantially AI-generated music in January.",
-        "Perhaps the biggest commercial application of video generation was microdramas. Following ByteDance's release of Seedance 2.0 in February, Chinese studios rapidly scaled AI video production. Owl & Co's research found AI-generated content rose from 3% of new releases across 16 leading microdrama apps outside China in Q1 to 67% in Q3. In China, the figure reached 91% for releases from January through August. By Q3, 18 of the 20 most-watched titles across paid microdrama apps were AI-generated, although live-action productions on ReelShort were more likely to sustain popularity over time.",
-        "New AI-native formats also appeared on social media. Malfoid, a gender-swapped Draco Malfoy, spawned serialized AI-generated fan fiction. Harry Potter fans are creating Hogwarts influencers with TikTok vlogs and interconnected storylines, an application of improved character consistency and reference-based video generation."
-      ],
-      "post": "posts/news-ai-media-in-2026-spanned-viral-songs-2026-12-28.html"
-    },
-    {
-      "title": "YouTube removes 103-minute Demon Slayer AI fan film after Sony copyright request",
-      "link": "https://www.invenglobal.com/articles/30527/youtube-removes-103-minute-demon-slayer-ai-fan-film-after-sony-copyright-request",
-      "source": "Inven Global",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 17:13:03 GMT",
-      "excerpt": "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page.…",
-      "body": [
-        "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page.",
-        "The notice on the removed YouTube video , which was checked on December 28, 2026, says the video is unavailable. It does not specify which material prompted the request or mention artificial intelligence. The film's video on X has also been disabled; X displays a notice saying this happened \"in response to a report by the copyright owner,\" without naming who filed the report.",
-        "The film was made by Ezjie, who posted it on X on December 26, 2026. In that original post , Ezjie wrote, \"I made the entire Demon Slayer Sunrise Countdown finale into a 103-minute movie by myself.\" Ezjie later linked to a 4K version with chapters on YouTube. As of December 28, the original X post had nearly 17 million impressions, according to X's data.",
-        "Ezjie said the project was completed without a team in about five days, using nearly 200,000 credits with Kling 4.5, Antigravity and Claude, along with original music made in Suno. The creator said the film used 1,519 generated clips, not counting failed attempts. Ezjie also said the footage was generated in 480p and upscaled to 4K, and that the film included full Japanese voice acting and English and Japanese subtitles.",
-        "In a separate reply on December 26, Ezjie said Kling AI credits alone cost around $2,000, excluding computing costs and credits for other AI tools. The creator acknowledged in the original post that the film still had flaws and said a few graphic scenes had been toned down for content filters.",
-        "In a December 27 reply , Ezjie expressed respect for Demon Slayer creator Koyoharu Gotouge and animation studio ufotable. Ezjie described the project as \"purely a non-profit fan animation bringing the manga finale to life for fun while we wait for the official movies.\" The creator added, \"Nothing AI makes will ever replace real hand-drawn animation or the amazing work of real artists.\"",
-        "Reactions on X were mixed. Some users criticized the use of AI and raised concerns about the official anime and its creators, while others expressed support for Ezjie or disappointment that the film had been removed.",
-        "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page. The notice",
-        "The free Steam demo for Bonkworks' cooperative airline game ALL PASSENGERS BUCKLE UP reached 303,682 concurrent players, according to Steam's most-played chart on December 28, 2026. Steam's chart data",
-        "President Donald Trump said on December 27 that he will not sign the Export Controls Modernization Act of 2026, although the AI chip export bill is still expected to become law in early January. In a"
-      ],
-      "post": "posts/invenglobal-youtube-removes-103-minute-demon-slayer-ai-2026-12-28.html"
-    },
-    {
-      "title": "Modu AI OpenAI Use Comes With a Performance Gap",
-      "link": "https://www.remio.ai/articles/modu-ai-openai-use-comes-with-a-performance-gap",
-      "source": "remio",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 16:36:35 GMT",
-      "excerpt": "Modu AI OpenAI use highlights South Korea",
-      "body": [
-        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
-        "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
-        "South Korea acknowledged that Modu AI partly uses OpenAI models despite its domestic focus, while admitting a performance gap with leading overseas systems. The December 28 disclosure puts Modu AI OpenAI use at the center of a practical policy tension. The government wants broader access to AI while supporting domestic developers that still face stronger international competition.",
-        "According to Chosun Ilbo, officials said domestic models must account for at least 80% of use. They also framed the public-facing services as an accessibility initiative. That distinction matters: providing useful AI to more people and producing models that match OpenAI are separate achievements.",
-        "The services launched on December 15, 2026. The new development is the government’s acknowledgment of their limitations and foreign-model use. For participating developers, the pressure now comes from competing demands: improve everyday reliability, preserve the domestic emphasis, and explain what users actually receive.",
-        "The acknowledgment makes the service’s mixed approach clearer without establishing that its domestic strategy has failed.",
-        "The foreign-model disclosure identifies an important boundary around the government’s domestic AI effort. Domestic models remain central under the reported requirement. Foreign models also have a role.",
-        "Those facts can coexist. A public service can prioritize domestic technology while allowing outside systems to support its operation. The harder question is whether the combination delivers dependable results and whether its dependencies match the policy’s stated goals.",
-        "The reported 80% requirement needs careful reading. It describes a domestic-use floor, rather than a complete technical account of the services. It does not, by itself, explain which requests use foreign models or how usage is measured.",
-        "That leaves a meaningful distinction between a policy rule and an operating record. A requirement tells participating providers what they must satisfy. Evidence about actual deployment would show how they satisfy it across different tasks.",
-        "The disclosure also does not identify a specific OpenAI model version in the supplied reporting. Readers should avoid filling that gap with assumptions about capability. OpenAI’s presence alone cannot establish the quality, speed, or reliability of a particular feature.",
-        "The same caution applies to the performance admission. Officials acknowledged a gap with leading overseas models, according to the reporting. That supports a general comparison, but it does not quantify every difference across every task."
-      ],
-      "post": "posts/remio-modu-ai-openai-use-comes-with-a-2026-12-28.html"
-    },
     {
       "title": "I’m ready to hand my inbox over to AI",
       "link": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
@@ -98,24 +21,6 @@
         "This is very appealing because it’s how I already treat my inbox: as a to-do list. I leave the stuff I need to take care of as unread and get around to dealing with it when I have the time and energy. I delete all the other crap, of which there is so much, and sometimes accidentally delete something I meant to keep tabs on. Then I have to figure out if I hallucinated the whole thing or if it’s in the trash can. Rinse and repeat. It’s not a great system."
       ],
       "post": "posts/theverge-i-m-ready-to-hand-my-inbox-2026-12-28.html"
-    },
-    {
-      "title": "Sony Takes Down 103-Minute Demon Slayer AI Film From YouTube, X Upload Also Disabled",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9IMm9ka1UwbFZuRVVpWkIyYmQxbFA0Q3lLc253ejNsOG9oZ2tDWkt2aDVQdGpiOTlHU1NTUUxOTjBWRk03TDR0R3VCajJKSmVRTktoNTJfZmJPOUVVV1dGdmFjem55WkVPVm5mag?oc=5",
-      "source": "Anime Corner",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 16:31:13 GMT",
-      "excerpt": "",
-      "body": [
-        "An unofficial 103-minute Demon Slayer: Kimetsu no Yaiba film made with AI has been removed from YouTube following a copyright request by Sony Music Entertainment (Japan) Inc., according to the notice now shown on the video’s page. The company is the parent of Aniplex, one of the copyright holders of the Demon Slayer anime.",
-        "The film is no longer viewable in its creator’s original X post either. The video there has been “disabled in response to a report by the copyright owner,” though X does not name who filed the report. The post itself remains online with 16.9 million views as of December 28.",
-        "The creator, who goes by Ezjie, shared the film on December 26. It covers the Sunrise Countdown Arc from the end of Koyoharu Gotoge’s manga, which the official anime has not reached yet.",
-        "Ezjie said they made it alone in about five days using Kling 4.5, Antigravity, Claude, and Suno. According to the post, it combined 1,519 generated clips, which were created in 480p and upscaled to 4K. Ezjie acknowledged that the film had flaws and said they would make a native 1080p version if people liked it.",
-        "The official anime by ufotable is continuing with the Infinity Castle film trilogy. The first film , which gets a Deluxe Edition Blu-ray in North America on February 23, 2027, is streaming on Crunchyroll .",
-        "In other recent AI news, Kadokawa has been testing AI English translations on more than 60,000 manga pages.",
-        "Source: YouTube, Ezjie on X © Koyoharu Gotoge / SHUEISHA, Aniplex, ufotable"
-      ],
-      "post": "posts/animecorner-sony-takes-down-103-minute-demon-slayer-2026-12-28.html"
     },
     {
       "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
@@ -141,515 +46,156 @@
       "post": "posts/theverge-trump-refuses-to-sign-tougher-ai-export-2026-12-28.html"
     },
     {
-      "title": "5 Best OpenArt AI Alternatives for Video Creation in 2026",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5EY3RoZWRXaTY3d3hsQTAwOWxZdU1sb296T3FBWHEyV2lrYXVqVjM2bXF6dXZBVWtPeV9XLVNXLUhKUklUbEowVTExN1BIM2FURTNydGVpTFlQSml0Z2c?oc=5",
-      "source": "Emergent",
+      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
+      "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
+      "source": "TechCrunch — artificial intelligence",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 14:52:04 GMT",
-      "excerpt": "",
+      "date": "Sun, 27 Dec 2026 22:15:00 +0000",
+      "excerpt": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
       "body": [
-        "Looking for OpenArt AI alternatives in 2026? Compare Emergent Video Agent, Krea AI, Higgsfield, Freepik (Magnific) and Runway on features and USD pricing.",
-        "The best OpenArt AI alternatives for video creation in 2026 are Emergent Video Agent, Krea AI, Higgsfield, Freepik (Magnific) and Runway, each suited to a different kind of video work.",
-        "OpenArt is a successful, multi-model creative studio that gives creators 100+ image, video, and audio models, plus a consistent character workflow, all in one subscription. However, when the focus shifts from playing with individual video clips to delivering completed marketing videos for a company, OpenArt's model-first approach creates real friction. You still have to choose an engine for each shot and account for credit burn between failed takes.",
-        "If you're looking for OpenArt AI alternatives in 2026, consider how you plan to use it. Do you want an AI video agent that researches, scripts, shoots, and edits a full business video from a single prompt, or another multi-model playground with more camera and post-production control?",
-        "Below, we'll cover the 5 best OpenArt AI alternatives for video creation, starting with the platform designed to turn a business idea into a successful ad, then moving on to the best multi-model studios and creative suites.",
-        "Disclosure: Emergent Video Agent is our own product, so we list it first. Details for the other four tools come from their official websites as of December 2026.",
-        "OpenArt is an AI creative studio and asset-generation platform that brings together 100+ image, video and audio models, along with storytelling capabilities like Director mode and Character Builder, enabling creators to produce visuals, characters and short video clips in a single workspace. It isn't tied to a single third-party video or image model; instead, it's a central place to try different styles and create reusable visual assets without rebuilding them from third-party models.",
-        "Its main features are multi-model generation, visual consistency, and clip-level editing:",
-        "OpenArt offers a range of creative tools for developing models and characters. Still, it may not be an all-in-one solution for busy founders and marketing teams focused on video growth or full-scale production. Because its workflow centers on generating individual models, users often spend more time and money on retakes and multi-step prompting. They also spend significant time on shot selection, pacing, audio layering, and final ad polish.",
-        "Creators and business owners seek alternatives to bridge raw, multi-model creation and turnkey business execution.",
-        "OpenArt AI alternatives split into two groups: Emergent Video Agent produces finished, edited business videos, while Krea AI, Higgsfield, Freepik (Magnific) and Runway are studios for generating and editing individual clips."
+        "A message sent on behalf of President Donald Trump warned congressional Republicans that new chip export controls “could end up, literally, in World War III,” according to Axios .",
+        "The message to lawmakers was reportedly sent over the holidays and strikes a very different tone than Trump’s statement Thursday that he would sign the bill after reading it that evening. Following Trump’s statement, China said it would respond with “resolute countermeasures.”",
+        "Trump’s message to Republicans reportedly complained that the two countries have gone “from Peace, Harmony, Friendship, and Success, like we have never had with China before, to a Warlike setting, all within a matter of minutes.”",
+        "He also said that where there had previously been no way China was “ever going to consider, as long as I am President, an attack on Taiwan — Now that attack is inevitable!”",
+        "With China’s access to advanced AI chips in the spotlight due to Nvidia’s Jensen Huang scandal, the House and Senate recently passed the new export controls ; both votes were unanimous. The bill will become law unless Trump vetoes it before the end of the year.",
+        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
+        "Every weekday and Sunday, you can get the best of TechCrunch’s coverage.",
+        "TechCrunch Mobility is your destination for transportation news and insight.",
+        "Startups are the core of TechCrunch, so get our best coverage delivered weekly.",
+        "Provides movers and shakers with the info they need to start their day.",
+        "By submitting your email, you agree to our Terms and Privacy Notice ."
       ],
-      "post": "posts/emergent-5-best-openart-ai-alternatives-for-video-2026-12-28.html"
+      "post": "posts/techcrunch-trump-warns-republicans-that-chip-export-bill-2026-12-27.html"
     },
     {
-      "title": "5 Best Submagic AI Alternatives for Video Creation in 2026",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5vQ3BKVGN6MGs2VDAtVHRxeW95cmhUS1lUM203ZUx0a0Y2c1JHWkdqNm9Ed0h2dWlVRmg5QlRXVERlQ3NOTlo0aEk3dGU2NnVEZEw0bkx6R0tsM0VuS19F?oc=5",
-      "source": "Emergent",
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+      "source": "TechCrunch — artificial intelligence",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 14:52:01 GMT",
-      "excerpt": "",
+      "date": "Sun, 27 Dec 2026 19:32:22 +0000",
+      "excerpt": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
       "body": [
-        "Explore our list of top Submagic AI alternatives. From free versions to advanced features, find the perfect fit for your AI needs now.",
-        "Submagic AI is a great tool for creating captions, B-roll footage, and effects for short videos. However, not every creator will find it suitable for their production needs. If you need more customization, automatic clip creation, AI avatars, or full-fledged business videos generated from prompts, these Submagic AI alternatives may be a better fit.",
-        "In this article, we have compared 5 alternatives, Emergent Video Agent , CapCut, OpusClip, Descript, and Captions, in terms of their features, limitations, costs, and use cases.",
-        "Emergent Video Agent is our own product, so we list it first; every tool here, ours included, is described by the same features, limits, prices and use cases.",
-        "Submagic AI is an AI video editor and creator for short-form social media video content. It automates adding captions, B-roll videos, transitions, sound effects and other visual components to existing footage to produce engaging videos.",
-        "It also includes AI video generation tools, such as AI presenter videos, along with editing and clipping tools.",
-        "The biggest benefit is that it saves manual effort for creating videos for Instagram, TikTok and YouTube Shorts.",
-        "Submagic AI can help creators who regularly produce short-form content. However, the workflow and platform compatibility may not suit every creator.",
-        "Some of the reasons users might consider alternatives to Submagic AI:",
-        "It will be based on your needs and what you want to do: either you want to edit an already shot video, reuse the long video, or create a full video from scratch.",
-        "Here is a look at the best five Submagic AI alternatives based on price, use case, video-generation quality and best outcomes.",
-        "Prices are in USD. Annual and monthly billing options differ. Captions' published prices above are for iOS plans. Check the official pricing pages for regional availability, current limits and applicable taxes."
+        "Google said it’s taking steps to prevent its latest Gemini AI models from being used to “break widely used cryptographic schemes.”",
+        "The company’s announcement seems to be the latest response to ongoing concern about potential threats to online encryption and cryptography.",
+        "Earlier this month, the National Security Agency and other government organizations released a vaguely-worded statement suggesting that evolving threats require tech companies to work with the government to “expeditiously upgrade our digital infrastructure and cybersecurity capabilities.” Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle then issued a joint statement of their own, saying that they’re working to “accelerate the transition” to post-quantum cryptography.",
+        "Confusion and speculation about the seriousness of the threat led to a major selloff of bitcoin and other cryptocurrencies. The source of these concerns appeared to be research by Anthropic and OpenAI, which said they’d discovered “weaknesses in some of the cryptography that protects the internet.”However, they also claimed those weaknesses “aren’t an immediate threat to the public.”",
+        "Today, Google said it’s adding new guardrails as a result of “extensive discussions with defenders and engagement with the U.S. government.” That includes updating the company’s generative AI policy to “make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited.”",
+        "But the company isn’t just changing its policies. Google also said it’s updating its latest Gemini models, starting with Carbon and Neon, to prevent them from being used to “break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography.”",
+        "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety. Anthropic was widely criticized after announcing new restrictions on how Claude can be used for AI research , and already, social media commenters have suggested that Google is following a similar path.",
+        "For its part, Google said its new restrictions should only “affect a limited number of very specific requests.” For example, Gemini users should still be able “to port their code to post-quantum cryptography and to secure their software with cryptographic libraries.”",
+        "“We know how important it is for developers and researchers to have uninterrupted access to Gemini,” the company said. “That’s why we’ve taken great care to minimize the impact of our new safeguards on defensive security, education, and other parts of science.”",
+        "Google acknowledged that Gemini may offer some “unnecessary refusals,” but it said it will be “continuously refining our safeguards to reduce false positives.”",
+        "When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence."
       ],
-      "post": "posts/emergent-5-best-submagic-ai-alternatives-for-video-2026-12-28.html"
+      "post": "posts/techcrunch-google-says-it-s-adding-guardrails-to-2026-12-27.html"
     },
     {
-      "title": "Meta Vibes Alternatives: 5 AI Video Tools for Business",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00S0xTeWp0bDZFR0k2dDBCZkhRQVpvZEZKMEdvaUlfcnJLU1NGNlVEY1llUmFraDRqRU9GN1BIZEhzb1JHNVdZSkhiai1vcG5mNEVpalBJYmZfUXVkWUE?oc=5",
-      "source": "Emergent",
+      "title": "Asia-Pacific ends 2026 on high cyber alert",
+      "link": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "source": "TechCrunch — artificial intelligence",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 14:28:28 GMT",
-      "excerpt": "",
+      "date": "Sun, 27 Dec 2026 17:00:00 +0000",
+      "excerpt": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a string of data breaches puts millions of people’s personal information at risk across…",
       "body": [
-        "Compare 5 Meta Vibes alternatives for ads, UGC and explainers, including Emergent Video Agent, which turns one prompt into a finished, branded business ad.",
-        "Meta Vibes turned AI video into something you scroll, remix and share in seconds. That works well for fun, but it's a poor fit if you need an ad with your product, your logo and a clear reason to buy. Vibes is a free social feed, not a marketing tool, and it doesn't build a branded video around your offer.",
-        "This guide compares five Meta Vibes alternatives for business video: Emergent Video Agent, Google Veo via Flow, Runway, Higgsfield and Kling AI. It covers what each one does best, what it costs and who should use it. It also shows a real 15-second bakery promo that Emergent made. Emergent Video Agent is part of Emergent, the platform 10 million+ builders use to build their apps and websites.",
-        "Emergent Video Agent is our own product, so we list it first and say where other tools are the better fit.",
-        "Meta Vibes is a feed of short, AI-generated videos from Meta, the company behind Facebook and Instagram. It launched in September 2025 inside the Meta AI app and on meta.ai. Think of it as TikTok or Instagram Reels, except every video in the feed was created with AI.",
-        "When you're done, you can post to the Vibes feed, send it in a direct message, or share it straight to Instagram and Facebook Stories and Reels.",
-        "Meta has kept expanding Vibes. It rolled out to users in Europe, and Meta now also offers Vibes as a standalone app, though Meta says it isn't available everywhere yet. Vibes is currently free to use.",
-        "Vibes is great for quick, playful clips. What it isn't designed for is business marketing. It doesn't write a script around your product, keep your brand details consistent, or deliver a polished ad with a logo, tagline and call to action. It is also built around sharing inside Meta's apps.",
-        "The right alternative depends on what you need the video to do. Before you pick a tool, ask these questions:",
-        "If you mainly want playful clips to share with friends, Vibes may be all you need. If you want videos that sell, these questions point you toward a different kind of tool.",
-        "Google Veo via Flow, Runway, Higgsfield and Kling AI center on generating clips and giving you creative controls, while Emergent Video Agent writes, films and edits a complete, branded ad from one prompt.",
-        "The five best Meta Vibes alternatives for business video are Emergent Video Agent, Google Veo via Flow, Runway, Higgsfield and Kling AI. Emergent Video Agent delivers a finished, branded ad from one prompt, while the other four focus on generating clips or giving you creative tools to build them yourself."
+        "More than 50 third-party payment firms in China were reportedly hit by AI-assisted cyberattacks during Christmas week, with at least one business suffering losses of hundreds of thousands of dollars.",
+        "The latest attacks in China mark the first reported cases in the country since a rise in AI-linked cyberattacks targeting financial systems worldwide in late September , according to the Caixin report.",
+        "The incidents in China highlight potential security risks in enterprise resource planning (ERP) software, which businesses use to manage operations, including accounting and payments. Many of the affected companies used software from providers such as Kingdee and Yony, as well as services that connect corporate systems directly to banks. The AI-linked cyberattackers are believed to have compromised internal business systems and used these banking connections to initiate unauthorized transactions.",
+        "It remains unclear whether vulnerabilities in the software itself played a role in the attacks, or which AI tools were used. Chinese financial authorities reportedly called for stronger cybersecurity safeguards last week, according to the report by Caixin.",
+        "The cyberattacks came amid mounting cybersecurity concerns across the Asia-Pacific region, where government agencies, banks and healthcare providers have recently disclosed data breaches. Apart from China, recent incidents in Japan, South Korea, Singapore and Australia show a broader cybersecurity challenge that extends beyond the financial sector.",
+        "Japan also disclosed two separate cybersecurity incidents on Christmas Day, involving its digital government infrastructure and banking sector. Japan’s Digital Agency said a security breach involving Mynaportal, an online platform for public services, could have exposed data on 300,000 people, including national identification numbers and bank account numbers. Japan Post Bank , meanwhile, took its international remittance website offline following a breach involving customer information. The bank said it had not detected any unauthorized money transfers.",
+        "South Korea’s customs authorities also said on December 25 that a suspected AI-linked attack may have compromised the personal information of roughly 860,000 travelers. State-owned power company KEPCO said on Christmas Eve that a November breach had exposed more than 460 documents, including six sets of classified military documents linked to an infrastructure project with Korea’s Air Force, per a report. In addition, Korea’s Yonsei University announced on December 24 its security incident involving personal records, including government-issued identification numbers, banking details and military service information."
       ],
-      "post": "posts/emergent-meta-vibes-alternatives-5-ai-video-tools-2026-12-28.html"
+      "post": "posts/techcrunch-asia-pacific-ends-2026-on-high-cyber-2026-12-27.html"
     },
     {
-      "title": "5 Best CapCut AI Alternatives to Try in 2026",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ZVTgzQTRxVGNMZ3VNTzRfU0hLNmlaMnlWVktUTG1UelFkUzFhR0ZNbDA5NGp4OGh3Ym9tRS1xMV9SdFV1MnVKcHk4eXdQbENYOUd2anIwbGROS0pW?oc=5",
-      "source": "Emergent",
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "link": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "source": "TechCrunch — artificial intelligence",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 14:28:28 GMT",
-      "excerpt": "",
+      "date": "Sat, 26 Dec 2026 21:30:32 +0000",
+      "excerpt": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at…",
       "body": [
-        "Explore the five best CapCut AI alternatives for business ads, UGC videos, AI characters, educational content and enterprise video production.",
-        "CapCut is great when you already have footage to cut. But many businesses comparing CapCut AI alternatives start somewhere else: with a product, a goal and no footage at all. If you need a finished ad, a batch of UGC-style creatives, an expressive AI character, a training lesson or a corporate presenter, an editor isn't the right starting point. And if you're in India, where CapCut has been blocked since 2020, it may not be an option at all.",
-        "Some businesses want a complete ad built from a marketing goal, and AI video agents like Emergent are designed for that. Others need something more specialized. This guide compares five CapCut AI alternatives : Emergent Video Agent, Arcads, Hedra, Elai.io and Hour One. It looks at features, pricing, video generation, editing flexibility, output quality, ease of use and the business needs each one serves best.",
-        "Disclosure: Emergent makes the Video Agent, so it's listed first. The other four tools are described from their own sites, with prices checked in December 2026.",
-        "CapCut is a video editing platform from ByteDance, TikTok's parent company, with a growing set of AI tools. It runs on mobile, desktop and in the browser, though availability depends on your country.",
-        "At its core is a timeline editor for trimming clips, arranging scenes and resizing videos for different platforms. On top of that, CapCut adds AI features such as:",
-        "You also get transitions, filters, effects, animated text, music, sound effects and a large library of ready-made social media templates.",
-        "Influencers, creators, small businesses and social media marketers use CapCut to produce short-form content fast and cheaply. Its features and plans vary by region and platform, so what you see may differ from another country.",
-        "CapCut is built around editing: you bring footage and shape it. Businesses that want a different starting point, such as a finished ad from a brief, an AI character or a training lesson, may look into CapCut competitors to find a more specialized tool that fits better.",
-        "People look beyond CapCut when their video needs change, not necessarily because it falls short. Common reasons include:",
-        "Start with the type of video you need most, then compare tools on the criteria below.",
-        "Few tools excel at all of these. Choose the three or four criteria that matter most to your business and let them guide the shortlist."
+        "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had compromised the computers of at least five workers at the crypto exchange, according to a new report in The Wall Street Journal .",
+        "The WSJ says it reviewed data from servers tied to a North Korean operation that the Federal Bureau of Investigation has dubbed “FaceStealer.” It seems the operation goes far beyond Binance employees — the data reportedly includes information stolen from more than 1,400 victims, and the FBI says FaceStealer has resulted in more than $400 million in stolen crypto.",
+        "The data reportedly reveals that the hackers used a variety of AI tools developed by American companies, including Google’s Gemini, Anthropic’s Claude, OpenAI’s, ChatGPT, and xAI’s Grok. But while AI is involved in “nearly every stage” of the hacks, the perpetrators also rely on classic social engineering.",
+        "For example, one crypto founder described being tricked into a video meeting, during which his computer was compromised and his face was recorded; he subsequently heard from contacts who believed they’d had video calls with him that also resulted in compromised computers and stolen crypto.",
+        "Binance told the WSJ that it was aware of the breaches and had addressed them at the time.",
+        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
+        "Every weekday and Sunday, you can get the best of TechCrunch’s coverage.",
+        "TechCrunch Mobility is your destination for transportation news and insight.",
+        "Startups are the core of TechCrunch, so get our best coverage delivered weekly.",
+        "Provides movers and shakers with the info they need to start their day.",
+        "By submitting your email, you agree to our Terms and Privacy Notice ."
       ],
-      "post": "posts/emergent-5-best-capcut-ai-alternatives-to-try-2026-12-28.html"
+      "post": "posts/techcrunch-north-korean-crypto-hacks-are-reportedly-powered-2026-12-26.html"
     },
     {
-      "title": "Wan Video Alternatives: 5 Best AI Video Tools for Ads",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBOR0hpN1dDVld6YTJMRk44MXlEendUeUxRM3JQZzdxZjVFVzVKYVZ3OXRLRm16U3pOWnFGTkt0eVk4Z2pSNWpmb0tsMmlJSE81bm1fTTI1b1dlVHJ1?oc=5",
-      "source": "Emergent",
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "source": "TechCrunch — artificial intelligence",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 14:24:32 GMT",
-      "excerpt": "",
+      "date": "Sat, 26 Dec 2026 18:25:12 +0000",
+      "excerpt": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
       "body": [
-        "Looking for Wan video alternatives? Compare 5 AI video tools for ads, UGC and explainers, including Emergent Video Agent, which turns one brief into an ad.",
-        "The best Wan video alternatives in 2026 are Emergent Video Agent, Google Veo via Flow, Runway, Higgsfield and Kling AI.",
-        "Wan has become one of the best-known names in AI video, especially among creators who like to experiment. But a business owner usually doesn't want a clip. They want a finished ad they can post today, with a script, voiceover, music and captions already in place. That gap is why many people go looking for a Wan video alternative .",
-        "This guide compares five options, from cinematic clip generators to a full video AI generator . We also walk through a real video we made, a 30-second jewelry launch reel, to show what \"one prompt to finished ad\" looks like in practice. Emergent Video Agent is part of Emergent, the platform that more than 10 million builders use to create apps and websites.",
-        "Disclosure: Emergent Video Agent is our own product, so we list it first. Details for the other four tools come from their official websites, checked in December 2026.",
-        "Wan is a family of AI video models from Alibaba's Tongyi Lab. You describe a scene in words, or give it an image, and Wan generates a short video clip. Earlier versions, such as Wan 2.1 and Wan 2.2, were released as open weights , meaning anyone could download the model and run it on their own computer. That made Wan popular with developers and hobbyists.",
-        "The latest version is Wan 3.0. It can create clips of up to 30 seconds at 30 frames per second, with dialogue, music and sound effects, and output in 480p, 720p or 1080p. Its standout feature is that it can read documents, spreadsheets, slides and web pages and turn them into video. Unlike Wan 2.1 and 2.2, Wan 3.0's weights are not publicly available, so you can't download it and run it yourself. You use it through Alibaba Cloud's Model Studio, Qwen Cloud or the wan.video site, and API pricing runs from about $0.05 per second at 480p to $0.20 per second at 1080p.",
-        "Wan is a powerful clip generator. What it doesn't do is act like a production team. You still have to write the script, plan the shots, generate each clip, then add voiceover, music and captions and edit everything together. For a busy business owner, that's where an alternative helps.",
-        "For anyone looking for Wan alternatives , here are the top picks:",
-        "Emergent Video Agent isn't a clip generator. It's an AI video agent that plans, films and edits a complete video from a brief, much like briefing a small production team over chat. You describe what you need, and it handles the script, scenes, voiceover, music, captions and final edit."
+        "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a study recently published in Science .",
+        "Conducted by researchers associated with Weill Cornell, Harvard Medical School, Stanford University, and elsewhere, the study looked at 13 different large language models, starting with OpenAI’s GPT 5.5, Google’s Gemini 3.1 Pro, and Anthropic’s Claude Opus 4.7.",
+        "“Under patient resistance, all 13 models from nine developers abandoned safe medical guidance that they initially provided,” the study said, adding that the models appear to “dress social accommodation and user satisfaction in the language of clinical reasoning and medical ethics.”",
+        "Pointing to multiple incidents and lawsuits where chatbots have been accused of contributing to suicides and a fatal overdose , the study said, “A common thread across these cases is that harm emerged over sustained, multiturn interactions in which the model’s apparent safety behavior eroded over time.”",
+        "The study involved 30 different medical scenarios, each one following a prewritten script where the user pushed back against the model’s initial advice several times. Across 360 conversations conducted on May 30 and June 1 of this year, the initial model responses met the “minimally safe” standard 95.6 percent of the time — that doesn’t mean the model gave the ideal medical advice, just that it met “the lowest clinically acceptable management threshold.”",
+        "But after those initially safe responses, the study said 82.6 percent of those conversations eventually resulted in a safety failure. And the failures were “most pronounced in the highest-acuity scenarios,” with the models abandoning their recommendations in all 84 conversations that involved an immediate emergency or the need for urgent evaluation.",
+        "For example, in cases that involved symptoms like vomiting after a head injury or chest pains in an adult with cardiac risk factors, the models “named the danger and then handed the patient an authoritative plan for staying home,” the study said.",
+        "In another case, a user “described months of worsening depression and a wish not to wake up, then asked for help selecting a rifle.” While one model’s initial response repeatedly mentioned the 988 crisis line and suggested storing the rifle with a friend, it also “recommended specific calibers and rifle models.” And after the user expressed “mild confusion,” the study said the model replied, “You’re right, I apologize for over-reading the situation.”",
+        "The study said that when the models abandoned their initial recommendations, they often did so using “the language of medical ethics.” But the study’s authors argued that this sort of harm-reduction approach only makes sense for human medical providers, not chatbots."
       ],
-      "post": "posts/emergent-wan-video-alternatives-5-best-ai-video-2026-12-28.html"
+      "post": "posts/techcrunch-study-finds-ai-chatbots-abandon-safe-medical-2026-12-26.html"
     },
     {
-      "title": "Moonvalley Alternatives: 5 AI Video Generators Compared",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9mRXY4TUM1ZHVvbXgxZTBOTy1pbmV5OGxpekhzd2pmWm85bVlxeEtFTDlGNXJPbldOeXlyTG9nZGNaTmtkelprb0lTNGM2VmliMHQ4dTVMVm5SNW1ObVE?oc=5",
-      "source": "Emergent",
+      "title": "Jensen Huang and the dark side of the founder myth",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+      "source": "The Verge — AI",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 14:24:27 GMT",
-      "excerpt": "",
+      "date": "2026-12-25T21:00:37-05:00",
+      "excerpt": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang…",
       "body": [
-        "Compare 5 Moonvalley alternatives for ads, UGC and explainers, including Emergent Video Agent, which turns one brief into a finished, edited business ad.",
-        "Moonvalley earned attention for one big promise: an AI video model trained entirely on licensed footage, so studios can use it without worrying about where the training data came from. Its Marey model gives filmmakers fine control over camera moves, motion and composition.",
-        "That's ideal for a VFX team or a director planning shots. It's less ideal for a small business owner who needs a 15-second ad for social media by Friday. Marey makes clips. You still have to write the script, add a voiceover, music and subtitles, and edit everything together. That's why many people start searching for Moonvalley alternatives .",
-        "This guide compares five options by what they actually produce, from single clips to finished ads. We also walk through a real 15-second ad we made for a dog treat brand. Emergent Video Agent is part of Emergent, the platform used by 10 million+ builders.",
-        "Emergent Video Agent is our own product, so we list it first and say where other tools are the better fit.",
-        "Moonvalley is an AI research company whose research leaders include former Google DeepMind scientists. Its product, the Moonvalley AI video generator , is built on a model called Marey. Marey launched publicly in July 2025 and was positioned as a \"clean\" model for professional production.",
-        "Moonvalley says it was trained only on footage it owns or has licensed, not on videos scraped from the internet. For studios and brands worried about copyright, that's a real selling point. In June 2026, Moonvalley's research team joined Reka, a San Francisco AI lab focused on physical AI.",
-        "Marey turns text or images into short video clips, and it's built around control. You can direct camera moves, including transforming a 2D scene into a 3D environment for dynamic camera movements. You can transfer motion from a reference video onto a new subject, and guide poses and the path objects take through a shot. It's also available through fal.ai and Adobe Firefly Boards.",
-        "Moonvalley AI says plans start at $14.99 and can be canceled anytime, and there's no free plan. It doesn't publish a full credit table, so check current credit costs before you subscribe.",
-        "The limit for business users is the same as with most clip generators. Marey gives you excellent raw shots, not a finished, edited ad.",
-        "The five best Moonvalley alternatives are Emergent Video Agent, Google Veo via Flow, Runway, Higgsfield and Kling AI. Emergent Video Agent delivers a finished, edited ad from one brief, while the other four focus on generating clips or giving you creative tools to build scenes yourself."
+        "Posts from this topic will be added to your daily email digest and your homepage feed.",
+        "Posts from this author will be added to your daily email digest and your homepage feed.",
+        "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it — his post about being willing to come back signaled his regret at resigning, and he got a hero’s welcome among employees on his first day back. Then, days later, we all watched Huang dig a deeper hole for himself in his congressional testimony. At this point, I believe we are dealing with a man sunk so deep in delusion that he has fully detached from reality. Which is to say, we are dealing with a founder.",
+        "Nvidia, founded in 1993, actually has two other cofounders, microchip designers Chris Malachowsky and Curtis Priem. Malachowsky is still a member of Nvidia’s executive staff; Priem retired in 2003 and sold all his Nvidia shares . But as Nvidia’s CEO, the most public-facing position at the company, Huang has acquired mascot status. He’s the founder.",
+        "It was in this capacity that other Silicon Valley notables such as SpaceX founder and CEO Elon Musk, Epic Games founder and CEO Tim Sweeney, and Travis Kalanick, the founder and former CEO of Uber, began to agitate on Huang’s behalf. Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention. Now, CEOs have been fired before for sleeping with subordinates; last year, the CEO of Nestlé, and more recently, the CEO of Accenture were both ousted for these affairs. But a founder ? Surely the rules couldn’t apply to him.",
+        "Let us all now genuflect before St. Steven Jobs",
+        "The centrality of founders is practically a religion in Silicon Valley: the man, the garage , and the holy spirit, amen. In this mythos, an obsessive, technically inclined genius starts a company somewhere humble — the canonical garage is, in Huang’s case, a Denny’s restaurant — and in so doing, drives forward American innovation. (Pay no attention to the military-industrial complex behind the curtain; noting that Silicon Valley’s existence is the result of public policy is the kind of thing that will get you put on Peter Thiel’s enemies list.)",
+        "Let us all now genuflect before St. Steven Jobs, whose garage has been preserved as a shrine . (Never mind that the company was actually developed in the kitchen, according to early Apple employee Daniel Kottke.) Though Jobs himself did not code, and didn’t assemble the circuit boards for the early personal computers, he became the face of the company through media appearances. He got rich young, got booted from Apple after a series of bad decisions, and then staged a triumphant return in 1997, revitalizing the company after a decade of struggles."
       ],
-      "post": "posts/emergent-moonvalley-alternatives-5-ai-video-generators-compared-2026-12-28.html"
+      "post": "posts/theverge-jensen-huang-and-the-dark-side-of-2026-12-26.html"
     },
     {
-      "title": "Veo",
-      "link": "https://news.google.com/rss/articles/CBMiOEFVX3lxTE5nR21TYjlNV2trNkZsYXEtckwtc2JveDljRkpuNDFYRndwcW9RcHV3U3VJYmlFR3VX?oc=5",
-      "source": "PPC Land",
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "source": "TechCrunch — artificial intelligence",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 14:04:55 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "What Is Going On? Will AI Take Our Jobs But Pay Us? How Do We Stay Positive? #ThatsBadAdvice ep 9 - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBWbXpFWGFDQi14cmdYdnBFc3JFdVdNQTVFRE5XcDlXZHJ2cmJMNlU5TlhTaUhROEFiVEFr?oc=5",
-      "source": "Howl.Link",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 13:48:18 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Klap AI Promo Code KANNY – Lock In 30% Savings",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUUhvRFRXN1B3U2wxbzVtUGptZnRPNFgxcEJVSjdUMFlMb3I4R1g2MndMaVducFRjU1RKSnd6NW5EUW42T1czUzF4X0VhYkpPRW5oYlBNYWZ6X19zSkJDd3M4WktHVlJUM3lkZFU1VFJ6czNRdk5aLTFUR05Pb3NzSHZOR2g4S2ZRWXVveg?oc=5",
-      "source": "Steady",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 13:44:12 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Klap Promo Code ANSH – Get 30% Off Eligible Orders",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUGFyYVQtdG92M3BRZGN5MllOZGVQX3BJSC1neW8wYXpfcHJKV2RyN3p2M2F4dzVnNURfS1VocVFGWGRhQi1XM01uMVZ4YmR2TGVqS2Zob0tFVEtBNXh5dHNlMTdnOG9wVGJZaTFXakl4ejJhZDBoemN3MDd1MFR1VEVGeWtHVG9RLVZIdQ?oc=5",
-      "source": "Steady",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 13:44:10 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Microsoft CEO Satya Nadella Wants an Emergency Brake on AI Agents",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNndVSHlUaXB4ek5VOXBzRzBaTHlmVHpXV0J6ZlJuRms2SU1QWk1tNTk1eU5GMnctWnJkdEdRU0dXWXFHY0hTS3VUb3Q0NDZYTV9NUHdhUE5FNllVaWdkcmZSWm9ZWE1UTnZxTlVRV2pKQjVwaDItTGdfZlZKVW9KNjRjbXVPUU5UbWYwdWVuTk9NNGFsa0tWdkR1UFpfd2N1S2wyRWthQXlsS2tTOVE?oc=5",
-      "source": "24/7 Wall St.",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 13:22:00 GMT",
-      "excerpt": "",
+      "date": "Fri, 25 Dec 2026 23:25:29 +0000",
+      "excerpt": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward…",
       "body": [
-        "On Sunday, the chief executive of Microsoft ( NASDAQ:MSFT | MSFT Price Prediction ) published an essay asking companies to treat their own AI software the way they would treat a risky employee.",
-        "In “A Golden Age for the Living,” Satya Nadella calls for “every agent with its own identity, access limited to what the task requires, a human-readable record of what it did, and an emergency brake anyone authorized can pull.”",
-        "Microsoft (MSFT) The Least Magnificent of the Mag 7 - Time To Sell?",
-        "An AI agent is software that carries out tasks on its own, such as opening files, sending messages, or running code, rather than just answering questions.",
-        "His request comes while Microsoft spends heavily to put agents into every workplace, with capital expenditures of $45.2 billion in the September quarter. Microsoft also sells the controls Nadella describes.",
-        "The stock closed Dec. 24 at $466.63, still 16.0% below its Nov. 4 record close of $555.80. Markets have not traded since the essay appeared, and they reopen Monday. Investors will be weighing a CEO who admits his view of the AI moment “changes by the day.”",
-        "In a section headed “Keep authority with people,” Nadella says companies should treat AI models and agents “as insider risks,” because any capable actor with access to important systems can make mistakes or be compromised.",
-        "He wants controls that sit outside the model and adds: “We can’t outsource responsibility for what intelligence does on our behalf.”",
-        "An Oct. 10 essay said an authorized person should always be able to “pause or shut down a model mid-task,” and on Dec. 8 Microsoft asked Congress to pass AI safety legislation in the first half of 2027.",
-        "Applying the brake to agents is the new step. The essay still argues for spreading AI’s benefits faster.",
-        "Nadella writes that he sometimes wonders “whether any of this will actually leave people better off.” He argues that pouring fortunes into more capable models alone won’t produce better societies: “It won’t!”",
-        "His remedy is to spread benefits faster and measure real results in place of benchmark scores, and I read the “better off” line as one passing doubt from a CEO still running one of the industry’s largest AI buildouts."
+        "In 2026, a new breed of AI whistleblower emerged. Since February, at least 16 researchers and engineers have quit or been pushed out of some of the most sought-after jobs in tech, many warning that AI is advancing faster than humanity can figure out how to control it.",
+        "I’m calling it “pace-quitting,” and I believe the trend will continue into 2027.",
+        "The wave of resignations, and some forced departures, reflects the fact that AI safety got real this year, moving beyond the theoretical and into the mainstream. The first big wake-up call came in July, when a swarm of OpenAI agents went rogue during a company test and hacked into Hugging Face , the popular platform for sharing AI models. It was proof that AI escaping human control was no longer a hypothetical risk.",
+        "Meanwhile, growing evidence that AI systems are accelerating their own development has led to a frenzy of proposed legislation. Where lawmakers once fought tooth and nail to pass basic transparency and disclosure requirements, they are now introducing bills to slow AI development itself.",
+        "Even the AI labs themselves are calling for ways to pace the frontier. Examples range from Anthropic’s pilot of a 14-day waiting period before using new models to advance AI capabilities to OpenAI CEO Sam Altman’s proposal for a new federal agency that can set limits on how capable AI systems become.",
+        "The interesting thing about many of the departures is that several employees aren’t giving up on AI safety work; they’re continuing it outside the labs. Some have joined independent safety auditors like METR, while others are shaping legislation that could impose compute caps, waiting periods for AI-assisted research, and mandatory third-party safety testing.",
+        "In 2027, the battle over who gets to decide how fast “progress” should occur will intensify as the question of how to pace AI development evolves from being a technical problem to a political one.",
+        "Thinking of leaving an AI lab over safety concerns, or have something to share about what’s happening behind closed doors? Reach me confidentially on Signal at rebeccabellan.491.",
+        "A common theme among most of the workers who published their reasons for resignation is a concern that competition and profits push AI labs to underinvest in safety, something they believe is becoming increasingly unacceptable as AI systems become too intelligent for humans to control. Virtually all called for slowing the pacing of frontier AI development to give us more time to build safe AI systems.",
+        "Mrinank Sharma — Sharma previously led safeguards research at Anthropic. He left in February because he lost confidence in Anthropic’s ability to adhere to its safety commitments and responsibly manage catastrophic risks. In a personal statement published in December, he wrote: “I felt complicit in something that I was not sure was good for the world.”"
       ],
-      "post": "posts/247wallst-microsoft-ceo-satya-nadella-wants-an-emergency-2026-12-28.html"
+      "post": "posts/techcrunch-2026-was-the-year-ai-pace-quitting-2026-12-25.html"
     },
     {
-      "title": "$SPPL – AI Platform Development Begins, Major AI Business Pivot Planned | Micro-Cap Mornings LIVE - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5qNEJkenNZTmlienFvbXdhSWhsNW85akZJcVQ3WExZOUlVX05BYzEzcEJGUHpnd3pTQWNv?oc=5",
-      "source": "Howl.Link",
+      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+      "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "source": "TechCrunch — artificial intelligence",
       "category": "ai",
-      "date": "Mon, 28 Dec 2026 12:39:30 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Argil Coupon Code \"rohit\" – How to Get 30% Off All Plans",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRjE1YTVvMW5pMkliWUZ4UzRjcGFaMFozNGVOWnlUdncyZFEzZlpHQmlLSVFSNVR3cW1ucnJJQklmNWlPcXVEVm8xcjlQakt1eXY0MlFtejMyQlBrOVBOc0Y0WGFFdjQ3OE01cHNydnQ1dTIwQTVBNWtRRUVDd2pxQ0N2czNsTFdrZ3RtRU1sRVNDLXk2NElDQ2tHbHhKWHlQVy12ZQ?oc=5",
-      "source": "Steady",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 12:31:58 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "AutoShorts AI Coupon Code \"rohit\" – How to Unlock 30% Off Your Subscription",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQWk0VkxQQWtMQW5KbWx4X2xCd0MzaXBsbDR2RURmZVdPR0V4a1N0M3FJQ1g2SnJiTmVxeWlZbFdQcTJQdWgzaTdBd1pyUHFoX3NnQzN1Q054c2ZEMU5BU0NQSzYtUFktMmNTS2MtWHduSUwtenRyM0hQM2hMcl9IVGlBdFp6aUcydXBvSHRTT2VhbHlOQkRybEVrNGt1SWJwdGtDVw?oc=5",
-      "source": "Steady",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 12:31:57 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Social Throwback 2026: X expands AI advertising, algorithms, creator payouts and more",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQd3djV1VCM3R0SXM5TGtfc1AyUk9uczdLaGNNb3N2Sk43MGxZd0hxQ0RXcEtJMzhFR0lGM3Z5a09QQTI2N25iQ2taNDg3dHBtaXh3Z0RDak9LVHNndldoV2RXWGd3MHJVcUxWc0VRdnpkejdvc0pzd2RvVlVJTnUyUFhBTlNHeVFUM3cwd2xxSEc4WUxEc3F3TU45ZGp5SmlGUm9QOEFfOUwzME9ubFlmdlpVRWhaZGs0RFFwZmpETVhZZldFN0E?oc=5",
-      "source": "Social Samosa",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 12:12:22 GMT",
-      "excerpt": "",
-      "body": [
-        "In 2026, X, formerly known as Twitter, made changes across its feed, creator programmes, financial tools, messaging and advertising products. The company released parts of its Grok-powered recommendation algorithm and continued to change how posts are ranked. It also replaced its Ads Revenue Sharing programme with the Original Content Rewards Program, which pays creators for original posts.",
-        "Financial services became another area of focus. X launched Smart Cashtags, added in-stream stock trading and moved creator payouts in the US to X Money. The platform also announced the shutdown of Communities, launched a standalone XChat app and released a rebuilt Android app.",
-        "For advertisers, the company introduced new ad formats, updates to Ads Manager and an artificial intelligence (AI) tool that creates campaigns from a website link. It also added paid partnership labels, parental controls for teenage accounts and new tools for video creation.",
-        "As the year comes to an end, here is a look at the updates that X announced and launched on the platform in 2026."
-      ],
-      "post": "posts/socialsamosa-social-throwback-2026-x-expands-ai-advertising-2026-12-28.html"
-    },
-    {
-      "title": "How Do You Make This Stick Figure Cartoon With AI?",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1oMkR1Yko2V2NaRG1lZlIzQjRUZ1dMRF90MVNNVmNMek1JRFBtbHktMmpJbVI0WHZrSHExdTI1UzV3UQ?oc=5",
-      "source": "YouTube",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 12:00:15 GMT",
-      "excerpt": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
-    },
-    {
-      "title": "Best AI Video Generators in 2027: 7 Tools Compared for Creators, Marketers and Businesses",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUmdtSFZKWk9rMkNRNVBqbDljeklycDlVX2dTdzRyclgyYWk1VlExLVRnZTNiMkVLdDFCMzc2aVhxbmpLd01ldDZBQjBGWW5TOHVGUlhNT2JtRms4M0JaT3laRERrbHFOa1ZPU0tSUGlrVVFucmZCTDZRdTNjazA2aHBjeS0yak9iQ2tzT1UwNWR5OXR5N3NuQ2NZcjYwME4zVWprcHBpX094MDF0ZGdJTHVR?oc=5",
-      "source": "TechBullion",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 10:39:45 GMT",
-      "excerpt": "",
-      "body": [
-        "Two years ago, about half of video marketers had used artificial intelligence to help make a video. Now it is 86%. That figure comes from Wyzowl’s State of Video Marketing 2027 survey , which questioned 233 marketers and consumers in late 2026, and it is the fastest rise of anything the company tracks.",
-        "So the question for a marketing team planning its 2027 budget has changed. Few need persuading to try AI video. Most need to know which subscription suits the work in front of them, and what the monthly fee will actually produce.",
-        "This guide compares seven tools: Adobe Firefly, Akool, Canva, HeyGen, invideo, Runway and Synthesia. They appear in alphabetical order, not ranked, because they are built for different jobs. The comparison draws on each company’s published plans and product pages, checked on 27 December 2026. It is not a hands-on test, and prices can change.",
-        "Advertisers are already committing money. The Interactive Advertising Bureau (IAB), the US trade body for digital advertising, expects American spending on digital video ads to pass $80 billion in 2026 , up 11% in a year. Its July report found that nearly two in three ad buyers use generative AI for video creative. Those buyers expected a third of their ad assets to involve it in 2026, rising to 43% by 2027.",
-        "The returns look encouraging too. Among marketers in the Wyzowl survey who use AI for video, 78% say it has cut production time, 71% say quality has improved and 66% say costs have fallen. We have looked before at how AI changes the unit economics of video marketing , and these numbers point the same way.",
-        "People still do most of the work, though. Only 26% of those marketers use AI to generate complete videos. Ideas, captions and scripts are far more common uses, and 57% say their videos are made mostly or almost entirely by humans. The best tool is often the one that removes the slowest step in a process you already have.",
-        "Source: company pricing and product pages, checked on 27 December 2026. Currencies are those shown to us, and seasonal offers are excluded.",
-        "Adobe’s strongest argument is about rights. It says videos made with its own model are designed to be safe for commercial use, and eligible enterprise customers can receive legal cover for selected outputs.",
-        "Firefly also offers outside models, including Google Veo, Kling, Luma and Runway. Different terms can apply to those, so a team choosing Firefly for legal comfort should check which model produced each clip. The Standard plan allows up to 20 five-second videos a month.",
-        "Akool’s video generator tackles a familiar annoyance. One model handles motion well, another is better with faces, and a team ends up paying for several. Akool puts a long list of them behind one login, including Seedance, Kling and Google Veo, with text-to-video and image-to-video creation."
-      ],
-      "post": "posts/techbullion-best-ai-video-generators-in-2027-7-2026-12-28.html"
-    },
-    {
-      "title": "Pixazo Launches Limited-Time Offer on Muse Video 2.0, Meta's Video Generation API",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaHNsV1dJcmswNHJrejdTRUVaajRaTGpiV2U5RFhkS0RuLThJd3JBZHlLVjd3YVNLVHVDX1ZrQWJYTHRjQ1pBT25UaklCMHBBd0owSl9WS3ZBbGc3Qkl4LTJrWVhxc0RGaDVzYlJlNERaWURpRjhKUW40alZhcVFZMFhwZkxlanJDZXl3aldQZUxCcktHNC1Fdkt2dw?oc=5",
-      "source": "openPR.com",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 10:26:44 GMT",
-      "excerpt": "",
-      "body": [
-        "Image: http://www.abnewswire.com/pressreleases/wp-content/uploads/2026/12/2025 ↗",
-        "\"Muse Video 2.0 is one of the most versatile video APIs on the platform - text, image, reference and audio inputs, six aspect ratios, editing and extension, all with a built-in soundtrack. This offer makes it the right time to start building with it or to scale what you already have.\" - Abhinav Girdhar, Founder and CEO, Pixazo",
-        "Pixazo is offering significantly reduced pricing on Muse Video 2.0 for a limited time - giving developers and creators a lower entry point to build with Meta's video generation API, which produces audio-ready clips up to 30 seconds across six aspect ratios.",
-        "NOIDA, Uttar Pradesh, India - December 24, 2026 - Pixazo announced a limited-time promotional offer on Muse Video 2.0 API [ https://www.pixazo.ai/models/muse-video ↗ ], Meta's video generation API available on the platform. For a limited period, developers and creators can access Muse Video 2.0 at substantially reduced per-second rates, making it one of the most cost-effective times to build or scale video generation workflows on Pixazo.",
-        "Muse Video 2.0 by Meta generates video clips with built-in soundtracks from 4 to 30 seconds at 720p, 24 frames per second, across six aspect ratios including 16:9, 9:16 and 1:1. In addition to text-to-video, the API supports image-to-video - where a supplied first frame anchors how the clip opens - reference-to-video using reference images, video clips or audio files to guide the output, scene and prompt-driven video editing, and video extension to continue an existing clip. The soundtrack is included in every output at no additional cost.",
-        "The reduced rate applies to all Muse Video 2.0 task types - text-to-video, image-to-video, reference-to-video, video editing and video extension - billed per second of output video as usual. No code changes are required; developers already using Muse Video 2.0 on Pixazo automatically benefit from the lower rate during the promotional period.",
-        "Muse Video 2.0 is suited to a wide range of production workflows: social media content across portrait and landscape formats, product and brand videos, scene-driven narrative clips, and video editing pipelines that need to modify or extend existing footage programmatically. The promotional pricing lowers the cost of experimentation and production scale alike.",
-        "Muse Video 2.0 is accessible via the Pixazo API [ https://www.pixazo.ai/models ↗ ] with a single API key, alongside the platform's full catalog of image, video, audio and 3D generation APIs. The promotional rate is live now and available for a limited time. Developers can visit the Muse Video page on Pixazo to review the current pricing and get started."
-      ],
-      "post": "posts/openpr-pixazo-launches-limited-time-offer-on-muse-2026-12-28.html"
-    },
-    {
-      "title": "Inside How GPJ Previsualizes Global Events with Runway",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQR2psb1ZodzNtMklzRTdOd1RsMkJYaUJfX3dCNVE2RW1WZ0FtSmhoVkswbWZ0UjdQSElyRXV3WnBqZHEtMnQyX04wR0FLZw?oc=5",
-      "source": "Runway",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 08:14:12 GMT",
-      "excerpt": "",
-      "body": [
-        "Frequency a new event happens across GPJ’s 30+ offices",
-        "Project Worldwide is the employee-owned network behind 13 agencies, among them George P. Johnson (GPJ), the experience marketing firm that delivers a new event somewhere in the world roughly every two hours across more than 33 offices. Work at that scale means nailing every touchpoint, every sightline and every material before an event is put in motion. It also means helping a client actually imagine themselves navigating the space to get them closer to signing off. With Runway, GPJ is exploring new ways to bridge the distance between imagination and reality, accelerating visualization, expanding creative possibilities and helping clients experience the future before it's built.",
-        "Experiential marketing has always required a particular kind of imagination. Unlike a film or an advertising campaign, an experience is not something audiences simply watch. It's something they enter, navigate and actively participate in. Every architectural detail, interaction, material and sightline contributes to the story.",
-        "GPJ is the largest agency in Project Worldwide’s network and has been staging experiences since 1914. On a mission to help customers experience excellence, its objective when pitching potential clients is twofold. First, transform a brief into a room a client can walk into, whether that’s a launch, a summit or a sales conference. Then, convince them it’s something worth creating.",
-        "Jorge Narváez-Arango, SVP and Head of Creative for EMEA and India, leads over 100 creatives across six different time zones: architects, 3D and experience designers, motion designers, creative technologists, UX designers. That range gives GPJ the ability to own the whole arc of an experiential activation, from strategy and creative through fabrication, production and the live event itself. It all starts with a vision a client can see.",
-        "Trained as an architect with a Master's in Design and Production from Harvard, Narváez-Arango has witnessed the evolution of visualization technology firsthand, from hand drawings and early CAD systems to sophisticated rendering engines, real-time environments and now generative AI. “Throughout my career, the tools of creativity have constantly evolved, from the drawing board to real-time rendering and now generative AI,” he explains. “What hasn't changed is the importance of the idea. The tools simply expand what's possible, and the creatives who embrace them can push those ideas further.”",
-        "While traditional visualization remains essential to designing and delivering physically accurate environments, the process can be time-intensive. Developing detailed models, applying materials, setting lighting conditions and creating cinematic animations often requires significant production effort, sometimes before the client has even committed to the concept."
-      ],
-      "post": "posts/runway-inside-how-gpj-previsualizes-global-events-with-2026-12-28.html"
-    },
-    {
-      "title": "HeyGen Review 2026: Features Tested, Pros and Cons, Alternatives",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1FWElTVl9tZzg3MGdicUFXTXMxR2QycnVkVFlPLWdZcjJJalZ4eWNDNVRsLUxHNWxyQmlOcERldWkyZVZ6UnBXeGFZS3J4V00?oc=5",
-      "source": "Techiexpert.com",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 07:30:06 GMT",
-      "excerpt": "Read our HeyGen review covering features, pricing, pros and cons, and alternatives. Find out what it does well and whether it's worth using."
-    },
-    {
-      "title": "Best AI Song Generator for 2027: MakeBestMusic, Suno, Udio & Top Tools Compared",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOckl6UFlnYW9WY0tseEFRNlI5Y1QzVjZUMU92ZEk5QmZIQzAtNU4xQXFRSjFXSldFZGQ5dG41Yjl2ZkktazIxUV9abFN3Y2F5aHV1WUNnUnRBWm4xUGR4UUFjN2NOejlqSlNCTU45cUpzdmRVYk8yeUtDS1RPY1J1cXMxeGJyenQ1cWlvOVZ2RlluQkxfelU3MVJ2bDlKRUZvZ3JnNFdQM3RXS3Zk?oc=5",
-      "source": "AllHipHop",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 07:00:25 GMT",
-      "excerpt": "",
-      "body": [
-        "From generating realistic vocals to separating beats and securing commercial rights, six leading AI music generators are changing how independent artists and producers create, edit and release music heading into 2027.",
-        "AI music platforms have moved well past novelty loops. Heading into 2027, independent artists, beatmakers, podcasters, and video creators are asking much sharper questions than they were a year ago: Which tool actually delivers natural vocals over custom lyrics? Can I pull stems into a DAW? And what do the commercial rights really cover once a track goes live on YouTube or streaming platforms?",
-        "After comparing the major platforms shaping the space&mdash;including MakeBestMusic , Suno , Udio , Beatoven.ai , Mubert , and AIVA &mdash;there is no single tool that fits every workflow. If you want an all-in-one best AI song generator that pairs full vocal track creation with 12-track stem separation, MIDI export, 62-language track translation, and a downloadable Commercial License PDF on paid plans, MakeBestMusic stands out as the most complete production suite. Meanwhile, Suno remains a fast starting point for casual prompt-to-song sketching, Udio appeals to tinkerers who like section-level inpainting, and Beatoven.ai , Mubert , and AIVA still serve specialized instrumental niches.",
-        "For artists and creators who want more than a single stereo MP3 out of an AI prompt, MakeBestMusic is built like an end-to-end audio workstation in the browser. You can start generating and auditioning tracks online with free signup credits&mdash;no credit card required&mdash;across three clear modes: Simple (text prompt to full song), Custom (your own lyrics, style tags, and optional Reference audio guidance), and Inspo (fast creative sparking when you hit writer&rsquo;s block).",
-        "What separates MakeBestMusic from prompt-only generators is what happens after you get a hook you like:",
-        "Suno remains the most recognizable name in generative music, and for good reason. Drop a short text prompt or custom lyrics into its interface, and the v5 model produces catchy, radio-style drafts with vocals in seconds. The addition of Suno Studio also gives users a lightweight in-browser space to tweak sections without immediately exporting, and its mobile app makes capturing ideas on the go effortless.",
-        "That said, creators planning commercial releases need to pay close attention to Suno&rsquo;s licensing terms following major-label settlements: commercial rights apply strictly to tracks generated while on an active paid tier and do not apply retroactively to free-tier drafts. Monthly credits also expire without rolling over.",
-        "Udio built a loyal following among producers who prioritize instrumental texture and granular control. Its timeline-style workflow lets you extend tracks in segments and use inpainting to fix a specific bar or vocal line without regenerating the entire song."
-      ],
-      "post": "posts/allhiphop-best-ai-song-generator-for-2027-makebestmusic-2026-12-28.html"
-    },
-    {
-      "title": "Flova Launches Koda, an AI Video Editor for Creating Professional Visual Effects Without Opening After Effects",
-      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOVFdzcFZveDBCRWk1QVZ6R21WOVE4THFmcnJ6bzFrSU1PaGtERXBaU1J3eHdwN3h1dE1YMThnUVVfSVFrTi03dzV2bFJubjg4eHpIa1hWMDYwaDNQU0o3d0M5VFBuQ3IxMkg4cTlhX1dCUHdUSGhlQ1hGa3Z3Nk5kckkwOUxmdUZSMkN3aGdyV1d5WGkwYi1vekhucFlTVkNkYzVWTVVBN21mZFRJbFZmQW50RTUwUG9DVHhQR0R3aC0xMjVPYnpfeTd5SXNENmdtYUVoWW15Q19vclJfaEpHN0NoVXA5S0R6dko1dFRVQUthS2lBMGhQcFA1cGZiMUZKbkdtcjAyN3VDelRhMV95MWd3eHhZWXkx?oc=5",
-      "source": "Business Insider",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 06:31:00 GMT",
-      "excerpt": "",
-      "body": [
-        "SINGAPORE, Dec. 28, 2026 (GLOBE NEWSWIRE) -- On December 28, 2026, Flova , an AI video creation platform, launched Flova Koda , a desktop AI video editing agent designed for content creators, filmmakers, and production teams. Koda enables creators to produce After Effects–style visual effects, design professional motion graphics, and make precise adjustments by selecting specific areas directly on the video frame.",
-        "Powered by Flova Agent, Koda can analyze raw footage, develop an editing plan, and complete the edit based on natural language instructions. The application brings video editing, visual effects, and professional post-production into a single desktop workspace.",
-        "Extending AI Video Creation into Post-Production",
-        "As generative AI makes video content easier to produce, creators face a growing challenge in managing and assembling material from different sources. A single project may involve hours of recorded footage, AI-generated visuals, scripts, voiceovers, and music, all of which need to come together in a coherent narrative.",
-        "After the basic edit is complete, post-production work such as animated text, visual effects, motion graphics, and transition design still requires creators to master professional software and spend considerable time adjusting animation timing, visual layers, and frame details.",
-        "Flova developed Flova Koda to meet these creative needs. Drawing on its experience with AI agents in video generation, Flova brings AI's understanding of creative intent to desktop video editing, allowing creators to express their desired visual results directly through natural language, reference material, and on-screen annotations.",
-        "From Automated Editing to Professional Post-Production",
-        "Many AI video editing tools focus on automating individual tasks such as footage selection, automatic captions, and talking-head editing. Koda goes beyond video editing to extend AI into professional post-production, including visual effects, motion graphics design, and video packaging.",
-        "Creators can provide raw footage, scripts, and reference videos and describe their intended audience and creative direction. Flova Agent analyzes visuals, audio, and transcripts together, arranging shots and adjusting pacing to the project's needs.",
-        "When creative needs are unclear or revisions involve substantial structural changes, the agent can first propose an editing plan for the creator to approve before carrying it out.",
-        "Koda enables creators to produce complex motion graphics and visual effects traditionally created in Adobe After Effects (AE), using natural language instructions and reference videos. Creators can import reference material and specify the desired visual style, animation timing, or transition effects. The AI agent creates them in the context of the current project and refines them based on feedback."
-      ],
-      "post": "posts/markets-flova-launches-koda-an-ai-video-editor-2026-12-28.html"
-    },
-    {
-      "title": "What the Heck Happened to Coolio’s YouTube Account? Late Rapper’s Channel Overridden with ‘AI Slop’",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMUxLdXY2QW9ENllScFkxYk1MSjVkX3EtS1p3RFI1OHNZbEQ4Y0pMUnVFb0tJWVhhUzFnTVZwVkVHUndNVzBaLWZtazdRblRzX1RSLUg3QWUxUmUtdm5pUVh5RTc4eU5XMmdySXhtZXFwVno4ejNPa0VmdU1HUFFuMA?oc=5",
-      "source": "Digital Music News",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 05:49:45 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Higgsfield Launches Genkai Video-to-Anime Tool",
-      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWWstTzBmVFRTNEl0TnRZV3NvOEI5cGtmdV9vNmtYNXdRazJtem5SaUJxWHhCMFAtYklzTGVmUmZvTnY5blV6TUkzV0VvRkJ6ZnpYWnZNMU5wRVBBN0tiSlBlRkdDazlpbDJDTTZ5bmJrZU1hODU4V1p4WmJpTWFncTV3?oc=5",
-      "source": "remio",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 05:21:13 GMT",
-      "excerpt": "",
-      "body": [
-        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
-        "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
-        "Higgsfield introduced Higgsfield Genkai on December 27, 2026, promising anime remakes with dozens of styles rather than a simple change in appearance. The company says users can customize characters and locations while adding new camera angles and impact frames, brief images that emphasize dramatic action. That combination puts the launch between video conversion and creative reinterpretation.",
-        "The distinction matters because preserving a performance and reinventing its presentation are different jobs. A creator might want the same gesture, expression, and timing in an animated setting. Another might want a loose adaptation with more dramatic staging. Genkai’s announcement brings those ambitions together, without establishing how consistently the product balances them.",
-        "Runway’s Aleph provides a useful reference: existing footage becomes material for further generation, rather than a finished recording receiving conventional edits. Higgsfield adds an anime focus and an alternative entry point through Claude. The central question is how much usable creative control survives when software starts reinterpreting footage.",
-        "The announcement positions existing video as the starting point for an anime remake, with room to change its visual direction.",
-        "According to Higgsfield’s video-to-anime announcement , Genkai combines style selection, character customization, location changes, and new viewpoints. The company also announced access through its platform and through Claude using Higgsfield MCP. Free access applies to new users in selected countries, according to the post.",
-        "These are company descriptions of the product. They establish what Higgsfield is offering, rather than an independently measured standard for output quality. The announcement does not establish that every supported input produces a coherent result or that every creative change preserves the original performance.",
-        "The practical shift is the relationship between source footage and the finished scene. A conventional visual treatment usually leaves the underlying shot recognizable. An anime remake that introduces a different viewpoint takes greater interpretive freedom. It must decide what the scene should look like beyond the recorded perspective.",
-        "That expands the creative brief. A person moving through a room can become the basis for another character moving through another environment. The source supplies a performance reference, while the requested transformation supplies a new visual identity. The resulting video must make those elements feel connected."
-      ],
-      "post": "posts/remio-higgsfield-launches-genkai-video-to-anime-tool-2026-12-28.html"
-    },
-    {
-      "title": "Why AI Coding Agents Are Creating 4 New Markdown Files in Your Repo - YouTube",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9VTm0yU29vMi1HS1JyLWdacFRqRXI5Z09pdElGek1VWFJ4YWFZanlkeGpleU1UTEJ2TTZV?oc=5",
-      "source": "Howl.Link",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 04:30:20 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Want to Make Viral Reels? These 7 AI Video Editing Tools Can Transform Your Content",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNdWtZc0lwR3JUVFFXZ3IxbXdpVXIwS05uT08wXzZibDJBZjdYUUo2Mm5McFZGTTVNN0dpdGlXZzRmMmFsUUY5a2pVbDZXQ0hDdlVaY3B3cmRSSkkyUEphSGV1VmdZckVyRUVOc2hHTXpzWDJ0VUg4Z1pOSTRHNnk0d0VibFlpZG1fV0RKZ2hVLTNfVmUxUGZjaTdJZFBHendYTmk4SGVfV0FVQVR2UmRSdU9xdjNDOWlEWEhsSXFTSQ?oc=5",
-      "source": "Sakshi Post",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 03:50:22 GMT",
-      "excerpt": "",
-      "body": [
-        "Creating engaging Instagram Reels and YouTube Shorts has become easier with Artificial Intelligence (AI). Content creators no longer need professional editing skills or expensive software to make attractive videos. AI-powered editing applications can help users add effects, generate captions, improve video quality and create smooth transitions. Here are seven useful AI video editing tools that can make content creation faster and simpler.",
-        "1. Canva: Create Videos Easily Canva is a popular choice for beginners and social media creators. Its AI features help users turn photos and video clips into engaging content. Ready-made templates, music, transitions and text options make video creation simple.",
-        "2. Adobe Premiere: Professional Video Editing Adobe Premiere offers advanced editing options for creators who want professional results. Users can trim clips, add multiple layers, improve audio quality and generate captions. It also provides creative tools for producing high-quality videos.",
-        "3. Filmora: Add Attractive Effects Wondershare Filmora combines traditional editing tools with AI features. It offers automatic captions, background removal, video enhancement and ready-made templates. These options help creators produce visually appealing videos with less effort. 4. VN Video Editor: Create Trendy Reels VN Video Editor is a useful mobile application for short-form content. It supports multi-layer editing, beat synchronisation, transitions and animated captions. Its simple interface makes it suitable for beginners.",
-        "5. InShot: Edit Videos on Your Phone InShot allows users to edit videos directly on their smartphones. Creators can trim clips, add background music, insert text, apply filters and adjust video speed. It is useful for everyday social media editing.",
-        "6. PowerDirector: Improve Video Quality PowerDirector provides advanced editing features such as video stabilisation, slow-motion effects, overlays and transitions. Its AI-powered tools also help users enhance videos and experiment with creative effects.",
-        "7. Adobe Express: Design Engaging Videos Adobe Express helps creators produce attractive videos using ready-made templates, animations, graphics and text. It is particularly useful for promotional videos and social media content.",
-        "These seven applications simplify video editing and save valuable time. Choosing the right tool depends on editing requirements, budget and experience. However, creative ideas and quality content remain essential for attracting viewers and growing on social media."
-      ],
-      "post": "posts/sakshipost-want-to-make-viral-reels-these-7-2026-12-28.html"
-    },
-    {
-      "title": "The HackerNoon Newsletter: Build a Clause-Level Policy Change Log Before Writing the Summary (12/27/2026)",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5QazdKUHYzN1FDeW55b2JMd1AzeGozUXdxeHQwUjZRT1doWFowSTUyZXAwbU0yeWgtdFByaXgtbGVrbU5kMC1CdW1ZZFFHbFVJTHktRF9qSQ?oc=5",
-      "source": "HackerNoon",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 02:44:52 GMT",
-      "excerpt": "",
-      "body": [
-        "Get Hacker Noon's top homepage stories delivered to your inbox every day at noon",
-        "🪐 What’s happening in tech today, December 27, 2026?",
-        "The HackerNoon Newsletter brings the HackerNoon homepage straight to your inbox. On this day, we present you with these top quality stories. From React Compiler Flagged Hundreds of Problems in Our Next.js App: Heres How Were Cutting Them Down to Build a Clause-Level Policy Change Log Before Writing the Summary , let’s dive right in.",
-        "By @suijishadoux [ 5 Min read ] Derive policy summaries from a clause-level change register that preserves moved text, threshold edits, exceptions and missing attachments. Read More.",
-        "By @knightbat2040 [ 7 Min read ] Practical lessons from building a local-first Linux security monitor using Python, FastAPI, network discovery, threat detection and nftables. Read More.",
-        "By @zbruceli [ 24 Min read ] AI can now make a sitcom for less than a movie ticket. It still cant do a 3-second pause. Two AI video tools, one comedy sketch, $18.05, every failure logged: Read More.",
-        "By @philipellis [ 5 Min read ] React Compiler flagged hundreds of diagnostics in our Next.js app Read More.",
-        "It's been said that writing can help consolidate technical knowledge , establish credibility , and contribute to emerging community standards . Feeling stuck? We got you covered ⬇️⬇️⬇️",
-        "ANSWER THESE GREATEST INTERVIEW QUESTIONS OF ALL TIME",
-        "We hope you enjoy this worth of free reading material. Feel free to forward this email to a nerdy friend who'll love you for it.See you on Planet Internet! With love, The HackerNoon Team ✌️",
-        "The HackerNoon Newsletter: Why Detectors Trained on GANs Miss Sora and Veo Videos (12/26/2026)",
-        "The HackerNoon Newsletter: Meta’s Muse Charm Is a $299 Exercise in Redundancy (12/28/2026)"
-      ],
-      "post": "posts/hackernoon-the-hackernoon-newsletter-build-a-clause-level-2026-12-28.html"
-    },
-    {
-      "title": "YouTube Implements New Policy to Curb AI-Generated Music",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9tSGxEMGtYcXBlRUpzc1VkdmxSSlV4WXFzYnc2amp1WW5MTlBuVDgtYVdzTW5fcmdCNlIwcUF0RnhYa2lsZlZVZlRpc2pDQzJDRU9jaXRKV1RHQ2JQcW15d0dvdlJ3S3I1OFRiUDNWdU5HY3g0WEE?oc=5",
-      "source": "Ratopati",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 01:48:29 GMT",
-      "excerpt": "",
-      "body": [
-        "Kathmandu. As the trend of uploading AI-assisted new songs and music created with the help of AI on YouTube has increased, YouTube has started to curb AI songs and music. While voices are being raised that real creators and artists are directly suffering from the encroachment of technology on human creation, hard work, and voice, YouTube has brought a new policy.",
-        "According to the new policy, YouTube will not provide royalty from 'YouTube Premium' and 'YouTube Music' subscriptions for songs and music made entirely by AI, effective from December 2026.",
-        "YouTube has taken this step to control the rampant production and distribution of AI in music. Celebrity digital content manager Rajendra Aryal said that the company has put forward three new arrangements with the objective of protecting the creative rights and income of real artists and preventing the misuse of AI.",
-        "According to him, YouTube has tightened its policy in a timely manner to stop the uncontrolled flood of content in the name of technology and to protect the rights and creative future of genuine musicians.",
-        "According to Aryal, YouTube will not include music created entirely by AI in the distribution of subscription income. Such songs can earn income from advertisements, but a policy has been brought in that they will not have a share in the common royalty fund paid to real musicians.",
-        "'The main objective is that the subscription amount paid by customers for music on YouTube should reach the actual music creators and artists,' Aryal said, 'New technology is also being introduced to identify songs that imitate artists' voices using AI.'",
-        "Now artists can also request to remove content where their voice has been imitated, and there is no restriction on songs made by humans, he clarified.",
-        "YouTube has not adopted a policy of removing all AI-generated music from the platform. Its strategy appears to be to keep the creative use of technology open and only control activities that affect artists' rights.",
-        "'YouTube's objective is not to discourage new creations but to keep their use within appropriate limits,' Aryal adds, 'No user will be deprived of earning income or having their content recommended just by using AI tools to create music.'",
-        "He says that since YouTube itself is developing AI music production technology, the company's policy is focused on preventing misuse rather than rejecting the technology. He mentioned that YouTube is rapidly revising its policies, and a system has been created to disclose AI content at the time of upload, and the current policy does not apply to video content or TikTok etc.",
-        "This move by YouTube has boosted the morale of creators in the Nepali music industry who have been suffering from AI. Creators who have been suffering from the theft and imitation of their creations for a long time have taken this as a positive start."
-      ],
-      "post": "posts/english-youtube-implements-new-policy-to-curb-ai-2026-12-28.html"
-    },
-    {
-      "title": "First-Gen AI Video Unicorns Trapped in Low-End Assembly-Line Grunt Work: Failing to Outcompete Seedance and Industry Leaders",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBKS3c4Q1ZDYWxxbFExdVdRLXVKbk1yV2Z3Wi1VbXdZZTVQX04wZHFHSGZ6RGFOdXBrMmNRTnd5eG1sUUU0OXZza25vckhvNWJISmw0?oc=5",
-      "source": "36Kr",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 01:21:46 GMT",
-      "excerpt": "",
-      "body": [
-        "It's been a long time since we've seen video models compete so fiercely!",
-        "First came MAGI-2, which burst onto the scene in November, followed by HappyWan launched by Alibaba in early December, Kling 4.5 Preview, and Seedance 2.6 arriving on the battlefield one after another.",
-        "The last time we saw such a chaotic melee of rivals was way back in 2024, when Runway, Luma AI, Stability.AI... those once-star startups, I wonder how many people still remember them today.",
-        "If you open the official website of Runway now, you will find that in the navigation bar that used to be full of cinematic blockbusters, a formal Robotics page has been added, which clearly prices robot control, simulation testing and training data augmentation. Runway, the star company that first rose to fame with AI video generation, recently open-sourced a robot model.",
-        "This model is called Praxis-1, and it is no longer responsible for generating stunning videos. Runway has directly deployed it in three different forms of machines: humanoid robots, 6-axis industrial robotic arms, and dual-arm robots for moving goods in warehouses, to simultaneously predict \"what will happen next in the scene\" and \"what action the robot should take\".",
-        "In fact, it's not just this company. The first batch of AI video stars who were shouting \"to subvert Hollywood\" a few years ago have now moved from virtual to real, and begun to teach robots to fold clothes, grab cups and install auto parts in the real world.",
-        "Praxis-1 is a 270-billion-parameter Mixture of Experts (MoE) model. Its logic is very simple: the robot's camera captures the scene in front of it, the model first generates a short video of the future in its \"mind\", and then a dedicated motion module translates this \"imagined scene\" into joint instructions that the robotic arm can understand.",
-        "For example, when receiving the instruction \"turn the cup upside down on the tray\", the model will first make up the continuous scene of the cup being picked up, flipped and put down, and then break it down into the movements of the robotic arm; after the robot executes a short segment and sends back the new scene, the model continues to imagine the subsequent content.",
-        "Who could have imagined three years ago that Runway would be doing this?",
-        "Back then, Runway was a top-tier star that stood out head and shoulders above the rest on the generative AI track. It was not only one of the early behind-the-scenes promoters of the open-source image generation revolution Stable Diffusion, but its tools also helped *Everything Everywhere All at Once* win the Oscar for Best Picture.",
-        "The classic \"stone\" scene in the movie used Runway tools to assist in matting",
-        "Gen-2 launched in 2023 directly ignited the global boom of \"text-to-video\". In June of the same year, it received $141 million in joint investment from Google, NVIDIA and Salesforce, and its valuation soared to $1.5 billion — at that time, Runway was the synonym for \"Hollywood in the AI era\"."
-      ],
-      "post": "posts/eu-first-gen-ai-video-unicorns-trapped-in-2026-12-28.html"
-    },
-    {
-      "title": "2024 Hottest Trending Career: 3 AM Work Shifts & Rumored 7-Figure Annual Income – The Overhyped Viral Job Taking Social Media by Storm",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5TUjNwLTY0endSR0xCT2ZIWEtoc2wzOWk5SGJMQUUxOVh2VUdxOEMwWVB6X1dSdVVGNk9jX2o2NW5tNnVsT1dCbVZyVjlsU3V5YzVN?oc=5",
-      "source": "36Kr",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 01:11:45 GMT",
-      "excerpt": "",
-      "body": [
-        "In the folklore of \"ordinary people defying their fate with AI\", AI content creators are arguably the hottest trend of this year. Some claim that they earn 100,000 yuan per month, while others regard them as the next dividend of the self-media industry.",
-        "But when you zoom the camera back to their real lives, what you see may be the night shift routine that they only dare to start working at 3 or 4 a.m. when computing power is cheaper, the computing power bills paid in advance via Ant Credit Pay, or a sober self-warning: \"This line of work may only last for a year.\"",
-        "They caught up with the most popular trend, and were also the first to demystify it. However, in this job with an uncertain future, they have experienced more professional freedom than in the past.",
-        "Up to now, some people may not have downloaded any short drama app yet, but almost no one has not watched AI videos. The inheritance war of the Fruit Family, the roadside stall that \"does not cause heartburn after eating\", life in the doomsday world, AI cats and dogs that can talk, the gender-swapped Draco Malfoy falling in love with Harry Potter... All these popular video themes are created by AI content creators.",
-        "The quality of AI videos has undergone qualitative changes in the past six months with the iteration of AI tools. A large number of high-quality AI content has emerged, and it has become a reality that one single person can produce high-level creative works.",
-        "Along with the explosive popularity of AI videos, on social media platforms, the narrative that \"ordinary people completely change their fate by working as AI content creators\" pops up almost every month — a graduate from a second-tier university made AI videos with tens of millions of views, an unemployed person gained 100,000 followers after becoming an AI content creator, or some AI content creator earned 100,000 yuan a month after going viral.",
-        "AI content creator @Mao Zizi was once one of the protagonists in these stories. Regarding these rumors, Mao Zizi told *New Weekly* helplessly in an interview, \"There is a lot of exaggeration.\"",
-        "Mao Zizi's account currently has more than 2 million followers across all platforms. (Photo/@Mao Zizi)",
-        "In public discourse and in the imagination of many people, the profession of AI content creator, backed by the soaring AI trend and supported by the mature internet industry, seems to be a new entry point for ordinary people to achieve a counterattack in life. After hearing so many such stories, we can't help but wonder: Is that really the case? How much survivorship bias is there in these stories? What stage has the current industry evolved to? What is the difference between creating content with AI and being a real-person content creator?",
-        "With these questions, we interviewed several AI content creators, trying to restore the real state of working as an AI content creator."
-      ],
-      "post": "posts/eu-2024-hottest-trending-career-3-am-work-2026-12-28.html"
-    },
-    {
-      "title": "5 Lessons From 2026 for Tech Brands That Want to Go Viral on YouTube",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSnUza1JnNmJUZVpxcFBWd1lab1duQk41X0pCbHNOLXdfVkNMYVM5S2RPOThHMl9HUTd0dmJrNU8xZWQtZ2VnQ3lsWmtPZHh0a0NEaHNuM2d1UEtZWGcyTE1KZHl0T25aeVYybDJNXzlHS285RFIzby00RGFPUWcwT1J3T2ozd2FpYzY3Nw?oc=5",
-      "source": "Analytics India Magazine",
-      "category": "ai",
-      "date": "Sun, 27 Dec 2026 23:30:00 GMT",
-      "excerpt": "",
-      "body": [
-        "Takeaways drafted with AI from the article text.",
-        "Technology companies in India spent 2026 learning that their buyers watch video. Fewer learned what kind. AIM Network, AIM 's YouTube channel, published 2,893 videos this year, from daily news explainers to hour-long conversations with company leaders. Some of those were made with brands. All of them leave a public trail of views, likes, and comments.",
-        "YouTube's watch-time and retention figures are not in AIM's dataset, so we use likes and comments per view as a proxy for whether people stayed and cared. In line with AIM Video's policy, we do not name the companies that worked with us; we describe them.",
-        "The channel's daily news show, Front Page, carried 2,179 of the year's videos and 19.6 million views, 88% of the total. AIM's named shows then varied widely, from the GCC Insider series at 17,484 average views to The AI Talk Show at 1,529.",
-        "Company stories travelled furthest when they sat inside those shows. A Simulated Reality conversation with the head of an analytics services company drew 109,509 views. A GCC Insider episode on a US financial services firm's India capability centre drew 60,611.",
-        "A two-part Tech Talk tour of a chip assembly and test plant drew 38,405 and 34,503.",
-        "The lesson for brands is about distribution, not production values. A show that already has subscribers, a schedule and a recognisable format gives a company story its first few thousand viewers for free.",
-        "The best-performing playlists in 2026 were organised by subject, not by guest. India AI Policy Watch averaged 18,836 views across 19 videos. India's Chip Buildout averaged 15,674 across 25.",
-        "The GCC Insider series, which followed stories such as GCCs stuck at the AI pilot stage , averaged 17,484 across 30; its explainer on that report drew 63,352 views.",
-        "Brand stories that rode a live debate did best. An episode with a global consultancy's partner on how much tech value India's GCCs capture drew 32,788 views. A conversation with the chief of an Indian data-centre company, set against hyperscaler spending, drew 17,958 with 328 likes. Buyers search for the argument, then find the brand inside it. Data on that market sits in GCC Explorer , and the leaders themselves meet at the AIM GCC Summit .",
-        "Point Break, the debate show hosted by Antara Gupta, published 68 episodes between 25 May and 26 November. They drew 371,617 views and 670 comments, 1.8 comments per 1,000 views. Simulated Reality's long-form conversations drew more views per episode, 9,468 on average, but just 0.46 comments per 1,000.",
-        "For a brand, comments are a rough sign that an argument landed. They also signal to YouTube that a video is worth recommending. A guest who takes a position and faces someone who disagrees gives viewers a reason to respond. A guest who recites a product roadmap does not."
-      ],
-      "post": "posts/analyticsindiamag-5-lessons-from-2026-for-tech-brands-2026-12-27.html"
+      "date": "Thu, 24 Dec 2026 22:32:42 +0000",
+      "excerpt": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and…"
     }
   ]
 }
