@@ -84,47 +84,49 @@
   </section>
 
   <section class="calc-section">
-    <div class="wrap calc-grid">
-      <div class="card calc-form">
-        <h2 class="form-title">Run the test</h2>
-        <p class="form-note">The test downloads one 12 MB block and uploads a 2 MB block to Cloudflare's public speed-test endpoint. It takes about 10–20 seconds and uses about 14 MB of data.</p>
-        <button class="btn" type="button" id="st-start">Start speed test</button>
-        <div class="st-bar-wrap" aria-hidden="true"><span class="st-bar" id="st-bar"></span></div>
-        <p class="live-result" id="st-status" aria-live="polite">Ready when you are.</p>
-        <p class="form-note">Nothing about your connection is stored: the numbers stay on this page until you leave it.</p>
+    <div class="wrap post-layout">
+      <div class="calc-grid">
+        <div class="card calc-form">
+          <h2 class="form-title">Run the test</h2>
+          <p class="form-note">The test downloads one 12 MB block and uploads a 2 MB block to Cloudflare's public speed-test endpoint. It takes about 10–20 seconds and uses about 14 MB of data.</p>
+          <button class="btn" type="button" id="st-start">Start speed test</button>
+          <div class="st-bar-wrap" aria-hidden="true"><span class="st-bar" id="st-bar"></span></div>
+          <p class="live-result" id="st-status" aria-live="polite">Ready when you are.</p>
+          <p class="form-note">Nothing about your connection is stored: the numbers stay on this page until you leave it.</p>
+        </div>
+
+        <div class="results-panel">
+          <div class="results" aria-live="polite">
+            <div class="result-card result-card--main">
+              <span class="result-label">Download</span>
+              <strong class="result-num" id="st-down">—</strong>
+              <span class="result-sub" id="st-down-sub">megabits per second</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Upload</span>
+              <strong class="result-num" id="st-up">—</strong>
+              <span class="result-sub" id="st-up-sub">this is what matters for video</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Ping</span>
+              <strong class="result-num" id="st-ping">—</strong>
+              <span class="result-sub">round trip, lower is better</span>
+            </div>
+            <div class="result-card">
+              <span class="result-label">Jitter</span>
+              <strong class="result-num" id="st-jitter">—</strong>
+              <span class="result-sub">how steady the ping is</span>
+            </div>
+          </div>
+          <p class="result-note" id="st-note">Your speed to the nearest test node — the same thing every browser speed test measures. Wi-Fi distance, other devices on the network and the time of day all move the number.</p>
+        </div>
       </div>
 
-      <div class="results-panel">
-        <div class="results" aria-live="polite">
-          <div class="result-card result-card--main">
-            <span class="result-label">Download</span>
-            <strong class="result-num" id="st-down">—</strong>
-            <span class="result-sub" id="st-down-sub">megabits per second</span>
-          </div>
-          <div class="result-card">
-            <span class="result-label">Upload</span>
-            <strong class="result-num" id="st-up">—</strong>
-            <span class="result-sub" id="st-up-sub">this is what matters for video</span>
-          </div>
-          <div class="result-card">
-            <span class="result-label">Ping</span>
-            <strong class="result-num" id="st-ping">—</strong>
-            <span class="result-sub">round trip, lower is better</span>
-          </div>
-          <div class="result-card">
-            <span class="result-label">Jitter</span>
-            <strong class="result-num" id="st-jitter">—</strong>
-            <span class="result-sub">how steady the ping is</span>
-          </div>
-        </div>
-        <p class="result-note" id="st-note">Your speed to the nearest test node — the same thing every browser speed test measures. Wi-Fi distance, other devices on the network and the time of day all move the number.</p>
-      </div>
+      <aside class="post-side" aria-label="Advertisement">
+        <div class="ad-slot post-side-ad"><span>Advertisement</span></div>
+      </aside>
     </div>
   </section>
-
-  <aside class="ad-slot wrap" aria-label="Advertisement">
-    <span>Advertisement</span>
-  </aside>
 
   <section class="calc-section">
     <div class="wrap calc-grid">
