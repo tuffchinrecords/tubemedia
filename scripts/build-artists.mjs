@@ -329,7 +329,7 @@ rows.forEach((r) => {
     weekSlug || weekLabel
   ].join(','));
 });
-await writeFile(new URL('../dancehall/artist-100.csv', ROOT), csvRows.join('\n') + '\n', 'utf8');
+await writeFile(new URL('artist-100.csv', new URL('../dancehall/', import.meta.url)), csvRows.join('\n') + '\n', 'utf8');
 const dataUrl = SITE + '/dancehall/artist-100-data.html';
 const dataRows = rows.map((r) =>
   '        <tr><td>' + r.rank + '</td><td><a href="artists/' + esc(r.slug) + '.html">' + esc(r.name) + '</a></td>'
@@ -434,7 +434,7 @@ ${footerRoot}
 ${scriptRoot}
 </body>
 </html>`;
-await writeFile(new URL('../dancehall/artist-100-data.html', ROOT), dataHtml, 'utf8');
+await writeFile(new URL('artist-100-data.html', new URL('../dancehall/', import.meta.url)), dataHtml, 'utf8');
 
 /* tidy away pages for artists who fell off the chart */
 try {
