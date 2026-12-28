@@ -222,6 +222,13 @@
   /* a feed that sends escaped HTML (&lt;a href=…&gt;) would otherwise show the
      markup in the card — strip any tag that slipped through into the JSON */
   const cleanText = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  /* how many folders up the current page sits, so a story page on the site can
+     be linked from the home page, the wire or a category page alike */
+  const siteDepth = () => {
+    const segs = (location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname).split('/').filter(Boolean);
+    const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
+    return '../'.repeat(depth);
+  };
   const newsCard = (item) => {
     const card = document.createElement('article');
     card.className = 'news-card';
@@ -237,11 +244,17 @@
       meta.appendChild(t);
     }
     card.appendChild(meta);
+    /* a story that has its own page on Tube Media opens there; a headline with
+       no page yet still links out to the publisher */
+    const local = item.post ? siteDepth() + 'news/' + String(item.post) : '';
+    const href = local || item.link || '#';
     const h = document.createElement('h3');
     const a = document.createElement('a');
-    a.href = item.link || '#';
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
+    a.href = href;
+    if (!local) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
     a.textContent = cleanText(item.title) || 'Untitled story';
     h.appendChild(a);
     card.appendChild(h);
@@ -253,10 +266,12 @@
     }
     const more = document.createElement('a');
     more.className = 'news-more';
-    more.href = item.link || '#';
-    more.target = '_blank';
-    more.rel = 'noopener noreferrer';
-    more.textContent = 'Read at source ↗';
+    more.href = href;
+    if (!local) {
+      more.target = '_blank';
+      more.rel = 'noopener noreferrer';
+    }
+    more.textContent = local ? 'Read the story →' : 'Read at source ↗';
     card.appendChild(more);
     return card;
   };
@@ -1514,7 +1529,7 @@
     const KEY_SEEN = 'tm_alerts_seen';
     const FEEDS = [
       { file: 'dancehall.json', where: 'Dancehall', url: (it) => 'dancehall/' + (it.post || 'index.html') },
-      { file: 'news.json', where: 'Creator news', url: () => 'news.html' }
+      { file: 'news.json', where: 'Creator news', url: (it) => (it && it.post ? 'news/' + it.post : 'news.html') }
     ];
     const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -1635,7 +1650,87 @@
 
     const note = document.createElement('p');
     note.textContent = 'Alerts pop up while Tube Media is open in the browser or in its home-screen app. No account, no email.';
-    Array.from([titleA, status, rowA, titleB, installText, rowB, note]).forEach((n) => panel.appendChild(n));
+
+    /* background push: the alerts above only pop while a page is open; this
+       one asks the browser's push service, so a new story reaches the device
+       with the site shut. The site keeps only the anonymous push address the
+       browser hands out — no account, no email */
+    const titleC = document.createElement('h2');
+    titleC.textContent = 'When the site is closed';
+    const pushText = document.createElement('p');
+    const rowC = document.createElement('div');
+    rowC.className = 'alerts-actions';
+    const pushBtn = document.createElement('button');
+    pushBtn.type = 'button';
+    pushBtn.className = 'btn btn--sm';
+    rowC.appendChild(pushBtn);
+
+    Array.from([titleA, status, rowA, titleB, installText, rowB, titleC, pushText, rowC, note]).forEach((n) => panel.appendChild(n));
+
+    /* ---- background alerts: a push subscription, so a new story reaches the
+       device with the site shut. The browser gives the site an anonymous push
+       address; nothing else is stored ---- */
+    const pushSupported = 'serviceWorker' in navigator && 'PushManager' in window && can;
+    let pushOn = false;
+    const b64uBytes = (s) => {
+      const pad = '='.repeat((4 - (s.length % 4)) % 4);
+      const raw = atob(String(s).replace(/-/g, '+').replace(/_/g, '/') + pad);
+      const out = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i += 1) out[i] = raw.charCodeAt(i);
+      return out;
+    };
+    const pushApi = (method, body) => fetch(root + 'api/push', {
+      method: method,
+      headers: body ? { 'content-type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store'
+    }).then((r) => (r.ok ? r.json().catch(() => ({})) : null)).catch(() => null);
+    const syncPush = () => {
+      if (!pushSupported) { renderPush(); return; }
+      Promise.resolve(worker())
+        .then((reg) => (reg && reg.pushManager ? reg.pushManager.getSubscription() : null))
+        .then((sub) => { pushOn = !!sub; renderPush(); })
+        .catch(() => renderPush());
+    };
+    function renderPush() {
+      if (!pushSupported) {
+        pushText.textContent = 'This browser cannot receive background alerts. The alerts above still work while a page is open.';
+        pushBtn.hidden = true;
+        return;
+      }
+      pushBtn.hidden = false;
+      if (Notification.permission === 'denied') {
+        pushText.textContent = 'Notifications are blocked for Tube Media in this browser, so background alerts are off.';
+        pushBtn.disabled = true;
+        return;
+      }
+      pushBtn.disabled = false;
+      pushText.textContent = pushOn
+        ? 'On. A new dancehall story or creator news item reaches this device even when Tube Media is shut.'
+        : 'Off. Turn this on and a new story reaches this device even when Tube Media is shut — nothing to install, no email.';
+      pushBtn.textContent = pushOn ? 'Turn background alerts off' : 'Turn background alerts on';
+    }
+    pushBtn.addEventListener('click', () => {
+      if (!pushSupported) return;
+      pushBtn.disabled = true;
+      const finish = () => { pushBtn.disabled = false; syncPush(); };
+      const turnOn = () => Promise.resolve(worker()).then((reg) => {
+        if (!reg) throw new Error('no worker');
+        return pushApi('GET', null).then((d) => {
+          if (!d || !d.key) throw new Error('no key');
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uBytes(d.key) });
+        }).then((sub) => pushApi('POST', { subscription: sub.toJSON ? sub.toJSON() : sub }));
+      });
+      const turnOff = () => Promise.resolve(worker()).then((reg) => (reg ? reg.pushManager.getSubscription() : null)).then((sub) => {
+        if (!sub) return null;
+        const endpoint = sub.endpoint;
+        return sub.unsubscribe().then(() => pushApi('POST', { unsubscribe: endpoint }));
+      });
+      (pushOn ? turnOff() : turnOn()).then(finish).catch(() => {
+        pushText.textContent = 'Background alerts are not available right now — the push service did not answer. The alerts above still work while a page is open.';
+        pushBtn.disabled = false;
+      });
+    });
 
     const render = () => {
       const perm = can ? Notification.permission : 'unsupported';
@@ -1648,6 +1743,7 @@
       else status.textContent = 'Off. Turn alerts on and a new dancehall story or creator news item pops up while Tube Media is open.';
       toggle.textContent = on ? 'Turn alerts off' : 'Turn alerts on';
       toggle.disabled = perm === 'unsupported' || perm === 'denied';
+      renderPush();
       if (standalone()) {
         installText.textContent = 'Tube Media is open as the home-screen app on this device.';
         rowB.hidden = true;
@@ -1699,7 +1795,7 @@
       const showing = panel.hidden;
       panel.hidden = !showing;
       btn.setAttribute('aria-expanded', String(showing));
-      if (showing) render();
+      if (showing) { render(); syncPush(); }
     });
     document.addEventListener('click', (e) => {
       if (panel.hidden) return;
