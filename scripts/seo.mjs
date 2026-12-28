@@ -323,9 +323,12 @@ const SAME_AS = [
    the byline links to the editorial standards, the date to the method */
 function ensureByline(html, rel) {
   if (!/^(guides|tools|reports)\//.test(rel)) return html;
-  if (html.indexOf('rel="author"') > -1) return html;
+  /* the byline names the desk behind the page and links to who they are */
+  if (html.indexOf('rel="author"') > -1) {
+    return html.replace(/href="[^"]*" rel="author"/, 'href="../about.html#team" rel="author"');
+  }
   const date = gitDate(rel) || today;
-  const by = '<span class="byline">By <a href="../editorial.html" rel="author">the Tube Media desk</a>'
+  const by = '<span class="byline">By <a href="../about.html#team" rel="author">the Tube Media desk</a>'
     + ' · checked against <a href="../methodology.html">the method</a>'
     + ' · updated <time datetime="' + date + '">' + date + '</time></span>';
   const meta = html.match(/<div class="article-meta">[\s\S]*?<\/div>/);
