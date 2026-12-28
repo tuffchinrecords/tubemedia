@@ -849,6 +849,37 @@
       else if (wide.addListener) wide.addListener(addRails);
     }
 
+    /* 1b. the top banner and the sidebar, the way a news page opens: a
+       responsive unit right under the header above the title, and a sticky
+       column beside the article on a wide screen */
+    const mainEl = $('main') || document.getElementById('main');
+    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed'];
+    if (slotOk && mainEl && !SKIP_TOP.includes(page) && !document.body.classList.contains('is-embed')) {
+      const top = document.createElement('aside');
+      top.className = 'ad-slot ad-top';
+      top.setAttribute('aria-label', 'Advertisement');
+      top.textContent = 'Advertisement';
+      mainEl.insertBefore(top, mainEl.firstChild);
+      watch(top, ADSENSE_SLOT, false);
+    }
+    const SIDE_PAGES = ['guide', 'report', 'answers', 'about', 'editorial', 'methodology', 'academy', 'resources', 'case-studies'];
+    if (slotOk && SIDE_PAGES.includes(page) && !$('.post-layout')) {
+      const firstArt = $('.article');
+      const wrapEl = firstArt ? firstArt.closest('.wrap') : null;
+      if (wrapEl) {
+        wrapEl.classList.add('guide-layout');
+        const side = document.createElement('aside');
+        side.className = 'post-side';
+        side.setAttribute('aria-label', 'Advertisement');
+        const sideBox = document.createElement('div');
+        sideBox.className = 'ad-slot post-side-ad';
+        sideBox.textContent = 'Advertisement';
+        side.appendChild(sideBox);
+        wrapEl.appendChild(side);
+        watch(sideBox, ADSENSE_SLOT, false);
+      }
+    }
+
     /* 3. inside articles: an in-article unit two paragraphs in, plus
        one end unit on long pages that don't already carry a box.
        No ads on privacy, terms or contact. */
