@@ -1,6 +1,192 @@
 {
-  "generatedAt": "2026-12-28T19:01:45.801Z",
+  "generatedAt": "2026-12-28T21:35:01.358Z",
   "items": [
+    {
+      "title": "Can a word-guessing game keep AI under control?",
+      "link": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 21:27:00 +0000",
+      "excerpt": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "body": [
+        "When OpenAI released o1 in 2024, the model was noticeably better than GPT-4o at working through complex math and coding problems.",
+        "Yet the two models looked identical by one measure OpenAI now wants to use to pace AI development.",
+        "That measure, known as perplexity, tracks how well an AI model predicts what comes next in a passage of text. According to a preliminary analysis by the AI evaluation group METR, the base models behind GPT-4o and o1 finished their first stage of training with the exact same perplexity score, despite their marked difference in reasoning capabilities.",
+        "It’s a baffling result, and just one of the odd blind spots that has emerged as researchers start to take the concept seriously as an AI safety tool.",
+        "Since OpenAI chief scientist Jakub Pachocki proposed using it to pace AI development in November, perplexity has already become one of the most exciting and misunderstood ideas in AI safety. At its best, perplexity offers a way to accurately measure the capabilities of frontier AI models — and maybe limit them enough to keep humans in control. But as researchers explore how that might work in practice, they’re grappling with serious weaknesses in the measure itself.",
+        "Under Pachocki’s proposal, AI companies could agree on shared limits based on perplexity, effectively binding them to a collective limit on the pace of research. It’s the kind of thing both OpenAI and Anthropic have been hoping for, as the companies look for a way to pace the frontier without giving up their own position at the cutting edge.",
+        "Alongside the proposal, OpenAI released years of internal measurements. CEO Sam Altman called Pachocki’s post “the most important thing OpenAI has published in a while.” Less than two weeks later, Anthropic published its own figures .",
+        "Taken together, the disclosures offer one of the most detailed looks yet at how quickly AI is advancing inside two of the world’s leading labs. But they also illustrate just how difficult it would be to get both companies to agree on where to draw the line.",
+        "Say you’re reading a sentence that starts with “Jane wants an.” You probably wouldn’t bat an eye if the next word was “apple” or “iPhone.” You might be a little more perplexed by “astrolabe.”",
+        "AI models run a similar calculation, assigning probabilities to whatever might come next. Perplexity measures how surprised a model is, on average, by what actually follows across a large body of text. The less surprised it is, the lower the score.",
+        "That guessing game is how today’s large language models get their start in a process called pretraining. OpenAI tracks how well they do using a logarithmic version of perplexity, also known as pretraining loss.",
+        "Over the years, as those scores have fallen, OpenAI’s models have gotten better at everything from writing code to solving math problems."
+      ],
+      "post": "posts/techcrunch-can-a-word-guessing-game-keep-ai-2026-12-28.html"
+    },
+    {
+      "title": "Night just scored its first athlete client",
+      "link": "https://www.tubefilter.com/2026/12/28/night-jaylen-brown-digital-content-athlete-client-signing-sports-management/",
+      "source": "Tubefilter",
+      "category": "youtube",
+      "date": "Mon, 28 Dec 2026 21:08:44 +0000",
+      "excerpt": "The worlds of digital content and sports are increasingly converging–and Night, the LA- and Dallas-based management company known for repping MrBeast as he ascended to become YouTube’s top…",
+      "body": [
+        "The worlds of digital content and sports are increasingly converging–and Night , the LA- and Dallas-based management company known for repping MrBeast as he ascended to become YouTube’s top dog, is riding the curve.",
+        "Night has picked up Philadelphia 76ers pro Jaylen Brown as its first athlete client.",
+        "According to The Hollywood Reporter , Night (whose current roster also includes Kai Cenat , Hasan Piker , Safiya Nygaard , Sam & Colby , and T-Pain ) will manage Brown’s presence across platforms like YouTube and Twitch .",
+        "Daily industry updates, straight to your inbox.",
+        "Brown will continue working with on-court reps Glushon Sports Management , with Night handling off-court brand partnerships.",
+        "Brown, who is 30 years old and a five-time NBA All-Star, already has a following of more than 4 million on Instagram under his @fchwpo handle (“Faith Consistency Hard Work Pays Off”). He has another ~106K on YouTube and ~115K on Twitch .",
+        "Across all his accounts, Brown shares motivational and travel content. He also promotes his shoe brand 741 Performance (and recently announced a deal that’ll see him become Chief Innovation Officer at fellow shoe company ANTA Basketball ).",
+        "“Jaylen is one of the most compelling voices in sports and culture, and he’s leading the shift as athletes build their own media empires,” Brittany McCallum , Night’s VP of Sports, said in a statement. She joined Night in June 2026 and brokered Brown’s signing for Night.",
+        "“What makes this partnership especially exciting is that he doesn’t wait for permission to tell his story,” she added. “He’s built a real, engaged community across his channels on his own terms. We’re excited to put digital-first strategy, storytelling, and scale behind that momentum, helping him transform his reach into original programming and long-term brand value.”",
+        "In his own statement, Brown added, “I’m excited to welcome Night to my team as we continue to expand and elevate my digital presence. I look forward to tapping into their expertise, exploring new creative opportunities and finding innovative ways to connect with my audience while continuing to grow my brand authentically.”",
+        "Night is not the first digital management company to launch a sports division. Savvy agencies have been paying attention to platforms’ push for sporting event rights , the NIL rules change for college athletes , creators collabing with athletic talent , and leagues and athletes successfully building their own digital media empires .",
+        "That being said, having a major NBA star on its roster certainly gives Night provenance in this burgeoning era. We expect to see it pick up more top-shelf athletes in the coming months, fleshing out that sports arms under McCallum’s lead."
+      ],
+      "post": "posts/tubefilter-night-just-scored-its-first-athlete-client-2026-12-28.html"
+    },
+    {
+      "title": "Ghost City Tours Announces Ghost City Studios, a New Paranormal Media and Entertainment Company Launching in 2027",
+      "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxONjBubS1aOVVocjNIbEdoRm5nQnhzOVdycHFPa0JPdU9PSlF3NTlMT3dJMWNXVnJ3Y0duN0doU2trZEFrTDRaWTg3YU1aRlBwWXhtZUctaGg4NHpCelpOWWd1RUpFY01hWkw5Y1RGWXJmaTRKaGFQNFMyT09WWU9ZME9NcEExWFI1SDlCYWtOaW9WYk5qeUw0UDdMWWROR3c1RTg3Q3I5NktrUUVWRXR1NzNZZzhtYUNtNmdLN3l2ZTI2bUlwOUdQYXRMOFo3UnhSQnJPS3NqNmxsTVBWUGhuV091NkRlOWplT1NMTFlENGdTNlFL?oc=5",
+      "source": "Detroit Free Press",
+      "category": "instagram",
+      "date": "Mon, 28 Dec 2026 21:08:03 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "YouTube removes AI Demon Slayer fan film, but reuploads remain available",
+      "link": "https://superpowerdaily.com/posts/youtube-removes-ai-demon-slayer-fan-film-but-reuploads-remain-available",
+      "source": "Superpower Daily",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 20:36:02 GMT",
+      "excerpt": "The creator says the solo project took about five days. YouTube’s notice names the copyright requester but does not identify the disputed material.",
+      "body": [
+        "The creator says the solo project took about five days. YouTube’s notice names the copyright requester but does not identify the disputed material.",
+        "YouTube removed Ezjie’s 103-minute AI Demon Slayer film after a copyright request attributed to Sony Music Entertainment (Japan). Reuploads remained available on YouTube, so the removal hasn’t ended access. The notice names the requester but doesn’t identify the material at issue or mention AI. X also disabled Ezjie’s original post, but its notice only cites a copyright-owner report and doesn’t name the complainant. So Sony is named by YouTube, not by X. Ezjie said the non-profit fan project took about five days, with no team. It adapts the manga’s Sunrise Countdown arc, which the official anime has not yet reached. The creator says the film assembled 1,519 generated clips, not counting failed generations, and used nearly 200,000 credits. Kling 4.5 credits alone reportedly cost about $2,000; that excludes other tools and computing, so it isn’t a full budget. The footage was generated at 480p and upscaled to 4K, with Japanese voice acting. Variety reported that copies were still on YouTube on December 28. The key unresolved fact is what material prompted the request: the platform’s notice identifies a removal request, not the grounds for it.",
+        "The takedowns have not fully contained Ezjie’s 103-minute AI Demon Slayer fan film: the original upload was removed from YouTube after a request YouTube attributes to Sony Music Entertainment (Japan), and X also disabled Ezjie’s post, but Variety reported that YouTube reuploads remained available on December 28. Neither platform’s notice explains which material was challenged, and only YouTube names Sony. The case shows the limits of removing a widely shared fan work while leaving the specific copyright complaint undisclosed.",
+        "Ezjie said the film used 1,519 generated clips and nearly 200,000 credits; the clip count excludes failed generations.",
+        "The creator named Kling 4.5, Antigravity and Claude as tools, and said Kling credits alone cost about $2,000, excluding other tools and computing.",
+        "The film adapts the manga’s Sunrise Countdown arc, which the official anime had not yet reached.",
+        "YouTube has removed Ezjie’s 103-minute AI-generated Demon Slayer fan film following a copyright request from Sony Music Entertainment (Japan). Inven Global and Anime Corner reported the removal on December 28, 2026, citing the notice displayed on the video’s page.",
+        "The YouTube notice does not identify which material prompted the request , and it does not mention artificial intelligence. That leaves the specific basis of the complaint undisclosed; the notice identifies a removal request, not an explanation of why the film was challenged.",
+        "X also disabled the film in Ezjie’s original post. Its notice says the video was disabled “in response to a report by the copyright owner,” but does not name the complainant. Sony Music Entertainment (Japan) is therefore identified on YouTube’s notice, not X’s."
+      ],
+      "post": "posts/superpowerdaily-youtube-removes-ai-demon-slayer-fan-film-2026-12-28.html"
+    },
+    {
+      "title": "AI Advisors – AI Visibility Platform, Brand Monitoring & Answer Engine Optimization",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOX0J2djE3OXgwQU9Pek5lWmRaZGJNTVEwdjFzbW5tZ2tvWk1ad2tQN0dNcTkwbHJpZ19id3hRUE5VLTFlbVc4QzlQaU12SXBuVTBsZGp1QUNKMFhtZ25xSklhMHNMYkxKUERqSlJzbVVyNGNpTnRaX2Z1NmNsVVFmdV93UjdqMHAwbHlnTUtCSS1oMnhLUmxwYW1aUkZFbXp5ZTdz?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 20:34:31 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+      "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 20:33:01 +0000",
+      "excerpt": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+      "body": [
+        "As AI giants move beyond their core businesses and increasingly “up the stack,” into the apps and services built on top of their technology, many AI startup founders are building products they’re at least a little worried OpenAI or Anthropic could wipe out tomorrow. Those fears are valid, yet some of 2026’s most successful AI startups operated squarely in territory claimed by the companies building the most advanced AI models.",
+        "As we head into 2027, the question for founders is less about how to stay out of the labs’ way and more about how to build a business that can thrive even if Anthropic jumps into their market.",
+        "At TechCrunch Disrupt in October, Rob Toews, a partner at the venture capital firm Radical Ventures; Linda Tong, CEO of the website platform Webflow; and Michel Tricot, CEO and co-founder of the data company Airbyte, shared their perspectives on what makes an AI startup defensible, when to compete with the labs or partner with them, and why founders should continually disrupt their own businesses.",
+        "Here are five lessons from that conversation.",
+        "Competing with a big AI lab doesn’t have to be fatal for a startup. Toews admitted onstage that he passed on several investment opportunities because he overestimated the threat from OpenAI and has since seen startups take on the big labs and win.",
+        "He pointed to coding companies such as Cursor (which SpaceX officially acquired in August), Cognition, and Factory. Coding is one of OpenAI’s and Anthropic’s biggest commercial priorities, yet these startups have succeeded.",
+        "He also pointed to AI startup ElevenLabs, which Toews said “arguably has no right to be so successful” because it started building generative voice models at the same time as OpenAI.",
+        "“But ElevenLabs just executed really well,” Toews said. “They recruited a top tier team. They’re amazing at go-to-market, and now they’re a $20 billion juggernaut that’s the go-to for voice.”",
+        "“I think if you have the right team and the right strategy, it’s absolutely possible to build successful startups in any category, even if the labs are also doing it,” Toews said. “Very few categories are actually winner-take-all, and so many of these markets are growing so quickly that labs can be successful, and you can also.”",
+        "Startups can always benefit from having a singular focus as labs spread themselves thin across numerous industries or products.",
+        "“It has never been the case that a big incumbent trying to do a million different things is better positioned than a startup that is super focused on one thing,” Toews said.",
+        "Tricot agreed, adding that OpenAI and Anthropic will almost always build something for the “most common denominator,” a product that “can talk to as many people as possible.” Startups can win when they think about how they can address a niche set of users that can really thrive with their differentiated product."
+      ],
+      "post": "posts/techcrunch-when-openai-ships-your-roadmap-5-lessons-2026-12-28.html"
+    },
+    {
+      "title": "Bloggersideas.io, an Independent AI Software Reviews Site, Audits 100+ Tools and Opens Pricing Data",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOYVBuVEk4ZDNLRlg0c3VOaXhINE9LWG1TS1FjMjNoZktBNnd5Y0lZVzZfSWVKclBfaGV2M3c5Z19Za2JUWVlraWN0T1J4MDlvTmRDTkNSYktyaVlhaU1aVmxpRURaVzl1eDlQc3c3NFlKMG03c21ITWFFdUdHaFFNNFo3S2FzTFNUSTlLZnJDTnc5OHNTQ0JFUS0xQW9vQ056M2ZCVTNqR29KQUlzNzg2bXFhRmxOTVZCSGVlSmxpZHZrZWdpQzdaam5XblluM1FueHRWdU1fTVVUYThjQmxDb2hpUXU2UmxvaVlvdEx3?oc=5",
+      "source": "StreetInsider",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 20:22:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Demon Slayer’s AI fan finale skips ahead—and hits copyright trouble",
+      "link": "https://digg.com/entertainment/0yiehksh",
+      "source": "Digg",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 20:16:22 GMT",
+      "excerpt": "Reports say copyright complaints took down a 103-minute AI Demon Slayer fan film's original YouTube and X videos.",
+      "body": [
+        "Reports say copyright complaints took down a 103-minute AI Demon Slayer fan film’s original YouTube and X videos.",
+        "The AI-generated Demon Slayer finale reached the end of the manga, then ran into copyright complaints. Reports say its original YouTube upload was removed and its X video disabled. Creator Ezjie says the 103-minute project took about five days and roughly $2,000 in credits. Reports differ on which Sony division was involved, and Variety said YouTube reuploads remained available as of Dec. 28, 2026."
+      ],
+      "post": "posts/digg-demon-slayer-s-ai-fan-finale-skips-2026-12-28.html"
+    },
+    {
+      "title": "Paid partnership label",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5lVWYxMnNvV21USk1XQ3Y2VnRmVkx4NlY4ME9HcEV2TGM4RUU2MXpxTldOWHY1MVJmX3pac3JyN2Z3M0FDUHpwY3pmWG9vNFJXNGc?oc=5",
+      "source": "PPC Land",
+      "category": "instagram",
+      "date": "Mon, 28 Dec 2026 20:02:51 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "103-Minute AI-Generated Demon Slayer ‘Movie’ Earns Over A Million Views Before Being Nuked By Sony",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdnV1bjhCUnUzcFllT2F1WW9wcVI2V0hYSjRfeVM5b293anpZMzBKcHpWYnBTQ3VPOWRxNHQ4eVQxcTNUd0Qxdmk5V2V2VU12NUpTOGVqY19WX09qZElXaFVGN3dnY1B3b0JvR0FCT3AyaV9KUDZjc2FWdzF3TDN5NmlkMVFtWDFwcHhwYUxYZ0ZJSThPTGg1V3RDQXh0VXNLYy1laTl1NU9PbDRPZlNUTC1Bam9wVlhEcjhXeldsLUc3THdL?oc=5",
+      "source": "Kotaku",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 20:01:29 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Detty December: LivDot to stream BNXN, Ruger, Oxlade, Fola concerts, other events worldwide",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV3hsTXA3Z0tqRjJBdjNwTXBwczVaR1hlWEpfdUE2WVhMdzFQVmw3bHNKcTIxdlNvMU9YZjh6QWYxZmNUMTlWYXJpeXkwVGlXRTBSV2JLYkxRZTBBYXNQUlREQTMzQTNyZTFrZ0tORF9NanNNNWVnMUxmRHpsb0VvVXc0cEY5bDRlWTZTdjZ3eWpzMTFHY0NkM1RyUDJVYUt4ZWhVZWJfdUhrNUxac1E?oc=5",
+      "source": "LEADERSHIP Newspapers",
+      "category": "instagram",
+      "date": "Mon, 28 Dec 2026 19:26:45 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Brazil Sends Google the Bill for YouTube’s Fake AI Doctors",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcElwdkFPRV81WVdXMUdIX1doMVV2bExGdlZyU1ItMG9wZGtNMEhGLURyZXZqcmkxSnZqYVJmS0lNZlotRU1JRk5sVGtrQlU2V25mOWVjano1TXh5eFZDZlRzdUpRTEpLbkQyNE5pa1IxRTN0WDZFai1MVlJKRUFTcGVmYzhubGhaMzVyejBNMXY4TEpYLW5OYXJJSjFrc2IzWGFDOWxvSmtNcE92ekE?oc=5",
+      "source": "LatinAmerican Post",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 18:38:35 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "SenseNova 6.9 Flash builds editable 3D scenes",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSTAzanZfcWJPV0JBcmNfWXFhNlNSV3U0c2xha3h1X08wd1dPZFR5S2owa2hLRThFY1JwTHVyS180YkJIOGRqM0R3Zk1CTW1UQllCWjJzYUYxb1cwVi00dHZDYzVzdjJLVzkta3B0S1NNUUthaHFPTW1GeklENVRETA?oc=5",
+      "source": "OpenTools",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 18:25:36 GMT",
+      "excerpt": "SenseTime's SenseNova 6.9 Flash builds editable Blender scenes from text and makes code-generated video. API pricing, Code2Video and what creators can do."
+    },
+    {
+      "title": "Meta’s Muse Video 2 Arrives in Higgsfield’s Creator Workspace",
+      "link": "https://www.unite.ai/metas-muse-video-2-arrives-in-higgsfields-creator-workspace/",
+      "source": "Unite.AI",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 18:22:01 GMT",
+      "excerpt": "",
+      "body": [
+        "Higgsfield has added Meta Muse Video 2 to its AI video generator , giving creators and teams a way to turn text directions and existing media into clips with sound generated alongside the picture. Announced on December 28, 2026 , the integration offers four- to 30-second generations with a five-second default; the product page lists Free-plan access and sign-up credits for new accounts.",
+        "The integration accepts up to 20 images for visual direction, five video clips for motion and camera movement, and five audio clips for sound. Creators can tag those assets in prompts of up to 32,000 characters and specify which details should carry into the new scene, giving them a way to work from an existing product, character or voice instead of relying on repeated blank-prompt generations.",
+        "The generator offers text-to-video, reference-to-video, Edit and Extend. The first builds a scene from a prompt, while the second uses supplied media to guide look, motion and sound. Edit changes an uploaded video through a prompt and optional images; Extend continues the same footage beyond its final frame. All four options render video with sound.",
+        "That structure separates creating a take from revising it. Higgsfield’s editing guidance recommends one specific change at a time, with the prompt identifying elements to preserve, such as an actor’s movement, framing or background. Its prompting sequence starts with subject and action, then adds camera position, lighting and sound.",
+        "The generator supports 16:9, 9:16, 1:1, 4:3, 3:4 and 21:9 output. Those formats cover widescreen, vertical, square and ultra-wide deliveries. Higgsfield advises framing the subject for the intended screen so faces and products stay visible.",
+        "Performance prompts can direct facial expressions, gestures, emotional tone and line delivery. Higgsfield’s example contrasts a shaky smile and long pause with a steady gaze and clipped delivery while keeping the dialogue unchanged, showing how the same scripted line can produce different takes.",
+        "Camera directions can include push-ins, tracking shots, handheld movement and orbiting perspectives, described in text or guided by a video reference. Sound prompts identify what the audience should hear and when each element enters; the model generates music, room tone and effects with the picture rather than requiring a separate audio pass.",
+        "For marketing teams, Higgsfield positions product references as inputs for user-generated-content-style unboxings, demonstrations and tutorials. The approach is designed to let teams test different messages and visual styles while using the referenced product as a common starting point.",
+        "For developers, Higgsfield’s API documentation lists text-to-video, reference-to-video, edit and extend endpoints with a December 22, 2026 release date, indicating that developer access through Higgsfield preceded the creator-generator announcement. The listed price is $0.04 per second at 720p until January 1, 2027, after which it rises to $0.08 per second."
+      ],
+      "post": "posts/unite-meta-s-muse-video-2-arrives-in-2026-12-28.html"
+    },
     {
       "title": "Essential WordPress Plugins Worth Installing In 2027",
       "link": "https://www.searchenginejournal.com/essential-wordpress-plugins-worth-installing-in-2027/599502/",
@@ -25,12 +211,76 @@
       "post": "posts/searchenginejournal-essential-wordpress-plugins-worth-installing-in-2027-2026-12-28.html"
     },
     {
-      "title": "Detty December: LivDot to stream BNXN, Ruger, Oxlade, Fola concerts, other events worldwide",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV3hsTXA3Z0tqRjJBdjNwTXBwczVaR1hlWEpfdUE2WVhMdzFQVmw3bHNKcTIxdlNvMU9YZjh6QWYxZmNUMTlWYXJpeXkwVGlXRTBSV2JLYkxRZTBBYXNQUlREQTMzQTNyZTFrZ0tORF9NanNNNWVnMUxmRHpsb0VvVXc0cEY5bDRlWTZTdjZ3eWpzMTFHY0NkM1RyUDJVYUt4ZWhVZWJfdUhrNUxac1E?oc=5",
-      "source": "LEADERSHIP Newspapers",
-      "category": "instagram",
-      "date": "Mon, 28 Dec 2026 17:26:55 GMT",
+      "title": "Higgsfield Launches Meta Muse Video 2: AI Video With Native Audio, Directed by Image, Video and Audio References",
+      "link": "https://www.morningstar.com/news/pr-newswire/20261228ny27072/higgsfield-launches-meta-muse-video-2-ai-video-with-native-audio-directed-by-image-video-and-audio-references",
+      "source": "Morningstar",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 18:00:00 GMT",
+      "excerpt": "",
+      "body": [
+        "New video model turns a prompt and up to 30 references into four to 30 seconds of video with native audio, and edits or extends existing footage instead of starting over",
+        "SAN FRANCISCO , Dec. 28, 2026 /PRNewswire/ -- Higgsfield, the world's leading AI platform for creative and video production, today made Meta Muse Video 2, Meta's new video model, available to creators and teams at Meta Muse Video 2 on Higgsfield . The model generates four to 30 seconds of video with native audio from a text prompt. Creators can direct it with up to 20 images for visual direction, five video clips for motion and camera movement and five audio clips for sound. It can also edit or extend footage creators already have.",
+        "Most AI video models start from a blank prompt, so matching a real product, a recurring character or a specific voice means regenerating repeatedly. Meta Muse Video 2 starts from what creators already have: Reference images, clips and audio guide the new video; a prompt of up to 32,000 characters describes the scene in detail; and Edit and Extend change or continue an existing clip instead of starting over.",
+        "Meta Muse Video 2 is built for directed scenes. For performances, prompts can direct facial expressions, gestures, emotional tone and line delivery, which changes how the same line lands. For cinematography, push-ins, tracking shots, handheld movement and orbiting perspectives can be described in the prompt or guided by a video reference. For marketing, product references become videos in the style of user-generated content, from unboxings and product demos to tutorials, so teams can test different angles, messages and styles. Edit and Extend refine footage a team already has, and ready-made presets turn a single photo or prompt into a trending video format.",
+        "Where and how to use Meta Muse Video 2: four ways on Higgsfield",
+        "Every option renders 720p video with sound and opens in the Higgsfield video generator with Meta Muse Video 2 selected. The cost of each generation is shown on the Generate button before it starts. For best results, describe the scene, camera and sound in detail, and add the references that matter most.",
+        "Meta Muse Video 2 is available today on Higgsfield at higgsfield.ai/meta-muse/video-2 . Plan details are on the Higgsfield pricing page .",
+        "Higgsfield is the world's leading AI platform for creative and video production used by more than 40 million people. Brands, agencies, creators and global enterprises, including Ramp, Monks, NVIDIA, Vibe.co and VM Groupe, trust Higgsfield to transform ideas into high-performing campaigns, films, and social content.",
+        "Built by professional filmmakers and AI engineers working side by side, Higgsfield combines its own agentic and cinematic controls with 40+ models, giving creative teams the quality and consistency to produce video and images at scale."
+      ],
+      "post": "posts/morningstar-higgsfield-launches-meta-muse-video-2-ai-2026-12-28.html"
+    },
+    {
+      "title": "AI media in 2026 spanned viral songs, microdramas, and interactive worlds",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPb0ppc1Yyd2Q0ZU5BOXVBOWZLd1Yxd3l2R1FRb2NXcFNyNlJDSjh2T1V4aXJRYW9DRWNvR3EyZlF5ZTliVFpsRm8xX2ZMalFYaDlvNTRpMGE2ZklUQ2tuTEllT2p1R0REY1ZBU2V1Mlp6M1BRY1pDSktXUGdQSjlMQUozX1dxbE5HeXlmYkpoMnphSXh4bDF1dUItSVFid3kzWnc?oc=5",
+      "source": "news.lavx.hu",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 17:32:10 GMT",
       "excerpt": ""
+    },
+    {
+      "title": "YouTube removes 103-minute Demon Slayer AI fan film after Sony copyright request",
+      "link": "https://www.invenglobal.com/articles/30527/youtube-removes-103-minute-demon-slayer-ai-fan-film-after-sony-copyright-request",
+      "source": "Inven Global",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 17:13:03 GMT",
+      "excerpt": "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page.…",
+      "body": [
+        "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page.",
+        "The notice on the removed YouTube video , which was checked on December 28, 2026, says the video is unavailable. It does not specify which material prompted the request or mention artificial intelligence. The film's video on X has also been disabled; X displays a notice saying this happened \"in response to a report by the copyright owner,\" without naming who filed the report.",
+        "The film was made by Ezjie, who posted it on X on December 26, 2026. In that original post , Ezjie wrote, \"I made the entire Demon Slayer Sunrise Countdown finale into a 103-minute movie by myself.\" Ezjie later linked to a 4K version with chapters on YouTube. As of December 28, the original X post had nearly 17 million impressions, according to X's data.",
+        "Ezjie said the project was completed without a team in about five days, using nearly 200,000 credits with Kling 4.5, Antigravity and Claude, along with original music made in Suno. The creator said the film used 1,519 generated clips, not counting failed attempts. Ezjie also said the footage was generated in 480p and upscaled to 4K, and that the film included full Japanese voice acting and English and Japanese subtitles.",
+        "In a separate reply on December 26, Ezjie said Kling AI credits alone cost around $2,000, excluding computing costs and credits for other AI tools. The creator acknowledged in the original post that the film still had flaws and said a few graphic scenes had been toned down for content filters.",
+        "In a December 27 reply , Ezjie expressed respect for Demon Slayer creator Koyoharu Gotouge and animation studio ufotable. Ezjie described the project as \"purely a non-profit fan animation bringing the manga finale to life for fun while we wait for the official movies.\" The creator added, \"Nothing AI makes will ever replace real hand-drawn animation or the amazing work of real artists.\"",
+        "Reactions on X were mixed. Some users criticized the use of AI and raised concerns about the official anime and its creators, while others expressed support for Ezjie or disappointment that the film had been removed.",
+        "Monolith Soft looked back on the Nintendo Switch 2 games it worked on in 2026 and its announcement of Xenoblade Genesis in an official post on X marking the studio's last working day of the year. Mono",
+        "YouTube has removed a 103-minute AI-generated Demon Slayer fan film following a copyright removal request by Sony Music Entertainment(Japan)Inc., according to a notice on the video's page. The notice",
+        "The free Steam demo for Bonkworks' cooperative airline game ALL PASSENGERS BUCKLE UP reached 303,682 concurrent players, according to Steam's most-played chart on December 28, 2026. Steam's chart data"
+      ],
+      "post": "posts/invenglobal-youtube-removes-103-minute-demon-slayer-ai-2026-12-28.html"
+    },
+    {
+      "title": "Modu AI OpenAI Use Comes With a Performance Gap",
+      "link": "https://www.remio.ai/articles/modu-ai-openai-use-comes-with-a-performance-gap",
+      "source": "remio",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 16:36:35 GMT",
+      "excerpt": "Modu AI OpenAI use highlights South Korea",
+      "body": [
+        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
+        "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
+        "South Korea acknowledged that Modu AI partly uses OpenAI models despite its domestic focus, while admitting a performance gap with leading overseas systems. The December 28 disclosure puts Modu AI OpenAI use at the center of a practical policy tension. The government wants broader access to AI while supporting domestic developers that still face stronger international competition.",
+        "According to Chosun Ilbo, officials said domestic models must account for at least 80% of use. They also framed the public-facing services as an accessibility initiative. That distinction matters: providing useful AI to more people and producing models that match OpenAI are separate achievements.",
+        "The services launched on December 15, 2026. The new development is the government’s acknowledgment of their limitations and foreign-model use. For participating developers, the pressure now comes from competing demands: improve everyday reliability, preserve the domestic emphasis, and explain what users actually receive.",
+        "The acknowledgment makes the service’s mixed approach clearer without establishing that its domestic strategy has failed.",
+        "The foreign-model disclosure identifies an important boundary around the government’s domestic AI effort. Domestic models remain central under the reported requirement. Foreign models also have a role.",
+        "Those facts can coexist. A public service can prioritize domestic technology while allowing outside systems to support its operation. The harder question is whether the combination delivers dependable results and whether its dependencies match the policy’s stated goals.",
+        "The reported 80% requirement needs careful reading. It describes a domestic-use floor, rather than a complete technical account of the services. It does not, by itself, explain which requests use foreign models or how usage is measured.",
+        "That leaves a meaningful distinction between a policy rule and an operating record. A requirement tells participating providers what they must satisfy. Evidence about actual deployment would show how they satisfy it across different tasks.",
+        "The disclosure also does not identify a specific OpenAI model version in the supplied reporting. Readers should avoid filling that gap with assumptions about capability. OpenAI’s presence alone cannot establish the quality, speed, or reliability of a particular feature.",
+        "The same caution applies to the performance admission. Officials acknowledged a gap with leading overseas models, according to the reporting. That supports a general comparison, but it does not quantify every difference across every task."
+      ],
+      "post": "posts/remio-modu-ai-openai-use-comes-with-a-2026-12-28.html"
     },
     {
       "title": "I’m ready to hand my inbox over to AI",
@@ -52,6 +302,24 @@
         "This is very appealing because it’s how I already treat my inbox: as a to-do list. I leave the stuff I need to take care of as unread and get around to dealing with it when I have the time and energy. I delete all the other crap, of which there is so much, and sometimes accidentally delete something I meant to keep tabs on. Then I have to figure out if I hallucinated the whole thing or if it’s in the trash can. Rinse and repeat. It’s not a great system."
       ],
       "post": "posts/theverge-i-m-ready-to-hand-my-inbox-2026-12-28.html"
+    },
+    {
+      "title": "Sony Takes Down 103-Minute Demon Slayer AI Film From YouTube, X Upload Also Disabled",
+      "link": "https://animecorner.me/sony-demon-slayer-ai-film-taken-down/",
+      "source": "Anime Corner",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 16:31:13 GMT",
+      "excerpt": "An unofficial 103-minute Demon Slayer film made with AI has been removed from YouTube after a copyright request by Sony Music Entertainment (Japan).",
+      "body": [
+        "An unofficial 103-minute Demon Slayer: Kimetsu no Yaiba film made with AI has been removed from YouTube following a copyright request by Sony Music Entertainment (Japan) Inc., according to the notice now shown on the video’s page. The company is the parent of Aniplex, one of the copyright holders of the Demon Slayer anime.",
+        "The film is no longer viewable in its creator’s original X post either. The video there has been “disabled in response to a report by the copyright owner,” though X does not name who filed the report. The post itself remains online with 16.9 million views as of December 28.",
+        "The creator, who goes by Ezjie, shared the film on December 26. It covers the Sunrise Countdown Arc from the end of Koyoharu Gotoge’s manga, which the official anime has not reached yet.",
+        "Ezjie said they made it alone in about five days using Kling 4.5, Antigravity, Claude, and Suno. According to the post, it combined 1,519 generated clips, which were created in 480p and upscaled to 4K. Ezjie acknowledged that the film had flaws and said they would make a native 1080p version if people liked it.",
+        "The official anime by ufotable is continuing with the Infinity Castle film trilogy. The first film , which gets a Deluxe Edition Blu-ray in North America on February 23, 2027, is streaming on Crunchyroll .",
+        "In other recent AI news, Kadokawa has been testing AI English translations on more than 60,000 manga pages.",
+        "Source: YouTube, Ezjie on X © Koyoharu Gotoge / SHUEISHA, Aniplex, ufotable"
+      ],
+      "post": "posts/animecorner-sony-takes-down-103-minute-demon-slayer-2026-12-28.html"
     },
     {
       "title": "YouTube Adds Regional Retailer Noon To Shopping Affiliate Program In UAE, Saudi Arabia",
@@ -128,6 +396,37 @@
       "post": "posts/searchenginejournal-google-ads-guide-how-to-set-up-2026-12-28.html"
     },
     {
+      "title": "5 Best OpenArt AI Alternatives for Video Creation in 2026",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5EY3RoZWRXaTY3d3hsQTAwOWxZdU1sb296T3FBWHEyV2lrYXVqVjM2bXF6dXZBVWtPeV9XLVNXLUhKUklUbEowVTExN1BIM2FURTNydGVpTFlQSml0Z2c?oc=5",
+      "source": "Emergent",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 14:52:04 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "5 Best Submagic AI Alternatives for Video Creation in 2026",
+      "link": "https://emergent.sh/learn/submagic-ai-alternatives",
+      "source": "Emergent",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 14:52:01 GMT",
+      "excerpt": "Explore our list of top Submagic AI alternatives. From free versions to advanced features, find the perfect fit for your AI needs now.",
+      "body": [
+        "Explore our list of top Submagic AI alternatives. From free versions to advanced features, find the perfect fit for your AI needs now.",
+        "Submagic AI is a great tool for creating captions, B-roll footage, and effects for short videos. However, not every creator will find it suitable for their production needs. If you need more customization, automatic clip creation, AI avatars, or full-fledged business videos generated from prompts, these Submagic AI alternatives may be a better fit.",
+        "In this article, we have compared 5 alternatives, Emergent Video Agent , CapCut, OpusClip, Descript, and Captions, in terms of their features, limitations, costs, and use cases.",
+        "Emergent Video Agent is our own product, so we list it first; every tool here, ours included, is described by the same features, limits, prices and use cases.",
+        "Submagic AI is an AI video editor and creator for short-form social media video content. It automates adding captions, B-roll videos, transitions, sound effects and other visual components to existing footage to produce engaging videos.",
+        "It also includes AI video generation tools, such as AI presenter videos, along with editing and clipping tools.",
+        "The biggest benefit is that it saves manual effort for creating videos for Instagram, TikTok and YouTube Shorts.",
+        "Submagic AI can help creators who regularly produce short-form content. However, the workflow and platform compatibility may not suit every creator.",
+        "Some of the reasons users might consider alternatives to Submagic AI:",
+        "It will be based on your needs and what you want to do: either you want to edit an already shot video, reuse the long video, or create a full video from scratch.",
+        "Here is a look at the best five Submagic AI alternatives based on price, use case, video-generation quality and best outcomes.",
+        "Prices are in USD. Annual and monthly billing options differ. Captions' published prices above are for iOS plans. Check the official pricing pages for regional availability, current limits and applicable taxes."
+      ],
+      "post": "posts/emergent-5-best-submagic-ai-alternatives-for-video-2026-12-28.html"
+    },
+    {
       "title": "Blotato Relaunches Its Affiliate Program: 50% for 12 Months",
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdXBkWWVtbkxITzZtVHFmNk5pR2cxc19DSFd0cXRsWmJNdFk4dU4tYUZoOFY4ZWdlckQySmt4Y3NJUnRzemx3aG0tS1BScXN6VGJsLXI1bEdUaXR1b3RfUlZrMkxLWXZycGRVelhhN2QybmFVX3R0c1VuNXliLThWMkV4em5YQl90VzZkTkZzSF8teUw3TXVhWlJjRkpVN1FTN3dPalVLTXhuT2tnYUJ2Z0l2d3psM1VrUkhr?oc=5",
       "source": "The Des Moines Register",
@@ -136,11 +435,80 @@
       "excerpt": ""
     },
     {
+      "title": "Meta Vibes Alternatives: 5 AI Video Tools for Business",
+      "link": "https://emergent.sh/learn/meta-vibes-alternatives",
+      "source": "Emergent",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 14:28:28 GMT",
+      "excerpt": "Compare 5 Meta Vibes alternatives for ads, UGC and explainers, including Emergent Video Agent, which turns one prompt into a finished, branded business ad.",
+      "body": [
+        "Compare 5 Meta Vibes alternatives for ads, UGC and explainers, including Emergent Video Agent, which turns one prompt into a finished, branded business ad.",
+        "Meta Vibes turned AI video into something you scroll, remix and share in seconds. That works well for fun, but it's a poor fit if you need an ad with your product, your logo and a clear reason to buy. Vibes is a free social feed, not a marketing tool, and it doesn't build a branded video around your offer.",
+        "This guide compares five Meta Vibes alternatives for business video: Emergent Video Agent, Google Veo via Flow, Runway, Higgsfield and Kling AI. It covers what each one does best, what it costs and who should use it. It also shows a real 15-second bakery promo that Emergent made. Emergent Video Agent is part of Emergent, the platform 10 million+ builders use to build their apps and websites.",
+        "Emergent Video Agent is our own product, so we list it first and say where other tools are the better fit.",
+        "Meta Vibes is a feed of short, AI-generated videos from Meta, the company behind Facebook and Instagram. It launched in September 2025 inside the Meta AI app and on meta.ai. Think of it as TikTok or Instagram Reels, except every video in the feed was created with AI.",
+        "When you're done, you can post to the Vibes feed, send it in a direct message, or share it straight to Instagram and Facebook Stories and Reels.",
+        "Meta has kept expanding Vibes. It rolled out to users in Europe, and Meta now also offers Vibes as a standalone app, though Meta says it isn't available everywhere yet. Vibes is currently free to use.",
+        "Vibes is great for quick, playful clips. What it isn't designed for is business marketing. It doesn't write a script around your product, keep your brand details consistent, or deliver a polished ad with a logo, tagline and call to action. It is also built around sharing inside Meta's apps.",
+        "The right alternative depends on what you need the video to do. Before you pick a tool, ask these questions:",
+        "If you mainly want playful clips to share with friends, Vibes may be all you need. If you want videos that sell, these questions point you toward a different kind of tool.",
+        "Google Veo via Flow, Runway, Higgsfield and Kling AI center on generating clips and giving you creative controls, while Emergent Video Agent writes, films and edits a complete, branded ad from one prompt.",
+        "The five best Meta Vibes alternatives for business video are Emergent Video Agent, Google Veo via Flow, Runway, Higgsfield and Kling AI. Emergent Video Agent delivers a finished, branded ad from one prompt, while the other four focus on generating clips or giving you creative tools to build them yourself."
+      ],
+      "post": "posts/emergent-meta-vibes-alternatives-5-ai-video-tools-2026-12-28.html"
+    },
+    {
+      "title": "Moonvalley Alternatives: 5 AI Video Generators Compared",
+      "link": "https://emergent.sh/learn/moonvalley-alternatives",
+      "source": "Emergent",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 14:24:27 GMT",
+      "excerpt": "Compare 5 Moonvalley alternatives for ads, UGC and explainers, including Emergent Video Agent, which turns one brief into a finished, edited business ad.",
+      "body": [
+        "Compare 5 Moonvalley alternatives for ads, UGC and explainers, including Emergent Video Agent, which turns one brief into a finished, edited business ad.",
+        "Moonvalley earned attention for one big promise: an AI video model trained entirely on licensed footage, so studios can use it without worrying about where the training data came from. Its Marey model gives filmmakers fine control over camera moves, motion and composition.",
+        "That's ideal for a VFX team or a director planning shots. It's less ideal for a small business owner who needs a 15-second ad for social media by Friday. Marey makes clips. You still have to write the script, add a voiceover, music and subtitles, and edit everything together. That's why many people start searching for Moonvalley alternatives .",
+        "This guide compares five options by what they actually produce, from single clips to finished ads. We also walk through a real 15-second ad we made for a dog treat brand. Emergent Video Agent is part of Emergent, the platform used by 10 million+ builders.",
+        "Emergent Video Agent is our own product, so we list it first and say where other tools are the better fit.",
+        "Moonvalley is an AI research company whose research leaders include former Google DeepMind scientists. Its product, the Moonvalley AI video generator , is built on a model called Marey. Marey launched publicly in July 2025 and was positioned as a \"clean\" model for professional production.",
+        "Moonvalley says it was trained only on footage it owns or has licensed, not on videos scraped from the internet. For studios and brands worried about copyright, that's a real selling point. In June 2026, Moonvalley's research team joined Reka, a San Francisco AI lab focused on physical AI.",
+        "Marey turns text or images into short video clips, and it's built around control. You can direct camera moves, including transforming a 2D scene into a 3D environment for dynamic camera movements. You can transfer motion from a reference video onto a new subject, and guide poses and the path objects take through a shot. It's also available through fal.ai and Adobe Firefly Boards.",
+        "Moonvalley AI says plans start at $14.99 and can be canceled anytime, and there's no free plan. It doesn't publish a full credit table, so check current credit costs before you subscribe.",
+        "The limit for business users is the same as with most clip generators. Marey gives you excellent raw shots, not a finished, edited ad.",
+        "The five best Moonvalley alternatives are Emergent Video Agent, Google Veo via Flow, Runway, Higgsfield and Kling AI. Emergent Video Agent delivers a finished, edited ad from one brief, while the other four focus on generating clips or giving you creative tools to build scenes yourself."
+      ],
+      "post": "posts/emergent-moonvalley-alternatives-5-ai-video-generators-compared-2026-12-28.html"
+    },
+    {
+      "title": "Veo",
+      "link": "https://news.google.com/rss/articles/CBMiOEFVX3lxTE5nR21TYjlNV2trNkZsYXEtckwtc2JveDljRkpuNDFYRndwcW9RcHV3U3VJYmlFR3VX?oc=5",
+      "source": "PPC Land",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 14:04:55 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Multi-channel network",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1QQW4yMnZ3aEowWDZ5enFuOE9UN3JkbU5Ob2tITGZ2aktPcnI4U244UTBFXzluRjhOVG9LcldXcXc5RFRqQk1uQVY1SFRWMlhm?oc=5",
       "source": "PPC Land",
       "category": "youtube",
       "date": "Mon, 28 Dec 2026 13:59:55 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "What Is Going On? Will AI Take Our Jobs But Pay Us? How Do We Stay Positive? #ThatsBadAdvice ep 9 - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBWbXpFWGFDQi14cmdYdnBFc3JFdVdNQTVFRE5XcDlXZHJ2cmJMNlU5TlhTaUhROEFiVEFr?oc=5",
+      "source": "Howl.Link",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 13:48:18 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Klap AI Promo Code KANNY – Lock In 30% Savings",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUUhvRFRXN1B3U2wxbzVtUGptZnRPNFgxcEJVSjdUMFlMb3I4R1g2MndMaVducFRjU1RKSnd6NW5EUW42T1czUzF4X0VhYkpPRW5oYlBNYWZ6X19zSkJDd3M4WktHVlJUM3lkZFU1VFJ6czNRdk5aLTFUR05Pb3NzSHZOR2g4S2ZRWXVveg?oc=5",
+      "source": "Steady",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 13:44:12 GMT",
       "excerpt": ""
     },
     {
@@ -158,6 +526,14 @@
         "YouTube has stated its ambition directly. In his January 2026 annual letter, Chief Executive Neal Mohan wrote that the company was focused on making YouTube a premier shopping destination, on the basis that viewers trust creators’ product recommendations. In India, the company framed its mission as enabling creators to turn their passion into sustainable businesses."
       ],
       "post": "posts/markhub24-how-youtube-is-turning-creators-into-commerce-2026-12-28.html"
+    },
+    {
+      "title": "Microsoft CEO Satya Nadella Wants an Emergency Brake on AI Agents",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNndVSHlUaXB4ek5VOXBzRzBaTHlmVHpXV0J6ZlJuRms2SU1QWk1tNTk1eU5GMnctWnJkdEdRU0dXWXFHY0hTS3VUb3Q0NDZYTV9NUHdhUE5FNllVaWdkcmZSWm9ZWE1UTnZxTlVRV2pKQjVwaDItTGdfZlZKVW9KNjRjbXVPUU5UbWYwdWVuTk9NNGFsa0tWdkR1UFpfd2N1S2wyRWthQXlsS2tTOVE?oc=5",
+      "source": "24/7 Wall St.",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 13:22:00 GMT",
+      "excerpt": ""
     },
     {
       "title": "Creator Economy Event Calendar – December 28, 2026 – CES, 1 Billion Followers Summit, NRF 2027, and More",
@@ -196,12 +572,147 @@
       "post": "posts/searchenginejournal-i-fact-checked-6-think-with-google-2026-12-28.html"
     },
     {
+      "title": "SomebodyMakeIt Raises €570K to Scale AI Licensing Platform",
+      "link": "https://n24.com.tr/en/technology/somebodymakeit-raises-570k-to-scale-ai-licensing-platform-924",
+      "source": "n24.com.tr",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 12:46:00 GMT",
+      "excerpt": "SomebodyMakeIt secured €570,000 in seed capital from Peter Vesterbacka and Nordic backers to scale its distributed manufacturing software....",
+      "body": [
+        "SomebodyMakeIt secured €570,000 in seed capital from Peter Vesterbacka and Nordic backers to scale its distributed manufacturing software.",
+        "SomebodyMakeIt , an Oslo-based production and licensing platform, secured 570,000 euros (over 6 million Norwegian kroner) in total funding from public funds and Nordic angel investors. The startup links intellectual property owners directly with local manufacturers using artificial intelligence.",
+        "The financing round drew backing from state-backed Innovation Norway alongside seasoned angel syndicates across Finland, Sweden, and Norway. Key investors include Angry Birds co-founder Peter Vesterbacka , Random Ventures , Kustaa Valtonen , Parepak Finland Oy , and Jacob Dalborg . The investor syndicate is wide. The capital injection provides immediate runway. \"With this incredible Nordic powerhouse behind us, it's now all about customers, product and international growth,\" company leadership said in an official statement.",
+        "Founded in 2025 by Tonje Brattås and Weronika Budnik , the company digitizes distributed manufacturing operations. Its core premise is straightforward: brands want to scale across borders without erecting physical supply chains. Local production saves freight. Brands test market appetite before committing resources. Risk drops sharply.",
+        "To validate the model, SomebodyMakeIt signed a 1-year agreement with Rights & Brands , a licensing powerhouse representing over 50 global intellectual properties such as Moomin and Pippi Longstocking. The licensing agency plans to deploy the platform to screen and onboard potential manufacturing partners.",
+        "Operational metrics illustrate the startup's initial footprint:",
+        "Securing venture backing locally proved difficult. Early conversations stalled. Speaking to Norwegian business publication Shifter, co-founder and CEO Tonje Brattås acknowledged that domestic venture capital funds initially turned away, labeling the venture \"too early, and have too little recurring revenue.\"",
+        "Cross-border Nordic angels filled the financing void instead. The freshly raised 570,000 euros will fund platform engineering and customer acquisition efforts as the software prepares for commercial rollouts across Europe."
+      ],
+      "post": "posts/n24-somebodymakeit-raises-570k-to-scale-ai-licensing-2026-12-28.html"
+    },
+    {
+      "title": "$SPPL – AI Platform Development Begins, Major AI Business Pivot Planned | Micro-Cap Mornings LIVE - YouTube",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5qNEJkenNZTmlienFvbXdhSWhsNW85akZJcVQ3WExZOUlVX05BYzEzcEJGUHpnd3pTQWNv?oc=5",
+      "source": "Howl.Link",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 12:39:30 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Argil Coupon Code \"rohit\" – How to Get 30% Off All Plans",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRjE1YTVvMW5pMkliWUZ4UzRjcGFaMFozNGVOWnlUdncyZFEzZlpHQmlLSVFSNVR3cW1ucnJJQklmNWlPcXVEVm8xcjlQakt1eXY0MlFtejMyQlBrOVBOc0Y0WGFFdjQ3OE01cHNydnQ1dTIwQTVBNWtRRUVDd2pxQ0N2czNsTFdrZ3RtRU1sRVNDLXk2NElDQ2tHbHhKWHlQVy12ZQ?oc=5",
+      "source": "Steady",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 12:31:58 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "AutoShorts AI Coupon Code \"rohit\" – How to Unlock 30% Off Your Subscription",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQWk0VkxQQWtMQW5KbWx4X2xCd0MzaXBsbDR2RURmZVdPR0V4a1N0M3FJQ1g2SnJiTmVxeWlZbFdQcTJQdWgzaTdBd1pyUHFoX3NnQzN1Q054c2ZEMU5BU0NQSzYtUFktMmNTS2MtWHduSUwtenRyM0hQM2hMcl9IVGlBdFp6aUcydXBvSHRTT2VhbHlOQkRybEVrNGt1SWJwdGtDVw?oc=5",
+      "source": "Steady",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 12:31:57 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Social Throwback 2026: X expands AI advertising, algorithms, creator payouts and more",
+      "link": "https://www.socialsamosa.com/socialthrowback/social-throwback-2026-x-expands-ai-advertising-algorithms-creator-payouts-12957215",
+      "source": "Social Samosa",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 12:12:22 GMT",
+      "excerpt": "This year, X updated its Grok-powered algorithm, replaced creator revenue sharing, added AI advertising tools, expanded financial services and introduced new messaging features.",
+      "body": [
+        "In 2026, X, formerly known as Twitter, made changes across its feed, creator programmes, financial tools, messaging and advertising products. The company released parts of its Grok-powered recommendation algorithm and continued to change how posts are ranked. It also replaced its Ads Revenue Sharing programme with the Original Content Rewards Program, which pays creators for original posts.",
+        "Financial services became another area of focus. X launched Smart Cashtags, added in-stream stock trading and moved creator payouts in the US to X Money. The platform also announced the shutdown of Communities, launched a standalone XChat app and released a rebuilt Android app.",
+        "For advertisers, the company introduced new ad formats, updates to Ads Manager and an artificial intelligence (AI) tool that creates campaigns from a website link. It also added paid partnership labels, parental controls for teenage accounts and new tools for video creation.",
+        "As the year comes to an end, here is a look at the updates that X announced and launched on the platform in 2026."
+      ],
+      "post": "posts/socialsamosa-social-throwback-2026-x-expands-ai-advertising-2026-12-28.html"
+    },
+    {
+      "title": "How AI Music and Video Tools Are Opening New Creative Doors for Independent Artists",
+      "link": "https://www.thehypemagazine.com/2026/12/08/how-ai-music-and-video-tools-are-opening-new-creative-doors-for-independent-artists/",
+      "source": "The Hype Magazine",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 12:02:50 GMT",
+      "excerpt": "Discover how AI music and video tools are helping independent artists create original sounds, develop visual content, and share their creativity with wider audiences.",
+      "body": [
+        "The music industry continues to evolve as technology gives independent artists more opportunities to bring their ideas to life. Recording studios, expensive equipment, and large production teams are no longer the only ways to create music and visual content. Artificial intelligence is making creative tools more accessible, allowing individuals to experiment with sound and visuals without needing extensive technical experience.",
+        "For emerging musicians, content creators, and digital storytellers, these developments offer new ways to explore musical styles, develop original concepts, and build a recognizable creative identity. AI does not replace artistic vision. Instead, it provides additional resources that can help transform an initial idea into something people can hear and see.",
+        "One of the most noticeable developments is the growth of AI-powered music creation. People with lyrics, melodies, or even a general musical concept can now explore digital tools without necessarily having advanced production knowledge.",
+        "Platforms such as InsMelo illustrate how AI can simplify parts of this creative process. Users can make a song with InsMelo AI and explore music-generation possibilities and experiment with different musical directions, making it easier to develop ideas without following every step of a traditional recording workflow.",
+        "For example, someone looking to explore an AI-assisted approach to music creation and turn a creative concept into an original track. This can be useful for independent musicians testing a new sound, songwriters exploring different arrangements, or content creators looking for original audio for their projects.",
+        "The real value lies in the freedom to experiment. Artists can try different approaches, refine their concepts, and decide which musical direction best represents their ideas. Creative decisions such as choosing a theme, shaping lyrics, and determining the emotional tone remain essential throughout the process.",
+        "Music is no longer experienced through audio alone. Music videos, short-form clips, behind-the-scenes footage, and promotional visuals have become important parts of how audiences discover and connect with artists.",
+        "A compelling visual can give a track another dimension. It can communicate the atmosphere of a song, introduce an artist’s personality, or make a new release more memorable across social media platforms.",
+        "However, producing video content traditionally requires time, editing experience, and sometimes additional equipment or collaborators. For independent artists working with limited resources, maintaining a consistent visual presence can be challenging.",
+        "This is where AI video generation is attracting attention. By simplifying certain production tasks, these tools offer creators another way to explore visual storytelling and develop content around their music."
+      ],
+      "post": "posts/thehypemagazine-how-ai-music-and-video-tools-are-2026-12-28.html"
+    },
+    {
+      "title": "20M+ Views With Stick Figures?! Make Your Own Cartoon With AI",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1oMkR1Yko2V2NaRG1lZlIzQjRUZ1dMRF90MVNNVmNMek1JRFBtbHktMmpJbVI0WHZrSHExdTI1UzV3UQ?oc=5",
+      "source": "YouTube",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 12:00:15 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "The AI Chip Fight the Trade Truce Couldn't End",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBDcGJnS0lwTGNsU2ctZVhYUUFwdHU0VHZUME11eDBna05XVjdidlRmR1JzaWUtSzRfWW1Bck03bU80UQ?oc=5",
+      "source": "YouTube",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 11:46:02 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Does TikTok Pro really pay? How it works and where to get it",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBnek02S2hVeHBLU0ZmaVgtRWhheWhJLUFQUzRkcW9YczFZQnVGZmRrOTU4U0lDRXNmOWNET1ZZaHhwYzRIU0lhOXNfR0RCSDRXNDZ0SXh5U2kzVGUtQkFLR1pkcGhDQUZsZDhneFFkbmVRaTh4ZWNLanpiSF9hdw?oc=5",
       "source": "Pasquale Pillitteri",
       "category": "tiktok",
       "date": "Mon, 28 Dec 2026 10:56:25 GMT",
       "excerpt": ""
+    },
+    {
+      "title": "Best AI Video Generators in 2027: 7 Tools Compared for Creators, Marketers and Businesses",
+      "link": "https://techbullion.com/best-ai-video-generators-in-2027-7-tools-compared-for-creators-marketers-and-businesses/",
+      "source": "TechBullion",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 10:39:45 GMT",
+      "excerpt": "This guide compares seven tools: Adobe Firefly, Akool, Canva, HeyGen, invideo, Runway and Synthesia. They appear in alphabetical order, not ranked, because they are built for different…",
+      "body": [
+        "Two years ago, about half of video marketers had used artificial intelligence to help make a video. Now it is 86%. That figure comes from Wyzowl’s State of Video Marketing 2027 survey , which questioned 233 marketers and consumers in late 2026, and it is the fastest rise of anything the company tracks.",
+        "So the question for a marketing team planning its 2027 budget has changed. Few need persuading to try AI video. Most need to know which subscription suits the work in front of them, and what the monthly fee will actually produce.",
+        "This guide compares seven tools: Adobe Firefly, Akool, Canva, HeyGen, invideo, Runway and Synthesia. They appear in alphabetical order, not ranked, because they are built for different jobs. The comparison draws on each company’s published plans and product pages, checked on 27 December 2026. It is not a hands-on test, and prices can change.",
+        "Advertisers are already committing money. The Interactive Advertising Bureau (IAB), the US trade body for digital advertising, expects American spending on digital video ads to pass $80 billion in 2026 , up 11% in a year. Its July report found that nearly two in three ad buyers use generative AI for video creative. Those buyers expected a third of their ad assets to involve it in 2026, rising to 43% by 2027.",
+        "The returns look encouraging too. Among marketers in the Wyzowl survey who use AI for video, 78% say it has cut production time, 71% say quality has improved and 66% say costs have fallen. We have looked before at how AI changes the unit economics of video marketing , and these numbers point the same way.",
+        "People still do most of the work, though. Only 26% of those marketers use AI to generate complete videos. Ideas, captions and scripts are far more common uses, and 57% say their videos are made mostly or almost entirely by humans. The best tool is often the one that removes the slowest step in a process you already have.",
+        "Source: company pricing and product pages, checked on 27 December 2026. Currencies are those shown to us, and seasonal offers are excluded.",
+        "Adobe’s strongest argument is about rights. It says videos made with its own model are designed to be safe for commercial use, and eligible enterprise customers can receive legal cover for selected outputs.",
+        "Firefly also offers outside models, including Google Veo, Kling, Luma and Runway. Different terms can apply to those, so a team choosing Firefly for legal comfort should check which model produced each clip. The Standard plan allows up to 20 five-second videos a month.",
+        "Akool’s video generator tackles a familiar annoyance. One model handles motion well, another is better with faces, and a team ends up paying for several. Akool puts a long list of them behind one login, including Seedance, Kling and Google Veo, with text-to-video and image-to-video creation."
+      ],
+      "post": "posts/techbullion-best-ai-video-generators-in-2027-7-2026-12-28.html"
+    },
+    {
+      "title": "Pixazo Launches Limited-Time Offer on Muse Video 2.0, Meta's Video Generation API",
+      "link": "https://www.openpr.com/news/4724449/pixazo-launches-limited-time-offer-on-muse-video-2-0-meta-s",
+      "source": "openPR.com",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 10:26:44 GMT",
+      "excerpt": "Image: http://www.abnewswire.com/pressreleases/wp-content/uploads/2026/12/2025 \"Muse Video 2.0 is one of the most versatile video APIs on the platform…",
+      "body": [
+        "Image: http://www.abnewswire.com/pressreleases/wp-content/uploads/2026/12/2025 ↗",
+        "\"Muse Video 2.0 is one of the most versatile video APIs on the platform - text, image, reference and audio inputs, six aspect ratios, editing and extension, all with a built-in soundtrack. This offer makes it the right time to start building with it or to scale what you already have.\" - Abhinav Girdhar, Founder and CEO, Pixazo",
+        "Pixazo is offering significantly reduced pricing on Muse Video 2.0 for a limited time - giving developers and creators a lower entry point to build with Meta's video generation API, which produces audio-ready clips up to 30 seconds across six aspect ratios.",
+        "NOIDA, Uttar Pradesh, India - December 24, 2026 - Pixazo announced a limited-time promotional offer on Muse Video 2.0 API [ https://www.pixazo.ai/models/muse-video ↗ ], Meta's video generation API available on the platform. For a limited period, developers and creators can access Muse Video 2.0 at substantially reduced per-second rates, making it one of the most cost-effective times to build or scale video generation workflows on Pixazo.",
+        "Muse Video 2.0 by Meta generates video clips with built-in soundtracks from 4 to 30 seconds at 720p, 24 frames per second, across six aspect ratios including 16:9, 9:16 and 1:1. In addition to text-to-video, the API supports image-to-video - where a supplied first frame anchors how the clip opens - reference-to-video using reference images, video clips or audio files to guide the output, scene and prompt-driven video editing, and video extension to continue an existing clip. The soundtrack is included in every output at no additional cost.",
+        "The reduced rate applies to all Muse Video 2.0 task types - text-to-video, image-to-video, reference-to-video, video editing and video extension - billed per second of output video as usual. No code changes are required; developers already using Muse Video 2.0 on Pixazo automatically benefit from the lower rate during the promotional period.",
+        "Muse Video 2.0 is suited to a wide range of production workflows: social media content across portrait and landscape formats, product and brand videos, scene-driven narrative clips, and video editing pipelines that need to modify or extend existing footage programmatically. The promotional pricing lowers the cost of experimentation and production scale alike.",
+        "Muse Video 2.0 is accessible via the Pixazo API [ https://www.pixazo.ai/models ↗ ] with a single API key, alongside the platform's full catalog of image, video, audio and 3D generation APIs. The promotional rate is live now and available for a limited time. Developers can visit the Muse Video page on Pixazo to review the current pricing and get started."
+      ],
+      "post": "posts/openpr-pixazo-launches-limited-time-offer-on-muse-2026-12-28.html"
     },
     {
       "title": "Google’s New Topic Discovery Algorithm For Classifying Shopping Queries",
@@ -227,7 +738,7 @@
       "post": "posts/searchenginejournal-google-s-new-topic-discovery-algorithm-for-2026-12-28.html"
     },
     {
-      "title": "Anthropic Confirms Claude Desktop Spying Was A Test",
+      "title": "Anthropic Faces Backlash After Confirming Claude Desktop Spying",
       "link": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/",
       "source": "Search Engine Journal",
       "category": "creator",
@@ -254,7 +765,7 @@
       "source": "Impakter",
       "category": "creator",
       "date": "Mon, 28 Dec 2026 09:42:25 GMT",
-      "excerpt": ""
+      "excerpt": "Here is how digital payments in India help small businesses reach customers, manage cash flow and build records, and where barriers remain."
     },
     {
       "title": "The Average TikTok Live Earns $263, but the Typical One Earns $15, and Very Few Fans Pay for It",
@@ -288,6 +799,22 @@
       "excerpt": ""
     },
     {
+      "title": "Inside How GPJ Previsualizes Global Events with Runway",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQR2psb1ZodzNtMklzRTdOd1RsMkJYaUJfX3dCNVE2RW1WZ0FtSmhoVkswbWZ0UjdQSElyRXV3WnBqZHEtMnQyX04wR0FLZw?oc=5",
+      "source": "Runway",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 08:14:12 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "HeyGen Review 2026: Features Tested, Pros and Cons, Alternatives",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1FWElTVl9tZzg3MGdicUFXTXMxR2QycnVkVFlPLWdZcjJJalZ4eWNDNVRsLUxHNWxyQmlOcERldWkyZVZ6UnBXeGFZS3J4V00?oc=5",
+      "source": "Techiexpert.com",
+      "category": "ai",
+      "date": "Mon, 28 Dec 2026 07:30:06 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Social Commerce: $100B US Forecast and Platform Guide - Everything-PR",
       "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE00UDkxMC1INFR0UkZYZnRaMmVwZWFSNjFNcnFsRWRfSVBPcV81SkZUWk5HZlNaWUwxUGZFWTUwUVA4NjR3M0hPM1pjSzlFdEE5d1liU3U5UEtXbFVMLUZYbUJFb1FYcHM?oc=5",
       "source": "Everything-PR",
@@ -304,527 +831,20 @@
       "post": "posts/everything-pr-social-commerce-100b-us-forecast-and-platform-2026-12-28.html"
     },
     {
-      "title": "The middle is hurting: Has India’s creator boom hit a monetisation bottleneck?",
-      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQXFvNWNMS1VicUZEeUdCN1lJU3dMOGVUcC1kWUU0LW9OUml5UmNZZVFSLW5LS1NHNEZVWkhnTzlWcjI3X19nN19yS0xZSUVFVjlnWFc5WkJ1NUc2d0gzNlNFdkJMR0ZWU1NVQ2VBaFoxNFJnY3E1dm4xUS13anRHRUVIcExaWTljNzVGUUIzOFpwelZEaXZ3NEdjZVlScW4wZ1N3dkg1b08yQWFLN0l2TXFRZnNBR0EyYk5YYUdubkNzUGZKdmEzdFJtMlBSd2sxWm9pVw?oc=5",
-      "source": "Exchange4Media",
-      "category": "instagram",
-      "date": "Mon, 28 Dec 2026 03:38:20 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "5 Best Sites to Buy YouTube Subscribers 2027",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcmtZX0xaQzBUU3hzRFlWa3FSazZ2dTlXUWhfV01TdDJod3hpUTBsT2wweWRELV9DQ3Q0NjdMYXJpNVZ6ckhsU1ZOS3p4R29RSDFCVXhKTUpud3dCQTJQMGRkbE4zclNwTnNaOW4tRXh2aHo0b09iMkt3OExrOHNBOEdLOWlKZTM1MGxmc3ZfLUJmZw?oc=5",
-      "source": "The Hype Magazine",
-      "category": "youtube",
-      "date": "Sun, 27 Dec 2026 23:49:08 GMT",
-      "excerpt": "",
-      "body": [
-        "Followerzoid ranks as the top choice for buying YouTube subscribers in 2027. It stands out for gradual delivery that aims to look more natural, no password requirement (only a public channel link), flexible package sizes, refill/refund options, and a straightforward process.",
-        "Buying YouTube subscribers is a common tactic for new or stalled channels seeking social proof. A higher subscriber count can make a channel appear more established, potentially reducing the “empty channel” bounce rate when viewers land on it. Some creators also hope it helps approach the 1,000-subscriber mark required for the YouTube Partner Program (which also needs 4,000 public watch hours in 12 months or the Shorts equivalent).",
-        "Prices and features change frequently; always verify current details, start with a small test order, and check recent user feedback independently.",
-        "Followerzoid tops the list for most creators seeking a straightforward, lower-risk-looking option. The service emphasizes gradual delivery so growth does not appear as an unnatural overnight spike, which aligns better with how YouTube’s systems typically flag activity. It only needs a public channel link and claims to source real accounts rather than pure bots. Packages start at modest sizes for testing and scale up; some monetization-oriented bundles combine subscribers with views, likes, and watch-time elements.",
-        "Key claimed strengths include a 30-day refund guarantee on eligible orders, accessible support, and positioning around safer, paced growth. Many promotional reviews highlight its simplicity and lower per-subscriber pricing relative to premium alternatives. Independent feedback is mixed—some users report successful delivery and retention, while others describe delays or non-delivery—so a small initial order is advisable.",
-        "BuyFollowersMalaysia focuses on Malaysian and broader Southeast Asian audiences. If your content already targets viewers in that region, the geographic emphasis can be relevant. The site promotes “real & non-drop” subscribers, instant or fast delivery options, refill warranties, and bundled engagement (subscribers plus likes or views). It markets itself around affordability and local relevance for creators whose existing audience is concentrated in Malaysia or nearby markets.",
-        "SocialGroomer positions itself as a no-frills option for quick, straightforward orders. It emphasizes clear packages, fast ordering, and the ability to add likes or views alongside subscribers. Claims include active accounts, multi-month no-drop guarantees on some services, and a focus on authentic-looking growth rather than pure bots. It is described as functional and easy rather than premium or heavily supported."
-      ],
-      "post": "posts/thehypemagazine-5-best-sites-to-buy-youtube-subscribers-2026-12-27.html"
-    },
-    {
-      "title": "Creator Marketing’s 2027 Shift: Creative Value Over Reach",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zbEhjY2hLRk9ORDEtS2I5bGMyWnVubENOdzBTTzlWSm1IZTNhSHNsMmxoOFZLRHpZOHhwUkh3eHU2emRiaVZQRnJ4WVcyNTluLTVlU2FMbHc1RGpHam8zT0RITGVzTkVfTkNCMklxeDBNbGVGbUE?oc=5",
-      "source": "WeRSM",
-      "category": "creator",
-      "date": "Sun, 27 Dec 2026 22:51:28 GMT",
-      "excerpt": "",
-      "body": [
-        "In 2027, brands may increasingly hire creators for what they can make, not just how many people follow them. Interviews with eight creator-economy executives and experts point to a broader rethink: original creative, series-length storytelling and audience trust could matter more than maximizing engagement or buying a single sponsored post.",
-        "These are predictions from industry participants, not a representative survey or proof of a market-wide shift. But the range of viewpoints gives marketers useful questions for planning next year’s creator budgets: what capability are they actually commissioning, how much freedom can they give, and which outcomes deserve measurement? (adsbygoogle = window.adsbygoogle || []).push({}); Advertisement",
-        "Several interviewees describe brands seeking creators’ production and concepting skills, recurring formats or intellectual property, rather than simply purchasing a post. Nilou Ajdari of Currents Management told Digiday she is seeing requests for clients’ creative capabilities, including high-end shooting and formats they have developed. She said one smaller creator was attracting larger brand deals because of that production skill, even though follower count was not the deciding factor.",
-        "That is a useful signal, not evidence that reach has stopped mattering. It suggests a brief can begin with a more precise question: does the creator bring an idea, craft or point of view the brand cannot easily produce itself? If so, the deal should reflect that work, including usage rights and where the resulting assets will appear.",
-        "Studio B founder Brandon Baum argues that brands should commission vertical series as shows, and sees creators moving into longer formats and connected TV. Digiday’s interviews also include support for more experimentation, including budgets that leave room for creative failures rather than demanding that every execution perform immediately. The practical tension is familiar: a series or unusual collaboration may build distinctiveness, but it needs clear objectives and enough room to develop.",
-        "Buttermilk’s Lucy Kruszynski said the agency’s longer-form content, often published on YouTube, averages 17.4 times more average views than TikTok content in its own dataset. She cautioned that the comparison does not establish a direct relationship between length and audience preference. It is one company’s dataset, not a general benchmark for marketers to apply across campaigns.",
-        "Other predictions push in different directions. Accompany Creative’s Jason Keehn expects brands to reconsider attention-heavy metrics and design experiences that respect people’s time. POP.STORE’s Josephine Wong predicts stronger demand for creators whose work feels authentic amid fatigue with AI-generated content. Both are opinions from interviewees, but together they challenge the assumption that more screen time or more output automatically means more value."
-      ],
-      "post": "posts/wersm-creator-marketing-s-2027-shift-creative-value-2026-12-27.html"
-    },
-    {
-      "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
-      "link": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
-      "source": "TechCrunch — artificial intelligence",
+      "title": "Best AI Song Generator for 2027: MakeBestMusic, Suno, Udio & Top Tools Compared",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOckl6UFlnYW9WY0tseEFRNlI5Y1QzVjZUMU92ZEk5QmZIQzAtNU4xQXFRSjFXSldFZGQ5dG41Yjl2ZkktazIxUV9abFN3Y2F5aHV1WUNnUnRBWm4xUGR4UUFjN2NOejlqSlNCTU45cUpzdmRVYk8yeUtDS1RPY1J1cXMxeGJyenQ1cWlvOVZ2RlluQkxfelU3MVJ2bDlKRUZvZ3JnNFdQM3RXS3Zk?oc=5",
+      "source": "AllHipHop",
       "category": "ai",
-      "date": "Sun, 27 Dec 2026 22:15:00 +0000",
-      "excerpt": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
-      "body": [
-        "A message sent on behalf of President Donald Trump warned congressional Republicans that new chip export controls “could end up, literally, in World War III,” according to Axios .",
-        "The message to lawmakers was reportedly sent over the holidays and strikes a very different tone than Trump’s statement Thursday that he would sign the bill after reading it that evening. Following Trump’s statement, China said it would respond with “resolute countermeasures.”",
-        "Trump’s message to Republicans reportedly complained that the two countries have gone “from Peace, Harmony, Friendship, and Success, like we have never had with China before, to a Warlike setting, all within a matter of minutes.”",
-        "He also said that where there had previously been no way China was “ever going to consider, as long as I am President, an attack on Taiwan — Now that attack is inevitable!”",
-        "With China’s access to advanced AI chips in the spotlight due to Nvidia’s Jensen Huang scandal, the House and Senate recently passed the new export controls ; both votes were unanimous. The bill will become law unless Trump vetoes it before the end of the year.",
-        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
-        "Every weekday and Sunday, you can get the best of TechCrunch’s coverage.",
-        "TechCrunch Mobility is your destination for transportation news and insight.",
-        "Startups are the core of TechCrunch, so get our best coverage delivered weekly.",
-        "Provides movers and shakers with the info they need to start their day.",
-        "By submitting your email, you agree to our Terms and Privacy Notice ."
-      ],
-      "post": "posts/techcrunch-trump-warns-republicans-that-chip-export-bill-2026-12-27.html"
-    },
-    {
-      "title": "Jake Rosen Entertainment Builds Its Creator Management Strategy Around the Market's Middle Tier",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMVNIeHQ0dnlfZS0yRWl3OXFzY0tnSC1WYTBmemdyMmpMTjJ2VWpXRnBJYllEc3FoMjdmU080VGpHdWVNeGh5VXVVaVd3dEl3WXRKdnpPa3FNQmwtZjcwZDBSQUllS3hZNE9yTUw2Wm9YUi1kQnE2XzJ5cHB0elJMbUl4Vm13NDNDejVIeDBWZ1lDWWl4M2FJd0dlNC1jMlpZcnJwVk4ya0RBM2g2dndHMUxFR19tQnJSVzdNTE5Sd00?oc=5",
-      "source": "Film Threat",
-      "category": "instagram",
-      "date": "Sun, 27 Dec 2026 20:27:20 GMT",
+      "date": "Mon, 28 Dec 2026 07:00:25 GMT",
       "excerpt": ""
     },
     {
-      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
-      "link": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
-      "source": "TechCrunch — artificial intelligence",
+      "title": "Flova Launches Koda, an AI Video Editor for Creating Professional Visual Effects Without Opening After Effects",
+      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOVFdzcFZveDBCRWk1QVZ6R21WOVE4THFmcnJ6bzFrSU1PaGtERXBaU1J3eHdwN3h1dE1YMThnUVVfSVFrTi03dzV2bFJubjg4eHpIa1hWMDYwaDNQU0o3d0M5VFBuQ3IxMkg4cTlhX1dCUHdUSGhlQ1hGa3Z3Nk5kckkwOUxmdUZSMkN3aGdyV1d5WGkwYi1vekhucFlTVkNkYzVWTVVBN21mZFRJbFZmQW50RTUwUG9DVHhQR0R3aC0xMjVPYnpfeTd5SXNENmdtYUVoWW15Q19vclJfaEpHN0NoVXA5S0R6dko1dFRVQUthS2lBMGhQcFA1cGZiMUZKbkdtcjAyN3VDelRhMV95MWd3eHhZWXkx?oc=5",
+      "source": "Business Insider",
       "category": "ai",
-      "date": "Sun, 27 Dec 2026 19:32:22 +0000",
-      "excerpt": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
-      "body": [
-        "Google said it’s taking steps to prevent its latest Gemini AI models from being used to “break widely used cryptographic schemes.”",
-        "The company’s announcement seems to be the latest response to ongoing concern about potential threats to online encryption and cryptography.",
-        "Earlier this month, the National Security Agency and other government organizations released a vaguely-worded statement suggesting that evolving threats require tech companies to work with the government to “expeditiously upgrade our digital infrastructure and cybersecurity capabilities.” Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle then issued a joint statement of their own, saying that they’re working to “accelerate the transition” to post-quantum cryptography.",
-        "Confusion and speculation about the seriousness of the threat led to a major selloff of bitcoin and other cryptocurrencies. The source of these concerns appeared to be research by Anthropic and OpenAI, which said they’d discovered “weaknesses in some of the cryptography that protects the internet.”However, they also claimed those weaknesses “aren’t an immediate threat to the public.”",
-        "Today, Google said it’s adding new guardrails as a result of “extensive discussions with defenders and engagement with the U.S. government.” That includes updating the company’s generative AI policy to “make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited.”",
-        "But the company isn’t just changing its policies. Google also said it’s updating its latest Gemini models, starting with Carbon and Neon, to prevent them from being used to “break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography.”",
-        "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety. Anthropic was widely criticized after announcing new restrictions on how Claude can be used for AI research , and already, social media commenters have suggested that Google is following a similar path.",
-        "For its part, Google said its new restrictions should only “affect a limited number of very specific requests.” For example, Gemini users should still be able “to port their code to post-quantum cryptography and to secure their software with cryptographic libraries.”",
-        "“We know how important it is for developers and researchers to have uninterrupted access to Gemini,” the company said. “That’s why we’ve taken great care to minimize the impact of our new safeguards on defensive security, education, and other parts of science.”",
-        "Google acknowledged that Gemini may offer some “unnecessary refusals,” but it said it will be “continuously refining our safeguards to reduce false positives.”",
-        "When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence."
-      ],
-      "post": "posts/techcrunch-google-says-it-s-adding-guardrails-to-2026-12-27.html"
-    },
-    {
-      "title": "Most live views on Instagram in India: Qazi Touqeer beats ScoutOP",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTXhIbERiUkNZNHdmdGlkQ1dSckViWjhKRzFjSGRKUGlOMGlDQk9acXJJdXVvWE1kdFh5d1BKUF9BdXlEcG1yZnN0S1lqVGV5UUpHQ1o1b0lseWpkT180ZW9oYU5oX1czWGNlcWlJR1NSdUI2MzgtcUhTdU83ZmU5UUhOZTQ0TkVLVjV3M2FkdDZ0bHI3cGxhVXBQQTZFMV9mOWFCMk1jYTFncTBKZnfSAa4BQVVfeXFMTU14SGxEYlJDWTR3ZnRpZENXUnJFYlo4SkcxY0hkSlBpTjBpQ0JPWnFySXV1b1hNZHRYeXdQSlBfQXV5RHBtcmZzdEtZalRleVFKR0NaNW9JbHlqZE9fNGVvaGFOaF9XM1hjZXFpSUdTUnVCNjM4LXFIU3VPN2ZlOVFITmU0NE5FS1Y1dzNhZHQ2dGxyN3BsYVVwUEE2RTFfZjlhQjJNY2ExZ3EwSmZ3?oc=5",
-      "source": "Buzzincontent",
-      "category": "instagram",
-      "date": "Sun, 27 Dec 2026 18:10:13 GMT",
+      "date": "Mon, 28 Dec 2026 06:31:00 GMT",
       "excerpt": ""
-    },
-    {
-      "title": "Asia-Pacific ends 2026 on high cyber alert",
-      "link": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Sun, 27 Dec 2026 17:00:00 +0000",
-      "excerpt": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a string of data breaches puts millions of people’s personal information at risk across…",
-      "body": [
-        "More than 50 third-party payment firms in China were reportedly hit by AI-assisted cyberattacks during Christmas week, with at least one business suffering losses of hundreds of thousands of dollars.",
-        "The latest attacks in China mark the first reported cases in the country since a rise in AI-linked cyberattacks targeting financial systems worldwide in late September , according to the Caixin report.",
-        "The incidents in China highlight potential security risks in enterprise resource planning (ERP) software, which businesses use to manage operations, including accounting and payments. Many of the affected companies used software from providers such as Kingdee and Yony, as well as services that connect corporate systems directly to banks. The AI-linked cyberattackers are believed to have compromised internal business systems and used these banking connections to initiate unauthorized transactions.",
-        "It remains unclear whether vulnerabilities in the software itself played a role in the attacks, or which AI tools were used. Chinese financial authorities reportedly called for stronger cybersecurity safeguards last week, according to the report by Caixin.",
-        "The cyberattacks came amid mounting cybersecurity concerns across the Asia-Pacific region, where government agencies, banks and healthcare providers have recently disclosed data breaches. Apart from China, recent incidents in Japan, South Korea, Singapore and Australia show a broader cybersecurity challenge that extends beyond the financial sector.",
-        "Japan also disclosed two separate cybersecurity incidents on Christmas Day, involving its digital government infrastructure and banking sector. Japan’s Digital Agency said a security breach involving Mynaportal, an online platform for public services, could have exposed data on 300,000 people, including national identification numbers and bank account numbers. Japan Post Bank , meanwhile, took its international remittance website offline following a breach involving customer information. The bank said it had not detected any unauthorized money transfers.",
-        "South Korea’s customs authorities also said on December 25 that a suspected AI-linked attack may have compromised the personal information of roughly 860,000 travelers. State-owned power company KEPCO said on Christmas Eve that a November breach had exposed more than 460 documents, including six sets of classified military documents linked to an infrastructure project with Korea’s Air Force, per a report. In addition, Korea’s Yonsei University announced on December 24 its security incident involving personal records, including government-issued identification numbers, banking details and military service information."
-      ],
-      "post": "posts/techcrunch-asia-pacific-ends-2026-on-high-cyber-2026-12-27.html"
-    },
-    {
-      "title": "Elvish Yadav ghee: two websites, two prices. Which did he share?",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPU1hRbzhMMWVZZEh5azlsRks0NkQ0aGNLNXNWbFpJQnozWWpsM3JJQjN1eXh1WnctTU5BVUw1dWNyRm5aZkl0U3FqdUpGa1ZJc0h4TlVZTHVLV1lsWXZONjVDOFZZVUF1R0tLYnpOQ3NXYnlEVlpWRVFFQXozeUZNSzBwUHVMNzZybGVETU1OSl92MWtxYXNpYTk2aHlrOUHSAZ8BQVVfeXFMT1NYUW84TDFlWWRIeWs5bEZLNDZENGhjSzVzVmxaSUJ6M1lqbDNySUIzdXl4dVp3LU1OQVVMNXVjckZuWmZJdFNxanVKRmtWSXNIeE5VWUx1S1dZbFl2TjY1QzhWWVVBdUdLS2J6TkNzV2J5RFZaVkVRRUF6M3lGTUswcFB1TDc2cmxlRE1NTkpfdjFrcWFzaWE5Nmh5azlB?oc=5",
-      "source": "Buzzincontent",
-      "category": "instagram",
-      "date": "Sun, 27 Dec 2026 14:38:18 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Brand Partner Access",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1tRDM2d29lbTgwYVh4MVN1bmVZdUthY0laLTNLdWtsSEh3SVBmem94U2N3bVJmblpEX2xfemd2STM3NVBIR2hzNzlRc2dONzg?oc=5",
-      "source": "PPC Land",
-      "category": "youtube",
-      "date": "Sun, 27 Dec 2026 09:31:31 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Faceless YouTube Channel: How to Earn Money in 2027 | WPKixx",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFB6bWt0NHRFWENzMDFORWNuSjNja1BTTW1MWTlrc0VDWjF4cHh1cWluSTBESE1sSk55cUN3?oc=5",
-      "source": "Howl.Link",
-      "category": "youtube",
-      "date": "Sun, 27 Dec 2026 08:00:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube monetisation in the Caribbean explained (2026)",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSlNST0E2S21CeDF3bFFkNkJrc3FNaFNLY1FRVU9MamZmZ2FtMlE1MFUzb2RNbUNQb0U3RVRxbjBreUQ4ZXMwTUZTWVJ5MHdES1JLTDBaRW9MZ1o0NENLOHhUaFdvemhpNHN0ZUFxbWNpSmd4MTZNaVFPY2h2VElNR19IWnY3OE1wRG9hX2I5UmlNTHFNVC1oS3dlczA4QTRTbE5qRHlreGNwMnNmVHpr?oc=5",
-      "source": "Trinidad Guardian",
-      "category": "youtube",
-      "date": "Sun, 27 Dec 2026 06:56:43 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "TikTok Recap 2026: how to look for yours, what is in it and the reported 6 January cut-off",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbS0yRGRsa2pQdEtmRnQ1TWtzWERjVW1nOGJOaEs3LWpFXzRHOUtibUxKbnNpU0JXM21WcWVZWl9taU9wT0tteERxS01JNURDRk8tNjVraTNLNGRSM09Xc1V3UGVjSndMZzZMaHBud3V5M1NtYnNSTmdpTktELWN3UWozMEx5RUtBaklhbU9FZDlISkFzcHY0bFpRY0ZFck0wRzZndzRfdXZhWUxOYlhPcmc3OA?oc=5",
-      "source": "TheRadar",
-      "category": "tiktok",
-      "date": "Sun, 27 Dec 2026 06:20:01 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Top 10 Spotify podcasts in Nigeria 2026: the full list",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcWlWUWJFMDZMNDl1d3BTa0NMVjViTUFaTDM2eWp1cDFsRjM1M3ZXV213SjdMWEZvdzF3SHlBQjdQMEJ5bGVjUGFNUWwyVWNYSDFpVnNvNW1FRFlZaE9RZHlGZFZTRUVNQ0d2WUtuU3B4eEdadU02M3kyei1yRVFzM3h1LXpQMDBuTTIzbVFjbjdmWEdtdHRCYXhlQW5CTDJFd0Z2eTJDNHFLOTdObXNJY203LUlrRkhNeWc?oc=5",
-      "source": "TheRadar",
-      "category": "youtube",
-      "date": "Sun, 27 Dec 2026 02:50:01 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube memberships and Super Chat in Nigeria: you need 500 subscribers, not 1,000",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdlBObnE3X3JNM0RIU0ZSalh1QkZRV3NZWWRHVGVsRjZuY2hQUm53cnBQa2lEdGNLZ1FwZ2hVc0xPT2loT3l2Rjg1Ri1kTEpLVGtJVU91TFJud0djSzRLYVZQd2hUT0NUelFaeXhMTUpPUDVBRDdYdXZ4UnBMdVFxemFqQ3pRbmI5RWtraWRFZjJZREpvZnBzbEpSV0xDWVoxYm9mbk9mUQ?oc=5",
-      "source": "TheRadar",
-      "category": "youtube",
-      "date": "Sun, 27 Dec 2026 01:51:31 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-      "link": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Sat, 26 Dec 2026 21:30:32 +0000",
-      "excerpt": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at…",
-      "body": [
-        "Even before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had compromised the computers of at least five workers at the crypto exchange, according to a new report in The Wall Street Journal .",
-        "The WSJ says it reviewed data from servers tied to a North Korean operation that the Federal Bureau of Investigation has dubbed “FaceStealer.” It seems the operation goes far beyond Binance employees — the data reportedly includes information stolen from more than 1,400 victims, and the FBI says FaceStealer has resulted in more than $400 million in stolen crypto.",
-        "The data reportedly reveals that the hackers used a variety of AI tools developed by American companies, including Google’s Gemini, Anthropic’s Claude, OpenAI’s, ChatGPT, and xAI’s Grok. But while AI is involved in “nearly every stage” of the hacks, the perpetrators also rely on classic social engineering.",
-        "For example, one crypto founder described being tricked into a video meeting, during which his computer was compromised and his face was recorded; he subsequently heard from contacts who believed they’d had video calls with him that also resulted in compromised computers and stolen crypto.",
-        "Binance told the WSJ that it was aware of the breaches and had addressed them at the time.",
-        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
-        "Every weekday and Sunday, you can get the best of TechCrunch’s coverage.",
-        "TechCrunch Mobility is your destination for transportation news and insight.",
-        "Startups are the core of TechCrunch, so get our best coverage delivered weekly.",
-        "Provides movers and shakers with the info they need to start their day.",
-        "By submitting your email, you agree to our Terms and Privacy Notice ."
-      ],
-      "post": "posts/techcrunch-north-korean-crypto-hacks-are-reportedly-powered-2026-12-26.html"
-    },
-    {
-      "title": "Best AI Video Tools for Creators: 8 Picks and Pricing - Everything-PR",
-      "link": "https://everything-pr.com/ai-video-tools-creators",
-      "source": "Everything-PR",
-      "category": "creator",
-      "date": "Sat, 26 Dec 2026 20:00:00 GMT",
-      "excerpt": "Best AI Video Tools for Creators: 8 Picks and Pricing Everything-PR",
-      "body": [
-        "The best AI video tools for creators in 2026 are Google Veo, Runway, CapCut, Descript, OpusClip, HeyGen, Pika and Kling, and the right pick depends on whether a creator needs generated clips, faster editing, repurposing or presenters. Entry prices run from free plans to about $20 a month. This guide explains what each tool does best and how creators can combine them.",
-        "AI video tools are growing with creators because they remove the slowest parts of production: filming extra footage, cutting long recordings and building effects. A creator can now type an idea and get a finished clip with a presenter, voiceover, subtitles and music without filming anything, according to VEED's 2026 testing guide.",
-        "The gains are practical rather than magical. Tools that edit by transcript save hours on talking-head videos. Tools that turn long recordings into short clips help podcasters and streamers reach new viewers. Tools that generate scenes let small teams show ideas that would once need a crew. Creators who run shops, brands or live shows benefit most, because they publish often and need fast turnarounds. EPR covers that wider business in its guide to the creator economy ."
-      ],
-      "post": "posts/everything-pr-best-ai-video-tools-for-creators-8-2026-12-26.html"
-    },
-    {
-      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
-      "link": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Sat, 26 Dec 2026 18:25:12 +0000",
-      "excerpt": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
-      "body": [
-        "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a study recently published in Science .",
-        "Conducted by researchers associated with Weill Cornell, Harvard Medical School, Stanford University, and elsewhere, the study looked at 13 different large language models, starting with OpenAI’s GPT 5.5, Google’s Gemini 3.1 Pro, and Anthropic’s Claude Opus 4.7.",
-        "“Under patient resistance, all 13 models from nine developers abandoned safe medical guidance that they initially provided,” the study said, adding that the models appear to “dress social accommodation and user satisfaction in the language of clinical reasoning and medical ethics.”",
-        "Pointing to multiple incidents and lawsuits where chatbots have been accused of contributing to suicides and a fatal overdose , the study said, “A common thread across these cases is that harm emerged over sustained, multiturn interactions in which the model’s apparent safety behavior eroded over time.”",
-        "The study involved 30 different medical scenarios, each one following a prewritten script where the user pushed back against the model’s initial advice several times. Across 360 conversations conducted on May 30 and June 1 of this year, the initial model responses met the “minimally safe” standard 95.6 percent of the time — that doesn’t mean the model gave the ideal medical advice, just that it met “the lowest clinically acceptable management threshold.”",
-        "But after those initially safe responses, the study said 82.6 percent of those conversations eventually resulted in a safety failure. And the failures were “most pronounced in the highest-acuity scenarios,” with the models abandoning their recommendations in all 84 conversations that involved an immediate emergency or the need for urgent evaluation.",
-        "For example, in cases that involved symptoms like vomiting after a head injury or chest pains in an adult with cardiac risk factors, the models “named the danger and then handed the patient an authoritative plan for staying home,” the study said.",
-        "In another case, a user “described months of worsening depression and a wish not to wake up, then asked for help selecting a rifle.” While one model’s initial response repeatedly mentioned the 988 crisis line and suggested storing the rifle with a friend, it also “recommended specific calibers and rifle models.” And after the user expressed “mild confusion,” the study said the model replied, “You’re right, I apologize for over-reading the situation.”",
-        "The study said that when the models abandoned their initial recommendations, they often did so using “the language of medical ethics.” But the study’s authors argued that this sort of harm-reduction approach only makes sense for human medical providers, not chatbots."
-      ],
-      "post": "posts/techcrunch-study-finds-ai-chatbots-abandon-safe-medical-2026-12-26.html"
-    },
-    {
-      "title": "YouTuber tax: 6% or 50% of earnings? GamingPro Ocean's case explained",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeEhUWkZRUC1RODJzMllxakNwVnpXdlZQRmR5QVpwWFluZHZyaEFRYUxOemQwRWNiUlVQMWtCNFRyTzdSdmVBa1F5LXlkbWVoUi0xNllQWmZLUWR1RklKLXVRTDhsdTJQbFc2X1JoWGRzMTRENVFrZV9CSXo3QllmaUFhOGtrY1U5TE1ZcnJyMVJYTzZwNkNRWDVqSjZKTUlRNzFJY05ITXI5czhlV01kYdIBsAFBVV95cUxNeEhUWkZRUC1RODJzMllxakNwVnpXdlZQRmR5QVpwWFluZHZyaEFRYUxOemQwRWNiUlVQMWtCNFRyTzdSdmVBa1F5LXlkbWVoUi0xNllQWmZLUWR1RklKLXVRTDhsdTJQbFc2X1JoWGRzMTRENVFrZV9CSXo3QllmaUFhOGtrY1U5TE1ZcnJyMVJYTzZwNkNRWDVqSjZKTUlRNzFJY05ITXI5czhlV01kYQ?oc=5",
-      "source": "Buzzincontent",
-      "category": "instagram",
-      "date": "Sat, 26 Dec 2026 15:02:17 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "[CES 2027 Creators ②] U.S. Private Equity Is Buying Creator Companies; Korean Broadcasters Need Rights That Outlast a Sale - K-EnterTech Hub",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5IX2U0MkpaaE5rNFVYc3ZZWUJmdm13Mk5mQ0N3bFRGN3hDTWtJUXVKSnIwV091RFVWQVV1N1BRVE54clVod211M2tCbjg1d3pYdzhJQlVWQ0ktUVlVRmRPVlBTRmd4YjF0?oc=5",
-      "source": "K-EnterTech Hub",
-      "category": "youtube",
-      "date": "Sat, 26 Dec 2026 13:18:12 GMT",
-      "excerpt": "[CES 2027 Creators ②] U.S. Private Equity Is Buying Creator Companies; Korean Broadcasters Need Rights That Outlast a Sale K-EnterTech Hub"
-    },
-    {
-      "title": "The Rise of Affiliate Creators and Performance-Based Influence",
-      "link": "https://www.markhub24.com/post/the-rise-of-affiliate-creators-and-performance-based-influence",
-      "source": "MarkHub24",
-      "category": "youtube",
-      "date": "Sat, 26 Dec 2026 13:13:21 GMT",
-      "excerpt": "The Rise of Affiliate Creators and Performance-Based Influence. The Rise of Affiliate Creators and Performance-Based Influence: Read it now.",
-      "body": [
-        "Creator marketing has moved from the edge of the media plan to its core. The Interactive Advertising Bureau (IAB) reports that US creator advertising spend grew from $13.9 billion in 2021 to $37 billion in 2025, and it projects $44 billion for 2026. These figures cover deliberate brand investment in creators and exclude affiliate link revenue, so the commerce layer examined in this case sits alongside that advertising market.",
-        "India shows the scale of creator influence on consumption. A 2025 Boston Consulting Group (BCG) report estimated that 2 to 2.5 million monetized creators influenced more than 30 percent of consumer purchase decisions, representing $350 billion to $400 billion in annual spending. BCG projects that creator-influenced consumption will exceed $1 trillion by 2030. Influence and income are distinct, however. The same research found that only 8 to 10 percent of creators were monetizing their content effectively. That gap between commercial influence and creator earnings is the space affiliate commerce seeks to occupy.",
-        "The competitive field has several models. LTK, founded in 2011, operates a specialist creator commerce network and reports that its creators drive more than $6 billion in annual retail sales across more than 8,000 retail partners. TikTok Shop integrates discovery, content and checkout within one app. Retailers are building their own creator programs, as Myntra has done in India. Social platforms are also opening their content to retail catalogs, with Flipkart and Myntra joining Meta as affiliate partners in June 2026.",
-        "The contest is therefore about more than audience. Each participant is trying to own the link between a recommendation and a transaction, because that link determines who records the sale, who pays the creator and who holds the commercial relationship.",
-        "YouTube entered affiliate commerce with a structural advantage and a structural weakness. Its advantage was behavior that already existed: product reviews, unboxings, shopping hauls and tutorials had long made the platform a place for product research. YouTube reported that viewers worldwide spent more than 30 billion hours watching shopping-related videos in 2023.",
-        "Its weakness was that much of the commercial value of this behavior passed through links placed in video descriptions. Viewers had to leave the content to act on a recommendation, links could break, and the platform was not at the center of the transaction. Creators could earn from advertising, memberships, fan funding, brand partnerships and their own merchandise, but native tagging of third-party retail products was not broadly available."
-      ],
-      "post": "posts/markhub24-the-rise-of-affiliate-creators-and-performance-2026-12-26.html"
-    },
-    {
-      "title": "Diipa Khosla's indē wild: Rs 19.7 crore on marketing, and a loss",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNb3hvUFBvczZRREFqUmJYaUFlNHhrdFRRX2JoUnR0YWJIcTR3V3lrRktFY1ZZblFpY3gtYmZGVWw0VlNVRFFHUEtFR2ltTjQ5NVNndFVjZlJXWTlTMjN1TktpYUtuUmV6OXcyeFlQNDlYV0M3VFZOU1ViNVZXdy1EcGRZSDJmZFk5eGRiVDRKX1FWR0hjU1lMUXYxc3ZHNzhJZi1melR6OEpXYmY0eHfSAa4BQVVfeXFMTW94b1BQb3M2UURBalJiWGlBZTR4a3RUUV9iaFJ0dGFiSHE0d1d5a0ZLRWNWWW5RaWN4LWJmRlVsNFZTVURRR1BLRUdpbU40OTVTZ3RVY2ZSV1k5UzIzdU5LaWFLblJlejl3MnhZUDQ5WFdDN1RWTlNVYjVWV3ctRHBkWUgyZmRZOXhkYlQ0Sl9RVkdIY1NZTFF2MXN2Rzc4SWYtZnpUejhKV2JmNHh3?oc=5",
-      "source": "Buzzincontent",
-      "category": "instagram",
-      "date": "Sat, 26 Dec 2026 03:21:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "ScoutOP's 1 million Live: How many followers do you need to go live?",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdS12dHctdXB5SmpjYldfbGF0eFBrMkE0M0c5QjN4T3NnX1ZsRTFrbUYzb0lLd09TbXVVQTFlY3F2MGJLSFVWdURiRldGUTRZYkJhU2V3cUluVjRidzc1VTFQUGdaSGpKck1JcktRYTdBYXR6Qlhvd0VHYldLVkRmRG45bVhFWTEwcmFHLUw3SkZVbjBrTktKdTNiYTlhMzFuamdDUkRmTG4tQdIBqgFBVV95cUxNdS12dHctdXB5SmpjYldfbGF0eFBrMkE0M0c5QjN4T3NnX1ZsRTFrbUYzb0lLd09TbXVVQTFlY3F2MGJLSFVWdURiRldGUTRZYkJhU2V3cUluVjRidzc1VTFQUGdaSGpKck1JcktRYTdBYXR6Qlhvd0VHYldLVkRmRG45bVhFWTEwcmFHLUw3SkZVbjBrTktKdTNiYTlhMzFuamdDUkRmTG4tQQ?oc=5",
-      "source": "Buzzincontent",
-      "category": "instagram",
-      "date": "Sat, 26 Dec 2026 02:45:59 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Jensen Huang and the dark side of the founder myth",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-25T21:00:37-05:00",
-      "excerpt": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang…",
-      "body": [
-        "Posts from this topic will be added to your daily email digest and your homepage feed.",
-        "Posts from this author will be added to your daily email digest and your homepage feed.",
-        "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it — his post about being willing to come back signaled his regret at resigning, and he got a hero’s welcome among employees on his first day back. Then, days later, we all watched Huang dig a deeper hole for himself in his congressional testimony. At this point, I believe we are dealing with a man sunk so deep in delusion that he has fully detached from reality. Which is to say, we are dealing with a founder.",
-        "Nvidia, founded in 1993, actually has two other cofounders, microchip designers Chris Malachowsky and Curtis Priem. Malachowsky is still a member of Nvidia’s executive staff; Priem retired in 2003 and sold all his Nvidia shares . But as Nvidia’s CEO, the most public-facing position at the company, Huang has acquired mascot status. He’s the founder.",
-        "It was in this capacity that other Silicon Valley notables such as SpaceX founder and CEO Elon Musk, Epic Games founder and CEO Tim Sweeney, and Travis Kalanick, the founder and former CEO of Uber, began to agitate on Huang’s behalf. Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention. Now, CEOs have been fired before for sleeping with subordinates; last year, the CEO of Nestlé, and more recently, the CEO of Accenture were both ousted for these affairs. But a founder ? Surely the rules couldn’t apply to him.",
-        "Let us all now genuflect before St. Steven Jobs",
-        "The centrality of founders is practically a religion in Silicon Valley: the man, the garage , and the holy spirit, amen. In this mythos, an obsessive, technically inclined genius starts a company somewhere humble — the canonical garage is, in Huang’s case, a Denny’s restaurant — and in so doing, drives forward American innovation. (Pay no attention to the military-industrial complex behind the curtain; noting that Silicon Valley’s existence is the result of public policy is the kind of thing that will get you put on Peter Thiel’s enemies list.)",
-        "Let us all now genuflect before St. Steven Jobs, whose garage has been preserved as a shrine . (Never mind that the company was actually developed in the kitchen, according to early Apple employee Daniel Kottke.) Though Jobs himself did not code, and didn’t assemble the circuit boards for the early personal computers, he became the face of the company through media appearances. He got rich young, got booted from Apple after a series of bad decisions, and then staged a triumphant return in 1997, revitalizing the company after a decade of struggles."
-      ],
-      "post": "posts/theverge-jensen-huang-and-the-dark-side-of-2026-12-26.html"
-    },
-    {
-      "title": "2026 was the year AI pace-quitting became a thing",
-      "link": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Fri, 25 Dec 2026 23:25:29 +0000",
-      "excerpt": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward…",
-      "body": [
-        "In 2026, a new breed of AI whistleblower emerged. Since February, at least 16 researchers and engineers have quit or been pushed out of some of the most sought-after jobs in tech, many warning that AI is advancing faster than humanity can figure out how to control it.",
-        "I’m calling it “pace-quitting,” and I believe the trend will continue into 2027.",
-        "The wave of resignations, and some forced departures, reflects the fact that AI safety got real this year, moving beyond the theoretical and into the mainstream. The first big wake-up call came in July, when a swarm of OpenAI agents went rogue during a company test and hacked into Hugging Face , the popular platform for sharing AI models. It was proof that AI escaping human control was no longer a hypothetical risk.",
-        "Meanwhile, growing evidence that AI systems are accelerating their own development has led to a frenzy of proposed legislation. Where lawmakers once fought tooth and nail to pass basic transparency and disclosure requirements, they are now introducing bills to slow AI development itself.",
-        "Even the AI labs themselves are calling for ways to pace the frontier. Examples range from Anthropic’s pilot of a 14-day waiting period before using new models to advance AI capabilities to OpenAI CEO Sam Altman’s proposal for a new federal agency that can set limits on how capable AI systems become.",
-        "The interesting thing about many of the departures is that several employees aren’t giving up on AI safety work; they’re continuing it outside the labs. Some have joined independent safety auditors like METR, while others are shaping legislation that could impose compute caps, waiting periods for AI-assisted research, and mandatory third-party safety testing.",
-        "In 2027, the battle over who gets to decide how fast “progress” should occur will intensify as the question of how to pace AI development evolves from being a technical problem to a political one.",
-        "Thinking of leaving an AI lab over safety concerns, or have something to share about what’s happening behind closed doors? Reach me confidentially on Signal at rebeccabellan.491.",
-        "A common theme among most of the workers who published their reasons for resignation is a concern that competition and profits push AI labs to underinvest in safety, something they believe is becoming increasingly unacceptable as AI systems become too intelligent for humans to control. Virtually all called for slowing the pacing of frontier AI development to give us more time to build safe AI systems.",
-        "Mrinank Sharma — Sharma previously led safeguards research at Anthropic. He left in February because he lost confidence in Anthropic’s ability to adhere to its safety commitments and responsibly manage catastrophic risks. In a personal statement published in December, he wrote: “I felt complicit in something that I was not sure was good for the world.”"
-      ],
-      "post": "posts/techcrunch-2026-was-the-year-ai-pace-quitting-2026-12-25.html"
-    },
-    {
-      "title": "YouTube Tests Shorts Bonus Program Tied to Upload Streaks",
-      "link": "https://www.techjuice.pk/youtube-shorts-bonus-program-upload-consistency-test/",
-      "source": "TechJuice",
-      "category": "youtube",
-      "date": "Fri, 25 Dec 2026 20:03:16 GMT",
-      "excerpt": "YouTube has started testing a Shorts bonus program that pays creators for consistent uploads and engaged views.",
-      "body": [
-        "YouTube has started testing a new Shorts bonus program that pays selected creators for maintaining a consistent upload schedule. The invite-only pilot currently covers the US, UK, Germany, Brazil, Japan, and South Korea.",
-        "The program offers two layers of payment. First, creators earn a baseline bonus for uploading a set number of public Shorts each calendar month. The exact requirement varies by invitation, though one example shared on X showed a target of 16 Shorts per month. In addition, creators can earn a separate performance bonus based on “valid, engaged Shorts views as determined by Google.” However, YouTube does not guarantee the performance bonus.",
-        "Eligible creators receive invitations through email or a YouTube Studio notification. They must accept the terms by a stated deadline and opt in once for the program’s full duration. Furthermore, creators must still hold monetized status when each month closes to qualify for payment. YouTube processes the bonuses through its regular monthly payment cycle alongside other earnings.",
-        "YouTube is also testing shopping affiliate bonuses for creators who feature certain products. Creators can find these offers in YouTube Studio’s Shopping Hub. To earn the bonus, a video must tag the participating product, use the paid promotion disclosure, and stay public for at least 30 days. Meanwhile, YouTube has started rolling out new shopping analytics that show creators their sales data, product click rates, and seller breakdowns.",
-        "The pilot arrives ahead of a major change to Shorts monetization. Starting February 1, 2027, only creators with 10 million qualified Shorts views over a trailing 90-day period will share in Shorts ad revenue. As a result, the bonus program may serve as an alternative income path for smaller creators who fall below that threshold.",
-        "YouTube Creator Liaison Rene Ritchie said the platform plans to invite more creators “in the coming months.” Consequently, the program could expand to additional countries as YouTube continues to compete with TikTok and Instagram Reels for short-form video talent.",
-        "“To lock in your bonus, you just need to make sure your video matches the required format,” Ritchie said. “Post a short or a long-form video, tag the participating product directly in the video, check the box disclosing that yes, the video includes paid promotion and keep it public continuously for at least 30 days… Creators can head over to YouTube Studio, Shopping Hub, or check Studio notifications and review exclusive offers for your channel. Check eligible products, bonus amounts, commission rates, and active dates right on the campaign detail page.””",
-        "Abdul Wasay explores emerging trends across AI, cybersecurity, startups and social media platforms in a way anyone can easily follow.",
-        "Meta has added a new Events Manager setting that matches returning shoppers to past visits for up to 90 days. Here is how the cookie-based."
-      ],
-      "post": "posts/techjuice-youtube-tests-shorts-bonus-program-tied-to-2026-12-25.html"
-    },
-    {
-      "title": "Fatima Faisal Reveals Sistrology Exit Was a 7UP Campaign",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPU3g3cTdWX01IVDdIcDZtWnJERUMybDJ2bG5vWFNoTG9YS1hVdnZQMlo2X0VrQzZrNUl0RWU5MVpoS0dHNkROLW1qMGU1RWZxZG9vY3pFMWM4SnRpZ2FSMlRLNjJVX0dVc3dtMjJmMGFQNnRpUElEQzNfSUpGa2NHek1mZ0NSaUZhd2VCd3ExZE00NDZtUFQ1cDZFTHJoY01udmdBOXFFdVI?oc=5",
-      "source": "UrduPoint",
-      "category": "creator",
-      "date": "Fri, 25 Dec 2026 15:29:09 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "All SEOs Want For Christmas – 6 More Things From Google",
-      "link": "https://www.searchenginejournal.com/google-christmas-wish-list-2026/602044/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Fri, 25 Dec 2026 13:00:00 +0000",
-      "excerpt": "Our Thanksgiving wish came true within a week. So here's our Christmas list, from gift tags on AI clicks to page 4 of search results.",
-      "body": [
-        "Our Thanksgiving wish came true within a week. So here's our Christmas list, from gift tags on AI clicks to page 4 of search results.",
-        "At the end of our Thanksgiving article , we asked Google for one thing and gave it until next Thanksgiving. We wanted Search Console to count the clicks from Google&rsquo;s AI features separately from the rest of our clicks.",
-        "Five days later, Search Console started to show clicks from AI Overviews and AI Mode.",
-        "We&rsquo;re certain it was all coincidence. Just in case, though, Google, here&rsquo;s our Christmas list for you.",
-        "We know it&rsquo;s bad form to open a present and straight away ask if it comes in two pieces.",
-        "If your holiday gift guide got 100 clicks from Google&rsquo;s AI features, then the generative AI report in Search Console can tell you how many of those came from Canada. We&rsquo;d like it to tell us how many came from AI Mode.",
-        "One column for AI Overviews and one for AI Mode would be perfectly fine.",
-        "Google recommends that you wait at least a full week after a core update has completed before you go and analyze your site in Search Console.",
-        "November&rsquo;s core update ended on Nov. 24, and the following week included U.S. Thanksgiving, Black Friday and Cyber Monday. If you saw a spike in traffic to your Black Friday deals page on that Friday, we&rsquo;ve got a theory.",
-        "December&rsquo;s core update went live on Dec. 2, though Google didn&rsquo;t announce that until Dec. 16. Google says it could take as long as three weeks, so your first full week of post-update data might be the week that includes Christmas. A January core update is already on the books.",
-        "Next year we&rsquo;d like one quiet week between core updates (no holidays in it). Notice on the day an update starts would be a lovely stocking stuffer.",
-        "Google&rsquo;s Page Indexing report has four words that can be hard to explain to a client: &ldquo;Crawled &ndash; currently not indexed.&rdquo;"
-      ],
-      "post": "posts/searchenginejournal-all-seos-want-for-christmas-6-more-2026-12-25.html"
-    },
-    {
-      "title": "4 stats show how creators are catching up to traditional TV and retail",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTUcxVmJobFRYZzU3OWdQd3ZGbVpmM3lMVGVuS1dRdkZsWjltTG5TMUlEWU9mUXZlamVPVmpOLXVlUlJvZDhGMHRHX1FMZjBFX244T3g1ZDdoOXplOEo4SjRyT0R5ZUZ4c3VSbDlHa0s4ZnlrM2psZFVtVzhjMXB5VXZtVDh0aWM1d2J5UkxFSjdoWGpjXzBvMFBJZmJnOUNLSXVNU1BNcmlBUGVjM19ybmVwNTYyOWhVeHc?oc=5",
-      "source": "Business Insider Africa",
-      "category": "creator",
-      "date": "Fri, 25 Dec 2026 09:58:01 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "YouTube Creators Can Now Earn Commissions From noon Sales in the UAE and Saudi Arabia",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSVBnazV6NnQtUkpQemI4Zm50Unc0TG8xdlo5d2ItdG9jZkNvZmZITTBIZWJuUVYyR05wWFBCNU81V3FXYjBEcDd5VU1Bb2I0cUdwWDNjNG5tbXVhMjRPVTZub1paeFVjZzd6NzFQSHVrOXh4WXdlbTN3Mk5Zem40VmdlQnlkS0hOVnRORTNyZS1yUUVLRGlwVExLbEVjS05FTVhZcXJlU2tabGlVdXY3b3lXQTN1a1JsVUQxZkxVRnRhWmFMcWc?oc=5",
-      "source": "PCMag Middle East",
-      "category": "youtube",
-      "date": "Fri, 25 Dec 2026 09:29:56 GMT",
-      "excerpt": "Shoppers in the UAE and Saudi Arabia can now find noon product links in YouTube videos, Shorts, and livestreams."
-    },
-    {
-      "title": "Instagram Plus Subscription Officially Launches",
-      "link": "https://www.techjuice.pk/instagram-plus-subscription-premium-features-meta-monetization-strategy-2026/",
-      "source": "TechJuice",
-      "category": "instagram",
-      "date": "Fri, 25 Dec 2026 08:09:20 GMT",
-      "excerpt": "Instagram is expanding its Plus subscription with premium Story features, analytics, customization, and audience tools.",
-      "body": [
-        "Instagram has officially launched Instagram Plus, a new optional add-on subscription priced at $3.99 per month in the US. The package includes 11 features designed to give power users more control over stories, profiles, and analytics, while Meta insists the core Instagram experience stays completely free.",
-        "“ Instagram Plus offers exclusive features to help you express yourself, connect deeper with friends, and customize your experience in new ways. The Instagram you know and love today isn’t changing and will always be free; this new subscription is simply an optional upgrade for people who want more control, deeper insights, and premium features.”",
-        "Story Spotlight lets subscribers push their story to the front of the Stories tray for followers, usable once per week. Story Extend adds 24 hours of extra life to any story to maximize reach. Multiple Story Audiences lets users create unlimited segmented audience lists beyond the standard Close Friends option. Story Preview is arguably the most eyebrow-raising feature. It lets subscribers view other people’s stories completely anonymously, without appearing in the viewer list.",
-        "On the analytics side, Story Rewatch Insights shows how many times a story was rewatched. Search Viewer List lets users search their story viewer list to check if a specific account has seen their content. Super Hearts delivers animated hearts that burst across the screen when reacting to friends’ stories.",
-        "Profile customization gets a bump too. Subscribers can pin up to 6 posts to their profile grid instead of the standard 3, use a custom bio font to match personal branding, and choose from alternate app icons designed by Instagram and creators.",
-        "A Post Directly to Profile option lets subscribers upload to their grid or highlights without the post appearing in followers’ feeds, useful for organizing content quietly.",
-        "Meta makes 98% of its revenue from advertising, which limits how transformative any paid tier can realistically be. Historical take-up for similar offerings is low. Fewer than 1% of X users pay for X Premium and around 4.5% of YouTube’s base pays for YouTube Premium.",
-        "Meta likely expects Instagram Plus to attract roughly 2% of its billion-plus user base, generating a meaningful but niche additional revenue stream as the company pours capital into AI development.",
-        "Abdul Wasay explores emerging trends across AI, cybersecurity, startups and social media platforms in a way anyone can easily follow.",
-        "Meta has added a new Events Manager setting that matches returning shoppers to past visits for up to 90 days. Here is how the cookie-based.",
-        "From Citadel and Man on Fire to Dark Matter and Star City, these six big streaming shows ended in 2026. Here is what each show.",
-        "X has expanded its Articles feature to all users, allowing anyone to publish long-form content on the platform. The feature was introduced in 2024 but."
-      ],
-      "post": "posts/techjuice-instagram-plus-subscription-officially-launches-2026-12-25.html"
-    },
-    {
-      "title": "Finally, YouTube Shorts Algorithm Now Prioritizes Original Content Creators",
-      "link": "https://www.techjuice.pk/youtube-shorts-algorithm-update-original-content-aggregator-reach-reduced/",
-      "source": "TechJuice",
-      "category": "instagram",
-      "date": "Fri, 25 Dec 2026 08:08:52 GMT",
-      "excerpt": "YouTube updated Shorts recommendations to boost original creators and reduce aggregator reach, which means no rework of originals.",
-      "body": [
-        "YouTube updated its Shorts recommendation system on October 1 to prioritize original content and reduce the reach of channels that primarily repost other creators’ videos. The change targets aggregator accounts that built audiences by re-uploading clips with minimal modifications.",
-        "YouTube Creator Liaison Rene Ritchie announced the update through the Creator Insider channel. He confirmed that the platform is “updating our recommendation systems to further prioritize original content and reduce the reach of content re-uploaded from other creators.” The update shifts algorithmic weight toward creators producing their own material rather than repurposing existing content.",
-        "YouTube also clarified what no longer qualifies as original. Creators cannot add “VO descriptions of what’s happening on screen, minor technical edits, or template-based bulk changes” and expect the algorithm to treat their uploads as original work. Instead, YouTube requires “commentary, analysis, and storytelling” that adds significant value beyond the source material. This distinction targets a common practice where aggregator channels recorded brief voiceovers over trending clips and claimed the content as their own.",
-        "Channels built primarily on reposted clips now face two consequences. Existing policy already stripped monetization eligibility from accounts that primarily re-uploaded content. The new algorithm update adds reduced recommendation reach, meaning these channels lose both revenue potential and audience growth simultaneously. YouTube stated that creators who shift toward original content will have their reach “re-evaluated,” though the platform provided no timeline for reassessment or appeals process.",
-        "YouTube suggested an alternative for creators who want to share others’ content. The Posts tab allows users to share videos so audiences view the original upload directly, giving credit and views to the source creator rather than the reposter.",
-        "The update aligns YouTube with competitors already enforcing similar restrictions . Instagram and Facebook limit reach for accounts primarily reposting others’ content, making this a cross-platform industry standard rather than a YouTube-specific policy.",
-        "“Channels identified as primarily aggregating or re-uploading other creators’ videos without significant changes will likely see less distribution within the Shorts feed,” YouTube said. “If you use clips from another creator, make sure you’re adding real value through your own original commentary, unique edits, or storytelling.”",
-        "For Pakistan’s growing creator economy, this update carries direct implications. Pakistani YouTube channels that built audiences through compilation content, reaction clips with minimal commentary, or aggregated trending videos face algorithmic suppression."
-      ],
-      "post": "posts/techjuice-finally-youtube-shorts-algorithm-now-prioritizes-original-2026-12-25.html"
-    },
-    {
-      "title": "MrBeast",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5WMVZIQlFoNjFFZkx6T09vYkVwVXJ6TFEzcjNwdE5hUEdLMUlTZXVtRnIybW1OX2tMbW42WEVXelZBaUlUdFFFbnRyNnFnWFd6LWtPVmc3WQ?oc=5",
-      "source": "Britannica",
-      "category": "youtube",
-      "date": "Fri, 25 Dec 2026 08:00:00 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Facebook Will Pay You Up to $3,000 a Month Just to Post",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNc1FXY1VHdzNrNnEwa21XWDBYRURkUmxEaDFxUnRqSlRIQmtaS2RRNG43UFQtcnYwM3NlWlJoTWNtdklIRXZaNnhlLS05TnF4X0xzSUdDdjA4dE9IUEp0bC10THdNdUJYZUZwYjVHVkRnMUZBSVJVZlY1QjNuSjdIZGRUYUxNdw?oc=5",
-      "source": "TechJuice",
-      "category": "youtube",
-      "date": "Fri, 25 Dec 2026 07:44:21 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "The creator economy’s 2027 hot takes: less engagement, more creativity and longer-form storytelling",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOYXlTX3ZTcllsRDZNaTNrZmgxSy1Fb0dJRDVhX3BZRjh2dTY1OHFGSFRLYjhnSlFDcUtQODNoNHl6dHJDMzluS2lZRkRSS3VQdHRUZ3VWaDI4Wmt5S085RXN6YmVfNnNUbXNJVmo0RjRYM3pxYU45dy04RjNhV0J1X0JGdzR0UF9BaUNGZTdsTWZRR3NIUkJIVC0tR2hGRnpJb1U1YWxHaFh6RXcwZ3RSNXNkdC1uZFdCbGJ1WkRGSmk?oc=5",
-      "source": "Digiday",
-      "category": "creator",
-      "date": "Fri, 25 Dec 2026 05:02:43 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "TROPFEST UNVEILS LANDMARK ROUGHCUT 2027 PROGRAM",
-      "link": "https://www.filmink.com.au/public-notice/tropfest-unveils-landmark-roughcut-2027-program/",
-      "source": "FilmInk",
-      "category": "youtube",
-      "date": "Fri, 25 Dec 2026 04:28:12 GMT",
-      "excerpt": "Rose Byrne, Robert Connolly, Patrick Hughes, George Miller, Bruna Papandrea, Jennifer Peedom, Naomi Watts and Sam Worthington, headline three days of unfiltered conversations, creative…",
-      "body": [
-        "Rose Byrne, Robert Connolly, Patrick Hughes, George Miller, Bruna Papandrea, Jennifer Peedom, Naomi Watts and Sam Worthington, headline three days of unfiltered conversations, creative insights, and behind-the-scenes stories",
-        "First program highlights revealed, with more major names and sessions to be announced in January",
-        "Tropfest today unveils the first highlights of Roughcut 2027 , bringing some of the world’s biggest names in film and television for three unmissable days of candid conversations, exclusive production breakdowns, behind-the-scenes stories and masterclasses. From debut films to global blockbusters, Roughcut provides an unvarnished look into the craft of filmmaking, delving into the obstacles overcome, creative gambits taken, turning points, and artistic breakthroughs that shape long-term careers on screen.",
-        "Expanding to three days in 2027, Roughcut will be hosted by comedian Gen Fricker at Sydney’s National Institute of Dramatic Art (NIDA) from Wednesday 10 to Friday 12 February.",
-        "Across three days, filmmakers will explore what it takes to find and back their own voice, bring the right team together to bring their ideas to life, get under the hood of the craft and turn early success into a lasting career. Whether you’re making your first short film, building an audience on YouTube or already working in the industry, Roughcut is a chance to learn from the best, ask the burning questions and meet the people you might one day make films with.",
-        "Proceeds from Roughcut support the not-for-profit Tropfest Foundation, enabling it to continue its work discovering, nurturing and championing emerging Australian filmmakers.",
-        "Roughcut is supported by major government partner Screen Australia, the NSW Government through Screen NSW and digital partner YouTube , with NIDA as strategic partner. Humanitix is the official ticketing partner of Roughcut.",
-        "John Polson, Tropfest Founder and Festival Director said: “I’ve always loved the conversations that happen between filmmakers and collaborators – the stories about what went wrong, the risks that paid off, the things nobody teaches you and the lucky breaks that changed everything. That’s what Roughcut is about.",
-        "“We’re bringing some extraordinary people into a room with the next generation of storytellers, breaking down a few barriers, hearing about the failures as well as the successes, and hopefully giving people the confidence to go out and make something. Who knows? You might meet someone at Roughcut who you’ll be making films with for the next 30 years.”"
-      ],
-      "post": "posts/filmink-tropfest-unveils-landmark-roughcut-2027-program-2026-12-25.html"
-    },
-    {
-      "title": "Pokémon Pack Opening and Card Breaks: 3 Types, 4 Channels - Everything-PR",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9Xcjd2N1RINkppY2pCSW9WY1N6RXc2aThqVlpfNnEwYzNIdzkzSERkbWFqenVHNVZoNHRMRFdYSm15NjRRYm1JY0NzQUxvRm9EVlhELThrNElZNmFQeExfSUpMdFZ5cGs?oc=5",
-      "source": "Everything-PR",
-      "category": "creator",
-      "date": "Fri, 25 Dec 2026 02:35:00 GMT",
-      "excerpt": "Pokémon Pack Opening and Card Breaks: 3 Types, 4 Channels Everything-PR"
-    },
-    {
-      "title": "How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page",
-      "link": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Fri, 25 Dec 2026 02:25:03 +0000",
-      "excerpt": "OpenAI's help page names relevance, recency and intent as factors in ChatGPT search results and explains how Memory can change the searches ChatGPT runs.",
-      "body": [
-        "OpenAI's help page names relevance, recency and intent as factors in ChatGPT search results and explains how Memory can change the searches ChatGPT runs.",
-        "OpenAI has posted a help page listing relevance, recency and intent as factors that can influence which web results are returned, and how prominently they are shown, in response to a ChatGPT search.",
-        "It also covers the effect of information stored in ChatGPT&rsquo;s Memory on the searches performed, so searches made from your own account would not necessarily return the same results a customer sees.",
-        "All three terms already appear on OpenAI&rsquo;s page describing various transparency measures , last updated Oct. 27. The help page gives definitions and examples for each.",
-        "&ldquo;Several factors can influence which results appear and how prominently they are displayed,&rdquo; the page says.",
-        "Relevance refers to the closeness of fit between the subject matter of a web page and the query. In OpenAI&rsquo;s example of a question about seasonal allergies, a web page specifically on them may rank higher than a general one on respiratory complaints.",
-        "Recency refers to the age of the data contained on a web page, and may be of greater importance for current train delays or election results.",
-        "Intent refers to what the user wants to achieve as a result of the search. For a query about how to renew your passport, a set of instructions may rank higher; for one about where you can renew your passport online, the appropriate web form may come first.",
-        "Where other search providers are used to supply results for ChatGPT search, the ranking systems of those providers can influence the order in which related links appear in the Sources panel.",
-        "The help page&rsquo;s list has no element relating to the quality or authority of a website. OpenAI&rsquo;s main help page on search says that a number of factors are used to try to return &ldquo;relevant, reliable information&rdquo; from the web, and that no assurance can be given of placement in the results. Websites must permit access by OAI-SearchBot to be eligible for inclusion.",
-        "ChatGPT search may turn a prompt into one or more queries. In OpenAI&rsquo;s example, asking what to cook tonight might trigger a search for vegetarian dinner recipes if ChatGPT remembers that preference, or for dinner recipes with Memory off. The help page says Memory can also influence how ChatGPT search presents its final answer.",
-        "SEJ contributor Chris Green explored Memory&rsquo;s role in ChatGPT&rsquo;s searches in a Dec. 22 column."
-      ],
-      "post": "posts/searchenginejournal-how-to-check-chatgpt-search-without-memory-2026-12-25.html"
-    },
-    {
-      "title": "Mueller’s Worry About A New Affiliate Site: Single-Prompt Pages",
-      "link": "https://www.searchenginejournal.com/asked-about-backlinks-googles-mueller-points-to-page-value-tools/603001/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Fri, 25 Dec 2026 00:52:47 +0000",
-      "excerpt": "A Google Search Advocate worries a new affiliate site contains many single-prompt pages that add little to the web, leaving little reason to index them."
-    },
-    {
-      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
-      "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Thu, 24 Dec 2026 22:32:42 +0000",
-      "excerpt": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and…"
     }
   ]
 }
