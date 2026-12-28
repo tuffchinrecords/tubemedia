@@ -102,7 +102,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 }
 
 /* ticker */
-.ticker{overflow:hidden;background:var(--lime);color:#000;border-bottom:2px solid var(--black)}
+.ticker{overflow:hidden;background:var(--link);color:#000;border-bottom:2px solid var(--black)}
 .ticker-track{display:flex;width:max-content;animation:ticker 34s linear infinite}
 .ticker-track span{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;white-space:nowrap;padding:.42rem 2.5rem .42rem 0}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
