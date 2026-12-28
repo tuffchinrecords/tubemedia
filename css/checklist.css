@@ -15,28 +15,3 @@
 .ck-note-card{display:flex;flex-direction:column;gap:.3rem}
 .ck-note-card .form-title{margin-bottom:.2rem}
 .ck-note-card p{color:var(--ink-2);font-size:.9rem}
-.tool-card:nth-child(11){border-top:6px solid var(--lime)}
-.tool-card:nth-child(7){border-top:6px solid var(--cyan)}
-.tool-card:nth-child(6){border-top:6px solid var(--orange)}
-.chip--inv{background:var(--orange);color:#000;border-color:var(--black)}
-@media print{
-  .site-header,.site-footer,.page-hero,.ad-slot,.calc-form,.section,.skip-link{display:none!important}
-  body{background:#fff!important;color:#000!important}
-  .calc-section{padding:0!important}
-  .calc-grid{display:block!important}
-  .results-panel{gap:.6rem!important}
-  .inv-out{background:#fff!important;border-color:#000!important;box-shadow:none!important;padding:0!important}
-  .inv-out .result-label,.inv-out .result-sub,.inv-big,.rc-who,.rc-inv-link,.inv-row dt,.inv-row dd,.inv-note,.mk-about,.mk-rates-title,.mk-contact,.pe-subject,.pe-body,.pt-brand-out,.pt-meta,.pt-note,.pt-empty,.pt-follow-note,.cc-title-out,.cc-meta,.cc-note,.cc-week,.cc-empty,.result-note{color:#000!important}
-  .pt-item,.cc-item{background:#fff!important;border-color:#000!important}
-  .pt-status-chip,.cc-status-chip{color:#000!important;border-color:#000!important}
-  .pt-mark,.pt-follow,.cc-mark{display:none!important}
-  .inv-row,.inv-row:first-child{border-top:1px solid #000!important}
-  .inv-tools,.inv-msg,.inv-box{display:none!important}
-  .fx-j-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
-  .fx-j-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
-  body[data-page="forexrisk"] .results-panel{display:none!important}
-  .fxr-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
-  .fxr-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
-}
-.tool-card:nth-child(4){border-top:6px solid var(--yellow)}
-.chip--fx{background:var(--lime);color:#000;border-color:var(--black)}

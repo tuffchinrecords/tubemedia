@@ -3,6 +3,28 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* what a printed page shows: the header, the ads and the form go, and the
+   results come out black on white (one copy here, so a calculator page never
+   carries another page's added rules) */
+@media print{
+  .site-header,.site-footer,.page-hero,.ad-slot,.calc-form,.section,.skip-link{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .calc-section{padding:0!important}
+  .calc-grid{display:block!important}
+  .results-panel{gap:.6rem!important}
+  .inv-out{background:#fff!important;border-color:#000!important;box-shadow:none!important;padding:0!important}
+  .inv-out .result-label,.inv-out .result-sub,.inv-big,.rc-who,.rc-inv-link,.inv-row dt,.inv-row dd,.inv-note,.mk-about,.mk-rates-title,.mk-contact,.pe-subject,.pe-body,.pt-brand-out,.pt-meta,.pt-note,.pt-empty,.pt-follow-note,.cc-title-out,.cc-meta,.cc-note,.cc-week,.cc-empty,.result-note{color:#000!important}
+  .pt-item,.cc-item{background:#fff!important;border-color:#000!important}
+  .pt-status-chip,.cc-status-chip{color:#000!important;border-color:#000!important}
+  .pt-mark,.pt-follow,.cc-mark{display:none!important}
+  .inv-row,.inv-row:first-child{border-top:1px solid #000!important}
+  .inv-tools,.inv-msg,.inv-box{display:none!important}
+  .fx-j-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
+  .fx-j-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
+  body[data-page="forexrisk"] .results-panel{display:none!important}
+  .fxr-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
+  .fxr-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
+}
 body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(1100px 560px at 88% -8%,rgba(123,92,255,.20),transparent 60%),radial-gradient(820px 480px at -12% 6%,rgba(255,46,136,.15),transparent 60%);font-family:var(--font-body);font-size:1.02rem;line-height:1.6;overflow-x:hidden}
 img,svg{max-width:100%;height:auto}
 a{color:var(--lime);text-underline-offset:3px}
@@ -156,6 +178,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .tool-card:nth-child(1){border-top:6px solid var(--lime)}
 .tool-card:nth-child(2){border-top:6px solid var(--pink)}
 .tool-card:nth-child(3){border-top:6px solid var(--cyan)}
+.tool-card:nth-child(4){border-top:6px solid var(--yellow)}
+.tool-card:nth-child(5){border-top:6px solid var(--violet)}
+.tool-card:nth-child(6){border-top:6px solid var(--orange)}
+.tool-card:nth-child(7){border-top:6px solid var(--cyan)}
+.tool-card:nth-child(11){border-top:6px solid var(--lime)}
 .tool-card h3{font-size:1.55rem;margin:.85rem 0 .45rem}
 .tool-card p{color:var(--ink-2);font-size:.97rem}
 .tool-card .card-link{margin-top:auto}
@@ -168,6 +195,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .chip--yt[aria-pressed="true"]{background:var(--pink);color:#fff;border-color:var(--black)}
 .chip--tt[aria-pressed="true"]{background:var(--cyan);color:#000;border-color:var(--black)}
 .chip--ig[aria-pressed="true"]{background:var(--violet);color:#fff;border-color:var(--black)}
+.chip--tax{background:var(--yellow);color:#000;border-color:var(--black)}
+.chip--inv{background:var(--orange);color:#000;border-color:var(--black)}
+.chip--fx{background:var(--lime);color:#000;border-color:var(--black)}
 .card-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;color:var(--lime);font-weight:700;text-decoration:none;border-bottom:2px solid var(--lime);align-self:flex-start}
 .card-link:hover{color:var(--cyan);border-color:var(--cyan)}
 /* a card's picture: full-bleed at the top, 16:9; drawn as SVG, so it is a few
@@ -663,6 +693,11 @@ body.is-embed .section{padding-top:1.4rem}
 @keyframes revealIn{to{opacity:1;transform:none}}
 .reveal{animation:revealIn .01s linear 3.5s forwards}
 @media (prefers-reduced-motion:reduce){.reveal{animation:none}}
+/* long pages: a block below the fold is laid out and painted only as it comes
+   into view, so the first screen is ready sooner and scrolling stays light */
+main > section{content-visibility:auto;contain-intrinsic-size:720px;contain-intrinsic-size:auto 720px}
+.dh-timeline > li{content-visibility:auto;contain-intrinsic-size:320px;contain-intrinsic-size:auto 320px}
+.dh-archive-list > li{content-visibility:auto;contain-intrinsic-size:64px;contain-intrinsic-size:auto 64px}
 /* hot right now band on the home page */
 .hot-band{background:linear-gradient(180deg,rgba(255,46,136,.10),transparent 70%)}
 .hot-grid{display:grid;gap:1rem}

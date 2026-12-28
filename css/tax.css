@@ -14,5 +14,3 @@
 .tax-row dd{margin:0;font-family:var(--font-display);font-size:.95rem;letter-spacing:.02em;color:#d1d4dc;text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
 .tax-note{font-size:.78rem;color:#c7cbd4;margin:.5rem 0 0}
 .tax-note:empty{display:none}
-.tool-card:nth-child(5){border-top:6px solid var(--violet)}
-.chip--tax{background:var(--yellow);color:#000;border-color:var(--black)}
