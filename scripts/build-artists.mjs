@@ -314,7 +314,10 @@ await writeFile(new URL('index.html', dir), hubHtml, 'utf8');
 
 /* the chart as data: a CSV anyone can open and a page that says how to cite
    it, so a writer or a blog can use the numbers with a link back here */
-const weekSlug = String(weekLabel || '').replace(/[^0-9-]/g, '');
+const weekSlug = (() => {
+  const d = new Date(String(weekLabel || '').replace(/^Week of\s+/i, ''));
+  return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : String(weekLabel || '').replace(/[^0-9-]/g, '');
+})();
 const csvCell = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
 const csvRows = ['rank,artist,real_name,hometown,peak,weeks_on_chart,page,week'];
 rows.forEach((r) => {
@@ -412,12 +415,12 @@ ${headerRoot}
         <p>This is the same chart shown on the <a href="artist-100.html">Artist 100 page</a>, as data. It is published every week with the chart's own scoring and nothing else added — no estimates, no streams, no invented figures.</p>
         <h2>Download</h2>
         <ul>
-          <li><a href="artist-100.csv">artist-100.csv</a> — every row of this week's chart (week of ${esc(weekLabel || 'current')}).</li>
+          <li><a href="artist-100.csv">artist-100.csv</a> — every row of this week's chart (${esc(weekLabel || 'current week')}).</li>
           <li><a href="artists.json">artists.json</a> — the same rows as JSON, with the one-line background notes.</li>
         </ul>
         <h2>How to cite it</h2>
         <p>If you use the numbers in an article, a video or a report, credit them like this:</p>
-        <div class="note-box"><strong>Tube Media, “Artist 100 weekly dancehall and reggae chart” — week of ${esc(weekLabel || 'this week')}.</strong> Available at <a href="${dataUrl}">youtubemedia.com/dancehall/artist-100-data.html</a>.</div>
+        <div class="note-box"><strong>Tube Media, “Artist 100 weekly dancehall and reggae chart” — ${esc(weekLabel || 'this week')}.</strong> Available at <a href="${dataUrl}">youtubemedia.com/dancehall/artist-100-data.html</a>.</div>
         <h2>This week's chart</h2>
         <div class="table-wrap"><table>
           <thead><tr><th>No.</th><th>Artist</th><th>Hometown</th><th>Peak</th><th>Weeks</th></tr></thead>
