@@ -21,6 +21,7 @@ Every page is plain HTML with its own title, description, keywords and structure
 - [Creator content calendar](https://youtubemedia.com/tools/content-calendar.html): planned posts by date and status, kept in the browser.
 - [YouTube title analyzer](https://youtubemedia.com/tools/ai-analyzer.html): a title score, thumbnail and description checklist and an earnings range for a video's niche.
 - [Media downloader](https://youtubemedia.com/tools/media-downloader.html): downloads the video, image or file a link publishes.
+- [Internet speed test](https://youtubemedia.com/tools/speed-test.html): download, upload, ping and jitter in the browser, and how long a video takes to upload at the speed measured.
 
 ## Guides
 

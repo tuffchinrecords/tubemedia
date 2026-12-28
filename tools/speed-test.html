@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet Speed Test — Free Download, Upload &amp; Ping Check</title>
+<meta name="description" content="Run a free internet speed test in your browser: download, upload, ping and jitter in about 15 seconds, plus how long a video takes to upload at your speed.">
+<meta name="keywords" content="internet speed test, wifi speed test, broadband speed test, download speed test, upload speed test, ping test, check internet speed, mbps test">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Internet Speed Test — download, upload, ping and jitter">
+<meta name="twitter:description" content="Free browser speed test: download, upload, ping and jitter, plus how long your video takes to upload.">
+<link rel="canonical" href="https://youtubemedia.com/tools/speed-test.html">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
+<link rel="dns-prefetch" href="https://speed.cloudflare.com">
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<meta property="og:title" content="Internet Speed Test — Tube Media">
+<meta property="og:description" content="Free browser speed test: download, upload, ping and jitter in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtubemedia.com/tools/speed-test.html">
+<meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tube Media — free creator money tools">
+<meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="twitter:image:alt" content="Tube Media — free creator money tools">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="../css/styles.min.css">
+</head>
+<body data-page="speed">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/earnings-calculator.html">Earnings</a>
+      <a href="../tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="../guides.html">Guides</a>
+      <a href="../news.html">News</a>
+      <a href="../dancehall/index.html">Dancehall</a>
+      <a href="../about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Download ✦ Upload ✦ Ping ✦ Jitter ✦ Mbps ✦ Speed test ✦ No app ✦ No sign-up ✦</span>
+      <span>Download ✦ Upload ✦ Ping ✦ Jitter ✦ Mbps ✦ Speed test ✦ No app ✦ No sign-up ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../tools/earnings-calculator.html">Tools</a> <span aria-hidden="true">/</span> <span>Speed test</span>
+      </nav>
+      <span class="kicker">Tool · Free</span>
+      <h1>Internet <span class="hl-lime">speed test</span></h1>
+      <p class="paragraph lead">Measure download, upload, ping and jitter in your browser — no app, no sign-up, nothing stored — then see how long a video takes to upload at the speed you just measured.</p>
+    </div>
+  </section>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <div class="card calc-form">
+        <h2 class="form-title">Run the test</h2>
+        <p class="form-note">The test downloads one 12 MB block and uploads a 2 MB block to Cloudflare's public speed-test endpoint. It takes about 10–20 seconds and uses about 14 MB of data.</p>
+        <button class="btn" type="button" id="st-start">Start speed test</button>
+        <div class="st-bar-wrap" aria-hidden="true"><span class="st-bar" id="st-bar"></span></div>
+        <p class="live-result" id="st-status" aria-live="polite">Ready when you are.</p>
+        <p class="form-note">Nothing about your connection is stored: the numbers stay on this page until you leave it.</p>
+      </div>
+
+      <div class="results-panel">
+        <div class="results" aria-live="polite">
+          <div class="result-card result-card--main">
+            <span class="result-label">Download</span>
+            <strong class="result-num" id="st-down">—</strong>
+            <span class="result-sub" id="st-down-sub">megabits per second</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Upload</span>
+            <strong class="result-num" id="st-up">—</strong>
+            <span class="result-sub" id="st-up-sub">this is what matters for video</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Ping</span>
+            <strong class="result-num" id="st-ping">—</strong>
+            <span class="result-sub">round trip, lower is better</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Jitter</span>
+            <strong class="result-num" id="st-jitter">—</strong>
+            <span class="result-sub">how steady the ping is</span>
+          </div>
+        </div>
+        <p class="result-note" id="st-note">Your speed to the nearest test node — the same thing every browser speed test measures. Wi-Fi distance, other devices on the network and the time of day all move the number.</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ad-slot wrap" aria-label="Advertisement">
+    <span>Advertisement</span>
+  </aside>
+
+  <section class="calc-section">
+    <div class="wrap calc-grid">
+      <div class="card calc-form">
+        <h2 class="form-title">How long will my video take to upload?</h2>
+        <div class="chips" role="group" aria-label="Typical video sizes">
+          <button class="chip" type="button" data-size="60">Short · 60 MB</button>
+          <button class="chip" type="button" data-size="1500">1080p · 10 min · 1.5 GB</button>
+          <button class="chip" type="button" data-size="6000">4K · 10 min · 6 GB</button>
+        </div>
+        <div class="field">
+          <label for="st-size">File size in megabytes (MB)</label>
+          <input id="st-size" name="size" type="number" inputmode="numeric" min="1" step="50" value="1500">
+        </div>
+        <p class="form-note">Upload speed is the number that decides how fast a video reaches YouTube or TikTok. A 10-minute 1080p video is roughly 1.5 GB; the same video in 4K is about 6 GB.</p>
+      </div>
+      <div class="results-panel">
+        <div class="results">
+          <div class="result-card result-card--main">
+            <span class="result-label">Upload time</span>
+            <strong class="result-num" id="st-upload-time">—</strong>
+            <span class="result-sub" id="st-upload-sub">run the test first</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Using</span>
+            <strong class="result-num" id="st-upload-rate">—</strong>
+            <span class="result-sub">your measured upload speed</span>
+          </div>
+        </div>
+        <p class="result-note" id="st-verdict">Run the speed test above and this fills in with the time your video needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article">
+        <h2>What each number means</h2>
+        <p><strong>Download</strong> is how fast data reaches you — that is what decides whether a video streams cleanly to your phone or TV. <strong>Upload</strong> is how fast data leaves you, and for a creator it is the number that matters: it sets how long every video takes to get onto YouTube, TikTok or Instagram, and how steady a live stream is.</p>
+        <p><strong>Ping</strong> is the round trip for one small request, in milliseconds. Under 30 ms feels instant in games and video calls; over 150 ms starts to show. <strong>Jitter</strong> is how much that round trip varies from one request to the next — low jitter keeps a call steady even when the speed itself is fine.</p>
+
+        <h2>How much speed you actually need</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What you want to do</th><th>Download</th><th>Upload</th></tr></thead>
+            <tbody>
+              <tr><td>1,080p video on one screen</td><td>5–8 Mbps</td><td>1–2 Mbps</td></tr>
+              <tr><td>4K video on one screen</td><td>25 Mbps</td><td>3–5 Mbps</td></tr>
+              <tr><td>Live stream at 1080p</td><td>10 Mbps</td><td>6–10 Mbps</td></tr>
+              <tr><td>Uploading a 10-minute 1080p video in under 10 minutes</td><td>—</td><td>20 Mbps</td></tr>
+              <tr><td>Uploading a 10-minute 4K video in under 15 minutes</td><td>—</td><td>55 Mbps</td></tr>
+              <tr><td>Two people on video calls while someone streams</td><td>25 Mbps</td><td>10 Mbps</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Those are the numbers the platforms themselves give for streaming, plus the arithmetic for uploading a file of a known size: megabytes × 8 ÷ speed in Mbps. The calculator above does that sum for you with the speed you measured.</p>
+
+        <h2>How this test works</h2>
+        <p>The page downloads a fixed 12 MB block from Cloudflare's public speed-test endpoint, reading the response as a stream so it can time it to the end, then posts a 2 MB block back for the upload figure. Ping is the round trip of a zero-byte request, and jitter is the average change between those round trips. All of it runs in your browser; no account and no server of ours is involved.</p>
+        <p>Because it measures to the nearest test node rather than to a server only you can see, a browser test is a good indication rather than a promise. Run it twice, at different times of day, and note the worst one — your provider's line, not the test, is what varies.</p>
+
+        <h2>Slow speed? Where to look first</h2>
+        <ul>
+          <li><strong>Stand next to the router.</strong> Wi-Fi loses more speed with distance and walls than most people expect; a test next to the router versus in the far room tells you which it is.</li>
+          <li><strong>Test on a cable.</strong> If the wired number is much higher, the problem is Wi-Fi coverage rather than the line.</li>
+          <li><strong>Stop everything else.</strong> A game update or a backup finishing in the background can take most of the upload.</li>
+          <li><strong>Check the time.</strong> If the number is fine at 6 am and poor at 8 pm, it is congestion on the line, not your equipment.</li>
+        </ul>
+
+        <h2>Related on Tube Media</h2>
+        <ul class="link-grid">
+          <li><a href="earnings-calculator.html">Earnings calculator</a></li>
+          <li><a href="media-downloader.html">Media downloader</a></li>
+          <li><a href="../guides/creator-money-guide.html">The complete creator money guide</a></li>
+          <li><a href="../guides/views-to-make-1000-a-month.html">How many views to make $1,000 a month</a></li>
+          <li><a href="../answers.html">Creator money answers</a></li>
+        </ul>
+
+        <h2>Speed test questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Why is my upload speed so much lower than download?</summary>
+            <p>Most home connections are asymmetric: the line is built for downloading, so a 200 Mbps plan often has 10–20 Mbps of upload. For watching that is fine; for uploading video every day it is the number that decides how long each file takes.</p>
+          </details>
+          <details>
+            <summary>What is a good download speed?</summary>
+            <p>About <strong>5–8 Mbps</strong> per screen for 1080p, <strong>25 Mbps</strong> for 4K, and a bit more if several devices are used at once. Below that, video will still play but may drop to a lower resolution or buffer.</p>
+          </details>
+          <details>
+            <summary>What is a good upload speed for YouTube?</summary>
+            <p>Around <strong>10 Mbps</strong> is comfortable for uploading 1080p video and 1080p live streams. A 10-minute 1080p video is about 1.5 GB: at 10 Mbps that uploads in roughly 20 minutes, at 20 Mbps in about 10.</p>
+          </details>
+          <details>
+            <summary>Is a browser speed test accurate?</summary>
+            <p>It measures the speed between your browser and the nearest test node, including the same Wi-Fi and line any other test uses. That is enough to tell whether a problem is your connection or the service you are using. Run it twice and use the worse figure if you are deciding whether to complain to your provider.</p>
+          </details>
+          <details>
+            <summary>Does the test use data?</summary>
+            <p>About <strong>14 MB</strong> a run — 12 MB downloaded and 2 MB uploaded — so it is fine on a mobile plan, and nothing is stored afterwards.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="earnings-calculator.html">Earnings calculator</a>
+      <a href="sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="engagement-calculator.html">Engagement rate</a>
+      <a href="speed-test.html">Internet speed test</a>
+      <a href="forex-risk-calculator.html">Forex risk calculator</a>
+      <a href="tax-set-aside-calculator.html">Tax set-aside calculator</a>
+      <a href="brand-deal-invoice.html">Brand deal invoice generator</a>
+      <a href="rate-card.html">Creator rate card generator</a>
+      <a href="media-kit.html">Creator media kit generator</a>
+      <a href="pitch-email.html">Creator pitch email generator</a>
+      <a href="contract-checklist.html">Brand deal checklist</a>
+      <a href="content-calendar.html">Creator content calendar</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="../guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="../guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="../guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="../guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+      <a href="../guides/creator-money-guide.html">Complete creator money guide</a>
+      <a href="../guides/youtube-earnings-by-country.html">YouTube earnings by country</a>
+      <a href="../guides/brand-deal-rates-by-niche.html">Brand deal rates by niche</a>
+      <a href="../guides/creator-tax-deductions.html">Creator tax deductions</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../answers.html">Answers</a>
+      <a href="../resources.html">Resources</a>
+      <a href="media-downloader.html">Media downloader</a>
+      <a href="../sky/index.html">Sky</a>
+      <a href="../love/index.html">Love</a>
+      <a href="../market/index.html">Market</a>
+      <a href="../forex/index.html">Forex</a>
+      <a href="../world-university/index.html">World University</a>
+      <a href="../dancehall/index.html">Dancehall timeline</a>
+      <a href="../editorial.html">Editorial standards</a>
+      <a href="../embed.html">Embed a calculator</a>
+      <a href="../links.html">Links page</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. A browser speed test is an estimate, not a guarantee. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok, Instagram or Cloudflare. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Internet Speed Test",
+  "url": "https://youtubemedia.com/tools/speed-test.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Tube Media", "url": "https://youtubemedia.com/" },
+  "description": "A free browser speed test that measures download, upload, ping and jitter, and works out how long a video takes to upload at that speed."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://youtubemedia.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Speed test", "item": "https://youtubemedia.com/tools/speed-test.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Why is my upload speed so much lower than download?", "acceptedAnswer": { "@type": "Answer", "text": "Most home connections are asymmetric: the line is built for downloading, so a 200 Mbps plan often has 10 to 20 Mbps of upload." } },
+    { "@type": "Question", "name": "What is a good download speed?", "acceptedAnswer": { "@type": "Answer", "text": "About 5 to 8 Mbps per screen for 1080p, 25 Mbps for 4K, and a little more when several devices are used at once." } },
+    { "@type": "Question", "name": "What is a good upload speed for YouTube?", "acceptedAnswer": { "@type": "Answer", "text": "Around 10 Mbps is comfortable for uploading 1080p video and 1080p live streams. A 10-minute 1080p video of about 1.5 GB takes roughly 20 minutes at 10 Mbps." } },
+    { "@type": "Question", "name": "Is a browser speed test accurate?", "acceptedAnswer": { "@type": "Answer", "text": "It measures the speed between your browser and the nearest test node, over the same Wi-Fi and line any other test uses. Run it twice and use the worse figure if you are deciding whether to contact your provider." } },
+    { "@type": "Question", "name": "Does the test use data?", "acceptedAnswer": { "@type": "Answer", "text": "About 14 MB per run: 12 MB downloaded and 2 MB uploaded. Nothing is stored afterwards." } }
+  ]
+}
+</script>
+<script src="../js/app-speed.min.js" defer></script>
+</body>
+</html>

@@ -28,7 +28,8 @@ const TOOLS = [
   ['tools/pitch-email.html', 'Creator pitch email generator'],
   ['tools/pitch-tracker.html', 'Creator pitch tracker'],
   ['tools/contract-checklist.html', 'Brand deal checklist'],
-  ['tools/content-calendar.html', 'Creator content calendar']
+  ['tools/content-calendar.html', 'Creator content calendar'],
+  ['tools/speed-test.html', 'Internet speed test']
 ];
 const GUIDES = [
   ['guides/creator-money-guide.html', 'Complete creator money guide'],

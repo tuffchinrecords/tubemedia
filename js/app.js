@@ -850,7 +850,7 @@
     });
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker'], ['tools/contract-checklist.html', 'Brand deal checklist'], ['tools/content-calendar.html', 'Creator content calendar']].forEach((row) => {
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker'], ['tools/contract-checklist.html', 'Brand deal checklist'], ['tools/content-calendar.html', 'Creator content calendar'], ['tools/speed-test.html', 'Internet speed test']].forEach((row) => {
         if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
         const a = document.createElement('a');
         a.href = prefix + row[0];
@@ -4904,6 +4904,190 @@
       .catch(() => { /* the static link in the row stays */ });
   };
 
+  /* ---------------- internet speed test ---------------- */
+  const initSpeedTest = () => {
+    const startBtn = $('#st-start');
+    if (!startBtn) return;
+    const bar = $('#st-bar');
+    const status = $('#st-status');
+    const sizeEl = $('#st-size');
+    const out = {
+      down: $('#st-down'), up: $('#st-up'), ping: $('#st-ping'), jitter: $('#st-jitter'),
+      time: $('#st-upload-time'), uploadRate: $('#st-upload-rate'),
+      uploadSub: $('#st-upload-sub'), verdict: $('#st-verdict'), note: $('#st-note')
+    };
+    const DOWN_BYTES = 12000000;
+    const UP_BYTES = 2000000;
+    const BASE = 'https://speed.cloudflare.com/__down?bytes=';
+    const UP_URL = 'https://speed.cloudflare.com/__up';
+    let running = false;
+    let lastUp = 0;
+
+    const setBar = (v) => { if (bar) bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, v)) + ')'; };
+    const say = (t) => { if (status) status.textContent = t; };
+    const mbps = (bytes, ms) => ms > 0 ? (bytes * 8) / ms / 1000 : 0;
+    const one = (n) => Number.isFinite(n) ? n.toFixed(1) : '—';
+
+    const fmtDuration = (sec) => {
+      if (!Number.isFinite(sec) || sec <= 0) return '—';
+      if (sec < 60) return Math.max(1, Math.round(sec)) + ' sec';
+      if (sec < 3600) {
+        const m = Math.floor(sec / 60);
+        const s = Math.round(sec - m * 60);
+        return s ? m + ' min ' + s + ' sec' : m + ' min';
+      }
+      const h = Math.floor(sec / 3600);
+      const m = Math.round((sec - h * 3600) / 60);
+      return m ? h + ' hr ' + m + ' min' : h + ' hr';
+    };
+
+    const updateUpload = () => {
+      const sizeMB = toNum(sizeEl);
+      const up = lastUp;
+      if (out.time) out.time.textContent = '—';
+      if (out.uploadRate) out.uploadRate.textContent = up > 0 ? one(up) : '—';
+      if (!(up > 0)) {
+        if (out.uploadSub) out.uploadSub.textContent = 'run the test first';
+        if (out.verdict) out.verdict.textContent = 'Run the speed test above and this fills in with the time your video needs.';
+        return;
+      }
+      if (!(sizeMB > 0)) {
+        if (out.uploadSub) out.uploadSub.textContent = 'enter a file size in MB';
+        if (out.verdict) out.verdict.textContent = 'Enter the video size in megabytes to see how long the upload takes at ' + one(up) + ' Mbps.';
+        return;
+      }
+      const sec = (sizeMB * 8) / up;
+      if (out.time) out.time.textContent = fmtDuration(sec);
+      if (out.uploadSub) out.uploadSub.textContent = sizeMB + ' MB at ' + one(up) + ' Mbps';
+      if (out.verdict) {
+        const tip = up >= 20
+          ? 'That is plenty for uploading 1080p video and running a 1080p live stream.'
+          : up >= 10
+            ? 'That is enough for 1080p uploads, though a 4K file will take a while.'
+            : up >= 6
+              ? 'A 1080p live stream needs about 6–10 Mbps, so you are at the bottom of that range.'
+              : 'Uploads will be slow at this speed — a 1080p live stream needs about 6–10 Mbps.';
+        out.verdict.textContent = 'A ' + sizeMB + ' MB file at ' + one(up) + ' Mbps takes about ' + fmtDuration(sec) + '. ' + tip;
+      }
+    };
+
+    const pingOnce = async () => {
+      const t0 = performance.now();
+      const res = await fetch(BASE + '0&t=' + Math.random(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('ping ' + res.status);
+      await res.arrayBuffer();
+      return performance.now() - t0;
+    };
+
+    const withTimeout = async (limit, work) => {
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const timer = ctrl ? window.setTimeout(() => ctrl.abort(), limit) : 0;
+      try {
+        return await work(ctrl ? ctrl.signal : undefined);
+      } finally {
+        if (timer) window.clearTimeout(timer);
+      }
+    };
+
+    const measureDown = () => withTimeout(45000, async (signal) => {
+      const t0 = performance.now();
+      const res = await fetch(BASE + DOWN_BYTES + '&t=' + Math.random(), { cache: 'no-store', signal: signal });
+      if (!res.ok) throw new Error('download ' + res.status);
+      let got = 0;
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader();
+        for (;;) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          got += chunk.value ? chunk.value.byteLength : 0;
+          const pc = Math.min(1, got / DOWN_BYTES);
+          setBar(0.25 + 0.5 * pc);
+          say('Measuring download… ' + Math.round(pc * 100) + '%');
+        }
+      } else {
+        const buf = await res.arrayBuffer();
+        got = buf.byteLength;
+        setBar(0.75);
+      }
+      return { bytes: got || DOWN_BYTES, ms: performance.now() - t0 };
+    });
+
+    const measureUp = () => withTimeout(45000, async (signal) => {
+      const body = new Uint8Array(UP_BYTES);
+      if (window.crypto && crypto.getRandomValues) {
+        for (let i = 0; i < body.length; i += 65536) {
+          crypto.getRandomValues(body.subarray(i, Math.min(i + 65536, body.length)));
+        }
+      }
+      const t0 = performance.now();
+      const res = await fetch(UP_URL, { method: 'POST', body: body, cache: 'no-store', signal: signal });
+      if (!res.ok) throw new Error('upload ' + res.status);
+      await res.arrayBuffer();
+      return { bytes: UP_BYTES, ms: performance.now() - t0 };
+    });
+
+    const run = async () => {
+      if (running) return;
+      running = true;
+      const label = startBtn.textContent;
+      startBtn.disabled = true;
+      startBtn.textContent = 'Testing…';
+      setBar(0.02);
+      ['down', 'up', 'ping', 'jitter'].forEach((k) => { if (out[k]) out[k].textContent = '—'; });
+      try {
+        say('Checking ping…');
+        const pings = [];
+        for (let i = 0; i < 3; i += 1) {
+          pings.push(await pingOnce());
+          setBar(0.08 + i * 0.05);
+        }
+        const avg = pings.reduce((a, b) => a + b, 0) / pings.length;
+        let jit = 0;
+        for (let i = 1; i < pings.length; i += 1) jit += Math.abs(pings[i] - pings[i - 1]);
+        jit = pings.length > 1 ? jit / (pings.length - 1) : 0;
+        if (out.ping) out.ping.textContent = one(avg);
+        if (out.jitter) out.jitter.textContent = one(jit);
+
+        say('Measuring download… 0%');
+        const down = await measureDown();
+        const d = mbps(down.bytes, down.ms);
+        if (out.down) out.down.textContent = one(d);
+        setBar(0.8);
+
+        say('Measuring upload…');
+        const up = await measureUp();
+        const u = mbps(up.bytes, up.ms);
+        if (out.up) out.up.textContent = one(u);
+        lastUp = u;
+        updateUpload();
+        setBar(1);
+        say('Done — download ' + one(d) + ' Mbps, upload ' + one(u) + ' Mbps, ping ' + one(avg) + ' ms.');
+        if (out.note) {
+          out.note.textContent = 'Measured to Cloudflare’s nearest test node: the same thing every browser speed test measures. Run it twice, at different times of day, and note the worse figure.';
+        }
+      } catch (e) {
+        say('The test could not finish — check your connection or an ad blocker that might block the speed-test endpoint, then try again.');
+      } finally {
+        running = false;
+        startBtn.disabled = false;
+        startBtn.textContent = label;
+        window.setTimeout(() => { if (!running) setBar(0); }, 1400);
+      }
+    };
+
+    $$('[data-size]').forEach((chip) => {
+      chip.setAttribute('aria-pressed', 'false');
+      chip.addEventListener('click', () => {
+        if (sizeEl) sizeEl.value = chip.dataset.size || '';
+        $$('[data-size]').forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+        if (!running) updateUpload();
+      });
+    });
+    if (sizeEl) sizeEl.addEventListener('input', () => { if (!running) updateUpload(); });
+    startBtn.addEventListener('click', run);
+    updateUpload();
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
@@ -4925,6 +5109,7 @@
   if (page === 'pitchtracker') initPitchTracker();
   if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
+  if (page === 'speed') initSpeedTest();
   if (page === 'dancehall') { initSlider(); initArtistChart(); }
   initVideoEmbed();
   initCopy();
