@@ -431,14 +431,20 @@ const main = async () => {
   await mkdir(postsDir, { recursive: true });
   const keyOf = (link) => String(link || '').replace(/[?#].*$/, '').replace(/\/$/, '').toLowerCase();
   const prevByKey = new Map();
+  const prevByHead = new Map();
   try {
     const old = JSON.parse(await readFile(new URL('../news.json', import.meta.url), 'utf8'));
-    for (const it of old.items || []) if (it && it.link) prevByKey.set(keyOf(it.link), it);
+    for (const it of old.items || []) {
+      if (!it) continue;
+      if (it.link) prevByKey.set(keyOf(it.link), it);
+      if (it.title) prevByHead.set(titleKey(it.title), it);
+    }
   } catch (err) { /* first run */ }
   /* a story read on an earlier run keeps its page and its text: only the new
-     headlines cost a fetch */
+     headlines cost a fetch (the link can change from Google's wrapper to the
+     publisher's address, so the headline is checked too) */
   for (const it of items) {
-    const hit = prevByKey.get(keyOf(it.link));
+    const hit = prevByKey.get(keyOf(it.link)) || prevByHead.get(titleKey(it.title));
     if (!hit) continue;
     if (Array.isArray(hit.body) && hit.body.length) it.body = hit.body;
     if (hit.post) it.post = hit.post;
@@ -476,32 +482,44 @@ const main = async () => {
 
   /* only a story with real text gets a page — a headline alone is a thin page */
   let existingFiles = [];
-  try { existingFiles = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)); } catch (err) { /* none yet */ }
+  try {
+    existingFiles = (await readdir(postsDir)).filter((n) => /\.html$/.test(n))
+      .sort((a, b) => a.length - b.length || a.localeCompare(b));
+  } catch (err) { /* none yet */ }
   const onDisk = new Set(existingFiles);
-  const slugTaken = new Set();
+  /* a page already written for a headline keeps its address, whatever the feed
+     did to the link */
+  const byHeadline = new Map();
+  for (const name of existingFiles) {
+    try {
+      const html = await readFile(new URL(name, postsDir), 'utf8');
+      const head = (html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1];
+      if (head && !byHeadline.has(head)) byHeadline.set(head, name);
+    } catch (err) { /* skip an unreadable page */ }
+  }
   const postOf = new Map();
   for (const it of items) {
     const hasText = Array.isArray(it.body) && it.body.length >= 2;
     if (!hasText) { delete it.post; continue; }
     let file = it.post ? String(it.post).replace(/^posts\//, '') : '';
-    if (!file || !onDisk.has(file)) {
-      const host = (() => {
-        try { return new URL(it.link).hostname.replace(/^www\./, '').split('.')[0]; } catch (err) { return 'news'; }
-      })();
-      const words = String(it.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).slice(0, 7).join('-');
-      const stamp = isoOfDate(it.date).slice(0, 10) || new Date().toISOString().slice(0, 10);
-      let slug = (host + '-' + (words || 'story') + '-' + stamp).replace(/^-+|-+$/g, '').slice(0, 90);
-      let n = 2;
-      while (slugTaken.has(slug)) { slug = slug.replace(/-\d+$/, '') + '-' + n; n += 1; }
-      slugTaken.add(slug);
-      file = slug + '.html';
-      let m = 2;
-      while (onDisk.has(file) && ![...postOf.values()].includes(file)) { file = slug + '-' + m + '.html'; m += 1; }
-    } else {
-      slugTaken.add(file.replace(/\.html$/, ''));
+    const sameHead = byHeadline.get(escHtml(it.title || 'Untitled story'));
+    if (sameHead) {
+      file = sameHead;
+    } else if (!file || !onDisk.has(file)) {
+      {
+        const host = (() => {
+          try { return new URL(it.link).hostname.replace(/^www\./, '').split('.')[0]; } catch (err) { return 'news'; }
+        })();
+        const words = String(it.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).slice(0, 7).join('-');
+        const stamp = isoOfDate(it.date).slice(0, 10) || new Date().toISOString().slice(0, 10);
+        const slug = (host + '-' + (words || 'story') + '-' + stamp).replace(/^-+|-+$/g, '').slice(0, 90);
+        file = slug + '.html';
+        let m = 2;
+        while (onDisk.has(file) || postOf.has(file)) { file = slug + '-' + m + '.html'; m += 1; }
+      }
     }
     it.post = 'posts/' + file;
-    postOf.set(it, file);
+    postOf.set(file, it);
   }
 
   const newsPagePath = new URL('../news.html', import.meta.url);
@@ -517,7 +535,7 @@ const main = async () => {
 
   let wrote = 0;
   for (const it of items) {
-    const file = postOf.get(it);
+    const file = it.post ? String(it.post).replace(/^posts\//, '') : '';
     if (!file) continue;
     const link = it.link || '';
     const source = it.source || 'the publisher';
@@ -639,6 +657,26 @@ ${footerRoot}
     wrote += 1;
   }
   if (wrote) console.log(`[news] ${wrote} story page(s) on the wire`);
+
+  /* one page per story: a spare file holding the same headline is the same
+     story under a second name, so it goes (the shorter name stays) */
+  try {
+    const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n))
+      .sort((a, b) => a.length - b.length || a.localeCompare(b));
+    const byHead2 = new Map();
+    for (const name of names) {
+      let html = '';
+      try { html = await readFile(new URL(name, postsDir), 'utf8'); } catch (err) { continue; }
+      const head = (html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1];
+      if (!head) continue;
+      if (!byHead2.has(head)) { byHead2.set(head, name); continue; }
+      const keep = byHead2.get(head);
+      if (name === keep) continue;
+      try { await unlink(new URL(name, postsDir)); } catch (err) { /* already gone */ }
+    }
+  } catch (err) {
+    console.warn('[news] duplicate pages not tidied: ' + err.message);
+  }
 
   /* list the story pages in the sitemap so a search engine finds them (an
      older story's page stays on disk once it was written) */

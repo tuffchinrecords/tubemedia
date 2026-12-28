@@ -51,6 +51,8 @@ Every page is plain HTML with its own title, description, keywords and structure
 - [YouTube news](https://youtubemedia.com/news/youtube.html) · [TikTok news](https://youtubemedia.com/news/tiktok.html) · [Instagram news](https://youtubemedia.com/news/instagram.html) · [Creator economy news](https://youtubemedia.com/news/creator-economy.html) · [AI news](https://youtubemedia.com/news/ai.html)
 - [Dancehall timeline](https://youtubemedia.com/dancehall/index.html): dancehall artist and music news as a live timeline, every entry credited and linked to its publisher (RSS at https://youtubemedia.com/dancehall-feed.xml).
 - [Artist 100](https://youtubemedia.com/dancehall/artist-100.html): the weekly dancehall and reggae Artist 100 chart, all 100 artists with rank, real name, hometown, peak and weeks on chart, and a one-line background from Wikipedia.
+- [Artist 100 movers](https://youtubemedia.com/dancehall/artist-100-movers.html): this week's risers, new entries and drops on the chart, each linked to its artist page.
+- [Artist 100 data](https://youtubemedia.com/dancehall/artist-100-data.html): the same chart as open data — CSV and JSON with a ready-to-use citation.
 - [TuffChin Records](https://youtubemedia.com/dancehall/tuffchin.html): the Jamaican label's latest releases, with the artists who appear on the weekly chart.
 
 ## Academy
