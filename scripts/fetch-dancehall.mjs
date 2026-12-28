@@ -1087,6 +1087,28 @@ ${scriptHtml}
     console.warn('[dancehall] duplicate pages not tidied: ' + err.message);
   }
 
+  /* a related link written into an older page must not point at a story page
+     that has since gone: every page is checked against the folder and an
+     entry whose file is missing comes out of the list */
+  try {
+    const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n));
+    const here = new Set(names);
+    for (const name of names) {
+      const file = new URL(name, postsDir);
+      const html = await readFile(file, 'utf8');
+      const sides = html.match(/<aside class="dh-related"[^>]*>[\s\S]*?<\/aside>/g) || [];
+      if (!sides.length) continue;
+      let next = html;
+      sides.forEach((side) => {
+        const fixed = side.replace(/<li><a href="([^"\/#]+\.html)">[\s\S]*?<\/li>/g, (m, href) => (here.has(href) ? m : ''));
+        if (fixed !== side) next = next.replace(side, () => fixed);
+      });
+      if (next !== html) await writeFile(file, next, 'utf8');
+    }
+  } catch (err) {
+    console.warn('[dancehall] related links not checked: ' + err.message);
+  }
+
   /* every story page ever written stays: the timeline shows the current run,
      the archive keeps the rest, so a story link that was shared or indexed
      never falls through to a 404 */

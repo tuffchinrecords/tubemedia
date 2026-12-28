@@ -75,16 +75,15 @@ const entryOf = (a) => {
   const e = wiki[a.name] || wiki[a.slug] || wiki[slugOf(a.name)];
   return (Array.isArray(e) ? String(e[1] || '') : String(e || '')).trim();
 };
-const hasPage = new Set(rows
-  .filter((a) => entryOf(a) || storiesFor(a).length)
-  .map((a) => a.slug));
+/* every artist on the chart gets a page, so the chart page, its data table and
+   the CSV all point at a page that is really there */
+const hasPage = new Set(rows.map((a) => a.slug));
 
 for (const a of rows) {
   /* the chart file keeps each Wikipedia note under the artist's name, as
      [article title, extract] */
   const background = entryOf(a);
   const stories = storiesFor(a);
-  if (!background && !stories.length) continue;
 
   const rankWord = a.rank === 1 ? 'No. 1' : 'No. ' + a.rank;
   const moveText = a.move === 'N' || a.move === undefined ? 'New this week'
