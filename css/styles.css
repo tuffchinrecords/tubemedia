@@ -7,7 +7,13 @@ html{-webkit-text-size-adjust:100%}
    results come out black on white (one copy here, so a calculator page never
    carries another page's added rules) */
 @media print{
-  .site-header,.site-footer,.page-hero,.ad-slot,.calc-form,.section,.skip-link{display:none!important}
+  /* everything prints, including blocks the screen left unpainted */
+  main > section,.dh-timeline > li,.dh-archive-list > li{content-visibility:visible!important;contain-intrinsic-size:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .site-header,.site-footer,.page-hero,.ad-slot,.calc-form,.skip-link{display:none!important}
+  /* on a calculator page the form goes and the results stay, with the
+     explainer under it; a guide or a story is one .section and prints whole */
+  body:has(.calc-section) .section{display:none!important}
   body{background:#fff!important;color:#000!important}
   .calc-section{padding:0!important}
   .calc-grid{display:block!important}
