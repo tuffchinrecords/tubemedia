@@ -446,6 +446,16 @@ td strong{color:var(--ink)}
 .cta-band .btn{justify-self:start}
 .ad-slot{display:grid;place-items:center;min-height:96px;margin:2rem 0;border:2px dashed var(--line);border-radius:var(--r);color:var(--muted);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,255,255,.015);text-align:center;padding:1rem}
 .ad-slot--live{border:0;background:none;padding:0;min-height:260px;font-size:0;letter-spacing:0;contain:layout}
+/* the top banner under the header, and the sidebar beside a guide (the layout
+   a news site opens with: banner, then the column with an ad beside it) */
+.ad-top{max-width:728px;margin:1.1rem auto .4rem;min-height:110px;padding:.6rem}
+@media (min-width:900px){.ad-top{min-height:100px}}
+@media (min-width:1000px){
+  .guide-layout{width:min(calc(100% - 2.5rem),1140px);display:grid;grid-template-columns:minmax(0,820px) 300px;justify-content:center;align-items:start;gap:2.5rem}
+  .guide-layout>.article{max-width:none}
+  .guide-layout>.post-side{display:block;align-self:stretch}
+  .guide-layout>.post-side .ad-slot{width:300px;min-height:600px;margin:0;position:sticky;top:96px}
+}
 .ad-slot--live .adsbygoogle{width:100%;max-width:100%}
 /* desktop side rails — shown only where the margins fit a 160×600 unit beside the 1140px column */
 .ad-rail{display:none}
