@@ -311,6 +311,28 @@ function dedupeHead(html) {
   return kept.join('\n') + html.slice(end);
 }
 
+/* the accounts that belong to the site, for the Organization node */
+const SAME_AS = [
+  'https://www.youtube.com/@TuffChinofficial',
+  'https://instagram.com/tuffchin_',
+  'https://facebook.com/tuffchinrecords',
+  'https://x.com/tuffchinrecords'
+];
+
+/* a guide or a tool says who stands behind it and when it was last checked:
+   the byline links to the editorial standards, the date to the method */
+function ensureByline(html, rel) {
+  if (!/^(guides|tools|reports)\//.test(rel)) return html;
+  if (html.indexOf('rel="author"') > -1) return html;
+  const date = gitDate(rel) || today;
+  const by = '<span class="byline">By <a href="../editorial.html" rel="author">the Tube Media desk</a>'
+    + ' · checked against <a href="../methodology.html">the method</a>'
+    + ' · updated <time datetime="' + date + '">' + date + '</time></span>';
+  const meta = html.match(/<div class="article-meta">[\s\S]*?<\/div>/);
+  if (meta) return html.replace(meta[0], meta[0].replace(/<\/div>\s*$/, '<span>·</span>' + by + '</div>'));
+  return html.replace(/<\/h1>/, '</h1>\n      <p class="article-meta">' + by + '</p>');
+}
+
 function addHeadTag(html, marker, tag) {
   if (html.indexOf(marker) > -1) return html;
   const at = html.indexOf('</head>');
@@ -443,6 +465,11 @@ function breadcrumbsOf(html, url, name) {
 
 function ensureSchema(html, rel) {
   const url = pageUrlOf(rel);
+  /* every Organization node for the site names the accounts it runs, so the
+     engines can tie the pages to one entity */
+  const same = JSON.stringify(SAME_AS);
+  html = html.replace(/\{"@type":"Organization","name":"Tube Media"(?:,"url":"https:\/\/youtubemedia\.com\/")?\}/g,
+    (m) => m.replace(/\}$/, ',"sameAs":' + same + '}'));
   const name = cleanTitle(html).replace(/\s*[—|]\s*Tube Media.*$/i, '').trim() || 'Tube Media';
   const desc = descriptionOf(html);
   const date = gitDate(rel) || today;
@@ -474,7 +501,7 @@ function ensureSchema(html, rel) {
       description: desc,
       inLanguage: 'en',
       isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: SITE + '/' },
-      publisher: { '@type': 'Organization', name: 'Tube Media', url: SITE + '/' }
+      publisher: { '@type': 'Organization', name: 'Tube Media', url: SITE + '/', sameAs: SAME_AS }
     };
     if (node['@type'] === 'Article') {
       node.author = { '@type': 'Organization', name: 'Tube Media', url: SITE + '/' };
@@ -554,6 +581,7 @@ for (const rel of files) {
   html = ensureSchema(html, rel);
   html = ensureAdsense(html);
   html = ensureVerify(html);
+  html = ensureByline(html, rel);
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;
   if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;
   if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;

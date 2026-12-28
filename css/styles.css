@@ -279,6 +279,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .article a{color:var(--lime);font-weight:600}
 .article a:hover{color:var(--cyan)}
 .article-meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:1.3rem}
+.article-meta .byline{display:inline-flex;flex-wrap:wrap;gap:.35rem;align-items:baseline}
+.article-meta a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(200,255,46,.45)}
+.article-meta a:hover,.article-meta a:focus{color:var(--cyan);border-color:var(--cyan)}
 .article-foot{margin-top:2.5rem;padding-top:1.4rem;border-top:2px solid var(--line);display:flex;flex-wrap:wrap;gap:.8rem}
 .table-wrap{overflow-x:auto;margin:1.2rem 0 1.4rem;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
 /* code and pasted snippets: a wrapped block, never a sideways scroll on a phone */

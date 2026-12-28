@@ -887,6 +887,25 @@ const main = async () => {
         ' · ' + weeks + ' week' + (weeks === 1 ? '' : 's') + ' on the chart ↗</span>' +
         '</a></aside>\n'
       : '';
+    /* a story that touches charts, payouts or deals points at the Tube Media
+       page that does the numbers for it */
+    const CONTEXT = [
+      { re: /\b(billboard|chart|charts|streams?|album|spotify|apple music|itunes|debut|top 10|number one|no\. ?1)\b/i,
+        links: [['The Artist 100 chart', '../artist-100.html'], ['Every artist on the chart', '../artists/index.html']] },
+      { re: /\b(youtube|shorts|subscribers?|views?|monetis|monetiz)\b/i,
+        links: [['What YouTube views pay', '../../tools/earnings-calculator.html'], ['What Shorts pay per 1,000 views', '../../guides/how-much-youtube-shorts-pay.html']] },
+      { re: /\b(sponsor|sponsorship|brand deal|endorsement|contract|fee)\b/i,
+        links: [['Brand deal calculator', '../../tools/sponsorship-calculator.html']] },
+      { re: /\b(tiktok|instagram|reels?)\b/i,
+        links: [['What TikTok Creator Rewards pays', '../../guides/tiktok-creator-rewards-payout.html']] }
+    ];
+    const ctxText = ((item.title || '') + ' ' + teaser.slice(0, 3).join(' ')).toLowerCase();
+    const ctxHit = item.promo ? null : CONTEXT.find((c) => c.re.test(ctxText));
+    const contextCard = ctxHit
+      ? '        <aside class="dh-related dh-context"><h2>From Tube Media</h2><ul>' +
+        ctxHit.links.map(([label, href]) => '<li><a href="' + href + '">' + label + '</a></li>').join('') +
+        '</ul></aside>\n'
+      : '';
     const lead = item.image ? lightUrl(item.image, 800, 450, 70) : '';
     /* the video itself: a poster that turns into the YouTube player on a tap */
     const poster = video ? 'https://i.ytimg.com/vi/' + video + '/hqdefault.jpg' : '';
@@ -989,7 +1008,7 @@ ${headerHtml}
       <article class="article dh-post">
 ${media}${pointsHtml}${paras}
         ${credit}
-${artistCard}${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a> · <a href="../archive.html">All stories</a></p>
+${artistCard}${contextCard}${related}        <p class="dh-post-back"><a href="../index.html">← Back to the dancehall timeline</a> · <a href="../archive.html">All stories</a></p>
       </article>
       <aside class="post-side" aria-label="More from Tube Media">
         <div class="side-card">
