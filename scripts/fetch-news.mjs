@@ -193,9 +193,13 @@ const paragraphsFromHtml = (html) => {
 
 const capParagraphs = (paras) => {
   const out = [];
+  const seen = new Set();
   let total = 0;
   for (const p of paras) {
+    const key = p.toLowerCase();
+    if (seen.has(key)) continue;
     if (out.length >= MAX_PARAS || total + p.length > MAX_BODY_CHARS) break;
+    seen.add(key);
     out.push(p);
     total += p.length;
   }
@@ -918,7 +922,7 @@ ${cards}
     <div class="wrap">
       <div class="article">
         <h2>What's on the ${esc(c.name)} wire</h2>
-        <p>This page collects the ${esc(c.name)} headlines the Tube Media news wire pulled from public RSS feeds. The feed is refreshed several times a day by a scheduled job, and every card links to the original story at its publisher.</p>
+        <p>This page collects the ${esc(c.name)} headlines the Tube Media news wire pulled from public RSS feeds. The feed is refreshed several times a day by a scheduled job. Stories whose text could be read open on Tube Media with a credit and a link to the publisher; the rest link straight out.</p>
         <p>For the whole wire, see <a href="../news.html">creator news</a>. For the numbers behind creator pay, use the <a href="../tools/earnings-calculator.html">earnings calculator</a> and the <a href="../tools/sponsorship-calculator.html">brand deal calculator</a>.</p>
       </div>
     </div>

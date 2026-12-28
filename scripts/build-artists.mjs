@@ -300,7 +300,7 @@ ${headerHtml}
       <ul class="link-grid">
 ${listed.map((a) => '        <li><a href="' + esc(a.slug) + '.html">' + esc(a.name) + ' — No. ' + a.rank + '</a></li>').join('\n')}
       </ul>
-      <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="../artist-100.html">The full Artist 100 chart</a> · <a href="../artist-100-data.html">Chart data (CSV)</a> · <a href="../index.html">Dancehall timeline</a>.</p>
+      <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="../artist-100.html">The full Artist 100 chart</a> · <a href="../artist-100-movers.html">This week's movers</a> · <a href="../artist-100-data.html">Chart data (CSV)</a> · <a href="../index.html">Dancehall timeline</a>.</p>
     </div>
   </section>
 </main>
@@ -427,7 +427,7 @@ ${headerRoot}
 ${dataRows}
           </tbody>
         </table></div>
-        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="artist-100.html">The full Artist 100 page</a> · <a href="artists/index.html">Every artist</a> · <a href="index.html">Dancehall timeline</a>.</p>
+        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="artist-100.html">The full Artist 100 page</a> · <a href="artist-100-movers.html">This week's movers</a> · <a href="artists/index.html">Every artist</a> · <a href="index.html">Dancehall timeline</a>.</p>
       </div>
     </div>
   </section>
