@@ -4258,9 +4258,14 @@
       if (promo) {
         const card = document.createElement('a');
         card.className = 'hot-card hot-card--video';
-        card.href = promo.link || '#';
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
+        const promoPost = promo.post ? String(promo.post).replace(/^\/+/, '') : '';
+        if (promoPost) {
+          card.href = 'dancehall/' + promoPost;
+        } else {
+          card.href = promo.link || '#';
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+        }
         const img = document.createElement('img');
         img.src = promo.thumb || '';
         img.alt = cleanText(promo.title);
@@ -4288,9 +4293,16 @@
       news.forEach((it) => {
         const card = document.createElement('a');
         card.className = 'hot-card';
-        card.href = it.link || '#';
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
+        /* a story with a page of its own opens on Tube Media; only a feed item
+           with no page yet sends the reader to the publisher */
+        const post = it.post ? String(it.post).replace(/^\/+/, '') : '';
+        if (post) {
+          card.href = 'dancehall/' + post;
+        } else {
+          card.href = it.link || '#';
+          card.target = '_blank';
+          card.rel = 'noopener noreferrer';
+        }
         const tag = document.createElement('span');
         tag.className = 'hot-tag';
         tag.textContent = (cleanText(it.source) || 'Wire') + (it.date ? ' · ' + timeAgo(it.date) : '');
@@ -4298,7 +4310,7 @@
         title.textContent = cleanText(it.title) || 'Untitled story';
         const more = document.createElement('span');
         more.className = 'hot-more';
-        more.textContent = 'Read at source ↗';
+        more.textContent = post ? 'Read the story →' : 'Read at source ↗';
         card.appendChild(tag);
         card.appendChild(title);
         card.appendChild(more);
