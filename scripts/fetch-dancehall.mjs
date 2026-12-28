@@ -880,7 +880,7 @@ const main = async () => {
     }
     const weeks = artistHit ? Number(artistHit.weeks) || 0 : 0;
     const artistCard = artistHit
-      ? '        <aside class="dh-artist"><a href="artists/' + esc(artistHit.slug) + '.html">' +
+      ? '        <aside class="dh-artist"><a href="../artists/' + esc(artistHit.slug) + '.html">' +
         '<span class="dh-artist-k">On this week\'s Artist 100</span>' +
         '<strong>' + esc(artistHit.name) + '</strong>' +
         '<span class="dh-artist-m">No. ' + esc(String(artistHit.rank)) + ' this week · peak ' + esc(String(artistHit.peak)) +
