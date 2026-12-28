@@ -790,9 +790,10 @@ ${feedItems}
     const t = Date.parse(d);
     return Number.isFinite(t) ? new Date(t).toISOString() : '';
   };
-  const cardHtml = (it, prefix = 'news/') => {
+  const cardHtml = (it, prefix) => {
     /* a story with a page of its own opens on Tube Media; the rest link out */
-    const local = it.post ? prefix + String(it.post) : '';
+    const base = typeof prefix === 'string' && prefix ? prefix : 'news/';
+    const local = it.post ? base + String(it.post) : '';
     const link = local ? esc(local) : esc(it.link || '#');
     const attrs = local ? '' : ' target="_blank" rel="noopener noreferrer"';
     const title = esc(it.title || 'Untitled story');
@@ -814,7 +815,7 @@ ${feedItems}
   const jsHref = '../js/app-news.min.js' + (jsVer ? '?v=' + jsVer : '');
 
   if (newsHtml.indexOf('<!-- news:start -->') > -1 && newsHtml.indexOf('<!-- news:end -->') > -1) {
-    const cards = items.slice(0, 48).map(cardHtml).join('\n');
+    const cards = items.slice(0, 48).map((it) => cardHtml(it)).join('\n');
     const nextHtml = newsHtml.replace(/<!-- news:start -->[\s\S]*?<!-- news:end -->/,
       '<!-- news:start -->\n' + cards + '\n<!-- news:end -->');
     if (nextHtml !== newsHtml) {
