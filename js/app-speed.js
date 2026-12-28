@@ -1,0 +1,1797 @@
+/* Generated from js/app.js by scripts/split-bundles.mjs — edit js/app.js, not this file. */
+/* Tube Media — interactivity. No deps, no trackers, no storage. */
+(() => {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     YouTube channel embed — the only line you need to edit.
+     Paste a channel ID (UC...) or a single video ID (11 chars).
+     Leave empty and an instruction card shows instead.
+     --------------------------------------------------------- */
+  const YT_EMBED = 'UCWKPa5305u5R4SwO9fX9Oxg'; // TuffChin — @TuffChinofficial
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* ---------------- helpers ---------------- */
+  const toNum = (el, fb = 0) => {
+    if (!el) return fb;
+    const raw = String(el.value ?? '').replace(/[^0-9.\-]/g, '');
+    if (!raw || raw === '.' || raw === '-') return fb;
+    const v = parseFloat(raw);
+    return Number.isFinite(v) && v >= 0 ? v : fb;
+  };
+  const money = (n) => !Number.isFinite(n) || n <= 0 ? '$0' : n >= 100 ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(2);
+  const moneyRange = (lo, hi) => Number.isFinite(hi) && hi > 0 ? money(lo) + ' – ' + money(hi) : '$0';
+  const rate = (n) => '$' + (n < 10 ? n.toFixed(2) : n.toFixed(1));
+  const rateRange = (lo, hi) => rate(lo) + ' – ' + rate(hi);
+  const compact = (n) => {
+    if (!Number.isFinite(n) || n <= 0) return '0';
+    if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e4) return Math.round(n / 1e3).toLocaleString('en-US') + 'K';
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+    return String(Math.round(n));
+  };
+  const pct = (n) => !Number.isFinite(n) || n <= 0 ? '0%' : n.toFixed(2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + '%';
+  const timeAgo = (iso) => {
+    const t = Date.parse(iso);
+    if (!Number.isFinite(t)) return '';
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago';
+    if (s < 86400) return Math.round(s / 3600) + 'h ago';
+    if (s < 86400 * 14) return Math.round(s / 86400) + 'd ago';
+    return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+
+  /* ---------------- 2026 rate model ---------------- */
+  const REGION_AD = { tier1: 1, eu: 0.85, gulf: 0.8, ee: 0.6, latam: 0.55, asia: 0.55, africa: 0.4, india: 0.35 };
+  const REGION_TT = { tier1: 1, eu: 0.9, gulf: 0.7, ee: 0.6, latam: 0.7, asia: 0.7, africa: 0.5, india: 0.4 };
+  const REGION_BRAND = REGION_AD;
+
+  const YT_LONG_RPM = {
+    entertainment: [0.6, 2.0], gaming: [1.0, 3.0], tech: [3.0, 7.0], education: [2.5, 6.0],
+    finance: [4.0, 12.0], beauty: [1.5, 4.0], music: [0.4, 1.2], fitness: [2.0, 5.5],
+    food: [1.5, 4.0], travel: [1.5, 4.5], kids: [1.0, 3.0], auto: [3.0, 8.0]
+  };
+  const YT_SHORTS_BASE = [0.03, 0.10];
+  const YT_SHORTS_MULT = {
+    entertainment: 0.7, gaming: 0.9, tech: 1.6, education: 1.3, finance: 2.0, beauty: 0.9,
+    music: 0.6, fitness: 1.2, food: 1.0, travel: 0.9, kids: 0.7, auto: 1.5
+  };
+  const TT_BASE = [0.30, 0.80];
+  const TT_MULT = {
+    entertainment: 0.9, gaming: 0.9, tech: 1.3, education: 1.2, finance: 1.6, beauty: 1.2,
+    music: 0.8, fitness: 1.1, food: 1.0, travel: 1.0, kids: 0.7, auto: 1.2
+  };
+  const BRAND_MULT = {
+    entertainment: 0.8, gaming: 1.0, tech: 1.4, education: 1.1, finance: 1.6, beauty: 1.4,
+    music: 0.8, fitness: 1.2, food: 1.1, travel: 1.2, kids: 0.9, auto: 1.2
+  };
+  const DEALS = {
+    'youtube:dedicated':   { basis: 'views',     range: [20, 50] },
+    'youtube:integration': { basis: 'views',     range: [15, 35] },
+    'youtube:shorts':      { basis: 'views',     range: [2, 8] },
+    'tiktok:video':        { basis: 'views',     range: [3, 10] },
+    'tiktok:live':         { basis: 'views',     range: [0.5, 2] },
+    'instagram:post':      { basis: 'followers', range: [5, 15] },
+    'instagram:reel':      { basis: 'views',     range: [6, 15] },
+    'instagram:story':     { basis: 'followers', range: [2, 6] }
+  };
+  const DEFAULT_FORMAT = { youtube: 'dedicated', tiktok: 'video', instagram: 'post' };
+  const FORMAT_LABEL = {
+    'youtube:dedicated': 'dedicated YouTube video', 'youtube:integration': 'YouTube integration',
+    'youtube:shorts': 'YouTube Short', 'tiktok:video': 'TikTok video', 'tiktok:live': 'TikTok LIVE',
+    'instagram:post': 'Instagram post', 'instagram:reel': 'Instagram Reel', 'instagram:story': 'Instagram Story'
+  };
+
+  const ytLongRpm = (niche, region) => {
+    const [lo, hi] = YT_LONG_RPM[niche] || YT_LONG_RPM.entertainment;
+    const m = REGION_AD[region] ?? 1;
+    return [lo * m, hi * m];
+  };
+  const ytShortsRpm = (niche, region) => {
+    const m = (YT_SHORTS_MULT[niche] ?? 1) * (REGION_AD[region] ?? 1);
+    return [YT_SHORTS_BASE[0] * m, YT_SHORTS_BASE[1] * m];
+  };
+  const ttRpm = (niche, region) => {
+    const m = (TT_MULT[niche] ?? 1) * (REGION_TT[region] ?? 1);
+    return [TT_BASE[0] * m, TT_BASE[1] * m];
+  };
+
+  const BENCHMARKS = {
+    youtube: [{ lo: 4, hi: 10 }, { lo: 3, hi: 8 }, { lo: 2, hi: 5 }, { lo: 1, hi: 3 }],
+    tiktok: [{ lo: 9, hi: 15 }, { lo: 6, hi: 10 }, { lo: 4, hi: 8 }, { lo: 2, hi: 5 }],
+    instagram: [{ lo: 4, hi: 8 }, { lo: 2.5, hi: 5 }, { lo: 1.5, hi: 3 }, { lo: 1, hi: 2 }]
+  };
+  const benchFor = (platform, followers) => {
+    const t = BENCHMARKS[platform] || BENCHMARKS.instagram;
+    return followers < 1e4 ? t[0] : followers < 1e5 ? t[1] : followers < 1e6 ? t[2] : t[3];
+  };
+  const tierFor = (f) => f < 1e3 ? ['Nano', 'under 1K'] : f < 1e4 ? ['Nano', '1K–10K'] : f < 1e5 ? ['Micro', '10K–100K'] : f < 1e6 ? ['Mid', '100K–1M'] : f < 5e6 ? ['Macro', '1M–5M'] : ['Mega', '5M+'];
+
+  /* ---------------- nav + year ---------------- */
+  const navToggle = $('.nav-toggle');
+  const siteNav = $('#site-nav');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const open = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!open));
+      siteNav.classList.toggle('is-open', !open);
+    });
+    $$('a', siteNav).forEach((a) => a.addEventListener('click', () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      siteNav.classList.remove('is-open');
+    }));
+  }
+  $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+
+  /* ---------------- platform tabs ---------------- */
+  const syncDependent = (select, platform) => {
+    if (!select || !select.options.length) return;
+    const options = Array.from(select.options);
+    if (!options.some((o) => o.dataset.platforms)) return;
+    options.forEach((o) => {
+      const ok = (o.dataset.platforms || '').split(/\s+/).includes(platform);
+      o.disabled = !ok;
+      o.style.display = ok ? '' : 'none';
+    });
+    const cur = select.options[select.selectedIndex];
+    if (!cur || cur.disabled) {
+      const first = options.find((o) => !o.disabled);
+      if (first) select.value = first.value;
+    }
+  };
+  const wireTabs = (form, onChange) => {
+    if (!form) return;
+    const hidden = $('#platform', form);
+    const apply = (platform) => {
+      $$('[data-platform-option]', form).forEach((b) => {
+        const on = b.dataset.platformOption === platform;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (hidden) hidden.value = platform;
+      $$('[data-show-for]', form).forEach((el) => {
+        el.hidden = !el.dataset.showFor.split(/\s+/).includes(platform);
+      });
+      $$('select[data-dependent-select]', form).forEach((s) => syncDependent(s, platform));
+      if (onChange) onChange();
+    };
+    $$('[data-platform-option]', form).forEach((b) => b.addEventListener('click', () => apply(b.dataset.platformOption)));
+    apply(hidden && hidden.value ? hidden.value : 'youtube');
+  };
+
+  /* Shareable results: keep a tool's inputs in the address bar, so an estimate
+     can be sent to someone as a link and the same numbers load for them. */
+  const wireShare = (form) => {
+    if (!form) return;
+    const fields = $$('input[id], select[id], textarea[id]', form).filter((el) => el.type !== 'submit' && el.type !== 'button');
+    const defaults = fields.map((el) => el.value);
+    const params = new URLSearchParams(location.search);
+    fields.forEach((el) => {
+      if (!params.has(el.id)) return;
+      const v = params.get(el.id);
+      if (v == null) return;
+      if (el.tagName === 'SELECT') {
+        if (Array.from(el.options).some((o) => o.value === v)) el.value = v;
+      } else {
+        el.value = v;
+      }
+    });
+    const sync = () => {
+      const q = new URLSearchParams();
+      fields.forEach((el, i) => {
+        if (el.value !== '' && el.value !== defaults[i]) q.set(el.id, el.value);
+      });
+      const qs = q.toString();
+      try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) { /* ignore */ }
+    };
+    form.addEventListener('input', sync);
+    form.addEventListener('change', sync);
+    form.addEventListener('click', () => { setTimeout(sync, 0); });
+    sync();
+    setTimeout(sync, 0);
+  };
+
+
+
+
+  /* ---------------- news wire (creator + AI) ---------------- */
+  const FALLBACK_NEWS = [
+    { title: 'YouTube tweaks how Shorts payouts are pooled for smaller channels', link: 'https://www.tubefilter.com/', source: 'Tubefilter', category: 'youtube', date: '2026-11-18T09:00:00Z', excerpt: 'A look at the changes creators are reporting in monthly payout statements.' },
+    { title: 'TikTok expands its Creator Rewards program to more markets', link: 'https://www.socialmediatoday.com/', source: 'Social Media Today', category: 'tiktok', date: '2026-11-17T15:30:00Z', excerpt: 'Eligibility rules, rate ranges and what the expansion means for small creators.' },
+    { title: 'Instagram is testing new branded content tools for Reels', link: 'https://techcrunch.com/', source: 'TechCrunch', category: 'instagram', date: '2026-11-16T11:15:00Z', excerpt: 'Brands get clearer labels and creators get new payout options.' }
+  ];
+  const FALLBACK_AI = [
+    { title: 'AI video tools are changing how creators test thumbnails and titles', link: 'https://techcrunch.com/category/artificial-intelligence/', source: 'TechCrunch', category: 'ai', date: '2026-11-18T10:00:00Z', excerpt: 'Creators are using image models to mock up thumbnails before they shoot.' },
+    { title: 'YouTube and TikTok add more AI tools for creators', link: 'https://www.theverge.com/ai-artificial-intelligence', source: 'The Verge', category: 'ai', date: '2026-11-17T12:00:00Z', excerpt: 'New features for captions, dubbing and clip selection are rolling out to more accounts.' },
+    { title: 'AI video generation gets cheaper for short-form creators', link: 'https://venturebeat.com/category/ai/', source: 'VentureBeat', category: 'ai', date: '2026-11-16T09:30:00Z', excerpt: 'Faster models and lower prices make AI clips a realistic part of a weekly posting mix.' }
+  ];
+  const newsRoot = () => (/\/(tools|guides)\//.test(location.pathname) ? '../' : '');
+  const loadNewsFile = async (file, fallback) => {
+    try {
+      const res = await fetch(newsRoot() + file, { cache: 'no-store', priority: 'low' });
+      if (!res.ok) throw new Error('no news');
+      const data = await res.json();
+      return Array.isArray(data.items) && data.items.length ? data.items : fallback;
+    } catch (e) { return fallback; }
+  };
+  const loadNews = () => loadNewsFile('news.json', FALLBACK_NEWS);
+  const loadAiNews = () => loadNewsFile('ai-news.json', FALLBACK_AI);
+  /* a feed that sends escaped HTML (&lt;a href=…&gt;) would otherwise show the
+     markup in the card — strip any tag that slipped through into the JSON */
+  const cleanText = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const newsCard = (item) => {
+    const card = document.createElement('article');
+    card.className = 'news-card';
+    const meta = document.createElement('div');
+    meta.className = 'news-meta';
+    const src = document.createElement('span');
+    src.className = 'news-source';
+    src.textContent = cleanText(item.source) || 'Wire';
+    meta.appendChild(src);
+    if (item.date) {
+      const t = document.createElement('span');
+      t.textContent = timeAgo(item.date);
+      meta.appendChild(t);
+    }
+    card.appendChild(meta);
+    const h = document.createElement('h3');
+    const a = document.createElement('a');
+    a.href = item.link || '#';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = cleanText(item.title) || 'Untitled story';
+    h.appendChild(a);
+    card.appendChild(h);
+    if (item.excerpt) {
+      const p = document.createElement('p');
+      p.className = 'news-excerpt';
+      p.textContent = cleanText(item.excerpt);
+      card.appendChild(p);
+    }
+    const more = document.createElement('a');
+    more.className = 'news-more';
+    more.href = item.link || '#';
+    more.target = '_blank';
+    more.rel = 'noopener noreferrer';
+    more.textContent = 'Read at source ↗';
+    card.appendChild(more);
+    return card;
+  };
+  const whenIdle = (fn) => {
+    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2500 });
+    else setTimeout(fn, 250);
+  };
+
+
+  /* ---------------- copy buttons, footer + nav links ---------------- */
+  const legacyCopy = (text) => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  };
+  const copyText = (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  };
+
+
+
+  /* ---------------------------------------------------------
+     AdSense — publisher ID and the two ad units created in AdSense.
+     ADSENSE_SLOT:      responsive display unit (in-page boxes)
+     ADSENSE_INARTICLE: fluid in-article unit (between paragraphs)
+     The AdSense loader is already in every page's <head>; this file
+     only builds a unit when its slot nears the screen, so no ad
+     costs a thing on first paint. On desktop the adaptive unit is
+     also placed in two 160×600 side rails (.ad-rail) when the
+     window is wide enough for them beside the content column.
+     --------------------------------------------------------- */
+  const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
+  const ADSENSE_SLOT = '6135921987';
+  const ADSENSE_INARTICLE = '8071965976';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* ---------------- embed ----------------
+     a tool in someone else's page opens at ?embed=1 with the header, footer
+     and ads hidden; on the tool page itself an embed snippet is added to copy */
+  const TOOLS = ['earnings', 'sponsorship', 'engagement', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch', 'pitchtracker', 'calendar', 'checklist', 'ai', 'downloader'];
+
+  /* a guide's own row at the foot: a Pinterest pin of the page (the image search
+     this audience uses) and the embed snippet of the calculator it is built on,
+     so a creator page that uses it links back to the tool */
+
+
+
+  /* ---------------- video embeds: a poster that becomes the player when it is
+     tapped, so a page with a video costs one picture until someone asks ---------------- */
+
+
+
+  /* ---------------- the dancehall Artist 100 chart: the top ten are already on the page,
+     the other ninety load from dancehall/artists.json when the reader asks ---------------- */
+
+  /* ---------------- alerts and home-screen app ----------------
+     the bell in the header: a pop-up when a new dancehall story or creator
+     news item lands while the site is open, and the home-screen icon. Android
+     and desktop browsers offer an install prompt; the iPhone has none, so there
+     the panel gives the Share > Add to Home Screen steps instead */
+
+  /* ---------------- story rail: every post, scrolling on its own ----------------
+     the link page's Latest row and the More stories row under a story page are
+     both built from dancehall.json, so they always hold every story with its
+     own page. The row steps along by itself, stops while a finger, pointer or
+     wheel is on it, and the arrows step it one card at a time. A static link
+     stays in the row if the feed cannot be read. */
+
+  /* ---------------- YouTube channel embed (autoplay, muted) ---------------- */
+  const initChannel = () => {
+    const src = (() => {
+      const v = String(YT_EMBED || '').trim();
+      if (/^UC[\w-]{20,}$/.test(v)) {
+        return 'https://www.youtube-nocookie.com/embed/videoseries?list=UU' + v.slice(2) + '&autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
+      }
+      if (/^[\w-]{11}$/.test(v)) {
+        return 'https://www.youtube-nocookie.com/embed/' + v + '?autoplay=1&mute=1&loop=1&playlist=' + v + '&playsinline=1&rel=0&enablejsapi=1';
+      }
+      return '';
+    })();
+
+    let host = $('[data-channel-host]');
+    let bar = null;
+    if (!host) {
+      const footer = $('.site-footer');
+      if (!footer || !footer.parentNode) return;
+      const section = document.createElement('section');
+      section.className = 'section section--channel';
+      section.id = 'channel';
+      section.innerHTML = '<div class="wrap wrap--narrow"><div class="section-head"><span class="kicker">On YouTube</span><h2>Latest from <span class="hl-lime">TuffChin</span></h2><p>Dancehall and reggae out of Jamaica — new uploads autoplay muted, tap Unmute above the player to hear it.</p></div><div class="channel-bar" hidden><span>Autoplays muted.</span><button class="channel-mute" type="button" aria-pressed="false">Unmute</button></div><div class="channel" data-channel-host></div><div class="section-foot"><a class="btn btn--ghost" href="https://www.youtube.com/@TuffChinofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a></div></div>';
+      footer.parentNode.insertBefore(section, footer);
+      host = section.querySelector('[data-channel-host]');
+    }
+    if (!host) return;
+    bar = host.previousElementSibling && host.previousElementSibling.classList.contains('channel-bar') ? host.previousElementSibling : null;
+    if (bar) bar.hidden = true;
+
+    if (!src) {
+      host.innerHTML = '<div class="channel-empty">YouTube channel embed — add your channel ID (UC…) or a video ID to the YT_EMBED setting in js/app.js and your latest videos appear here.</div>';
+      return;
+    }
+
+    host.innerHTML = '<div class="channel-empty">Loading TuffChin videos…</div>';
+
+    const raw = String(YT_EMBED || '').trim();
+    const isChannelId = /^UC[\w-]{20,}$/.test(raw);
+    const listId = isChannelId ? 'UU' + raw.slice(2) : '';
+    const videoId = isChannelId ? '' : raw;
+
+    const start = () => {
+      host.textContent = '';
+      const mount = document.createElement('div');
+      mount.className = 'channel-mount';
+      host.appendChild(mount);
+
+      const btn = bar ? bar.querySelector('.channel-mute') : null;
+      let muted = true;
+      if (bar) bar.hidden = false;
+      const syncBtn = () => {
+        if (!btn) return;
+        btn.textContent = muted ? 'Unmute' : 'Mute';
+        btn.setAttribute('aria-pressed', String(!muted));
+      };
+      syncBtn();
+
+      let player = null;
+      const nudge = () => {
+        if (!player || !player.getPlayerState) return;
+        try { if (player.getPlayerState() !== 1) player.playVideo(); } catch (e) { /* ignore */ }
+      };
+
+      const plain = () => {
+        const target = mount.isConnected ? mount : host;
+        target.textContent = '';
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = 'TuffChin — latest videos, autoplaying muted';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        target.appendChild(iframe);
+        if (btn) {
+          btn.onclick = () => {
+            try {
+              iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: muted ? 'unMute' : 'mute', args: [] }), '*');
+              muted = !muted;
+              syncBtn();
+            } catch (e) { /* ignore */ }
+          };
+        }
+        iframe.addEventListener('load', () => {
+          try { iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*'); } catch (e) { /* ignore */ }
+        });
+      };
+
+      const wirePlayer = () => {
+        if (!player) return;
+        if (btn) {
+          btn.onclick = () => {
+            try {
+              if (muted) { player.unMute(); player.playVideo(); } else { player.mute(); }
+              muted = !muted;
+              syncBtn();
+            } catch (e) { /* ignore */ }
+          };
+        }
+        [300, 900, 2000, 4000].forEach((ms) => setTimeout(nudge, ms));
+      };
+
+      const loadApi = () => new Promise((resolve) => {
+        if (window.YT && window.YT.Player) { resolve(true); return; }
+        let tries = 0;
+        const timer = setInterval(() => {
+          tries += 1;
+          if (window.YT && window.YT.Player) { clearInterval(timer); resolve(true); }
+          else if (tries > 80) { clearInterval(timer); resolve(false); }
+        }, 100);
+        window.onYouTubeIframeAPIReady = () => { clearInterval(timer); resolve(true); };
+        if (!$('script[data-yt-api]')) {
+          const s = document.createElement('script');
+          s.src = 'https://www.youtube.com/iframe_api';
+          s.async = true;
+          s.dataset.ytApi = '';
+          s.onerror = () => { clearInterval(timer); resolve(false); };
+          document.head.appendChild(s);
+        }
+      });
+
+      loadApi().then((ok) => {
+        if (!ok || !window.YT || !window.YT.Player) { plain(); return; }
+        try {
+          player = new window.YT.Player(mount, {
+            host: 'https://www.youtube-nocookie.com',
+            width: '100%',
+            height: '100%',
+            videoId: videoId || undefined,
+            playerVars: Object.assign(
+              { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin },
+              listId ? { list: listId, listType: 'playlist' } : {}
+            ),
+            events: {
+              onReady: (e) => {
+                player = e.target;
+                try { player.mute(); } catch (err) { /* ignore */ }
+                try { player.playVideo(); } catch (err) { /* ignore */ }
+                wirePlayer();
+              },
+              onStateChange: (e) => {
+                if (e.data === 2) setTimeout(nudge, 250); // paused -> try again
+              }
+            }
+          });
+          try { player.addEventListener('onError', () => plain()); } catch (e) { /* ignore */ }
+        } catch (e) {
+          plain();
+        }
+      });
+
+      document.addEventListener('pointerdown', nudge, { once: true, passive: true });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) nudge(); });
+    };
+
+    /* YouTube's player terms: autoplay may only start once the player is
+       at least half visible on screen — so the player is built when it is. */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); start(); }
+      }, { threshold: 0.5 });
+      io.observe(host);
+    } else {
+      start();
+    }
+  };
+
+  const initCopy = () => {
+    $$('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = $(btn.dataset.copy);
+        if (!target) return;
+        const text = 'value' in target ? target.value : target.textContent;
+        copyText(text).then((ok) => {
+          const old = btn.textContent;
+          btn.textContent = ok ? 'Copied' : 'Select and copy';
+          setTimeout(() => { btn.textContent = old; }, 1600);
+          if (!ok && target.select) { target.focus(); target.select(); }
+        });
+      });
+    });
+  };
+
+  const initSiteLinks = () => {
+    /* the 404 page can be served under any path, so its links must start at the root */
+    const at404 = document.body.dataset.page === 'not-found';
+    /* one ../ for each folder above the page (dancehall/posts/x is two),
+       counted from the URL so clean paths without .html are right too */
+    const segs = (location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname)
+      .split('/')
+      .filter(Boolean);
+    const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
+    const up = at404 ? '/' : '../'.repeat(depth);
+    /* the full name in the header and the mark that keeps changing shape: the
+       letters, an FX candle, a rocket, a microphone and a share sign, each
+       slipping into the paint drop in turn */
+    const BM_ICONS = [
+      '<span class="bm-i bm-tm">TM</span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="4.2" height="9" rx="1"/><rect x="4.5" y="3.4" width="1.2" height="4" rx=".6"/><rect x="4.5" y="15.5" width="1.2" height="4" rx=".6"/><rect x="9.9" y="9.4" width="4.2" height="8" rx="1"/><rect x="11.4" y="6.6" width="1.2" height="3.6" rx=".6"/><rect x="11.4" y="17.4" width="1.2" height="3" rx=".6"/><rect x="16.8" y="4.6" width="4.2" height="10" rx="1"/><rect x="18.3" y="2" width="1.2" height="3.4" rx=".6"/><rect x="18.3" y="14.6" width="1.2" height="4.2" rx=".6"/></svg></span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6c3.1 2.2 4.8 5.6 4.8 9.4 0 2-.5 3.8-1.4 5.3H8.6a12 12 0 0 1-1.4-5.3c0-3.8 1.7-7.2 4.8-9.4Z"/><path d="M8.4 17.4 5.7 20.9c-.6.7.1 1.6.9 1.2l2.6-.9Zm7.2 0 2.7 3.5c.6.7-.1 1.6-.9 1.2l-2.6-.9Z"/><circle cx="12" cy="9.6" r="1.7" fill="#c8ff2e"/><path d="M12 21.2c-1 1-2 1.3-3.2 1.2 1-.8 1.4-1.6 1.6-2.6Z"/></svg></span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="1.8" width="6" height="11.4" rx="3"/><path d="M5.4 11.2h1.9a4.7 4.7 0 0 0 9.4 0h1.9a6.6 6.6 0 0 1-5.4 6.5V21h3v1.9H7.8V21h3v-3.3a6.6 6.6 0 0 1-5.4-6.5Z"/></svg></span>',
+      '<span class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5 15.4 6.4l1.1 1.8-6.8 4.1Zm0 3 6.8 4.1-1.1 1.8-6.8-4.1Z"/></svg></span>'
+    ];
+    $$('.brand-mark').forEach((mark) => {
+      if (mark.dataset.bm) return;
+      mark.dataset.bm = '1';
+      mark.innerHTML = BM_ICONS.join('');
+    });
+    $$('.brand-text').forEach((el) => {
+      if (el.dataset.bm) return;
+      el.dataset.bm = '1';
+      el.innerHTML = 'YouTube<em>Media</em>';
+    });
+    /* one clean menu on every page: a short row of the main links, with the
+       current page marked, and the rest tidied into groups inside the open menu */
+    const NAV = [
+      ['tools/earnings-calculator.html', 'Earnings', 'earnings'],
+      ['tools/sponsorship-calculator.html', 'Brand deals', 'sponsorship'],
+      ['guides.html', 'Guides', 'guides'],
+      ['news.html', 'News', 'news'],
+      ['dancehall/index.html', 'Dancehall', 'dancehall'],
+      ['about.html', 'About', 'about']
+    ];
+    const NAV_GROUPS = [
+      ['Calculators', [
+        ['tools/engagement-calculator.html', 'Engagement', 'engagement'],
+        ['tools/forex-risk-calculator.html', 'Forex risk', 'forexrisk'],
+        ['tools/tax-set-aside-calculator.html', 'Tax set-aside', 'tax'],
+        ['tools/rate-card.html', 'Rate card', 'ratecard'],
+        ['tools/brand-deal-invoice.html', 'Invoice', 'invoice'],
+        ['tools/media-kit.html', 'Media kit', 'mediakit']
+      ]],
+      ['Learn', [
+        ['academy.html', 'University', 'academy'],
+        ['world-university/index.html', 'World University', 'world-university'],
+        ['answers.html', 'Answers', 'answers'],
+        ['resources.html', 'Resources', 'resources'],
+        ['case-studies.html', 'Case studies', 'case-studies'],
+        ['methodology.html', 'Methodology', 'methodology']
+      ]],
+      ['Sections', [
+        ['market/index.html', 'Market', 'market'],
+        ['forex/index.html', 'Forex', 'forex'],
+        ['sky/index.html', 'Sky', 'sky'],
+        ['love/index.html', 'Love', 'love'],
+        ['tools/ai-analyzer.html', 'AI analyzer', 'ai'],
+        ['tools/pitch-tracker.html', 'Pitch tracker', 'pitchtracker']
+      ]]
+    ];
+    const path = location.pathname;
+    const here = (key) => document.body.dataset.page === key || new RegExp('/' + key + '(/|\\.html$)').test(path);
+    const closeMenu = () => {
+      $$('.nav-toggle').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      $$('#site-nav').forEach((n) => n.classList.remove('is-open'));
+    };
+    const link = (row) => {
+      const a = document.createElement('a');
+      a.href = up + row[0];
+      a.textContent = row[1];
+      if (here(row[2])) a.setAttribute('aria-current', 'page');
+      a.addEventListener('click', closeMenu);
+      return a;
+    };
+    $$('#site-nav').forEach((nav) => {
+      nav.textContent = '';
+      NAV.forEach((row) => nav.appendChild(link(row)));
+      const more = document.createElement('div');
+      more.className = 'nav-more';
+      NAV_GROUPS.forEach((group) => {
+        const title = document.createElement('p');
+        title.className = 'nav-group';
+        title.textContent = group[0];
+        more.appendChild(title);
+        const list = document.createElement('div');
+        list.className = 'nav-links';
+        group[1].forEach((row) => list.appendChild(link(row)));
+        more.appendChild(list);
+      });
+      nav.appendChild(more);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', (e) => {
+      $$('#site-nav').forEach((nav) => {
+        if (!nav.classList.contains('is-open')) return;
+        const toggle = nav.parentNode ? nav.parentNode.querySelector('.nav-toggle') : null;
+        if (nav.contains(e.target) || (toggle && toggle.contains(e.target))) return;
+        closeMenu();
+      });
+    });
+    $$('.footer-col[aria-label="Site"]').forEach((col) => {
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
+      const terms = col.querySelector('a[href$="terms.html"]');
+      const add = (href, label) => {
+        if (col.querySelector('a[href$="' + href + '"]')) return;
+        const a = document.createElement('a');
+        a.href = prefix + href;
+        a.textContent = label;
+        if (terms) col.insertBefore(a, terms); else col.appendChild(a);
+      };
+      add('dancehall/index.html', 'Dancehall timeline');
+      add('editorial.html', 'Editorial standards');
+      add('answers.html', 'Answers');
+      add('resources.html', 'Resources');
+      add('tools/media-downloader.html', 'Media downloader');
+      add('sky/index.html', 'Sky');
+      add('love/index.html', 'Love');
+      add('market/index.html', 'Market');
+      add('forex/index.html', 'Forex');
+      add('world-university/index.html', 'World University');
+    });
+    $$('.footer-col[aria-label="Tools"]').forEach((col) => {
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
+      [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker'], ['tools/contract-checklist.html', 'Brand deal checklist'], ['tools/content-calendar.html', 'Creator content calendar'], ['tools/speed-test.html', 'Internet speed test']].forEach((row) => {
+        if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
+        const a = document.createElement('a');
+        a.href = prefix + row[0];
+        a.textContent = row[1];
+        col.appendChild(a);
+      });
+    });
+    $$('.footer-col[aria-label="Guides"]').forEach((col) => {
+      const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
+      const addTop = (href, label) => {
+        if (col.querySelector('a[href$="' + href + '"]')) return;
+        const a = document.createElement('a');
+        a.href = prefix + href;
+        a.textContent = label;
+        col.insertBefore(a, col.firstChild);
+      };
+      addTop('case-studies.html', 'Worked examples');
+      addTop('methodology.html', 'Methodology');
+      addTop('reports/creator-pay-report-2026.html', 'Pay report 2026');
+      addTop('academy.html', 'University');
+    });
+  };
+
+  /* ---------------- university workflow builder ---------------- */
+  const initWorkflow = () => {
+    const form = $('#wf-form');
+    if (!form) return;
+    const out = $('#wf-table');
+    const note = $('#wf-note');
+    const prompt = $('#wf-prompt');
+    const title = $('#wf-title');
+    if (!out) return;
+
+    const NICHE = {
+      entertainment: 'entertainment & vlogs', gaming: 'gaming', tech: 'tech & reviews',
+      education: 'education & how-to', finance: 'finance & business', beauty: 'beauty & fashion',
+      music: 'music & dance', fitness: 'fitness & health', food: 'food & cooking',
+      travel: 'travel', kids: 'kids & family', auto: 'cars & auto'
+    };
+    const GOAL = {
+      views: 'more views on my long videos', deals: 'my first paid brand deals',
+      product: 'launch a product or service', shorts: 'grow Shorts / Reels reach'
+    };
+
+    const build = () => {
+      const niche = $('#wf-niche').value;
+      const goal = $('#wf-goal').value;
+      const hours = parseInt($('#wf-hours').value, 10) || 10;
+      const platforms = $('#wf-platforms').value;
+      const yt = platforms.includes('youtube');
+      const tt = platforms.includes('tiktok');
+      const ig = platforms.includes('instagram');
+      const short = tt || ig;
+      const rows = [];
+      const add = (day, block, task) => rows.push([day, block, task]);
+
+      if (hours <= 6) {
+        add('Mon', 'Plan · 20 min', 'Pick 1 title + write the three-line hook for the next post.');
+        add('Wed', 'Shoot + edit · 2 h', 'Record and cut one ' + (yt ? 'long video' : 'video') + ' in one sitting.');
+        add(yt ? 'Thu' : 'Wed', 'Publish', yt ? 'Publish the long video, then cut 1 Short.' : 'Publish the video and write one caption.');
+        if (short) add('Sat', 'Repurpose · 40 min', tt && ig ? 'Post a different cut on TikTok and on Reels.' : tt ? 'Post one Short or clip on TikTok.' : 'Post one Reel from the same shoot.');
+        add('Sun', 'Review · 15 min', 'Read CTR, average view duration and RPM; write one thing to keep.');
+      } else if (hours <= 10) {
+        add('Mon', 'Plan · 40 min', 'Choose the next 2 titles, write both three-line hooks, outline the long video.');
+        add('Tue', 'Shoot · 2–3 h', 'Record the long video and the clips for Shorts / Reels back to back.');
+        add('Wed', 'Edit · 2 h', 'Cut the long video, make the thumbnail, write the description + chapters.');
+        add(yt ? 'Thu' : 'Thu', 'Publish', yt ? 'Publish the long video; cut 2 Shorts from it.' : 'Publish the video; cut 2 clips.');
+        if (short) add('Fri', 'Publish short', tt ? 'Post one clip on TikTok.' : 'Post one Reel from the shoot.');
+        if (short) add('Sat', 'Publish short', ig ? 'Post a different Reel on Instagram.' : 'Post the second clip on TikTok.');
+        add('Sun', 'Review · 20 min', 'Read CTR, average view duration and RPM; pick next week\'s two titles.');
+      } else {
+        add('Mon', 'Plan · 45 min', 'Choose 2–3 titles, write the hooks, outline the next ' + (hours >= 20 ? '3' : '2') + ' videos.');
+        add('Tue', 'Shoot · 3–4 h', 'One batch day: record every video on the list back to back.');
+        add('Wed', 'Edit · 2–3 h', 'Cut video 1, thumbnail + description + chapters; make the Shorts clips.');
+        add('Thu', 'Edit · 2–3 h', 'Cut video 2 and its thumbnail; schedule the week\'s posts.');
+        add('Fri', yt ? 'Publish long + Short' : 'Publish', yt ? 'Publish the long video and the first Short.' : 'Publish the video and the first clip.');
+        if (short || ig) add('Sat', 'Repurpose', (tt ? 'Post a clip on TikTok' : 'Post a Reel') + (ig ? ' and a different Reel on Instagram.' : '.'));
+        add('Sun', 'Review + buffer · 45 min', 'Read the three numbers, write one cut, and start or add to the 2-video buffer.');
+      }
+
+      const body = document.createDocumentFragment();
+      rows.forEach(([d, b, t]) => {
+        const tr = document.createElement('tr');
+        [d, b, t].forEach((txt) => {
+          const td = document.createElement('td');
+          td.textContent = txt;
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      out.textContent = '';
+      out.appendChild(body);
+
+      if (note) {
+        note.textContent = 'Built for ' + NICHE[niche] + ', about ' + hours + ' hours a week, posting on ' +
+          [yt ? 'YouTube' : '', tt ? 'TikTok' : '', ig ? 'Instagram' : ''].filter(Boolean).join(' + ') +
+          '. Goal: ' + GOAL[goal] + '. Change any answer and the plan updates — nothing is stored.';
+      }
+      if (title) title.textContent = 'Your ' + hours + '-hour week';
+
+      if (prompt) {
+        prompt.value =
+          'You are my creator workflow coach. This is my weekly plan.\n\n' +
+          'Niche: ' + NICHE[niche] + '\n' +
+          'Platforms: ' + [yt ? 'YouTube' : '', tt ? 'TikTok' : '', ig ? 'Instagram' : ''].filter(Boolean).join(', ') + '\n' +
+          'Hours per week: ' + hours + '\n' +
+          'My 90-day goal: ' + GOAL[goal] + '\n\n' +
+          'My week:\n' + rows.map((r) => '- ' + r[0] + ' · ' + r[1] + ' · ' + r[2]).join('\n') + '\n\n' +
+          'Give me: 1) the three titles I should plan this week for this goal, 2) a three-line hook for the first one, ' +
+          '3) the one task in this plan to cut first, and 4) the three numbers I should read on Sunday.';
+      }
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); build(); });
+    form.addEventListener('change', build);
+    build();
+  };
+
+  const initAds = () => {
+    const clientOk = /^ca-pub-\d{10,20}$/.test(ADSENSE_CLIENT);
+    const slotOk = /^\d{6,20}$/.test(ADSENSE_SLOT);
+    const inArtOk = /^\d{6,20}$/.test(ADSENSE_INARTICLE);
+    if (!clientOk) return;
+
+    const build = (host, slot, inArticle) => {
+      if (!host || !slot) return;
+      host.textContent = '';
+      host.classList.add('ad-slot--live');
+      const ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.dataset.adClient = ADSENSE_CLIENT;
+      ins.dataset.adSlot = slot;
+      if (inArticle) {
+        ins.style.textAlign = 'center';
+        ins.dataset.adLayout = 'in-article';
+        ins.dataset.adFormat = 'fluid';
+      } else {
+        ins.dataset.adFormat = 'auto';
+        ins.dataset.fullWidthResponsive = 'true';
+      }
+      host.appendChild(ins);
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    };
+
+    const watch = (host, slot, inArticle) => {
+      if (!host || !slot) return;
+      let done = false;
+      const go = () => { if (done) return; done = true; build(host, slot, inArticle); };
+      if (!('IntersectionObserver' in window)) { go(); return; }
+      const io = new IntersectionObserver((entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); go(); }
+      }, { rootMargin: '250px 0px', threshold: 0.01 });
+      io.observe(host);
+    };
+
+    /* 1. every ad box already in the page */
+    $$('.ad-slot').forEach((box) => {
+      const inArticle = box.dataset.adLayout === 'in-article';
+      watch(box, inArticle ? ADSENSE_INARTICLE : ADSENSE_SLOT, inArticle);
+    });
+
+    /* 2. desktop side rails: two 160×600 units in the empty margins
+       beside the 1140px column. Only built when the window is wide
+       enough to hold them without covering content, and never on
+       screens with no publisher content (sign-in, legal, 404). */
+    const page = document.body.dataset.page || '';
+    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love', 'sky', 'market', 'forex', 'links'];
+    if (slotOk && !NO_RAIL.includes(page) && window.matchMedia) {
+      const wide = window.matchMedia('(min-width: 1520px) and (min-height: 650px)');
+      let built = false;
+      const addRails = () => {
+        if (built) return;
+        built = true;
+        ['left', 'right'].forEach((side) => {
+          const box = document.createElement('aside');
+          box.className = 'ad-rail ad-rail--' + side;
+          box.setAttribute('aria-label', 'Advertisement');
+          box.textContent = 'Advertisement';
+          document.body.appendChild(box);
+          watch(box, ADSENSE_SLOT, false);
+        });
+      };
+      if (wide.matches) addRails();
+      else if (wide.addEventListener) wide.addEventListener('change', addRails);
+      else if (wide.addListener) wide.addListener(addRails);
+    }
+
+    /* 1b. the top banner and the sidebar, the way a news page opens: a
+       responsive unit right under the header above the title, and a sticky
+       column beside the article on a wide screen */
+    const mainEl = $('main') || document.getElementById('main');
+    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed'];
+    if (slotOk && mainEl && !SKIP_TOP.includes(page) && !document.body.classList.contains('is-embed')) {
+      const top = document.createElement('aside');
+      top.className = 'ad-slot ad-top';
+      top.setAttribute('aria-label', 'Advertisement');
+      top.textContent = 'Advertisement';
+      mainEl.insertBefore(top, mainEl.firstChild);
+      watch(top, ADSENSE_SLOT, false);
+    }
+    const SIDE_PAGES = ['guide', 'report', 'answers', 'about', 'editorial', 'methodology', 'academy', 'resources', 'case-studies'];
+    if (slotOk && SIDE_PAGES.includes(page) && !$('.post-layout')) {
+      const firstArt = $('.article');
+      const wrapEl = firstArt ? firstArt.closest('.wrap') : null;
+      if (wrapEl) {
+        wrapEl.classList.add('guide-layout');
+        const side = document.createElement('aside');
+        side.className = 'post-side';
+        side.setAttribute('aria-label', 'Advertisement');
+        const sideBox = document.createElement('div');
+        sideBox.className = 'ad-slot post-side-ad';
+        sideBox.textContent = 'Advertisement';
+        side.appendChild(sideBox);
+        wrapEl.appendChild(side);
+        watch(sideBox, ADSENSE_SLOT, false);
+      }
+    }
+
+    /* 3. inside articles: an in-article unit two paragraphs in, plus
+       one end unit on long pages that don't already carry a box.
+       No ads on privacy, terms or contact. */
+    const art = $('.article');
+    if (!art || page === 'privacy' || page === 'terms' || page === 'contact') return;
+    const paras = Array.from(art.children).filter((el) => el.tagName === 'P');
+    const hasBox = !!$('.ad-slot');
+
+    if (inArtOk && paras.length >= 4) {
+      const box = document.createElement('aside');
+      box.className = 'ad-slot';
+      box.dataset.adLayout = 'in-article';
+      box.setAttribute('aria-label', 'Advertisement');
+      paras[1].after(box);
+      watch(box, ADSENSE_INARTICLE, true);
+    }
+    if (slotOk && !hasBox && paras.length >= 3) {
+      const box = document.createElement('aside');
+      box.className = 'ad-slot';
+      box.setAttribute('aria-label', 'Advertisement');
+      art.appendChild(box);
+      watch(box, ADSENSE_SLOT, false);
+    }
+
+    /* 4. the guides hub: one responsive unit above the CTA band */
+    const band = $('.cta-band');
+    if (slotOk && band && band.parentNode && !hasBox) {
+      const box = document.createElement('aside');
+      box.className = 'ad-slot';
+      box.setAttribute('aria-label', 'Advertisement');
+      band.parentNode.insertBefore(box, band);
+      watch(box, ADSENSE_SLOT, false);
+    }
+  };
+
+  /* ---------------- language: Google Translate, loaded on demand ---------------- */
+  const initTranslate = () => {
+    const KEY = 'tm_lang';
+    const LANGS = [
+      ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português'],
+      ['ht', 'Kreyòl Ayisyen'], ['ar', 'العربية'], ['de', 'Deutsch'], ['it', 'Italiano'],
+      ['nl', 'Nederlands'], ['hi', 'हिन्दी'], ['ja', '日本語'], ['zh-CN', '中文'], ['ko', '한국어']
+    ];
+    let saved = null;
+    try { saved = localStorage.getItem(KEY) || null; } catch (e) { /* ignore */ }
+
+    const ensureHost = () => {
+      if ($('#google_translate_element')) return;
+      const d = document.createElement('div');
+      d.id = 'google_translate_element';
+      d.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(d);
+    };
+
+    const setCookie = (lang) => {
+      const v = lang === 'en' ? '' : '/en/' + lang;
+      const host = location.hostname;
+      const bits = host.split('.');
+      const domains = [host];
+      if (bits.length > 2) domains.push('.' + bits.slice(-2).join('.'));
+      document.cookie = 'googtrans=' + v + '; path=/';
+      domains.forEach((d) => {
+        document.cookie = 'googtrans=' + v + '; domain=' + d + '; path=/';
+        /* switching back to English: also expire any Google Translate cookie left on these domains */
+        if (lang === 'en') {
+          document.cookie = 'googtrans=; domain=' + d + '; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0';
+        }
+      });
+    };
+
+    const loadWidget = () => new Promise((resolve) => {
+      if (window.google && window.google.translate) { ensureHost(); resolve(); return; }
+      let done = false;
+      const finish = () => { if (done) return; done = true; ensureHost(); resolve(); };
+      window.googleTranslateElementInit = () => {
+        try {
+          ensureHost();
+          new window.google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false }, 'google_translate_element');
+        } catch (e) { /* ignore */ }
+        finish();
+      };
+      if (!$('script[data-gt]')) {
+        const s = document.createElement('script');
+        s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        s.async = true;
+        s.dataset.gt = '';
+        s.onerror = finish;
+        document.body.appendChild(s);
+      }
+      setTimeout(finish, 7000);
+    });
+
+    const applyLang = (lang, remember) => {
+      if (remember) {
+        try { localStorage.setItem(KEY, lang); } catch (e) { /* ignore */ }
+        try {
+          const p = new URLSearchParams(location.search);
+          if (p.has('lang')) {
+            p.delete('lang');
+            const q = p.toString();
+            history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+          }
+        } catch (e) { /* ignore */ }
+      }
+      document.documentElement.lang = lang;
+      setCookie(lang);
+      if (lang === 'en') { location.reload(); return; }
+      loadWidget().then(() => {
+        let tries = 0;
+        const pick = () => {
+          const combo = document.querySelector('.goog-te-combo');
+          if (combo) {
+            combo.value = lang;
+            combo.dispatchEvent(new Event('change'));
+            return;
+          }
+          tries += 1;
+          if (tries < 45) setTimeout(pick, 150);
+        };
+        pick();
+      });
+    };
+
+    /* match a browser language or ?lang=xx to one of the languages the site carries */
+    const normalize = (code) => {
+      const c = String(code || '').toLowerCase().replace('_', '-');
+      if (!c) return '';
+      if (c === 'en' || c.indexOf('en-') === 0) return 'en';
+      if (c.indexOf('zh') === 0) return 'zh-CN';
+      const exact = LANGS.find(([k]) => k.toLowerCase() === c);
+      if (exact) return exact[0];
+      const base = c.split('-')[0];
+      const byBase = LANGS.find(([k]) => k.toLowerCase().split('-')[0] === base);
+      return byBase ? byBase[0] : '';
+    };
+    const detectLang = () => {
+      /* only the browser's first language counts — a second one is not a preference */
+      const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+      const hit = normalize(list[0]);
+      return hit && hit !== 'en' ? hit : '';
+    };
+    let query = '';
+    try { query = normalize(new URLSearchParams(location.search).get('lang') || ''); } catch (e) { query = ''; }
+    const target = query || saved || detectLang() || 'en';
+
+    /* a visible Translate button in the header, with the languages in a menu */
+    const wrap = document.createElement('div');
+    wrap.className = 'lang';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lang-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'lang-menu');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.8 4 6 4 9s-1.4 6.2-4 9c-2.6-2.8-4-6-4-9s1.4-6.2 4-9z"/></svg><span>Translate</span>';
+    const menu = document.createElement('div');
+    menu.className = 'lang-menu';
+    menu.id = 'lang-menu';
+    menu.hidden = true;
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'Translate this page');
+    const mark = (code) => {
+      Array.from(menu.querySelectorAll('[data-lang]')).forEach((b) => {
+        b.setAttribute('aria-checked', String(b.getAttribute('data-lang') === code));
+      });
+    };
+    LANGS.forEach(([code, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lang-opt notranslate';
+      b.setAttribute('translate', 'no');
+      b.setAttribute('role', 'menuitemradio');
+      b.setAttribute('data-lang', code);
+      b.setAttribute('aria-checked', String(code === target));
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        mark(code);
+        applyLang(code, true);
+      });
+      menu.appendChild(b);
+    });
+    btn.addEventListener('click', () => {
+      const showing = menu.hidden;
+      menu.hidden = !showing;
+      btn.setAttribute('aria-expanded', String(showing));
+      if (showing) {
+        const cur = menu.querySelector('[aria-checked="true"]') || menu.querySelector('[data-lang]');
+        if (cur) cur.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (menu.hidden) return;
+      if (wrap.contains(e.target)) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+
+    const header = $('.header-inner');
+    if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
+
+    /* auto: show the page in the visitor's own language on their first visit */
+    if (target && target !== 'en') {
+      applyLang(target, !!query);
+    } else if (query === 'en' || saved === 'en') {
+      try { localStorage.setItem(KEY, 'en'); } catch (e) { /* ignore */ }
+      setCookie('en');
+    }
+  };
+
+  /* ---------------- analytics: Google Analytics 4, only when an ID is set ---------------- */
+  const initAnalytics = () => {
+    /* Paste your GA4 Measurement ID here (Admin → Data streams → Web). Empty = nothing loads. */
+    const GA_ID = 'G-0XVHSC1TF9';
+    if (!/^G-[A-Za-z0-9]{6,}$/.test(GA_ID)) return;
+
+    const send = (name, params) => {
+      if (typeof window.gtag !== 'function') return;
+      try { window.gtag('event', name, params || {}); } catch (e) { /* ignore */ }
+    };
+
+    const wire = () => {
+      $$('form.calc-form').forEach((form) => {
+        if (form.dataset.gaWired) return;
+        form.dataset.gaWired = '1';
+        form.addEventListener('submit', () => {
+          send('tool_use', {
+            tool: String(form.id || '').replace(/-form$/, '') || (document.body.dataset.page || 'tool'),
+            page_path: location.pathname
+          });
+        });
+      });
+      document.addEventListener('click', (e) => {
+        const t = e.target && e.target.closest ? e.target : null;
+        if (!t) return;
+        const a = t.closest ? t.closest('a[href]') : null;
+        if (a) {
+          const href = a.getAttribute('href') || '';
+          if (/\.pdf($|[?#])/i.test(href)) {
+            send('file_download', { file: href.split('/').pop().replace(/[?#].*$/, ''), page_path: location.pathname });
+          } else if (/^https?:/i.test(href)) {
+            let host = '';
+            try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (err) { host = ''; }
+            if (host && host !== 'youtubemedia.com' && !/\.youtubemedia\.com$/i.test(host)) {
+              const kind = /youtube\.com|youtu\.be/i.test(host) ? 'youtube_subscribe'
+                : /tiktok\.com|instagram\.com/i.test(host) ? 'social_click'
+                : 'outbound_click';
+              send(kind, { link_host: host, page_path: location.pathname });
+            }
+          }
+        }
+        const copy = t.closest ? t.closest('[data-copy]') : null;
+        if (copy) send('copy_template', { page_path: location.pathname });
+      }, true);
+      send('page_ready', { page: document.body.dataset.page || 'page' });
+    };
+
+    const load = () => {
+      if (window.__tmGa) return;
+      window.__tmGa = true;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID, { anonymize_ip: true });
+      wire();
+    };
+
+    /* never compete with the first paint: analytics loads when the page is idle */
+    if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 4000 });
+    else setTimeout(load, 1600);
+  };
+
+  const initEmbed = () => {
+    const embedded = /[?&]embed=1\b/.test(location.search);
+    if (embedded) document.body.classList.add('is-embed');
+    const page = document.body.dataset.page || '';
+    if (embedded || TOOLS.indexOf(page) < 0) return;
+    const main = document.getElementById('main');
+    if (!main) return;
+    const file = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    if (!file) return;
+    const sec = document.createElement('section');
+    sec.className = 'section';
+    sec.innerHTML = '<div class="wrap"><div class="article">'
+      + '<h2>Embed this calculator</h2>'
+      + '<p>Put this calculator on your own page or in a newsletter: copy the snippet and paste it into your site. It opens the calculator on its own, without the rest of Tube Media around it.</p>'
+      + '<div class="field"><label for="embed-code">Embed code</label>'
+      + '<textarea id="embed-code" class="tpl" rows="3" readonly></textarea></div>'
+      + '<button class="btn btn--sm" type="button" data-copy="#embed-code">Copy embed code</button>'
+      + '</div></div>';
+    main.appendChild(sec);
+    const ta = sec.querySelector('#embed-code');
+    if (ta) ta.value = '<iframe src="https://youtubemedia.com/tools/' + file + '?embed=1" title="Tube Media calculator" width="100%" height="760" style="border:0" loading="lazy"></iframe>';
+  };
+
+  const initGuideShare = () => {
+    if (document.body.dataset.page !== 'guide') return;
+    const main = document.getElementById('main');
+    if (!main) return;
+    const url = location.href.split('#')[0];
+    const title = document.title.replace(/\s*[|—]\s*Tube Media\s*$/, '');
+    /* the tall 2:3 pin drawn for this guide, when it has one; Pinterest takes
+       the page's share image otherwise (each guide here has a pin) */
+    const slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    const media = slug
+      ? 'https://youtubemedia.com/images/pins/' + slug + '.png'
+      : 'https://youtubemedia.com/images/og/tube-media.png';
+    const first = document.querySelector('.article-foot a.btn');
+    const href = first && first.getAttribute('href') ? first.getAttribute('href') : '';
+    const tool = (href.match(/([\w-]+)\.html/) || [])[1] || 'earnings-calculator';
+    const toolName = tool.replace(/-/g, ' ');
+    const pin = 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(url)
+      + '&media=' + encodeURIComponent(media) + '&description=' + encodeURIComponent(title);
+    const sec = document.createElement('section');
+    sec.className = 'section';
+    sec.innerHTML = '<div class="wrap"><div class="article">'
+      + '<h2>Pin it, or embed the calculator</h2>'
+      + '<p>Save this guide to a Pinterest board for the next time you price something, or put the '
+      + 'calculator it is built on — the <a href="../tools/' + tool + '.html">' + toolName + '</a> — on your own page '
+      + 'or in a newsletter. The embed opens the calculator on its own, without the rest of Tube Media around it.</p>'
+      + '<div class="sky-row"><a class="sky-btn" href="' + pin + '" target="_blank" rel="noopener">Pin this guide on Pinterest</a></div>'
+      + '<div class="field"><label for="guide-embed-code">Embed code</label>'
+      + '<textarea id="guide-embed-code" class="tpl" rows="3" readonly></textarea></div>'
+      + '<button class="btn btn--sm" type="button" id="guide-embed-copy">Copy embed code</button>'
+      + '</div></div>';
+    main.appendChild(sec);
+    const ta = sec.querySelector('#guide-embed-code');
+    if (ta) ta.value = '<iframe src="https://youtubemedia.com/tools/' + tool + '.html?embed=1" title="Tube Media ' + toolName + '" width="100%" height="760" style="border:0" loading="lazy"></iframe>';
+    const btn = sec.querySelector('#guide-embed-copy');
+    if (btn && ta) {
+      btn.addEventListener('click', () => {
+        copyText(ta.value).then((ok) => {
+          const old = btn.textContent;
+          btn.textContent = ok ? 'Copied' : 'Select and copy';
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+      });
+    }
+  };
+
+  /* ---------------- motion: scroll state, reveal, pointer glow, ripple ---------------- */
+  const initMotion = () => {
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const header = $('.site-header');
+    const bar = document.createElement('div');
+    bar.className = 'tm-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    /* sections that start below the fold rise in once their top reaches view;
+       the check runs on the same scroll frame, so a section is never left hidden
+       behind a too-tall intersection ratio */
+    const pending = [];
+    if (!reduce) {
+      $$('main > section').forEach((el) => {
+        if (el.classList.contains('hero') || el.classList.contains('page-hero')) return;
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('reveal');
+        pending.push(el);
+      });
+    }
+    const reveal = () => {
+      if (!pending.length) return;
+      const edge = window.innerHeight * 0.96;
+      for (let i = pending.length - 1; i >= 0; i -= 1) {
+        if (pending[i].getBoundingClientRect().top < edge) {
+          pending[i].classList.add('is-in');
+          pending.splice(i, 1);
+        }
+      }
+    };
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (header) header.classList.toggle('is-stuck', y > 8);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0).toFixed(3) + ')';
+        reveal();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+    /* pages open sooner when the next one is already on its way: a link the
+       reader points at or taps is fetched once, quietly, in the background */
+    const asked = new Set();
+    const warm = (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      let u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+      if (u.origin !== location.origin || u.pathname === location.pathname) return;
+      if (/\.(pdf|zip|mp3|mp4|webp|png|jpe?g|gif|svg|xml|json|txt|css|js)$/i.test(u.pathname)) return;
+      const key = u.pathname + u.search;
+      if (asked.has(key) || asked.size >= 8) return;
+      asked.add(key);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = u.href;
+      document.head.appendChild(link);
+    };
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('pointerdown', warm, { passive: true });
+    document.addEventListener('focusin', warm, { passive: true });
+    if (reduce) return;
+    /* a soft light that follows a mouse across cards and buttons */
+    const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+    if (fine) {
+      let lit = null;
+      document.addEventListener('pointermove', (e) => {
+        const t = e.target && e.target.closest ? e.target.closest('.card, .btn, .news-card, .hot-card') : null;
+        if (t !== lit) {
+          if (lit) lit.classList.remove('glow');
+          lit = t;
+          if (lit) lit.classList.add('glow');
+        }
+        if (!lit) return;
+        const r = lit.getBoundingClientRect();
+        lit.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px');
+        lit.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px');
+      }, { passive: true });
+      document.addEventListener('pointerdown', () => {
+        if (lit) { lit.classList.remove('glow'); lit = null; }
+      }, { passive: true });
+    }
+    /* a soft ripple where a button is pressed */
+    document.addEventListener('pointerdown', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('.btn') : null;
+      if (!b) return;
+      const r = b.getBoundingClientRect();
+      const size = Math.max(48, Math.round(Math.max(r.width, r.height) * 0.6));
+      const s = document.createElement('span');
+      s.className = 'ripple';
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.round(e.clientX - r.left - size / 2) + 'px';
+      s.style.top = Math.round(e.clientY - r.top - size / 2) + 'px';
+      b.appendChild(s);
+      setTimeout(() => s.remove(), 560);
+    }, { passive: true });
+  };
+
+  const initVideoEmbed = () => {
+    $$('.yt-embed').forEach((box) => {
+      const btn = $('.yt-facade', box);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const id = box.getAttribute('data-id');
+        if (!id) return;
+        const frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+        frame.title = box.getAttribute('data-title') || 'Video';
+        frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        frame.setAttribute('allowfullscreen', '');
+        frame.setAttribute('loading', 'eager');
+        box.classList.add('is-playing');
+        box.appendChild(frame);
+      }, { once: true });
+    });
+  };
+
+  const initAlerts = () => {
+    const KEY_ON = 'tm_alerts';
+    const KEY_SEEN = 'tm_alerts_seen';
+    const FEEDS = [
+      { file: 'dancehall.json', where: 'Dancehall', url: (it) => 'dancehall/' + (it.post || 'index.html') },
+      { file: 'news.json', where: 'Creator news', url: () => 'news.html' }
+    ];
+    const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+    const at404 = document.body.dataset.page === 'not-found';
+    const segs = (location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname).split('/').filter(Boolean);
+    const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
+    const root = at404 ? '/' : '../'.repeat(depth);
+    const here = (rel) => new URL(root + rel, location.href).href;
+
+    const can = 'Notification' in window;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent)
+      || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const standalone = () => {
+      try {
+        return ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true);
+      } catch (e) { return false; }
+    };
+
+    let installEvent = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      installEvent = e;
+      render();
+    });
+
+    let reg = null;
+    const worker = () => {
+      if (reg) return reg;
+      if (!('serviceWorker' in navigator)) return Promise.resolve(null);
+      reg = navigator.serviceWorker.register(root + 'sw.js').catch(() => null);
+      return reg;
+    };
+    worker();
+
+    const show = (title, body, rel) => {
+      if (!can || Notification.permission !== 'granted') return;
+      const opts = { body: body, icon: here('favicon.png'), badge: here('favicon.png'), tag: 'tm-story', data: { url: here(rel) } };
+      const plain = () => { try { new Notification(title, opts); } catch (e) { /* nothing more to do */ } };
+      if (!('serviceWorker' in navigator)) { plain(); return; }
+      navigator.serviceWorker.getRegistration().then((r) => {
+        if (r && r.showNotification) r.showNotification(title, opts).catch(plain);
+        else plain();
+      }).catch(plain);
+    };
+
+    /* the feeds carry dates: anything newer than the last story seen pops up,
+       capped at three so a busy hour never floods the screen */
+    const check = () => {
+      if (!can || read(KEY_ON) !== '1' || Notification.permission !== 'granted') return;
+      const seen = Date.parse(read(KEY_SEEN) || '') || 0;
+      let newest = seen;
+      const fresh = [];
+      Promise.all(FEEDS.map((feed) => window.fetch(root + feed.file, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((results) => {
+        results.forEach((data, i) => {
+          const feed = FEEDS[i];
+          const items = data && Array.isArray(data.items) ? data.items : [];
+          items.forEach((it) => {
+            const t = Date.parse(it.date || '') || 0;
+            if (!t) return;
+            if (t > newest) newest = t;
+            if (t > seen && t > Date.now() - 86400000 * 3) fresh.push({ feed: feed, it: it, t: t });
+          });
+        });
+        if (newest > seen) write(KEY_SEEN, new Date(newest).toISOString());
+        fresh.sort((a, b) => b.t - a.t).slice(0, 3).forEach((row) => {
+          const title = String(row.it.title || '').replace(/\s+/g, ' ').trim();
+          if (!title) return;
+          show(title, row.feed.where + (row.it.source ? ' · ' + row.it.source : '') + ' · new to Tube Media', row.feed.url(row.it));
+        });
+      });
+    };
+
+    let poll = 0;
+    const pollOn = () => {
+      if (poll) return;
+      poll = window.setInterval(() => { if (document.visibilityState === 'visible') check(); }, 300000);
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    };
+    if (read(KEY_ON) === '1') { pollOn(); whenIdle(check); }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'alerts';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'alerts-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'alerts-panel');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.4a6 6 0 0 0-12 0c0 5.2-2.2 6.6-2.2 6.6h16.4S18 13.6 18 8.4Z"/><path d="M10.2 19a2 2 0 0 0 3.6 0"/></svg><span>Alerts</span>';
+
+    const panel = document.createElement('div');
+    panel.className = 'alerts-panel';
+    panel.id = 'alerts-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Alerts and home screen');
+
+    const titleA = document.createElement('h2');
+    titleA.textContent = 'Story alerts';
+    const status = document.createElement('p');
+    const rowA = document.createElement('div');
+    rowA.className = 'alerts-actions';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'btn btn--sm';
+    rowA.appendChild(toggle);
+
+    const titleB = document.createElement('h2');
+    titleB.textContent = 'Home screen app';
+    const installText = document.createElement('p');
+    const rowB = document.createElement('div');
+    rowB.className = 'alerts-actions';
+    const installBtn = document.createElement('button');
+    installBtn.type = 'button';
+    installBtn.className = 'btn btn--sm';
+    installBtn.textContent = 'Add to home screen';
+    rowB.appendChild(installBtn);
+
+    const note = document.createElement('p');
+    note.textContent = 'Alerts pop up while Tube Media is open in the browser or in its home-screen app. No account, no email.';
+    Array.from([titleA, status, rowA, titleB, installText, rowB, note]).forEach((n) => panel.appendChild(n));
+
+    const render = () => {
+      const perm = can ? Notification.permission : 'unsupported';
+      const on = perm === 'granted' && read(KEY_ON) === '1';
+      btn.classList.toggle('is-on', on);
+      if (perm === 'unsupported') status.textContent = 'This browser does not offer site notifications. The home-screen app below is still worth adding.';
+      else if (perm === 'denied') status.textContent = 'Notifications are blocked for Tube Media in this browser. Allow them in the site settings, then reload this page.';
+      else if (on) status.textContent = 'On. A new dancehall story or creator news item pops up while Tube Media is open, and tapping it opens the story.';
+      else if (ios && !standalone()) status.textContent = 'On iPhone, alerts arrive in the home-screen app. Add Tube Media below, open it from the icon, then turn alerts on.';
+      else status.textContent = 'Off. Turn alerts on and a new dancehall story or creator news item pops up while Tube Media is open.';
+      toggle.textContent = on ? 'Turn alerts off' : 'Turn alerts on';
+      toggle.disabled = perm === 'unsupported' || perm === 'denied';
+      if (standalone()) {
+        installText.textContent = 'Tube Media is open as the home-screen app on this device.';
+        rowB.hidden = true;
+      } else if (installEvent) {
+        installText.textContent = 'Put Tube Media on your home screen: its own icon, opens without the browser bars.';
+        rowB.hidden = false;
+      } else if (ios) {
+        installText.textContent = 'On iPhone or iPad: tap Share in Safari, then Add to Home Screen. Tube Media gets its own icon and opens full screen.';
+        rowB.hidden = true;
+      } else {
+        installText.textContent = 'In Chrome or Edge open the browser menu and pick Install app, or Add to Home screen.';
+        rowB.hidden = true;
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      if (!can) return;
+      if (read(KEY_ON) === '1') { write(KEY_ON, '0'); render(); return; }
+      const go = (perm) => {
+        if (perm !== 'granted') { render(); return; }
+        write(KEY_SEEN, new Date().toISOString());
+        write(KEY_ON, '1');
+        pollOn();
+        render();
+        show('Story alerts are on', 'New dancehall stories and creator news pop up here while Tube Media is open.', 'dancehall/index.html');
+      };
+      if (Notification.permission === 'default') {
+        let done = false;
+        const once = (perm) => { if (done) return; done = true; go(perm); };
+        try {
+          const asked = Notification.requestPermission(once);
+          if (asked && asked.then) asked.then(once).catch(() => render());
+        } catch (e) { render(); }
+      } else go(Notification.permission);
+    });
+
+    installBtn.addEventListener('click', () => {
+      const p = installEvent;
+      if (!p) return;
+      installEvent = null;
+      try {
+        p.prompt();
+        if (p.userChoice && p.userChoice.then) p.userChoice.then(render).catch(render);
+        else render();
+      } catch (e) { render(); }
+    });
+
+    btn.addEventListener('click', () => {
+      const showing = panel.hidden;
+      panel.hidden = !showing;
+      btn.setAttribute('aria-expanded', String(showing));
+      if (showing) render();
+    });
+    document.addEventListener('click', (e) => {
+      if (panel.hidden) return;
+      if (wrap.contains(e.target)) return;
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        panel.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(panel);
+    /* the links page has no header, so it names the place the bell goes */
+    const slot = $('[data-alerts-mount]');
+    if (slot) {
+      wrap.classList.add('alerts--inline');
+      slot.appendChild(wrap);
+    } else {
+      const header = $('.header-inner');
+      if (header) header.insertBefore(wrap, header.querySelector('.nav-toggle'));
+      else return;
+    }
+    render();
+  };
+
+  /* ---------------- internet speed test ---------------- */
+  const initSpeedTest = () => {
+    const startBtn = $('#st-start');
+    if (!startBtn) return;
+    const bar = $('#st-bar');
+    const status = $('#st-status');
+    const sizeEl = $('#st-size');
+    const out = {
+      down: $('#st-down'), up: $('#st-up'), ping: $('#st-ping'), jitter: $('#st-jitter'),
+      time: $('#st-upload-time'), uploadRate: $('#st-upload-rate'),
+      uploadSub: $('#st-upload-sub'), verdict: $('#st-verdict'), note: $('#st-note')
+    };
+    const DOWN_BYTES = 12000000;
+    const UP_BYTES = 2000000;
+    const BASE = 'https://speed.cloudflare.com/__down?bytes=';
+    const UP_URL = 'https://speed.cloudflare.com/__up';
+    let running = false;
+    let lastUp = 0;
+
+    const setBar = (v) => { if (bar) bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, v)) + ')'; };
+    const say = (t) => { if (status) status.textContent = t; };
+    const mbps = (bytes, ms) => ms > 0 ? (bytes * 8) / ms / 1000 : 0;
+    const one = (n) => Number.isFinite(n) ? n.toFixed(1) : '—';
+
+    const fmtDuration = (sec) => {
+      if (!Number.isFinite(sec) || sec <= 0) return '—';
+      if (sec < 60) return Math.max(1, Math.round(sec)) + ' sec';
+      if (sec < 3600) {
+        const m = Math.floor(sec / 60);
+        const s = Math.round(sec - m * 60);
+        return s ? m + ' min ' + s + ' sec' : m + ' min';
+      }
+      const h = Math.floor(sec / 3600);
+      const m = Math.round((sec - h * 3600) / 60);
+      return m ? h + ' hr ' + m + ' min' : h + ' hr';
+    };
+
+    const updateUpload = () => {
+      const sizeMB = toNum(sizeEl);
+      const up = lastUp;
+      if (out.time) out.time.textContent = '—';
+      if (out.uploadRate) out.uploadRate.textContent = up > 0 ? one(up) : '—';
+      if (!(up > 0)) {
+        if (out.uploadSub) out.uploadSub.textContent = 'run the test first';
+        if (out.verdict) out.verdict.textContent = 'Run the speed test above and this fills in with the time your video needs.';
+        return;
+      }
+      if (!(sizeMB > 0)) {
+        if (out.uploadSub) out.uploadSub.textContent = 'enter a file size in MB';
+        if (out.verdict) out.verdict.textContent = 'Enter the video size in megabytes to see how long the upload takes at ' + one(up) + ' Mbps.';
+        return;
+      }
+      const sec = (sizeMB * 8) / up;
+      if (out.time) out.time.textContent = fmtDuration(sec);
+      if (out.uploadSub) out.uploadSub.textContent = sizeMB + ' MB at ' + one(up) + ' Mbps';
+      if (out.verdict) {
+        const tip = up >= 20
+          ? 'That is plenty for uploading 1080p video and running a 1080p live stream.'
+          : up >= 10
+            ? 'That is enough for 1080p uploads, though a 4K file will take a while.'
+            : up >= 6
+              ? 'A 1080p live stream needs about 6–10 Mbps, so you are at the bottom of that range.'
+              : 'Uploads will be slow at this speed — a 1080p live stream needs about 6–10 Mbps.';
+        out.verdict.textContent = 'A ' + sizeMB + ' MB file at ' + one(up) + ' Mbps takes about ' + fmtDuration(sec) + '. ' + tip;
+      }
+    };
+
+    const pingOnce = async () => {
+      const t0 = performance.now();
+      const res = await fetch(BASE + '0&t=' + Math.random(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('ping ' + res.status);
+      await res.arrayBuffer();
+      return performance.now() - t0;
+    };
+
+    const withTimeout = async (limit, work) => {
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const timer = ctrl ? window.setTimeout(() => ctrl.abort(), limit) : 0;
+      try {
+        return await work(ctrl ? ctrl.signal : undefined);
+      } finally {
+        if (timer) window.clearTimeout(timer);
+      }
+    };
+
+    const measureDown = () => withTimeout(45000, async (signal) => {
+      const t0 = performance.now();
+      const res = await fetch(BASE + DOWN_BYTES + '&t=' + Math.random(), { cache: 'no-store', signal: signal });
+      if (!res.ok) throw new Error('download ' + res.status);
+      let got = 0;
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader();
+        for (;;) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          got += chunk.value ? chunk.value.byteLength : 0;
+          const pc = Math.min(1, got / DOWN_BYTES);
+          setBar(0.25 + 0.5 * pc);
+          say('Measuring download… ' + Math.round(pc * 100) + '%');
+        }
+      } else {
+        const buf = await res.arrayBuffer();
+        got = buf.byteLength;
+        setBar(0.75);
+      }
+      return { bytes: got || DOWN_BYTES, ms: performance.now() - t0 };
+    });
+
+    const measureUp = () => withTimeout(45000, async (signal) => {
+      const body = new Uint8Array(UP_BYTES);
+      if (window.crypto && crypto.getRandomValues) {
+        for (let i = 0; i < body.length; i += 65536) {
+          crypto.getRandomValues(body.subarray(i, Math.min(i + 65536, body.length)));
+        }
+      }
+      const t0 = performance.now();
+      const res = await fetch(UP_URL, { method: 'POST', body: body, cache: 'no-store', signal: signal });
+      if (!res.ok) throw new Error('upload ' + res.status);
+      await res.arrayBuffer();
+      return { bytes: UP_BYTES, ms: performance.now() - t0 };
+    });
+
+    const run = async () => {
+      if (running) return;
+      running = true;
+      const label = startBtn.textContent;
+      startBtn.disabled = true;
+      startBtn.textContent = 'Testing…';
+      setBar(0.02);
+      ['down', 'up', 'ping', 'jitter'].forEach((k) => { if (out[k]) out[k].textContent = '—'; });
+      try {
+        say('Checking ping…');
+        const pings = [];
+        for (let i = 0; i < 3; i += 1) {
+          pings.push(await pingOnce());
+          setBar(0.08 + i * 0.05);
+        }
+        const avg = pings.reduce((a, b) => a + b, 0) / pings.length;
+        let jit = 0;
+        for (let i = 1; i < pings.length; i += 1) jit += Math.abs(pings[i] - pings[i - 1]);
+        jit = pings.length > 1 ? jit / (pings.length - 1) : 0;
+        if (out.ping) out.ping.textContent = one(avg);
+        if (out.jitter) out.jitter.textContent = one(jit);
+
+        say('Measuring download… 0%');
+        const down = await measureDown();
+        const d = mbps(down.bytes, down.ms);
+        if (out.down) out.down.textContent = one(d);
+        setBar(0.8);
+
+        say('Measuring upload…');
+        const up = await measureUp();
+        const u = mbps(up.bytes, up.ms);
+        if (out.up) out.up.textContent = one(u);
+        lastUp = u;
+        updateUpload();
+        setBar(1);
+        say('Done — download ' + one(d) + ' Mbps, upload ' + one(u) + ' Mbps, ping ' + one(avg) + ' ms.');
+        if (out.note) {
+          out.note.textContent = 'Measured to Cloudflare’s nearest test node: the same thing every browser speed test measures. Run it twice, at different times of day, and note the worse figure.';
+        }
+      } catch (e) {
+        say('The test could not finish — check your connection or an ad blocker that might block the speed-test endpoint, then try again.');
+      } finally {
+        running = false;
+        startBtn.disabled = false;
+        startBtn.textContent = label;
+        window.setTimeout(() => { if (!running) setBar(0); }, 1400);
+      }
+    };
+
+    $$('[data-size]').forEach((chip) => {
+      chip.setAttribute('aria-pressed', 'false');
+      chip.addEventListener('click', () => {
+        if (sizeEl) sizeEl.value = chip.dataset.size || '';
+        $$('[data-size]').forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+        if (!running) updateUpload();
+      });
+    });
+    if (sizeEl) sizeEl.addEventListener('input', () => { if (!running) updateUpload(); });
+    startBtn.addEventListener('click', run);
+    updateUpload();
+  };
+
+  /* ---------------- run ---------------- */
+  const page = document.body.dataset.page || '';
+  initEmbed();
+  initGuideShare();
+  if (page === 'links' || page === 'dancehall') initLinks();
+  if (page === 'earnings') initEarnings();
+  if (page === 'sponsorship') initSponsorship();
+  if (page === 'engagement') initEngagement();
+  if (page === 'ai') { initAi(); initAiNews(); }
+  if (page === 'news') initNews();
+  if (page === 'home') { initHomeNews(); initHeroArt(); initHot(); }
+  if (page === 'downloader') initDownloader();
+  if (page === 'forexrisk') initForexRisk();
+  if (page === 'tax') initTaxSetAside();
+  if (page === 'invoice') initInvoice();
+  if (page === 'ratecard') initRateCard();
+  if (page === 'mediakit') initMediaKit();
+  if (page === 'pitch') initPitch();
+  if (page === 'pitchtracker') initPitchTracker();
+  if (page === 'calendar') initContentCalendar();
+  if (page === 'checklist') initChecklist();
+  if (page === 'speed') initSpeedTest();
+  if (page === 'dancehall') { initSlider(); initArtistChart(); }
+  initVideoEmbed();
+  initCopy();
+  initMotion();
+  initSiteLinks();
+  initAds();
+  initTranslate();
+  initAlerts();
+  initWorkflow();
+  initChannel();
+  initAnalytics();
+})();
