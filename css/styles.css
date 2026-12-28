@@ -831,3 +831,11 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 /* internet speed test: the progress bar under the start button */
 .st-bar-wrap{height:10px;margin:1rem 0 0;border:2px solid var(--line);border-radius:999px;background:var(--panel-2);overflow:hidden}
 .st-bar{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),var(--cyan));transition:transform .25s ease}
+
+/* a picture that stops answering leaves no broken frame behind */
+.dh-post-fig.img-broken{display:none}
+img.img-broken{display:none}
+.dh-thumb.img-broken{position:relative;background:linear-gradient(135deg,var(--pink),var(--violet))}
+.dh-thumb.img-broken::after{content:"TM";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:1.5rem;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+.side-list a.img-broken{grid-template-columns:1fr}
+.next-story.img-broken{padding-top:0}

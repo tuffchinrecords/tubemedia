@@ -750,6 +750,45 @@ const main = async () => {
 
   for (const item of lineup) { delete item.tags; delete item.reopen; }
 
+  /* a publisher's picture can vanish or refuse hot links: a small probe through
+     the resizer says whether it still answers, and one that does not is dropped
+     so the story keeps its text and the timeline its own cover instead of a
+     broken frame */
+  let picsDropped = 0;
+  try {
+    const probe = async (url) => {
+      if (!/^https?:\/\//i.test(url || '')) return false;
+      if (url.indexOf('images.weserv.nl') > -1) return true;
+      try {
+        const res = await fetch(lightUrl(url, 32, 32, 40), {
+          headers: { 'user-agent': BROWSER_UA },
+          signal: AbortSignal.timeout(8000)
+        });
+        if (res.body && res.body.cancel) { try { await res.body.cancel(); } catch (err) { /* ignore */ } }
+        /* only a definite "not there" drops the picture: a cache that is busy
+           or a slow answer leaves the story as it is */
+        if (res.ok) return true;
+        return res.status >= 500 || res.status === 429;
+      } catch (err) {
+        return true;
+      }
+    };
+    const withPics = lineup.filter((it) => it && !it.promo && /^https?:\/\//i.test(it.image || ''));
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      for (;;) {
+        const item = withPics.shift();
+        if (!item) return;
+        if (!(await probe(item.image))) {
+          item.image = '';
+          picsDropped += 1;
+        }
+      }
+    }));
+  } catch (err) {
+    console.warn('[dancehall] pictures not checked: ' + err.message);
+  }
+  if (picsDropped) console.log(`[dancehall] dropped ${picsDropped} picture(s) that no longer answer`);
+
   /* each story, with its text or its teaser, becomes a post of its own, and
      every card on the timeline points at its page */
   const pagePath = new URL('../dancehall/index.html', import.meta.url);
@@ -915,7 +954,7 @@ const main = async () => {
         '<img src="' + esc(lightUrl(poster, 800, 450, 72)) + '"' + srcSetFor(poster, 800, 450, 72, 480, 1280) +
         ' alt="" width="800" height="450" loading="eager" decoding="async">' +
         '<span class="yt-play" aria-hidden="true"></span></button></figure>\n'
-      : (lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '"' + srcSetFor(item.image, 800, 450, 70, 480, 1200) + ' alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high"></figure>\n' : '');
+      : (lead ? '        <figure class="dh-post-fig"><img src="' + esc(lead) + '"' + srcSetFor(item.image, 800, 450, 70, 480, 1200) + ' alt="" width="800" height="450" loading="eager" decoding="async" fetchpriority="high" referrerpolicy="no-referrer"></figure>\n' : '');
     /* a reader must never be sent into Google's redirect: while the address
        behind a wrapped link is still unknown, send them to the publisher's own
        search for the headline instead of to a page Google may block */
@@ -1107,6 +1146,30 @@ ${scriptHtml}
     }
   } catch (err) {
     console.warn('[dancehall] related links not checked: ' + err.message);
+  }
+
+  /* a story page written earlier keeps the figure of a picture that has since
+     gone: the figure comes out and the share card falls back to the site's own */
+  if (picsDropped) {
+    try {
+      const byFile = new Set();
+      for (const item of lineup) {
+        if (item && item.post && !item.image) byFile.add(String(item.post).replace(/^posts\//, ''));
+      }
+      for (const name of byFile) {
+        const file = new URL(name, postsDir);
+        let html;
+        try { html = await readFile(file, 'utf8'); } catch (err) { continue; }
+        const before = html;
+        const def = 'https://youtubemedia.com/images/og/tube-media.png';
+        html = html.replace(/\s*<figure class="dh-post-fig"><img[\s\S]*?<\/figure>/, '');
+        html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, '$1' + def + '$2');
+        html = html.replace(/(<meta name="twitter:image" content=")[^"]*(")/, '$1' + def + '$2');
+        if (html !== before) await writeFile(file, html, 'utf8');
+      }
+    } catch (err) {
+      console.warn('[dancehall] pages with gone pictures not tidied: ' + err.message);
+    }
   }
 
   /* every story page ever written stays: the timeline shows the current run,
@@ -1328,7 +1391,7 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
         : '<a class="dh-in" href="' + eco[0] + '">' + esc(eco[1]) + ' →</a>';
       return '<li class="dh-item dh-promo">' +
         '<a class="dh-thumb" href="' + pHref + '"' + pAttrs + ' tabindex="-1">' +
-        '<img src="' + esc(pthumb) + '" alt="' + title + '" width="480" height="270" loading="lazy" decoding="async"></a>' +
+        '<img src="' + esc(pthumb) + '" alt="' + title + '" width="480" height="270" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>' +
         '<div class="dh-body">' +
         '<p class="dh-meta"><span class="dh-tag">Promo</span><span class="dh-src">' + esc(PROMO.name) + '</span></p>' +
         '<h3><a href="' + pHref + '"' + pAttrs + '>' + title + '</a></h3>' +
@@ -1350,7 +1413,7 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
     const cover = coverFor(it);
     const imageHtml = thumb
       ? '<a class="dh-thumb" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true">' +
-        '<img src="' + esc(thumb) + '"' + srcSetFor(it.image, 640, 360, 64, 320, 960) + ' alt="" width="640" height="360" loading="lazy" decoding="async"></a>'
+        '<img src="' + esc(thumb) + '"' + srcSetFor(it.image, 640, 360, 64, 320, 960) + ' alt="" width="640" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>'
       : '<a class="dh-thumb dh-thumb--art" href="' + titleHref + '"' + titleAttrs + ' tabindex="-1" aria-hidden="true" style="--g1:' + cover[0] + ';--g2:' + cover[1] + '">' +
         '<span class="dh-art-brand">Tube<em>Media</em></span>' +
         '<span class="dh-art-src">' + source + '</span></a>';
