@@ -1220,7 +1220,7 @@ ${scriptHtml}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dancehall story archive — every story on Tube Media</title>
 <meta name="description" content="Every dancehall and reggae story Tube Media has carried, newest first, each with a page of its own and a credit to the publisher that reported it.">
-<meta name="keywords" content="dancehall archive, dancehall news archive, reggae news archive, dancehall stories, reggae stories, dancehall timeline, tube media">
+<meta name="keywords" content="dancehall archive, dancehall news archive, reggae news archive, dancehall stories, reggae stories, dancehall timeline">
 <link rel="canonical" href="${archiveUrl}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dancehall story archive">

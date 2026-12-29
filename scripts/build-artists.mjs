@@ -200,7 +200,7 @@ for (const a of rows) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(a.name)} — Artist 100 chart ${rankWord} | Tube Media</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="keywords" content="${esc([a.name, a.name + ' artist 100', a.name + ' chart', a.name + ' dancehall', 'artist 100', 'dancehall chart', 'reggae chart', 'tube media'].join(', ').toLowerCase())}">
+<meta name="keywords" content="${esc([a.name, a.name + ' artist 100', a.name + ' chart', a.name + ' dancehall', 'artist 100', 'dancehall chart', 'reggae chart'].join(', ').toLowerCase())}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
@@ -288,7 +288,7 @@ const hubHtml = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artist 100 artists — chart position, hometown and story | Tube Media</title>
 <meta name="description" content="Every artist on the weekly Artist 100 chart with a page of their own: chart record, real name, hometown and the dancehall stories about them.">
-<meta name="keywords" content="artist 100 artists, dancehall artists list, reggae artists list, dancehall chart artists, dancehall artists 2026, tube media">
+<meta name="keywords" content="artist 100 artists, dancehall artists list, reggae artists list, dancehall chart artists, dancehall artists 2026">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${hubUrl}">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
@@ -517,7 +517,7 @@ const moversHtml = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Artist 100 movers — this week's risers, new entries and drops</title>
 <meta name="description" content="Who moved on this week's Artist 100 dancehall and reggae chart: the biggest risers, the new entries and the artists who slipped, with each artist's chart record.">
-<meta name="keywords" content="artist 100 movers, dancehall chart risers, reggae chart new entries, dancehall chart this week, artist 100, dancehall chart, tube media">
+<meta name="keywords" content="artist 100 movers, dancehall chart risers, reggae chart new entries, dancehall chart this week, artist 100, dancehall chart">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${moversUrl}">
 <meta property="og:type" content="website">
