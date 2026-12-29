@@ -599,7 +599,8 @@
       ['Dancehall', [
         ['dancehall/index.html', 'Dancehall timeline', 'dancehall'],
         ['dancehall/artist-100.html', 'Artist 100 chart', 'artist-100'],
-        ['dancehall/spotify-top-20.html', 'Top 20 on Spotify', 'spotify-top-20'],
+        ['dancehall/spotify-top-100.html', 'Top 100 on Spotify', 'spotify-top-100'],
+        ['dancehall/itunes-top-100.html', 'Top 100 on iTunes', 'itunes-top-100'],
         ['dancehall/artist-100-movers.html', 'Chart movers', 'artist-100-movers']
       ]],
       ['Calculators', [
