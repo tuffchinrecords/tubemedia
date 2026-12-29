@@ -724,6 +724,8 @@ ${footerRoot}
         + (r.source ? ' <span class="dh-archive-src">' + escHtml(r.source) + '</span>' : '') + '</li>';
     }).join('\n') + '\n</ul>';
     const headUp = (s) => String(s || '').replace(/(href|src)="(?!https?:|mailto:|#|\/\/|data:)([^"]*)"/g, (m, a, b) => a + '="../' + b + '"');
+    const headerOne = headUp((newsPage.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0]);
+    const footerOne = headUp((newsPage.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]);
     const cssRel = '../css/styles.min.css' + (cssVerN ? '?v=' + cssVerN : '');
     const jsRel = '../js/app-news.min.js' + (jsVerN ? '?v=' + jsVerN : '');
     const archiveUrl = 'https://youtubemedia.com/news/archive.html';
@@ -774,7 +776,7 @@ ${lazyAd}
 </head>
 <body data-page="news-category">
 <a class="skip-link" href="#main">Skip to content</a>
-${headUp(headerRoot)}
+${headerOne}
 <main id="main">
   <section class="page-hero">
     <div class="wrap">
@@ -796,7 +798,7 @@ ${listHtml}
     </div>
   </section>
 </main>
-${headUp(footerRoot)}
+${footerOne}
 <script src="${jsRel}" defer></script>
 </body>
 </html>
