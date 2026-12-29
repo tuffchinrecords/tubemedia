@@ -59,11 +59,15 @@ for (const rel of files) {
   if (!title) continue;
   const heading = textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
   const description = textOf((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '');
+  /* the opening of the page's own text, so a search finds a story that names
+     someone in its body and not only in the headline */
+  const excerpt = textOf((html.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '').slice(0, 220);
   pages.push({
     u: '/' + rel,
     t: title,
     h: heading,
     d: description.slice(0, 190),
+    x: excerpt,
     s: sectionOf(rel)
   });
 }

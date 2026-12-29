@@ -1231,7 +1231,7 @@ const API = new Set(['/api/auth/me', '/api/auth/signup', '/api/auth/signin', '/a
    every subscribed device with no payload (the service worker fetches the
    newest story from /api/push?latest=1). No account, no email. */
 const PUSH_FILE = path.join(DATA_DIR, 'push.json');
-const pushStore = { subs: {}, vapid: null, seen: '' };
+const pushStore = { subs: {}, vapid: null, seen: '', latest: null };
 let pushSaving = Promise.resolve();
 
 async function loadPush() {
@@ -1242,6 +1242,7 @@ async function loadPush() {
       pushStore.subs = p.subs && typeof p.subs === 'object' ? p.subs : {};
       pushStore.vapid = p.vapid || null;
       pushStore.seen = typeof p.seen === 'string' ? p.seen : '';
+      pushStore.latest = p.latest && p.latest.title && p.latest.url ? p.latest : null;
     }
   } catch (e) { /* first run */ }
 }
@@ -1300,6 +1301,12 @@ async function sendToAll() {
 async function pushRoute(req, res, url) {
   if (req.method === 'GET' || req.method === 'HEAD') {
     if (url.searchParams.get('latest')) {
+      /* the alert the last send announced when there was one, otherwise the
+         newest story on the wires */
+      if (pushStore.latest && pushStore.latest.title && pushStore.latest.url) {
+        sendJson(res, pushStore.latest);
+        return;
+      }
       const s = await newestStory();
       sendJson(res, { title: s.title, body: s.body, url: s.url });
       return;
@@ -1326,6 +1333,26 @@ async function pushRoute(req, res, url) {
   if (body.notify) {
     const want = process.env.PUSH_SEND_KEY || '';
     if (want && req.headers['x-push-key'] !== want) { sendJson(res, { error: 'Forbidden' }, 403); return; }
+    /* a sender may name the alert (the weekly chart recap, say); without one
+       the newest story on the wires is announced */
+    const named = body.title && body.url
+      ? {
+        id: 'custom|' + String(body.url) + '|' + String(body.title),
+        title: String(body.title),
+        body: String(body.body || 'New on Tube Media.'),
+        url: String(body.url)
+      }
+      : null;
+    const newest = named || await newestStory();
+    if (newest.id && newest.id === pushStore.seen) {
+      sendJson(res, { ok: true, skipped: true, sent: 0, gone: 0, total: Object.keys(pushStore.subs).length });
+      return;
+    }
+    if (newest.id) {
+      pushStore.seen = newest.id;
+      pushStore.latest = { title: newest.title, body: newest.body, url: newest.url };
+      await savePush();
+    }
     const out = await sendToAll();
     sendJson(res, { ok: true, sent: out.sent, gone: out.gone, total: out.total });
     return;
@@ -1412,6 +1439,7 @@ loadDb().then(() => loadPush()).then(() => {
       if (!s.id || s.id === pushStore.seen) return;
       const first = !pushStore.seen;
       pushStore.seen = s.id;
+      pushStore.latest = { title: s.title, body: s.body, url: s.url };
       await savePush();
       if (!first) await sendToAll();
     } catch (e) { /* leave it for the next pass */ }

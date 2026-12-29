@@ -553,6 +553,28 @@ const main = async () => {
         picks.map((o) => '<li><a href="' + escHtml(String(o.post).replace(/^posts\//, '')) + '">' + escHtml(o.title) + '</a> <span>' + escHtml(o.source || 'Wire') + '</span></li>').join('') +
         '</ul></aside>\n'
       : '';
+    /* a story about payouts, deals or a platform points at the Tube Media page
+       that does the numbers for it: a wire reader who cares about RPM is one
+       tap from the calculator */
+    const CONTEXT = [
+      { re: /\b(rpm|cpm|payouts?|ad revenue|monetis|monetiz|partner program|creator rewards|shorts|earnings|per 1,?000 views)\b/i,
+        links: [['What your views pay — earnings calculator', '../../tools/earnings-calculator.html'], ['YouTube RPM by niche', '../../guides/youtube-rpm-by-niche.html']] },
+      { re: /\b(brand deals?|sponsors?|sponsorship|sponsored|endorsement|influencer rates|rate card)\b/i,
+        links: [['Brand deal calculator', '../../tools/sponsorship-calculator.html'], ['Brand deal rates by niche', '../../guides/brand-deal-rates-by-niche.html']] },
+      { re: /\b(tax|taxes|deductions?|write-?offs?)\b/i,
+        links: [['Tax set-aside calculator', '../../tools/tax-set-aside-calculator.html']] },
+      { re: /\b(instagram|reels?)\b/i,
+        links: [['Instagram brand deal rates', '../../guides/instagram-brand-deal-rates.html']] },
+      { re: /\b(tiktok)\b/i,
+        links: [['What TikTok Creator Rewards pays', '../../guides/tiktok-creator-rewards-payout.html']] }
+    ];
+    const hayCtx = (String(it.title || '') + ' ' + (it.body || []).slice(0, 2).join(' ')).toLowerCase();
+    const ctxHit = CONTEXT.find((c) => c.re.test(hayCtx));
+    const context = ctxHit
+      ? '        <aside class="dh-related dh-context"><h2>Work out the numbers</h2><ul>' +
+        ctxHit.links.map(([label, href]) => '<li><a href="' + href + '">' + label + '</a></li>').join('') +
+        '</ul></aside>\n'
+      : '';
     const ld = JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
@@ -637,7 +659,7 @@ ${headerRoot}
       <article class="article dh-post">
 ${bodyHtml}
         <p class="dh-post-credit">Read the full story at <a href="${escHtml(link)}" target="_blank" rel="noopener noreferrer">${escHtml(source)} ↗</a></p>
-${related}        <p class="dh-post-back"><a href="../../news.html">← Back to the news wire</a> · <a href="../${cat[1]}.html">More ${escHtml(cat[0].toLowerCase())} news</a></p>
+${context}${related}        <p class="dh-post-back"><a href="../../news.html">← Back to the news wire</a> · <a href="../${cat[1]}.html">More ${escHtml(cat[0].toLowerCase())} news</a></p>
       </article>
       <aside class="post-side" aria-label="Advertisement">
         <div class="ad-slot post-side-ad"><span>Advertisement</span></div>
@@ -678,15 +700,128 @@ ${footerRoot}
     console.warn('[news] duplicate pages not tidied: ' + err.message);
   }
 
+  /* every wire story ever written stays on disk, so an archive page lists the
+     whole run newest first: stories that have dropped off the live lists keep
+     a link from somewhere on the site, and a reader can go back through them */
+  let archiveCount = 0;
+  try {
+    const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n));
+    const rowsA = [];
+    for (const name of names) {
+      let html = '';
+      try { html = await readFile(new URL(name, postsDir), 'utf8'); } catch (err) { continue; }
+      const head = (html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1] || '';
+      const when = (html.match(/<time datetime="([^"]+)"/) || [])[1] || '';
+      const from = (html.match(/<span class="kicker">([\s\S]*?)<\/span>/) || [])[1] || '';
+      rowsA.push({ name, title: stripHtml(head) || name.replace(/\.html$/, ''), when, source: stripHtml(from) });
+    }
+    rowsA.sort((a, b) => String(b.when).localeCompare(String(a.when)) || a.name.localeCompare(b.name));
+    archiveCount = rowsA.length;
+    const listHtml = '<ul class="dh-archive-list">\n' + rowsA.map((r) => {
+      const day = /^\d{4}-\d{2}-\d{2}/.test(r.when) ? r.when.slice(8, 10) : '';
+      return '  <li>' + (day ? '<span class="dh-archive-day">' + escHtml(day) + '</span> ' : '')
+        + '<a href="posts/' + escHtml(r.name) + '">' + escHtml(r.title) + '</a>'
+        + (r.source ? ' <span class="dh-archive-src">' + escHtml(r.source) + '</span>' : '') + '</li>';
+    }).join('\n') + '\n</ul>';
+    const headUp = (s) => String(s || '').replace(/(href|src)="(?!https?:|mailto:|#|\/\/|data:)([^"]*)"/g, (m, a, b) => a + '="../' + b + '"');
+    const cssRel = '../css/styles.min.css' + (cssVerN ? '?v=' + cssVerN : '');
+    const jsRel = '../js/app-news.min.js' + (jsVerN ? '?v=' + jsVerN : '');
+    const archiveUrl = 'https://youtubemedia.com/news/archive.html';
+    const archiveHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator news archive — every story on the Tube Media wire</title>
+<meta name="description" content="Every creator economy, YouTube, TikTok and Instagram story Tube Media has carried, newest first, each with a page of its own and a credit to the publisher that reported it.">
+<meta name="keywords" content="creator news archive, youtube news archive, tiktok news archive, creator economy stories, creator news wire">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${archiveUrl}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Creator news archive — every story on the Tube Media wire">
+<meta property="og:description" content="Every creator economy and platform story Tube Media has carried, newest first, each credited to its publisher.">
+<meta property="og:url" content="${archiveUrl}">
+<meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Creator news archive">
+<meta name="twitter:description" content="Every story on the Tube Media creator news wire, newest first.">
+<meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+${lazyAd}
+<link rel="stylesheet" href="${cssRel}">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: 'Creator news archive', url: archiveUrl, description: 'Every creator economy, YouTube, TikTok and Instagram story Tube Media has carried, newest first.', isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: 'https://youtubemedia.com/' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://youtubemedia.com/' },
+      { '@type': 'ListItem', position: 2, name: 'News', item: 'https://youtubemedia.com/news.html' },
+      { '@type': 'ListItem', position: 3, name: 'Archive', item: archiveUrl }
+    ] }
+  ]
+}).replace(/</g, '\\u003c')}</script>
+</head>
+<body data-page="news-category">
+<a class="skip-link" href="#main">Skip to content</a>
+${headUp(headerRoot)}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="../news.html">News</a> <span aria-hidden="true">/</span> <span>Archive</span>
+      </nav>
+      <span class="kicker">Every story</span>
+      <h1>Creator news <span class="hl-lime">archive</span></h1>
+      <p class="article-meta">${rowsA.length} stories · newest first</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <article class="article">
+        <p>Every creator economy, YouTube, TikTok and Instagram story Tube Media has carried, newest first. Each one credits the publisher that reported it and links to their full report. <a href="../news.html">The live wire</a> holds the current run of stories.</p>
+${listHtml}
+        <p class="dh-post-back"><a href="../news.html">← Back to the creator news wire</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+${headUp(footerRoot)}
+<script src="${jsRel}" defer></script>
+</body>
+</html>
+`;
+    const archivePath = new URL('../news/archive.html', import.meta.url);
+    let oldA = '';
+    try { oldA = await readFile(archivePath, 'utf8'); } catch (err) { oldA = ''; }
+    if (oldA !== archiveHtml) {
+      await writeFile(archivePath, archiveHtml, 'utf8');
+      console.log(`[news] wrote news/archive.html (${archiveCount} stories)`);
+    }
+  } catch (err) {
+    console.warn('[news] archive not built: ' + err.message);
+  }
+
   /* list the story pages in the sitemap so a search engine finds them (an
      older story's page stays on disk once it was written) */
   try {
     const smPath = new URL('../sitemap.xml', import.meta.url);
     let sm = await readFile(smPath, 'utf8');
     const today = new Date().toISOString().slice(0, 10);
-    const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/posts\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '');
-    const urls = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)).sort()
-      .map((f) => 'https://youtubemedia.com/news/posts/' + f);
+    const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/posts\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '')
+      .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/archive\.html<\/loc>[\s\S]*?<\/url>/g, '');
+    const urls = ['https://youtubemedia.com/news/archive.html'].concat((await readdir(postsDir)).filter((n) => /\.html$/.test(n)).sort()
+      .map((f) => 'https://youtubemedia.com/news/posts/' + f));
     const blocks = urls.map((u) => '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.6</priority>\n  </url>').join('\n');
     const anchor = clean.indexOf('<loc>https://youtubemedia.com/news.html</loc>');
     const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;

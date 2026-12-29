@@ -615,6 +615,115 @@ try {
   console.warn('[artists] chart page list not updated: ' + err.message);
 }
 
+/* the chart week by week: every week kept in the history file becomes part of
+   one page, so a reader can see how the chart has moved since it was first
+   kept and the archive grows on its own each week */
+const histPageUrl = SITE + '/dancehall/artist-100-history.html';
+const nameOf = new Map(rows.map((r) => [r.slug, r.name]));
+const weeksHtml = history.weeks.map((w) => {
+  const pairs = Object.entries(w.ranks || {})
+    .map(([slug, rank]) => ({ slug, rank: Number(rank), name: nameOf.get(slug) || slug.replace(/-/g, ' ') }))
+    .filter((p) => Number.isFinite(p.rank))
+    .sort((a, b) => a.rank - b.rank);
+  if (!pairs.length) return '';
+  const linkOf = (p) => (hasPage.has(p.slug) || written.has(p.slug + '.html')
+    ? '<a href="artists/' + esc(p.slug) + '.html">' + esc(p.name) + '</a>'
+    : esc(p.name));
+  const top = pairs.filter((p) => p.rank <= 10);
+  const all = pairs.slice(0, 100);
+  return '        <h2>' + esc(w.week) + '</h2>\n' +
+    '        <ol class="link-grid">\n' + top.map((p) => '          <li>' + linkOf(p) + ' — No. ' + p.rank + '</li>').join('\n') + '\n        </ol>\n' +
+    '        <details><summary>All ' + all.length + ' positions</summary>\n        <div class="table-wrap"><table><thead><tr><th>No.</th><th>Artist</th></tr></thead><tbody>\n' +
+    all.map((p) => '          <tr><td>' + p.rank + '</td><td>' + linkOf(p) + '</td></tr>').join('\n') +
+    '\n        </tbody></table></div>\n        </details>\n';
+}).join('\n');
+if (weeksHtml.trim()) {
+  const histHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist 100 history — every week of the dancehall chart</title>
+<meta name="description" content="The Artist 100 dancehall and reggae chart week by week: the top ten and every position from each week Tube Media has kept, linked to each artist's chart page.">
+<meta name="keywords" content="artist 100 history, dancehall chart history, reggae chart history, dancehall chart archive, weekly dancehall chart, artist 100">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${histPageUrl}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Artist 100 history — every week of the dancehall chart">
+<meta property="og:description" content="The Artist 100 chart week by week, with every position from each week kept.">
+<meta property="og:url" content="${histPageUrl}">
+<meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Artist 100 history">
+<meta name="twitter:description" content="The weekly Artist 100 dancehall and reggae chart, week by week.">
+<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+${styleRoot}
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Artist 100 history',
+  url: histPageUrl,
+  description: 'The Artist 100 dancehall and reggae chart week by week, as Tube Media has kept it.',
+  isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: SITE + '/' }
+}).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Dancehall', item: SITE + '/dancehall/index.html' },
+    { '@type': 'ListItem', position: 3, name: 'Artist 100', item: SITE + '/dancehall/artist-100.html' },
+    { '@type': 'ListItem', position: 4, name: 'History', item: histPageUrl }
+  ]
+}).replace(/</g, '\\u003c')}</script>
+</head>
+<body data-page="dancehall">
+<a class="skip-link" href="#main">Skip to content</a>
+${headerRoot}
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> <span aria-hidden="true">/</span> <a href="index.html">Dancehall</a> <span aria-hidden="true">/</span> <a href="artist-100.html">Artist 100</a> <span aria-hidden="true">/</span> <span>History</span>
+      </nav>
+      <span class="kicker">Week by week</span>
+      <h1>Artist 100 <span class="hl-lime">history</span></h1>
+      <p class="lead">The weekly dancehall and reggae chart as Tube Media has kept it: the top ten of every week on record, with all 100 positions a tap away. Each name links to that artist's own chart page.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:.6rem">
+    <div class="wrap wrap--narrow">
+      <div class="article">
+        <p class="form-note">${history.weeks.length} week${history.weeks.length === 1 ? '' : 's'} on record, newest first. The archive grows by one week every time the chart is refreshed.</p>
+${weeksHtml}        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="artist-100.html">This week's chart in full</a> · <a href="artist-100-movers.html">This week's movers</a> · <a href="artist-100-data.html">Chart data (CSV)</a> · <a href="spotify-top-100.html">Spotify chart</a> · <a href="itunes-top-100.html">iTunes chart</a> · <a href="index.html">Dancehall timeline</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+${footerRoot}
+${scriptRoot}
+</body>
+</html>
+`;
+  const histPath = new URL('dancehall/artist-100-history.html', ROOT);
+  let oldH = '';
+  try { oldH = await readFile(histPath, 'utf8'); } catch (err) { oldH = ''; }
+  if (oldH !== histHtml) await writeFile(histPath, histHtml, 'utf8');
+}
+
 /* tidy away pages for artists who fell off the chart */
 try {
   const existing = await readdir(dir);
@@ -630,8 +739,9 @@ try {
   const today = new Date().toISOString().slice(0, 10);
   const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artists\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '')
     .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-data\.html<\/loc>[\s\S]*?<\/url>/g, '')
-    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-movers\.html<\/loc>[\s\S]*?<\/url>/g, '');
-  const urls = [hubUrl, SITE + '/dancehall/artist-100-data.html', moversUrl].concat(Array.from(written).sort().map((f) => SITE + '/dancehall/artists/' + f));
+    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-movers\.html<\/loc>[\s\S]*?<\/url>/g, '')
+    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-history\.html<\/loc>[\s\S]*?<\/url>/g, '');
+  const urls = [hubUrl, SITE + '/dancehall/artist-100-data.html', moversUrl, histPageUrl].concat(Array.from(written).sort().map((f) => SITE + '/dancehall/artists/' + f));
   const blocks = urls.map((u) =>
     '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
   ).join('\n');

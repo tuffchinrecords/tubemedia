@@ -10,6 +10,7 @@ on:
       - 'scripts/build-spotify-top.mjs'
       - 'scripts/build-itunes-top.mjs'
       - 'scripts/build-chart-recap.mjs'
+      - 'scripts/build-charts-data.mjs'
       - '.github/workflows/artists.yml'
   workflow_dispatch:
 
@@ -40,12 +41,20 @@ jobs:
       - name: Build an artist page for every artist on the chart
         run: node scripts/build-artists.mjs
 
+      - name: Publish the streaming charts as open data
+        run: node scripts/build-charts-data.mjs
+
       - name: Write this week's chart recap
         run: node scripts/build-chart-recap.mjs
 
+      - name: Send the weekly recap to alert subscribers
+        env:
+          PUSH_SEND_KEY: ${{ secrets.PUSH_SEND_KEY }}
+        run: node scripts/push-notify.mjs --recap
+
       - name: Commit the chart if it changed
         run: |
-          git add dancehall/artists.json dancehall/artist-history.json dancehall/spotify-history.json dancehall/itunes-history.json dancehall/index.html dancehall/artist-100.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/spotify-top-100.html dancehall/spotify-top-100.json dancehall/spotify-top-20.html dancehall/itunes-top-100.html dancehall/itunes-top-100.json dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
+          git add dancehall/artists.json dancehall/artist-history.json dancehall/spotify-history.json dancehall/itunes-history.json dancehall/index.html dancehall/artist-100.html dancehall/artist-100-history.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/charts-data.html dancehall/spotify-top-100.html dancehall/spotify-top-100.csv dancehall/spotify-top-100.json dancehall/spotify-top-20.html dancehall/itunes-top-100.html dancehall/itunes-top-100.csv dancehall/itunes-top-100.json dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
           git add dancehall/artists dancehall/posts 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "The chart is unchanged."

@@ -92,6 +92,13 @@ const main = async () => {
   };
   await writeFile(new URL('dancehall/itunes-top-100.json', ROOT), JSON.stringify(data, null, 1) + '\n', 'utf8');
 
+  /* the same ranking as a file anyone can open in a spreadsheet */
+  const csvCell = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const csv = ['rank,artist,points,kworb_rank,date']
+    .concat(data.items.map((it) => [it.rank, csvCell(it.artist), it.points, it.kworbRank, today].join(',')))
+    .join('\n') + '\n';
+  await writeFile(new URL('dancehall/itunes-top-100.csv', ROOT), csv, 'utf8');
+
   /* the ranking kept day by day, the same way the Spotify page keeps its own */
   const histPath = new URL('dancehall/itunes-history.json', ROOT);
   let hist = { days: [] };
@@ -253,7 +260,7 @@ ${headerRoot}
 ${tableRows}
         </tbody>
       </table></div>
-      <p class="form-note">Updated ${esc(today)}. Points and worldwide positions come from <a href="${SRC}" target="_blank" rel="noopener noreferrer">Kworb's Global Digital Artist Ranking</a>, which scores every artist from their chart positions each day; an artist is listed only when they are on the <a href="artist-100.html">Artist 100 chart</a> and appear in that ranking. "Worldwide" is their position in the full global list. Their name links to the artist's chart page on this site; for the chart itself see <a href="artist-100.html">the Artist 100</a>, <a href="artist-100-movers.html">this week's movers</a> and <a href="artist-100-data.html">the chart data</a>.</p>
+      <p class="form-note">Updated ${esc(today)}. Points and worldwide positions come from <a href="${SRC}" target="_blank" rel="noopener noreferrer">Kworb's Global Digital Artist Ranking</a>, which scores every artist from their chart positions each day; an artist is listed only when they are on the <a href="artist-100.html">Artist 100 chart</a> and appear in that ranking. "Worldwide" is their position in the full global list. Their name links to the artist's chart page on this site; for the chart itself see <a href="artist-100.html">the Artist 100</a>, <a href="artist-100-movers.html">this week's movers</a>, <a href="artist-100-history.html">the week-by-week history</a> and <a href="charts-data.html">these rankings as CSV</a>.</p>
       <div class="article">
 ${moversHtml}        <h2>What the points mean</h2>
         <p><strong>Points</strong> are Kworb's own score, not streams and not sales: each day it adds up where an artist's songs and albums sit on the iTunes and Apple Music charts around the world, and how they do on the other stores it follows. A No. 1 in a big market is worth more than a No. 40 in a small one, so a score in the hundreds usually means charting in many countries at once.</p>

@@ -3,11 +3,55 @@
    opens again offline, and shows the story alerts the page asks it to show.
    Feed JSON (news, dancehall, charts) is left to the network so it never reads
    as stale. Plain fetch and Cache API only — no libraries, nothing else. */
-const CACHE = 'tm-shell-v1';
+const CACHE = 'tm-shell-v2';
 const MAX_ENTRIES = 160;
 const ASSET = /\.(?:css|js|png|jpe?g|webp|avif|svg|ico|woff2?)$/i;
 
-self.addEventListener('install', () => { self.skipWaiting(); });
+/* the pages kept on the device at install, so the calculators and the offline
+   page open with no connection even on a first visit */
+const CORE = [
+  '/offline.html',
+  '/index.html',
+  '/tools/earnings-calculator.html',
+  '/tools/sponsorship-calculator.html',
+  '/tools/engagement-calculator.html',
+  '/tools/tax-set-aside-calculator.html',
+  '/tools/brand-deal-invoice.html',
+  '/tools/rate-card.html',
+  '/tools/media-kit.html',
+  '/tools/pitch-email.html',
+  '/tools/contract-checklist.html',
+  '/tools/content-calendar.html',
+  '/tools/pitch-tracker.html'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(CORE.map(async (u) => {
+      try {
+        const res = await fetch(u, { cache: 'reload' });
+        if (!res.ok) return;
+        const copy = res.clone();
+        const text = await res.text();
+        await cache.put(u, copy);
+        /* the stylesheet and scripts each saved page asks for, under the same
+           versioned address the page uses, so it renders offline too */
+        const assets = new Set();
+        for (const m of text.matchAll(/(?:href|src)="([^"]+\.(?:css|js))(?:\?[^"]*)?"/g)) {
+          try { assets.add(new URL(m[1], self.location.origin + u).href); } catch (err) { /* skip */ }
+        }
+        await Promise.all(Array.from(assets).map(async (a) => {
+          try {
+            const r2 = await fetch(a);
+            if (r2.ok) await cache.put(a, r2);
+          } catch (err) { /* the asset is optional */ }
+        }));
+      } catch (err) { /* offline at install: the fetch handler still caches as you go */ }
+    }));
+    await self.skipWaiting();
+  })());
+});
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
@@ -37,12 +81,13 @@ self.addEventListener('fetch', (e) => {
   if (/\.json$/i.test(url.pathname)) return;
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  /* a page: the network first, the stored copy only when it is unreachable */
+  /* a page: the network first, the stored copy only when it is unreachable,
+     and the offline page when this one was never saved */
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
         .then((res) => { keep(req, res); return res; })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
+        .catch(async () => (await caches.match(req)) || (await caches.match('/offline.html')) || (await caches.match('/')))
     );
     return;
   }

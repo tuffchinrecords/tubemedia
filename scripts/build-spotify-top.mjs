@@ -116,6 +116,13 @@ const main = async () => {
   };
   await writeFile(new URL('dancehall/spotify-top-100.json', ROOT), JSON.stringify(data, null, 1) + '\n', 'utf8');
 
+  /* the same ranking as a file anyone can open in a spreadsheet */
+  const csvCell = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const csv = ['rank,artist,monthly_listeners,daily_change,peak,kworb_rank,date']
+    .concat(data.items.map((it) => [it.rank, csvCell(it.artist), it.listeners, it.daily, it.peak || '', it.kworbRank, today].join(',')))
+    .join('\n') + '\n';
+  await writeFile(new URL('dancehall/spotify-top-100.csv', ROOT), csv, 'utf8');
+
   /* the ranking kept day by day, so the page can say who has climbed since a
      week ago and the artist pages can show a listener history of their own */
   const histPath = new URL('dancehall/spotify-history.json', ROOT);
@@ -282,7 +289,7 @@ ${headerRoot}
 ${tableRows}
         </tbody>
       </table></div>
-      <p class="form-note">Updated ${esc(today)}. Monthly listeners come from Spotify, aggregated by <a href="${SRC}listeners.html" target="_blank" rel="noopener noreferrer">Kworb</a>; an artist is listed only when they are on the <a href="artist-100.html">Artist 100 chart</a> and Spotify's figure for them is published. "Today" is the change in listeners since the day before, and "Peak" is the highest monthly-listener figure the artist has reached. Their name links to the artist's chart page; for the chart itself see <a href="artist-100.html">the Artist 100</a>, <a href="artist-100-movers.html">this week's movers</a> and <a href="artist-100-data.html">the chart data</a>.</p>
+      <p class="form-note">Updated ${esc(today)}. Monthly listeners come from Spotify, aggregated by <a href="${SRC}listeners.html" target="_blank" rel="noopener noreferrer">Kworb</a>; an artist is listed only when they are on the <a href="artist-100.html">Artist 100 chart</a> and Spotify's figure for them is published. "Today" is the change in listeners since the day before, and "Peak" is the highest monthly-listener figure the artist has reached. Their name links to the artist's chart page; for the chart itself see <a href="artist-100.html">the Artist 100</a>, <a href="artist-100-movers.html">this week's movers</a>, <a href="artist-100-history.html">the week-by-week history</a> and <a href="charts-data.html">these rankings as CSV</a>.</p>
       <div class="article">
 ${moversHtml}        <h2>What the numbers mean</h2>
         <p><strong>Monthly listeners</strong> is not the same as streams. A listener counts once however many times they played the artist in the last 28 days, so an artist with a single huge song and an artist with a deep catalogue can show very different streams at a similar listener count. It is the figure Spotify prints on every artist page, which makes it the one Spotify number that can be compared across artists.</p>

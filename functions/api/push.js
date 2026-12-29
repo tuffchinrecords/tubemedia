@@ -61,7 +61,18 @@ export async function onRequest(context) {
   const { request, env } = context;
   const url = new URL(request.url);
   if (request.method === 'GET') {
-    if (url.searchParams.get('latest')) return json(await latestStory(request));
+    if (url.searchParams.get('latest')) {
+      /* the alert the last send announced, when there was one; otherwise the
+         newest story on the wires, for a push sent from outside this site */
+      try {
+        const DB = await table(env);
+        if (DB) {
+          const saved = await metaStore(DB).get('latest');
+          if (saved && saved.title && saved.url) return json(saved);
+        }
+      } catch (err) { /* fall back to the wires */ }
+      return json(await latestStory(request));
+    }
     const DB = await table(env);
     if (!DB) return json({ key: '', ready: false });
     const jwk = await ensureKeys(metaStore(DB));
@@ -105,10 +116,22 @@ export async function onRequest(context) {
     if (!want) return json({ ok: false, error: 'PUSH_SEND_KEY is not set on this deployment' }, 503);
     if (request.headers.get('x-push-key') !== want) return json({ error: 'Forbidden' }, 403);
     const store = metaStore(DB);
-    const newest = await latestStory(request);
+    /* a sender may name the alert (the weekly chart recap, say); without one
+       the newest story on the wires is announced */
+    const newest = (body.title && body.url)
+      ? {
+        id: 'custom|' + String(body.url) + '|' + String(body.title),
+        title: String(body.title),
+        body: String(body.body || 'New on Tube Media.'),
+        url: String(body.url)
+      }
+      : await latestStory(request);
     const seen = await store.get('seen');
     if (newest.id && newest.id === seen) return json({ ok: true, skipped: true, sent: 0 });
-    if (newest.id) await store.set('seen', newest.id);
+    if (newest.id) {
+      await store.set('seen', newest.id);
+      await store.set('latest', { title: newest.title, body: newest.body, url: newest.url });
+    }
     const jwk = await ensureKeys(store);
     const rows = (await DB.prepare('SELECT endpoint, sub FROM push_subs').all()).results || [];
     let sent = 0;

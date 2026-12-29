@@ -109,6 +109,7 @@ const MAIN_MENU = [
   ['guides.html', 'Guides'],
   ['news.html', 'News'],
   ['dancehall/index.html', 'Dancehall'],
+  ['search.html', 'Search'],
   ['about.html', 'About']
 ];
 
