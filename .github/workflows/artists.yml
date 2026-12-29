@@ -7,6 +7,7 @@ on:
     paths:
       - 'scripts/fetch-artists.mjs'
       - 'scripts/build-artists.mjs'
+      - 'scripts/build-spotify-top.mjs'
       - '.github/workflows/artists.yml'
   workflow_dispatch:
 
@@ -31,9 +32,12 @@ jobs:
       - name: Build an artist page for every artist on the chart
         run: node scripts/build-artists.mjs
 
+      - name: Rank the chart artists by Spotify monthly listeners
+        run: node scripts/build-spotify-top.mjs
+
       - name: Commit the chart if it changed
         run: |
-          git add dancehall/artists.json dancehall/artist-history.json dancehall/index.html dancehall/artist-100.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
+          git add dancehall/artists.json dancehall/artist-history.json dancehall/index.html dancehall/artist-100.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/spotify-top-20.html dancehall/spotify-top-20.json dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
           git add dancehall/artists 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "The chart is unchanged."
