@@ -1,0 +1,789 @@
+{
+ "updated": "2026-12-29",
+ "week": "Week of December 28, 2026",
+ "source": "https://kworb.net/spotify/listeners.html",
+ "sourceName": "Kworb — Spotify top artists by monthly listeners",
+ "note": "Monthly listeners are Spotify's own public figure for an artist, as aggregated by Kworb. Artists are the ones on the Tube Media Artist 100 chart.",
+ "items": [
+  {
+   "rank": 1,
+   "artist": "Sean Paul",
+   "slug": "sean-paul",
+   "chartRank": 1,
+   "listeners": 56919196,
+   "daily": 64827,
+   "peak": 64638835,
+   "kworbRank": 60
+  },
+  {
+   "rank": 2,
+   "artist": "Shaggy",
+   "slug": "shaggy",
+   "chartRank": 4,
+   "listeners": 24640726,
+   "daily": -13091,
+   "peak": 26789080,
+   "kworbRank": 372
+  },
+  {
+   "rank": 3,
+   "artist": "Bob Marley",
+   "slug": "bob-marley",
+   "chartRank": 2,
+   "listeners": 22013370,
+   "daily": 78787,
+   "peak": 29094145,
+   "kworbRank": 439
+  },
+  {
+   "rank": 4,
+   "artist": "Shenseea",
+   "slug": "shenseea",
+   "chartRank": 12,
+   "listeners": 8406985,
+   "daily": -49061,
+   "peak": 27045924,
+   "kworbRank": 1730
+  },
+  {
+   "rank": 5,
+   "artist": "UB40",
+   "slug": "ub40",
+   "chartRank": 22,
+   "listeners": 8074245,
+   "daily": 50752,
+   "peak": 10102238,
+   "kworbRank": 1830
+  },
+  {
+   "rank": 6,
+   "artist": "Charly Black",
+   "slug": "charly-black",
+   "chartRank": 24,
+   "listeners": 7796578,
+   "daily": 14101,
+   "peak": 7874868,
+   "kworbRank": 1904
+  },
+  {
+   "rank": 7,
+   "artist": "Skillibeng",
+   "slug": "skillibeng",
+   "chartRank": 23,
+   "listeners": 7528556,
+   "daily": -21669,
+   "peak": 25460164,
+   "kworbRank": 1983
+  },
+  {
+   "rank": 8,
+   "artist": "Damian Marley",
+   "slug": "damian-marley",
+   "chartRank": 7,
+   "listeners": 7481435,
+   "daily": -8157,
+   "peak": 8111816,
+   "kworbRank": 1999
+  },
+  {
+   "rank": 9,
+   "artist": "Beenie Man",
+   "slug": "beenie-man",
+   "chartRank": 6,
+   "listeners": 6267324,
+   "daily": -52539,
+   "peak": 7212902,
+   "kworbRank": 2479
+  },
+  {
+   "rank": 10,
+   "artist": "Stefflon Don",
+   "slug": "stefflon-don",
+   "chartRank": 56,
+   "listeners": 6182068,
+   "daily": 5253,
+   "peak": 9116108,
+   "kworbRank": 2517
+  },
+  {
+   "rank": 11,
+   "artist": "Spice",
+   "slug": "spice",
+   "chartRank": 11,
+   "listeners": 6162579,
+   "daily": -32254,
+   "peak": 6903168,
+   "kworbRank": 2526
+  },
+  {
+   "rank": 12,
+   "artist": "Busy Signal",
+   "slug": "busy-signal",
+   "chartRank": 19,
+   "listeners": 5903361,
+   "daily": 1924,
+   "peak": 8800744,
+   "kworbRank": 2676
+  },
+  {
+   "rank": 13,
+   "artist": "Luciano",
+   "slug": "luciano",
+   "chartRank": 79,
+   "listeners": 5765382,
+   "daily": -8863,
+   "peak": 9205446,
+   "kworbRank": 2738
+  },
+  {
+   "rank": 14,
+   "artist": "Ini Kamoze",
+   "slug": "ini-kamoze",
+   "chartRank": 60,
+   "listeners": 5489377,
+   "daily": 3500,
+   "peak": 6005448,
+   "kworbRank": 2878
+  },
+  {
+   "rank": 15,
+   "artist": "Inner Circle",
+   "slug": "inner-circle",
+   "chartRank": 92,
+   "listeners": 5427594,
+   "daily": 6105,
+   "peak": 7905281,
+   "kworbRank": 2913
+  },
+  {
+   "rank": 16,
+   "artist": "Sister Nancy",
+   "slug": "sister-nancy",
+   "chartRank": 38,
+   "listeners": 4118221,
+   "daily": -107,
+   "peak": 4218856,
+   "kworbRank": 3925
+  },
+  {
+   "rank": 17,
+   "artist": "Popcaan",
+   "slug": "popcaan",
+   "chartRank": 5,
+   "listeners": 4043186,
+   "daily": -1141,
+   "peak": 7142645,
+   "kworbRank": 4009
+  },
+  {
+   "rank": 18,
+   "artist": "Vybz Kartel",
+   "slug": "vybz-kartel",
+   "chartRank": 3,
+   "listeners": 3938379,
+   "daily": -6604,
+   "peak": 6352120,
+   "kworbRank": 4140
+  },
+  {
+   "rank": 19,
+   "artist": "Gyptian",
+   "slug": "gyptian",
+   "chartRank": 62,
+   "listeners": 3772654,
+   "daily": -8925,
+   "peak": 4685805,
+   "kworbRank": 4350
+  },
+  {
+   "rank": 20,
+   "artist": "YG Marley",
+   "slug": "yg-marley",
+   "chartRank": 14,
+   "listeners": 3739392,
+   "daily": 5561,
+   "peak": 20937982,
+   "kworbRank": 4392
+  },
+  {
+   "rank": 21,
+   "artist": "Stick Figure",
+   "slug": "stick-figure",
+   "chartRank": 28,
+   "listeners": 3529776,
+   "daily": -17040,
+   "peak": 7189417,
+   "kworbRank": 4663
+  },
+  {
+   "rank": 22,
+   "artist": "Collie Buddz",
+   "slug": "collie-buddz",
+   "chartRank": 50,
+   "listeners": 2978123,
+   "daily": -17278,
+   "peak": 3790904,
+   "kworbRank": 5574
+  },
+  {
+   "rank": 23,
+   "artist": "Chronixx",
+   "slug": "chronixx",
+   "chartRank": 42,
+   "listeners": 2831499,
+   "daily": -11875,
+   "peak": 3675962,
+   "kworbRank": 5863
+  },
+  {
+   "rank": 24,
+   "artist": "Chaka Demus & Pliers",
+   "slug": "chaka-demus-and-pliers",
+   "chartRank": 78,
+   "listeners": 2701920,
+   "daily": -3714,
+   "peak": 3361943,
+   "kworbRank": 6125
+  },
+  {
+   "rank": 25,
+   "artist": "Konshens",
+   "slug": "konshens",
+   "chartRank": 31,
+   "listeners": 2309594,
+   "daily": 1431,
+   "peak": 2761124,
+   "kworbRank": 7135
+  },
+  {
+   "rank": 26,
+   "artist": "Jimmy Cliff",
+   "slug": "jimmy-cliff",
+   "chartRank": 25,
+   "listeners": 2236558,
+   "daily": 7447,
+   "peak": 3631371,
+   "kworbRank": 7341
+  },
+  {
+   "rank": 27,
+   "artist": "SOJA",
+   "slug": "soja",
+   "chartRank": 35,
+   "listeners": 2195581,
+   "daily": -1338,
+   "peak": 2619917,
+   "kworbRank": 7470
+  },
+  {
+   "rank": 28,
+   "artist": "Protoje",
+   "slug": "protoje",
+   "chartRank": 16,
+   "listeners": 2101330,
+   "daily": -10047,
+   "peak": 2722842,
+   "kworbRank": 7756
+  },
+  {
+   "rank": 29,
+   "artist": "Barrington Levy",
+   "slug": "barrington-levy",
+   "chartRank": 29,
+   "listeners": 2031611,
+   "daily": 14054,
+   "peak": 2304332,
+   "kworbRank": 8031
+  },
+  {
+   "rank": 30,
+   "artist": "Rebelution",
+   "slug": "rebelution",
+   "chartRank": 41,
+   "listeners": 2020062,
+   "daily": -457,
+   "peak": 2328813,
+   "kworbRank": 8072
+  },
+  {
+   "rank": 31,
+   "artist": "Mavado",
+   "slug": "mavado",
+   "chartRank": 15,
+   "listeners": 1948313,
+   "daily": -11126,
+   "peak": 2425668,
+   "kworbRank": 8360
+  },
+  {
+   "rank": 32,
+   "artist": "Masicka",
+   "slug": "masicka",
+   "chartRank": 8,
+   "listeners": 1915307,
+   "daily": 654,
+   "peak": 2198689,
+   "kworbRank": 8492
+  },
+  {
+   "rank": 33,
+   "artist": "Buju Banton",
+   "slug": "buju-banton",
+   "chartRank": 10,
+   "listeners": 1885352,
+   "daily": -2656,
+   "peak": 2416515,
+   "kworbRank": 8610
+  },
+  {
+   "rank": 34,
+   "artist": "Gregory Isaacs",
+   "slug": "gregory-isaacs",
+   "chartRank": 43,
+   "listeners": 1882176,
+   "daily": -5001,
+   "peak": 2170050,
+   "kworbRank": 8626
+  },
+  {
+   "rank": 35,
+   "artist": "Byron Messia",
+   "slug": "byron-messia",
+   "chartRank": 45,
+   "listeners": 1846525,
+   "daily": -3977,
+   "peak": 3440023,
+   "kworbRank": 8792
+  },
+  {
+   "rank": 36,
+   "artist": "Wayne Wonder",
+   "slug": "wayne-wonder",
+   "chartRank": 67,
+   "listeners": 1763282,
+   "daily": -13762,
+   "peak": 1912023,
+   "kworbRank": 9157
+  },
+  {
+   "rank": 37,
+   "artist": "J Boog",
+   "slug": "j-boog",
+   "chartRank": 95,
+   "listeners": 1715167,
+   "daily": -2767,
+   "peak": 2148600,
+   "kworbRank": 9412
+  },
+  {
+   "rank": 38,
+   "artist": "Mr. Vegas",
+   "slug": "mr-vegas",
+   "chartRank": 53,
+   "listeners": 1681699,
+   "daily": -3794,
+   "peak": 1926226,
+   "kworbRank": 9565
+  },
+  {
+   "rank": 39,
+   "artist": "Peter Tosh",
+   "slug": "peter-tosh",
+   "chartRank": 55,
+   "listeners": 1635690,
+   "daily": -3722,
+   "peak": 2095205,
+   "kworbRank": 9799
+  },
+  {
+   "rank": 40,
+   "artist": "Kranium",
+   "slug": "kranium",
+   "chartRank": 26,
+   "listeners": 1618620,
+   "daily": -2167,
+   "peak": 2217603,
+   "kworbRank": 9876
+  },
+  {
+   "rank": 41,
+   "artist": "Aidonia",
+   "slug": "aidonia",
+   "chartRank": 30,
+   "listeners": 1579150,
+   "daily": -7735,
+   "peak": 1688536,
+   "kworbRank": 10119
+  },
+  {
+   "rank": 42,
+   "artist": "Sizzla",
+   "slug": "sizzla",
+   "chartRank": 20,
+   "listeners": 1419956,
+   "daily": -7246,
+   "peak": 1910025,
+   "kworbRank": 11071
+  },
+  {
+   "rank": 43,
+   "artist": "Alborosie",
+   "slug": "alborosie",
+   "chartRank": 66,
+   "listeners": 1410667,
+   "daily": -7557,
+   "peak": 1681753,
+   "kworbRank": 11140
+  },
+  {
+   "rank": 44,
+   "artist": "Ziggy Marley",
+   "slug": "ziggy-marley",
+   "chartRank": 13,
+   "listeners": 1387802,
+   "daily": -5316,
+   "peak": 2173266,
+   "kworbRank": 11281
+  },
+  {
+   "rank": 45,
+   "artist": "Steel Pulse",
+   "slug": "steel-pulse",
+   "chartRank": 64,
+   "listeners": 1374099,
+   "daily": 280,
+   "peak": 2397182,
+   "kworbRank": 11383
+  },
+  {
+   "rank": 46,
+   "artist": "Teejay",
+   "slug": "teejay",
+   "chartRank": 44,
+   "listeners": 1348696,
+   "daily": 3908,
+   "peak": 1555642,
+   "kworbRank": 11561
+  },
+  {
+   "rank": 47,
+   "artist": "Toots & The Maytals",
+   "slug": "toots-and-the-maytals",
+   "chartRank": 68,
+   "listeners": 1342170,
+   "daily": -459,
+   "peak": 1848845,
+   "kworbRank": 11600
+  },
+  {
+   "rank": 48,
+   "artist": "Stephen Marley",
+   "slug": "stephen-marley",
+   "chartRank": 21,
+   "listeners": 1298024,
+   "daily": -10410,
+   "peak": 1826059,
+   "kworbRank": 11948
+  },
+  {
+   "rank": 49,
+   "artist": "Christopher Martin",
+   "slug": "christopher-martin",
+   "chartRank": 46,
+   "listeners": 1289912,
+   "daily": -1533,
+   "peak": 1381560,
+   "kworbRank": 12006
+  },
+  {
+   "rank": 50,
+   "artist": "Tarrus Riley",
+   "slug": "tarrus-riley",
+   "chartRank": 48,
+   "listeners": 1220627,
+   "daily": 1300,
+   "peak": 1280238,
+   "kworbRank": 12622
+  },
+  {
+   "rank": 51,
+   "artist": "Shatta Wale",
+   "slug": "shatta-wale",
+   "chartRank": 40,
+   "listeners": 1182581,
+   "daily": 4718,
+   "peak": 1480307,
+   "kworbRank": 12975
+  },
+  {
+   "rank": 52,
+   "artist": "Maxi Priest",
+   "slug": "maxi-priest",
+   "chartRank": 72,
+   "listeners": 1180155,
+   "daily": -11908,
+   "peak": 1239467,
+   "kworbRank": 13000
+  },
+  {
+   "rank": 53,
+   "artist": "Max Romeo",
+   "slug": "max-romeo",
+   "chartRank": 93,
+   "listeners": 1146074,
+   "daily": -9,
+   "peak": 1391427,
+   "kworbRank": 13342
+  },
+  {
+   "rank": 54,
+   "artist": "Alkaline",
+   "slug": "alkaline",
+   "chartRank": 9,
+   "listeners": 1124184,
+   "daily": 4925,
+   "peak": 1198186,
+   "kworbRank": 13547
+  },
+  {
+   "rank": 55,
+   "artist": "Valiant",
+   "slug": "valiant",
+   "chartRank": 18,
+   "listeners": 1109399,
+   "daily": 1852,
+   "peak": 1237634,
+   "kworbRank": 13718
+  },
+  {
+   "rank": 56,
+   "artist": "Dexta Daps",
+   "slug": "dexta-daps",
+   "chartRank": 33,
+   "listeners": 1086117,
+   "daily": 1627,
+   "peak": 1174416,
+   "kworbRank": 13980
+  },
+  {
+   "rank": 57,
+   "artist": "Jah Cure",
+   "slug": "jah-cure",
+   "chartRank": 57,
+   "listeners": 1071027,
+   "daily": -200,
+   "peak": 1145812,
+   "kworbRank": 14145
+  },
+  {
+   "rank": 58,
+   "artist": "Capleton",
+   "slug": "capleton",
+   "chartRank": 27,
+   "listeners": 996543,
+   "daily": -2369,
+   "peak": 1240249,
+   "kworbRank": 14998
+  },
+  {
+   "rank": 59,
+   "artist": "Gentleman",
+   "slug": "gentleman",
+   "chartRank": 65,
+   "listeners": 927447,
+   "daily": -8805,
+   "peak": 1526497,
+   "kworbRank": 15986
+  },
+  {
+   "rank": 60,
+   "artist": "Dennis Brown",
+   "slug": "dennis-brown",
+   "chartRank": 73,
+   "listeners": 901026,
+   "daily": -1603,
+   "peak": 1215186,
+   "kworbRank": 16349
+  },
+  {
+   "rank": 61,
+   "artist": "Tommy Lee Sparta",
+   "slug": "tommy-lee-sparta",
+   "chartRank": 32,
+   "listeners": 825297,
+   "daily": 1120,
+   "peak": 867794,
+   "kworbRank": 17510
+  },
+  {
+   "rank": 62,
+   "artist": "Lila Ike",
+   "slug": "lila-ike",
+   "chartRank": 63,
+   "listeners": 810686,
+   "daily": -4251,
+   "peak": 1092955,
+   "kworbRank": 17754
+  },
+  {
+   "rank": 63,
+   "artist": "Cutty Ranks",
+   "slug": "cutty-ranks",
+   "chartRank": 90,
+   "listeners": 794149,
+   "daily": 2058,
+   "peak": 876553,
+   "kworbRank": 18082
+  },
+  {
+   "rank": 64,
+   "artist": "Yellowman",
+   "slug": "yellowman",
+   "chartRank": 80,
+   "listeners": 783036,
+   "daily": 25741,
+   "peak": 824140,
+   "kworbRank": 18282
+  },
+  {
+   "rank": 65,
+   "artist": "Kraff Gad",
+   "slug": "kraff",
+   "chartRank": 83,
+   "listeners": 763849,
+   "daily": 4609,
+   "peak": 791744,
+   "kworbRank": 18684
+  },
+  {
+   "rank": 66,
+   "artist": "Skip Marley",
+   "slug": "skip-marley",
+   "chartRank": 69,
+   "listeners": 751718,
+   "daily": -6576,
+   "peak": 1789822,
+   "kworbRank": 18919
+  },
+  {
+   "rank": 67,
+   "artist": "Skeng",
+   "slug": "skeng",
+   "chartRank": 39,
+   "listeners": 740709,
+   "daily": 1412,
+   "peak": 2734142,
+   "kworbRank": 19117
+  },
+  {
+   "rank": 68,
+   "artist": "Ky-Mani Marley",
+   "slug": "ky-mani-marley",
+   "chartRank": 94,
+   "listeners": 710872,
+   "daily": -7544,
+   "peak": 951458,
+   "kworbRank": 19709
+  },
+  {
+   "rank": 69,
+   "artist": "Shabba Ranks",
+   "slug": "shabba-ranks",
+   "chartRank": 70,
+   "listeners": 709274,
+   "daily": 1998,
+   "peak": 837710,
+   "kworbRank": 19748
+  },
+  {
+   "rank": 70,
+   "artist": "Kabaka Pyramid",
+   "slug": "kabaka-pyramid",
+   "chartRank": 59,
+   "listeners": 687779,
+   "daily": -121,
+   "peak": 875540,
+   "kworbRank": 20234
+  },
+  {
+   "rank": 71,
+   "artist": "Demarco",
+   "slug": "demarco",
+   "chartRank": 86,
+   "listeners": 678896,
+   "daily": 1451,
+   "peak": 684349,
+   "kworbRank": 20437
+  },
+  {
+   "rank": 72,
+   "artist": "Anthony B",
+   "slug": "anthony-b",
+   "chartRank": 51,
+   "listeners": 678003,
+   "daily": -2358,
+   "peak": 964069,
+   "kworbRank": 20462
+  },
+  {
+   "rank": 73,
+   "artist": "Beres Hammond",
+   "slug": "beres-hammond",
+   "chartRank": 34,
+   "listeners": 659866,
+   "daily": 4061,
+   "peak": 841999,
+   "kworbRank": 20861
+  },
+  {
+   "rank": 74,
+   "artist": "Stonebwoy",
+   "slug": "stonebwoy",
+   "chartRank": 49,
+   "listeners": 637705,
+   "daily": 8655,
+   "peak": 1245757,
+   "kworbRank": 21415
+  },
+  {
+   "rank": 75,
+   "artist": "Julian Marley",
+   "slug": "julian-marley",
+   "chartRank": 58,
+   "listeners": 635556,
+   "daily": 11460,
+   "peak": 783016,
+   "kworbRank": 21487
+  },
+  {
+   "rank": 76,
+   "artist": "Morgan Heritage",
+   "slug": "morgan-heritage",
+   "chartRank": 47,
+   "listeners": 531007,
+   "daily": 631,
+   "peak": 631140,
+   "kworbRank": 24332
+  },
+  {
+   "rank": 77,
+   "artist": "Marcia Griffiths",
+   "slug": "marcia-griffiths",
+   "chartRank": 87,
+   "listeners": 525981,
+   "daily": -558,
+   "peak": 701595,
+   "kworbRank": 24495
+  },
+  {
+   "rank": 78,
+   "artist": "Chronic Law",
+   "slug": "chronic-law",
+   "chartRank": 36,
+   "listeners": 501671,
+   "daily": -1519,
+   "peak": 622680,
+   "kworbRank": 25291
+  }
+ ]
+}
