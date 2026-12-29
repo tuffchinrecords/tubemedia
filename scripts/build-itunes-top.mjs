@@ -114,7 +114,7 @@ const main = async () => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dancehall ${names} on iTunes & Apple Music — ranked</title>
 <meta name="description" content="The dancehall and reggae artists on the Artist 100 chart ranked on Apple's stores: their iTunes and Apple Music chart points from Kworb's Global Digital Artist Ranking, updated daily.">
-<meta name="keywords" content="dancehall itunes, dancehall apple music, dancehall top 100 itunes, reggae itunes chart, apple music dancehall chart, dancehall artists ranking 2026, tube media">
+<meta name="keywords" content="dancehall itunes, dancehall apple music, dancehall top 100 itunes, reggae itunes chart, apple music dancehall chart, dancehall artists ranking 2026">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">

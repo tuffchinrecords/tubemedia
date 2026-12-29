@@ -140,7 +140,7 @@ const main = async () => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dancehall ${names} on Spotify — most monthly listeners, ranked</title>
 <meta name="description" content="The ${list.length} dancehall and reggae artists on the Artist 100 chart with the most monthly listeners on Spotify, ranked from No. 1 with their listener counts, daily change and peak, updated daily.">
-<meta name="keywords" content="dancehall top 100, dancehall spotify, dancehall artists spotify listeners, reggae spotify monthly listeners, most streamed dancehall artists, dancehall chart, spotify dancehall 2026, tube media">
+<meta name="keywords" content="dancehall top 100, dancehall spotify, dancehall artists spotify listeners, reggae spotify monthly listeners, most streamed dancehall artists, dancehall chart, spotify dancehall 2026">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">

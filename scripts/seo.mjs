@@ -567,6 +567,9 @@ for (const rel of files) {
   const file = path.join(ROOT, rel);
   let html = await readFile(file, 'utf8');
   const before = html;
+  /* an old address that only redirects to the current page stays bare: no
+     script, no schema, nothing for a crawler to read on the way through */
+  if (/http-equiv="refresh"/i.test(html)) continue;
   const notFound = /data-page="not-found"/.test(html);
   const prefix = notFound ? '/' : '../'.repeat(Math.max(0, rel.split('/').length - 1));
   html = addLinks(html, 'Tools', TOOLS, prefix, null);
