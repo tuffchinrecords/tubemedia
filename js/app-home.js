@@ -902,7 +902,7 @@
     }
 
     /* 3. inside the reading: an in-article unit two paragraphs in, a second
-       one seven paragraphs later on a long piece, and an end unit on a page
+       one five paragraphs later on a long piece, and an end unit on a page
        that carries no box at all. Four boxes is the ceiling on any page, so
        the ads never outnumber the content. No ads on privacy, terms, contact,
        search or the couples app. */
@@ -922,7 +922,7 @@
       watch(box, ADSENSE_INARTICLE, true);
     };
     if (paras.length >= 4) addInArticle(paras[1]);
-    if (paras.length >= 9) addInArticle(paras[6]);
+    if (paras.length >= 8) addInArticle(paras[5]);
     if (slotOk && boxes === 0 && paras.length >= 3) {
       const box = document.createElement('aside');
       box.className = 'ad-slot';
