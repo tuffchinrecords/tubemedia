@@ -1894,6 +1894,7 @@
   if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
   if (page === 'speed') initSpeedTest();
+  if (page === 'search') initSearch();
   if (page === 'dancehall') { initSlider(); initArtistChart(); }
   initVideoEmbed();
   initCopy();
