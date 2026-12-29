@@ -173,7 +173,7 @@
    "listeners": 4047220,
    "daily": 4034,
    "peak": 7142645,
-   "kworbRank": 4014
+   "kworbRank": 4015
   },
   {
    "rank": 18,
@@ -193,17 +193,17 @@
    "listeners": 3780940,
    "daily": 8286,
    "peak": 4685805,
-   "kworbRank": 4342
+   "kworbRank": 4341
   },
   {
    "rank": 20,
    "artist": "YG Marley",
    "slug": "yg-marley",
    "chartRank": 14,
-   "listeners": 3739392,
-   "daily": 5561,
+   "listeners": 3747072,
+   "daily": 7680,
    "peak": 20937982,
-   "kworbRank": 4391
+   "kworbRank": 4383
   },
   {
    "rank": 21,
@@ -230,10 +230,10 @@
    "artist": "Chronixx",
    "slug": "chronixx",
    "chartRank": 42,
-   "listeners": 2831499,
-   "daily": -11875,
+   "listeners": 2829462,
+   "daily": -2037,
    "peak": 3675962,
-   "kworbRank": 5863
+   "kworbRank": 5868
   },
   {
    "rank": 24,
@@ -243,7 +243,7 @@
    "listeners": 2706072,
    "daily": 4152,
    "peak": 3361943,
-   "kworbRank": 6118
+   "kworbRank": 6120
   },
   {
    "rank": 25,
@@ -260,10 +260,10 @@
    "artist": "Jimmy Cliff",
    "slug": "jimmy-cliff",
    "chartRank": 25,
-   "listeners": 2236558,
-   "daily": 7447,
+   "listeners": 2245712,
+   "daily": 9154,
    "peak": 3631371,
-   "kworbRank": 7339
+   "kworbRank": 7314
   },
   {
    "rank": 27,
@@ -303,7 +303,7 @@
    "listeners": 2020062,
    "daily": -457,
    "peak": 2328813,
-   "kworbRank": 8069
+   "kworbRank": 8068
   },
   {
    "rank": 31,

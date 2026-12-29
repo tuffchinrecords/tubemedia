@@ -931,6 +931,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/dancehall/posts/artist-100-recap-2026-12-28.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/dancehall/posts/caribbeanlife-new-book-of-micah-riddim-features-dancehall-heavyweights-2026-12-28.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -1555,18 +1561,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://youtubemedia.com/dancehall/itunes-top-100.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/spotify-top-100.html</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/dancehall/artists/aidonia.html</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -2165,6 +2159,18 @@
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/itunes-top-100.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/spotify-top-100.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://youtubemedia.com/dancehall/tuffchin.html</loc>
