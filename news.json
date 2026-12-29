@@ -1,6 +1,441 @@
 {
-  "generatedAt": "2026-12-29T12:33:19.921Z",
+  "generatedAt": "2026-12-29T21:10:43.051Z",
   "items": [
+    {
+      "title": "Cardboard – AI Video Editor, Prompt-Based Editing & Automatic Captions",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNa2FZbWp3bGdaWlhLeF9tek9qZnV2WDd1ZkhXd2VsaF9lcWduMGxPWWIxdUNWRkZjdFZsNjN0Yl9Uc2xuTEYtQUZDakZTV3pHTkM2ek5wV1lzMVNjZFBydDh6a2FXbE9iZnBXdUJMZnp0TVltTU9lampNQm53UG4zTTlLWFpSOXJ5Z1Zob0RSdUpqZw?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 20:46:15 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "VidRush – AI Video Production Platform, Automated Scripting & Video Editing",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOXy16TEdjSDk3bTZvRXdGWEN6QmUxd3NTa3lBZkZOaTRuWFVqcFVXYWluV2xHZ3pFTVAxRWp4eG1ITWhNVUk4MzRRRUlaSlVMemVUMHVvUk1Jb1VETlk3TVo2OGtSUjFtcGFTd2huSFU4QVZGUDlJVVVfcF9qMWJtcEQ5N2RacGFyMHYxY0wxWTh6Q3J0NUlrUg?oc=5",
+      "source": "quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 20:40:11 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "PIPPA – AI Video Production Platform, Storyboarding & Scene-by-Scene Editing",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOYmx0M1c2eTFQSE9VTkdXNEVmV21jTUN0WExDTnpTSGQ3Wmd2QWNuNTVMdGJiUWF0ZkRoNUtVY0NwcFNGUjExYWhUT3NDUXJ4RDRoQ01IaFJFVFIxeVpJUzhIV3hneVIwb2ZyVVE0MGVUYUNtbmxUdjVWQndva01MdjZLZG9tQUVSMnhicFJiOVctdC1Rcmt2VUFB?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 20:35:43 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "link": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 20:15:00 +0000",
+      "excerpt": "XPeng founder and CEO Xiaopeng He told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+      "body": [
+        "Chinese electric vehicle maker XPeng is betting that humanoid robots will be bigger than its car business — and sooner than some might expect.",
+        "XPeng founder and CEO Xiaopeng He told TechCrunch in an exclusive interview that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+        "It’s an ambitious aim for the automaker as it enters the humanoid robotics market, a nascent industry that has become increasingly crowded with startups and larger companies, including Chinese rivals, that are already producing robots. XPeng plans to begin mass production of its IRON humanoid robot in January 2027.",
+        "XPeng’s push into robotics isn’t a recent pivot. The company began investing in the field in 2018 and has developed several generations of robots, including quadruped and bipedal machines, He said. Over the past three to four years, XPeng has developed its autonomous driving technology alongside its physical AI architecture, which is shared by its vehicles and humanoid robots, the CEO told TechCrunch.",
+        "While its experience in autonomous driving will give it an edge in humanoid robotics, the founder expects that relationship to reverse in the next few years as humanoid robotics advances. The two share underlying technologies, including vision-language-action (VLA) systems and computing infrastructure, although the data needed to train them differs, according to He.",
+        "“Actually, 75% of the auto technologies can be used in humanoid robots,” including capabilities in navigation, obstacle avoidance, and AI computing, He told TechCrunch.",
+        "Humanoid robots require a broader range of capabilities than cars, from walking and handling objects to interacting with people. Advances in robotics could eventually find their way back into XPeng’s vehicles, He added.",
+        "When asked about XPeng’s in-house AI chips , He said the company develops chips tailored to the computing needs of vehicles and humanoid robots, an approach intended to speed up development and improve performance.",
+        "XPeng aims to begin mass production of IRON in January. Nearly two years ago, the CEO identified 2027 as a realistic production target because he expected the motion control systems and software of the company’s humanoid robots to be sufficiently safe and reliable by then.",
+        "“[Humanoid robots] will be our third growth driver,” He told TechCrunch, adding that cars remain the company’s core business, followed by international expansion.",
+        "The CEO said XPeng’s approach differs from that of peers such as Unitree, AgiBot, and Tesla because the company develops AI, data systems, hardware, and software together.",
+        "XPeng is also designing IRON to perform everyday tasks without remote control or preprogrammed instructions, with a softer, more human-like body intended for interactions with people in commercial settings."
+      ],
+      "post": "posts/techcrunch-xpeng-ceo-says-humanoid-robots-could-become-2026-12-29.html"
+    },
+    {
+      "title": "YouArt – AI Creative Studio, Image and Video Generation & Workflow Automation",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV3RJV05YdWZCejdhNFFhNWRWbF9UTHgzdl9hTDhhRkllQUJsVmhtM1NNTHZ6U3pNX0Ewb1hFRXJrOE9HQ3A4YzMybzNfWXVXWF9uZ1JRREM3R29uZC02b3lVTU1VYTdkaHpxTmlIaFdNLXIydkR6aUlRbmpDZFh3UG8tbWlyTlV2MEl2TFJPYm5MSk8zTlJydERPcw?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 19:53:11 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Bandar Apna Dost: 619 AI Videos on YouTube Now Down to 93",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOLUs1QlE3dDJGN2VMakg1NC1VN19BT1kyZjcwVDZ3Z2R5aUpVQjhwdEFoOTRhN0lUbnRQdUJEcGlvZ1JPWE4wQkhXVDJpak1YV3BBeEo1M203aGNvZHVhOVZrS1h1VTl3QUp0Rml1Z1JsQlhBUktManBYSGh0S280OU1HMnozWlY4dXpUR0dET3AxN0Y1YVJ6NGxENUZPUUFrTzhJeWdTMldWVk9KNFdxWWln0gGyAUFVX3lxTE4tSzVCUTd0MkY3ZUxqSDU0LVU3X0FPWTJmNzBUNndnZHlpSlVCOHB0QWg5NGE3SVRudFB1QkRwaW9nUk9YTjBCSFdUMmlqTVhXcEF4SjUzbTdoY29kdWE5VmtLWHVVOXdBSnRGaXVnUmxCWEFSS0xqcFhIaHRLbzQ5TUcyejNaVjh1elRHR0RPcDE3RjVhUno0bEQ1Rk9RQWtPOEl5Z1MyV1ZWT0o0V3FZaWc?oc=5",
+      "source": "Buzzincontent",
+      "category": "instagram",
+      "date": "Tue, 29 Dec 2026 19:44:34 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Black AI Movies Are Pulling Millions of Views on YouTube",
+      "link": "https://www.thehypemagazine.com/2026/12/07/black-ai-movies-millions-youtube-views/",
+      "source": "The Hype Magazine",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 19:38:36 GMT",
+      "excerpt": "Black AI movies are gaining millions of YouTube views. Explore the creators, potential earnings and what this means for Black Hollywood.",
+      "body": [
+        "Black AI movies have officially sent me down a rabbit hole.",
+        "I was scrolling through YouTube when I came across a movie titled The Millionaire’s Grandma Chose the Delivery Girl . Admittedly, it sounded like something I would stumble across while looking for something to watch on Tubi.",
+        "Then I noticed two things underneath the video.",
+        "I looked at the running time. One hour, 51 minutes and 43 seconds.",
+        "Naturally, I wanted to see what else this channel had released.",
+        "Another movie had accumulated 4.5 million views in four weeks. A different production company had generated 2.5 million views on a movie about a billionaire giving a poor girl his unlimited black card.",
+        "Somewhere between clicking on these movies and reading their descriptions, I realized an entire entertainment ecosystem had developed right underneath our noses.",
+        "While Hollywood continues debating the future of artificial intelligence, independent creators are already using the technology to produce movies, build audiences and potentially generate substantial revenue.",
+        "And judging by these numbers, somebody has been busy.",
+        "Fate Comes Back is one of the channels benefiting from this growing appetite for online dramas.",
+        "Its movie The Millionaire’s Grandma Chose the Delivery Girl surpassed 10.1 million YouTube views by December 1, according to historical view data .",
+        "Between November 26 and December 1 alone, the movie added approximately 769,000 views. Think about that for a second."
+      ],
+      "post": "posts/thehypemagazine-black-ai-movies-are-pulling-millions-of-2026-12-29.html"
+    },
+    {
+      "title": "Detty December: LivDot to stream BNXN, Ruger, Oxlade, Fola concerts, other events worldwide",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV3hsTXA3Z0tqRjJBdjNwTXBwczVaR1hlWEpfdUE2WVhMdzFQVmw3bHNKcTIxdlNvMU9YZjh6QWYxZmNUMTlWYXJpeXkwVGlXRTBSV2JLYkxRZTBBYXNQUlREQTMzQTNyZTFrZ0tORF9NanNNNWVnMUxmRHpsb0VvVXc0cEY5bDRlWTZTdjZ3eWpzMTFHY0NkM1RyUDJVYUt4ZWhVZWJfdUhrNUxac1E?oc=5",
+      "source": "LEADERSHIP Newspapers",
+      "category": "instagram",
+      "date": "Tue, 29 Dec 2026 19:34:55 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "AI Watermarks Explained: How to Check for Them and How to Remove Them",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9jYnJDd21NTU5hQ2dfQ05xLUpVX2U3aVU0WGI0NFF1UXFpMnAwQTlZVzFCZDJHQkg2LUNIM1FSUTB3b0g3elVjQg?oc=5",
+      "source": "Fello AI",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 18:49:09 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "What Are YouTube’s Biggest Podcasts Talking About? Harvard Researchers Used AI To Find Out",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYzFJTGYzNVpySFAzeUZkVFYxYUVNNXhWWnZmdk1tb3NwMFNieDFwMDltMnNIdGlBX21uTGp6UE5MeGtOZTJnLVdYUzNxb3lTQVM2aEV3VkxtRE1fV3M2YmJSTkt6ZU9JOUtvS1BqanR1eW9fNTRJbmpXbXhGS1c1OXByMmNXaG1pV2FFSWUzaG9SY2w4ZTVSR0hETUloZmtKZy1WYVJWcmRsQ1JUMlppQk5KTEw2a1htdmFERV96SmVLSUdpcHpTdzctNTZvNTRWTF9WV1VvY0w?oc=5",
+      "source": "Forbes",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 18:41:26 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "YouTube leads global AI citations despite Reddit’s unexpectedly broad reach across answer engines",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBOVzBnUUN4X2VuYTlZYnoxa0xia2lyWTRPcjEtRElpVWljLUNXZGFpbXVYbmhZdk1WbHJSZkx6b3hQZlhCbDlRREkwUUJvMUQ4Qmsyd1hscUFXeTlPSVliVnRYQ2NjMjBqdEwxYnVLWkhQZG5HUzJ1My03VQ?oc=5",
+      "source": "Marketing4eCommerce",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 18:23:15 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Fotor Introduces AI Video Clipper for Easier and Faster Long Video Repurposing",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPOUtZMUN3RkJkNmRyM2RRV3pzNU1YbzZ5SFM3blZGd0VlYTd0RmtzWVRpd3BFc1BqeGFnOXVISGl5SDRPb0VHMjRvend5RWFybzRqNHhTUlkxbEpmWEEybm5jNWlPaE00b2tNc3Nnb1BfYjlhV1dhXzlCWjdDaWROWV85TGw0SHkwTGQ0SDNXMEhNT2ZsRzRMVVNyTU9FZTB1NE03YWlsLXNUUklfTXFHd0ZLOFR3d05mdC1BbQ?oc=5",
+      "source": "EIN News",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 18:15:00 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "The Top 10 Social Media Sites & Platforms",
+      "link": "https://www.searchenginejournal.com/social-media/the-top-10-social-media-sites-platforms/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Tue, 29 Dec 2026 18:00:03 +0000",
+      "excerpt": "Compare the biggest social media networks by user reach, monetization power, and opportunities for brand growth.",
+      "body": [
+        "Compare the top 10 social media platforms by confirmed user counts, active user index, ad reach, and revenue, with figures updated for December 2026.",
+        "There are 5.81 billion social media users worldwide (an increase of 2.7% YoY), which is 69.7% of the global population ( 8.33 billion people living on Earth).",
+        "The majority of people on earth use social platforms to either connect with friends and loved ones, grow their businesses, or consume news, information, and entertainment. Social media shapes and influences opinions and trends, and is controversially instrumental in swaying elections .",
+        "Wherever users are, marketers will follow, and social media is a huge opportunity to connect with a highly targeted audience.",
+        "With the decline of organic traffic from Google and the advance of AI search, social media is an integral channel in an online brand visibility strategy. Nurturing an engaged audience can be all-consuming, so being aware of the social media platform nuances and focusing on just one or two core social channels can deliver better results than trying to be everywhere at once.",
+        "As a guide, we have collated the leading social media platforms and an overview of their active users, their core audience, and the types of businesses that might find them most useful.",
+        "Updated December 2026. Sources below. *YouTube, Snapchat, Pinterest, and Reddit report ad reach for selected markets only. **LinkedIn bases ad reach on registered members.",
+        "YouTube continues to hold the crown as the dominant original video social media platform. Its potential advertising audience reaches 2.77 billion users and an active user index of 96.2.",
+        "According to Alphabet&rsquo;s Q2 2026 earnings, YouTube ads generated over $11 billion in revenue in Q2 2026. It&rsquo;s worth noting that that number does not include revenue from non-advertising sources, which include subscription revenues from services like YouTube TV and YouTube Premium.",
+        "From long-form video storytelling to YouTube Shorts, the platform&rsquo;s TikTok rival, YouTube provides plenty of opportunities for brands to engage in visual storytelling and reach new audiences.",
+        "According to the company, it&rsquo;s a very powerful marketing tool. The platform&rsquo;s advertising audience reached 2.77 billion users in October 2026, making it first place in DataReportal&rsquo;s ranking of social media platforms by reported ad reach.",
+        "Brands looking to advertise video content internationally cannot afford to skip this platform. Whether you&rsquo;re into beauty tutorials, gaming streams, education content, or DIY hacks, YouTube has it all ."
+      ],
+      "post": "posts/searchenginejournal-the-top-10-social-media-sites-platforms-2026-12-29.html"
+    },
+    {
+      "title": "IIT Madras’ XTIC invites young creators to showcase AI-powered films and immersive XR stories at ‘GenXR Reel 2027’",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQcXMtUTh1S291bVMtSGZ4Y1ZmYjhSS0FsakhhRm5FYXQwaTNmY0dOVzNDNWc0MXpRM0paRzN2VVM3SkJIcFhDOXUycG5iTHBZQldZYmdvR2F0ejVHLUJGMm92RWVCY0RGdE50V195aU83SlFPNUF0Z1JyNkFqQ1g5SmN0UEU5MEVZWUNnazVNTnJIUUNlSW9ZVEQxQ3A2dlNpbTVPellFNTFSa3ZjeGZKbGNoSWc2dHBJZ1YtRDVwTzJ3eTNaaWNLeFhpM1Z4LTVmZTY5V1FYeGFXczhwTlE?oc=5",
+      "source": "India Education Diary",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 17:07:16 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Why Musicians Need To Give Fans More Reasons To Stay On YouTube",
+      "link": "https://www.thatericalper.com/2026/12/29/why-musicians-need-to-give-fans-more-reasons-to-stay-on-youtube/",
+      "source": "That Eric Alper",
+      "category": "youtube",
+      "date": "Tue, 29 Dec 2026 16:27:37 GMT",
+      "excerpt": "",
+      "body": [
+        "A musician who uploads a music video every six months is asking YouTube to build an audience around roughly eight minutes of new content a year. That’s a difficult business proposition for a platform whose entire existence depends on keeping people watching.",
+        "With YouTube reportedly doubling its watch-hour requirements for monetization and tightening Shorts payouts, independent artists have another reason to reconsider how they’re using the platform. The musicians best positioned to benefit will be those who understand the difference between promoting a song and building a channel people genuinely want to spend time with.",
+        "For years, musicians have treated YouTube as somewhere to put their music videos. Upload the single, share the link on social media, watch the numbers for a week and move on to the next release.",
+        "Imagine if a television network operated like that.",
+        "Under the announced changes, beginning February 1, 2027, YouTube is raising the threshold for new creators seeking full advertising revenue through its Partner Program from 4,000 to 8,000 qualified public watch hours within 12 months. The alternative Shorts eligibility requirement is increasing from 10 million to 20 million qualified views within 90 days. Existing creators also face a rolling 10 million Shorts views requirement to continue receiving revenue from the Shorts Creator Pool.",
+        "That’s a substantial change for independent musicians.",
+        "YouTube says its Partner Program has remained largely unchanged since 2018, despite enormous growth across the platform. The company has paid more than $100 billion to creators, artists and media companies over the past four years and says the changes will allow it to invest in new programs supporting creator growth.",
+        "There’s also a commercial explanation worth considering.",
+        "YouTube sells attention. The longer somebody remains on the platform, the more opportunities YouTube has to deliver advertising, recommend additional videos and demonstrate the value of a Premium subscription. A musician who attracts 100,000 viewers for 20 seconds creates a very different commercial opportunity from somebody who attracts 100,000 viewers for 20 minutes.",
+        "YouTube has a financial incentive to cultivate channels that consistently attract engaged audiences.",
+        "The company is also competing with Netflix, traditional television, TikTok, Instagram and practically every other entertainment platform for people’s time. YouTube has become a destination for watching full-length programming on television screens, with podcasts, documentaries, concerts, interviews and educational programming increasingly occupying the territory once controlled by television networks.",
+        "YouTube wants people settling onto the couch and spending an entire evening on its platform."
+      ],
+      "post": "posts/thatericalper-why-musicians-need-to-give-fans-more-2026-12-29.html"
+    },
+    {
+      "title": "Solara AI – Short-Form Video Editor, Automatic Captions & Social Media Scheduling",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUGJ0cjVHSHhoSkU5TlV6bGEtWjVoRExUMUFGRmRwcXJObkFQOUstX0d6NXhNQng0ZkJqeWtkTUJxODM0NHJiV2VNdlpYaFhndXZKUkVndEdUZ3dDMXcxNWI2WWlNRXk0NTQ5UElFRGZvWWVFeFNCRUtxYVZQY29KYmJ6RTdvUzB0akk1Y1dXLUw1cE5IRmxWV1RuNGdFaW5f?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 16:20:13 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+      "link": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 16:05:00 +0000",
+      "excerpt": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
+      "body": [
+        "No company has capitalized on the AI revolution more dramatically than Nvidia. Its revenue, profitability, and cash reserves have skyrocketed since the introduction of ChatGPT over four years ago — and the many competitive generative AI services that have launched since.",
+        "That’s why when Nvidia found itself embroiled in crisis at the end of 2026, the reverberations extended far beyond the company itself. Nvidia’s high-performance GPUs power the most influential technology companies in the world, but its ballooning fortunes have also supplied AI startups with hefty investments that accelerate the industry’s momentum.",
+        "After news broke of CEO Jensen Huang’s affair with a woman who the U.S. government believes is a Chinese spy, Nvidia’s seemingly invincible stock took a nose dive, declining about 40% from its peak in October to the end of 2026. But even as Huang testified in Congress this month about potentially endangering U.S. national security, Nvidia still has about a $3.4 trillion market cap.",
+        "Nvidia is among the busiest investors in the AI industry. According to PitchBook data, Nvidia participated in 139 investment deals in 2026, 67 venture capital deals in 2025, and 54 deals in 2024. Note that these investments exclude those made by its formal corporate VC fund, NVentures, which has also significantly increased its investment pace. (PitchBook says NVentures engaged in 30 deals in 2025, compared to just one in 2022.)",
+        "We don’t know how Nvidia’s investment strategies might change in 2027, given the tumult the company now finds itself in. Nvidia was so wildly active as an investor in 2026 that it’s hard to imagine how it could outpace itself anyway, so it’s more likely the company will slow down, at least a little bit.",
+        "During the brief period when Colette Kress was CEO of Nvidia, she said on a quarterly earnings call that Nvidia is “rigorously evaluating future investments, commitments, and guarantees.” In the past, the company had stated that the goal of its corporate investing is to expand the AI ecosystem by backing startups it considers to be “game changers and market makers.”",
+        "Below is a list of startups that have raised rounds exceeding $100 million since 2023 where Nvidia is a named participant. This list shows just how far and wide Nvidia has spread its tentacles in the tech industry, beyond supplying its products. It’s worth noting that this list grown drastically since it was first published in early 2025; it’s become more sprawling and encyclopedic with each update, representing just how omnipresent Nvidia is across AI."
+      ],
+      "post": "posts/techcrunch-nvidia-s-biggest-startup-bets-since-2023-2026-12-29.html"
+    },
+    {
+      "title": "VideoGen – AI Video Editor, Script-to-Video Generation & Multilingual Voiceovers",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPN1hkY3M1V1h2S2t5VDJpbk14ZGFZUkhOMWxXRExnWTBJQkNNUDZiUnE3ZUlpX3NHb0l0bDQ1STJiSDQ2a3JLMFhEMENacTZKQWJsdEZvMzh0a1pPNlRmUTR5MG05NU1zWWMweWJvc1UtdmRNTy1BN3huRktRZE1HQ1d2QjhwYmZpWTZHNzlIUm0yU0lIbi1wdExCYTY0d0U?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 16:03:02 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "I Brought My AI to a Hacking CTF",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBBZV9GZEsyeDl6dWR5c0hzQV9FU3dKYVoyNDdRNDJLQVdYUVkwYUFjV1puaUNya1JPS0VmTDUxMmVOZw?oc=5",
+      "source": "YouTube",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 16:00:11 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "7 Best AI Thumbnail Makers in 2027: Pricing & Features",
+      "link": "https://news.ssbcrack.com/best-ai-thumbnail-makers/",
+      "source": "SSBCrack",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 15:53:34 GMT",
+      "excerpt": "Compare the 7 best AI thumbnail makers in 2027, including Pikzels, Canva, Fotor, Snappa and Adobe Express, on features, templates and pricing.",
+      "body": [
+        "Home &raquo; Artificial Intelligence &raquo; 7 Best AI Thumbnail Makers in 2027",
+        "A thumbnail introduces a video and has to explain its subject in a glance, usually on a phone screen. AI thumbnail makers can generate a complete design from a prompt or help cut out a portrait and add a few bold words.",
+        "This guide compares seven of the best AI thumbnail makers in 2027: Pikzels, Thumbnail.ai, Canva, Fotor, Snappa, Visme and Adobe Express. Pricing was checked on 29 December 2026 and is shown in US dollars; it can vary by region, billing cycle and promotion.",
+        "This is a research-based comparison based mainly on official product and pricing pages. We have not run hands-on tests of these tools, and no company paid for placement.",
+        "Pikzels is built specifically for YouTube packaging: the thumbnail and title that viewers see together. You describe a video and it creates a thumbnail, or you paste a YouTube link to recreate a thumbnail using your own appearance or visual style. Changes are made by describing them in text, and finished images can be upscaled to 4K.",
+        "Its reusable Personas save your face so you can add yourself to new designs, while Styles record the look of thumbnails you like. The Pikzels Score rates a thumbnail and title out of 100 and suggests improvements that One-Click Fix can apply. That score is a vendor estimate, so compare it with your own YouTube analytics. Premium adds live A/B testing on YouTube.",
+        "Pricing: $27 a month for Essential, $41 for Premium and $83 for Ultimate, all billed annually. Pikzels also offers monthly plans; it lists regular prices of $39, $59 and $119 a month respectively. Annual plans include 18,000, 30,000 and 66,000 credits a year. A free trial converts to the selected paid plan unless cancelled.",
+        "Best for: established YouTubers who publish often and want to create, evaluate and test thumbnails in one place.",
+        "Thumbnail.ai turns video stills, product shots, screenshots and face photos into custom thumbnails. You can enter the exact words you want displayed and then describe the mood, composition and focal point.",
+        "The service supports horizontal, square, portrait and vertical formats, and paid plans let you save custom templates for later videos. A separate Reaction Face Generator creates expressive faces using credits. For extra work on portraits and source images, our comparison of AI photo editors covers tools for retouching portraits and cleaning up source images.",
+        "Pricing: Lite is $9 a month for 40 credits, Solo is $19 for 100, Pro is $49 for 300 and Studio is $99 for 700. One-time packs cost $29 for 140 credits or $99 for 500 credits and must be used within a year. The manual Thumbnail Maker and its exports are free.",
+        "Best for: creators who start with their own footage or photos and want direct control over the text in an AI-generated thumbnail."
+      ],
+      "post": "posts/news-7-best-ai-thumbnail-makers-in-2027-2026-12-29.html"
+    },
+    {
+      "title": "AI will get cheaper to use, and pricier to build, in 2027",
+      "link": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 15:45:00 +0000",
+      "excerpt": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where…",
+      "body": [
+        "Frontier labs and infrastructure providers are betting enormous amounts of capital on future demand for AI, yet increasingly capable open-weight models and more efficient inference could make intelligence itself increasingly cheap.",
+        "The question in 2027 will be whether AI companies can keep growing usage without eroding the economics that justified their investments in the first place.",
+        "We’re already seeing signs that the Jevons paradox that has underpinned the entire AI boom — the idea that as a resource (e.g., AI) gets cheaper and more efficient to use, it will drive increased consumption — is starting to lose steam since that usage bump isn’t leading to a corresponding revenue bump. Since the summer, token consumption has surged 89%, but overall token spending has remained flat , due in large part to the very affordability and efficiencies that investors thought would send token spending soaring.",
+        "At the same time, the AI buildout is getting more expensive amid increased GPU prices, supply shortages, and rising interest rates from banks that are getting choosier about who they lend to. That could spell trouble for a host of neoclouds that have no other revenue to float their massive capital expenditures.",
+        "With all that as the backdrop for 2026, let’s take a look at what to expect in 2027.",
+        "In a recent report, JPMorgan analysts wrote: “Despite observed productivity benefits for most Enterprises, the discussion around quantifying the returns remains largely elusive in customer conversations at this time.” They cite several studies, including a November report from HFS and Rackspace that found only 58% of senior decision-makers reported productivity gains and 42% reported cost reductions, with only 21% reporting revenue growth.",
+        "Businesses are beginning to question whether the marginal performance gains they get from AI deployments justify paying for the most expensive models.",
+        "Prashanth Vijay, CEO and co-founder of GPU infrastructure company Flume Fabric, predicts a cooldown in spending on closed frontier models as enterprises become more comfortable using cheaper open-weight alternatives, many of which are “already good enough to meet most needs.”",
+        "“AI has become a K-shaped economy,” Vijay said. “At the top, spending on closed-source, frontier models, like Claude, keeps climbing in pursuit of performance. At the bottom, a fast-growing tier of open weight models. Next year, the top of the K will start burning off and further democratize AI.”",
+        "Cedric Notz, CEO and co-founder of Stockholm-based fintech company Float, thinks that sort of AI commoditization will threaten the U.S. investment thesis for closed-source AI.",
+        "“If [AI becomes commoditized], the U.S. is in serious trouble, and we may see a massive bubble burst,” Notz said. “As a company, we’re also exploring open source, and we’re a small company. If I were CEO of a bigger company spending tens or hundreds of thousands on AI, I’d ask why I need to pay a private company when we can do it ourselves.”"
+      ],
+      "post": "posts/techcrunch-ai-will-get-cheaper-to-use-and-2026-12-29.html"
+    },
+    {
+      "title": "RoomGPT – AI Interior Design Tool, Photo-Based Redesign & Style Previews",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdGIta294ekJZNlVMY2RvSFRRREZRNnEzWDdaU0U0LTFNeWdHV1JCTlp5VVlvTVA3VFAtWENQVUFWcFRyQlBxa1psXzNmbWFkUk1hZUEydFFERUk0alUwRmNYZ0hGdmd1M05jQTlDSjlCWXJxeFhfMy1TWWpGQXNKQW5KVGJ6dGdxYnctM3JwUnM0YlAt?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 15:41:54 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Arcade – AI Video Generator, Scene Editing & Interactive Product Demos",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcmp1cFJ6NGlmTHFwekZwQk9GalFMMWVFdW1vNzgwZlZZQlppMnV4clUxTkNBS1lJUWtQbnhnS1BQT1BvZERNWXplc280VlR2TnYxUm9GOW8zVzhBZE9CTjhodUI4T3VsT3kzT3VlY3hJeGZCSkFFVUNjZ0ZnQTVsYU56TFE5TlBPWGRqQm9OZ2cxQQ?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 15:34:29 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Revid: Transform Your Creative Ideas into Engaging AI-Generated Videos",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRVFoN1Nwa0Z6S3MxMFlyeXRMd1Q5YjVKdnRTUmZTc0Yyekk3OVJqeUdxTllsUjdTdHhyUFZaVVpmS3RLWndGV1A0TnF5eGlSeUhNS0VQLTdGRzVGb012dV9yNTBTVXlGMFpUeUthbFhtTTRaWXhNcGFGc2o0TVo3NFhiME5iSmlKa1FVRDFZbmI1Um1tenlzMXVRMVFtalRHT3BV?oc=5",
+      "source": "Nerdbot",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 15:21:38 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Sony Yanks AI-Generated 'Demon Slayer' Movie Hours After YouTube Post Saw 1 Million Views",
+      "link": "https://www.mediaplaynews.com/sony-yanks-ai-generated-demon-slayer-movie-hours-after-social-media-post-saw-1-million-views/",
+      "source": "Media Play News",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 15:11:03 GMT",
+      "excerpt": "",
+      "body": [
+        "Sony has pulled an unauthorized AI-generated “Demon Slayer” movie on YouTube after it generated more than 1 million views in a single day. The move marks one of the first tests of copyright law as applied to AI-created content built on third party IP.",
+        "The movie reportedly remains available on X, logging 16 million views.",
+        "The 103-minute film reportedly took about five days to complete, according to its creator, who used various AI programs to make the animated feature.",
+        "Sony did not specify which aspect or aspects of the film infringed upon its rights.",
+        "The “Demon Slayer” franchise has generated a reported $1.4 billion in worldwide theatrical box office across four movies, including 2020’s Mugen Train ($515 million); 2023’s To the Swordsmith Village ($59 million); 2024’s To the Hashira Training ($50 million); and 2025’s Infinity Castle with $515 million."
+      ],
+      "post": "posts/mediaplaynews-sony-yanks-ai-generated-demon-slayer-movie-2026-12-29.html"
+    },
+    {
+      "title": "TROPFEST UNVEILS LANDMARK ROUGHCUT 2027 PROGRAM",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRWFMSk93N1k0ckVpdTNtYVI3aEJMYy1xUHpGVGdGRVFIU1BuYlp6XzNSUUd5RUI5VTFvNTZadU1UUXA1Y2FJZ0VCbG9WR0I1V3hJZXd5ckpVUXEzVWJhME9VSWN5ekNTaXNSLUJodEZOdWk2SkRkSU51ZlJQVVEwYWNMXzMtNXRKem44bnJCRl83UnM?oc=5",
+      "source": "FilmInk",
+      "category": "youtube",
+      "date": "Tue, 29 Dec 2026 14:29:11 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "IQFluence – Influencer Marketing Platform, Creator Discovery & Campaign Tracking",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQy0xaDZ6UVFyaHNkVjV1QUlnNHNIVjkzUlEtWUNER0daLXIwdHRsR09leUdQWU9UZUNRRHBCUGMwaHpYWEFuRHFDcWt2RkNzcEJRRVNDQ1Y2SmNycndXNFMtSjEzazVaWWVBNWZ4MEFiZ0kxLUVscFVXMGVXNzl4RFJIcmxlVzV1X2hMYUU4ZXp1NnFFMzdUSEw2d0UwdGM?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 14:26:40 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "A guide to Congress’ big plans for Big Tech",
+      "link": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-29T09:17:59-05:00",
+      "excerpt": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated…",
+      "body": [
+        "Posts from this topic will be added to your daily email digest and your homepage feed.",
+        "Democrats ran on tech issues, and now is their chance to legislate.",
+        "Posts from this author will be added to your daily email digest and your homepage feed.",
+        "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they’ll get a chance to put those plans into action.",
+        "The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking. Those narratives shot Democrats into the majority in both chambers of Congress with fairly wide margins, giving them a real shot at passing legislation that makes it to President Donald Trump’s desk — whether or not he signs it.",
+        "“I think voters gave Democrats a clear tech accountability mandate, and I think that that’s a once-in-a-generation opportunity to make good on this,” said Kyle Jacobs-Morse, president of the watchdog group Tech Oversight Project.",
+        "“I don’t believe a legislative body should be governing with a veto in mind.”",
+        "In interviews and public statements, Democratic lawmakers say that getting legislation to the president’s desk should be the goal either way, especially because even vetoed legislation could give them ammo in the 2028 presidential election. “I don’t believe a legislative body should be governing with a veto in mind,” Rep. Yvette Clarke (D-NY) told The Verge . “I believe that we have to do everything we can to push the envelope and bring as perfected a piece of legislation to the body for a vote, and in so doing, serving notice because we are a reflection of the desires of the American people.”",
+        "Democrats are prepared to open a host of investigations into everything from the Department of Government Efficiency’s operations under Elon Musk to the Live Nation-Ticketmaster antitrust settlement. Future committee leaders have warned administration officials to “ Lawyer up ” and put their documents on litigation hold. “[S]ave everything,” incoming House Natural Resources Committee Chair Jared Huffman (D-CA) wrote to 36 agencies and corporations , including TikTok and Palantir.",
+        "Lawmakers say they’re mindful of not letting investigation work stand in the way of passing real laws, but also project confidence. “We have 435 members. We have like 19 committees. We do both,” Rep. Jake Auchincloss (D-MA) told The Verge . “We have to strike a balance,” Clarke said. “So much of what is taking place in the tech space is so unwieldy. There’s no accountability. And so a lot of our answers to our questions will come from oversight, but we’ve got to move on legislating in this space.”"
+      ],
+      "post": "posts/theverge-a-guide-to-congress-big-plans-for-2026-12-29.html"
+    },
+    {
+      "title": "Someone made an entire Demon Slayer movie with Ai and Sony took it down",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTUJoNjdqUmJFSjRPSWxYc2xhSHJQa0Y2V1BxRk1wWGhRbUtHRkFZSUpyVXdyRUhISFpxNENhc1VvV3NWTVFJaGVtTWUxVHNBY1VaTXN1NmdVRlBySlJ6emM0TVo0ek9HSlg3TWk4MExYU2NPa0h5aTZJNExhTDF3RmZlN0Q4Z0p4bmFuSUZNSjE?oc=5",
+      "source": "lnt.ma",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 14:16:46 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "PlayStation has been training AI on your personal data for months",
+      "link": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "source": "The Verge — AI",
+      "category": "ai",
+      "date": "2026-12-29T09:14:03-05:00",
+      "excerpt": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last…",
+      "body": [
+        "Posts from this topic will be added to your daily email digest and your homepage feed.",
+        "The policy update took effect in September and doesn’t give gamers a clear way to opt out.",
+        "Posts from this author will be added to your daily email digest and your homepage feed.",
+        "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony’s updated privacy policy allows it to use personal information to develop and train “artificial intelligence and machine learning models,” with the changes effective from September 29th, 2026.",
+        "Here’s the full notification that was emailed out to PlayStation users:",
+        "We want to let you know that we are updating our user Privacy Policy, effective from 29 September 2026. These updates are intended to make our Privacy Policy more consistent and easier to understand and navigate.",
+        "The new global Privacy Policy brings together previous, region-specific versions into a single global policy that applies across all our PlayStation services. For certain countries and regions, additional information is included in the policy where this is required by local laws.",
+        "We have also expanded and clarified some parts of the policy to better explain how we may use your personal information to operate our services, including to develop, enhance, and optimize new technologies, such as AI powered tools and capabilities. No action is needed from you for these changes to take effect.",
+        "Personal information gathered by Sony may include names, usernames, passwords, email addresses, physical addresses, date of birth, billing information, and more. Archival snapshots of the PlayStation policy show that the updated sections around AI training were quietly added in September despite Sony only now choosing to notify its users. Sony hasn’t provided a clear way for anyone to keep their personal information out of AI training datasets.",
+        "We’ve asked Sony if it’s allowing PlayStation users to opt out of the AI training policy, and will update if we hear back.",
+        "A free daily digest of the news that matters most."
+      ],
+      "post": "posts/theverge-playstation-has-been-training-ai-on-your-2026-12-29.html"
+    },
+    {
+      "title": "Gling AI – AI Video Editor for YouTube, Automatic Cuts & Text-Based Editing",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPODgwdHQ5enpXR29YQURReEZfTmhPenUwd0lEaTlXV0pmVnNDUEdHV1ZMTi1WcnpEMTZJN014cjNsUHYzOE1KbVRQc3ppekZNRDFyXzE0dXh0ZkNOTGhhR1hueVdVWHBBS19TQ2l3ZzVUUGY3WUNnNG5qWFdlUmp0aldwVUtrdFhDTW5XT19iNHhCSjVMQm9Kcg?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 13:47:38 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "'For Fun While We Wait': Demon Slayer Fan Responds After Sony Takes Down 103-Minute AI Fanmade Film",
+      "link": "https://www.ibtimes.co.uk/sony-takes-down-demon-slayer-ai-fan-film-1841622",
+      "source": "International Business Times UK",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 13:45:29 GMT",
+      "excerpt": "Sony Music Entertainment Japan requested the removal of a 103-minute AI-generated Demon Slayer fan film, prompting renewed debate over copyright, fan works and creative ownership.",
+      "body": [
+        "A 103-minute AI-generated fan film imagining the ending of Demon Slayer has been taken down following a copyright request from Sony Music Entertainment Japan, sparking debate among anime fans and social media users over artificial intelligence, creative ownership and intellectual property.",
+        "The unofficial production recreated the manga's concluding 'Sunrise Countdown' arc, which has yet to receive an official film adaptation. Its creator, who goes by Ezjie on X, said the project was made 'for fun while we wait for the official movies'.",
+        "However, the explanation has not convinced everyone. While some commenters questioned the removal of fan-made content, others argued that making a non-profit project does not excuse using characters and intellectual property without permission.",
+        "Ezjie shared the project online, explaining that the production took five days and involved roughly $2,000 in spending. It consisted of 1,519 AI-generated clips, according to details shared by Variety.",
+        "The creator described the film as a non-profit fan animation intended to bring the manga's finale to life while audiences wait for the official adaptation. Ezjie also acknowledged that AI-generated work could never replace traditional hand-drawn animation or the work of professional artists.",
+        "In the statement shared in Variety's report, the creator thanked supporters while respecting those who were not interested in AI-generated content, encouraging them to scroll past if it was not their preference.",
+        "YouTube subsequently removed the film following a copyright request identifying Sony Music Entertainment (Japan) Inc. as the claimant. The video shared on X was also taken down, although the platform's notice did not identify the complainant.",
+        "Quick update on the 103-minute video. It got taken down by the rights holders. Not gonna lie, it stings a bit after 5 nonstop days and a decent chunk of my own money went into it. Still, I borrowed a world and characters that aren't mine, so that's completely on me. Honestly… pic.twitter.com/aZ6dQ7NXbM",
+        "The removal prompted a range of reactions beneath Variety's X post, with several commenters supporting the decision and arguing that AI creators should develop original material instead of using established franchises.",
+        "UgandanKnuckles (@GrimKnuckles), rejected the creator's explanation that the project was made for fun rather than profit. Comparing it to stealing a car for entertainment, the user argued that the stated intention did not make the action acceptable.",
+        "Jenn Nixon (@jennnixon) also questioned the description of Ezjie as the creator, asking whether the project should instead be described as 'copyright theft'. Meanwhile, Sam N_IB (@IBSamNIB) said traditional animation was one of the reasons people loved anime and questioned why fans would support AI-generated productions ."
+      ],
+      "post": "posts/ibtimes-for-fun-while-we-wait-demon-slayer-2026-12-29.html"
+    },
+    {
+      "title": "MrBeast’s Squid Game Video Made $3.70 per 1,000 Views. That Is Not a Creator Benchmark",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9vX0x5aU8yOEVFN1lTUmc1eGV6N3BHWllrNnN0c1FOdDhBaC1VU3NrcGV4dG9LUzJ2NGZyZ2FmNk40VVRDU3lLU3d6OUhJSmJ5blp1dERpd3Rta1M2TWFIM002S3U3UEtVTjJQRVlhMUhHeUU?oc=5",
+      "source": "WeRSM",
+      "category": "instagram",
+      "date": "Tue, 29 Dec 2026 13:39:28 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "AI Visibility Is The New Vanity Metric – How To Prove Revenue Instead",
+      "link": "https://www.searchenginejournal.com/ai-visibility-is-the-new-vanity-metric-how-to-prove-revenue-instead/601662/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Tue, 29 Dec 2026 13:00:15 +0000",
+      "excerpt": "A customer finds you through AI search, then calls the number on your Google Business Profile. Which channel gets credit for the sale?",
+      "body": [
+        "Greg Jarboe and Kara Kelly explain how to use customer surveys, call transcripts, and CRM data to connect AI search visibility to qualified leads and sales.",
+        "Clicks are falling, and the industry has rushed to replace them with a new number: AI visibility. Share of mentions. Citation counts. Prompt tracking dashboards.",
+        "In Session 3 of SEJ Live in December 2026, Turning Search Attention Into Customers, that question ran through. Sponsored by CallRail, host Katie Morton put the question to Greg Jarboe, long-time SEJ contributor with more than 40 years in marketing, and Kara Kelly, VP of platform strategy and operations at CallRail.",
+        "What stood out is that neither of them treated measurement as a new problem. Greg&rsquo;s position was that marketers had to prove results long before the click existed, and that we have been spoiled ever since.",
+        "&ldquo;Once upon a time, we didn&rsquo;t even know what a click was, and we still had to measure results of what we were doing.&rdquo;",
+        "His message to anyone panicking about zero-click journeys was to take a deep breath. The industry adjusted to Universal Search in 2007 and adjusted again to mobile search. This is another adjustment.",
+        "The difference is that this one exposes how thin a lot of our reporting has always been.",
+        "Katie opened by asking why buyer questions now matter more than search volume. For Greg, the old model was simple: a three-word query, and if the searcher added a fourth word, you could read it as buyer intent. That simplicity has gone.",
+        "&ldquo;Now the average query in an AI tool is somewhere between 40 and 100 words long, and that&rsquo;s according to an interview that I did just a couple of months ago with the CMO at HubSpot. And when they give you 40 to 100 words, guess what, that&rsquo;s intent. They tell you what they&rsquo;re looking for. That&rsquo;s a gold mine. But now you have to figure out what you do with that.&rdquo;",
+        "The interview he referred to is his October conversation with HubSpot CMO Kipp Bodnar , where Bodnar put AI prompts at 40 to 100 words against two to four for a traditional search query.",
+        "The catch is that the platforms don&rsquo;t hand you those prompts. And this is where Greg drew the line that defined the rest of the session. The key, he said, is to understand that:",
+        "&ldquo;There is, when you&rsquo;re measuring, the easy data that they give you, and that generally is vanity data. And then there&rsquo;s the hard data that they don&rsquo;t give you, that you&rsquo;re gonna have to figure out on your own. And you know what? That makes you invaluable, that makes you irreplaceable. That means AI isn&rsquo;t gonna come take your job next week.&rdquo;"
+      ],
+      "post": "posts/searchenginejournal-ai-visibility-is-the-new-vanity-metric-2026-12-29.html"
+    },
     {
       "title": "Creator Economy Job Radar – December 29, 2026 – Google, Mojang Studios, And More",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWGtwam8wREhMUnRHa01sT2Nfb0laUTJUWlZDaW5SZmdwNDZFX1VnQW1FRmFlT1c1M0FiTUllVnJaN3ZwVjV6clNaTHZKb2RIYXFwM3B3dU1BOG1VdjRPNlVEcU55emtDLTA5V3FXV0lKQWtUQWVmRTZjX3BWMzhOdXVrVUNmSjdNVW9Kb3k2a0pkZzlPY0d4UDZHeFFJelU1YnpMaFJBMA?oc=5",
@@ -11,11 +446,11 @@
     },
     {
       "title": "How AI Is Changing the Way People Create Videos",
-      "link": "https://shattered.io/ai-changing-how-people-create-videos/",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50aVpvcS1Ia1pWMkdSekNsQWEtbEhYUmVZbDlnbkdVRXZYRzlSWUtHVG9zQVZLZlpmeFhzZUNmZnhzZ1hJaHl2NmZlLWZ2b1loZkJBMVEyTjNoLWhWdXZfVjV2NXFack1Vc3c?oc=5",
       "source": "shattered.io",
       "category": "ai",
-      "date": "Tue, 29 Dec 2026 12:08:59 GMT",
-      "excerpt": "How AI video tools help with subtitles, audio clean-up, social formats and brand consistency, and why human creativity still matters in video creation.",
+      "date": "Tue, 29 Dec 2026 12:10:39 GMT",
+      "excerpt": "",
       "body": [
         "Video creation has become an essential part of modern communication. Businesses use videos to introduce products, explain services, and connect with customers, while individuals create content for education, entertainment, and social media. As demand for video continues to increase, creators are looking for ways to produce quality content without spending hours on complicated editing tasks.",
         "Artificial intelligence is helping make this process more accessible. Modern AI-powered tools can simplify different stages of video production, from developing creative ideas to improving visuals and preparing content for online platforms. These developments are changing how beginners, professionals, and businesses approach video creation.",
@@ -32,7 +467,30 @@
       "post": "posts/shattered-how-ai-is-changing-the-way-people-2026-12-29.html"
     },
     {
-      "title": "WordPress Ecosystem In 2027 Will Be Shaped By These 5 Trends",
+      "title": "YouTube's big 2026 play: AI-powered creation, Shorts series, creator monetisation and a bigger advertising push",
+      "link": "https://www.storyboard18.com/digital/youtube-expands-ai-tools-and-shopping-features-in-strategic-2026-shift-ws-l-117726.htm",
+      "source": "Storyboard18",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 11:51:02 GMT",
+      "excerpt": "YouTube introduced AI creation tools, expanded shopping partnerships, and new formats like Shorts Series in 2026 to reshape the global creator economy.",
+      "body": [
+        "YouTube made several significant moves in 2026, signalling a shift in how it wants to position itself in the global creator economy. The Google-owned video platform introduced a series of artificial intelligence (AI)-powered tools, expanded its shopping and monetisation ecosystem, experimented with new content formats and strengthened its proposition for advertisers.",
+        "The announcements, spread across its annual roadmap, Google I/O, Brandcast and Made on YouTube events, reflect a platform attempting to move beyond being a destination for watching videos. YouTube is increasingly positioning itself as a place where creators can produce content, build businesses, interact with audiences and secure brand partnerships, while advertisers get more ways to reach consumers and measure outcomes.",
+        "In January, YouTube CEO Neal Mohan outlined the company's priorities for 2026, identifying creators as the new stars and studios of the entertainment industry. He highlighted investments in AI-powered creation, creator-led commerce, brand partnerships and improved viewer experiences.",
+        "Mohan also said that more than one million channels had used YouTube's AI creation tools daily in December 2025. The company indicated that creators would be able to generate Shorts using their own likeness, create games through text prompts and experiment with music.",
+        "The roadmap also placed greater emphasis on tackling low-quality, repetitive AI-generated content, while ensuring that AI remained a tool for creative expression rather than a replacement for creators.",
+        "AI moves from recommendations to content creation",
+        "One of YouTube's biggest announcements came in May, during Google I/O 2026, when it introduced Ask YouTube, a conversational search experience designed to change how viewers discover content.",
+        "Instead of relying only on traditional keyword searches, users can ask complex questions, seek recommendations and ask follow-up queries. The feature brings together relevant videos, including Shorts and long-form content, in an interactive response.",
+        "YouTube also introduced Gemini Omni-powered capabilities for Shorts Remix and the YouTube Create app. The feature allows users to remix eligible Shorts using text prompts and images, enabling them to alter scenes and create new interpretations of existing videos.",
+        "The company said these remixed videos would carry digital watermarks, identifying metadata and links to the original content. It also expanded its likeness detection capabilities to creators aged 18 and above, giving them tools to identify and manage unauthorised uses of their appearance.",
+        "The announcements demonstrated YouTube's growing focus on integrating generative AI into the production process while attempting to address concerns around deepfakes and content ownership.",
+        "The AI push continued at Made on YouTube in September, where the company announced a conversational editing assistant for Shorts and YouTube Create."
+      ],
+      "post": "posts/storyboard18-youtube-s-big-2026-play-ai-powered-2026-12-29.html"
+    },
+    {
+      "title": "WordPress Ecosystem In 2027 Will Be Shaped By These AI Trends",
       "link": "https://www.searchenginejournal.com/wordpress-ecosystem-in-2027-will-be-shaped-by-these-5-trends/603146/",
       "source": "Search Engine Journal",
       "category": "creator",
@@ -56,11 +514,11 @@
     },
     {
       "title": "YouTube Removes 103-Minute AI ‘Demon Slayer’ Fan Film After Sony Copyright Request",
-      "link": "https://poppednews.com/2026/12/29/youtube-demon-slayer-ai-fan-film-sony-copyright/",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPX2dZeDI3djBXUzc1OXJ6ZFBodlVLcVhOb1hmWDcyb2pBcEtVeGJGajU2WHlfcTh2bzNreFlhUmxhSUoyWVN3bVdpYzRpOFc4a1htVFgwaWRMNHRQT0laT1NEOTNob1dBNVA2dUxkc3lqbG5MTWJkUURCTXExSU05RG9nSVV3NjRxanc?oc=5",
       "source": "Popped News",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 11:30:00 GMT",
-      "excerpt": "YouTube removed a 103-minute Demon Slayer AI fan film after a copyright request from Sony Music Japan. The notice did not mention AI.",
+      "excerpt": "",
       "body": [
         "YouTube has taken down a 103-minute AI-generated fan film based on the ending of Demon Slayer , just days after its creator shared the project online.",
         "According to Inven Global , the notice on the video names Sony Music Entertainment (Japan) as the company behind the copyright request. It doesn’t identify which part of the film prompted the complaint or mention the use of AI.",
@@ -93,11 +551,11 @@
     },
     {
       "title": "Sony Takes Down 103-Minute Demon Slayer AI Film That One Fan Says Took Just Five Days to Make",
-      "link": "https://www.techtimes.co.uk/ai-demon-slayer-fan-film-removed-copyright-1811518",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPM2lCMTNPLS15eEJ6MFpPOFZ5RGNhWFUxckZTa3pJRzdkMkFjaUFLSThTMHhqY0c2SHNfUFo0d1J4WWFRTkhUWDZEMzktSkw3RVkxUDJEcWtfVW5qLTVoVTdyVU1zMHNZSWt3bko4Yi04X1VhRkJuU0FxTGhqNW9IZS1hdzQ?oc=5",
       "source": "www.techtimes.co.uk",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 11:01:50 GMT",
-      "excerpt": "A fan-made, AI-generated film adapting Demon Slayer&rsquo;s final manga arc was removed from YouTube after a copyright request from Sony Music Entertainment Japan, despite attracting more…",
+      "excerpt": "",
       "body": [
         "A fan who claims to have turned the ending of Demon Slayer into a 103-minute film using artificial intelligence (AI) in just five days has had the production taken down.",
         "YouTube removed the film following a copyright request from Sony Music Entertainment Japan after it reportedly attracted more than one million views.",
@@ -116,11 +574,11 @@
     },
     {
       "title": "How Creators Became the Media Business in 2026",
-      "link": "https://www.adweek.com/media/creators-became-media-business-adweek-coverage-2026/",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZUpIaGtTcHNzNWN5QzBrMWVOOEZ4NWY2MDkyaGJCMkZJeFRGcUFoNVI1Y2lrZmZJd1dWTkRySmg2X2Z6ZkJMUlZuSHk3QTZHU0k2TDNHSTVLNkhlZTRsdy1NV0FvZEJXeS1iT2g3Nk0wUUpiWXBKTzhLWDFxUEN2bmhlWVdQaFV1?oc=5",
       "source": "ADWEEK",
       "category": "youtube",
       "date": "Tue, 29 Dec 2026 11:00:00 GMT",
-      "excerpt": "From MrBeast’s 500 million subscribers to a record run of agency deals, here’s ADWEEK’s top coverage of the year on the creator economy.",
+      "excerpt": "",
       "body": [
         "ADWEEK subscribers can share full articles, even with non-subscribers.",
         "In 2026, social media creators burst into the mainstream, marking a breakthrough year for a channel that has been steadily growing for more than a decade.",
@@ -135,11 +593,11 @@
     },
     {
       "title": "Why YouTube is working hard to keep influencers on its platform",
-      "link": "https://www.latimes.com/entertainment-arts/business/story/2026-12-29/how-youtube-is-competing-to-keep-its-creators-on-platform",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPX0paUl82dmhDM0Z4ekdKMzBmSGc5dnZXeWhpVmpRZVMzdTA2enE3RXJHalpuUXAweGZOd2hwTTFoQ19rM2o2QWQzdUFyaXdqSFlQdWlCM0pyNXRoX0hCNV9TaTM1VmlaT0hWQ1RPQWRkT1lxUjlkVFE5ZmJwREhPN3VtVENVSURUWVQtZ01ZSTBZR0NvTkVkUk1TTE9aTUpiZjdJWDR1aGdfWGJQenVuOWRmbWFmRXVNRlo3TE5NblR3LWFQ?oc=5",
       "source": "Los Angeles Times",
       "category": "creator",
       "date": "Tue, 29 Dec 2026 11:00:00 GMT",
-      "excerpt": "As internet creators are making big deals in Hollywood, YouTube is offering more incentives to keep talent on its platform.",
+      "excerpt": "",
       "body": [
         "You've gifted this article. Sharing again is free.",
         "Share this article with anyone, even if they don't subscribe. They'll need a free account to read it.",
@@ -165,6 +623,14 @@
       "excerpt": "Google Genie 4: How Text Prompts Turn Into Navigable Virtual Worlds Joy-Pup"
     },
     {
+      "title": "I Put Your Brain in a Match With AI",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBhc0tRZGhZUVZvRGJnZjk4Smp5NXhrejkyUWw5VnY4MWRUN1FFclhlbXpmQXE2WjhuQ3hNQVNGSXpRQQ?oc=5",
+      "source": "YouTube",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 10:21:26 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Sourav Joshi launches gaming channel, creates and plays games with ChatGPT",
       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYTA5bVhLVEVRb1p3N0RHdXhCM3hFajlYeGVNVzlWc2JlWWJCcGVsR2NOUkh3Qzh2RExtVTdYRmZKTDVYeTRpSXduNVA2cDhDX2FpNGhGNUlaZTNiZTQ1ZDBSQUZrck5SYS1nSTZXNFg0d1dJd2dYYUY1MkNrYmQzLUVJVE5tLXFMT2VKN2RhTUZaV092WlNCOHFhVGhNVXduVFJWTUxUaXJxQXVKWGZDOGY3NWxfMG5a0gG4AUFVX3lxTE9hMDltWEtURVFvWnc3REd1eEIzeEVqOVh4ZU1XOVZzYmVZYkJwZWxHY05SSHdDOHZETG1VN1hGZkpMNVh5NGlJd241UDZwOENfYWk0aEY1SVplM2JlNDVkMFJBRmtyTlJhLWdJNlc0WDR3V0l3Z1hhRjUyQ2tiZDMtRUlUTm0tcUxPZUo3ZGFNRlpXT3ZaU0I4cWFUaE1Vd25UUlZNTFRpcnFBdUpYZkM4Zjc1bF8wblo?oc=5",
       "source": "Buzzincontent",
@@ -173,11 +639,11 @@
       "excerpt": ""
     },
     {
-      "title": "Detty December: LivDot to stream BNXN, Ruger, Oxlade, Fola concerts, other events worldwide",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV3hsTXA3Z0tqRjJBdjNwTXBwczVaR1hlWEpfdUE2WVhMdzFQVmw3bHNKcTIxdlNvMU9YZjh6QWYxZmNUMTlWYXJpeXkwVGlXRTBSV2JLYkxRZTBBYXNQUlREQTMzQTNyZTFrZ0tORF9NanNNNWVnMUxmRHpsb0VvVXc0cEY5bDRlWTZTdjZ3eWpzMTFHY0NkM1RyUDJVYUt4ZWhVZWJfdUhrNUxac1E?oc=5",
-      "source": "LEADERSHIP Newspapers",
+      "title": "In the age of the creator economy, is there still a place for the celebrity ambassador?",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0hDQzFKVWpQeFk5WnZQWGJreElDQ1RJcHNDa0VPVloyTnl3bG9lUVhPWEkya3phcWpkNmdsOU1PN0FKaXkyaE40MzQ1WllIaDBCTVBPT1hPZnZBeFlqakloZnJYZXVmSVV6TUxQV2U2UmtwRkZsQnVuaVgxSmRDZTJ5Q3JpMUY0TFRvSkZ4V241Nm51N2QyeGw5M1REeXlRdjdzT1k2X25adzBzdHd2alR3RjE?oc=5",
+      "source": "The Drum",
       "category": "instagram",
-      "date": "Tue, 29 Dec 2026 09:31:53 GMT",
+      "date": "Tue, 29 Dec 2026 10:09:40 GMT",
       "excerpt": ""
     },
     {
@@ -198,11 +664,11 @@
     },
     {
       "title": "How TikTok creators can prepare for brand deals with credible audience proof",
-      "link": "https://vocal.media/journal/how-tiktok-creators-can-prepare-for-brand-deals-with-credible-audience-proof",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc0x3T1hVX2VtM00xTllmczBVT0VkYmpGelo2VG04Wm8zZzMtR3pQNWpjU2N0NmtkeUNRNmxEb3U3UU9taGxyeW9NelR1VGx0RXpyY3k3dTlBV19jZm8zbWFBc1o4UW95SmdncWNtOUJrSm1xQmFVYzZCUXNNUFVKMTdMX2xKYnZiYzFPcTNXS3pPNkU4M0FxY2JFLWNsN016ZTlqR2VlZw?oc=5",
       "source": "Vocal",
       "category": "instagram",
       "date": "Tue, 29 Dec 2026 07:54:26 GMT",
-      "excerpt": "A practical guide to building a brand-ready TikTok profile with clear analytics, audience fit, honest claims, and campaign terms.",
+      "excerpt": "",
       "body": [
         "A brand deal can look close when a creator’s follower number rises, but that number rarely tells the whole story. Brands need to know who watches, what viewers do, and whether the creator can deliver the work promised.",
         "For TikTok creators, preparation means gathering clear audience evidence, shaping a focused offer, and understanding the rules around sponsored content. A strong pitch shows fit and consistency. It does not rely on a large headline count alone.",
@@ -229,11 +695,11 @@
     },
     {
       "title": "ByteDance's Biggest Fear Realized: AI Now Lets Users Bypass Recommendation Algorithms",
-      "link": "https://eu.36kr.com/en/p/4132828924618504",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBBMUtUU3NvWDI2U3RmNDNWb3M5YXhZMlMzNWdmeDJtM0RoVUF4MkxGUldIV0N2Y2pCNmt5VmZvR2pCc3dOZ2t3NHNqNmNDMGQwT25n?oc=5",
       "source": "36Kr",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 07:13:09 GMT",
-      "excerpt": "A Claude-powered \"mini-program\" has demonstrated the capability to fully bypass YouTube's recommendation algorithms, presenting a critical technical and strategic challenge for ByteDance…",
+      "excerpt": "",
       "body": [
         "Journalist Reece Rogers built himself a YouTube homepage completely free of algorithmic recommendations.",
         "The trigger was that he originally wanted to check if several of his favorite creators on YouTube had posted new updates, but his homepage was flooded with other videos recommended by the algorithm, and he could not find any content from the creators he followed at all.",
@@ -251,12 +717,41 @@
       "post": "posts/eu-bytedance-s-biggest-fear-realized-ai-now-2026-12-29.html"
     },
     {
+      "title": "Meta Launches Updated Creator Dashboard on Web",
+      "link": "https://www.techjuice.pk/meta-creator-dashboard-web-desktop-launch/",
+      "source": "TechJuice",
+      "category": "instagram",
+      "date": "Tue, 29 Dec 2026 06:56:55 GMT",
+      "excerpt": "Meta’s redesigned Creator Dashboard now works on desktop with AI tools, bulk uploads, and content protection built in.",
+      "body": [
+        "Meta launched its updated Creator Dashboard on the web on November 18. The desktop version consolidates tools from across Facebook and Instagram into a single management interface. It replaces Meta Business Suite as the primary control panel for creators managing their in-app presence.",
+        "The company rolled out the Creator Dashboard on mobile devices over the past year, starting with the revived Creator Studio app in June 2026. That mobile-first rollout introduced AI-powered recommendations, an integrated creator assistant, and automated comment management. All of those features now work on desktop as well.",
+        "The web version adds several capabilities suited to larger screens. A redesigned composer for feed posts and Reels now includes full-screen overviews and live previews, letting creators see exactly how content will appear before publishing. Bulk video upload arrived alongside an improved content library and a visual content calendar migrated from Meta Business Suite. Performance insights received an upgrade too, giving creators more detailed analytics across both platforms.",
+        "Content protection, which Meta expanded to Instagram earlier this week, also lives inside the new dashboard. The system lets creators register original uploads so Meta’s matching technology can detect when others repost the same content. Creators can then choose to track, hide, credit-tag, or release flagged reposts. Allow lists let them exempt collaborators from automated takedowns.",
+        "The dashboard introduces two additional features for audience growth and revenue. Creators can now invite people who viewed their content to become followers directly from the web interface. A dedicated monetization section surfaces information about available earning opportunities, replacing the scattered revenue tools previously spread across multiple Meta surfaces.",
+        "For the broader ecosystem, the update also means another navigation shift. Meta previously called this tool Professional Dashboard before renaming it to Creator Dashboard. It split business-focused tools into a separate Business Dashboard.",
+        "Meanwhile, Meta Business Suite still exists alongside in-stream controls users can access directly within Facebook and Instagram. The company plans to unify access through a Meta Creator Marketing Hub later this year, but for now, creators must track which features live where.",
+        "The Creator Studio companion app remains in limited testing through a waitlist program. AI features, including the creator assistant and AI-drafted comment replies, currently work for creators in the United States, Canada, and India. Meta plans to expand availability to more countries over the coming months.",
+        "Abdul Wasay explores emerging trends across AI, cybersecurity, startups and social media platforms in a way anyone can easily follow.",
+        "Snap has filed a patent application for AI ads that put a user’s own face inside short videos, including ads you cannot skip. Here is."
+      ],
+      "post": "posts/techjuice-meta-launches-updated-creator-dashboard-on-web-2026-12-29.html"
+    },
+    {
+      "title": "Pro Shop - Golf Media and Commerce",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5vOHM5QUhHbmJhY1BXYnMxVWhzSXlXRWxxSS1GZEl2R3Rmb1FSTDVXSGJRRjNaT2l6RXl3XzFQZWZnQQ?oc=5",
+      "source": "yespress.io",
+      "category": "creator",
+      "date": "Tue, 29 Dec 2026 06:02:21 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "7 Best Sites to Buy YouTube Watch Hours in 2027",
-      "link": "https://www.thehypemagazine.com/2026/12/29/7-best-sites-to-buy-youtube-watch-hours-in-2027/",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPVFVrZkhUaUZBWmtrU2R5M1pYeWk5SWo2aFJXMXhMeWVCZkhkU2hZM0ZvQXVrLTRCa3NobVlRc3N2U2RsMG0yaGdqa09EUmZFTm1DdFU0Yy1LdmVaVDNVZ2xqWEVBSXZaYnVoaGdVeW4yTUJJMktwV3FtRFE3R3hKTXVUaGVpbmZlUjR2LUxCRV9KT1ZnMXc?oc=5",
       "source": "The Hype Magazine",
       "category": "youtube",
-      "date": "Tue, 29 Dec 2026 06:27:03 GMT",
-      "excerpt": "This is sponsored content. Four thousand watch hours is the number most small channels stare at. It is the long-form threshold in the YouTube Partner",
+      "date": "Tue, 29 Dec 2026 05:50:06 GMT",
+      "excerpt": "",
       "body": [
         "Four thousand watch hours is the number most small channels stare at. It is the long-form threshold in the YouTube Partner Program, and at a few hours a day it can take a new channel more than a year to reach. That gap is why creators look for ways to buy YouTube watch hours. This list covers seven sites that sell them, starting with UseViral and SidesMedia. It also explains how an order works, what drives value in a package, how to size an order, and how to get more from the hours you buy.",
         "Quick answer: UseViral and SidesMedia both start at $18.50 for 100 watch hours, and SidesMedia publishes packages up to 2,000 hours. QQTube has the lowest listed price per 1,000 hours. The sections after the list cover cost per hour, order sizing and ways to get more from a package.",
@@ -274,43 +769,12 @@
       "post": "posts/thehypemagazine-7-best-sites-to-buy-youtube-watch-2026-12-29.html"
     },
     {
-      "title": "Kalanick Proposes an AI Bill of Rights",
-      "link": "https://www.remio.ai/articles/kalanick-proposes-an-ai-bill-of-rights",
-      "source": "remio",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 06:26:21 GMT",
-      "excerpt": "Kalanick AI Bill of Rights proposals challenge major labs on user control, transparency, privacy, and access, while leaving enforcement questions unresolved",
-      "body": [
-        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
-        "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
-        "Travis Kalanick proposed an AI Bill of Rights on December 28, challenging major AI labs’ approach to protecting the public. The Kalanick AI Bill of Rights proposal centers on transparency, human control, fair access, and privacy. His argument is that AI regulation should constrain providers’ power over users, alongside addressing risks from their technology.",
-        "The Uber co-founder and former CEO published the framework on X, according to Business Insider. He criticized the legislative direction of major labs, specifically naming Anthropic. His proposal remains a discussion framework, not enacted legislation or a new set of enforceable consumer rights.",
-        "The timing puts his intervention alongside competing visions from OpenAI and Anthropic. Those companies have advocated stronger oversight of advanced systems. Kalanick shifts attention toward the relationship between providers and customers: who controls access, explains restrictions, approves consequential actions, and challenges decisions.",
-        "Kalanick’s central move is to treat AI providers themselves as a source of risk that regulation should address.",
-        "The framework covers truthfulness, disclosure, human approval, access, commercial treatment, privacy, and protections for critics. These subjects connect a product’s everyday behavior with the institutional power of the company operating it.",
-        "Business Insider’s proposal coverage describes his position as a challenge to the major labs’ legislative agenda. His accusation of self-serving regulation is his assessment, rather than an established finding about those companies’ motives.",
-        "That distinction matters because agreement on a policy goal does not establish agreement on the mechanism. A company can support public safety while backing rules that critics consider too favorable to established providers. Evaluating that criticism requires examining the rules, their scope, and their effects.",
-        "Kalanick’s approach starts with the person using the system. A user wants an accurate answer, an understandable explanation for restrictions, and control over consequential decisions. Those expectations sound familiar because they resemble demands customers make of other services.",
-        "AI complicates those expectations by combining advice, decision support, and actions within a single interface. A conversation can begin with drafting and end with a request to change a document or contact someone. The provider’s responsibilities become harder to separate from the user’s instructions.",
-        "Consider a hypothetical assistant preparing a response to a customer complaint. Drafting a message, changing an account record, and sending that message create different consequences. A meaningful protection would distinguish those steps before the user discovers what happened."
-      ],
-      "post": "posts/remio-kalanick-proposes-an-ai-bill-of-rights-2026-12-29.html"
-    },
-    {
-      "title": "Pro Shop - Golf Media and Commerce",
-      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5vOHM5QUhHbmJhY1BXYnMxVWhzSXlXRWxxSS1GZEl2R3Rmb1FSTDVXSGJRRjNaT2l6RXl3XzFQZWZnQQ?oc=5",
-      "source": "yespress.io",
-      "category": "creator",
-      "date": "Tue, 29 Dec 2026 06:02:21 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "AI Video Creator Course Fees: PW Skills Price, Inclusions and Tool Costs",
-      "link": "https://www.pw.live/pwskills/blogs/ai-video-creator-course-fees",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBkend6cmg1Q3VsX2JacVp3eEVpNVNnSTNmTlBTaXZER25SbGJVMEctSV9xRUZaamp4b250MjIxWFRtb2VlQnVuUGtndmlCdWxKVjFEZ0F3VGZkREV2dkItcjR4YnY2MzJyM1BEZjUxLUo?oc=5",
       "source": "PW",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 05:23:15 GMT",
-      "excerpt": "Explore PW Skills AI Video Creator Course Fees, Basic and Premium plan inclusions, duration, certificate, additional AI tool costs and course comparison.",
+      "excerpt": "",
       "body": [
         "Clicking will open your Google Search settings to set PW as a preferred source",
         "If you are planning to learn AI video creation, understanding the course fee and additional expenses can help you decide whether a programme fits your budget. The PW Skills AI Video Creator course offers two enrolment options: Basic and Premium. The Basic plan costs Rs.1,499, while the Premium plan costs Rs.4,999.",
@@ -328,8 +792,16 @@
       "post": "posts/pw-ai-video-creator-course-fees-pw-skills-2026-12-29.html"
     },
     {
+      "title": "How Generative AI Is Transforming the Future of Digital Content Creation",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQeVVHS3psSXFPci1CMUpWbWxoV1Z0ajBsaTlWLWd4clRkTGgtXzVtMjIzX2phVGoxYzk4MDJhdlo5ZUc1V1RyanQ2bURSVnlScVBLMTJldWJVeXNLWlpkLU80SGRqN04wV2FzMjNxczIybGZHcUVtQWFHMUxFd29ZU1B2NllZSnlhUC15eTlzMDFPeUhrOHItbkZmS2xBUQ?oc=5",
+      "source": "Tekedia",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 05:22:27 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "Creator Product Failures: Panels, Cameo and Rich Sparkle - Everything-PR",
-      "link": "https://everything-pr.com/creator-product-failures",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE83eXVIb0JBS1dvRFRMNTVSZWcyWFc1Qm9UMzdNRHZ1R0JhNlZoNE9OeDRUaDQ2cHNDWXladWloZmNmLS1oSERNaW1aWGg5OXhPY1ZrdE1LbUlyNFVQaHdJ?oc=5",
       "source": "Everything-PR",
       "category": "creator",
       "date": "Tue, 29 Dec 2026 05:12:00 GMT",
@@ -356,580 +828,6 @@
       "category": "ai",
       "date": "Tue, 29 Dec 2026 04:24:00 GMT",
       "excerpt": ""
-    },
-    {
-      "title": "Sustainability focus will turn to AI in 2027",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQTVRESHBZdmhBbXREcGtVdlJZUlBRVURQWVdhRUNad25yS0Q2U3poS0oxN08xU0tZcFFKLWlZYlJaWEo5dWp6NmEyRURjcmVzSDJlRm96X05xUURuTk5YeHlBNjRSeEhPdngxTE9VUENoNHdQQzZ5OFVVZU9Kb2dNTg?oc=5",
-      "source": "RadioInfo Australia",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 03:47:44 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Sony slays viral AI Demon Slayer film after 17 million-view YouTube run",
-      "link": "https://indiantelevision.com/television/sony-slays-viral-ai-demon-slayer-film-after-17-million-view-youtube-run/",
-      "source": "Indian Television Dot Com",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 03:10:42 GMT",
-      "excerpt": "",
-      "body": [
-        "Fan-made 103-minute adaptation of the Sunrise Countdown finale is taken down after five days of AI production",
-        "MUMBAI : Sony has finally slain the synthetic beast. A 103-minute artificial intelligence fan film adapting the Sunrise Countdown arc of Demon Slayer has been wiped from YouTube and disabled on X after copyright complaints, with media reports noting Sony Music Entertainment Japan behind the YouTube action.",
-        "The creator, who posts on X as Ezjie (@Ezjie2), dropped the project on 26 December and watched it rocket past 17 million views and 21,000 likes. No studio committee, no voice-cast junket, no three-year production slog. Just one person, five nonstop days, 1,519 generated clips (before counting failed runs), full Japanese voice acting, English and Japanese subtitles, and roughly $2,000 in Kling AI credits alone.",
-        "Koyoharu Gotouge’s manga has already reached the Sunrise Countdown finale, yet the big-screen anime is still pacing its trilogy. Sony and Crunchyroll announced in July 2024 that the Infinity Castle arc would roll out across three films. The first instalment arrived in 2025 and grossed just under $800 million worldwide, leaving impatient fans starving for the next chapters.",
-        "For a weekend, Ezjie’s mashup of Kling 4.5, Antigravity, Claude and Suno music fed that hunger. It also lit a fuse across anime timelines. Purists fumed that synthetic frames mocked hand-drawn craft; others marvelled that a solo operator could sketch an entire feature before studio executives had even locked a sequel date.",
-        "When the takedown landed, Ezjie skipped the courtroom tantrum. “Not gonna lie, it stings a bit after 5 nonstop days and a decent chunk of my own money went into it,” the creator wrote, adding that borrowing another studio’s world was “completely on me.” Ezjie also praised ufotable, insisted no machine replaces real artists, and called the bill an “expensive lesson.”",
-        "Neither ufotable, Shueisha nor Aniplex has issued a public statement on the takedown. Next up for Ezjie is an original story built from scratch, proving that while algorithms can sprint, intellectual property still owns the finish line.",
-        "Your email address will not be published. Required fields are marked *",
-        "Save my name, email, and website in this browser for the next time I comment."
-      ],
-      "post": "posts/indiantelevision-sony-slays-viral-ai-demon-slayer-film-2026-12-29.html"
-    },
-    {
-      "title": "2026 Video AI Model Update: The Highest-Cost Commercial Video Generation Model Has Officially Exited the Market",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBQOG9Ubktsc1RIOEstRzlkMGRCTDZVMHBwaEFjN1l3Z3RjbmN1V0UycTQ0ald1ZkI3Wlh2UjFCY1RFSEhmRWZiMmJrWmM0elg0N3pJ?oc=5",
-      "source": "36Kr",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 02:33:06 GMT",
-      "excerpt": "",
-      "body": [
-        "On April 26, 2026, OpenAI took the Sora application offline. Sora's API was shut down on September 24 of the same year.",
-        "Two years and two months have passed since that one-take video of a woman on the streets of Tokyo took the world by storm. OpenAI's statement on Sora's exit was phrased very politely: \"unsustainable costs\". According to Forbes estimates, Sora's peak daily inference cost could be as high as 15 million US dollars, while Appfigures statistics show that its in-app purchase revenue over the entire life cycle is about 2.1 million US dollars. The money burned in a single day is seven times the revenue of the entire life cycle.",
-        "In 2024, after producer Tyler Perry watched the Sora demo, he indefinitely suspended the $800 million expansion plan for the Atlanta film and television base, which was originally scheduled to add 12 new studios. Two years later, those studios did not wait for AI to replace them, and Sora itself exited the market first.",
-        "Sora's exit was not defeated by a more powerful model. It is more like a signal: when \"generating a video\" itself is no longer a scarce resource, this business is no longer about technology, but about the books. In the remaining eight months of 2026, the video large model track did not cool down following Sora's exit. On the contrary, more players crowded in and launched more intense competition. However, the way everyone calculates accounts has completely changed.",
-        "To understand the video large model industry in 2026, we first need to grasp a counterintuitive fact: the most profitable company in this industry may be using the cheapest computing power.",
-        "On December 16, Liang Rubo, CEO of ByteDance, appeared at the Volcano Engine Force Conference. It had been less than ten days since he took over the large model department again. The figure announced on stage was: by the end of November, ByteDance's large model business ARR had exceeded 50 billion yuan.",
-        "The largest share of the 50 billion yuan comes from videos. Data from IDC for the first half of 2026 shows that about 89% of Volcano Engine's MaaS revenue comes from non-language models, with video generation being the absolute main force. By December, Seedance's share in the video generation segment was estimated to exceed 80%, and more than half of its revenue came from overseas markets.",
-        "What truly makes this business unique is another number casually disclosed by Liang Rubo: the tokens consumed by video generation only account for 1.4% of ByteDance's total inference tokens. The 1.4% of tokens corresponds to nearly 90% of MaaS revenue. The unit price of video tokens is more than ten times that of language models."
-      ],
-      "post": "posts/eu-2026-video-ai-model-update-the-highest-2026-12-29.html"
-    },
-    {
-      "title": "Kickstarter’s new Discord tool could save creators days of data entry",
-      "link": "https://www.tubefilter.com/2026/12/28/kickstarter-discord-twitch-overlay-backer-rewards/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Tue, 29 Dec 2026 02:27:46 +0000",
-      "excerpt": "For Karin Tsai, it started as a “geeky little side project.” But little side projects can become big deals when the person running them is a VP of Engineering. Tsai joined Kickstarter at…",
-      "body": [
-        "For Karin Tsai , it started as a “geeky little side project.”",
-        "But little side projects can become big deals when the person running them is a VP of Engineering.",
-        "Tsai joined Kickstarter at the end of 2025, after spending more than 10 years as an engineer at Duolingo and another three years as VP of Engineering at fintech company Propel, Inc.",
-        "Daily industry updates, straight to your inbox.",
-        "In her new position at Kickstarter, she took an immediate interest in how creators gather and maintain momentum for their campaigns–before, during, and after their funding periods. And as she investigated, she realized chat platform Discord plays a vital role in many campaigns.",
-        "“I saw how close-knit communities in Discord are, and I was excited to see what we can do to integrate [backer x creator] communication on Kickstarter with communication on Discord,” she tells Tubefilter .",
-        "Many creators and companies that run Kickstarter campaigns for projects, products, and more open Discord servers as a meeting place for backers. In those servers, creators can chat with backers, give them updates about progress, get feedback, deliver rewards (in some cases, Discord access is a reward), and build communities that ideally will stick around for future projects/products/etc.",
-        "This direct line to backers can be vital for getting a campaign funded–but it takes a lot of gruntwork to get backers copied over to a Discord server.",
-        "“Your next backers come from Kickstarter, and many of them aren’t in your server yet. Today, getting them there means collecting usernames in surveys and handing out roles one by one, and backers drop off along the way,” Kickstarter said in its announcement post . “Connect your server to your project, link Discord roles to your rewards, and the rest happens automatically.”",
-        "So say a backer joins a campaign at a $10 tier, and one of the tier rewards is access to a VIP channel in the creator’s Discord server. As soon as they make their pledge, Kickstarter’s integration will take them straight to a Discord invite that will assign them the correct role for their tier and bring them–if the creator chooses–to a welcome channel for a soft landing.",
-        "Creators can use the integration to give backers a little extra recognition, too. They can, for example, assign different display name colors for every tier, so top contributors are highlighted when they chat in the server. (To be clear, creators could do that before the integration, but it was a significant amount of data-entry-style labor.)",
-        "“Creators have a lot of rich granularity about what they can do with this integration,” Tsai says."
-      ],
-      "post": "posts/tubefilter-kickstarter-s-new-discord-tool-could-save-2026-12-29.html"
-    },
-    {
-      "title": "Blake Thomas Pierce - Dry Your Eyes (It's Just AI) [Explicit]",
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4wNVQydklkSllmM3JOU01OXzNqZ2pFYzkybUdUSUxOaUxyOXVWc19mQi1wSHpDT1VQNjJWc1FHakpkZkFKRHM5TTBMaW03LXFKbnkzRW05VklNNzE5?oc=5",
-      "source": "YouTube",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 02:11:15 GMT",
-      "excerpt": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
-    },
-    {
-      "title": "KT Creates Y Artist Lucky Calendar, Puts Young Artists at the Forefront to Strengthen 'Brand' Communication",
-      "link": "https://www.sportschosun.com/en/culture/2026-12-29/202612290100165950012400",
-      "source": "스포츠조선",
-      "category": "instagram",
-      "date": "Tue, 29 Dec 2026 02:04:32 GMT",
-      "excerpt": "KT has created the Y Artist Lucky Calendar, putting a youthful sensibility front and center.",
-      "body": [
-        "KT has created the Y Artist Lucky Calendar, putting a youthful sensibility front and center. The project is a strategic effort to expand KT’s distinctive brand experience by drawing on cultural and consumer trends among customers in their 20s.",
-        "KT said on the 29th that the Y Artist Lucky Calendar was created through its Y program, which supports young creators. The calendar turns young people’s everyday interests into branded content. KT took note of “Lucky Maxxing,” a trend emerging among young people who collect objects associated with good luck or seek positive meaning in daily life.",
-        "The 12 young artists who contributed to the calendar each used their own creative style to depict 12 themes likely to interest young people, including new relationships and love, travel, personal growth, financial luck and luck in getting accepted. The illustrations are designed with talisman-like backs, and the calendar is made to hang on a wall so people can encounter the artwork in daily life and wish for good luck.",
-        "KT has held a contest for young creators through Y, its brand for customers in their 20s, since 2021. It has selected 52 people as Y Artists to date and given them opportunities to create merchandise and content and collaborate with the brand. This year’s calendar will be distributed to customers through events on Y’s Instagram account, the Onmaji flagship store and Onmaru, an experiential exhibition space. KT also plans to adapt the monthly illustrations into postcards and smartphone wallpapers, bringing the young artists’ work to both online and in-person customer touchpoints.",
-        "Kwon Gap-seok, executive vice president and head of customer strategy in KT’s Customer Division, said, “The 2027 Y Artist Lucky Calendar is merchandise created to support young people’s dreams and hopes. We plan to create various opportunities for young people to showcase their talents and, through these opportunities, continue to foster communication and empathy.”",
-        "Reporter Se Hyung Kim fax123@sportschosun.com",
-        "This article has been translated by GripLabs Mingo AI."
-      ],
-      "post": "posts/sportschosun-kt-creates-y-artist-lucky-calendar-puts-2026-12-29.html"
-    },
-    {
-      "title": "MrBeast’s Squid Game video earned him $3.70 per 1,000 views",
-      "link": "https://www.tubefilter.com/2026/12/28/mrbeast-squid-game-video-rpm-profit/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Tue, 29 Dec 2026 01:11:58 +0000",
-      "excerpt": "YouTube‘s RPM is a bit like its recommendation algorithm: No one on the outside really knows how things work internally–and for creators, YMMV. RPM (which stands for “Revenue Per Mile” and…",
-      "body": [
-        "YouTube ‘s RPM is a bit like its recommendation algorithm: No one on the outside really knows how things work internally–and for creators, YMMV.",
-        "RPM (which stands for “Revenue Per Mile” and is the amount of AdSense creators get paid per 1,000 views after YouTube’s 45% cut) is always calculated using the same formula, but there are limitless factors that can affect just how much they’re earning. One creator’s RPM might be wildly different from another’s. (We’ll get into that more below, with data from vidIQ .)",
-        "Still, having any demonstrative data can help creators and other industry pros establish a baseline for how much people are making. So when someone peels back the curtain and shows hard data, we’re pretty stoked.",
-        "Daily industry updates, straight to your inbox.",
-        "The data? Exactly how much money he made from one billion views.",
-        "On Dec. 25, Jimmy Donaldson headed to X to celebrate the fact that his 2021 video $456,000 Squid Game In Real Life! crossed a billion views.",
-        "“I used to make videos wondering if anyone would ever watch so the fact that a video hit 1 Billion views is crazy,” he said.",
-        "That’s no unimpressive feat, but what caught our eye was his followup post. “If you’re curious how much $ a billion viewed video makes you on YouTube,” he said, and attached a screenshot showing his grand total revenue since uploading the video Nov. 24, 2021, is $3,700,115.55.",
-        "If you’re curious how much $ a billion viewed video makes you on YouTube. https://t.co/1IrCEO5NM4",
-        "Doing the math, that makes Donaldson’s RPM (amount paid out per 1,000 views) for that particular video about ~$3.70 .",
-        "According to data from vidIQ , that’s on the high end of average across all YouTube content. Their figures pitch YouTube’s rough average RPM benchmark as between $2 and $4. Niches like finance, real estate, digital marketing, and software tend to have higher RPMs (their average ranges top out at $9-12) than niches like cooking, travel, and gaming (they top out at $4-5).",
-        "Entertainment/vlogs and kids’ videos are among the lowest earners, with average RPMs of $1-2 and $0.50-$1, respectively. If Donaldson’s content is sorted into straight entertainment, the most logical spot, that means his RPM is well above average."
-      ],
-      "post": "posts/tubefilter-mrbeast-s-squid-game-video-earned-him-2026-12-29.html"
-    },
-    {
-      "title": "Organizations partner to bring 20 more solar generator systems to the Marianas",
-      "link": "https://www.guampdn.com/news/organizations-partner-to-bring-20-more-solar-generator-systems-to-the-marianas/article_ce79f244-5782-4ad8-a3c6-2858b7e63dfa.html",
-      "source": "guampdn.com",
-      "category": "youtube",
-      "date": "Tue, 29 Dec 2026 01:00:00 GMT",
-      "excerpt": "Local organizations came together to bring 20 solar generator systems for people throughout the Marianas.",
-      "body": [
-        "Micronesia Climate Change Alliance, Chief Energy Partners, and Maga’lahen Hurao CHamoru Academy Charter School partnered in raising $50,000 to purchase 20 Bluetti solar generator systems to strengthen community resilience and expand access to reliable, renewable energy across the Mariana Islands.",
-        "Local organizations came together to bring 20 solar generator systems for people throughout the Marianas.",
-        "Micronesia Climate Change Alliance, Chief Energy Partners, and Maga’lahen Hurao CHamoru Academy Charter School raised $50,000 to purchase 20 Bluetti solar generator systems.",
-        "The generators were delivered to Guam this month growing the coalition’s efforts to strengthen community resilience and expand access to reliable, renewable energy across the Mariana Islands.",
-        "What began as a pilot initiative deploying 10 solar generator systems to vulnerable families in Tinian and Rota has continued to grow through community partnerships and a shared commitment to developing grassroots solutions that respond to the realities of the climate crisis across the islands.",
-        "The latest expansion brings together MCCA, MHCACS, and CEP in a collaborative effort, Project A’geftao, to strengthen community resilience through accessible, decentralized energy resources.",
-        "Over the next month, 20 additional solar generators and 20 solar panels will be deployed across Guam and the Northern Mariana Islands, bringing the program’s total to 30 systems.",
-        "This growing loaner program will help ensure that families most in need have access to reliable, renewable energy when they need it most.",
-        "For island communities where disruptions to the electrical grid can leave families without access to essential services and medical equipment for months at a time after storms, portable solar energy systems offer an additional layer of care and support.",
-        "“Resilience begins with knowing who we are and understanding our responsibility to one another,” said Anne Marie Arceo, founder of Maga’lahen Hurao CHamoru Academy Charter School. “As CHamoru people, caring for each other and our islands is deeply rooted in our culture. This partnership is an opportunity to put those values into practice while showing our children that we have the knowledge and relationships to create solutions for our own communities.”",
-        "Maria Hernandez, co-executive director of MCCA, emphasized that the program is part of a larger commitment to imagining and building a more resilient future for the Marianas.",
-        "“It’s been incredible to see from the pilot program the very real impact these generators have made on the lives of the most vulnerable community members across the Marianas. The generators are loaned to our manåmko’, immunocompromised, single mothers, families with small children and those in more need. As a climate justice organization, we believe that we have to be intentional about building the infrastructure and solutions that allow our people to prepare and respond together,” said Hernandez."
-      ],
-      "post": "posts/guampdn-organizations-partner-to-bring-20-more-solar-2026-12-29.html"
-    },
-    {
-      "title": "The Big Short Investor Steve Eisman Warns You Can Be Right About AI and Still Lose a Lot of Money",
-      "link": "https://247wallst.com/investing/2026/12/28/the-big-short-investor-steve-eisman-warns-you-can-be-right-about-ai-and-still-lose-a-lot-of-money/",
-      "source": "24/7 Wall St.",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 00:07:00 GMT",
-      "excerpt": "",
-      "body": [
-        "Steve Eisman, the investor made famous by The Big Short and now host of The Real Eisman Playbook , used a Dec. 23, 2026 episode to compare today’s AI-driven market to the dot-com era . Eisman’s warning: “You can be right about the technology and still lose a lot of money in the stocks. The internet wasn’t a fraud. It took over the world. But the NASDAQ still fell nearly 80% when the bubble burst.”",
-        "The price of the Invesco QQQ Trust ( NASDAQ:QQQ ), which tracks the Nasdaq-100, is up 10.33% year to date. Meanwhile, the market debate has moved past whether an AI bubble exists to what else worries investors. Eisman’s point applies most directly to retirees whose index funds now trade a lot like AI funds.",
-        "The AI Industry’s Biggest Fear Is Becoming Real",
-        "Stock returns come down to two variables: the profits a company eventually earns and the price paid for those profits today. The internet came through on the first. Investors in 1999 overpaid so heavily on the second that years of real business growth were needed to justify where prices started. Railroads, autos and radio followed the same arc. Adoption was real, competition squeezed margins, and early valuations assumed too many companies would win at once.",
-        "AI runs on the same math. Heavy spending on chips and data centers turns into revenue for suppliers right away. Whether the buyers earn an adequate return on that spending gets settled years later, and stock prices move well ahead of that answer. Riding a mania is fine as long as you plan the exit, and we put both halves in a free bubble survivor’s handbook .",
-        "QQQ’s 10 largest positions made up about 44% of net assets as of Dec. 24. Apple ( NASDAQ:AAPL | AAPL Price Prediction ) leads at 7.534%, followed by Microsoft ( NASDAQ:MSFT ) at 5.19723% and NVIDIA ( NASDAQ:NVDA ) at 5.12647%. Chipmakers, cloud platforms and other AI-linked megacaps fill out the rest of the top 10. Information technology alone accounts for 54.45% of the fund.",
-        "The fund’s structure explains how this happens. According to the QQQ prospectus filed with the SEC , the trust seeks to track the Nasdaq-100, and at each quarterly reweighting, no issuer may exceed 24% of the Underlying Index’s weight. That cap applies to each company individually, so several giants can still dominate the index together.",
-        "Valuation. QQQ trades at about 27 times earnings. The Vanguard S&P 500 ETF ( NYSEARCA:VOO ) trades at about 25. Both multiples sit below dot-com extremes yet leave less margin for error if AI earnings fall short.",
-        "Concentration. Moving to the S&P 500 spreads money across 516 positions and cuts tech exposure to 38.25%. Even so, VOO’s top 10 holdings come to roughly 37% of assets, and most of them are the same megacaps. A retiree holding QQQ, VOO and a target-date fund may own the same AI trade three times over.",
-        "Returns versus risk. QQQ’s 10.33% price gain this year is close to VOO’s 9.54% return. The extra concentration has paid only a modest premium in 2026."
-      ],
-      "post": "posts/247wallst-the-big-short-investor-steve-eisman-warns-2026-12-29.html"
-    },
-    {
-      "title": "YouTube Creators Are Turning ‘No AI’ Into a Selling Point",
-      "link": "https://wersm.com/youtube-creators-no-ai-music-selling-point/",
-      "source": "WeRSM",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 23:24:56 GMT",
-      "excerpt": "Ambient music creators are highlighting human-made work in YouTube titles as AI changes how audiences read authenticity and creative provenance.",
-      "body": [
-        "“No AI” is becoming a selling point in YouTube’s ambient-music corner. Six videos by Cambridgeshire artist Hannah Cowley had passed 868,000 views by the time AI Musicpreneur reported on the trend , citing Fast Company’s Dec. 27 coverage. The channel’s titles make a production choice explicit: the music and cozy animated scenes are presented as human-made alternatives in a category increasingly associated with synthetic output.",
-        "The figures come from secondary reporting, not YouTube analytics independently available for this article. The same report says Cowley began uploading in November; her first video took seven hours to draw and two more to animate, and approached 200,000 views in three weeks. It also spotted “no AI” in titles from other ambience creators. Those examples suggest the label is being used as positioning, though they do not establish that the wording caused the views. (adsbygoogle = window.adsbygoogle || []).push({}); Advertisement",
-        "For years, ambient channels have sold a feeling: a quiet room, a rainy window, a soundtrack for studying or sleep. Now some creators are adding a claim about how that feeling was made. A title can signal craft and provenance before a viewer presses play, making production method part of the product’s identity rather than a detail buried in a description.",
-        "That could matter to creators and marketers well beyond background music. When generative tools make polished visuals and tracks easier to produce, “made by a person” may become a differentiator for audiences who value process, labor or a sense of authorship. It is a positioning opportunity, not proof that all viewers reject AI-assisted work.",
-        "The reporting also points to a counterexample. Trumpeter Aaron Alcouloumre, who performs as COULOU, reportedly avoids “no AI” language because he wants the work to stand on its own rather than be framed as “not a robot.” That tension matters: emphasizing human authorship can reassure some viewers, but it can also make the technology the center of a title that should be about the music.",
-        "There is no evidence here of a YouTube policy change or platform-wide shift. This is an observed creator behavior, described in reporting published Dec. 27, not an official trend measurement. One channel’s total views also cannot tell us whether a label, art style, music choice or recommendation exposure drove performance.",
-        "Still, the contrast is useful. As AI-made audio spreads, creators are experimenting with provenance as a form of audience positioning. The strongest signal may not be a blanket “no AI” claim, but a clear account of what a person actually contributed. In a crowded feed, the story behind the work can become part of the work’s appeal."
-      ],
-      "post": "posts/wersm-youtube-creators-are-turning-no-ai-into-2026-12-28.html"
-    },
-    {
-      "title": "Sony Wipes Out 17M-View AI Demon Slayer Movie",
-      "link": "https://www.dualshockers.com/sony-wipes-out-17m-view-ai-demon-slayer-movie/",
-      "source": "DualShockers",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 23:07:31 GMT",
-      "excerpt": "The 103-minute fan film has drawn attention to AI animation, copyright, and the wait for Demon Slayer's finale.",
-      "body": [
-        "Nobody wants to hear that the ending of a story they love is still some years away. While Demon Slayer fans wait for Ufotable to bring the manga 's remaining chapters to the screen, one creator attempted to skip that wait entirely, assembling a 103-minute AI-generated adaptation of the manga's finale in just five days.",
-        "The project attracted millions of views before its YouTube upload was removed and the video embedded in its original X post disabled.",
-        "Hironobu Sakaguchi recently praised an AI trailer for a Final Fantasy 6 remake, but claims it was based on the potential more than anything else.",
-        "On December 28, Sony Music Entertainment (Japan) Inc. issued a copyright removal request against the YouTube upload of the unofficial Demon Slayer: Sunrise Countdown movie.",
-        "A creator had originally shared the project on December 26, and the post on X accumulated approximately 16.9 million views. The video embedded in that post was later disabled following a copyright-owner report. While the X notice did not identify who submitted the copyright claim, the YouTube notice specifically named Sony Music Entertainment (Japan) as the claimant.",
-        "Japanese AI-anime creator Masamune Sakaki also responded to the now-disabled project. He questioned the decision to adapt someone else's manga without permission and challenged the creator to make something original.",
-        "One of the most surprising things about the project is how quickly it came together. The creator known as Ezjie says he made the entire 103-minute movie on his own in just five days, using nearly 200,000 credits across several AI services.",
-        "He named Kling 4.5 , Antigravity , Claude , and Suno as some of the tools used. The process involved 1,519 generated video clips, not including failed attempts, while Suno was used to create the original music.",
-        "To keep costs down, Ezjie generated the footage at 480p before upscaling it to 4K. That decision came down to cost. Ezjie said generating the movie natively at 1080p would have been around five times more expensive. He also estimated that Kling AI credits alone cost approximately $2,000, excluding computing expenses and credits used for the other services.",
-        "The timing helps explain why the project attracted so much attention. Demon Slayer fans are still waiting to see Ufotable bring the manga's Sunrise Countdown finale to the screen as part of the Infinity Castle trilogy. The first movie reportedly took more than three and a half years to make, and the remaining films still have no confirmed release dates.",
-        "Even The Hinokami Chronicles 2 doesn't cover the final arc, with its Story Mode focusing on the Entertainment District, Swordsmith Village, and Hashira Training arcs, according to SEGA 's official description . That makes Ezjie's five-day project an especially striking contrast, although it remains an unofficial fan adaptation rather than a replacement for Ufotable 's work."
-      ],
-      "post": "posts/dualshockers-sony-wipes-out-17m-view-ai-demon-2026-12-28.html"
-    },
-    {
-      "title": "AI’s gift to workers in 2027 could be more security holes to patch",
-      "link": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 22:30:28 +0000",
-      "excerpt": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
-      "body": [
-        "The year started off awash in tech layoffs, including Amazon’s January announcement that it would cut about 16,000 corporate jobs . But looking back, the picture doesn’t scream job apocalypse, at least not yet.",
-        "It’s true that plenty of jobs were cut. U.S. tech employers announced 178,450 job cuts through November, up 16%, according to Challenger, Gray & Christmas. But not all were pinned on AI. (At least, some companies appeared to grow savvier about not blaming it as anger over AI layoffs ballooned .)",
-        "The clearest squeeze is on new programmers, The Wall Street Journal reports in a look back at 2026. Research from MIT and Microsoft found that tech companies using AI tools hired far fewer junior programmers. Senior hiring held up, though, particularly for people with more experience and education. Not every entry-level tech job suffered, either, per the same research, which found that hiring was unaffected in less coding-heavy roles like maintaining the servers and networks that keep websites running. Someone has to battle the bots, right?",
-        "As for 2027, it could bring more opportunities in cybersecurity. As the Journal notes, nearly 19,000 security flaws have been identified so far this month alone, up from about 5,400 a year earlier, according to Epoch AI, a nonprofit research group that tracks AI trends.",
-        "The surge isn’t just a December thing. The federal government’s National Vulnerability Database published records of more than 107,000 software flaws from January through November, more than double its total for all of 2025, and finding them is only the start, of course. Security teams still have to decide which ones are urgent and fix them, while attackers use AI to move quickly, too. The result is so-called panic patching .",
-        "While it’s depressing for the rest of us, who are right now nervous about everything from our online privacy to our bank accounts, the longer-range outlook for cybersecurity jobs is bright. In projections released in August, the Bureau of Labor Statistics forecast that employment of information security analysts will grow 21% over the next decade, compared with 3% for all occupations.",
-        "When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.",
-        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
-        "Elizabeth Holmes has a new legal team Anthony Ha",
-        "2026 was the year AI pace-quitting became a thing Rebecca Bellan",
-        "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’ Amanda Silberling",
-        "Tesla delivers its first Cybercab to a private customer Aisha Malik"
-      ],
-      "post": "posts/techcrunch-ai-s-gift-to-workers-in-2027-2026-12-28.html"
-    },
-    {
-      "title": "Google Partners with Japan’s Creative Community to Pioneer Veo AI Usage",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPQTNXQWhMN3dmNGtJZWVBRDJFZUctZkdZVmVPb3RLSi1rNWxjYmloWEpaZHFvN0JCZDZKMnViUXJoWGFwYVZHSXVQSUlUbFREejk3eHIzeUJSdmNYNElvSmQ2WFRZNmo2UFBHcXJLeHVQUXhSWlF4TTN2Sjgwa1hmTUtxSXQ?oc=5",
-      "source": "jetstream.blog",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 22:00:34 GMT",
-      "excerpt": "",
-      "body": [
-        "On Wednesday, December 23, 2026, Google Japan released an official blog post detailing its collaborative use cases of generative AI with Japan’s creative community throughout 2026, as well as its initiatives for responsible generative AI development.",
-        "Throughout 2026, Google Japan engaged in video production and artwork creation using generative AI, highlighted by the implementation of the “Veo” video generation AI in TBS’s mega-hit drama and movie “VIVANT,” alongside partnerships with Tokyo University of the Arts, Square Enix, and the Fukuda Art Museum.",
-        "In 2026, Google Japan partnered with various domestic entities to drive projects delivering innovative art, video, and gaming experiences.",
-        "Google’s generative AI technologies, centered around the “Veo” video generation AI model, were utilized in TBS’s immensely popular drama and movie “VIVANT.”",
-        "Google Japan highly praises the “VIVANT” production team’s embrace of generative AI to take on new production processes and visual expression challenges, viewing it as a prime example that points toward the future of video production.",
-        "Beyond the video sector, Google Japan rolled out diverse generative AI projects in collaboration with academic institutions, game developers, and art museums.",
-        "With Tokyo University of the Arts, Google jointly launched “Create with AI,” a program incorporating generative AI as a partner across all stages from conception to production. In the works created by students using the “Gemini” app, the “Veo” video generation model, and the “Lyria” music generation model, generative AI proved effective not merely as a tool for streamlining tasks, but as a catalyst for free expression and interaction.",
-        "In the gaming sector, following previous initiatives with “Dragon Quest X Online,” collaboration with Square Enix brought new experiences to life, such as “Gemini Quest” powered by generative AI. By carefully preserving long-beloved character designs and world-building while utilizing generative AI, this serves as a stellar example of deepening content experiences and expanding/energizing fan communities.",
-        "With Kyoto’s Fukuda Art Museum, Google unveiled “Moving Paintings,” a project that breathes motion into classic masterpieces using the “Veo” video generation AI model, bringing contemporary interpretations to traditional art.",
-        "Google Japan clearly emphasizes that a deep respect for creators and their works is indispensable for developing responsible generative AI."
-      ],
-      "post": "posts/jetstream-google-partners-with-japan-s-creative-community-2026-12-28.html"
-    },
-    {
-      "title": "Jake Paul Business Empire: MVP, Betr, W and a $180M Fund - Everything-PR",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE41dGdEZWp6TzJUbGc0NV95QkZVRjUwM25EZnhMVVJDLURNVnI1MnBOZzNETzVhV1pSamhhSGxtN09TYTN0VWlFZFdqY3NfenozeW00cXdPc0p0SVFGREkxUA?oc=5",
-      "source": "Everything-PR",
-      "category": "creator",
-      "date": "Mon, 28 Dec 2026 21:50:00 GMT",
-      "excerpt": "Jake Paul Business Empire: MVP, Betr, W and a $180M Fund Everything-PR",
-      "body": [
-        "Jake Paul runs four main businesses: the promotion company Most Valuable Promotions (MVP), the betting and media company Betr, the venture firm Anti Fund and the men's care brand W. His brother Logan Paul built the beverage brand Prime separately, and Logan only joined one of Jake's companies, Anti Fund, in December 2025. Jake was knocked out by Cedric Doumbé on December 24, 2026, his second knockout loss in a row, but the companies around his boxing career have kept growing.",
-        "This guide covers what each company does, what the public record says about its funding and what Jake and Logan Paul's separate business paths mean for brands and PR teams. For estimates of his personal wealth, see EPR's Jake Paul net worth guide."
-      ],
-      "post": "posts/everything-pr-jake-paul-business-empire-mvp-betr-w-2026-12-28.html"
-    },
-    {
-      "title": "SenseNova 6.9 Flash builds editable 3D scenes",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSTAzanZfcWJPV0JBcmNfWXFhNlNSV3U0c2xha3h1X08wd1dPZFR5S2owa2hLRThFY1JwTHVyS180YkJIOGRqM0R3Zk1CTW1UQllCWjJzYUYxb1cwVi00dHZDYzVzdjJLVzkta3B0S1NNUUthaHFPTW1GeklENVRETA?oc=5",
-      "source": "OpenTools",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 21:39:44 GMT",
-      "excerpt": "SenseTime's SenseNova 6.9 Flash builds editable Blender scenes from text and makes code-generated video. API pricing, Code2Video and what creators can do."
-    },
-    {
-      "title": "HypeAuditor – Influencer Marketing Platform, Creator Discovery & Campaign Analytics",
-      "link": "https://quasa.io/video/hypeauditor-influencer-marketing-platform-creator-discovery-campaign-analytics",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 21:27:48 GMT",
-      "excerpt": "HypeAuditor is an influencer marketing platform operated by Stonecast Financial LLC.",
-      "body": [
-        "HypeAuditor is an influencer marketing platform operated by Stonecast Financial LLC. Launched in 2017, it helps brands, agencies and e-commerce teams find creators, evaluate their audiences and manage campaigns. Users can filter profiles by audience demographics, location and engagement, then examine reports for signs of suspicious activity. The platform also supports creator outreach, contract management, content approvals and competitor research. Campaign dashboards collect published content and track performance, while online store integrations help attribute sales to individual creators. Free access includes media planning, campaign management and demonstrations of other features. Paid pricing depends on usage requirements, with custom quotes available through the official website.",
-        "Brands, agencies and e-commerce teams that regularly manage multiple creator partnerships and need consistent performance reporting.",
-        "4.4/5 stars. HypeAuditor suits teams that need creator vetting and campaign measurement in one platform. Confirm subscription costs, reporting allowances and coverage of your target creators first. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-hypeauditor-influencer-marketing-platform-creator-discovery-campaign-2026-12-28.html"
-    },
-    {
-      "title": "Can a word-guessing game keep AI under control?",
-      "link": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 21:27:00 +0000",
-      "excerpt": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "body": [
-        "When OpenAI released o1 in 2024, the model was noticeably better than GPT-4o at working through complex math and coding problems.",
-        "Yet the two models looked identical by one measure OpenAI now wants to use to pace AI development.",
-        "That measure, known as perplexity, tracks how well an AI model predicts what comes next in a passage of text. According to a preliminary analysis by the AI evaluation group METR, the base models behind GPT-4o and o1 finished their first stage of training with the exact same perplexity score, despite their marked difference in reasoning capabilities.",
-        "It’s a baffling result, and just one of the odd blind spots that has emerged as researchers start to take the concept seriously as an AI safety tool.",
-        "Since OpenAI chief scientist Jakub Pachocki proposed using it to pace AI development in November, perplexity has already become one of the most exciting and misunderstood ideas in AI safety. At its best, perplexity offers a way to accurately measure the capabilities of frontier AI models — and maybe limit them enough to keep humans in control. But as researchers explore how that might work in practice, they’re grappling with serious weaknesses in the measure itself.",
-        "Under Pachocki’s proposal, AI companies could agree on shared limits based on perplexity, effectively binding them to a collective limit on the pace of research. It’s the kind of thing both OpenAI and Anthropic have been hoping for, as the companies look for a way to pace the frontier without giving up their own position at the cutting edge.",
-        "Alongside the proposal, OpenAI released years of internal measurements. CEO Sam Altman called Pachocki’s post “the most important thing OpenAI has published in a while.” Less than two weeks later, Anthropic published its own figures .",
-        "Taken together, the disclosures offer one of the most detailed looks yet at how quickly AI is advancing inside two of the world’s leading labs. But they also illustrate just how difficult it would be to get both companies to agree on where to draw the line.",
-        "Say you’re reading a sentence that starts with “Jane wants an.” You probably wouldn’t bat an eye if the next word was “apple” or “iPhone.” You might be a little more perplexed by “astrolabe.”",
-        "AI models run a similar calculation, assigning probabilities to whatever might come next. Perplexity measures how surprised a model is, on average, by what actually follows across a large body of text. The less surprised it is, the lower the score.",
-        "That guessing game is how today’s large language models get their start in a process called pretraining. OpenAI tracks how well they do using a logarithmic version of perplexity, also known as pretraining loss.",
-        "Over the years, as those scores have fallen, OpenAI’s models have gotten better at everything from writing code to solving math problems."
-      ],
-      "post": "posts/techcrunch-can-a-word-guessing-game-keep-ai-2026-12-28.html"
-    },
-    {
-      "title": "Rankscale AI – AI Search Visibility Platform, Brand Tracking & Citation Analysis",
-      "link": "https://quasa.io/video/rankscale-ai-ai-search-visibility-platform-brand-tracking-citation-analysis",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 21:20:20 GMT",
-      "excerpt": "Rankscale AI tracks how often AI search engines mention a brand, where it appears in their answers and which sources they cite.",
-      "body": [
-        "Rankscale AI tracks how often AI search engines mention a brand, where it appears in their answers and which sources they cite. Rankscale GmbH, based in Vienna, Austria, develops the platform. Users select prompts, engines and regions, then schedule repeat checks. The dashboard shows how brand mentions and sentiment change over time and how other brands perform on the same questions. Page audits suggest changes to content and site structure. With monthly billing, Pro costs €99, Pro+ €229, Growth €385 and Enterprise €780. Custom pricing is also available. Every plan includes all supported engines, but the credits used per check vary by engine and search mode.",
-        "Rankscale AI suits SEO professionals, marketing teams and agencies monitoring brand visibility across AI search platforms.",
-        "4.3/5 stars. Rankscale AI is useful for regularly monitoring how AI search engines describe and cite brands. Confirm expected credit consumption, reporting requirements and plan limits before choosing a subscription. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-rankscale-ai-ai-search-visibility-platform-brand-2026-12-28.html"
-    },
-    {
-      "title": "Bloggersideas.io, an Independent AI Software Reviews Site, Audits 100+ Tools and Opens Pricing Data",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOOElTaGpIVlcwTi1FMmR3QnN3dXgxME5NQlNNcWh3ZzJWbllaSTN6MloyRUJTR0luam5ab2tTR1NqQnYtVEFLczhJenUtZ3pzcXlvNFlzZFNCRjVLWkpTQ2hvbE55d2JudGFjWmYxREd4djZyZElHR3J3eGZ2bVpkNDNMUE96YkZTOVR3UFhBVEhxbHZ0VXJTZncxQnNXQTM5MVFoM1NiRi0wQ2xGNERQdEhpZDRTZTliM3g4bjN2dUpwRF92bEJRc2pSeW1CU0tVdmgxTm9YMWJDX01sb2Vuc193?oc=5",
-      "source": "USA Today",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 21:14:03 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Ghost City Tours Announces Ghost City Studios, a New Paranormal Media and Entertainment Company Launching in 2027",
-      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPWV9HMW11QUNlV01rd09MZkNqRUdrZlhhb2s2RjlIdmwwNlJPeTJOd1BTenpYOXJjbUN4aVpheE5tMWROV1JFZlRzanJGeE53ZlJHODlaQ0RHemNlU2MyLXJKS1lNZ0dFUTBuWWM0cUR0bDZGQ19TSDFuTV9ydnV4UWZLVks3UUI5WmktLTR3VVg1cExheTNQS2MyQjhoVnY5VTVKbGIwMk5CRWJUd3J6OG9zTUVsX1hLSkNXb2MzVjJPdl9nNnlFbmJVT0wtRS1JblI5VzUwOXJMVGdMWFdydnNEaTh4dVdPeWN1MHFvZGlOOGFhb21faA?oc=5",
-      "source": "IndyStar",
-      "category": "instagram",
-      "date": "Mon, 28 Dec 2026 21:13:03 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Promptwatch – AI Search Analytics, Brand Mention Tracking & Citation Analysis",
-      "link": "https://quasa.io/video/promptwatch-ai-search-analytics-brand-mention-tracking-citation-analysis",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 21:12:34 GMT",
-      "excerpt": "Promptwatch is an AI search analytics platform developed by an Amsterdam-based company founded in 2025 by Gijs de Groot and Klaas Foppen.",
-      "body": [
-        "Promptwatch is an AI search analytics platform developed by an Amsterdam-based company founded in 2025 by Gijs de Groot and Klaas Foppen. Teams select questions their customers might ask, and Promptwatch runs them across services such as ChatGPT, Perplexity, Gemini and Claude. It records how often answers mention a brand, how they describe it and which pages they cite. Teams can see, for example, when an answer mentions their brand but cites a third-party review. Monthly pricing for brands is $95 for Essential, $245 for Professional and $579 for Business. Enterprise pricing is custom. Professional and Business also include tools for drafting and updating content.",
-        "Marketing teams, SEO specialists and agencies that need to measure how AI search services present brands and cite their content.",
-        "4.2/5 stars. Promptwatch suits teams that regularly assess brand visibility and citation patterns in AI search. Confirm that the plan covers your required prompts, markets and tracking frequency first. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-promptwatch-ai-search-analytics-brand-mention-tracking-2026-12-28.html"
-    },
-    {
-      "title": "YouTube Tightens Monetization Rules for AI-Generated and Low-Quality Content",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPczZfV0VQNDN4c2tISHZmb0ltaDdDS3p0M201MHdPekJrMm1KMzdmXzJudjIzbjhzaFdFekZkTURybkszLTBZNWJaV0FpUVlGZ21laWpSTFhmOF9XYWQ4SVhMcWlRS180b0FNV2tzdTdCNmIzSTFFUmM1azVmamt0ZFBhbzdLakYt?oc=5",
-      "source": "TechRepublic",
-      "category": "youtube",
-      "date": "Mon, 28 Dec 2026 21:08:52 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Night just scored its first major athlete client",
-      "link": "https://www.tubefilter.com/2026/12/28/night-jaylen-brown-digital-content-athlete-client-signing-sports-management/",
-      "source": "Tubefilter",
-      "category": "youtube",
-      "date": "Mon, 28 Dec 2026 21:08:44 +0000",
-      "excerpt": "The worlds of digital content and sports are increasingly converging–and Night, the LA- and Dallas-based management company known for repping MrBeast as he ascended to become YouTube’s top…",
-      "body": [
-        "The worlds of digital content and sports are increasingly converging–and Night , the LA- and Dallas-based management company known for repping MrBeast as he ascended to become YouTube’s top dog, is riding the curve.",
-        "Night has picked up Philadelphia 76ers pro Jaylen Brown as its first athlete client.",
-        "According to The Hollywood Reporter , Night (whose current roster also includes Kai Cenat , Hasan Piker , Safiya Nygaard , Sam & Colby , and T-Pain ) will manage Brown’s presence across platforms like YouTube and Twitch .",
-        "Daily industry updates, straight to your inbox.",
-        "Brown will continue working with on-court reps Glushon Sports Management , with Night handling off-court brand partnerships.",
-        "Brown, who is 30 years old and a five-time NBA All-Star, already has a following of more than 4 million on Instagram under his @fchwpo handle (“Faith Consistency Hard Work Pays Off”). He has another ~106K on YouTube and ~115K on Twitch .",
-        "Across all his accounts, Brown shares motivational and travel content. He also promotes his shoe brand 741 Performance (and recently announced a deal that’ll see him become Chief Innovation Officer at fellow shoe company ANTA Basketball ).",
-        "“Jaylen is one of the most compelling voices in sports and culture, and he’s leading the shift as athletes build their own media empires,” Brittany McCallum , Night’s VP of Sports, said in a statement. She joined Night in June 2026 and brokered Brown’s signing for Night.",
-        "“What makes this partnership especially exciting is that he doesn’t wait for permission to tell his story,” she added. “He’s built a real, engaged community across his channels on his own terms. We’re excited to put digital-first strategy, storytelling, and scale behind that momentum, helping him transform his reach into original programming and long-term brand value.”",
-        "In his own statement, Brown added, “I’m excited to welcome Night to my team as we continue to expand and elevate my digital presence. I look forward to tapping into their expertise, exploring new creative opportunities and finding innovative ways to connect with my audience while continuing to grow my brand authentically.”",
-        "Night is not the first digital management company to launch a sports division. Savvy agencies have been paying attention to platforms’ push for sporting event rights , the NIL rules change for college athletes , creators collabing with athletic talent , and leagues and athletes successfully building their own digital media empires .",
-        "That being said, having a major NBA star on its roster certainly gives Night provenance in this burgeoning era. We expect to see it pick up more top-shelf athletes in the coming months, fleshing out that sports arms under McCallum’s lead."
-      ],
-      "post": "posts/tubefilter-night-just-scored-its-first-athlete-client-2026-12-28.html"
-    },
-    {
-      "title": "OtterlyAI – AI Search Monitoring, Brand Visibility Tracking & Citation Analysis",
-      "link": "https://quasa.io/video/otterlyai-ai-search-monitoring-brand-visibility-tracking-citation-analysis",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 21:04:13 GMT",
-      "excerpt": "OtterlyAI is an AI search monitoring platform developed by an Austrian company founded by Thomas Peham, Josef Trauner and Klaus-M. Schremser.",
-      "body": [
-        "OtterlyAI is an AI search monitoring platform developed by an Austrian company founded by Thomas Peham, Josef Trauner and Klaus-M. Schremser. It helps marketing teams understand how their brands and websites appear in AI-generated answers. Users select search prompts, and the platform regularly checks responses for brand mentions, website citations and sentiment. Reports show changes in visibility over time and compare brand performance with competitors. Additional tools support prompt research, website audits and content optimization. Monthly subscriptions start at €29 for Lite, €189 for Standard and €489 for Premium. Enterprise pricing is customized. All plans include unlimited brands, competitors, countries and team members.",
-        "OtterlyAI suits SEO specialists, marketing agencies and brand managers who need to measure visibility across AI search platforms.",
-        "4.3/5 stars. OtterlyAI is a practical choice for teams tracking brand mentions and citations across AI search engines. Confirm engine coverage, monthly credit requirements and reporting integrations before selecting a plan. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-otterlyai-ai-search-monitoring-brand-visibility-tracking-2026-12-28.html"
-    },
-    {
-      "title": "SearchScore – AI Search Visibility Platform, Website Audits & Brand Tracking",
-      "link": "https://quasa.io/video/searchscore-ai-search-visibility-platform-website-audits-brand-tracking",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 20:52:27 GMT",
-      "excerpt": "SearchScore is an AI search visibility platform developed by Product Specialists Ltd in the UK.",
-      "body": [
-        "SearchScore is an AI search visibility platform developed by Product Specialists Ltd in the UK. Its free website audit examines more than 300 signals and produces separate scores for AI search readiness, SEO and conversion. Users enter a website address to receive scores and a prioritized list of improvements. A separate free AI-Check tests whether AI assistants mention a business in response to a customer question. The AI Visibility Playbook identifies sources behind AI recommendations and costs £495 as a one-time purchase. The Tracker monitors brand mentions weekly. Monthly subscriptions cost £49 for Starter, £99 for Pro, £199 for Scale and £499 for Enterprise.",
-        "SearchScore suits business owners, SEO professionals and marketing agencies that want to assess website readiness and monitor how AI assistants describe their brands.",
-        "4.2/5 stars. SearchScore is useful for identifying website issues and tracking brand visibility in AI answers over time. Confirm that the selected plan covers your customer questions and reporting needs. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-searchscore-ai-search-visibility-platform-website-audits-2026-12-28.html"
-    },
-    {
-      "title": "Demon Slayer AI film creator calls takedown an “expensive lesson,” plans original story",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWF9IYUxzM1FhaENlZmdsSnUySnEyREVlakpfTEVaWUhoUktDbEhTZ2FYeElNczNCYnFzYlVzamlZYmVFT1BYR0ZDbXRKaFdFT0pxSVRKWGk1VjFRbDMweTlYUzNqelR5T2dJZGpJOHp6UHJUZnMwWE4tQmRJenRveGo1YWJVX2dnTi1WenBlQWFhWFZQRzRoYlp0OUM3XzdUeW9QRjg2eE4?oc=5",
-      "source": "Superpower Daily",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 20:36:02 GMT",
-      "excerpt": "",
-      "body": [
-        "The creator says the solo project took about five days. YouTube’s notice names the copyright requester but does not identify the disputed material.",
-        "After YouTube removed Ezjie’s 103-minute AI-made Demon Slayer fan film, the creator said the next project will be an original story. The notice names Sony Music Entertainment (Japan) as the requester, but not the material at issue, leaving the reason for removal unclear. Ezjie posted the film on X on December 26. It adapts the manga’s Sunrise Countdown arc, which the official anime has not yet reached. The creator said the solo, non-profit project took about five days, using 1,519 generated clips—not counting failed attempts—and nearly 200,000 credits. The tools included Kling 4.5, Antigravity and Claude, as well as Suno for original music. Ezjie said Kling credits alone cost about $2,000; that excluded computing and other tools, so it wasn’t the full production cost. The footage was generated at 480p and upscaled to 4K, and the finished film included Japanese voice acting and English and Japanese subtitles. X also disabled Ezjie’s post, but its notice did not name the complainant. YouTube’s notice named Sony Music Entertainment (Japan), without identifying what material prompted the request or mentioning AI. Variety reported that reuploads were still available on YouTube on December 28, despite the takedowns. Ezjie called the removal an “expensive lesson” and accepted responsibility for using characters and a world that weren’t theirs. The creator’s stated next step is an original story—a move away from the copyrighted world that defined this project.",
-        "The takedowns have not fully contained Ezjie’s 103-minute AI Demon Slayer fan film: the original upload was removed from YouTube after a request YouTube attributes to Sony Music Entertainment (Japan), and X also disabled Ezjie’s post, but Variety reported that YouTube reuploads remained available on December 28. Neither platform’s notice explains which material was challenged, and only YouTube names Sony. The case shows the limits of removing a widely shared fan work while leaving the specific copyright complaint undisclosed.",
-        "Ezjie said the film used 1,519 generated clips and nearly 200,000 credits; the clip count excludes failed generations.",
-        "The creator named Kling 4.5, Antigravity and Claude as tools, and said Kling credits alone cost about $2,000, excluding other tools and computing.",
-        "The film adapts the manga’s Sunrise Countdown arc, which the official anime had not yet reached.",
-        "After YouTube removed Ezjie’s 103-minute AI-generated Demon Slayer fan film, the creator said on December 28 that their next project would be an original story. “I borrowed a world and characters that aren’t mine, so that’s completely on me,” Ezjie said in a follow-up reported by IGN . They called the removal an “expensive lesson.”"
-      ],
-      "post": "posts/superpowerdaily-demon-slayer-ai-film-creator-calls-takedown-2026-12-28.html"
-    },
-    {
-      "title": "AI Advisors – AI Visibility Platform, Brand Monitoring & Answer Engine Optimization",
-      "link": "https://quasa.io/video/ai-advisors-ai-visibility-platform-brand-monitoring-answer-engine-optimization",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 20:34:31 GMT",
-      "excerpt": "AI Advisors is a subscription-based platform that helps B2B marketing teams monitor how AI search engines describe and cite their brands.",
-      "body": [
-        "AI Advisors is a subscription-based platform that helps B2B marketing teams monitor how AI search engines describe and cite their brands. Developed by Kevin O'Connell in Vancouver, Canada, it lets users add a website, select questions to track and review answers from platforms including ChatGPT, Gemini and Perplexity. The software measures brand mentions, tracks referral traffic from AI platforms and audits website content for potential citation issues. It also provides recommendations, scheduled reports and tools for planning ChatGPT advertising campaigns. The Starter plan costs $49 per month, while Growth costs $99 per month. Enterprise pricing is custom. Starter and Growth include a 14-day free trial.",
-        "B2B marketing teams that manage search visibility, website content and paid advertising in-house.",
-        "4.2/5 stars. AI Advisors is a practical choice for teams that want to connect AI visibility monitoring with website improvements. Confirm platform coverage, audit limits and reporting frequency before selecting a plan. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-ai-advisors-ai-visibility-platform-brand-monitoring-2026-12-28.html"
-    },
-    {
-      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-      "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 20:33:01 +0000",
-      "excerpt": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
-      "body": [
-        "As AI giants move beyond their core businesses and increasingly “up the stack,” into the apps and services built on top of their technology, many AI startup founders are building products they’re at least a little worried OpenAI or Anthropic could wipe out tomorrow. Those fears are valid, yet some of 2026’s most successful AI startups operated squarely in territory claimed by the companies building the most advanced AI models.",
-        "As we head into 2027, the question for founders is less about how to stay out of the labs’ way and more about how to build a business that can thrive even if Anthropic jumps into their market.",
-        "At TechCrunch Disrupt in October, Rob Toews, a partner at the venture capital firm Radical Ventures; Linda Tong, CEO of the website platform Webflow; and Michel Tricot, CEO and co-founder of the data company Airbyte, shared their perspectives on what makes an AI startup defensible, when to compete with the labs or partner with them, and why founders should continually disrupt their own businesses.",
-        "Here are five lessons from that conversation.",
-        "Competing with a big AI lab doesn’t have to be fatal for a startup. Toews admitted onstage that he passed on several investment opportunities because he overestimated the threat from OpenAI and has since seen startups take on the big labs and win.",
-        "He pointed to coding companies such as Cursor (which SpaceX officially acquired in August), Cognition, and Factory. Coding is one of OpenAI’s and Anthropic’s biggest commercial priorities, yet these startups have succeeded.",
-        "He also pointed to AI startup ElevenLabs, which Toews said “arguably has no right to be so successful” because it started building generative voice models at the same time as OpenAI.",
-        "“But ElevenLabs just executed really well,” Toews said. “They recruited a top tier team. They’re amazing at go-to-market, and now they’re a $20 billion juggernaut that’s the go-to for voice.”",
-        "“I think if you have the right team and the right strategy, it’s absolutely possible to build successful startups in any category, even if the labs are also doing it,” Toews said. “Very few categories are actually winner-take-all, and so many of these markets are growing so quickly that labs can be successful, and you can also.”",
-        "Startups can always benefit from having a singular focus as labs spread themselves thin across numerous industries or products.",
-        "“It has never been the case that a big incumbent trying to do a million different things is better positioned than a startup that is super focused on one thing,” Toews said.",
-        "Tricot agreed, adding that OpenAI and Anthropic will almost always build something for the “most common denominator,” a product that “can talk to as many people as possible.” Startups can win when they think about how they can address a niche set of users that can really thrive with their differentiated product."
-      ],
-      "post": "posts/techcrunch-when-openai-ships-your-roadmap-5-lessons-2026-12-28.html"
-    },
-    {
-      "title": "Demon Slayer’s AI fan finale skips ahead—and hits copyright trouble",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9yN05IM2RydlN0MlM4aEJuUVlEQ2VhaU1Hd25QdzZyWGwxSUdvbE9fekozVUZCOVgyUU9hbHJVdjBmX2txck9JS2F0dmpDTXBM?oc=5",
-      "source": "Digg",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 20:16:22 GMT",
-      "excerpt": "",
-      "body": [
-        "Reports say copyright complaints took down a 103-minute AI Demon Slayer fan film’s original YouTube and X videos.",
-        "The AI-generated Demon Slayer finale reached the end of the manga, then ran into copyright complaints. Reports say its original YouTube upload was removed and its X video disabled. Creator Ezjie says the 103-minute project took about five days and roughly $2,000 in credits. Reports differ on which Sony division was involved, and Variety said YouTube reuploads remained available as of Dec. 28, 2026."
-      ],
-      "post": "posts/digg-demon-slayer-s-ai-fan-finale-skips-2026-12-28.html"
-    },
-    {
-      "title": "Paid partnership label",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5lVWYxMnNvV21USk1XQ3Y2VnRmVkx4NlY4ME9HcEV2TGM4RUU2MXpxTldOWHY1MVJmX3pac3JyN2Z3M0FDUHpwY3pmWG9vNFJXNGc?oc=5",
-      "source": "PPC Land",
-      "category": "instagram",
-      "date": "Mon, 28 Dec 2026 20:02:51 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "103-Minute AI-Generated Demon Slayer ‘Movie’ Earns Over A Million Views Before Being Nuked By Sony",
-      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdnV1bjhCUnUzcFllT2F1WW9wcVI2V0hYSjRfeVM5b293anpZMzBKcHpWYnBTQ3VPOWRxNHQ4eVQxcTNUd0Qxdmk5V2V2VU12NUpTOGVqY19WX09qZElXaFVGN3dnY1B3b0JvR0FCT3AyaV9KUDZjc2FWdzF3TDN5NmlkMVFtWDFwcHhwYUxYZ0ZJSThPTGg1V3RDQXh0VXNLYy1laTl1NU9PbDRPZlNUTC1Bam9wVlhEcjhXeldsLUc3THdL?oc=5",
-      "source": "Kotaku",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 20:01:29 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "How AI Music and Video Tools Are Opening New Creative Doors for Independent Artists",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZlhobnQ5dDAtOExuOEZveTRpb051bXNYeVBaZkZxNktIdE5TQlB3aHRBMzJ3MDFIMWYwcUxVMW5YRDJhdEdDbkhLX21sTEZsT0FOdlhhVFZrUXVGdWhuOU5Pd1BKcHMzTlpMMk4xUVhGbEFueEFLdXJaMWdJd2diMWZ6ZnlPSy1GTXJqaDA4aUFaU011V3dZRV9TNGUtWlFDaHFxeDBRLVFCb1RRaE9MM1BKXzV0WmRGNW5IR0V6bFRJdEM4NEE?oc=5",
-      "source": "The Hype Magazine",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 18:58:28 GMT",
-      "excerpt": "",
-      "body": [
-        "The music industry continues to evolve as technology gives independent artists more opportunities to bring their ideas to life. Recording studios, expensive equipment, and large production teams are no longer the only ways to create music and visual content. Artificial intelligence is making creative tools more accessible, allowing individuals to experiment with sound and visuals without needing extensive technical experience.",
-        "For emerging musicians, content creators, and digital storytellers, these developments offer new ways to explore musical styles, develop original concepts, and build a recognizable creative identity. AI does not replace artistic vision. Instead, it provides additional resources that can help transform an initial idea into something people can hear and see.",
-        "One of the most noticeable developments is the growth of AI-powered music creation. People with lyrics, melodies, or even a general musical concept can now explore digital tools without necessarily having advanced production knowledge.",
-        "Platforms such as InsMelo illustrate how AI can simplify parts of this creative process. Users can make a song with InsMelo AI and explore music-generation possibilities and experiment with different musical directions, making it easier to develop ideas without following every step of a traditional recording workflow.",
-        "For example, someone looking to explore an AI-assisted approach to music creation and turn a creative concept into an original track. This can be useful for independent musicians testing a new sound, songwriters exploring different arrangements, or content creators looking for original audio for their projects.",
-        "The real value lies in the freedom to experiment. Artists can try different approaches, refine their concepts, and decide which musical direction best represents their ideas. Creative decisions such as choosing a theme, shaping lyrics, and determining the emotional tone remain essential throughout the process.",
-        "Music is no longer experienced through audio alone. Music videos, short-form clips, behind-the-scenes footage, and promotional visuals have become important parts of how audiences discover and connect with artists.",
-        "A compelling visual can give a track another dimension. It can communicate the atmosphere of a song, introduce an artist’s personality, or make a new release more memorable across social media platforms.",
-        "However, producing video content traditionally requires time, editing experience, and sometimes additional equipment or collaborators. For independent artists working with limited resources, maintaining a consistent visual presence can be challenging.",
-        "This is where AI video generation is attracting attention. By simplifying certain production tasks, these tools offer creators another way to explore visual storytelling and develop content around their music."
-      ],
-      "post": "posts/thehypemagazine-how-ai-music-and-video-tools-are-2026-12-28.html"
-    },
-    {
-      "title": "From hacking scandals to death threats to mathocalypse – a look back at 2026 in AI",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOYTFaYURiSmEzN1pLU09hdUlCaGxIb1ltOXBhWlUySldzX0Vzd0FFaXVkTTZFeG5tOE4xWFlkLVozWEtUejBYdkdtclRiaVA5YkRyNmprUEM2Rlp1alhLSVNtTUJoWXE0OEdtV3Jwc04tcFAwWG5oUGdvLVY0b3hxckZHWmRRdV83Wm9wTnM1d0VVSnVjNWV6bUVDUElkZ3VrZlgxaXVKaENCZw?oc=5",
-      "source": "inkl",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 18:41:39 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Brazil Sends Google the Bill for YouTube’s Fake AI Doctors",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcElwdkFPRV81WVdXMUdIX1doMVV2bExGdlZyU1ItMG9wZGtNMEhGLURyZXZqcmkxSnZqYVJmS0lNZlotRU1JRk5sVGtrQlU2V25mOWVjano1TXh5eFZDZlRzdUpRTEpLbkQyNE5pa1IxRTN0WDZFai1MVlJKRUFTcGVmYzhubGhaMzVyejBNMXY4TEpYLW5OYXJJSjFrc2IzWGFDOWxvSmtNcE92ekE?oc=5",
-      "source": "LatinAmerican Post",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 18:38:35 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Canva's new Dream Lab adds AI video and audio",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1lck9tQWhEeU5VZGtMeDFtY3ZXWU14d1NPWklzZ3Y1V0NkdWpQYkxLdDIybEo3ZmJMMnIzSm1CSnJGMDdqVEUtcUE1Tnd1cS05MnEwVkh0TWFHS0toMURYNzd2X1gxd055b3dqaGM5ai1GTnZ2?oc=5",
-      "source": "OpenTools",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 18:29:43 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Meta’s Muse Video 2 Arrives in Higgsfield’s Creator Workspace",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOVBLOGRXSnNLTXpHcDhhTHl4aFdmc2FPV1NuTDBJSXgtOVVqSmVLYThsWlAzN2ZEeWdLbWE5d04xQVZQZU16Z04teTl3MVhXQ1pqX09VcUlabGRqcUU1cEdvZVBMX0xYcTdWckZteUh4ZUFKanlIQWtFUXpwVHI4dGY3MTJSbVF1?oc=5",
-      "source": "Unite.AI",
-      "category": "ai",
-      "date": "Mon, 28 Dec 2026 18:22:01 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Essential WordPress Plugins Worth Installing In 2027",
-      "link": "https://www.searchenginejournal.com/essential-wordpress-plugins-worth-installing-in-2027/599502/",
-      "source": "Search Engine Journal",
-      "category": "creator",
-      "date": "Mon, 28 Dec 2026 18:00:16 +0000",
-      "excerpt": "These are plugins worth installing in 2027 across nine categories, selected on features, reliability, and 2026 vulnerability records.",
-      "body": [
-        "Discover the WordPress plugins worth installing in 2027, chosen across eight categories for their features, track record, and 2026 vulnerability history.",
-        "WordPress continues to be the most popular content management system in the world , arguably because it can become virtually any kind of website its users want.",
-        "That flexibility comes from thousands of third-party plugins that add the features needed to turn ideas into functioning businesses and platforms.",
-        "But AI has changed the risks of choosing WordPress plugins.",
-        "The official WordPress plugin repository used to receive 100 to 150 plugin submissions per week. With AI lowering the bar for creating plugins, that figure now stands at more than 1,500 per week .",
-        "AI has also sped up the discovery of vulnerabilities and shortened the time before attackers begin exploiting them. According to Patchstack&rsquo;s data , the most heavily targeted vulnerabilities are exploited within a median of five hours.",
-        "The WordPress community has more choice, but the stakes are higher because choosing the wrong plugin can do serious damage to a site.",
-        "It is now more important than ever to choose plugins from trustworthy developers with a good track record on vulnerabilities.",
-        "Many of the vulnerabilities discovered this year are not serious. But some plugins reported so many that they have dropped off this year&rsquo;s list.",
-        "Based on my own experience and that of others in the WordPress community, the following plugins are high quality and provide essential functionality for building a successful website.",
-        "All of the WordPress plugins were selected based on the following criteria:",
-        "Note : Some widely used plugins with up to millions of installations may not have been included in this list due to a history of frequent or significant security vulnerabilities. While these tools may offer valuable functionality, consistent security issues meant they did not meet the standards for inclusion. Always evaluate plugins not just on popularity or features, but also on their security track record and ongoing support."
-      ],
-      "post": "posts/searchenginejournal-essential-wordpress-plugins-worth-installing-in-2027-2026-12-28.html"
     }
   ]
 }
