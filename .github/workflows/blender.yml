@@ -1,0 +1,43 @@
+name: Render the sky share cards with Blender
+
+on:
+  push:
+    paths:
+      - 'scripts/blender/**'
+      - '.github/workflows/blender.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends blender
+          blender --version | head -n 3
+
+      - name: Render the share cards
+        run: blender --background --python scripts/blender/render_og.py -- images/og
+
+      - name: Commit the rendered images if they changed
+        run: |
+          git add images/og/3d-solar-system.png images/og/sky-moon.png images/og/sky.png 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "The share cards are unchanged."
+          else
+            git config user.name "tubemedia-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Render the sky share cards with Blender"
+            for i in 1 2 3 4 5; do
+              git pull --no-rebase --no-edit -X theirs origin main >/dev/null 2>&1 || true
+              if git push; then break; fi
+              sleep $((i * 4))
+            done
+          fi
