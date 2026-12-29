@@ -58,7 +58,10 @@ const main = async () => {
     return byName.get(key) || null;
   };
 
-  const rowRe = /<tr><td>(\d+)<\/td><td class="text"><div><a href="([^"]+)">([^<]+)<\/a><\/div><\/td><td>([\d,]+)<\/td><td>(-?[\d,]+)<\/td>(?:<td>\d+<\/td>)?<td class="smaller">([\d,]*)<\/td><\/tr>/g;
+  /* the peak column is "smaller", or "smaller newp" when it is a new peak, and
+     the column before it (a previous peak rank) is sometimes there, sometimes
+     classed "newp" and sometimes empty */
+  const rowRe = /<tr><td>(\d+)<\/td><td class="text"><div><a href="([^"]+)">([^<]+)<\/a><\/div><\/td><td[^>]*>([\d,]+)<\/td><td[^>]*>(-?[\d,]+)<\/td>(?:<td[^>]*>[\d,]*<\/td>)?<td class="smaller[^"]*">([\d,]*)<\/td><\/tr>/g;
   const found = new Map();
   for (let page = 1; page <= MAX_PAGES && found.size < LIMIT; page += 1) {
     const file = page === 1 ? 'listeners.html' : 'listeners' + page + '.html';
