@@ -202,8 +202,8 @@ def render_to(name):
 def scene_solar_system():
     reset()
     world((0.003, 0.004, 0.015, 1.0))
-    sun_mat = new_material("Sun", (1.0, 0.55, 0.14, 1.0), rough=0.4,
-                           emission=(1.0, 0.52, 0.12, 1.0), emission_strength=4.2)
+    sun_mat = new_material("Sun", (1.0, 0.42, 0.07, 1.0), rough=0.4,
+                           emission=(1.0, 0.40, 0.06, 1.0), emission_strength=1.5)
     sphere("Sun", (-6.4, 0.0, 0.25), 2.1, sun_mat, segments=96, rings=48)
     sun_light(energy=5.2)
     fill_light(0.45)
@@ -213,21 +213,21 @@ def scene_solar_system():
         ("Venus", -2.5, -0.55, 0.45, noisy_material("Venus", (0.72, 0.55, 0.28, 1), (0.95, 0.84, 0.58, 1), 4.0)),
         ("Earth", -1.1, 0.35, 0.50, noisy_material("Earth", (0.05, 0.22, 0.55, 1), (0.16, 0.52, 0.24, 1), 2.2)),
         ("Mars", 0.3, -0.45, 0.38, noisy_material("Mars", (0.48, 0.16, 0.07, 1), (0.85, 0.42, 0.20, 1), 5.0)),
-        ("Jupiter", 2.1, 0.30, 1.15, banded_material("Jupiter", (0.62, 0.42, 0.24, 1), (0.93, 0.84, 0.68, 1), 2.6, 2.2)),
-        ("Saturn", 4.5, -0.20, 0.95, banded_material("Saturn", (0.72, 0.60, 0.36, 1), (0.95, 0.88, 0.66, 1), 2.0, 1.0)),
-        ("Uranus", 6.4, 0.25, 0.62, new_material("Uranus", (0.52, 0.82, 0.86, 1.0), rough=0.5)),
-        ("Neptune", 7.8, -0.30, 0.60, new_material("Neptune", (0.12, 0.28, 0.78, 1.0), rough=0.5)),
+        ("Jupiter", 2.2, 0.30, 1.15, banded_material("Jupiter", (0.62, 0.42, 0.24, 1), (0.93, 0.84, 0.68, 1), 2.6, 2.2)),
+        ("Saturn", 4.3, -0.20, 0.95, banded_material("Saturn", (0.72, 0.60, 0.36, 1), (0.95, 0.88, 0.66, 1), 2.0, 1.0)),
+        ("Uranus", 6.7, 0.25, 0.62, new_material("Uranus", (0.52, 0.82, 0.86, 1.0), rough=0.5)),
+        ("Neptune", 8.1, -0.30, 0.60, new_material("Neptune", (0.12, 0.28, 0.78, 1.0), rough=0.5)),
     ]
     for name, x, z, r, mat in planets:
         sphere(name, (x, 0.0, z), r, mat)
         if name == "Saturn":
             # facing the camera enough to read as a ring, tilted off the ecliptic
-            ring("SaturnRing", (x, 0.0, z), r * 1.72, r * 0.34,
-                 new_material("Ring", (0.90, 0.80, 0.60, 1.0), rough=0.75),
+            ring("SaturnRing", (x, 0.0, z), r * 1.45, r * 0.26,
+                 new_material("Ring", (0.93, 0.82, 0.58, 1.0), rough=0.9),
                  rotation=(1.24, 0.0, 0.32))
 
-    camera((0.6, -21.0, 3.2), (0.6, 0.0, 0.0), lens=52.0)
-    render_setup(1200, 630, samples=56)
+    camera((0.9, -22.5, 3.4), (0.9, 0.0, 0.0), lens=50.0)
+    render_setup(1200, 630, samples=72)
     render_to("3d-solar-system.png")
 
 
@@ -257,17 +257,17 @@ def scene_sky():
     earth_mat = noisy_material("Earth", (0.03, 0.19, 0.50, 1), (0.16, 0.54, 0.28, 1), 1.9)
     sphere("Earth", (0.0, 0.0, 0.0), 2.3, earth_mat, segments=96, rings=48)
     moon_mat = noisy_material("Moon", (0.34, 0.33, 0.32, 1), (0.80, 0.78, 0.74, 1), 6.0)
-    sphere("Moon", (5.1, 2.4, 0.7), 0.62, moon_mat)
+    sphere("Moon", (5.0, 2.6, 0.9), 0.68, moon_mat)
     # the orbit ring sits behind Earth (further from the camera) and swings
     # round the planet so it reads as an orbit, not a wire across the face
-    ring("Orbit", (0.0, 1.6, 0.0), 6.2, 0.045,
+    ring("Orbit", (0.4, 2.4, 0.0), 6.0, 0.05,
          new_material("OrbitLine", (0.55, 0.75, 1.0, 1.0), rough=0.4,
-                      emission=(0.45, 0.65, 1.0, 1.0), emission_strength=1.4),
-         rotation=(1.32, 0.0, 0.12))
+                      emission=(0.45, 0.65, 1.0, 1.0), emission_strength=1.2),
+         rotation=(1.35, 0.0, 0.15))
     sun_light(direction_degrees=35.0, energy=5.0)
     fill_light(0.55)
-    camera((0.8, -12.5, 2.4), (0.2, 0.0, 0.0), lens=50.0)
-    render_setup(1200, 630, samples=56)
+    camera((1.2, -14.5, 2.6), (0.6, 0.4, 0.1), lens=44.0)
+    render_setup(1200, 630, samples=64)
     render_to("sky.png")
 
 
