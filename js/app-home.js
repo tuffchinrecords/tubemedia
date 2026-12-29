@@ -854,37 +854,16 @@
       watch(box, inArticle ? ADSENSE_INARTICLE : ADSENSE_SLOT, inArticle);
     });
 
-    /* 2. desktop side rails: two 160×600 units in the empty margins
-       beside the 1140px column. Only built when the window is wide
-       enough to hold them without covering content, and never on
-       screens with no publisher content (sign-in, legal, 404). */
-    const page = document.body.dataset.page || '';
-    const NO_RAIL = ['privacy', 'terms', 'contact', 'not-found', 'love', 'sky', 'market', 'forex', 'links'];
-    if (slotOk && !NO_RAIL.includes(page) && window.matchMedia) {
-      const wide = window.matchMedia('(min-width: 1520px) and (min-height: 650px)');
-      let built = false;
-      const addRails = () => {
-        if (built) return;
-        built = true;
-        ['left', 'right'].forEach((side) => {
-          const box = document.createElement('aside');
-          box.className = 'ad-rail ad-rail--' + side;
-          box.setAttribute('aria-label', 'Advertisement');
-          box.textContent = 'Advertisement';
-          document.body.appendChild(box);
-          watch(box, ADSENSE_SLOT, false);
-        });
-      };
-      if (wide.matches) addRails();
-      else if (wide.addEventListener) wide.addEventListener('change', addRails);
-      else if (wide.addListener) wide.addListener(addRails);
-    }
-
-    /* 1b. the top banner and the sidebar, the way a news page opens: a
+    /* 2. the top banner and the sidebar, the way a news page opens: a
        responsive unit right under the header above the title, and a sticky
-       column beside the article on a wide screen */
+       column beside the article on a wide screen. No fixed overlays: an ad the
+       reader cannot scroll past is the one AdSense flags as intrusive */
+    const page = document.body.dataset.page || '';
     const mainEl = $('main') || document.getElementById('main');
-    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed'];
+    /* pages with no content of their own carry no ads: the legal pages, the
+       404, the links list, an embed, the couples app screen and search (whose
+       results can be empty) */
+    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'love'];
     if (slotOk && mainEl && !SKIP_TOP.includes(page) && !document.body.classList.contains('is-embed')) {
       const top = document.createElement('aside');
       top.className = 'ad-slot ad-top';
@@ -913,9 +892,9 @@
 
     /* 3. inside articles: an in-article unit two paragraphs in, plus
        one end unit on long pages that don't already carry a box.
-       No ads on privacy, terms or contact. */
+       No ads on privacy, terms, contact, search or the couples app. */
     const art = $('.article');
-    if (!art || page === 'privacy' || page === 'terms' || page === 'contact') return;
+    if (!art || page === 'privacy' || page === 'terms' || page === 'contact' || page === 'search' || page === 'love') return;
     const paras = Array.from(art.children).filter((el) => el.tagName === 'P');
     const hasBox = !!$('.ad-slot');
 
