@@ -1,0 +1,209 @@
+{
+ "updated": "2026-12-29",
+ "week": "Week of December 28, 2026",
+ "source": "https://kworb.net/spotify/listeners.html",
+ "sourceName": "Kworb — Spotify top artists by monthly listeners",
+ "note": "Monthly listeners are Spotify's own public figure for an artist, as aggregated by Kworb. Artists are the ones on the Tube Media Artist 100 chart.",
+ "items": [
+  {
+   "rank": 1,
+   "artist": "Sean Paul",
+   "slug": "sean-paul",
+   "chartRank": 1,
+   "listeners": 56919196,
+   "daily": 64827,
+   "peak": 64638835,
+   "kworbRank": 60
+  },
+  {
+   "rank": 2,
+   "artist": "Shaggy",
+   "slug": "shaggy",
+   "chartRank": 4,
+   "listeners": 24640726,
+   "daily": -13091,
+   "peak": 26789080,
+   "kworbRank": 372
+  },
+  {
+   "rank": 3,
+   "artist": "Bob Marley",
+   "slug": "bob-marley",
+   "chartRank": 2,
+   "listeners": 22013370,
+   "daily": 78787,
+   "peak": 29094145,
+   "kworbRank": 439
+  },
+  {
+   "rank": 4,
+   "artist": "Shenseea",
+   "slug": "shenseea",
+   "chartRank": 12,
+   "listeners": 8406985,
+   "daily": -49061,
+   "peak": 27045924,
+   "kworbRank": 1731
+  },
+  {
+   "rank": 5,
+   "artist": "UB40",
+   "slug": "ub40",
+   "chartRank": 22,
+   "listeners": 8074245,
+   "daily": 50752,
+   "peak": 10102238,
+   "kworbRank": 1830
+  },
+  {
+   "rank": 6,
+   "artist": "Charly Black",
+   "slug": "charly-black",
+   "chartRank": 24,
+   "listeners": 7796578,
+   "daily": 14101,
+   "peak": 7874868,
+   "kworbRank": 1901
+  },
+  {
+   "rank": 7,
+   "artist": "Skillibeng",
+   "slug": "skillibeng",
+   "chartRank": 23,
+   "listeners": 7528556,
+   "daily": -21669,
+   "peak": 25460164,
+   "kworbRank": 1981
+  },
+  {
+   "rank": 8,
+   "artist": "Damian Marley",
+   "slug": "damian-marley",
+   "chartRank": 7,
+   "listeners": 7481435,
+   "daily": -8157,
+   "peak": 8111816,
+   "kworbRank": 1999
+  },
+  {
+   "rank": 9,
+   "artist": "Beenie Man",
+   "slug": "beenie-man",
+   "chartRank": 6,
+   "listeners": 6319863,
+   "daily": -82900,
+   "peak": 7212902,
+   "kworbRank": 2439
+  },
+  {
+   "rank": 10,
+   "artist": "Spice",
+   "slug": "spice",
+   "chartRank": 11,
+   "listeners": 6194833,
+   "daily": -58055,
+   "peak": 6903168,
+   "kworbRank": 2507
+  },
+  {
+   "rank": 11,
+   "artist": "Stefflon Don",
+   "slug": "stefflon-don",
+   "chartRank": 56,
+   "listeners": 6182068,
+   "daily": 5253,
+   "peak": 9116108,
+   "kworbRank": 2519
+  },
+  {
+   "rank": 12,
+   "artist": "Busy Signal",
+   "slug": "busy-signal",
+   "chartRank": 19,
+   "listeners": 5903361,
+   "daily": 1924,
+   "peak": 8800744,
+   "kworbRank": 2670
+  },
+  {
+   "rank": 13,
+   "artist": "Luciano",
+   "slug": "luciano",
+   "chartRank": 79,
+   "listeners": 5765382,
+   "daily": -8863,
+   "peak": 9205446,
+   "kworbRank": 2738
+  },
+  {
+   "rank": 14,
+   "artist": "Ini Kamoze",
+   "slug": "ini-kamoze",
+   "chartRank": 60,
+   "listeners": 5485877,
+   "daily": -8807,
+   "peak": 6005448,
+   "kworbRank": 2881
+  },
+  {
+   "rank": 15,
+   "artist": "Inner Circle",
+   "slug": "inner-circle",
+   "chartRank": 92,
+   "listeners": 5427594,
+   "daily": 6105,
+   "peak": 7905281,
+   "kworbRank": 2913
+  },
+  {
+   "rank": 16,
+   "artist": "Sister Nancy",
+   "slug": "sister-nancy",
+   "chartRank": 38,
+   "listeners": 4118328,
+   "daily": -12798,
+   "peak": 4218856,
+   "kworbRank": 3925
+  },
+  {
+   "rank": 17,
+   "artist": "Popcaan",
+   "slug": "popcaan",
+   "chartRank": 5,
+   "listeners": 4043186,
+   "daily": -1141,
+   "peak": 7142645,
+   "kworbRank": 4015
+  },
+  {
+   "rank": 18,
+   "artist": "Vybz Kartel",
+   "slug": "vybz-kartel",
+   "chartRank": 3,
+   "listeners": 3938379,
+   "daily": -6604,
+   "peak": 6352120,
+   "kworbRank": 4140
+  },
+  {
+   "rank": 19,
+   "artist": "Gyptian",
+   "slug": "gyptian",
+   "chartRank": 62,
+   "listeners": 3772654,
+   "daily": -8925,
+   "peak": 4685805,
+   "kworbRank": 4350
+  },
+  {
+   "rank": 20,
+   "artist": "YG Marley",
+   "slug": "yg-marley",
+   "chartRank": 14,
+   "listeners": 3739392,
+   "daily": 5561,
+   "peak": 20937982,
+   "kworbRank": 4392
+  }
+ ]
+}
