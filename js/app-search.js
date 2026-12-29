@@ -856,7 +856,7 @@
     /* pages with no content of their own carry no ads: the legal pages, the
        404, the links list, an embed, the couples app screen and search (whose
        results can be empty) */
-    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'love'];
+    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'love', 'offline'];
     if (slotOk && mainEl && !SKIP_TOP.includes(page) && !document.body.classList.contains('is-embed')) {
       const top = document.createElement('aside');
       top.className = 'ad-slot ad-top';
@@ -893,12 +893,12 @@
     }
 
     /* 3. inside the reading: an in-article unit two paragraphs in, a second
-       one five paragraphs later on a long piece, and an end unit on a page
+       one seven paragraphs later on a long piece, and an end unit on a page
        that carries no box at all. Four boxes is the ceiling on any page, so
        the ads never outnumber the content. No ads on privacy, terms, contact,
-       search or the couples app. */
+       search, the couples app or the offline page. */
     const art = $('.article');
-    if (!art || page === 'privacy' || page === 'terms' || page === 'contact' || page === 'search' || page === 'love') return;
+    if (!art || ['privacy', 'terms', 'contact', 'search', 'love', 'offline'].includes(page)) return;
     const paras = Array.from(art.children).filter((el) => el.tagName === 'P');
     const MAX_BOXES = 4;
     let boxes = $$('.ad-slot').length;
@@ -1724,6 +1724,7 @@
         if (String(p.t || '').toLowerCase().includes(tok)) s += 8;
         if (String(p.h || '').toLowerCase().includes(tok)) s += 4;
         if (String(p.d || '').toLowerCase().includes(tok)) s += 2;
+        if (String(p.x || '').toLowerCase().includes(tok)) s += 2;
         if (String(p.u || '').toLowerCase().includes(tok)) s += 1;
         return s;
       };
