@@ -8,6 +8,7 @@
 /api/products/        /news.html   301
 /api/settings         /news.html   301
 /api/orders           /news.html   301
+/dancehall/spotify-top-20.html   /dancehall/spotify-top-100.html   301
 
 # one hostname: the canonical pages are all on the bare domain
 https://www.youtubemedia.com/*   https://youtubemedia.com/:splat   301
