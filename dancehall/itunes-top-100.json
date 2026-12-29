@@ -10,24 +10,24 @@
    "artist": "Malie Donn",
    "slug": "malie-donn",
    "chartRank": 37,
-   "points": 757,
-   "kworbRank": 44
+   "points": 760,
+   "kworbRank": 45
   },
   {
    "rank": 2,
    "artist": "Masicka",
    "slug": "masicka",
    "chartRank": 8,
-   "points": 472,
-   "kworbRank": 78
+   "points": 499,
+   "kworbRank": 73
   },
   {
    "rank": 3,
    "artist": "Squash",
    "slug": "squash",
    "chartRank": 89,
-   "points": 314,
-   "kworbRank": 152
+   "points": 313,
+   "kworbRank": 150
   },
   {
    "rank": 4,
@@ -35,15 +35,15 @@
    "slug": "alkaline",
    "chartRank": 9,
    "points": 254,
-   "kworbRank": 203
+   "kworbRank": 199
   },
   {
    "rank": 5,
    "artist": "Popcaan",
    "slug": "popcaan",
    "chartRank": 5,
-   "points": 214,
-   "kworbRank": 244
+   "points": 216,
+   "kworbRank": 236
   },
   {
    "rank": 6,
@@ -51,46 +51,46 @@
    "slug": "skillibeng",
    "chartRank": 23,
    "points": 186,
-   "kworbRank": 285
+   "kworbRank": 279
   },
   {
    "rank": 7,
    "artist": "Valiant",
    "slug": "valiant",
    "chartRank": 18,
-   "points": 178,
-   "kworbRank": 296
+   "points": 175,
+   "kworbRank": 292
   },
   {
    "rank": 8,
    "artist": "Vybz Kartel",
    "slug": "vybz-kartel",
    "chartRank": 3,
-   "points": 141,
-   "kworbRank": 376
+   "points": 143,
+   "kworbRank": 362
   },
   {
    "rank": 9,
    "artist": "Aidonia",
    "slug": "aidonia",
    "chartRank": 30,
-   "points": 120,
-   "kworbRank": 448
+   "points": 118,
+   "kworbRank": 457
   },
   {
    "rank": 10,
    "artist": "Chronic Law",
    "slug": "chronic-law",
    "chartRank": 36,
-   "points": 82.9,
-   "kworbRank": 670
+   "points": 81.8,
+   "kworbRank": 678
   },
   {
    "rank": 11,
    "artist": "Kraff Gad",
    "slug": "kraff",
    "chartRank": 83,
-   "points": 81.5,
+   "points": 81.1,
    "kworbRank": 684
   },
   {
@@ -98,31 +98,31 @@
    "artist": "Byron Messia",
    "slug": "byron-messia",
    "chartRank": 45,
-   "points": 80.3,
-   "kworbRank": 695
+   "points": 80,
+   "kworbRank": 694
   },
   {
    "rank": 13,
-   "artist": "Bob Marley",
-   "slug": "bob-marley",
-   "chartRank": 2,
-   "points": 69.4,
-   "kworbRank": 795
-  },
-  {
-   "rank": 14,
    "artist": "Rajahwild",
    "slug": "rajahwild",
    "chartRank": 76,
    "points": 67.6,
-   "kworbRank": 817
+   "kworbRank": 813
+  },
+  {
+   "rank": 14,
+   "artist": "Bob Marley",
+   "slug": "bob-marley",
+   "chartRank": 2,
+   "points": 64.2,
+   "kworbRank": 860
   },
   {
    "rank": 15,
    "artist": "Teejay",
    "slug": "teejay",
    "chartRank": 44,
-   "points": 60.4,
+   "points": 60.3,
    "kworbRank": 919
   },
   {
@@ -130,472 +130,448 @@
    "artist": "Luciano",
    "slug": "luciano",
    "chartRank": 79,
-   "points": 59.2,
-   "kworbRank": 936
+   "points": 58,
+   "kworbRank": 950
   },
   {
    "rank": 17,
    "artist": "Chronixx",
    "slug": "chronixx",
    "chartRank": 42,
-   "points": 48.4,
-   "kworbRank": 1142
+   "points": 48.3,
+   "kworbRank": 1135
   },
   {
    "rank": 18,
    "artist": "Tommy Lee Sparta",
    "slug": "tommy-lee-sparta",
    "chartRank": 32,
-   "points": 41.9,
-   "kworbRank": 1295
+   "points": 43.8,
+   "kworbRank": 1242
   },
   {
    "rank": 19,
+   "artist": "Sean Paul",
+   "slug": "sean-paul",
+   "chartRank": 1,
+   "points": 40.8,
+   "kworbRank": 1334
+  },
+  {
+   "rank": 20,
    "artist": "Dexta Daps",
    "slug": "dexta-daps",
    "chartRank": 33,
    "points": 40.2,
-   "kworbRank": 1360
-  },
-  {
-   "rank": 20,
-   "artist": "Sean Paul",
-   "slug": "sean-paul",
-   "chartRank": 1,
-   "points": 31.4,
-   "kworbRank": 1717
+   "kworbRank": 1363
   },
   {
    "rank": 21,
    "artist": "Shenseea",
    "slug": "shenseea",
    "chartRank": 12,
-   "points": 30,
-   "kworbRank": 1781
+   "points": 30.1,
+   "kworbRank": 1762
   },
   {
    "rank": 22,
    "artist": "Jada Kingdom",
    "slug": "jada-kingdom",
    "chartRank": 82,
-   "points": 24.9,
-   "kworbRank": 2100
+   "points": 26.9,
+   "kworbRank": 1958
   },
   {
    "rank": 23,
-   "artist": "Intence",
-   "slug": "intence",
-   "chartRank": 54,
-   "points": 21.4,
-   "kworbRank": 2362
+   "artist": "Mavado",
+   "slug": "mavado",
+   "chartRank": 15,
+   "points": 22.5,
+   "kworbRank": 2270
   },
   {
    "rank": 24,
+   "artist": "Intence",
+   "slug": "intence",
+   "chartRank": 54,
+   "points": 21.1,
+   "kworbRank": 2396
+  },
+  {
+   "rank": 25,
    "artist": "Jah Cure",
    "slug": "jah-cure",
    "chartRank": 57,
    "points": 21,
-   "kworbRank": 2399
-  },
-  {
-   "rank": 25,
-   "artist": "Mavado",
-   "slug": "mavado",
-   "chartRank": 15,
-   "points": 20.6,
-   "kworbRank": 2439
+   "kworbRank": 2409
   },
   {
    "rank": 26,
    "artist": "Buju Banton",
    "slug": "buju-banton",
    "chartRank": 10,
-   "points": 20,
-   "kworbRank": 2500
+   "points": 20.2,
+   "kworbRank": 2477
   },
   {
    "rank": 27,
    "artist": "Jahmiel",
    "slug": "jahmiel",
    "chartRank": 77,
-   "points": 17.9,
-   "kworbRank": 2739
+   "points": 17.8,
+   "kworbRank": 2764
   },
   {
    "rank": 28,
-   "artist": "Shatta Wale",
-   "slug": "shatta-wale",
-   "chartRank": 40,
-   "points": 14.9,
-   "kworbRank": 3261
-  },
-  {
-   "rank": 29,
    "artist": "UB40",
    "slug": "ub40",
    "chartRank": 22,
-   "points": 14.7,
-   "kworbRank": 3287
+   "points": 15.6,
+   "kworbRank": 3121
+  },
+  {
+   "rank": 29,
+   "artist": "Shatta Wale",
+   "slug": "shatta-wale",
+   "chartRank": 40,
+   "points": 15.2,
+   "kworbRank": 3185
   },
   {
    "rank": 30,
-   "artist": "Beres Hammond",
-   "slug": "beres-hammond",
-   "chartRank": 34,
-   "points": 14,
-   "kworbRank": 3422
-  },
-  {
-   "rank": 31,
    "artist": "Stonebwoy",
    "slug": "stonebwoy",
    "chartRank": 49,
-   "points": 13.2,
-   "kworbRank": 3567
+   "points": 13.6,
+   "kworbRank": 3481
+  },
+  {
+   "rank": 31,
+   "artist": "Beres Hammond",
+   "slug": "beres-hammond",
+   "chartRank": 34,
+   "points": 11,
+   "kworbRank": 4144
   },
   {
    "rank": 32,
-   "artist": "Inner Circle",
-   "slug": "inner-circle",
-   "chartRank": 92,
-   "points": 12.6,
-   "kworbRank": 3711
-  },
-  {
-   "rank": 33,
    "artist": "Tarrus Riley",
    "slug": "tarrus-riley",
    "chartRank": 48,
-   "points": 10.8,
-   "kworbRank": 4167
+   "points": 10.6,
+   "kworbRank": 4242
   },
   {
-   "rank": 34,
+   "rank": 33,
    "artist": "Romain Virgo",
    "slug": "romain-virgo",
    "chartRank": 75,
    "points": 10.5,
-   "kworbRank": 4266
+   "kworbRank": 4289
+  },
+  {
+   "rank": 34,
+   "artist": "Gyptian",
+   "slug": "gyptian",
+   "chartRank": 62,
+   "points": 9.3,
+   "kworbRank": 4664
   },
   {
    "rank": 35,
    "artist": "Busy Signal",
    "slug": "busy-signal",
    "chartRank": 19,
-   "points": 8.9,
-   "kworbRank": 4764
+   "points": 8.6,
+   "kworbRank": 4944
   },
   {
    "rank": 36,
-   "artist": "Gyptian",
-   "slug": "gyptian",
-   "chartRank": 62,
-   "points": 8.9,
-   "kworbRank": 4765
+   "artist": "Shaggy",
+   "slug": "shaggy",
+   "chartRank": 4,
+   "points": 8.4,
+   "kworbRank": 5008
   },
   {
    "rank": 37,
-   "artist": "Ini Kamoze",
-   "slug": "ini-kamoze",
-   "chartRank": 60,
-   "points": 7.6,
-   "kworbRank": 5335
-  },
-  {
-   "rank": 38,
    "artist": "Lila Ike",
    "slug": "lila-ike",
    "chartRank": 63,
    "points": 6.8,
-   "kworbRank": 5822
+   "kworbRank": 5857
+  },
+  {
+   "rank": 38,
+   "artist": "Spice",
+   "slug": "spice",
+   "chartRank": 11,
+   "points": 6.4,
+   "kworbRank": 6112
   },
   {
    "rank": 39,
    "artist": "Beenie Man",
    "slug": "beenie-man",
    "chartRank": 6,
-   "points": 6.4,
-   "kworbRank": 6093
+   "points": 6.2,
+   "kworbRank": 6211
   },
   {
    "rank": 40,
-   "artist": "Shaggy",
-   "slug": "shaggy",
-   "chartRank": 4,
-   "points": 6.3,
-   "kworbRank": 6111
-  },
-  {
-   "rank": 41,
-   "artist": "Shabba Ranks",
-   "slug": "shabba-ranks",
-   "chartRank": 70,
-   "points": 5.7,
-   "kworbRank": 6596
-  },
-  {
-   "rank": 42,
    "artist": "Capleton",
    "slug": "capleton",
    "chartRank": 27,
    "points": 5.6,
-   "kworbRank": 6695
+   "kworbRank": 6740
   },
   {
-   "rank": 43,
-   "artist": "Spice",
-   "slug": "spice",
-   "chartRank": 11,
+   "rank": 41,
+   "artist": "Ky-Mani Marley",
+   "slug": "ky-mani-marley",
+   "chartRank": 94,
    "points": 5.5,
-   "kworbRank": 6816
+   "kworbRank": 6809
   },
   {
-   "rank": 44,
-   "artist": "Protoje",
-   "slug": "protoje",
-   "chartRank": 16,
-   "points": 5.1,
-   "kworbRank": 7183
-  },
-  {
-   "rank": 45,
+   "rank": 42,
    "artist": "Sizzla",
    "slug": "sizzla",
    "chartRank": 20,
-   "points": 4.6,
-   "kworbRank": 7671
+   "points": 5.4,
+   "kworbRank": 6893
   },
   {
-   "rank": 46,
-   "artist": "Dennis Brown",
-   "slug": "dennis-brown",
-   "chartRank": 73,
-   "points": 4.4,
-   "kworbRank": 7813
+   "rank": 43,
+   "artist": "Shabba Ranks",
+   "slug": "shabba-ranks",
+   "chartRank": 70,
+   "points": 4.7,
+   "kworbRank": 7591
   },
   {
-   "rank": 47,
+   "rank": 44,
+   "artist": "Inner Circle",
+   "slug": "inner-circle",
+   "chartRank": 92,
+   "points": 4.5,
+   "kworbRank": 7768
+  },
+  {
+   "rank": 45,
    "artist": "Ding Dong",
    "slug": "ding-dong",
    "chartRank": 81,
    "points": 4.4,
-   "kworbRank": 7822
+   "kworbRank": 7907
   },
   {
-   "rank": 48,
+   "rank": 46,
+   "artist": "Ini Kamoze",
+   "slug": "ini-kamoze",
+   "chartRank": 60,
+   "points": 4.2,
+   "kworbRank": 8169
+  },
+  {
+   "rank": 47,
    "artist": "Stephen Marley",
    "slug": "stephen-marley",
    "chartRank": 21,
-   "points": 4.2,
-   "kworbRank": 8114
+   "points": 4,
+   "kworbRank": 8425
   },
   {
-   "rank": 49,
+   "rank": 48,
    "artist": "Morgan Heritage",
    "slug": "morgan-heritage",
    "chartRank": 47,
    "points": 3.9,
-   "kworbRank": 8417
+   "kworbRank": 8514
   },
   {
-   "rank": 50,
-   "artist": "Ky-Mani Marley",
-   "slug": "ky-mani-marley",
-   "chartRank": 94,
-   "points": 3.8,
-   "kworbRank": 8642
-  },
-  {
-   "rank": 51,
+   "rank": 49,
    "artist": "Steel Pulse",
    "slug": "steel-pulse",
    "chartRank": 64,
-   "points": 3.6,
-   "kworbRank": 8865
+   "points": 3.9,
+   "kworbRank": 8562
   },
   {
-   "rank": 52,
-   "artist": "SOJA",
-   "slug": "soja",
-   "chartRank": 35,
+   "rank": 50,
+   "artist": "Protoje",
+   "slug": "protoje",
+   "chartRank": 16,
    "points": 3.6,
-   "kworbRank": 8934
+   "kworbRank": 9027
   },
   {
-   "rank": 53,
+   "rank": 51,
    "artist": "Stefflon Don",
    "slug": "stefflon-don",
    "chartRank": 56,
-   "points": 3.4,
-   "kworbRank": 9181
+   "points": 3.3,
+   "kworbRank": 9552
   },
   {
-   "rank": 54,
+   "rank": 52,
    "artist": "Skeng",
    "slug": "skeng",
    "chartRank": 39,
    "points": 3.2,
-   "kworbRank": 9511
+   "kworbRank": 9662
+  },
+  {
+   "rank": 53,
+   "artist": "Jimmy Cliff",
+   "slug": "jimmy-cliff",
+   "chartRank": 25,
+   "points": 3,
+   "kworbRank": 10121
+  },
+  {
+   "rank": 54,
+   "artist": "Gregory Isaacs",
+   "slug": "gregory-isaacs",
+   "chartRank": 43,
+   "points": 2.7,
+   "kworbRank": 10636
   },
   {
    "rank": 55,
    "artist": "Maxi Priest",
    "slug": "maxi-priest",
    "chartRank": 72,
-   "points": 3.1,
-   "kworbRank": 9780
+   "points": 2.7,
+   "kworbRank": 10640
   },
   {
    "rank": 56,
-   "artist": "Cutty Ranks",
-   "slug": "cutty-ranks",
-   "chartRank": 90,
-   "points": 2.9,
-   "kworbRank": 10217
-  },
-  {
-   "rank": 57,
-   "artist": "Kranium",
-   "slug": "kranium",
-   "chartRank": 26,
-   "points": 2.7,
-   "kworbRank": 10451
-  },
-  {
-   "rank": 58,
-   "artist": "Gregory Isaacs",
-   "slug": "gregory-isaacs",
-   "chartRank": 43,
-   "points": 2.7,
-   "kworbRank": 10475
-  },
-  {
-   "rank": 59,
-   "artist": "YG Marley",
-   "slug": "yg-marley",
-   "chartRank": 14,
-   "points": 2.7,
-   "kworbRank": 10564
-  },
-  {
-   "rank": 60,
    "artist": "Etana",
    "slug": "etana",
    "chartRank": 91,
    "points": 2.7,
-   "kworbRank": 10573
+   "kworbRank": 10742
   },
   {
-   "rank": 61,
+   "rank": 57,
    "artist": "J Boog",
    "slug": "j-boog",
    "chartRank": 95,
    "points": 2.7,
-   "kworbRank": 10587
+   "kworbRank": 10762
   },
   {
-   "rank": 62,
+   "rank": 58,
+   "artist": "Charly Black",
+   "slug": "charly-black",
+   "chartRank": 24,
+   "points": 2.6,
+   "kworbRank": 10910
+  },
+  {
+   "rank": 59,
+   "artist": "Christopher Martin",
+   "slug": "christopher-martin",
+   "chartRank": 46,
+   "points": 2.6,
+   "kworbRank": 10996
+  },
+  {
+   "rank": 60,
+   "artist": "Kranium",
+   "slug": "kranium",
+   "chartRank": 26,
+   "points": 2.5,
+   "kworbRank": 11270
+  },
+  {
+   "rank": 61,
    "artist": "Konshens",
    "slug": "konshens",
    "chartRank": 31,
-   "points": 2.5,
-   "kworbRank": 10932
+   "points": 2.3,
+   "kworbRank": 11784
   },
   {
-   "rank": 63,
+   "rank": 62,
    "artist": "Richie Spice",
    "slug": "richie-spice",
    "chartRank": 85,
    "points": 2.3,
-   "kworbRank": 11452
+   "kworbRank": 11789
   },
   {
-   "rank": 64,
+   "rank": 63,
    "artist": "Demarco",
    "slug": "demarco",
    "chartRank": 86,
    "points": 2.2,
-   "kworbRank": 11919
+   "kworbRank": 12249
+  },
+  {
+   "rank": 64,
+   "artist": "Cutty Ranks",
+   "slug": "cutty-ranks",
+   "chartRank": 90,
+   "points": 2.1,
+   "kworbRank": 12489
   },
   {
    "rank": 65,
-   "artist": "Christopher Martin",
-   "slug": "christopher-martin",
-   "chartRank": 46,
-   "points": 1.9,
-   "kworbRank": 12897
+   "artist": "Gentleman",
+   "slug": "gentleman",
+   "chartRank": 65,
+   "points": 2.1,
+   "kworbRank": 12576
   },
   {
    "rank": 66,
-   "artist": "Bounty Killer",
-   "slug": "bounty-killer",
-   "chartRank": 61,
-   "points": 1.8,
-   "kworbRank": 13136
-  },
-  {
-   "rank": 67,
    "artist": "Peter Tosh",
    "slug": "peter-tosh",
    "chartRank": 55,
    "points": 1.7,
-   "kworbRank": 13402
+   "kworbRank": 13812
+  },
+  {
+   "rank": 67,
+   "artist": "Sister Nancy",
+   "slug": "sister-nancy",
+   "chartRank": 38,
+   "points": 1.7,
+   "kworbRank": 13861
   },
   {
    "rank": 68,
+   "artist": "YG Marley",
+   "slug": "yg-marley",
+   "chartRank": 14,
+   "points": 1.7,
+   "kworbRank": 14095
+  },
+  {
+   "rank": 69,
    "artist": "Rebelution",
    "slug": "rebelution",
    "chartRank": 41,
    "points": 1.6,
-   "kworbRank": 13830
+   "kworbRank": 14288
   },
   {
-   "rank": 69,
+   "rank": 70,
    "artist": "Keznamdi",
    "slug": "keznamdi",
    "chartRank": 74,
    "points": 1.6,
-   "kworbRank": 13917
-  },
-  {
-   "rank": 70,
-   "artist": "Sister Nancy",
-   "slug": "sister-nancy",
-   "chartRank": 38,
-   "points": 1.6,
-   "kworbRank": 14074
+   "kworbRank": 14373
   },
   {
    "rank": 71,
-   "artist": "Collie Buddz",
-   "slug": "collie-buddz",
-   "chartRank": 50,
-   "points": 1.6,
-   "kworbRank": 14075
-  },
-  {
-   "rank": 72,
-   "artist": "Sanchez",
-   "slug": "sanchez",
-   "chartRank": 96,
-   "points": 1.6,
-   "kworbRank": 14272
-  },
-  {
-   "rank": 73,
    "artist": "Barrington Levy",
    "slug": "barrington-levy",
    "chartRank": 29,
    "points": 1.5,
-   "kworbRank": 14518
-  },
-  {
-   "rank": 74,
-   "artist": "Stick Figure",
-   "slug": "stick-figure",
-   "chartRank": 28,
-   "points": 1.5,
-   "kworbRank": 14578
+   "kworbRank": 14986
   }
  ]
 }
