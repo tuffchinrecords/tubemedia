@@ -1162,13 +1162,13 @@
 
   /* ---------------------------------------------------------
      AdSense — publisher ID and the two ad units created in AdSense.
-     ADSENSE_SLOT:      responsive display unit (in-page boxes)
+     ADSENSE_SLOT:      responsive display unit (banner, sidebar, boxes)
      ADSENSE_INARTICLE: fluid in-article unit (between paragraphs)
      The AdSense loader is already in every page's <head>; this file
      only builds a unit when its slot nears the screen, so no ad
-     costs a thing on first paint. On desktop the adaptive unit is
-     also placed in two 160×600 side rails (.ad-rail) when the
-     window is wide enough for them beside the content column.
+     costs a thing on first paint. At most three units a page and no
+     fixed overlay, so no ad sits on top of the reading or hides
+     behind the reader's scroll.
      --------------------------------------------------------- */
   const ADSENSE_CLIENT = 'ca-pub-4854876269185064';
   const ADSENSE_SLOT = '6135921987';
