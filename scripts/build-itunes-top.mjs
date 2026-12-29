@@ -58,12 +58,12 @@ const main = async () => {
     signal: AbortSignal.timeout(25000)
   });
   if (!res.ok) throw new Error('HTTP ' + res.status);
-  const html = await res.text();
+  const doc = await res.text();
 
   const rowRe = /<tr><td>(\d+)<\/td><td class="mp text"><div><a href="([^"]+)">([^<]+)<\/a><\/div><\/td><td><b>([\d.]+)<\/b><\/td><\/tr>/g;
   const found = [];
   let m;
-  while ((m = rowRe.exec(html))) {
+  while ((m = rowRe.exec(doc))) {
     const kwRank = Number(m[1]);
     const rawName = m[3].replace(/&amp;/g, '&').trim();
     const points = Number(m[4]);
@@ -224,6 +224,10 @@ ${scriptRoot}
   }
 
   console.log('[itunes] wrote the top ' + list.length + ' page (' + list[0].artist + ' ' + fmtPts(list[0].points) + ' points at No. 1, ' + list.length + ' of 100 chart artists matched)');
+  const hitSlugs = new Set(list.map((it) => it.slug));
+  const missed = rows.map((r) => ({ name: String(r[2] || '').trim(), slug: r[7] || String(r[2] || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') }))
+    .filter((r) => r.name && !hitSlugs.has(r.slug)).map((r) => r.name);
+  if (missed.length) console.log('[itunes] not in the ranking: ' + missed.join(', '));
 };
 
 main().catch((err) => {

@@ -259,6 +259,10 @@ ${scriptRoot}
   }
 
   console.log('[spotify] wrote the top ' + list.length + ' page (' + list[0].artist + ' ' + fmtM(list[0].listeners) + ' listeners at No. 1, ' + list.length + ' of 100 chart artists matched)');
+  const hitSlugs = new Set(list.map((it) => it.slug));
+  const missed = rows.map((r) => ({ name: String(r[2] || '').trim(), slug: r[7] || String(r[2] || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') }))
+    .filter((r) => r.name && !hitSlugs.has(r.slug)).map((r) => r.name);
+  if (missed.length) console.log('[spotify] no listener figure published: ' + missed.join(', '));
 };
 
 main().catch((err) => {
