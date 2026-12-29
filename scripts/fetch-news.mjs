@@ -557,7 +557,7 @@ const main = async () => {
        that does the numbers for it: a wire reader who cares about RPM is one
        tap from the calculator */
     const CONTEXT = [
-      { re: /\b(rpm|cpm|payouts?|ad revenue|monetis|monetiz|partner program|creator rewards|shorts|earnings|per 1,?000 views)\b/i,
+      { re: /\b(rpm|cpm|payouts?|ad revenue|monetis|monetiz|partner program|creator rewards|shorts|earnings|pay|pays|paying|paid|per 1,?000 views)\b/i,
         links: [['What your views pay — earnings calculator', '../../tools/earnings-calculator.html'], ['YouTube RPM by niche', '../../guides/youtube-rpm-by-niche.html']] },
       { re: /\b(brand deals?|sponsors?|sponsorship|sponsored|endorsement|influencer rates|rate card)\b/i,
         links: [['Brand deal calculator', '../../tools/sponsorship-calculator.html'], ['Brand deal rates by niche', '../../guides/brand-deal-rates-by-niche.html']] },
