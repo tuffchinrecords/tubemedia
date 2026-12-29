@@ -677,6 +677,7 @@
       ['guides.html', 'Guides', 'guides'],
       ['news.html', 'News', 'news'],
       ['dancehall/index.html', 'Dancehall', 'dancehall'],
+      ['search.html', 'Search', 'search'],
       ['about.html', 'About', 'about']
     ];
     const NAV_GROUPS = [
@@ -685,6 +686,8 @@
         ['dancehall/artist-100.html', 'Artist 100 chart', 'artist-100'],
         ['dancehall/spotify-top-100.html', 'Spotify chart', 'spotify-top-100'],
         ['dancehall/itunes-top-100.html', 'iTunes chart', 'itunes-top-100'],
+        ['dancehall/artist-100-history.html', 'Chart history', 'artist-100-history'],
+        ['dancehall/charts-data.html', 'Streaming data', 'charts-data'],
         ['dancehall/artist-100-movers.html', 'Chart movers', 'artist-100-movers']
       ]],
       ['Calculators', [
