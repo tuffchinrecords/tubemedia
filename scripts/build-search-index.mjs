@@ -60,7 +60,7 @@ for (const rel of files) {
   const heading = textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
   const description = textOf((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '');
   pages.push({
-    u: '/' + rel.replace(/index\.html$/, ''),
+    u: '/' + rel,
     t: title,
     h: heading,
     d: description.slice(0, 190),
