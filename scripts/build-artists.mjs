@@ -10,9 +10,14 @@ const ROOT = new URL('../', import.meta.url);
 const esc = (s) => String(s == null ? '' : s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugOf = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const plain = (s) => String(s || '').replace(/<[^>]+>/g, ' ')
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'")
+  .replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/\s+/g, ' ').trim();
+const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const fmtNum = (n) => (Number.isFinite(n) ? (n >= 100 ? String(Math.round(n)) : String(n)) : '—');
 
 const artists = JSON.parse(await readFile(new URL('dancehall/artists.json', ROOT), 'utf8'));
-const timeline = JSON.parse(await readFile(new URL('dancehall.json', ROOT), 'utf8'));
 const page = await readFile(new URL('dancehall/index.html', ROOT), 'utf8');
 const up = (s) => String(s || '').replace(/(href|src)="\.\.\//g, '$1="../../');
 const headerHtml = up((page.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0]);
@@ -30,12 +35,39 @@ const rows = (artists.rows || []).map((r) => ({
   peak: r[5], weeks: r[6], slug: r[7] || slugOf(r[2])
 }));
 const wiki = artists.wiki || {};
-/* a story is linked only when its page is really there: the timeline is
-   rewritten every hour and older posts drop off it */
-let postFiles = new Set();
-try { postFiles = new Set(await readdir(new URL('dancehall/posts/', ROOT))); } catch (err) { /* no pages yet */ }
-const items = (timeline.items || []).filter((it) => it && it.post && !it.promo
-  && (!postFiles.size || postFiles.has(String(it.post).replace(/^posts\//, ''))));
+/* every story page ever written stays on disk, so the artist pages are matched
+   against the whole archive rather than the current run of the timeline: a
+   story that names the artist is still a story about them a week later */
+let storyPosts = [];
+try {
+  const postsDir = new URL('dancehall/posts/', ROOT);
+  const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n));
+  for (const name of names) {
+    const html = await readFile(new URL(name, postsDir), 'utf8');
+    const head = plain((html.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1] || '');
+    const when = (html.match(/<time datetime="([^"]+)"/) || [])[1] || '';
+    const from = plain((html.match(/<span class="kicker">([\s\S]*?)<\/span>/) || [])[1] || '');
+    if (head) storyPosts.push({ file: name, title: head, when, source: from });
+  }
+  storyPosts.sort((a, b) => String(b.when).localeCompare(String(a.when)) || a.file.localeCompare(b.file));
+} catch (err) { /* no story pages yet */ }
+
+/* the daily standings of the two streaming charts: the newest day says where
+   the artist stands, and every day kept builds their own history table */
+const readDays = async (rel) => {
+  try {
+    const kept = JSON.parse(await readFile(new URL(rel, ROOT), 'utf8'));
+    return kept && Array.isArray(kept.days) ? kept.days : [];
+  } catch (err) { return []; }
+};
+const spotifyDays = await readDays('dancehall/spotify-history.json');
+const itunesDays = await readDays('dancehall/itunes-history.json');
+const latest = (days) => (days.length ? days[days.length - 1] : null);
+const spotifyNow = latest(spotifyDays);
+const itunesNow = latest(itunesDays);
+const streamDates = Array.from(new Set(spotifyDays.concat(itunesDays).map((d) => d && d.date).filter(Boolean))).sort().reverse();
+const valOf = (day, slug) => (day && day.values && typeof day.values[slug] === 'number' ? day.values[slug] : null);
+const rankOf = (day, slug) => (day && day.ranks && typeof day.ranks[slug] === 'number' ? day.ranks[slug] : null);
 
 /* the chart kept week by week: every run adds this week's positions, so the
    artist pages can show a real rank history once a few weeks have stacked up */
@@ -58,11 +90,15 @@ const historyFor = (slug) => history.weeks
   .filter((w) => typeof w.rank === 'number');
 
 const storiesFor = (a) => {
-  const keys = [a.name, a.real].filter(Boolean).map((s) => String(s).toLowerCase());
-  return items.filter((it) => {
-    const t = String(it.title || '').toLowerCase();
-    return keys.some((k) => k.length > 3 && t.includes(k));
-  }).slice(0, 8);
+  const keys = [a.name, a.real].filter(Boolean).map((s) => String(s).trim()).filter((s) => s.length > 3);
+  const out = [];
+  if (!keys.length) return out;
+  const res = keys.map((k) => { try { return new RegExp('(^|[^A-Za-z0-9])' + escRe(k) + '([^A-Za-z0-9]|$)', 'i'); } catch (e) { return null; } }).filter(Boolean);
+  for (const post of storyPosts) {
+    if (res.some((re) => re.test(post.title))) out.push(post);
+    if (out.length >= 8) break;
+  }
+  return out;
 };
 
 const dir = new URL('dancehall/artists/', ROOT);
@@ -101,8 +137,8 @@ for (const a of rows) {
     .slice(0, 4);
 
   const storyHtml = stories.length
-    ? '        <h2>On the dancehall timeline</h2>\n        <ul class="link-grid">\n' +
-      stories.map((it) => '          <li><a href="../' + esc(it.post) + '">' + esc(it.title) + '</a></li>').join('\n') +
+    ? '        <h2>In the news</h2>\n        <p class="form-note">Headlines on the Tube Media dancehall timeline that name them.</p>\n        <ul class="link-grid">\n' +
+      stories.map((it) => '          <li><a href="../posts/' + esc(it.file) + '">' + esc(it.title) + '</a></li>').join('\n') +
       '\n        </ul>\n'
     : '';
   /* rank week by week, shown once the chart has been kept for two weeks or more */
@@ -110,6 +146,22 @@ for (const a of rows) {
   const historyHtml = weeks.length > 1
     ? '        <h2>Chart history</h2>\n        <div class="table-wrap"><table><thead><tr><th>Week</th><th>Position</th></tr></thead><tbody>\n' +
       weeks.slice(0, 26).map((w) => '          <tr><td>' + esc(w.week) + '</td><td>No. ' + w.rank + '</td></tr>').join('\n') +
+      '\n        </tbody></table></div>\n'
+    : '';
+  /* the streaming standings kept day by day, and this artist's own history there */
+  const spNow = valOf(spotifyNow, a.slug);
+  const itNow = valOf(itunesNow, a.slug);
+  const streamLines =
+    (spNow !== null ? '          <li><strong>Spotify monthly listeners:</strong> ' + spNow.toLocaleString('en-US') + (spotifyNow ? ' (as of ' + esc(spotifyNow.date) + ')' : '') + '</li>\n' : '') +
+    (itNow !== null ? '          <li><strong>Points on the iTunes chart:</strong> ' + esc(fmtNum(itNow)) + (itunesNow ? ' (as of ' + esc(itunesNow.date) + ')' : '') + '</li>\n' : '');
+  const streamRows = streamDates.map((date) => {
+    const s = spotifyDays.find((d) => d.date === date);
+    const i = itunesDays.find((d) => d.date === date);
+    return { date, sv: valOf(s, a.slug), sr: rankOf(s, a.slug), iv: valOf(i, a.slug), ir: rankOf(i, a.slug) };
+  }).filter((r) => r.sv !== null || r.iv !== null);
+  const streamHtml = streamRows.length > 1
+    ? '        <h2>On Spotify and iTunes</h2>\n        <p class="form-note">Day by day, from the same rankings that fill the <a href="../spotify-top-100.html">Spotify</a> and <a href="../itunes-top-100.html">iTunes</a> pages — Spotify\'s monthly-listener figure and the points score that comes with the Apple charts.</p>\n        <div class="table-wrap"><table><thead><tr><th>Day</th><th>Spotify listeners</th><th>Spotify No.</th><th>iTunes points</th><th>iTunes No.</th></tr></thead><tbody>\n' +
+      streamRows.slice(0, 14).map((r) => '          <tr><td>' + esc(r.date) + '</td><td>' + (r.sv === null ? '—' : r.sv.toLocaleString('en-US')) + '</td><td>' + (r.sr === null ? '—' : 'No. ' + r.sr) + '</td><td>' + (r.iv === null ? '—' : esc(fmtNum(r.iv))) + '</td><td>' + (r.ir === null ? '—' : 'No. ' + r.ir) + '</td></tr>').join('\n') +
       '\n        </tbody></table></div>\n'
     : '';
   const aroundHtml = neighbours.length
@@ -127,7 +179,7 @@ for (const a of rows) {
     url,
     jobTitle: 'Dancehall and reggae artist',
     homeLocation: a.town ? { '@type': 'Place', name: a.town } : undefined,
-    subjectOf: stories.slice(0, 5).map((it) => ({ '@type': 'NewsArticle', name: it.title, url: SITE + '/dancehall/' + it.post })),
+    subjectOf: stories.slice(0, 5).map((it) => ({ '@type': 'NewsArticle', name: it.title, url: SITE + '/dancehall/posts/' + it.file })),
     isPartOf: { '@type': 'WebSite', name: 'Tube Media', url: SITE + '/' }
   };
   const ldBread = {
@@ -206,12 +258,12 @@ ${headerHtml}
           <li><strong>Weeks on chart:</strong> ${a.weeks}</li>
           ${a.real ? '<li><strong>Real name:</strong> ' + esc(a.real) + '</li>' : ''}
           ${a.town ? '<li><strong>From:</strong> ' + esc(a.town) + '</li>' : ''}
-        </ul>
+${streamLines}        </ul>
       </div>
       <div class="article">
         <h2>Background</h2>
         <p>${esc(background || fallback)}</p>
-${historyHtml}${storyHtml}${aroundHtml}        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly; the background line is from Wikipedia (CC BY-SA). <a href="../artist-100.html">See all 100 artists</a> · <a href="../index.html">Dancehall timeline</a>.</p>
+${historyHtml}${streamHtml}${storyHtml}${aroundHtml}        <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly; the background line is from Wikipedia (CC BY-SA). <a href="../artist-100.html">See all 100 artists</a> · <a href="../spotify-top-100.html">Spotify chart</a> · <a href="../itunes-top-100.html">iTunes chart</a> · <a href="../index.html">Dancehall timeline</a>.</p>
       </div>
     </div>
   </section>
@@ -279,6 +331,15 @@ ${styleHtml}
     { '@type': 'ListItem', position: 3, name: 'Artist 100', item: SITE + '/dancehall/artist-100.html' },
     { '@type': 'ListItem', position: 4, name: 'Artists', item: hubUrl }
   ]
+}).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Artist 100 artists — the weekly dancehall and reggae chart in order',
+  description: 'Every artist on the weekly Artist 100 chart, in chart order, each with a page of their own.',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: listed.length,
+  itemListElement: listed.map((a) => ({ '@type': 'ListItem', position: a.rank, name: a.name, url: SITE + '/dancehall/artists/' + a.slug + '.html' }))
 }).replace(/</g, '\\u003c')}</script>
 </head>
 <body data-page="dancehall">
@@ -531,6 +592,28 @@ ${scriptRoot}
 </html>
 `;
 await writeFile(new URL('artist-100-movers.html', new URL('../dancehall/', import.meta.url)), moversHtml, 'utf8');
+
+/* the chart page carries the same ranked list, so a search engine reading it
+   sees the order and the artist pages it points at */
+try {
+  const chartPage = new URL('dancehall/artist-100.html', ROOT);
+  const before = await readFile(chartPage, 'utf8');
+  const list = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Artist 100 — the weekly dancehall and reggae chart',
+    description: 'The Artist 100 chart in order, every artist linking to their own chart page.',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: rows.length,
+    itemListElement: rows.map((r) => ({ '@type': 'ListItem', position: r.rank, name: r.name, url: SITE + '/dancehall/artists/' + r.slug + '.html' }))
+  };
+  const block = '<script type="application/ld+json" data-a100-list>' + JSON.stringify(list).replace(/</g, '\\u003c') + '</script>\n';
+  const clean = before.replace(/<script type="application\/ld\+json" data-a100-list>[\s\S]*?<\/script>\n?/g, '');
+  const next = clean.replace('</head>', () => block + '</head>');
+  if (next !== before) await writeFile(chartPage, next, 'utf8');
+} catch (err) {
+  console.warn('[artists] chart page list not updated: ' + err.message);
+}
 
 /* tidy away pages for artists who fell off the chart */
 try {

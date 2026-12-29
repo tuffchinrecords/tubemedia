@@ -44,6 +44,7 @@ const GUIDES = [
 ];
 const SITE_LINKS = [
   ['dancehall/index.html', 'Dancehall timeline'],
+  ['search.html', 'Search'],
   ['links.html', 'Links page'],
   ['answers.html', 'Answers'],
   ['editorial.html', 'Editorial standards'],

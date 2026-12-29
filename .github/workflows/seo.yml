@@ -8,6 +8,7 @@ on:
       - 'scripts/audit.mjs'
       - 'scripts/build-og.mjs'
       - 'scripts/build-editions.mjs'
+      - 'scripts/build-search-index.mjs'
       - '.github/workflows/seo.yml'
   # after the hourly news and timeline refreshes, so the tags they rewrite come
   # back and the audit report stays current
@@ -37,6 +38,9 @@ jobs:
 
       - name: Build the World University 101 course pages
         run: node scripts/build-editions.mjs
+
+      - name: Build the search index
+        run: node scripts/build-search-index.mjs
 
       - name: Add footer links, share image tags and sitemap lastmod
         run: node scripts/seo.mjs

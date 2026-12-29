@@ -92,6 +92,57 @@ const main = async () => {
   };
   await writeFile(new URL('dancehall/itunes-top-100.json', ROOT), JSON.stringify(data, null, 1) + '\n', 'utf8');
 
+  /* the ranking kept day by day, the same way the Spotify page keeps its own */
+  const histPath = new URL('dancehall/itunes-history.json', ROOT);
+  let hist = { days: [] };
+  try {
+    const kept = JSON.parse(await readFile(histPath, 'utf8'));
+    if (kept && Array.isArray(kept.days)) hist = kept;
+  } catch (err) { /* the first run */ }
+  const snap = { date: today, values: {}, ranks: {} };
+  for (const it of data.items) { snap.values[it.slug] = it.points; snap.ranks[it.slug] = it.rank; }
+  hist.days = (hist.days || []).filter((d) => d && d.date && d.date !== today);
+  hist.days.push(snap);
+  hist.days.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  hist.days = hist.days.slice(-120);
+  await writeFile(histPath, JSON.stringify(hist) + '\n', 'utf8');
+
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dayText = (iso) => {
+    const d = new Date(iso + 'T00:00:00Z');
+    return Number.isFinite(d.getTime()) ? d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] : iso;
+  };
+  const dayMs = 24 * 3600 * 1000;
+  const past = hist.days.filter((d) => Date.parse(d.date) <= Date.parse(today) - 6 * dayMs).pop() || null;
+  const moveOf = (slug) => {
+    if (!past || !past.ranks) return null;
+    const was = past.ranks[slug];
+    return typeof was === 'number' ? was : 0;
+  };
+  const risers = [];
+  const fallers = [];
+  if (past) {
+    for (const it of data.items) {
+      const was = moveOf(it.slug);
+      if (!was) continue;
+      const diff = was - it.rank;
+      if (diff > 0) risers.push({ it, diff, was });
+      else if (diff < 0) fallers.push({ it, diff: -diff, was });
+    }
+    risers.sort((a, b) => b.diff - a.diff || a.it.rank - b.it.rank);
+    fallers.sort((a, b) => b.diff - a.diff || a.it.rank - b.it.rank);
+  }
+  const moverHtml = (rowsIn) => '<ul class="link-grid">\n' + rowsIn.slice(0, 8).map((r) =>
+    '          <li><a href="artists/' + esc(r.it.slug) + '.html">' + esc(r.it.artist) + '</a> — No. ' + r.it.rank +
+    ' <span>(was No. ' + r.was + ')</span></li>').join('\n') + '\n        </ul>';
+  const moversHtml = past && (risers.length || fallers.length)
+    ? '        <h2>Moved since ' + esc(dayText(past.date)) + '</h2>\n' +
+      (risers.length ? '        <p><strong>Climbed:</strong></p>\n        ' + moverHtml(risers) + '\n' : '') +
+      (fallers.length ? '        <p><strong>Slipped:</strong></p>\n        ' + moverHtml(fallers) + '\n' : '') +
+      '        <p class="form-note">Positions are compared with this page as it stood on ' + esc(past.date) +
+      ', the last time it was at least six days old. An artist new to the list since then has no earlier position.</p>\n'
+    : '';
+
   /* the page reuses the dancehall timeline's header, footer and styles */
   const page = await readFile(new URL('dancehall/index.html', ROOT), 'utf8');
   const headerRoot = (page.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0];
@@ -104,8 +155,11 @@ const main = async () => {
 
   const tableRows = data.items.map((it) => {
     const name = '<a href="artists/' + esc(it.slug) + '.html">' + esc(it.artist) + '</a>';
-    return '            <tr><td>' + it.rank + '</td><td>' + name + '</td><td>' + esc(fmtPts(it.points)) + '</td><td>#' + it.kworbRank + '</td></tr>';
+    const was = moveOf(it.slug);
+    const move = !past ? '' : (was === null || was === 0 ? '<td>new</td>' : (was > it.rank ? '<td>▲ ' + (was - it.rank) + '</td>' : was < it.rank ? '<td>▼ ' + (it.rank - was) + '</td>' : '<td>—</td>'));
+    return '            <tr><td>' + it.rank + '</td><td>' + name + '</td><td>' + esc(fmtPts(it.points)) + '</td><td>#' + it.kworbRank + '</td>' + move + '</tr>';
   }).join('\n');
+  const sinceHead = past ? '<th>Since ' + esc(dayText(past.date)) + '</th>' : '';
 
   const html = `<!doctype html>
 <html lang="en">
@@ -164,6 +218,17 @@ ${styleRoot}
     { '@type': 'ListItem', position: 4, name: 'iTunes ' + names, item: url }
   ]
 }).replace(/</g, '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Dancehall ' + names + ' on iTunes and Apple Music — ranked by chart points',
+  description: 'The dancehall and reggae artists on the Tube Media Artist 100 chart ranked by their points in Kworb\'s Global Digital Artist Ranking, in order.',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: data.items.length,
+  itemListElement: data.items.map((it) => ({
+    '@type': 'ListItem', position: it.rank, name: it.artist, url: SITE + '/dancehall/artists/' + it.slug + '.html'
+  }))
+}).replace(/</g, '\\u003c')}</script>
 </head>
 <body data-page="dancehall">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -180,21 +245,26 @@ ${headerRoot}
     </div>
   </section>
   <section class="section" style="padding-top:.6rem">
-    <div class="wrap wrap--narrow">
+    <div class="wrap post-layout">
+      <div>
       <div class="table-wrap"><table>
-        <thead><tr><th>No.</th><th>Artist</th><th>Points</th><th>Worldwide</th></tr></thead>
+        <thead><tr><th>No.</th><th>Artist</th><th>Points</th><th>Worldwide</th>${sinceHead}</tr></thead>
         <tbody>
 ${tableRows}
         </tbody>
       </table></div>
       <p class="form-note">Updated ${esc(today)}. Points and worldwide positions come from <a href="${SRC}" target="_blank" rel="noopener noreferrer">Kworb's Global Digital Artist Ranking</a>, which scores every artist from their chart positions each day; an artist is listed only when they are on the <a href="artist-100.html">Artist 100 chart</a> and appear in that ranking. "Worldwide" is their position in the full global list. Their name links to the artist's chart page on this site; for the chart itself see <a href="artist-100.html">the Artist 100</a>, <a href="artist-100-movers.html">this week's movers</a> and <a href="artist-100-data.html">the chart data</a>.</p>
       <div class="article">
-        <h2>What the points mean</h2>
+${moversHtml}        <h2>What the points mean</h2>
         <p><strong>Points</strong> are Kworb's own score, not streams and not sales: each day it adds up where an artist's songs and albums sit on the iTunes and Apple Music charts around the world, and how they do on the other stores it follows. A No. 1 in a big market is worth more than a No. 40 in a small one, so a score in the hundreds usually means charting in many countries at once.</p>
         <p><strong>Worldwide</strong> is where the artist stands in the full global ranking that day — out of the 15,000 artists Kworb lists. It moves quickly: a new single or a playlist push shows up within a day, and a quiet week drops back.</p>
         <h2>Why this list and not a chart of songs</h2>
         <p>Apple does not publish an artist-level stream count, and the iTunes charts it runs are per country and per song. The Kworb ranking is the one public artist-level number for Apple's stores, so this page ranks on that and says so. It covers the 100 dancehall and reggae artists on the <a href="artist-100.html">Artist 100</a>. For the streaming side, see <a href="spotify-top-100.html">Dancehall on Spotify</a>.</p>
       </div>
+      </div>
+      <aside class="post-side" aria-label="Advertisement">
+        <div class="ad-slot post-side-ad"><span>Advertisement</span></div>
+      </aside>
     </div>
   </section>
 </main>

@@ -6,6 +6,7 @@ Every page is plain HTML with its own title, description, keywords and structure
 
 ## Calculators
 
+- [Search the site](https://youtubemedia.com/search.html): one search box over every calculator, guide, answer, artist page and story; the search runs in the reader's browser.
 - [Embed a calculator](https://youtubemedia.com/embed.html): every calculator's embed code (`?embed=1`) for use on other sites.
 - [Earnings calculator](https://youtubemedia.com/tools/earnings-calculator.html): what monthly views pay on YouTube long-form, Shorts or TikTok Creator Rewards, and what brand deals mean on Instagram.
 - [Brand deal calculator](https://youtubemedia.com/tools/sponsorship-calculator.html): a price range for a sponsored YouTube video, Short, TikTok video, Instagram post, Reel or Story from average views, followers, niche and audience country.

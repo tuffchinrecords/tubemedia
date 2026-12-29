@@ -5217,6 +5217,118 @@
     updateUpload();
   };
 
+  /* ---------------- site search ---------------- */
+  const initSearch = () => {
+    const form = $('#search-form');
+    const input = $('#search-q');
+    const status = $('#search-status');
+    const list = $('#search-results');
+    if (!form || !input || !status || !list) return;
+    let index = null;
+    let loading = null;
+    let timer = 0;
+
+    const load = () => {
+      if (index) return Promise.resolve(index);
+      if (loading) return loading;
+      loading = fetch('search-index.json', { credentials: 'same-origin' })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+        .then((data) => (Array.isArray(data.pages) ? data.pages : []))
+        .catch(() => [])
+        .then((pages) => { index = pages; return pages; });
+      return loading;
+    };
+
+    const tokensOf = (q) => String(q || '').toLowerCase()
+      .replace(/[^a-z0-9\u00c0-\u024f\s'\u2019-]+/g, ' ').split(/\s+/).filter(Boolean);
+
+    const search = (pages, q) => {
+      const tokens = tokensOf(q);
+      if (!tokens.length) return [];
+      const scoreOf = (p, tok) => {
+        let s = 0;
+        if (String(p.t || '').toLowerCase().includes(tok)) s += 8;
+        if (String(p.h || '').toLowerCase().includes(tok)) s += 4;
+        if (String(p.d || '').toLowerCase().includes(tok)) s += 2;
+        if (String(p.u || '').toLowerCase().includes(tok)) s += 1;
+        return s;
+      };
+      const all = [];
+      const some = [];
+      for (const p of pages) {
+        let total = 0;
+        let matched = 0;
+        for (const tok of tokens) {
+          const s = scoreOf(p, tok);
+          if (s) { total += s; matched += 1; }
+        }
+        if (matched === tokens.length) all.push({ p, score: total });
+        else if (matched) some.push({ p, score: total });
+      }
+      /* every word first; if that finds nothing, the pages that hold some of them */
+      const hits = all.length ? all : (tokens.length > 1 ? some : []);
+      hits.sort((a, b) => b.score - a.score || String(a.p.t || '').localeCompare(String(b.p.t || '')));
+      return hits;
+    };
+
+    const render = (hits) => {
+      list.textContent = '';
+      const frag = document.createDocumentFragment();
+      hits.slice(0, 24).forEach((hit) => {
+        const card = document.createElement('article');
+        card.className = 'news-card';
+        const meta = document.createElement('div');
+        meta.className = 'news-meta';
+        const kind = document.createElement('span');
+        kind.className = 'news-source';
+        kind.textContent = hit.p.s || 'Page';
+        meta.appendChild(kind);
+        const h3 = document.createElement('h3');
+        const a = document.createElement('a');
+        a.href = hit.p.u || '/';
+        a.textContent = hit.p.t || 'Untitled page';
+        h3.appendChild(a);
+        card.appendChild(meta);
+        card.appendChild(h3);
+        if (hit.p.d) {
+          const p = document.createElement('p');
+          p.className = 'news-excerpt';
+          p.textContent = hit.p.d;
+          card.appendChild(p);
+        }
+        frag.appendChild(card);
+      });
+      list.appendChild(frag);
+    };
+
+    const update = () => {
+      const q = input.value.trim();
+      if (q.length < 2) {
+        list.textContent = '';
+        status.textContent = 'Type at least two letters';
+        return;
+      }
+      load().then((pages) => {
+        if (!pages.length) {
+          status.textContent = 'Search is not available right now — browse the sections below';
+          return;
+        }
+        const hits = search(pages, q);
+        if (!hits.length) {
+          list.textContent = '';
+          status.textContent = 'Nothing matched “' + q + '” — try a single word';
+          return;
+        }
+        render(hits);
+        status.textContent = hits.length + (hits.length === 1 ? ' page matches' : ' pages match');
+      });
+    };
+
+    input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 140); });
+    input.addEventListener('focus', () => { load(); }, { once: true });
+    form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); update(); });
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   initEmbed();
@@ -5239,6 +5351,7 @@
   if (page === 'calendar') initContentCalendar();
   if (page === 'checklist') initChecklist();
   if (page === 'speed') initSpeedTest();
+  if (page === 'search') initSearch();
   if (page === 'dancehall') { initSlider(); initArtistChart(); }
   initVideoEmbed();
   initCopy();
