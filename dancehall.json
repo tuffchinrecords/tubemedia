@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:45:43.310Z",
+  "generatedAt": "2026-12-29T12:44:44.414Z",
   "items": [
     {
       "title": "Sample King Taps Bounty Killer, Wayne Marshall For ‘Weh Yu Waan We Fi Do’",
@@ -23,6 +23,7 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/mail.google-16.jpg",
+      "deep": true,
       "post": "posts/dancehallmag-sample-king-taps-bounty-killer-wayne-marshall-for-2026-12-29.html"
     },
     {
@@ -35,6 +36,18 @@
       "site": "https://stupiddope.com",
       "image": "",
       "post": "posts/news-nigy-boy-and-track-starr-release-blessings-over-2026-12-28.html"
+    },
+    {
+      "title": "King Kai - Western | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=LA55sKED2yo",
+      "source": "TuffChin Records",
+      "date": "2026-09-19T05:53:16+00:00",
+      "excerpt": "King Kai - Western | TuffChin Records King Kai taps in over a heavy dancehall riddim. Western, out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X:…",
+      "thumb": "https://images.weserv.nl/?url=i1.ytimg.com%2Fvi%2FLA55sKED2yo%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "LA55sKED2yo",
+      "post": "posts/youtube-king-kai-western-tuffchin-records-2026-09-19.html"
     },
     {
       "title": "New ‘Book of Micah Riddim’ features dancehall heavyweights Edley Shine, WASP, Guinney Pepper",
@@ -59,56 +72,6 @@
       "site": "https://www.caribbeanlife.com",
       "image": "https://www.caribbeanlife.com/wp-content/uploads/2026/12/International-recording-artist-Edley-Shine-leads-the-‘Book-of-Micah-Riddim-with-the-Dancehall-soap-opera-tale-‘Broken-Dolly-e1798495316858.jpeg?quality=51&w=898&p=q",
       "post": "posts/caribbeanlife-new-book-of-micah-riddim-features-dancehall-heavyweights-2026-12-28.html"
-    },
-    {
-      "title": "WATCH: Cham says he will continue using music to speak up for Jamaicans",
-      "link": "https://www.jamaicaobserver.com/2026/12/28/watch-cham-says-will-continue-using-music-speak-jamaicans/",
-      "source": "Jamaica Observer",
-      "date": "Mon, 28 Dec 2026 20:29:47 +0000",
-      "excerpt": "KINGSTON, Jamaica — Dancehall artiste Cham says he will continue using his music to highlight the struggles of ordinary Jamaicans and hold political leaders accountable, insisting that…",
-      "body": [
-        "KINGSTON, Jamaica — Dancehall artiste Cham says he will continue using his music to highlight the struggles of ordinary Jamaicans and hold political leaders accountable, insisting that artistes should not be silenced for speaking out on issues affecting the country.",
-        "Cham, whose latest song I’m Done , released on December 18, has sparked controversy over its criticism of poverty and political leadership, made the comments during an interview with reporters outside the Norman Manley International Airport on Monday. He is among several dancehall artistes who have spoken out about the Government’s response to Hurricane Melissa and the pace of relief efforts.",
-        "The artiste, whose given name is Damian Beckett, said his music had addressed social issues since 1999, pointing to his song Ghetto Pledge as an example of his longstanding commentary on the struggles of disadvantaged communities.",
-        "He rejected suggestions that his criticism was driven by party politics, noting that the People’s National Party (PNP) was in office when he released the earlier song.",
-        "“At that time, PNP was in power. But I’m not for any party. I am for the people’s party,” he said, adding that he grew up in Sherlock Crescent, a Jamaica Labour Party-supporting community.",
-        "Asked whether artistes’ freedom of expression should be limited when addressing political issues, Cham said it should not, arguing that musicians reflect the realities of society.",
-        "“Artistes are a mirror of society. If you make society good, if the situation was good here, we wouldn’t be speaking about none of that. We’d be speaking about all the beaches and the nice fruits and we’re chilling. But it’s not that. People have issues and real issues. So you have to speak about it,” he said.",
-        "He acknowledged that some of the messages might come across as harsh but argued that artistes also had a responsibility to speak on behalf of the people, despite the possibility of facing criticism.",
-        "Cham said the backlash surrounding his latest song was, in his view, because the Government did not welcome public challenges to its handling of national issues.",
-        "He also questioned the treatment of Jamaican athletes and entertainers, referencing sprint legend Usain Bolt’s reported loss of money and arguing that public figures who promote Brand Jamaica overseas should be respected.",
-        "“Every artiste, every athlete, every footballer, every one of y’all that go overseas and throw that flag or wear a T-shirt, you are Brand Jamaica,” he said.",
-        "Cham said he was not interested in political battles or advocating for one party over another, but wanted to see improvements in the lives of Jamaicans, particularly in access to food, education and housing."
-      ],
-      "site": "https://www.jamaicaobserver.com",
-      "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/12/WhatsApp-Image-2026-12-28-at-11.23.19-AM-1024x768.jpeg",
-      "deep": true,
-      "post": "posts/jamaicaobserver-watch-cham-says-he-will-continue-using-music-2026-12-28.html"
-    },
-    {
-      "title": "Gov’t continues efforts to bring Jamaican students home from Cuba",
-      "link": "https://www.jamaicaobserver.com/2026/12/28/govt-continues-efforts-bring-jamaican-students-home-cuba/",
-      "source": "Jamaica Observer",
-      "date": "Mon, 28 Dec 2026 17:39:39 +0000",
-      "excerpt": "KINGSTON, Jamaica — The Government is continuing efforts to secure the safe return of Jamaican students from Cuba amid heightened regional tensions following recent developments on the…",
-      "body": [
-        "KINGSTON, Jamaica — The Government is continuing efforts to secure the safe return of Jamaican students from Cuba amid heightened regional tensions following recent developments on the island.",
-        "In a release on Monday, the Ministry of Foreign Affairs and Foreign Trade said it was concerned about the overnight developments in Cuba and joined regional and international calls for de-escalation and dialogue in the interest of regional peace and security.",
-        "Foreign Affairs and Foreign Trade Minister Kamina Johnson Smith also reiterated the Government’s commitment to the safety and welfare of Jamaicans in Cuba, while expressing concern for the well-being of the Cuban people.",
-        "“We recognise the anxiety these developments have caused our students and their families. We continue to make every effort to remain in timely contact with our students to share verified information with them as it becomes available and to encourage registration so we can do so to best effect,” Johnson Smith said.",
-        "She said the Government was working on arrangements to ensure the students’ safety and would provide further updates as information became available.",
-        "The minister further said the Government was continuing to work towards a proposed flight from Havana to Nassau, The Bahamas, provisionally scheduled for Tuesday, December 29, for Jamaicans who have registered an interest in returning home.",
-        "The ministry is also exploring additional options should they become necessary, although all arrangements remain subject to security conditions and the availability of safe air transportation.",
-        "Meanwhile, Jamaican students in Cuba have been urged to shelter in place, avoid unnecessary movement and follow instructions from local authorities.",
-        "They have also been advised to maintain a low profile, stay away from military installations, demonstrations and large gatherings, and keep essential medication, travel documents and identification readily accessible.",
-        "Students are further encouraged to remain in contact with their families and the Embassy of Jamaica in Havana, provide updates on their whereabouts and welfare, and register with the embassy if they have not already done so.",
-        "The embassy can be contacted at cdaembjmcub@gmail.com or by telephone at +53 509 75466 or +53 596 95936. Families in Jamaica may contact the ministry’s Consular Affairs Branch at consular@mfaft.gov.jm or via WhatsApp at +1 876 391-8105.",
-        "The ministry said it would continue to monitor developments and provide further updates as information becomes available."
-      ],
-      "site": "https://www.jamaicaobserver.com",
-      "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/11/image_1-9.jpg",
-      "deep": true,
-      "post": "posts/jamaicaobserver-gov-t-continues-efforts-to-bring-jamaican-students-2026-12-28.html"
     },
     {
       "title": "Konshens sets his sights on a dancehall first in Uganda",
@@ -218,6 +181,18 @@
       "post": "posts/dancehallmag-no-grammy-no-problem-masicka-credits-bounty-killer-2026-12-28.html"
     },
     {
+      "title": "Top Star - Don't Diss | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=-SiwKWi2eVY",
+      "source": "TuffChin Records",
+      "date": "2026-09-19T02:44:48+00:00",
+      "excerpt": "Top Star - Don't Diss | TuffChin Records Top Star goes over a dancehall riddim on Don't Diss, out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X:…",
+      "thumb": "https://images.weserv.nl/?url=i2.ytimg.com%2Fvi%2F-SiwKWi2eVY%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "-SiwKWi2eVY",
+      "post": "posts/youtube-top-star-don-t-diss-tuffchin-records-2026-09-19.html"
+    },
+    {
       "title": "What Does \"Obeah\" Mean? Jamaican Patois Explained",
       "link": "https://www.dancehallmag.com/2026/12/28/style/what-does-obeah-mean-jamaican-patois-explained.html",
       "source": "DancehallMag",
@@ -287,6 +262,7 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/image-1799.png",
+      "deep": true,
       "post": "posts/dancehallmag-chronic-law-continues-fan-favorite-series-with-self-2026-12-28.html"
     },
     {
@@ -311,6 +287,7 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/image-1773.png",
+      "deep": true,
       "post": "posts/dancehallmag-what-does-nyam-mean-jamaican-patois-explained-2026-12-28.html"
     },
     {
@@ -335,6 +312,7 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/image-1772.png",
+      "deep": true,
       "post": "posts/dancehallmag-what-does-labrish-mean-jamaican-patois-explained-2026-12-28.html"
     },
     {
@@ -360,6 +338,18 @@
       "post": "posts/sflcn-hope-vocals-brings-maroon-roots-to-dancehall-with-2026-12-27.html"
     },
     {
+      "title": "Tommy Lee Sparta, Skirdle Sparta - Ransom | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=dTZLS9QOTfA",
+      "source": "TuffChin Records",
+      "date": "2026-09-13T03:14:40+00:00",
+      "excerpt": "Tommy Lee Sparta, Skirdle Sparta - Ransom | TuffChin Records Two Sparta heavyweights link for \"Ransom,\" out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X:…",
+      "thumb": "https://images.weserv.nl/?url=i1.ytimg.com%2Fvi%2FdTZLS9QOTfA%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "dTZLS9QOTfA",
+      "post": "posts/youtube-tommy-lee-sparta-skirdle-sparta-ransom-tuffchin-records-2026-09-13.html"
+    },
+    {
       "title": "Cardi B’s Holiday Video Prompts Nesbeth To Revisit Vybz Kartel’s Win",
       "link": "https://allhiphop.com/news/cardi-bs-holiday-video-prompts-nesbeth-to-revisit-vybz-kartels-win/",
       "source": "AllHipHop",
@@ -382,23 +372,6 @@
       "post": "posts/allhiphop-cardi-b-s-holiday-video-prompts-nesbeth-to-2026-12-28.html"
     },
     {
-      "title": "Luna Eclipse demolishes rivals in Wayne DaCosta Jamaica Two-Year-Old Stakes",
-      "link": "https://www.jamaicaobserver.com/2026/12/28/luna-eclipse-demolishes-rivals-wayne-dacosta-jamaica-two-year-old-stakes/",
-      "source": "Jamaica Observer",
-      "date": "Mon, 28 Dec 2026 05:18:00 +0000",
-      "excerpt": "Luna Eclipse",
-      "body": [
-        "L una Eclipse saved her best performance when it mattered the most, brushing aside her rivals with ease to win the $4-million Wayne DaCosta Jamaica Two-Year-Old Stakes at Caymanas Park on Sunday, bringing the curtain down on the 2026 racing season.",
-        "Owned by Jacqueline Ebanks Clark and Aqulla Ottey, trained by Robert Pearson, and ridden by Omar Walker, the bay filly won the native-bred two-year-old Futurity over one mile (1,600m) by an ever-increasing six lengths.",
-        "Walker broke her well and settled her in third place down the backstretch behind Mandy (Shaheem Gordon) and Sooryavanshi (Linton Steadman). Luna Eclipse bided her time until approaching the distance, when Walker let out a notch and she moved up on the outside of Sooryavanshi as the pair swept past Mandy and locked horns in a battle of their own.",
-        "She pointed on Sooryavanshi at the top of the lane, but the duel was brief. Luna Eclipse quickly edged away and drew clear for an easy victory at the wire. Sooryavanshi finished second, with Boss Over Boss (Robert Halledeen) third. The winning time was 1:41.1 (24.0 x 48.0 x 1:13.0 x 1:26.3).",
-        "The 2027 racing season is to begin on Saturday."
-      ],
-      "site": "https://www.jamaicaobserver.com",
-      "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/12/bc8c59f3a3bc036fd276b671c3c89682-1024x740.jpg",
-      "post": "posts/jamaicaobserver-luna-eclipse-demolishes-rivals-in-wayne-dacosta-jamaica-2026-12-28.html"
-    },
-    {
       "title": "US college cap demands Jamaica act now",
       "link": "https://www.jamaicaobserver.com/2026/12/28/us-college-cap-demands-jamaica-act-now/",
       "source": "Jamaica Observer",
@@ -419,6 +392,7 @@
       ],
       "site": "https://www.jamaicaobserver.com",
       "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/12/07c8b94f3fce7542f13d6dc44a60f408-1024x814.jpg",
+      "deep": true,
       "post": "posts/jamaicaobserver-us-college-cap-demands-jamaica-act-now-2026-12-28.html"
     },
     {
@@ -470,6 +444,53 @@
       "post": "posts/thehypemagazine-beenie-man-reveals-his-new-christmas-song-dancehall-2026-12-27.html"
     },
     {
+      "title": "Vybz Kartel - God & Time | 2026 Album | MP3 Download",
+      "link": "https://voxtrendy.com/albums/vybz-kartel-god-time-album/",
+      "source": "Voxtrendy",
+      "date": "Mon, 28 Dec 2026 00:00:00 GMT",
+      "excerpt": "Jamaican dancehall icon Vybz Kartel is set to release his highly anticipated studio album God & Time on June 5, 2026.",
+      "body": [
+        "Jamaican dancehall icon Vybz Kartel is set to release his highly anticipated studio album God & Time on June 5, 2026. The project will be available globally through TJ Records and Vybz Kartel Muzik, with distribution handled by Zojak World Wide.",
+        "Positioned as a deeply personal body of work, God & Time reflects a new chapter in Kartel’s career following his release in late 2024. The album draws inspiration from a popular Jamaican expression tied to faith, patience, and destiny, symbolizing his long journey and transformation over the years.",
+        "Musically, the project moves in a more reflective direction compared to his earlier aggressive style. It embraces introspective storytelling, international collaborations, and smoother sounds aimed at a wider audience, including more romantic and female-centered themes.",
+        "The 14-track album also features an impressive lineup of global collaborators, blending dancehall with Afrobeats and Latin influences.",
+        "The rollout for the album has already begun with the release of “Panic” featuring Shenseea, along with the title track “God and Time,” which arrived alongside a visually striking music video filmed across Miami and Kingston.",
+        "With pre-orders now live, anticipation continues to build for what is expected to be one of dancehall’s most talked-about projects of 2026."
+      ],
+      "site": "https://voxtrendy.com",
+      "image": "https://voxtrendy.com/wp-content/uploads/2026/06/Vybz-Kartel-God-Time-Album.jpg",
+      "post": "posts/voxtrendy-vybz-kartel-god-time-2026-album-mp3-download-2026-12-27.html"
+    },
+    {
+      "title": "HUGEL – Jamaican (Bam Bam) Ft. SOLTO (FR) - Six9ja",
+      "link": "https://web.six9ja.com/music/hugel-jamaican-bam-bam-ft-solto-fr/",
+      "source": "Six9ja - Music News Website",
+      "date": "Mon, 28 Dec 2026 00:00:00 GMT",
+      "excerpt": "HUGEL – Jamaican (Bam Bam) Ft. SOLTO (FR) Six9ja - Music News Website",
+      "body": [
+        "31 million Spotify plays. #1 on the Beatport Afro House chart. #1 in Turkey , Central America, and The Dominican Republic. Those numbers are well earned, as Jamaican (Bam Bam) by HUGEL and SOLTO (FR) is one of the biggest dance records of 2026.",
+        "French producers HUGEL and SOLTO have reworked Sister Nancy’s 1982 Jamaican dancehall song “Bam Bam” for the current dancefloor. The record was released on November 7, 2025 via MoBlack Records and Make the Girls Dance Records and was included on HUGEL’s album “Twenty One” on June 26, 2026. But by then it had already spread like wildfire through South America, Europe, and beyond.",
+        "It is 2 minutes and 36 seconds and wastes no time. The drums. Fast, hard. Then crisp claps. And then the bassline kicks in and doesn’t let go. The original vocal melody is right there on top, readily recognizable to anyone with any knowledge of reggae history. But additionally, the Afro House production frame underneath makes the whole thing feel contemporary rather than nostalgic.",
+        "The Extended Mix is five minutes for DJs. And remixes just keep coming out because nobody wants to stop playing it. Also, its Shazam data shows listeners discovering it most around the 35-second mark, indicating the hook attracts people fast.",
+        "Some records need no explanation. This is simply a great song that did well because it deserved to. Watch it."
+      ],
+      "site": "https://web.six9ja.com",
+      "image": "https://web.six9ja.com/wp-content/uploads/2026/07/HUGEL-–-Jamaican-Bam-Bam-Ft.-SOLTO-FR.jpg",
+      "post": "posts/web-hugel-jamaican-bam-bam-ft-solto-fr-six9ja-2026-12-28.html"
+    },
+    {
+      "title": "Don Yute, Skillibeng - Money | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=CkgHJgRW58s",
+      "source": "TuffChin Records",
+      "date": "2026-09-11T21:58:00+00:00",
+      "excerpt": "Don Yute, Skillibeng - Money | TuffChin Records Dancehall veteran Don Yute connects with Skillibeng for \"Money,\" out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X:…",
+      "thumb": "https://images.weserv.nl/?url=i4.ytimg.com%2Fvi%2FCkgHJgRW58s%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "CkgHJgRW58s",
+      "post": "posts/youtube-don-yute-skillibeng-money-tuffchin-records-2026-09-11.html"
+    },
+    {
       "title": "HUGEL & SOLTO (FR) – Jamaican (Bam Bam)",
       "link": "https://www2.trendyhiphop.com/songs/hugel-solto-fr-jamaican-bam-bam/",
       "source": "TrendyHipHop",
@@ -490,6 +511,24 @@
       "post": "posts/www2-hugel-solto-fr-jamaican-bam-bam-2026-12-24.html"
     },
     {
+      "title": "Hugel – Jamaican (Bam Bam)",
+      "link": "https://www2.trendyhiphop.com/songs/hugel-jamaican-bam-bam/",
+      "source": "TrendyHipHop",
+      "date": "Mon, 28 Dec 2026 00:00:00 GMT",
+      "excerpt": "The fascinating Jamaican musician known as Hugel doesn't hide where \"Jamaican (Bam Bam)\" gets its energy from.",
+      "body": [
+        "Get latest songs and entertainment updates instantly.",
+        "The fascinating Jamaican musician known as Hugel doesn’t hide where “Jamaican (Bam Bam)” gets its energy from.",
+        "Dancehall-flavored house has come and gone over the years, but Hugel taps right into that old lineage. The title nods straight at Sister Nancy’s classic, and honestly, the whole record leans on that connection hard.",
+        "The beat rides a bouncy, reggae-tinted bassline over a steady four-on-the-floor pulse. Horns punch in at just the right spots, adding brightness without messing with the groove underneath.",
+        "A chopped vocal sample carries most of the track, looping in short bursts instead of running a full verse. It works more like a drum than a hook really, locking straight into the pocket.",
+        "Energy barely dips from start to finish. This one’s built for a festival crowd, not a living room. Every drop lands right where it should, timed for a big reaction."
+      ],
+      "site": "https://www2.trendyhiphop.com",
+      "image": "https://www2.trendyhiphop.com/wp-content/uploads/2026/08/Hugel-Jamaican-Bam-Bam.jpg",
+      "post": "posts/www2-hugel-jamaican-bam-bam-2026-12-27.html"
+    },
+    {
       "title": "Mr Easy Celebrates His Birthday and 25 Years of ‘Drive Me Crazy’",
       "link": "https://www.dancehallmag.com/2026/12/27/news/mr-easy-celebrates-his-birthday-and-25-years-of-drive-me-crazy.html",
       "source": "DancehallMag",
@@ -508,6 +547,7 @@
       ],
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/Red-cap-performer-holding-a-microphone.png",
+      "deep": true,
       "post": "posts/dancehallmag-mr-easy-celebrates-his-birthday-and-25-years-2026-12-27.html"
     },
     {
@@ -533,7 +573,7 @@
       "link": "https://www.jamaicaobserver.com/2026/12/27/cayman-authorities-dismiss-claims-jamaican-eggs-sold-local-produce/",
       "source": "Jamaica Observer",
       "date": "Sun, 27 Dec 2026 16:22:00 +0000",
-      "excerpt": "",
+      "excerpt": "GEORGE TOWN, Cayman Islands (CMC) – Agricultural authorities in the Cayman Islands have dismissed allegations circulating on social media that eggs imported from Jamaica are being marketed…",
       "body": [
         "GEORGE TOWN, Cayman Islands (CMC) – Agricultural authorities in the Cayman Islands have dismissed allegations circulating on social media that eggs imported from Jamaica are being marketed and sold as locally-produced eggs.",
         "In a joint statement, the Ministry of Agriculture and the Department of Agriculture (DoA) said eggs sold under the St Eliz-Westmore Farm and Old Man Bay Farm labels are entirely locally produced.",
@@ -549,6 +589,7 @@
       ],
       "site": "https://www.jamaicaobserver.com",
       "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/10/eggs.jpg",
+      "deep": true,
       "post": "posts/jamaicaobserver-cayman-authorities-dismiss-claims-of-jamaican-eggs-being-2026-12-27.html"
     },
     {
@@ -576,6 +617,18 @@
       "post": "posts/dancehallmag-konshens-eyes-first-dancehall-reggae-show-at-uganda-2026-12-27.html"
     },
     {
+      "title": "1GX - Coolie | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=r21dfQVwGME",
+      "source": "TuffChin Records",
+      "date": "2026-08-29T20:57:16+00:00",
+      "excerpt": "1GX - Coolie | TuffChin Records Coolie from 1GX, out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X: https://x.com/tuffchinrecords Booking, beats and features:…",
+      "thumb": "https://images.weserv.nl/?url=i3.ytimg.com%2Fvi%2Fr21dfQVwGME%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "r21dfQVwGME",
+      "post": "posts/youtube-1gx-coolie-tuffchin-records-2026-08-29.html"
+    },
+    {
       "title": "Popcaan Touches Down in New York Ahead of Back-to-Back Barclays Center Concerts",
       "link": "https://www.dancehallmag.com/2026/12/27/news/popcaan-touches-down-in-new-york-ahead-of-back-to-back-barclays-center-concerts.html",
       "source": "DancehallMag",
@@ -598,30 +651,6 @@
       "site": "https://www.dancehallmag.com",
       "image": "https://www.dancehallmag.com/wp-content/uploads/2026/12/image-1725.png",
       "post": "posts/dancehallmag-popcaan-touches-down-in-new-york-ahead-of-2026-12-27.html"
-    },
-    {
-      "title": "Gov’t to facilitate voluntary evacuation of Jamaican students in Cuba",
-      "link": "https://www.jamaicaobserver.com/2026/12/27/govt-facilitate-voluntary-evacuation-jamaican-students-cuba/",
-      "source": "Jamaica Observer",
-      "date": "Sun, 27 Dec 2026 15:10:13 +0000",
-      "excerpt": "",
-      "body": [
-        "KINGSTON, Jamaica—The Government will facilitate the voluntary evacuation of Jamaican students in Cuba who wish to return home as a precautionary measure amid reports of increased military activity in the vicinity of the island.",
-        "In an advisory, the Government said it would cover the cost of the students’ transportation to Jamaica under the arrangements.",
-        "According to the advisory, a flight from Havana to Nassau, The Bahamas, is provisionally scheduled for Tuesday, December 29, under arrangements being made by the Caribbean Community (Caricom).",
-        "It said further arrangements would be made for the transportation of Jamaicans from Nassau to Kingston, with details to follow.",
-        "Given the proximity of the proposed departure date, students wishing to return to Jamaica are strongly urged to contact the Embassy without delay.",
-        "The arrangement will be facilitated through the Ministry of Foreign Affairs and Foreign Trade and its Embassy in Havana, with the support of the Ministry of Finance and the Public Service.",
-        "“The Embassy of Jamaica in Havana has also been engaging nationals on precautionary measures and emergency preparedness and, to date, has accounted for approximately 118 Jamaican students in Cuba. All nationals who have not already registered with the Embassy, including those undertaking professional assignments, should do so, irrespective of their decision to remain in or leave Cuba,” the news relese said.",
-        "The Embassy may be contacted by email at cdaembjmcub@gmail.com or by telephone at +53 509 75466 or +53 596 95936. Persons making contact should provide their names, current location, contact details and information on any special assistance they may require.",
-        "“In deciding whether to remain in Cuba, nationals are urged to give priority to their personal safety and welfare. The Government recognises that this may be a difficult decision for students preparing for examinations in late December and early January. Those currently in Jamaica for the holiday period are strongly advised to reconsider their planned return to Cuba at this time,” it added.",
-        "The Government said Jamaicans who choose to remain in or return to Cuba should be mindful that further evacuation arrangements cannot be guaranteed.",
-        "They are also encouraged to maintain regular contact with the Embassy, exercise heightened vigilance, follow the guidance of local authorities and keep essential supplies, medication, travel documents and identification readily accessible.",
-        "Parents and other family members seeking information or assistance concerning the welfare of Jamaican nationals in Cuba may contact the Ministry’s Consular Affairs Branch directly at consular@mfaft.gov.jm or via WhatsApp at +1 876 391-8105."
-      ],
-      "site": "https://www.jamaicaobserver.com",
-      "image": "https://www.jamaicaobserver.com/jamaicaobserver/news/wp-content/uploads/sites/4/2026/10/1575a9a46fea44c8a1af83f82434a2c4-1024x683.jpg",
-      "post": "posts/jamaicaobserver-gov-t-to-facilitate-voluntary-evacuation-of-jamaican-2026-12-27.html"
     },
     {
       "title": "As Jamaica Rebuilds, Masicka Is Betting On The Economic Power Of Dancehall",
@@ -690,6 +719,18 @@
       "post": "posts/jamaicaobserver-jamaica-s-house-is-still-being-built-2026-12-27.html"
     },
     {
+      "title": "Sivv - My Life | Tuff Chin Records",
+      "link": "https://www.youtube.com/watch?v=jDI-cd8NqIc",
+      "source": "TuffChin Records",
+      "date": "2026-08-27T19:00:06+00:00",
+      "excerpt": "Sivv - My Life [Tuff Chin Records]",
+      "thumb": "https://images.weserv.nl/?url=i3.ytimg.com%2Fvi%2FjDI-cd8NqIc%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "jDI-cd8NqIc",
+      "post": "posts/youtube-sivv-my-life-tuff-chin-records-2026-08-27.html"
+    },
+    {
       "title": "Reading the culture with Masicka",
       "link": "https://www.jamaicaobserver.com/2026/12/27/reading-culture-masicka/",
       "source": "Jamaica Observer",
@@ -708,24 +749,6 @@
       "post": "posts/news-reading-the-culture-with-masicka-2026-12-27.html"
     },
     {
-      "title": "Vybz Kartel - God & Time | 2026 Album | MP3 Download",
-      "link": "https://voxtrendy.com/albums/vybz-kartel-god-time-album/",
-      "source": "Voxtrendy",
-      "date": "Sun, 27 Dec 2026 00:00:00 GMT",
-      "excerpt": "Jamaican dancehall icon Vybz Kartel is set to release his highly anticipated studio album God & Time on June 5, 2026.",
-      "body": [
-        "Jamaican dancehall icon Vybz Kartel is set to release his highly anticipated studio album God & Time on June 5, 2026. The project will be available globally through TJ Records and Vybz Kartel Muzik, with distribution handled by Zojak World Wide.",
-        "Positioned as a deeply personal body of work, God & Time reflects a new chapter in Kartel’s career following his release in late 2024. The album draws inspiration from a popular Jamaican expression tied to faith, patience, and destiny, symbolizing his long journey and transformation over the years.",
-        "Musically, the project moves in a more reflective direction compared to his earlier aggressive style. It embraces introspective storytelling, international collaborations, and smoother sounds aimed at a wider audience, including more romantic and female-centered themes.",
-        "The 14-track album also features an impressive lineup of global collaborators, blending dancehall with Afrobeats and Latin influences.",
-        "The rollout for the album has already begun with the release of “Panic” featuring Shenseea, along with the title track “God and Time,” which arrived alongside a visually striking music video filmed across Miami and Kingston.",
-        "With pre-orders now live, anticipation continues to build for what is expected to be one of dancehall’s most talked-about projects of 2026."
-      ],
-      "site": "https://voxtrendy.com",
-      "image": "https://voxtrendy.com/wp-content/uploads/2026/06/Vybz-Kartel-God-Time-Album.jpg",
-      "post": "posts/voxtrendy-vybz-kartel-god-time-2026-album-mp3-download-2026-12-27.html"
-    },
-    {
       "title": "Original Koffee - RAPID FYAH Ft. Skillibeng | MP3 Download",
       "link": "https://voxtrendy.com/hottest-songs/koffee-rapid-fyah-ft-skillibeng/",
       "source": "Voxtrendy",
@@ -742,24 +765,6 @@
       "site": "https://voxtrendy.com",
       "image": "https://voxtrendy.com/wp-content/uploads/2026/06/Koffee-RAPID-FYAH-Ft.-Skillibeng.webp",
       "post": "posts/voxtrendy-original-koffee-rapid-fyah-ft-skillibeng-mp3-download-2026-12-25.html"
-    },
-    {
-      "title": "Hugel – Jamaican (Bam Bam)",
-      "link": "https://www2.trendyhiphop.com/songs/hugel-jamaican-bam-bam/",
-      "source": "TrendyHipHop",
-      "date": "Sun, 27 Dec 2026 00:00:00 GMT",
-      "excerpt": "The fascinating Jamaican musician known as Hugel doesn't hide where \"Jamaican (Bam Bam)\" gets its energy from.",
-      "body": [
-        "Get latest songs and entertainment updates instantly.",
-        "The fascinating Jamaican musician known as Hugel doesn’t hide where “Jamaican (Bam Bam)” gets its energy from.",
-        "Dancehall-flavored house has come and gone over the years, but Hugel taps right into that old lineage. The title nods straight at Sister Nancy’s classic, and honestly, the whole record leans on that connection hard.",
-        "The beat rides a bouncy, reggae-tinted bassline over a steady four-on-the-floor pulse. Horns punch in at just the right spots, adding brightness without messing with the groove underneath.",
-        "A chopped vocal sample carries most of the track, looping in short bursts instead of running a full verse. It works more like a drum than a hook really, locking straight into the pocket.",
-        "Energy barely dips from start to finish. This one’s built for a festival crowd, not a living room. Every drop lands right where it should, timed for a big reaction."
-      ],
-      "site": "https://www2.trendyhiphop.com",
-      "image": "https://www2.trendyhiphop.com/wp-content/uploads/2026/08/Hugel-Jamaican-Bam-Bam.jpg",
-      "post": "posts/www2-hugel-jamaican-bam-bam-2026-12-27.html"
     },
     {
       "title": "QETSIYAH: Assin Fosu Introduces A New Female Force In Ghana's Reggae/Dancehall Scene",
@@ -808,23 +813,6 @@
       "post": "posts/observer-jamaican-dancehall-group-t-o-k-names-rhino-2026-12-26.html"
     },
     {
-      "title": "HUGEL – Jamaican (Bam Bam) Ft. SOLTO (FR)",
-      "link": "https://web.six9ja.com/music/hugel-jamaican-bam-bam-ft-solto-fr/",
-      "source": "Six9ja",
-      "date": "Sat, 26 Dec 2026 00:00:00 GMT",
-      "excerpt": "Central America, and The Dominican Republic. Those numbers are well earned, as Jamaican (Bam Bam) by HUGEL and SOLTO (FR) is one of the biggest dance records of 2026.",
-      "body": [
-        "31 million Spotify plays. #1 on the Beatport Afro House chart. #1 in Turkey , Central America, and The Dominican Republic. Those numbers are well earned, as Jamaican (Bam Bam) by HUGEL and SOLTO (FR) is one of the biggest dance records of 2026.",
-        "French producers HUGEL and SOLTO have reworked Sister Nancy’s 1982 Jamaican dancehall song “Bam Bam” for the current dancefloor. The record was released on November 7, 2025 via MoBlack Records and Make the Girls Dance Records and was included on HUGEL’s album “Twenty One” on June 26, 2026. But by then it had already spread like wildfire through South America, Europe, and beyond.",
-        "It is 2 minutes and 36 seconds and wastes no time. The drums. Fast, hard. Then crisp claps. And then the bassline kicks in and doesn’t let go. The original vocal melody is right there on top, readily recognizable to anyone with any knowledge of reggae history. But additionally, the Afro House production frame underneath makes the whole thing feel contemporary rather than nostalgic.",
-        "The Extended Mix is five minutes for DJs. And remixes just keep coming out because nobody wants to stop playing it. Also, its Shazam data shows listeners discovering it most around the 35-second mark, indicating the hook attracts people fast.",
-        "Some records need no explanation. This is simply a great song that did well because it deserved to. Watch it."
-      ],
-      "site": "https://web.six9ja.com",
-      "image": "https://web.six9ja.com/wp-content/uploads/2026/07/HUGEL-–-Jamaican-Bam-Bam-Ft.-SOLTO-FR.jpg",
-      "post": "posts/web-hugel-jamaican-bam-bam-ft-solto-fr-2026-12-26.html"
-    },
-    {
       "title": "Vybz Kartel HUMILIATED His BM Footahype Claim Masicka Takeova DANCEHALL Tommylee Better Than Masicka",
       "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE02TUtHMzNPdzM3RUNJTzhtMVRTZ01VblBEenJwanRqM2pJSFBkY0hHemhSOVZwdlI5eGFzMTlVUkZzdw?oc=5",
       "source": "YouTube",
@@ -834,6 +822,18 @@
       "site": "https://youtu.be",
       "image": "",
       "post": "posts/news-vybz-kartel-humiliated-his-bm-footahype-claim-masicka-2026-12-25.html"
+    },
+    {
+      "title": "Sivv - Real Opps | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=6zSU-BqtCdA",
+      "source": "TuffChin Records",
+      "date": "2026-08-27T02:19:46+00:00",
+      "excerpt": "Sivv - Real Opps | TuffChin Records Real Opps from Sivv, out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X: https://x.com/tuffchinrecords Booking, beats and features:…",
+      "thumb": "https://images.weserv.nl/?url=i3.ytimg.com%2Fvi%2F6zSU-BqtCdA%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "6zSU-BqtCdA",
+      "post": "posts/youtube-sivv-real-opps-tuffchin-records-2026-08-27.html"
     },
     {
       "title": "Uncle Waffles and Skillibeng Join Forces on ‘Jamapiano’ Club Anthem \" BADDIE",
@@ -947,6 +947,18 @@
       "post": "posts/news-jamaica-music-dance-art-2026-12-24.html"
     },
     {
+      "title": "Disturb - Caution | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=36CXvVqTRls",
+      "source": "TuffChin Records",
+      "date": "2026-08-26T23:23:41+00:00",
+      "excerpt": "Disturb - Caution | TuffChin Records Caution from Disturb, out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X: https://x.com/tuffchinrecords Booking, beats and features:…",
+      "thumb": "https://images.weserv.nl/?url=i4.ytimg.com%2Fvi%2F36CXvVqTRls%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "36CXvVqTRls",
+      "post": "posts/youtube-disturb-caution-tuffchin-records-2026-08-26.html"
+    },
+    {
       "title": "Matisyahu, Julian Marley, FIA and King Yellowman to Perform at 24th Annual Reggae in the Desert",
       "link": "https://www.newsbreak.com/broadwayworld-417742930/5088049061563-matisyahu-julian-marley-fia-and-king-yellowman-to-perform-at-24th-annual-reggae-in-the-desert",
       "source": "NewsBreak: Local News & Alerts",
@@ -1058,6 +1070,18 @@
       "post": "posts/vice-why-did-gorillaz-name-their-breakout-hit-after-2026-12-23.html"
     },
     {
+      "title": "MOG - Man Of God | Tuff Chin Records",
+      "link": "https://www.youtube.com/watch?v=jVNR3UggPWk",
+      "source": "TuffChin Records",
+      "date": "2026-08-26T17:39:30+00:00",
+      "excerpt": "MOG - Man Of God [Tuff Chin Records]",
+      "thumb": "https://images.weserv.nl/?url=i3.ytimg.com%2Fvi%2FjVNR3UggPWk%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "jVNR3UggPWk",
+      "post": "posts/youtube-mog-man-of-god-tuff-chin-records-2026-08-26.html"
+    },
+    {
       "title": "The Viral Dancehall Song Behind a Reality TV Feud Online",
       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb3QxS0RMWVZ4LXNoMmpfUmpGMDB5NlF2eWJxNHRNT01MUmliYk9QbzV5Zks2VjZkbUQ1b1B4ejNwV3BKXzZZV3FxZ09MSnd2SVhLa2N5dHJmcU8tZFVXZUthX0NBb0pSOTJXZHRRNjJhYjBXUjVuRXlwaTBVcXdnTU5tanEyR2pzVkRIMGZuUWh1MHFpeDBRRGVsQnE0MU1pdHZpRXVIWlF6Q2gybExISFhQVGVMaEJjUWFNYjZBX1lFUQ?oc=5",
       "source": "KarloBag.eu",
@@ -1067,6 +1091,17 @@
       "site": "https://karlobag.eu",
       "image": "",
       "post": "posts/news-the-viral-dancehall-song-behind-a-reality-tv-2026-12-23.html"
+    },
+    {
+      "title": "Skillibeng, Xkappe and Poppinz - 'She Like Killa' Official Video",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTk9acF9pZ2liZHY4Zk5uVGI3dE9EM2hIME53SkNGWjN6aTlYcVRHWHNCY0llT2xlRWhSaTBUYkpaX0oxdVQ3UHFYWFBZYjRjV1ZkUTl0QXc1TnNIZlh2aEluS1YtVDg4ZlhjUTBVRFdiX0FDU2pobUs5S2c2b1lINEt1OG11a0Q4V2NFSjhDWks1eVlyNzdnR2FubXdkWV9FaXJoZERMN29xSy0xOGN3QS12cVo?oc=5",
+      "source": "stupidDOPE",
+      "date": "Wed, 23 Dec 2026 04:09:20 GMT",
+      "excerpt": "",
+      "body": [],
+      "site": "https://stupiddope.com",
+      "image": "",
+      "post": "posts/news-skillibeng-xkappe-and-poppinz-she-like-killa-official-2026-12-23.html"
     },
     {
       "title": "5 times dancehall turned Christmas melodies into war anthems",
@@ -1135,28 +1170,16 @@
       "post": "posts/news-bounty-killer-names-malie-don-skippa-as-dancehall-2026-12-22.html"
     },
     {
-      "title": "Malie Donn: Dancehall’s Most Improved Artiste (MIA) of 2026",
-      "link": "https://www.kaboommag.com/post/malie-donn-dancehall-s-most-improved-artiste-mia-of-2026",
-      "source": "Kaboom Magazine",
-      "date": "Tue, 22 Dec 2026 10:33:37 GMT",
-      "excerpt": "From chart-topping hits to sold-out international shows, 2026 marked Malie Donn’s transition from a promising artiste to an established dancehall star",
-      "body": [
-        "From chart-topping hits to sold-out international shows, 2026 marked Malie Donn’s transition from a promising artiste to an established dancehall star",
-        "Every year, a handful of dancehall artistes manage to elevate their careers significantly, but few have made a leap quite like Malie Donn in 2026.",
-        "Already an established name following his 2023 breakout hit “V6,” the Spanish Town-born deejay entered 2026 with a growing catalogue and a loyal fanbase. What followed, however, was a defining year that saw him evolve from one of dancehall’s promising young talents into one of the leading figures of its new generation, earning Kaboom Magazine’s inaugural Most Improved Artiste (MIA) honour.",
-        "Much of Malie Donn’s remarkable year was driven by the success of his “Van Cleef” trilogy. The original single spent weeks at No. 1 on Apple Music Jamaica and has surpassed 21 million views on YouTube, while “Van Cleef Pt. 2” has accumulated over 20 million views, further strengthening his dominance.",
-        "By November, the deejay had achieved a rare feat, simultaneously occupying the top three positions on Apple Music Jamaica with all three installments of the trilogy, maintaining a stronghold on the local charts for weeks.",
-        "With the first two installments alone amassing over 40 million YouTube views, Malie Donn demonstrated his ability to turn a viral moment into sustained commercial success.",
-        "September marked another defining chapter in his career with the release of his 21-track debut studio album, The Golden Child, through VP Records.",
-        "Featuring collaborations with Squash, Byron Messia and Javo Donn, the project offered a broader perspective on his artistry, balancing his signature street anthems with more reflective and melodic records.",
-        "Within two months of its release, the album had surpassed 11.1 million streams, according to Luminate data obtained by Kaboom Magazine, including 6.5 million streams from premium subscription services.",
-        "His growing international recognition also earned him a spotlight as Billboard’s Caribbean Up-and-Comer of the Month in August.",
-        "Malie Donn has added over 130 million views on YouTube in 2026 (Photo: Stony Johnson)",
-        "Malie Donn made significant strides as a touring artiste, demonstrating his growing ability to command audiences overseas."
-      ],
-      "site": "https://www.kaboommag.com",
-      "image": "https://static.wixstatic.com/media/746148_3efaa07784f547cdb82c55d8832635a9~mv2.jpg/v1/fill/w_1545,h_1111,al_c,q_85/746148_3efaa07784f547cdb82c55d8832635a9~mv2.jpg",
-      "post": "posts/kaboommag-malie-donn-dancehall-s-most-improved-artiste-mia-2026-12-22.html"
+      "title": "Prezzi - Choppa Lifestyle | TuffChin Records",
+      "link": "https://www.youtube.com/watch?v=xq1xWby_9jk",
+      "source": "TuffChin Records",
+      "date": "2026-08-25T03:51:46+00:00",
+      "excerpt": "Prezzi - Choppa Lifestyle | TuffChin Records Choppa Lifestyle from Prezzi, out on TuffChin Records out of Jamaica. Follow TuffChin Records Instagram: https://instagram.com/tuffchin_ Facebook: https://facebook.com/tuffchinrecords X: https://x.com/tuffchinrecords Booking, beats…",
+      "thumb": "https://images.weserv.nl/?url=i1.ytimg.com%2Fvi%2Fxq1xWby_9jk%2Fhqdefault.jpg&w=480&h=270&fit=cover&output=webp&q=68",
+      "promo": true,
+      "short": false,
+      "video": "xq1xWby_9jk",
+      "post": "posts/youtube-prezzi-choppa-lifestyle-tuffchin-records-2026-08-25.html"
     }
   ]
 }
