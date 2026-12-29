@@ -900,7 +900,7 @@
     const inArtOk = /^\d{6,20}$/.test(ADSENSE_INARTICLE);
     if (!clientOk) return;
 
-    const build = (host, slot, inArticle) => {
+    const build = (host, slot, inArticle, format) => {
       if (!host || !slot) return;
       host.textContent = '';
       host.classList.add('ad-slot--live');
@@ -913,6 +913,8 @@
         ins.style.textAlign = 'center';
         ins.dataset.adLayout = 'in-article';
         ins.dataset.adFormat = 'fluid';
+      } else if (format && format !== 'auto') {
+        ins.dataset.adFormat = format;
       } else {
         ins.dataset.adFormat = 'auto';
         ins.dataset.fullWidthResponsive = 'true';
@@ -921,10 +923,10 @@
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     };
 
-    const watch = (host, slot, inArticle) => {
+    const watch = (host, slot, inArticle, format) => {
       if (!host || !slot) return;
       let done = false;
-      const go = () => { if (done) return; done = true; build(host, slot, inArticle); };
+      const go = () => { if (done) return; done = true; build(host, slot, inArticle, format); };
       if (!('IntersectionObserver' in window)) { go(); return; }
       const io = new IntersectionObserver((entries, obs) => {
         if (entries.some((e) => e.isIntersecting)) { obs.disconnect(); go(); }
@@ -940,8 +942,8 @@
 
     /* 2. the top banner and the sidebar, the way a news page opens: a
        responsive unit right under the header above the title, and a sticky
-       column beside the article on a wide screen. No fixed overlays: an ad the
-       reader cannot scroll past is the one AdSense flags as intrusive */
+       300×600 column beside the text on a wide screen. No fixed overlays: an
+       ad the reader cannot scroll past is the one AdSense flags as intrusive */
     const page = document.body.dataset.page || '';
     const mainEl = $('main') || document.getElementById('main');
     /* pages with no content of their own carry no ads: the legal pages, the
@@ -956,7 +958,16 @@
       mainEl.insertBefore(top, mainEl.firstChild);
       watch(top, ADSENSE_SLOT, false);
     }
-    const SIDE_PAGES = ['guide', 'report', 'answers', 'about', 'editorial', 'methodology', 'academy', 'resources', 'case-studies'];
+    /* every page type that gets the sticky column beside its text: the long
+       reads, the calculators (the pages people came to use), the news lists
+       and the dancehall timeline. Story pages and the two chart pages carry
+       their own column in the markup, so the guard below leaves them alone */
+    const SIDE_PAGES = [
+      'guide', 'report', 'answers', 'about', 'editorial', 'methodology', 'academy', 'university',
+      'resources', 'cases', 'earnings', 'sponsorship', 'engagement', 'forexrisk', 'tax', 'invoice',
+      'ratecard', 'mediakit', 'pitch', 'pitchtracker', 'calendar', 'checklist', 'downloader', 'speed', 'ai',
+      'news', 'news-category', 'dancehall'
+    ];
     if (slotOk && SIDE_PAGES.includes(page) && !$('.post-layout')) {
       const firstArt = $('.article');
       const wrapEl = firstArt ? firstArt.closest('.wrap') : null;
@@ -970,37 +981,44 @@
         sideBox.textContent = 'Advertisement';
         side.appendChild(sideBox);
         wrapEl.appendChild(side);
-        watch(sideBox, ADSENSE_SLOT, false);
+        watch(sideBox, ADSENSE_SLOT, false, 'vertical');
       }
     }
 
-    /* 3. inside articles: an in-article unit two paragraphs in, plus
-       one end unit on long pages that don't already carry a box.
-       No ads on privacy, terms, contact, search or the couples app. */
+    /* 3. inside the reading: an in-article unit two paragraphs in, a second
+       one seven paragraphs later on a long piece, and an end unit on a page
+       that carries no box at all. Four boxes is the ceiling on any page, so
+       the ads never outnumber the content. No ads on privacy, terms, contact,
+       search or the couples app. */
     const art = $('.article');
     if (!art || page === 'privacy' || page === 'terms' || page === 'contact' || page === 'search' || page === 'love') return;
     const paras = Array.from(art.children).filter((el) => el.tagName === 'P');
-    const hasBox = !!$('.ad-slot');
-
-    if (inArtOk && paras.length >= 4) {
+    const MAX_BOXES = 4;
+    let boxes = $$('.ad-slot').length;
+    const addInArticle = (afterEl) => {
+      if (!inArtOk || !afterEl || boxes >= MAX_BOXES) return;
       const box = document.createElement('aside');
       box.className = 'ad-slot';
       box.dataset.adLayout = 'in-article';
       box.setAttribute('aria-label', 'Advertisement');
-      paras[1].after(box);
+      afterEl.after(box);
+      boxes += 1;
       watch(box, ADSENSE_INARTICLE, true);
-    }
-    if (slotOk && !hasBox && paras.length >= 3) {
+    };
+    if (paras.length >= 4) addInArticle(paras[1]);
+    if (paras.length >= 9) addInArticle(paras[6]);
+    if (slotOk && boxes === 0 && paras.length >= 3) {
       const box = document.createElement('aside');
       box.className = 'ad-slot';
       box.setAttribute('aria-label', 'Advertisement');
       art.appendChild(box);
+      boxes += 1;
       watch(box, ADSENSE_SLOT, false);
     }
 
     /* 4. the guides hub: one responsive unit above the CTA band */
     const band = $('.cta-band');
-    if (slotOk && band && band.parentNode && !hasBox) {
+    if (slotOk && band && band.parentNode && boxes === 0) {
       const box = document.createElement('aside');
       box.className = 'ad-slot';
       box.setAttribute('aria-label', 'Advertisement');
