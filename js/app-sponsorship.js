@@ -649,6 +649,12 @@
       ['about.html', 'About', 'about']
     ];
     const NAV_GROUPS = [
+      ['Dancehall', [
+        ['dancehall/index.html', 'Dancehall timeline', 'dancehall'],
+        ['dancehall/artist-100.html', 'Artist 100 chart', 'artist-100'],
+        ['dancehall/spotify-top-20.html', 'Top 20 on Spotify', 'spotify-top-20'],
+        ['dancehall/artist-100-movers.html', 'Chart movers', 'artist-100-movers']
+      ]],
       ['Calculators', [
         ['tools/engagement-calculator.html', 'Engagement', 'engagement'],
         ['tools/forex-risk-calculator.html', 'Forex risk', 'forexrisk'],
