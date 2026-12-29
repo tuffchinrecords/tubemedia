@@ -1,6 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-cardboard-ai-video-editor-prompt-based-editing-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T20:46:15.000Z</news:publication_date>
+      <news:title>Cardboard – AI Video Editor, Prompt-Based Editing &amp; Automatic Captions</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-vidrush-ai-video-production-platform-automated-scripting-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T20:40:11.000Z</news:publication_date>
+      <news:title>VidRush – AI Video Production Platform, Automated Scripting &amp; Video Editing</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-pippa-ai-video-production-platform-storyboarding-scene-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T20:35:43.000Z</news:publication_date>
+      <news:title>PIPPA – AI Video Production Platform, Storyboarding &amp; Scene-by-Scene Editing</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/techcrunch-xpeng-ceo-says-humanoid-robots-could-become-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -9,6 +42,17 @@
       </news:publication>
       <news:publication_date>2026-12-29T20:15:00.000Z</news:publication_date>
       <news:title>XPeng CEO says humanoid robots could become more profitable than its cars</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-youart-ai-creative-studio-image-and-video-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T19:53:11.000Z</news:publication_date>
+      <news:title>YouArt – AI Creative Studio, Image and Video Generation &amp; Workflow Automation</news:title>
     </news:news>
   </url>
   <url>
@@ -42,6 +86,17 @@
       </news:publication>
       <news:publication_date>2026-12-29T18:25:00.000Z</news:publication_date>
       <news:title>Bill Fuller: The Kerry dancehall owner who knew JFK and hosted Nina Simone</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/einpresswire-fotor-introduces-ai-video-clipper-for-easier-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T18:15:00.000Z</news:publication_date>
+      <news:title>Fotor Introduces AI Video Clipper for Easier and Faster Long Video Repurposing</news:title>
     </news:news>
   </url>
   <url>
@@ -89,6 +144,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-solara-ai-short-form-video-editor-automatic-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T16:20:13.000Z</news:publication_date>
+      <news:title>Solara AI – Short-Form Video Editor, Automatic Captions &amp; Social Media Scheduling</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/techcrunch-nvidia-s-biggest-startup-bets-since-2023-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -119,6 +185,28 @@
       </news:publication>
       <news:publication_date>2026-12-29T15:45:00.000Z</news:publication_date>
       <news:title>AI will get cheaper to use, and pricier to build, in 2027</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-roomgpt-ai-interior-design-tool-photo-based-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T15:41:54.000Z</news:publication_date>
+      <news:title>RoomGPT – AI Interior Design Tool, Photo-Based Redesign &amp; Style Previews</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-arcade-ai-video-generator-scene-editing-interactive-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T15:34:29.000Z</news:publication_date>
+      <news:title>Arcade – AI Video Generator, Scene Editing &amp; Interactive Product Demos</news:title>
     </news:news>
   </url>
   <url>
@@ -177,6 +265,28 @@
     </news:news>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/filmink-tropfest-unveils-landmark-roughcut-2027-program-2026-12-25.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T14:29:11.000Z</news:publication_date>
+      <news:title>TROPFEST UNVEILS LANDMARK ROUGHCUT 2027 PROGRAM</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-iqfluence-influencer-marketing-platform-creator-discovery-campaign-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T14:26:40.000Z</news:publication_date>
+      <news:title>IQFluence – Influencer Marketing Platform, Creator Discovery &amp; Campaign Tracking</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/theverge-a-guide-to-congress-big-plans-for-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -210,6 +320,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/quasa-gling-ai-ai-video-editor-for-youtube-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T13:47:38.000Z</news:publication_date>
+      <news:title>Gling AI – AI Video Editor for YouTube, Automatic Cuts &amp; Text-Based Editing</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/ibtimes-for-fun-while-we-wait-demon-slayer-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -218,6 +339,17 @@
       </news:publication>
       <news:publication_date>2026-12-29T13:45:29.000Z</news:publication_date>
       <news:title>'For Fun While We Wait': Demon Slayer Fan Responds After Sony Takes Down 103-Minute AI Fanmade Film</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/wersm-mrbeast-s-squid-game-video-made-3-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T13:39:28.000Z</news:publication_date>
+      <news:title>MrBeast’s Squid Game Video Made $3.70 per 1,000 Views. That Is Not a Creator Benchmark</news:title>
     </news:news>
   </url>
   <url>
@@ -419,17 +551,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://youtubemedia.com/news/posts/techjuice-meta-launches-updated-creator-dashboard-on-web-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T06:56:55.000Z</news:publication_date>
-      <news:title>Meta Launches Updated Creator Dashboard on Web</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/news/posts/thehypemagazine-7-best-sites-to-buy-youtube-watch-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -452,6 +573,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/tekedia-how-generative-ai-is-transforming-the-future-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T05:22:27.000Z</news:publication_date>
+      <news:title>How Generative AI Is Transforming the Future of Digital Content Creation</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/everything-pr-creator-product-failures-panels-cameo-and-rich-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -460,6 +592,28 @@
       </news:publication>
       <news:publication_date>2026-12-29T05:12:00.000Z</news:publication_date>
       <news:title>Creator Product Failures: Panels, Cameo and Rich Sparkle - Everything-PR</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/techjuice-youtube-tests-shorts-bonus-program-tied-to-2026-12-25.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T04:16:18.000Z</news:publication_date>
+      <news:title>YouTube Tests Shorts Bonus Program Tied to Upload Streaks</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/techjuice-facebook-will-pay-you-up-to-3-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T04:11:43.000Z</news:publication_date>
+      <news:title>Facebook Will Pay You Up to $3,000 a Month Just to Post</news:title>
     </news:news>
   </url>
   <url>
