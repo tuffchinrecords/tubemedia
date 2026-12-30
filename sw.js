@@ -5,7 +5,7 @@
    page asks it to show. Feed JSON (news, dancehall, charts) is left to the
    network so it never reads as stale. Plain fetch and Cache API only — no
    libraries, nothing else. */
-const CACHE = 'tm-shell-v3';
+const CACHE = 'tm-shell-v4';
 const MAX_ENTRIES = 160;
 const ASSET = /\.(?:css|js|png|jpe?g|webp|avif|svg|ico|woff2?)$/i;
 /* a page kept on the device is shown at once for this long; after that the
@@ -30,6 +30,19 @@ const CORE = [
   '/tools/pitch-tracker.html'
 ];
 
+/* a page kept here must not look like a redirect to the browser: Pages answers
+   /index.html with a 308 to /, and a navigation given a redirected response
+   out of the cache is refused with ERR_FAILED. Rebuilding the response drops
+   the flag while keeping the page and its headers. */
+const clean = (res) => {
+  if (!res || !res.redirected) return res;
+  try {
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers });
+  } catch (err) {
+    return res;
+  }
+};
+
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -37,7 +50,7 @@ self.addEventListener('install', (e) => {
       try {
         const res = await fetch(u, { cache: 'reload' });
         if (!res.ok) return;
-        const copy = res.clone();
+        const copy = clean(res.clone());
         const text = await res.text();
         await cache.put(u, copy);
         /* the stylesheet and scripts each saved page asks for, under the same
@@ -74,7 +87,7 @@ const trim = (cache) => cache.keys().then((keys) => {
 
 const keep = (req, res) => {
   if (!res || !res.ok || res.type !== 'basic') return;
-  const copy = res.clone();
+  const copy = clean(res.clone());
   caches.open(CACHE).then((c) => c.put(req, copy).then(() => trim(c)).catch(() => {}));
 };
 
@@ -95,11 +108,11 @@ self.addEventListener('fetch', (e) => {
       if (!hit) return null;
       const at = Date.parse(hit.headers.get('date') || '') || 0;
       if (at && Date.now() - at > FRESH_MS) return null;
-      return hit;
+      return clean(hit);
     });
     const net = cacheP.then((cache) => fetch(req).then((res) => {
       if (res && res.ok) {
-        const copy = res.clone();
+        const copy = clean(res.clone());
         cache.put(req, copy).then(() => trim(cache)).catch(() => {});
       }
       return res;
@@ -112,7 +125,8 @@ self.addEventListener('fetch', (e) => {
         const res = await net;
         if (res) return res;
       } catch (err) { /* offline: fall through to what is stored */ }
-      return (await caches.match(req)) || (await caches.match('/offline.html')) || (await caches.match('/')) || Response.error();
+      const saved = (await caches.match(req)) || (await caches.match('/offline.html')) || (await caches.match('/'));
+      return saved ? clean(saved) : new Response('<!doctype html><meta charset="utf-8"><title>Offline</title><p>Tube Media is offline right now. Reconnect and reload.</p>', { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } });
     })());
     return;
   }
