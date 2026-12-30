@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://youtubemedia.com/news/posts/techcrunch-how-to-get-the-ai-pop-ups-2026-12-30.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T15:27:00.000Z</news:publication_date>
+      <news:title>How to get the AI pop-ups in your Google Docs to go away</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/searchenginejournal-wordpress-vs-squarespace-7-key-differences-compared-2026-12-30.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T15:00:19.000Z</news:publication_date>
+      <news:title>WordPress Vs. Squarespace: 7 Key Differences Compared</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/theverge-google-s-gemini-ai-code-breach-is-2026-12-30.html</loc>
     <news:news>
       <news:publication>
@@ -34,17 +56,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://youtubemedia.com/news/posts/hackernoon-meta-muse-video-2-pricing-compared-across-2026-12-30.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T13:15:38.000Z</news:publication_date>
-      <news:title>Meta Muse Video 2 Pricing Compared Across Five Platforms</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/news/posts/searchenginejournal-top-10-digital-marketing-trends-for-2027-2026-12-30.html</loc>
     <news:news>
       <news:publication>
@@ -64,17 +75,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T12:46:02.000Z</news:publication_date>
       <news:title>Meta-morphosis in 2026: The big bets across WhatsApp, Instagram and Facebook</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/theaiinsider-physical-ai-funding-year-in-review-2026-2026-12-30.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T12:15:16.000Z</news:publication_date>
-      <news:title>Physical AI Funding Year in Review 2026</news:title>
     </news:news>
   </url>
   <url>
@@ -504,17 +504,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T16:27:37.000Z</news:publication_date>
       <news:title>Why Musicians Need To Give Fans More Reasons To Stay On YouTube</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/quasa-solara-ai-short-form-video-editor-automatic-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T16:20:13.000Z</news:publication_date>
-      <news:title>Solara AI – Short-Form Video Editor, Automatic Captions &amp; Social Media Scheduling</news:title>
     </news:news>
   </url>
   <url>

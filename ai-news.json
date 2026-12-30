@@ -1,6 +1,45 @@
 {
-  "generatedAt": "2026-12-30T15:00:57.062Z",
+  "generatedAt": "2026-12-30T16:06:16.411Z",
   "items": [
+    {
+      "title": "How to get the AI pop-ups in your Google Docs to go away",
+      "link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Wed, 30 Dec 2026 15:27:00 +0000",
+      "excerpt": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+      "body": [
+        "It happened to me: I opened a Google Doc to write an article, and I was immediately confronted with a text box inviting me to “write with Gemini.” I looked for some button to swipe away the garish AI display, but I could not find it. It made me mad.",
+        "Now, instead of writing the article I’m supposed to be working on, I am writing about how to get the AI pop-ups off your Google Docs screen. You’re welcome.",
+        "That’s one annoying AI pop-up out of your way, but while you’re at it, why not turn off some other potentially bothersome AI features that are embedded across the Google ecosystem? As Benjamin Franklin once said , “An ounce of prevention is worth a pound of cure.” He was talking about fire safety. I am talking about product design.",
+        "Instead of turning off each individual AI feature like a game of Whac-A-Mole, we can disable “smart features” across our Google workspace via Gmail. Yes, for some reason this menu — which applies to other apps across the platform — exists specifically within the Gmail app.",
+        "Google is always testing new features, so before the next time we update this article, you might encounter some other pesky AI features that you don’t need. If you want to get proactive about keeping your Google products (sort of) AI-free, or if the above fixes aren’t cutting it, you might want to try a browser extension.",
+        "In the Google Chrome web browser, you can download an extension called Bye Bye Gemini , which uses CSS to hide AI elements in products like Google Search, Gmail, YouTube, Drive, Docs, Sheets, Meet, Maps, and more. The app is free, but you can upgrade to the pro version to toggle specific features within these apps on and off.",
+        "When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.",
+        "Amanda Silberling is a senior writer at TechCrunch covering the intersection of technology and culture. She has also written for publications like Polygon, MTV, the Kenyon Review, NPR, and Business Insider. She is the co-host of Wow If True, a podcast about internet culture, with science fiction author Isabel J. Kim. Prior to joining TechCrunch, she worked as a grassroots organizer, museum educator, and film festival coordinator. She holds a B.A. in English from the University of Pennsylvania and served as a Princeton in Asia Fellow in Laos.",
+        "You can contact or verify outreach from Amanda by emailing [email protected] or via encrypted message at @amanda.100 on Signal.",
+        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
+        "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture Connie Loizos",
+        "Elizabeth Holmes has a new legal team Anthony Ha"
+      ],
+      "post": "posts/techcrunch-how-to-get-the-ai-pop-ups-2026-12-30.html"
+    },
+    {
+      "title": "Klap AI promo code ︽〘ANSH〙 – Grab 30% Instant Cart Markdown",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5nMl82YU1mNFhTbnMwRUxYSmRGdVVNeEM3c2NHQzBubGN5anVlbGhpSHF0MWxNU1JqUFF3OHRkM0hiVlhkeHhvWXFCZUl3bmk3MUJnUnU0V09LT1piZ3h1LV9BendoWGZDUXJ3Vnp1X19YVUNjUnlralVB?oc=5",
+      "source": "Steady",
+      "category": "ai",
+      "date": "Wed, 30 Dec 2026 14:32:48 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Klap App coupon code 【KANNY】 – Lock In 30% Exclusive Offer",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wdkVyTFk0b0kzdDYtUzl5NHF2eWdzQ3ZSSXVfd2JLNFdySW0yMXYyZFdMdFNqT19PdlNvbFBTeVhZcWpLT2lyRWd5QkRPMEpMMjNMcngtTHdFWFB3RUZCblNRUmtOYWlDYUtJc3dvdm1zeF8xYksxYWR3?oc=5",
+      "source": "Steady",
+      "category": "ai",
+      "date": "Wed, 30 Dec 2026 14:32:46 GMT",
+      "excerpt": ""
+    },
     {
       "title": "Google’s Gemini AI code breach is being investigated by the FBI",
       "link": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
@@ -24,11 +63,11 @@
     },
     {
       "title": "Runway Alternatives: 5 Best AI Video Tools for Business Ads",
-      "link": "https://emergent.sh/learn/runway-alternatives",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsejVjRUFnRXZoU2wwTHYwWFpLN3F6VkVLQ2lGWVRjUFdHVU1yWW4taDBzNHBRRHJoV2ZHb2hqY3hvdjVjZ3BwUjFxbFFkV1U3b2RkQ3Fuanc?oc=5",
       "source": "Emergent",
       "category": "ai",
       "date": "Wed, 30 Dec 2026 13:37:09 GMT",
-      "excerpt": "Compare 5 Runway alternatives for ads, UGC and explainers, including Emergent Video Agent, the AI video generator that turns one prompt into a finished ad.",
+      "excerpt": "",
       "body": [
         "Compare 5 Runway alternatives for ads, UGC and explainers, including Emergent Video Agent, the AI video generator that turns one prompt into a finished ad.",
         "Runway is one of the best-known AI video generator platforms. Runway offers AI video-generation and editing tools, including its own models and access to additional video models. Creators, marketers and creative teams use it to generate shots, edit footage and build visual effects with a lot of control.",
@@ -46,50 +85,8 @@
       "post": "posts/emergent-runway-alternatives-5-best-ai-video-tools-2026-12-30.html"
     },
     {
-      "title": "Meta Muse Video 2 Pricing Compared Across Five Platforms",
-      "link": "https://hackernoon.com/meta-muse-video-2-pricing-compared-across-five-platforms",
-      "source": "HackerNoon",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 13:15:38 GMT",
-      "excerpt": "Compare Meta Muse Video 2 pricing across Higgsfield, fal, Runway, and Meta's API, including generation, editing, and video extension costs.",
-      "body": [
-        "Business Developement Manager with a demonstrated history of working in the public relations and communication.",
-        "Short answer: Meta Muse Video 2 is sold in three different ways, and the one you pick changes your bill more than the rate does.",
-        "Meta released Muse Video 2 on December 16, 2026. Within a day it was running on Meta's Muse app, the Meta Model API, fal, Runway and Higgsfield.",
-        "Every price here was checked in December 2026 on the platform's own pricing page, each of which is linked below. Promotional rates move, so check the source before you budget against one.",
-        "Meta Muse Video 2 is easier to price than most video models, because almost nothing about the output varies.",
-        "Every generation comes back at 720p, with sound (Meta Model API model page).",
-        "The audio is not an add-on and not a separate line on the bill. Meta's pricing page states it plainly: the audio track and reference images are included in the per-second rate.",
-        "Describe the music, the room tone and the effects in your prompt, and they arrive with the picture.",
-        "Aspect ratio does not change the price either. All six ratios, from 21:9 to 9:16, cost the same.",
-        "That leaves one variable that matters: length .",
-        "A generation runs from 4 to 30 seconds. Five seconds is the default. Wherever the model is sold by the second, your bill is length times a rate.",
-        "References are the other thing to know about. You can direct a generation with up to 20 images, 5 videos and 5 audio clips."
-      ],
-      "post": "posts/hackernoon-meta-muse-video-2-pricing-compared-across-2026-12-30.html"
-    },
-    {
-      "title": "Physical AI Funding Year in Review 2026",
-      "link": "https://theaiinsider.tech/2026/12/30/physical-ai-funding-year-in-review-2026/",
-      "source": "AI Insider",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 12:15:16 GMT",
-      "excerpt": "The 15 largest physical AI funding rounds of 2026, from Atoms' $1.7B to Zipline, Skild AI, Neura Robotics, AMI Labs, World Labs, Robbyant and Generalist AI, as covered by AI Insider.",
-      "body": [
-        "Robot makers and the developers of world models and robot foundation models drew some of the year’s biggest checks in physical AI , led by Travis Kalanick’s Atoms and drone delivery company Zipline. Six of the 15 largest such rounds AI Insider covered in 2026 were announced at $1 billion or more, and the group includes humanoid and industrial robot makers, autonomous construction equipment, drone delivery and developers of robot foundation models and world models.",
-        "Defense autonomy companies such as Anduril, Shield AI and Helsing, as well as autonomous driving companies such as Waymo, Wayve and Waabi, are covered in separate lists. Venture capital funds are left out, as are undisclosed amounts and rounds reported by outlets but not confirmed by the companies.",
-        "Travis Kalanick’s Atoms took a $1.7 billion equity investment led by Andreessen Horowitz , with Ben Horowitz joining the board. Kalanick wrote that the deal coincided with merging the company’s businesses into a single equity structure and listed Bain Capital, Uber and Fifth Wall among other equity partners. No valuation was given.",
-        "Atoms applies software, sensors, robotics and AI to automate work in physical industries such as food, mining, construction and heavy transport. Kalanick described the company as an original equipment manufacturer for what he called “atoms-based computers” across major industrial sectors.",
-        "Drone delivery company Zipline raised $1.5 billion at a $21.5 billion post-money valuation, led by Paradigm, WCM Investment Management and Layer Global, according to the company. Zipline said it will use the money to expand U.S. manufacturing and hiring as it builds a nationwide autonomous delivery network. Walmart agreed to add 300 delivery sites, and Uber set a goal of one million daily deliveries with Zipline by 2029.",
-        "In January, Zipline had raised more than $600 million at a $7.6 billion valuation as it passed 2 million commercial deliveries and prepared to expand to Houston and Phoenix.",
-        "Pittsburgh-based Skild AI raised nearly $1.4 billion in a round led by SoftBank Group that valued the robotics AI company at more than $14 billion. The round included NVentures, Macquarie Capital, Bezos Expeditions, Disruptive and 1789 Capital, with strategic backers including Samsung, LG, Schneider Electric, CommonSpirit Health and Salesforce Ventures, according to the company.",
-        "Skild AI is building the Skild Brain, a single foundation model designed to control humanoids, quadrupeds, robotic arms and mobile platforms without hardware-specific retraining. The company said the money will scale development and deployment of the model in logistics, manufacturing, data centers and security. In April, Skild AI acquired Zebra Technologies’ robotics automation business ."
-      ],
-      "post": "posts/theaiinsider-physical-ai-funding-year-in-review-2026-2026-12-30.html"
-    },
-    {
       "title": "C3.ai Plummeted 52% Over The Last Month: This Boutique Investment Bank Predicts 230% Returns From Here",
-      "link": "https://247wallst.com/investing/2026/12/30/c3-ai-plummeted-52-over-the-last-month-this-boutique-investment-bank-predicts-230-returns-from-here/",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPUEx5ZGZDSEtBUi1SVVB6WHpwMFdDd29NeU9TUkZtLUNwRkhWdVYwUnZiT0p0T2N5UkNHR1BVOXZlS2tLNmFYTHBjeXc2alpTWFJGNDAxSDRZb0JtRkVIUnJzNTZvNVpyM3czOUU1RkFIOUNRdmh5czRMUHVYeXNUZXBQbnE4V2lSV3JjRl9qel9kbTZhbFFOWXNQVDhpc2E1UkxJSkZzWF9WeFR5QkV0aFRPOWl0TWdLa1lSTk9Icjc1WTJ0V3pybnEzaldJdkVUMUlRdU1sTUhZOGM?oc=5",
       "source": "24/7 Wall St.",
       "category": "ai",
       "date": "Wed, 30 Dec 2026 12:01:00 GMT",
@@ -148,11 +145,11 @@
     },
     {
       "title": "AI music is ushering in a new era of ‘digital Blackface’",
-      "link": "https://www.dazeddigital.com/music/article/71566/1/digital-blackface-ai-music-problem-let-babylon-burn-appropriation",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVUF5NE9RZW5LY2YxaU5JWEJmeXo1YW4zbG5VUWFPWk1kaDZpU21YTzZ6RzZTY0pJTXpPMmh3eVRfVUI2X3JmUko5cm56WTJ6OGFXLUdsTTJub2l4WTgwVFBVMmEwMHU0bzdMdXByUU02ZmNMa3RRcmlMdzNRWm5Kbzh0R2Myc1NlTXFCU0FGSXVoY1lKZXRUcmxGOFc5Q3VLX2xnb1YzYnhNcEJkdnRhZl9odUxYazQ?oc=5",
       "source": "Dazed",
       "category": "ai",
       "date": "Wed, 30 Dec 2026 08:00:00 GMT",
-      "excerpt": "The music industry has long had a tendency to appropriate Black art forms without rewarding their pioneers. With AI, this could get a whole lot worse",
+      "excerpt": "",
       "body": [
         "For much of its existence, Let Babylon Burn, a saccharine blend of reggae-adjacent rhythms and Latin-esque melodies, has been fronted by a Rastafarian-presenting AI protagonist. But in the project’s latest music video , a somewhat yassified rendering of its white-presenting Norwegian creator, Robert Lancaster, appears on screen instead. Sitting cross-legged in a crisp linen shirt and acid-wash jeans, the songwriter cuts a rather different figure to his previous AI avatar. The patois-inflected singing voice emanating from his mouth, however, is still very much a product of generative AI.",
         "Officially, the song’s title is “Light for You, Heavy For Dem”, but the video’s caption offers an alternate name: “Light Fi Yuh, Heavy Fi Dem”. The song, Lancaster explains, is about the weight of our words: what leaves one person lightly can land heavily with someone else. It’s a particularly curious meditation coming from someone who has found considerable commercial success exploiting the cultural weight of Blackness without having to shoulder the struggle of anti-Black racism.",
@@ -164,11 +161,11 @@
     },
     {
       "title": "Social throwback 2026: Edits expands with AI video tools, creator analytics and cloud storage",
-      "link": "https://www.socialsamosa.com/socialthrowback/social-throwback-2026-edits-expands-ai-video-tools-creator-analytics-cloud-storage-12960727",
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPN3lOTkJvT0JPYnVkd3FscGdNSXRpWHdudTdfYmJvc09KUVhyT3VMYlI3Z1gtTXRiT2VFZXFaU2E3TnY3bjdMeFJoWlM1S3l3SmZCNEY2c20wcnFkcDA3NFVUVGNnOUoxeEpHdXNQYnpqb0xjd0hWSTYxaG4zc29xa2JmYUVBdEhSdHRUclY0SkU5V2lkTlNKeUZOU1FwNFY5TEJWVXNiV2JHZU81VVpKS0M4YVN3YWJEU1ZiUm91YmQxN0drQ2ppMWVjZ2p4M0YzMlE?oc=5",
       "source": "Social Samosa",
       "category": "ai",
       "date": "Wed, 30 Dec 2026 07:26:00 GMT",
-      "excerpt": "In 2026, Meta expanded Edits beyond mobile video editing, adding AI tools, creator analytics, carousel creation, Mac and iPad support, cloud storage and a paid subscription with higher AI…",
+      "excerpt": "",
       "body": [
         "Instagram&rsquo;s Edits app completed one year in April 2026. The app began as a free mobile tool for editing Reels. Through 2026, Meta added features to it at regular intervals and took it to more devices and formats.",
         "The first half of the year focused on editing tools. Instagram added video effects, fonts, sound effects, caption controls and AI-led features. It also expanded the analytics available to creators.",
@@ -179,20 +176,12 @@
       "post": "posts/socialsamosa-social-throwback-2026-edits-expands-with-ai-2026-12-30.html"
     },
     {
-      "title": "Best AI Video Generator for Long Videos: 9 Tools by Length",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA5aExmeEU1RjFXdkVUeXhISzF1TjJQclVCYzEyM21uMXV6MkZjUVdQTGpSQnY0R0Q4WXYzSXdtV05rN0VnX3JGenc1OVZubEhOVHExVExZMDdXR1J6VWU2TC1JQnZhOEpxbV84aw?oc=5",
-      "source": "Fello AI",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 06:09:30 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "Italy Reportedly Drops EU AI Data Center Bid",
-      "link": "https://www.remio.ai/articles/italy-reportedly-drops-eu-ai-data-center-bid",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9LWUhmejdLMW1JLUI4V2RIanA5Zm9YV3R1X2hJZTQ5ZTZzTUZ1RjlMdmUxaWdaOC15Um9rSUFlSWdwXzVwVW5LVG1IY01ZLWtUdl9IdG9OZkFPOVlhZmE3Tm1CTDNIeU5GbG1rODlzYVdyTVRSTGx1eE5tRm5mSHM?oc=5",
       "source": "remio",
       "category": "ai",
       "date": "Wed, 30 Dec 2026 04:50:26 GMT",
-      "excerpt": "Italy AI data center bid plans face a demand test as Bloomberg reports the consortium will skip EU funding, raising questions about Europe",
+      "excerpt": "",
       "body": [
         "🎉 New Year Sale &mdash; 30% Off Annual Plans",
         "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
@@ -295,6 +284,14 @@
       "post": "posts/techcrunch-meta-has-been-selling-a-sunny-story-2026-12-30.html"
     },
     {
+      "title": "Meta AI Chief Proclaims Rapidly-Growing Tech Going to Easily Replace ‘Stupid’ Humans: ‘We Are Such R*tards’",
+      "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNk5sb05GT1VjejhFS0dzRkNsS0JOWGw3RlFERDdscWQwNWRBTjJYZkF6X1VMNW0xeDd0MG5ubFhBcjV3aTI0ZkE1RkphaWJ6OHBYNDBIVU1uNWZsLXQzSkh4dWx1VG85UWM3S09FNkt2dDJ0WWplYVR2MmtPUlhRanUyaEdvcm9nNzcyOXQ3cW5MYUxsVU1YWlpwSHlSOXdfd0FRbnpoeXdXbk1TV2RmQ2lNc0RDbkRNX0d0enZfaHMyMFNKUGxyQktRcUU4STV3ZVlVYw?oc=5",
+      "source": "Mediaite",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 23:35:00 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "We dug, we pestered, we published: our favorite scoops of 2026",
       "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
       "source": "TechCrunch — artificial intelligence",
@@ -316,11 +313,11 @@
     },
     {
       "title": "How AI Music and Video Tools Are Opening New Creative Doors for Independent Artists",
-      "link": "https://www.thehypemagazine.com/2026/12/08/how-ai-music-and-video-tools-are-opening-new-creative-doors-for-independent-artists/",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZlhobnQ5dDAtOExuOEZveTRpb051bXNYeVBaZkZxNktIdE5TQlB3aHRBMzJ3MDFIMWYwcUxVMW5YRDJhdEdDbkhLX21sTEZsT0FOdlhhVFZrUXVGdWhuOU5Pd1BKcHMzTlpMMk4xUVhGbEFueEFLdXJaMWdJd2diMWZ6ZnlPSy1GTXJqaDA4aUFaU011V3dZRV9TNGUtWlFDaHFxeDBRLVFCb1RRaE9MM1BKXzV0WmRGNW5IR0V6bFRJdEM4NEE?oc=5",
       "source": "The Hype Magazine",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 23:09:08 GMT",
-      "excerpt": "Discover how AI music and video tools are helping independent artists create original sounds, develop visual content, and share their creativity with wider audiences.",
+      "excerpt": "",
       "body": [
         "The music industry continues to evolve as technology gives independent artists more opportunities to bring their ideas to life. Recording studios, expensive equipment, and large production teams are no longer the only ways to create music and visual content. Artificial intelligence is making creative tools more accessible, allowing individuals to experiment with sound and visuals without needing extensive technical experience.",
         "For emerging musicians, content creators, and digital storytellers, these developments offer new ways to explore musical styles, develop original concepts, and build a recognizable creative identity. AI does not replace artistic vision. Instead, it provides additional resources that can help transform an initial idea into something people can hear and see.",
@@ -355,14 +352,6 @@
         "Other quotes from his 45-minute talk targeted the “shit show” of Meta’s previous work on AI, overseen by people he preferred to researchers hired away from competitors , and called last year’s Llama 4 a “bad model.”"
       ],
       "post": "posts/theverge-meta-s-ai-chief-called-humans-stupid-2026-12-29.html"
-    },
-    {
-      "title": "ZenMux Adds Seedance 2.6 Video Generation Model to Its API Platform",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTzlCV1AxczBzZ1c5dXRyRlE0bjFJUmllcVB0M3JGSm5CYjhaRHY1dEFnUm00VzV6Ym9rTGNMU3RBMElPRjdWVmlTM0FHS2pTUlg3M3BQd3hSazRBRVpsTE02OTVlaF80YjRlZC00LWpfQ3c4NzB3eUl5MDZ5aDZ0ZEY4SHlLR1pqMzZmMmw5VEswYVZGcWV2Z0FnVVFEQnpua3d6V1Z0X2FDdHFnclBXOFRIZVJfRWVSVUpIZzdqdk01NXBwbFVZRGJn?oc=5",
-      "source": "Palm Beach Daily News",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 22:00:55 GMT",
-      "excerpt": ""
     },
     {
       "title": "YouTuber Any Austin Responds To Criticism For Vibe-Coding App Used In GTA 6 Video",
@@ -483,14 +472,6 @@
       "post": "posts/mt-i-ll-publish-it-once-you-approve-2026-12-29.html"
     },
     {
-      "title": "AI Watermarks Explained: How to Check for Them and How to Remove Them",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9jYnJDd21NTU5hQ2dfQ05xLUpVX2U3aVU0WGI0NFF1UXFpMnAwQTlZVzFCZDJHQkg2LUNIM1FSUTB3b0g3elVjQg?oc=5",
-      "source": "Fello AI",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 18:49:09 GMT",
-      "excerpt": ""
-    },
-    {
       "title": "What Are YouTube’s Biggest Podcasts Talking About? Harvard Researchers Used AI To Find Out",
       "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYzFJTGYzNVpySFAzeUZkVFYxYUVNNXhWWnZmdk1tb3NwMFNieDFwMDltMnNIdGlBX21uTGp6UE5MeGtOZTJnLVdYUzNxb3lTQVM2aEV3VkxtRE1fV3M2YmJSTkt6ZU9JOUtvS1BqanR1eW9fNTRJbmpXbXhGS1c1OXByMmNXaG1pV2FFSWUzaG9SY2w4ZTVSR0hETUloZmtKZy1WYVJWcmRsQ1JUMlppQk5KTEw2a1htdmFERV96SmVLSUdpcHpTdzctNTZvNTRWTF9WV1VvY0w?oc=5",
       "source": "Forbes",
@@ -541,29 +522,6 @@
       "category": "ai",
       "date": "Tue, 29 Dec 2026 16:55:08 GMT",
       "excerpt": ""
-    },
-    {
-      "title": "Sony Takes Down AI-Generated ‘Demon Slayer’ Fan Movie Over Copyright Infringement",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSmVxUFp0OTFTMzNNT01zRXlfVjBLUzZuX1ptZkswNFRpSFZxMmh0UUhBeU9fb3hzQ3l1bWFsNmJBN0FiZHhLSXpjS3YyWU1FVzNWcmtvVTBsWDdoTUNEZEFZYmRCTEk5ajJxeHg3V29XVV9ONVpHb3NxdFVrWUlTbllUdklhUTcxYTJFdThyaDRpQzhaODI2SGNuWk1ncXVTUDFn?oc=5",
-      "source": "TechStory",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 16:21:37 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Solara AI – Short-Form Video Editor, Automatic Captions & Social Media Scheduling",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUGJ0cjVHSHhoSkU5TlV6bGEtWjVoRExUMUFGRmRwcXJObkFQOUstX0d6NXhNQng0ZkJqeWtkTUJxODM0NHJiV2VNdlpYaFhndXZKUkVndEdUZ3dDMXcxNWI2WWlNRXk0NTQ5UElFRGZvWWVFeFNCRUtxYVZQY29KYmJ6RTdvUzB0akk1Y1dXLUw1cE5IRmxWV1RuNGdFaW5f?oc=5",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 16:20:13 GMT",
-      "excerpt": "",
-      "body": [
-        "Solara AI is a browser-based video editor developed by Solara AI, a company founded in 2024 by Ilay Mor and Yuval Strutti. It focuses on short videos featuring people speaking directly to the camera. Users upload footage or record a video, select an editing style and let the AI remove pauses and filler words, add captions and insert visual effects. They can refine the results manually or request changes in plain English. A built-in calendar supports publishing across ten platforms. The free plan includes three videos in total. With monthly billing, Essential costs $29 for 20 videos per month, while Premium costs $59 for 60. Both paid plans support clips up to ten minutes long.",
-        "Solara AI suits small businesses, consultants and creators who regularly record talking-head videos for social media.",
-        "4.2/5 stars. Solara AI is a practical choice for editing and scheduling recurring talking-head videos. Confirm language support, recording limits and monthly video allowances before choosing a plan. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-solara-ai-short-form-video-editor-automatic-2026-12-29.html"
     }
   ]
 }
