@@ -12,6 +12,11 @@
   # any max-age shorter than an hour. HTML is therefore never stored: with it
   # cached, a deploy keeps showing the old page for up to an hour.
   Cache-Control: no-store
+  # the browser is told not to keep the HTML (so a deploy shows at once), while
+  # Cloudflare's own edge keeps a copy for a minute: the first byte comes from
+  # the nearest city instead of the origin, and a minute of staleness after a
+  # bot rewrites a page is invisible to a reader
+  CDN-Cache-Control: public, max-age=60, stale-while-revalidate=600
 
 /api/*
   ! Cache-Control

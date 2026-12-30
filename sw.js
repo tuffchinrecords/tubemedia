@@ -1,11 +1,16 @@
 /* Tube Media service worker.
    Keeps the pages and the CSS, JS, icons and images already visited so the site
-   opens again offline, and shows the story alerts the page asks it to show.
-   Feed JSON (news, dancehall, charts) is left to the network so it never reads
-   as stale. Plain fetch and Cache API only — no libraries, nothing else. */
-const CACHE = 'tm-shell-v2';
+   opens again offline, opens a page you have already seen instantly from the
+   device while it refreshes behind the screen, and shows the story alerts the
+   page asks it to show. Feed JSON (news, dancehall, charts) is left to the
+   network so it never reads as stale. Plain fetch and Cache API only — no
+   libraries, nothing else. */
+const CACHE = 'tm-shell-v3';
 const MAX_ENTRIES = 160;
 const ASSET = /\.(?:css|js|png|jpe?g|webp|avif|svg|ico|woff2?)$/i;
+/* a page kept on the device is shown at once for this long; after that the
+   network answers first, so news and charts never look a day old */
+const FRESH_MS = 30 * 60 * 1000;
 
 /* the pages kept on the device at install, so the calculators and the offline
    page open with no connection even on a first visit */
@@ -81,14 +86,34 @@ self.addEventListener('fetch', (e) => {
   if (/\.json$/i.test(url.pathname)) return;
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  /* a page: the network first, the stored copy only when it is unreachable,
-     and the offline page when this one was never saved */
+  /* a page: the stored copy at once when it is still recent, refreshed behind
+     the screen, and the network first once it has aged or when the page was
+     never saved here; the offline page when the network cannot be reached */
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req)
-        .then((res) => { keep(req, res); return res; })
-        .catch(async () => (await caches.match(req)) || (await caches.match('/offline.html')) || (await caches.match('/')))
-    );
+    const cacheP = caches.open(CACHE);
+    const stored = cacheP.then((cache) => cache.match(req)).then((hit) => {
+      if (!hit) return null;
+      const at = Date.parse(hit.headers.get('date') || '') || 0;
+      if (at && Date.now() - at > FRESH_MS) return null;
+      return hit;
+    });
+    const net = cacheP.then((cache) => fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        cache.put(req, copy).then(() => trim(cache)).catch(() => {});
+      }
+      return res;
+    }));
+    e.waitUntil(net.then(() => undefined).catch(() => {}));
+    e.respondWith((async () => {
+      const hit = await stored;
+      if (hit) return hit;
+      try {
+        const res = await net;
+        if (res) return res;
+      } catch (err) { /* offline: fall through to what is stored */ }
+      return (await caches.match(req)) || (await caches.match('/offline.html')) || (await caches.match('/')) || Response.error();
+    })());
     return;
   }
 
