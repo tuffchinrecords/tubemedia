@@ -50,7 +50,8 @@ export async function askQuestion(opts) {
   const question = String((opts && opts.q) || '').trim().slice(0, 300);
   if (!question) return { ok: false, error: 'Ask a question first.' };
 
-  const results = await webSearch(question, 8);
+  const diag = [];
+  const results = await webSearch(question, 8, diag);
   if (!results.length) {
     return {
       ok: true,
@@ -59,6 +60,7 @@ export async function askQuestion(opts) {
       answer: '',
       sources: [],
       results: [],
+      diag: diag.join(' '),
       note: 'The web search came back empty — try different words.'
     };
   }
