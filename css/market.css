@@ -55,7 +55,7 @@
 .mk-widget--top .mk-widget-sub{margin:0;flex:1 1 140px}
 .mk-widget--top .kicker{font-size:.66rem}
 .mk-widget--top .btn--sm{padding:.42rem .8rem;font-size:.72rem}
-.mk-top-row{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mk-top-row{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch;min-height:72px}
 .mk-tick{display:inline-flex;flex-direction:column;gap:.08rem;flex:none;min-width:98px;background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.42rem .6rem;text-decoration:none;color:var(--ink)}
 .mk-tick:hover,.mk-tick:focus{border-color:var(--lime)}
 .mk-tick b{font-family:var(--font-display);font-size:.74rem;letter-spacing:.06em;color:var(--ink-2)}
