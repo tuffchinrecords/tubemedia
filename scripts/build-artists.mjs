@@ -164,6 +164,7 @@ for (const a of rows) {
       streamRows.slice(0, 14).map((r) => '          <tr><td>' + esc(r.date) + '</td><td>' + (r.sv === null ? '—' : r.sv.toLocaleString('en-US')) + '</td><td>' + (r.sr === null ? '—' : 'No. ' + r.sr) + '</td><td>' + (r.iv === null ? '—' : esc(fmtNum(r.iv))) + '</td><td>' + (r.ir === null ? '—' : 'No. ' + r.ir) + '</td></tr>').join('\n') +
       '\n        </tbody></table></div>\n'
     : '';
+  const voteLine = '          <li><strong>Favourite artist?</strong> <button type="button" class="btn btn--sm vote-btn" data-vote="' + esc(a.slug) + '">Vote for ' + esc(a.name) + '</button> <span class="vote-status" data-vote-status></span></li>\n';
   const aroundHtml = neighbours.length
     ? '        <h2>Around them on the chart</h2>\n        <ul class="link-grid">\n' +
       neighbours.map((o) => '          <li><a href="' + esc(o.slug) + '.html">' + esc(o.name) + ' — No. ' + o.rank + '</a></li>').join('\n') +
@@ -212,15 +213,15 @@ for (const a of rows) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Tube Media">
-<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta property="og:image" content="${SITE}/images/og/artist-${esc(a.slug)}.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tube Media — Artist 100">
+<meta property="og:image:alt" content="${esc(a.name)} on the Artist 100 dancehall and reggae chart">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(a.name)} — Artist 100">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<meta name="twitter:image" content="${SITE}/images/og/artist-${esc(a.slug)}.png">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.json">
@@ -258,7 +259,7 @@ ${headerHtml}
           <li><strong>Weeks on chart:</strong> ${a.weeks}</li>
           ${a.real ? '<li><strong>Real name:</strong> ' + esc(a.real) + '</li>' : ''}
           ${a.town ? '<li><strong>From:</strong> ' + esc(a.town) + '</li>' : ''}
-${streamLines}        </ul>
+${streamLines}${voteLine}        </ul>
       </div>
       <div class="article">
         <h2>Background</h2>
@@ -300,11 +301,11 @@ const hubHtml = `<!doctype html>
 <meta property="og:description" content="Every artist on the weekly Artist 100 chart with a page of their own.">
 <meta property="og:url" content="${hubUrl}">
 <meta property="og:site_name" content="Tube Media">
-<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta property="og:image" content="${SITE}/images/og/artist-100.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Artist 100 artists">
 <meta name="twitter:description" content="Every artist on the weekly Artist 100 chart with a page of their own.">
-<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<meta name="twitter:image" content="${SITE}/images/og/artist-100.png">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.json">
@@ -356,10 +357,22 @@ ${headerHtml}
       <p class="lead">Every artist on the weekly chart that has a page here: their chart record, where they are from, and the dancehall stories about them.</p>
     </div>
   </section>
+  <section class="section" style="padding-top:.6rem" id="vote">
+    <div class="wrap">
+      <div class="card vote-panel">
+        <span class="guide-tag">Reader poll</span>
+        <h2>Who is your favourite artist this week?</h2>
+        <p>Pick one name from the chart below. One vote per visitor a day, no sign-up, and the tally shows live.</p>
+        <div class="vote-tally" data-vote-tally>
+          <p class="form-note">Reading the votes…</p>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="section" style="padding-top:.6rem">
     <div class="wrap">
       <ul class="link-grid">
-${listed.map((a) => '        <li><a href="' + esc(a.slug) + '.html">' + esc(a.name) + ' — No. ' + a.rank + '</a></li>').join('\n')}
+${listed.map((a) => '        <li><a href="' + esc(a.slug) + '.html">' + esc(a.name) + ' — No. ' + a.rank + '</a> <button type="button" class="vote-mini" data-vote="' + esc(a.slug) + '" aria-label="Vote for ' + esc(a.name) + ' as your favourite artist">Vote</button></li>').join('\n')}
       </ul>
       <p class="form-note">Chart positions are the Artist 100's own scoring, refreshed weekly. <a href="../artist-100.html">The full Artist 100 chart</a> · <a href="../artist-100-movers.html">This week's movers</a> · <a href="../spotify-top-100.html">Spotify chart</a> · <a href="../itunes-top-100.html">iTunes chart</a> · <a href="../artist-100-data.html">Chart data (CSV)</a> · <a href="../index.html">Dancehall timeline</a>.</p>
     </div>
@@ -722,6 +735,58 @@ ${scriptRoot}
   let oldH = '';
   try { oldH = await readFile(histPath, 'utf8'); } catch (err) { oldH = ''; }
   if (oldH !== histHtml) await writeFile(histPath, histHtml, 'utf8');
+}
+
+/* an embeddable top ten for other sites: a standalone page with no header, no
+   footer, no ads and no script, so a blog or an artist's page can iframe it */
+try {
+  const ten = rows.slice(0, 10).map((r) =>
+    '      <tr><td>' + r.rank + '</td><td><a href="https://youtubemedia.com/dancehall/artists/' + esc(r.slug) +
+    '.html" target="_blank" rel="noopener">' + esc(r.name) + '</a></td><td>' + esc(r.town || '—') + '</td></tr>').join('\n');
+  const embedHtml = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artist 100 — top ten</title>
+<meta name="robots" content="noindex,follow">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;padding:14px;background:#0a0a0c;color:#f6f3ec;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .k{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#c8ff2e;font-weight:700}
+  h1{margin:.25rem 0 .1rem;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
+  p{margin:0 0 10px;font-size:.76rem;color:#9a9aa8}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:.4rem .45rem;border-bottom:1px solid #2a2a35}
+  th{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#9a9aa8}
+  td:first-child{width:2.2rem;font-weight:700;color:#c8ff2e}
+  a{color:#4da6ff;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .f{margin-top:10px;font-size:.72rem;color:#9a9aa8}
+  .f a{color:#ff2e88}
+</style>
+</head>
+<body>
+  <span class="k">${esc(artists.week || 'Artist 100')}</span>
+  <h1>Artist 100 — top ten</h1>
+  <p>The weekly dancehall and reggae chart.</p>
+  <table>
+    <thead><tr><th>No.</th><th>Artist</th><th>From</th></tr></thead>
+    <tbody>
+${ten}
+    </tbody>
+  </table>
+  <p class="f">Chart: <a href="https://youtubemedia.com/dancehall/artist-100.html" target="_blank" rel="noopener">Tube Media Artist 100</a></p>
+</body>
+</html>
+`;
+  const embPath = new URL('dancehall/artist-100-embed.html', ROOT);
+  let oldE = '';
+  try { oldE = await readFile(embPath, 'utf8'); } catch (err) { oldE = ''; }
+  if (oldE !== embedHtml) await writeFile(embPath, embedHtml, 'utf8');
+} catch (err) {
+  console.warn('[artists] embed page not written: ' + err.message);
 }
 
 /* tidy away pages for artists who fell off the chart */

@@ -174,7 +174,7 @@ const main = async () => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dancehall ${names} on iTunes & Apple Music — ranked</title>
-<meta name="description" content="The dancehall and reggae artists on the Artist 100 chart ranked on Apple's stores: their iTunes and Apple Music chart points from Kworb's Global Digital Artist Ranking, updated daily.">
+<meta name="description" content="The dancehall and reggae artists on the Artist 100 chart ranked by their iTunes and Apple Music chart points, updated daily with the source of every figure.">
 <meta name="keywords" content="dancehall itunes, dancehall apple music, dancehall top 100 itunes, reggae itunes chart, apple music dancehall chart, dancehall artists ranking 2026">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
@@ -183,11 +183,11 @@ const main = async () => {
 <meta property="og:description" content="The dancehall and reggae artists on our Artist 100 chart ranked by their iTunes and Apple Music chart points, updated daily.">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Tube Media">
-<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta property="og:image" content="${SITE}/images/og/itunes-top-100.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dancehall ${names} on iTunes">
 <meta name="twitter:description" content="The dancehall and reggae artists on the Artist 100 ranked by their iTunes and Apple Music chart points, updated daily.">
-<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<meta name="twitter:image" content="${SITE}/images/og/itunes-top-100.png">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
 <link rel="preconnect" href="https://www.googletagmanager.com">

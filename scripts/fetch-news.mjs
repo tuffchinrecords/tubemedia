@@ -544,7 +544,14 @@ const main = async () => {
     const url = 'https://youtubemedia.com/news/posts/' + file;
     const when = stampOf(it.date);
     const iso = isoOfDate(it.date);
-    const summary = it.excerpt ? String(it.excerpt).slice(0, 155) : (it.body[0] || '').slice(0, 155);
+    let summary = it.excerpt ? String(it.excerpt).slice(0, 155) : (it.body[0] || '').slice(0, 155);
+    /* a one-line excerpt makes a thin search snippet: give it the next line of
+       the story, or say plainly who reported it */
+    if (summary.replace(/\s+/g, ' ').trim().length < 70) {
+      const extra = String(it.body[1] || it.body[0] || '').replace(/\s+/g, ' ').trim();
+      const tail = ' Reported by ' + (it.source || 'the wire') + ' — read the full story on Tube Media, with a link to the publisher.';
+      summary = (summary.trim() + (extra && extra !== summary.trim() ? ' ' + extra : '') + tail).slice(0, 155).trim();
+    }
     const others = items.filter((o) => o !== it && o.post && o.post !== it.post
       && (o.category || 'creator') === (it.category || 'creator')).slice(0, 4);
     const picks = others.length ? others : items.filter((o) => o !== it && o.post && o.post !== it.post).slice(0, 4);

@@ -203,7 +203,7 @@ const main = async () => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dancehall ${names} on Spotify — most monthly listeners, ranked</title>
-<meta name="description" content="The ${list.length} dancehall and reggae artists on the Artist 100 chart with the most monthly listeners on Spotify, ranked from No. 1 with their listener counts, daily change and peak, updated daily.">
+<meta name="description" content="The dancehall and reggae artists on the Artist 100 chart with the most monthly listeners on Spotify, ranked from No. 1 and updated daily.">
 <meta name="keywords" content="dancehall top 100, dancehall spotify, dancehall artists spotify listeners, reggae spotify monthly listeners, most streamed dancehall artists, dancehall chart, spotify dancehall 2026">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${url}">
@@ -212,11 +212,11 @@ const main = async () => {
 <meta property="og:description" content="The dancehall and reggae artists on our Artist 100 chart with the most monthly listeners on Spotify, ranked from No. 1 and updated daily.">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Tube Media">
-<meta property="og:image" content="${SITE}/images/og/tube-media.png">
+<meta property="og:image" content="${SITE}/images/og/spotify-top-100.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dancehall ${names} on Spotify">
 <meta name="twitter:description" content="Most monthly listeners on Spotify among the dancehall and reggae artists on the Artist 100, ranked from No. 1 and updated daily.">
-<meta name="twitter:image" content="${SITE}/images/og/tube-media.png">
+<meta name="twitter:image" content="${SITE}/images/og/spotify-top-100.png">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
 <link rel="preconnect" href="https://www.googletagmanager.com">

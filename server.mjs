@@ -4,7 +4,7 @@ import http from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
@@ -1360,6 +1360,76 @@ async function pushRoute(req, res, url) {
   sendJson(res, { error: 'Send a subscription or notify:true' }, 400);
 }
 
+/* ------------------------- the reader poll (Artist 100) -------------------------
+   One vote per visitor per day for a favourite artist, kept in data/votes.json
+   as { counts: { slug: n }, log: { "day|ip": slug } }. The address is hashed
+   and never stored in the clear. */
+const VOTE_FILE = path.join(DATA_DIR, 'votes.json');
+const voteStore = { counts: {}, log: {} };
+let voteSaving = Promise.resolve();
+
+async function loadVotes() {
+  try {
+    const p = JSON.parse(await readFile(VOTE_FILE, 'utf8'));
+    if (p && typeof p === 'object') {
+      voteStore.counts = p.counts && typeof p.counts === 'object' ? p.counts : {};
+      voteStore.log = p.log && typeof p.log === 'object' ? p.log : {};
+    }
+  } catch (e) { /* first run */ }
+}
+
+function saveVotes() {
+  const data = JSON.stringify(voteStore, null, 1);
+  voteSaving = voteSaving.then(async () => {
+    try {
+      await mkdir(DATA_DIR, { recursive: true });
+      await writeFile(VOTE_FILE + '.tmp', data, { mode: 0o600 });
+      await rename(VOTE_FILE + '.tmp', VOTE_FILE);
+    } catch (e) { /* ignore disk errors */ }
+  });
+  return voteSaving;
+}
+
+async function voteTally() {
+  const names = {};
+  try {
+    const chart = JSON.parse(await readFile(path.join(ROOT, 'dancehall', 'artists.json'), 'utf8'));
+    for (const r of chart.rows || []) {
+      const slug = r[7] || String(r[2] || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      if (slug) names[slug] = String(r[2] || '');
+    }
+  } catch (e) { /* names optional */ }
+  const top = Object.entries(voteStore.counts)
+    .map(([slug, n]) => ({ slug, name: names[slug] || String(slug).replace(/-/g, ' '), n: Number(n) || 0 }))
+    .filter((r) => r.n > 0)
+    .sort((a, b) => b.n - a.n || a.slug.localeCompare(b.slug))
+    .slice(0, 20);
+  const total = Object.values(voteStore.counts).reduce((s, n) => s + (Number(n) || 0), 0);
+  return { ok: true, total: total, top: top };
+}
+
+async function voteRoute(req, res) {
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    sendJson(res, await voteTally());
+    return;
+  }
+  if (req.method !== 'POST') { sendJson(res, { error: 'Method not allowed' }, 405); return; }
+  const body = (await readJson(req)) || {};
+  const slug = String(body.slug || '').toLowerCase();
+  if (!/^[a-z0-9-]{2,60}$/.test(slug)) { sendJson(res, { error: 'Send the artist as { slug }' }, 400); return; }
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = createHash('sha256').update('tm-vote|' + (req.socket.remoteAddress || 'unknown')).digest('hex').slice(0, 16);
+  const key = day + '|' + ip;
+  let counted = false;
+  if (!voteStore.log[key]) {
+    voteStore.log[key] = slug;
+    voteStore.counts[slug] = (Number(voteStore.counts[slug]) || 0) + 1;
+    counted = true;
+    await saveVotes();
+  }
+  sendJson(res, Object.assign({ counted: counted }, await voteTally()));
+}
+
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST') {
     res.writeHead(405, { ...SECURITY, allow: 'GET, HEAD, POST', 'content-type': 'text/plain; charset=utf-8' });
@@ -1415,6 +1485,12 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  if (url.pathname === '/api/vote') {
+    voteRoute(req, res).catch(() => {
+      try { sendJson(res, { error: 'The vote service failed.' }, 500); } catch (e) { /* ignore */ }
+    });
+    return;
+  }
   if (req.method === 'POST') {
     res.writeHead(404, { ...SECURITY, 'content-type': 'text/plain; charset=utf-8' });
     res.end('Not found');
@@ -1426,7 +1502,7 @@ const server = http.createServer((req, res) => {
   }).catch(() => send404(req, res));
 });
 
-loadDb().then(() => loadPush()).then(() => {
+loadDb().then(() => loadPush()).then(() => loadVotes()).then(() => {
   server.listen(PORT, HOST, () => {
     console.log('Tube Media on http://' + HOST + ':' + PORT + ' — accounts at /api/auth, flights at /api/flights, media at /api/media, market at /api/market, forex at /api/forex, alerts at /api/push');
   });

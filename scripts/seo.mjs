@@ -364,6 +364,13 @@ function ensureHead(html, rel) {
       if (sep < 25) break;
       t = t.slice(0, sep).trim();
     }
+    /* a headline with no separator to cut at is trimmed at a word boundary, so
+       the whole result line stays readable */
+    if (t.length > 70) {
+      const cut = t.slice(0, 69);
+      const sp = cut.lastIndexOf(' ');
+      if (sp > 40) t = cut.slice(0, sp).replace(/[\s,;:–—-]+$/, '').trim();
+    }
     if (t !== was) out = out.replace(tMatch[0], '<title>' + t + '</title>');
   }
   /* robots */

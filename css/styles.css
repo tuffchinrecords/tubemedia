@@ -740,6 +740,23 @@ main > section{content-visibility:auto;contain-intrinsic-size:720px;contain-intr
 .chip,.hero-trust li,.sky-loc,.sky-btn{background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 52%,rgba(0,0,0,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 rgba(0,0,0,.45)}
 .card,.hot-card{background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%)}
 @media (prefers-reduced-motion:reduce){.btn::before{display:none}}
+/* the reader poll: one vote a day for a favourite artist */
+.vote-btn,.vote-mini{font:inherit;cursor:pointer}
+.vote-btn.is-voted,.vote-mini.is-voted{background:var(--lime);color:#000;border-color:var(--black)}
+.vote-btn:disabled,.vote-mini:disabled{opacity:.55;cursor:default}
+.vote-mini{margin-left:.4rem;padding:.15rem .6rem;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vote-status{font-size:.8rem;color:var(--lime);margin-left:.35rem}
+.vote-tally{margin-top:.8rem}
+.vote-rows{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.5rem}
+.vote-row{display:grid;grid-template-columns:minmax(0,8.5rem) 1fr auto;gap:.7rem;align-items:center;font-size:.88rem}
+.vote-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vote-bar{display:block;height:12px;border-radius:999px;background:var(--panel-2);overflow:hidden}
+.vote-bar i{display:block;height:100%;background:var(--link);border-radius:999px}
+.vote-row.is-mine .vote-name{color:var(--lime)}
+.vote-n{font-variant-numeric:tabular-nums;color:var(--muted)}
+/* a link that carries a calculator's numbers */
+.calc-share-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
+.calc-share-bar .form-note{margin:0}
 /* small things that keep the page quiet under the finger and kind to keyboards */
 html{scroll-padding-top:86px}
 a,button,summary,input,select,textarea,[role="button"]{-webkit-tap-highlight-color:transparent}

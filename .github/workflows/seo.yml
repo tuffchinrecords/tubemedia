@@ -7,6 +7,7 @@ on:
       - 'scripts/seo.mjs'
       - 'scripts/audit.mjs'
       - 'scripts/build-og.mjs'
+      - 'scripts/build-artist-og.mjs'
       - 'scripts/build-editions.mjs'
       - 'scripts/build-search-index.mjs'
       - '.github/workflows/seo.yml'
@@ -35,6 +36,9 @@ jobs:
 
       - name: Build the 1200×630 share card
         run: node scripts/build-og.mjs
+
+      - name: Draw a share card for every artist on the chart
+        run: node scripts/build-artist-og.mjs
 
       - name: Build the World University 101 course pages
         run: node scripts/build-editions.mjs
