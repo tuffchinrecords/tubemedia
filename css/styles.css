@@ -535,6 +535,22 @@ td strong{color:var(--ink)}
 .online-now{margin-top:.6rem;font-size:.74rem;color:var(--ink-2)}
 .online-now::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.45rem;border-radius:50%;background:var(--lime);vertical-align:baseline}
 
+/* share row on stories, artist pages and the charts */
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.9rem 0 0}
+.share-note{margin:0}
+
+/* the one alerts card a return visitor sees on the home page */
+.nudge-card{margin:1.2rem 0 .4rem;gap:.4rem}
+.nudge-card h2{margin:0;font-size:1.35rem}
+.nudge-card p{margin:.2rem 0 0}
+.nudge-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem!important}
+
+/* stories since this device's last visit */
+.since-band{padding:1.6rem 0 1.2rem}
+.since-band .section-head{margin-bottom:1rem}
+.since-band .section-head h2{font-size:clamp(1.5rem,4.4vw,2.2rem)}
+.since-where{margin-left:.45rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
 /* the web search banner on the home page */
 .web-banner{padding:1.4rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(123,92,255,.18),rgba(25,231,255,.1))}
 .web-banner-inner{display:grid;gap:1rem;align-items:center}

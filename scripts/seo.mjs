@@ -577,6 +577,28 @@ function ensureVerify(html) {
   return out;
 }
 
+/* ---- the first screen inline: css/critical.css goes into every page's head,
+   and the full stylesheet is fetched without blocking the first paint, with a
+   noscript link for browsers that do not run the swap ---- */
+let CRITICAL_CSS = '';
+try { CRITICAL_CSS = (await readFile(path.join(ROOT, 'css', 'critical.css'), 'utf8')).replace(/\s+/g, ' ').trim(); } catch (err) { CRITICAL_CSS = ''; }
+const CRITICAL_BLOCK_RE = /<style data-critical>[\s\S]*?<\/style>\n?/;
+const CRITICAL_PRE_RE = /<link rel="preload" as="style" href="([^"]*css\/styles(?:\.min)?\.css(?:\?[^"]*)?)"[^>]*>/;
+const CRITICAL_LINK_RE = /<link rel="stylesheet" href="([^"]*css\/styles(?:\.min)?\.css(?:\?[^"]*)?)"[^>]*>/;
+function ensureCritical(html) {
+  if (!CRITICAL_CSS) return html;
+  const found = html.match(CRITICAL_PRE_RE) || html.match(CRITICAL_LINK_RE);
+  if (!found) return html;
+  const href = found[1];
+  const block = '<style data-critical>' + CRITICAL_CSS + '</style>\n';
+  const pre = '<link rel="preload" as="style" href="' + href + '" onload="this.onload=null;this.rel=\'stylesheet\'">';
+  let out = html.replace(CRITICAL_BLOCK_RE, '');
+  if (CRITICAL_PRE_RE.test(out)) {
+    return out.replace(CRITICAL_PRE_RE, () => block + pre);
+  }
+  return out.replace(CRITICAL_LINK_RE, () => block + pre + '\n<noscript><link rel="stylesheet" href="' + href + '"></noscript>');
+}
+
 const files = await htmlFiles(ROOT, []);
 let changed = 0;
 const added = { robots: 0, canonical: 0, keywords: 0, twitter: 0, schema: 0 };
@@ -612,6 +634,7 @@ for (const rel of files) {
   /* the web search page carries no ad code, so a search stays off the record */
   if (rel !== 'web.html') html = ensureAdsense(html);
   html = ensureVerify(html);
+  html = ensureCritical(html);
   html = ensureByline(html, rel);
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;
   if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;

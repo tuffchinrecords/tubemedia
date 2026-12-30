@@ -144,7 +144,7 @@ const jsPath = path.join(ROOT, 'js/app.js');
 const js = await readFile(jsPath, 'utf8');
 const jl = js.split('\n');
 
-const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initLinks', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initSpeedTest', 'initSearch', 'initWebSearch', 'initVote', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics'];
+const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initSince', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initLinks', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initSpeedTest', 'initSearch', 'initWebSearch', 'initVote', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics', 'initSharePage'];
 const units = {};
 for (const name of INIT_NAMES) {
   const s = jl.findIndex((l) => l.startsWith('  const ' + name + ' = '));
@@ -169,10 +169,10 @@ for (const u of Object.values(units)) for (let i = u.s; i <= u.e && i < runLine;
 const skeleton = jl.slice(0, runLine).filter((_, i) => !gone[i]).join('\n').replace(/\n+$/, '');
 const helperNames = Array.from(skeleton.matchAll(/^  const ([A-Za-z_$][\w$]*) = /gm), (m) => m[1]);
 
-const ALWAYS = ['initVideoEmbed', 'initEmbed', 'initGuideShare', 'initCopy', 'initMotion', 'initSiteLinks', 'initAds', 'initTranslate', 'initAlerts', 'initWorkflow', 'initChannel', 'initAnalytics'];
+const ALWAYS = ['initVideoEmbed', 'initEmbed', 'initGuideShare', 'initCopy', 'initMotion', 'initSiteLinks', 'initAds', 'initTranslate', 'initAlerts', 'initWorkflow', 'initChannel', 'initAnalytics', 'initSharePage'];
 const BUNDLES = [
   { file: 'app-core', pages: [], inits: ['initSlider', 'initArtistChart', 'initLinks', 'initVote'] },
-  { file: 'app-home', pages: ['home'], inits: ['initHomeNews', 'initHeroArt', 'initHot'] },
+  { file: 'app-home', pages: ['home'], inits: ['initHomeNews', 'initHeroArt', 'initHot', 'initSince'] },
   { file: 'app-news', pages: ['news', 'news-category'], inits: ['initNews'] },
   { file: 'app-ai', pages: ['ai'], inits: ['initAi', 'initAiNews'] },
   { file: 'app-earnings', pages: ['earnings'], inits: ['initEarnings'] },
@@ -223,7 +223,10 @@ for (const p of pages) {
     const link = '<link rel="stylesheet" href="' + prefix + 'css/' + name + '.css">';
     const tagRe = new RegExp('<link rel="stylesheet" href="[^"]*css/' + escapeRe(name) + '(?:\\.min)?\\.css(?:\\?[^"]*)?"');
     if (tagRe.test(html)) continue;
-    html = html.replace(/(<link rel="stylesheet" href="[^"]*styles(?:\.min)?\.css(?:\?[^"]*)?"[^>]*>)/, '$1\n' + link);
+    /* after the page's main stylesheet link (or the preload that swaps it in,
+       since the SEO pass makes it non-blocking) and never inside its noscript */
+    const styleAnchor = /(<link rel="preload" as="style" href="[^"]*styles(?:\.min)?\.css[^"]*"[^>]*>|<link rel="stylesheet" href="[^"]*styles(?:\.min)?\.css(?:\?[^"]*)?"[^>]*>)/;
+    html = html.replace(styleAnchor, '$1\n' + link);
   }
   if (html !== before) writes.push({ file: p.file, html });
 }

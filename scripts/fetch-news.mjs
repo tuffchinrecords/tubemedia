@@ -564,10 +564,12 @@ const main = async () => {
        that does the numbers for it: a wire reader who cares about RPM is one
        tap from the calculator */
     const CONTEXT = [
-      { re: /\b(rpm|cpm|payouts?|ad revenue|monetis|monetiz|partner program|creator rewards|shorts|earnings|pay|pays|paying|paid|per 1,?000 views)\b/i,
+      { re: /\b(rpm|cpm|payouts?|ad revenue|monetis|monetiz|partner program|creator rewards|creator fund|shorts fund|shorts|earnings|pay|pays|paying|paid|per 1,?000 views|per 1k views)\b/i,
         links: [['What your views pay — earnings calculator', '../../tools/earnings-calculator.html'], ['YouTube RPM by niche', '../../guides/youtube-rpm-by-niche.html']] },
       { re: /\b(brand deals?|sponsors?|sponsorship|sponsored|endorsement|influencer rates|rate card)\b/i,
         links: [['Brand deal calculator', '../../tools/sponsorship-calculator.html'], ['Brand deal rates by niche', '../../guides/brand-deal-rates-by-niche.html']] },
+      { re: /\b(engagement rate|engagement|subscriber count|growth rate)\b/i,
+        links: [['Engagement rate calculator', '../../tools/engagement-calculator.html'], ['What counts as a good engagement rate', '../../guides/good-engagement-rate.html']] },
       { re: /\b(tax|taxes|deductions?|write-?offs?)\b/i,
         links: [['Tax set-aside calculator', '../../tools/tax-set-aside-calculator.html']] },
       { re: /\b(instagram|reels?)\b/i,
