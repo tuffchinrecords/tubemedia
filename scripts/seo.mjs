@@ -358,7 +358,9 @@ function ensureHead(html, rel) {
      last separator goes first: the words a searcher types sit at the front */
   const tMatch = out.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   if (tMatch) {
-    let t = tMatch[1].trim();
+    /* measured and cut as plain text: cutting the escaped HTML could land
+       inside an entity and leave "&amp" in the tab */
+    let t = decodeEnt(tMatch[1]).trim();
     const was = t;
     for (let i = 0; i < 3 && t.length > 70; i += 1) {
       const sep = Math.max(t.lastIndexOf(' | '), t.lastIndexOf(' — '), t.lastIndexOf(' – '));
@@ -370,9 +372,9 @@ function ensureHead(html, rel) {
     if (t.length > 70) {
       const cut = t.slice(0, 69);
       const sp = cut.lastIndexOf(' ');
-      if (sp > 40) t = cut.slice(0, sp).replace(/[\s,;:–—-]+$/, '').trim();
+      if (sp > 40) t = cut.slice(0, sp).replace(/[\s,;:–—&-]+$/, '').trim();
     }
-    if (t !== was) out = out.replace(tMatch[0], '<title>' + t + '</title>');
+    if (t !== was) out = out.replace(tMatch[0], '<title>' + escAttr(t) + '</title>');
   }
   /* robots */
   const robots = notFound ? 'noindex,follow' : 'index,follow,max-image-preview:large';
