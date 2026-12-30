@@ -539,6 +539,11 @@ td strong{color:var(--ink)}
 .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:.9rem 0 0}
 .share-note{margin:0}
 
+/* figures carried from one calculator to the next on this device */
+.carry-note{margin-top:.7rem}
+.carry-forget{background:none;border:0;padding:0;margin-left:.2rem;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+.carry-forget:hover{color:var(--link-2)}
+
 /* the one alerts card a return visitor sees on the home page */
 .nudge-card{margin:1.2rem 0 .4rem;gap:.4rem}
 .nudge-card h2{margin:0;font-size:1.35rem}
