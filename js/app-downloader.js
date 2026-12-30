@@ -357,6 +357,14 @@
      and desktop browsers offer an install prompt; the iPhone has none, so there
      the panel gives the Share > Add to Home Screen steps instead */
 
+  /* ---------------- since your last visit ----------------
+     the browser remembers when this device last opened the site, and the home
+     page names the stories that landed since then; nothing leaves the device */
+
+  /* ---------------- share this page ----------------
+     the phone's own share sheet on stories, artist pages and the charts, and a
+     copied link where the browser has no share sheet */
+
   /* ---------------- story rail: every post, scrolling on its own ----------------
      the link page's Latest row and the More stories row under a story page are
      both built from dancehall.json, so they always hold every story with its
@@ -2139,25 +2147,31 @@
       }
     };
 
-    toggle.addEventListener('click', () => {
-      if (!can) return;
-      if (read(KEY_ON) === '1') { write(KEY_ON, '0'); render(); return; }
+    /* one turn-on for the panel button and the once-only card on the home page */
+    const enableAlerts = (after) => {
+      if (!can) { if (after) after(false); return; }
       const go = (perm) => {
-        if (perm !== 'granted') { render(); return; }
+        if (perm !== 'granted') { render(); if (after) after(false); return; }
         write(KEY_SEEN, new Date().toISOString());
         write(KEY_ON, '1');
         pollOn();
         render();
         show('Story alerts are on', 'New dancehall stories and creator news pop up here while Tube Media is open.', 'dancehall/index.html');
+        if (after) after(true);
       };
       if (Notification.permission === 'default') {
         let done = false;
         const once = (perm) => { if (done) return; done = true; go(perm); };
         try {
           const asked = Notification.requestPermission(once);
-          if (asked && asked.then) asked.then(once).catch(() => render());
-        } catch (e) { render(); }
+          if (asked && asked.then) asked.then(once).catch(() => { render(); if (after) after(false); });
+        } catch (e) { render(); if (after) after(false); }
       } else go(Notification.permission);
+    };
+    toggle.addEventListener('click', () => {
+      if (!can) return;
+      if (read(KEY_ON) === '1') { write(KEY_ON, '0'); render(); return; }
+      enableAlerts(null);
     });
 
     installBtn.addEventListener('click', () => {
@@ -2204,6 +2218,83 @@
       else return;
     }
     render();
+
+    /* one ask for alerts, on a return visit and never on the first; a card
+       answered with "Not now" stays away, and turning alerts on takes it away */
+    const KEY_NUDGE = 'tm_alerts_nudge';
+    if (can && Notification.permission === 'default' && read(KEY_ON) !== '1' && read(KEY_NUDGE) !== 'off') {
+      let newVisit = true;
+      try { newVisit = !sessionStorage.getItem('tm_visit'); if (newVisit) sessionStorage.setItem('tm_visit', '1'); } catch (e) { newVisit = true; }
+      if (newVisit) write('tm_visits', String((Number(read('tm_visits') || '0') || 0) + 1));
+      const visits = Number(read('tm_visits') || '0') || 0;
+      const mainEl = $('main');
+      if (visits >= 2 && document.body.dataset.page === 'home' && mainEl) {
+        const card = document.createElement('aside');
+        card.className = 'card nudge-card';
+        const h = document.createElement('h2');
+        h.textContent = 'Get new stories as they land';
+        const p = document.createElement('p');
+        p.textContent = 'Turn alerts on and a new dancehall story or creator news item pops up while Tube Media is open. No account, no email.';
+        const rowEl = document.createElement('p');
+        rowEl.className = 'nudge-actions';
+        const yes = document.createElement('button');
+        yes.type = 'button';
+        yes.className = 'btn btn--sm';
+        yes.textContent = 'Turn alerts on';
+        const no = document.createElement('button');
+        no.type = 'button';
+        no.className = 'btn btn--ghost btn--sm';
+        no.textContent = 'Not now';
+        const settle = () => { write(KEY_NUDGE, 'off'); if (card.parentNode) card.remove(); };
+        yes.addEventListener('click', () => { enableAlerts(settle); });
+        no.addEventListener('click', settle);
+        rowEl.appendChild(yes);
+        rowEl.appendChild(no);
+        card.appendChild(h);
+        card.appendChild(p);
+        card.appendChild(rowEl);
+        const anchor = document.getElementById('hot') || mainEl.firstElementChild;
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(card, anchor);
+        else mainEl.insertBefore(card, mainEl.firstElementChild);
+      }
+    }
+  };
+
+  const initSharePage = () => {
+    if (document.body.classList.contains('is-embed')) return;
+    const path = location.pathname;
+    const isStory = /\/posts\/[^/]+\.html$/.test(path);
+    const isArtist = /\/dancehall\/artists\/[^/]+\.html$/.test(path) && !/\/index\.html$/.test(path);
+    const isChart = /\/(artist-100|spotify-top-100|itunes-top-100|artist-100-history|artist-100-movers|charts-data|artist-100-embed)\.html$/.test(path);
+    if (!isStory && !isArtist && !isChart) return;
+    const h1 = $('.page-hero h1') || $('h1');
+    if (!h1) return;
+    const row = document.createElement('p');
+    row.className = 'share-row';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn--ghost btn--sm share-page-btn';
+    btn.textContent = 'Share this page';
+    const note = document.createElement('span');
+    note.className = 'form-note share-note';
+    note.setAttribute('aria-live', 'polite');
+    btn.addEventListener('click', () => {
+      const url = location.href.split('#')[0];
+      const og = document.querySelector('meta[property="og:title"]');
+      const title = String((og && og.content) || document.title).replace(/\s*[—|]\s*Tube Media.*$/i, '').trim();
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(() => { /* the reader closed the sheet */ });
+        return;
+      }
+      const done = () => { note.textContent = 'Link copied'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => { note.textContent = url; });
+      else note.textContent = url;
+    });
+    row.appendChild(btn);
+    row.appendChild(note);
+    const meta = $('.article-meta');
+    if (meta && meta.parentNode) meta.insertAdjacentElement('afterend', row);
+    else h1.insertAdjacentElement('afterend', row);
   };
 
   /* ---------------- run ---------------- */
@@ -2216,7 +2307,7 @@
   if (page === 'engagement') initEngagement();
   if (page === 'ai') initAi();
   if (page === 'news') initNews();
-  if (page === 'home') { initHomeNews(); initHot(); }
+  if (page === 'home') { initHomeNews(); initHot(); initSince(); }
   if (page === 'downloader') initDownloader();
   if (page === 'forexrisk') initForexRisk();
   if (page === 'tax') initTaxSetAside();
@@ -2231,6 +2322,7 @@
   if (page === 'search') initSearch();
   if (page === 'web') initWebSearch();
   if (page === 'dancehall') initVote();
+  initSharePage();
   initShareCalc();
   /* the header is part of the first picture, so what draws it runs now: the
      name and menu, the bell and the translate button. Everything that sits
