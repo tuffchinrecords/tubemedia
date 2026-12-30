@@ -707,6 +707,32 @@ ${footerRoot}
     console.warn('[news] duplicate pages not tidied: ' + err.message);
   }
 
+  /* a story page written earlier keeps a one-line description when its feed
+     gave only a teaser: give it the opening of its own text, so the search
+     result line is a sentence rather than a fragment */
+  try {
+    const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n));
+    let fixed = 0;
+    for (const name of names) {
+      const file = new URL(name, postsDir);
+      let html = await readFile(file, 'utf8');
+      const m = html.match(/<meta name="description" content="([^"]*)"/);
+      if (!m || m[1].length >= 60) continue;
+      const firstP = stripHtml((html.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || '');
+      const base = decode(m[1]).replace(/\s+/g, ' ').trim();
+      let desc = (base + (firstP && firstP.slice(0, 24) !== base.slice(0, 24) ? ' ' + firstP : '')
+        + ' Read the full story on Tube Media, with a link to the publisher.').replace(/\s+/g, ' ').trim();
+      if (desc.length > 155) desc = desc.slice(0, 152).replace(/\s+\S*$/, '') + '…';
+      if (desc.length < 60) continue;
+      html = html.replace(m[0], '<meta name="description" content="' + escHtml(desc) + '">');
+      await writeFile(file, html, 'utf8');
+      fixed += 1;
+    }
+    if (fixed) console.log('[news] ' + fixed + ' thin description(s) filled out');
+  } catch (err) {
+    console.warn('[news] thin descriptions not tidied: ' + err.message);
+  }
+
   /* every wire story ever written stays on disk, so an archive page lists the
      whole run newest first: stories that have dropped off the live lists keep
      a link from somewhere on the site, and a reader can go back through them */
@@ -742,7 +768,7 @@ ${footerRoot}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creator news archive — every story on the Tube Media wire</title>
-<meta name="description" content="Every creator economy, YouTube, TikTok and Instagram story Tube Media has carried, newest first, each with a page of its own and a credit to the publisher that reported it.">
+<meta name="description" content="Every creator economy, YouTube, TikTok and Instagram story Tube Media has carried, newest first, each credited to the publisher that reported it.">
 <meta name="keywords" content="creator news archive, youtube news archive, tiktok news archive, creator economy stories, creator news wire">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${archiveUrl}">
