@@ -1978,15 +1978,15 @@
 
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
-  initEmbed();
-  initGuideShare();
-  if (page === 'links' || page === 'dancehall') initLinks();
+  /* what a page is for runs at once: a calculator's form, the search boxes,
+     the news lists, the poll buttons — anything a reader may touch before the
+     browser has a quiet moment */
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
-  if (page === 'ai') { initAi(); initAiNews(); }
+  if (page === 'ai') initAi();
   if (page === 'news') initNews();
-  if (page === 'home') { initHomeNews(); initHeroArt(); initHot(); }
+  if (page === 'home') { initHomeNews(); initHot(); }
   if (page === 'downloader') initDownloader();
   if (page === 'forexrisk') initForexRisk();
   if (page === 'tax') initTaxSetAside();
@@ -2000,18 +2000,30 @@
   if (page === 'speed') initSpeedTest();
   if (page === 'search') initSearch();
   if (page === 'web') initWebSearch();
-  if (page === 'dancehall') { initSlider(); initArtistChart(); initVote(); }
-  initVideoEmbed();
-  initCopy();
-  initMotion();
-  initPresence();
+  if (page === 'dancehall') initVote();
   initShareCalc();
-  initSiteLinks();
-  initAds();
-  initTranslate();
-  initAlerts();
-  initWorkflow();
-  initChannel();
-  /* the web search page loads no analytics: a search stays off the record */
-  if (page !== 'web') initAnalytics();
+  /* the chrome and the optional pieces wait for the first paint to finish, so
+     the text and the headline reach the screen as early as the browser can
+     put them there; the menu, footer links, ads and the rest arrive a beat
+     later, and nothing a reader taps in that beat is lost */
+  whenIdle(() => {
+    initVideoEmbed();
+    initCopy();
+    initMotion();
+    initEmbed();
+    initGuideShare();
+    initSiteLinks();
+    initAds();
+    initTranslate();
+    initAlerts();
+    initWorkflow();
+    initChannel();
+    /* the web search page loads no analytics: a search stays off the record */
+    if (page !== 'web') initAnalytics();
+    initPresence();
+    if (page === 'links' || page === 'dancehall') initLinks();
+    if (page === 'dancehall') { initSlider(); initArtistChart(); }
+    if (page === 'home') initHeroArt();
+    if (page === 'ai') initAiNews();
+  });
 })();
