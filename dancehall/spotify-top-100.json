@@ -303,7 +303,7 @@
    "listeners": 2041463,
    "daily": 13204,
    "peak": 2328813,
-   "kworbRank": 7998
+   "kworbRank": 7999
   },
   {
    "rank": 31,
@@ -313,7 +313,7 @@
    "listeners": 1945750,
    "daily": -921,
    "peak": 2425668,
-   "kworbRank": 8379
+   "kworbRank": 8383
   },
   {
    "rank": 32,
@@ -323,7 +323,7 @@
    "listeners": 1925573,
    "daily": 7081,
    "peak": 2198689,
-   "kworbRank": 8472
+   "kworbRank": 8475
   },
   {
    "rank": 33,
@@ -353,7 +353,7 @@
    "listeners": 1850730,
    "daily": 2119,
    "peak": 3440023,
-   "kworbRank": 8801
+   "kworbRank": 8804
   },
   {
    "rank": 36,
@@ -363,7 +363,7 @@
    "listeners": 1746863,
    "daily": -8581,
    "peak": 1912023,
-   "kworbRank": 9261
+   "kworbRank": 9262
   },
   {
    "rank": 37,
@@ -373,7 +373,7 @@
    "listeners": 1722698,
    "daily": 4724,
    "peak": 2148600,
-   "kworbRank": 9373
+   "kworbRank": 9375
   },
   {
    "rank": 38,
@@ -383,7 +383,7 @@
    "listeners": 1688338,
    "daily": 4302,
    "peak": 1926226,
-   "kworbRank": 9542
+   "kworbRank": 9541
   },
   {
    "rank": 39,
@@ -393,7 +393,7 @@
    "listeners": 1643373,
    "daily": 6097,
    "peak": 2095205,
-   "kworbRank": 9769
+   "kworbRank": 9771
   },
   {
    "rank": 40,
@@ -413,7 +413,7 @@
    "listeners": 1575681,
    "daily": -2122,
    "peak": 1688536,
-   "kworbRank": 10126
+   "kworbRank": 10129
   },
   {
    "rank": 42,
@@ -423,7 +423,7 @@
    "listeners": 1416945,
    "daily": 469,
    "peak": 1910025,
-   "kworbRank": 11095
+   "kworbRank": 11101
   },
   {
    "rank": 43,
@@ -433,7 +433,7 @@
    "listeners": 1409110,
    "daily": -1162,
    "peak": 1681753,
-   "kworbRank": 11140
+   "kworbRank": 11143
   },
   {
    "rank": 44,
@@ -443,7 +443,7 @@
    "listeners": 1386405,
    "daily": 9417,
    "peak": 2397182,
-   "kworbRank": 11298
+   "kworbRank": 11301
   },
   {
    "rank": 45,
@@ -453,7 +453,7 @@
    "listeners": 1385822,
    "daily": 39,
    "peak": 2173266,
-   "kworbRank": 11302
+   "kworbRank": 11304
   },
   {
    "rank": 46,
@@ -463,7 +463,7 @@
    "listeners": 1363285,
    "daily": 9201,
    "peak": 1555642,
-   "kworbRank": 11460
+   "kworbRank": 11464
   },
   {
    "rank": 47,
@@ -473,7 +473,7 @@
    "listeners": 1356072,
    "daily": 8788,
    "peak": 1848845,
-   "kworbRank": 11517
+   "kworbRank": 11522
   },
   {
    "rank": 48,
@@ -483,7 +483,7 @@
    "listeners": 1291788,
    "daily": 458,
    "peak": 1381560,
-   "kworbRank": 12001
+   "kworbRank": 12017
   },
   {
    "rank": 49,
@@ -493,27 +493,27 @@
    "listeners": 1287907,
    "daily": -4309,
    "peak": 1826059,
-   "kworbRank": 12023
+   "kworbRank": 12041
   },
   {
    "rank": 50,
    "artist": "Tarrus Riley",
    "slug": "tarrus-riley",
    "chartRank": 48,
-   "listeners": 1222497,
-   "daily": 1870,
+   "listeners": 1228912,
+   "daily": 6415,
    "peak": 1280238,
-   "kworbRank": 12603
+   "kworbRank": 12566
   },
   {
    "rank": 51,
    "artist": "Shatta Wale",
    "slug": "shatta-wale",
    "chartRank": 40,
-   "listeners": 1193183,
-   "daily": 5301,
+   "listeners": 1199311,
+   "daily": 6128,
    "peak": 1480307,
-   "kworbRank": 12875
+   "kworbRank": 12803
   },
   {
    "rank": 52,
@@ -523,7 +523,7 @@
    "listeners": 1155815,
    "daily": 4870,
    "peak": 1391427,
-   "kworbRank": 13220
+   "kworbRank": 13213
   },
   {
    "rank": 53,
@@ -533,7 +533,7 @@
    "listeners": 1154774,
    "daily": -12690,
    "peak": 1239467,
-   "kworbRank": 13232
+   "kworbRank": 13224
   },
   {
    "rank": 54,
@@ -543,17 +543,17 @@
    "listeners": 1137973,
    "daily": 6894,
    "peak": 1198186,
-   "kworbRank": 13402
+   "kworbRank": 13396
   },
   {
    "rank": 55,
    "artist": "Valiant",
    "slug": "valiant",
    "chartRank": 18,
-   "listeners": 1109863,
-   "daily": 232,
+   "listeners": 1111126,
+   "daily": 1263,
    "peak": 1237634,
-   "kworbRank": 13716
+   "kworbRank": 13700
   },
   {
    "rank": 56,
@@ -573,7 +573,7 @@
    "listeners": 1069249,
    "daily": -889,
    "peak": 1145812,
-   "kworbRank": 14158
+   "kworbRank": 14163
   },
   {
    "rank": 58,
@@ -583,7 +583,7 @@
    "listeners": 997351,
    "daily": 404,
    "peak": 1240249,
-   "kworbRank": 14984
+   "kworbRank": 14983
   },
   {
    "rank": 59,
@@ -593,7 +593,7 @@
    "listeners": 960561,
    "daily": 3913,
    "peak": 960561,
-   "kworbRank": 15483
+   "kworbRank": 15485
   },
   {
    "rank": 60,
@@ -603,7 +603,7 @@
    "listeners": 918125,
    "daily": -4661,
    "peak": 1526497,
-   "kworbRank": 16075
+   "kworbRank": 16072
   },
   {
    "rank": 61,
@@ -613,7 +613,7 @@
    "listeners": 903070,
    "daily": 1022,
    "peak": 1215186,
-   "kworbRank": 16298
+   "kworbRank": 16292
   },
   {
    "rank": 62,
@@ -633,7 +633,7 @@
    "listeners": 830292,
    "daily": 2497,
    "peak": 867794,
-   "kworbRank": 17398
+   "kworbRank": 17402
   },
   {
    "rank": 64,
@@ -643,17 +643,17 @@
    "listeners": 805140,
    "daily": -2773,
    "peak": 1092955,
-   "kworbRank": 17840
+   "kworbRank": 17839
   },
   {
    "rank": 65,
    "artist": "Cutty Ranks",
    "slug": "cutty-ranks",
    "chartRank": 90,
-   "listeners": 794149,
-   "daily": 2058,
+   "listeners": 795308,
+   "daily": 579,
    "peak": 876553,
-   "kworbRank": 18053
+   "kworbRank": 18008
   },
   {
    "rank": 66,
@@ -663,7 +663,7 @@
    "listeners": 788440,
    "daily": 2702,
    "peak": 824140,
-   "kworbRank": 18178
+   "kworbRank": 18155
   },
   {
    "rank": 67,
@@ -673,47 +673,47 @@
    "listeners": 769776,
    "daily": 2963,
    "peak": 791744,
-   "kworbRank": 18549
+   "kworbRank": 18523
   },
   {
    "rank": 68,
+   "artist": "Skeng",
+   "slug": "skeng",
+   "chartRank": 39,
+   "listeners": 745658,
+   "daily": 2474,
+   "peak": 2734142,
+   "kworbRank": 19000
+  },
+  {
+   "rank": 69,
    "artist": "Skip Marley",
    "slug": "skip-marley",
    "chartRank": 69,
    "listeners": 745018,
    "daily": -3350,
    "peak": 1789822,
-   "kworbRank": 19028
-  },
-  {
-   "rank": 69,
-   "artist": "Skeng",
-   "slug": "skeng",
-   "chartRank": 39,
-   "listeners": 740709,
-   "daily": 1412,
-   "peak": 2734142,
-   "kworbRank": 19102
+   "kworbRank": 19011
   },
   {
    "rank": 70,
-   "artist": "Ky-Mani Marley",
-   "slug": "ky-mani-marley",
-   "chartRank": 94,
-   "listeners": 710872,
-   "daily": -7544,
-   "peak": 951458,
-   "kworbRank": 19692
-  },
-  {
-   "rank": 71,
    "artist": "Shabba Ranks",
    "slug": "shabba-ranks",
    "chartRank": 70,
    "listeners": 710526,
    "daily": 626,
    "peak": 837710,
-   "kworbRank": 19698
+   "kworbRank": 19692
+  },
+  {
+   "rank": 71,
+   "artist": "Ky-Mani Marley",
+   "slug": "ky-mani-marley",
+   "chartRank": 94,
+   "listeners": 702971,
+   "daily": -3950,
+   "peak": 951458,
+   "kworbRank": 19857
   },
   {
    "rank": 72,
@@ -723,7 +723,7 @@
    "listeners": 687939,
    "daily": 80,
    "peak": 875540,
-   "kworbRank": 20202
+   "kworbRank": 20192
   },
   {
    "rank": 73,
@@ -733,7 +733,7 @@
    "listeners": 678201,
    "daily": -347,
    "peak": 684349,
-   "kworbRank": 20417
+   "kworbRank": 20408
   },
   {
    "rank": 74,
@@ -743,7 +743,7 @@
    "listeners": 672426,
    "daily": -2788,
    "peak": 964069,
-   "kworbRank": 20552
+   "kworbRank": 20545
   },
   {
    "rank": 75,
@@ -753,27 +753,27 @@
    "listeners": 660805,
    "daily": 469,
    "peak": 841999,
-   "kworbRank": 20823
+   "kworbRank": 20817
   },
   {
    "rank": 76,
+   "artist": "Julian Marley",
+   "slug": "julian-marley",
+   "chartRank": 58,
+   "listeners": 655509,
+   "daily": 9976,
+   "peak": 783016,
+   "kworbRank": 20941
+  },
+  {
+   "rank": 77,
    "artist": "Stonebwoy",
    "slug": "stonebwoy",
    "chartRank": 49,
    "listeners": 646814,
    "daily": 4554,
    "peak": 1245757,
-   "kworbRank": 21163
-  },
-  {
-   "rank": 77,
-   "artist": "Julian Marley",
-   "slug": "julian-marley",
-   "chartRank": 58,
-   "listeners": 635556,
-   "daily": 11460,
-   "peak": 783016,
-   "kworbRank": 21425
+   "kworbRank": 21156
   },
   {
    "rank": 78,
@@ -790,10 +790,10 @@
    "artist": "Marcia Griffiths",
    "slug": "marcia-griffiths",
    "chartRank": 87,
-   "listeners": 525981,
-   "daily": -558,
+   "listeners": 528626,
+   "daily": 1322,
    "peak": 701595,
-   "kworbRank": 24466
+   "kworbRank": 24377
   },
   {
    "rank": 80,
@@ -803,7 +803,7 @@
    "listeners": 501737,
    "daily": 1021,
    "peak": 576160,
-   "kworbRank": 25234
+   "kworbRank": 25221
   },
   {
    "rank": 81,
@@ -813,7 +813,7 @@
    "listeners": 500523,
    "daily": -574,
    "peak": 622680,
-   "kworbRank": 25288
+   "kworbRank": 25277
   }
  ]
 }
