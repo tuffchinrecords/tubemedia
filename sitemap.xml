@@ -1315,6 +1315,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/dancehall/posts/artist-100-recap-2026-12-28.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-little-lamb-using-music-and-mentorship-to-spread-2026-12-29.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -1331,12 +1337,6 @@
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/artist-100-recap-2026-12-28.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-baby-cham-says-he-s-open-to-dialogue-2026-12-29.html</loc>
@@ -2077,6 +2077,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/dancehall/charts-data.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/dancehall/artist-100-movers.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -2687,12 +2693,6 @@
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/charts-data.html</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://youtubemedia.com/dancehall/itunes-top-100.html</loc>
