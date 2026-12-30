@@ -494,6 +494,124 @@
     form.addEventListener('change', (e) => { if (e.target && e.target.id) save(e.target); });
   };
 
+  /* ---------------- a small calculator inside a guide ----------------
+     one question and one answer where the guide does the maths, using the very
+     same rate tables as the full tools, and a link to the full calculator for
+     the rest of the settings */
+  const initInlineCalc = () => {
+    const boxes = $$('[data-inline-calc]');
+    if (!boxes.length) return;
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    const field = (labelText, attrs) => {
+      const wrap = el('div', 'inline-field');
+      const lab = el('label', 'inline-label', labelText);
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.inputMode = 'numeric';
+      input.min = '0';
+      input.step = attrs && attrs.step ? attrs.step : '1000';
+      input.placeholder = (attrs && attrs.placeholder) || '';
+      input.id = 'inline-' + Math.random().toString(36).slice(2, 8);
+      lab.htmlFor = input.id;
+      wrap.appendChild(lab);
+      wrap.appendChild(input);
+      return { wrap: wrap, input: input };
+    };
+    boxes.forEach((box) => {
+      const mode = box.dataset.inlineCalc || 'earnings';
+      const platform = box.dataset.platform || 'youtube';
+      const format = box.dataset.format || 'long';
+      const niche = box.dataset.niche || 'entertainment';
+      const region = box.dataset.region || 'tier1';
+      const full = box.dataset.full || '../tools/earnings-calculator.html';
+      box.textContent = '';
+      box.appendChild(el('p', 'kicker', 'Quick estimate'));
+      const out = el('p', 'inline-out', '');
+      out.setAttribute('aria-live', 'polite');
+      const note = el('p', 'form-note inline-note', '');
+      const link = el('a', 'inline-full-link', 'Open the full calculator →');
+      link.href = full;
+      const rows = el('div', 'inline-row');
+      box.appendChild(rows);
+
+      if (mode === 'engagement') {
+        const selWrap = el('div', 'inline-field');
+        const selLab = el('label', 'inline-label', 'Platform');
+        const sel = document.createElement('select');
+        sel.id = 'inline-' + Math.random().toString(36).slice(2, 8);
+        [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram']].forEach((p) => {
+          const o = document.createElement('option');
+          o.value = p[0];
+          o.textContent = p[1];
+          sel.appendChild(o);
+        });
+        selLab.htmlFor = sel.id;
+        selWrap.appendChild(selLab);
+        selWrap.appendChild(sel);
+        const f = field('Followers', { step: '1000', placeholder: '25000' });
+        const l = field('Likes', { step: '10', placeholder: '1200' });
+        const c = field('Comments', { step: '10', placeholder: '90' });
+        rows.appendChild(selWrap);
+        rows.appendChild(f.wrap);
+        rows.appendChild(l.wrap);
+        rows.appendChild(c.wrap);
+        const calc = () => {
+          const followers = toNum(f.input);
+          const likes = toNum(l.input);
+          const comments = toNum(c.input);
+          if (followers <= 0) { out.textContent = 'Add your followers, likes and comments'; return; }
+          const rate = (likes + comments) / followers * 100;
+          const b = benchFor(sel.value, followers);
+          const where = rate < b.lo ? 'below the typical ' : rate > b.hi ? 'above the typical ' : 'inside the typical ';
+          out.textContent = rate.toFixed(2) + '% — ' + where + b.lo + '–' + b.hi + '% for ' + compact(followers) + ' followers';
+        };
+        [sel, f.input, l.input, c.input].forEach((x) => x.addEventListener('input', calc));
+        note.textContent = 'Likes plus comments over followers, checked against the same tiers the engagement calculator uses.';
+        calc();
+      } else if (mode === 'deal') {
+        const key = platform + ':' + format;
+        const deal = DEALS[key] || DEALS['youtube:dedicated'];
+        const basis = deal.basis === 'views' ? 'Views per video' : 'Followers';
+        const f = field(basis, { step: '1000', placeholder: deal.basis === 'views' ? '15000' : '50000' });
+        rows.appendChild(f.wrap);
+        const m = (BRAND_MULT[niche] ?? 1) * (REGION_BRAND[region] ?? 1);
+        const calc = () => {
+          const n = toNum(f.input);
+          if (n <= 0) { out.textContent = 'Add your ' + basis.toLowerCase(); return; }
+          const lo = n / 1000 * deal.range[0] * m;
+          const hi = n / 1000 * deal.range[1] * m;
+          out.textContent = moneyRange(lo, hi) + ' for one ' + (FORMAT_LABEL[key] || 'sponsored post');
+        };
+        f.input.addEventListener('input', calc);
+        note.textContent = (FORMAT_LABEL[key] || 'Sponsored post') + ' · ' + niche + ' niche · US/UK audience. The full calculator breaks this down by format, niche and region.';
+        calc();
+      } else {
+        const f = field('Monthly views', { step: '1000', placeholder: '250000' });
+        rows.appendChild(f.wrap);
+        const what = platform === 'youtube' ? (format === 'shorts' ? 'YouTube Shorts' : 'YouTube long-form') : 'TikTok Creator Rewards';
+        const calc = () => {
+          const views = toNum(f.input);
+          if (views <= 0) { out.textContent = 'Add your monthly views'; return; }
+          let rpm;
+          if (platform === 'youtube') rpm = format === 'shorts' ? ytShortsRpm(niche, region) : ytLongRpm(niche, region);
+          else rpm = ttRpm(niche, region);
+          out.textContent = moneyRange(views / 1000 * rpm[0], views / 1000 * rpm[1]) + ' a month · ' + rateRange(rpm[0], rpm[1]) + ' RPM';
+        };
+        f.input.addEventListener('input', calc);
+        note.textContent = what + ' · ' + niche + ' niche · US/UK audience. The full calculator changes niche, country and format.';
+        calc();
+      }
+      box.appendChild(out);
+      box.appendChild(note);
+      box.appendChild(link);
+    });
+  };
+
   /* ---------------- a link that carries a calculator's numbers ---------------- */
   const initShareCalc = () => {
     const form = $('.calc-form');
@@ -2242,6 +2360,7 @@
   if (page === 'dancehall') initVote();
   initSharePage();
   initCarry();
+  initInlineCalc();
   initShareCalc();
   /* the header is part of the first picture, so what draws it runs now: the
      name and menu, the bell and the translate button. Everything that sits
