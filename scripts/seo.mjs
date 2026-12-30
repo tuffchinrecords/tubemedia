@@ -43,6 +43,7 @@ const GUIDES = [
   ['guides/youtube-earnings-by-country.html', 'YouTube earnings by country']
 ];
 const SITE_LINKS = [
+  ['this-week.html', 'This week'],
   ['dancehall/index.html', 'Dancehall timeline'],
   ['search.html', 'Search'],
   ['web.html', 'Web search'],

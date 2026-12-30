@@ -5428,7 +5428,25 @@
       return hits;
     };
 
-    const render = (hits) => {
+    /* the sentence the page matches in, when the match is in its body rather
+       than its title; otherwise the sentence the page describes itself with */
+    const excerptFor = (p, tokens) => {
+      const x = String(p.x || '');
+      const title = String(p.t || '').toLowerCase();
+      if (!x || !tokens.length || tokens.some((tok) => title.includes(tok))) return p.d || x;
+      const low = x.toLowerCase();
+      let at = -1;
+      for (const tok of tokens) {
+        const i = low.indexOf(tok);
+        if (i >= 0 && (at < 0 || i < at)) at = i;
+      }
+      if (at < 0) return p.d || x;
+      const from = Math.max(0, at - 60);
+      const to = Math.min(x.length, at + 140);
+      return (from > 0 ? '…' : '') + x.slice(from, to).trim() + (to < x.length ? '…' : '');
+    };
+
+    const render = (hits, tokens) => {
       list.textContent = '';
       const frag = document.createDocumentFragment();
       hits.slice(0, 24).forEach((hit) => {
@@ -5447,10 +5465,11 @@
         h3.appendChild(a);
         card.appendChild(meta);
         card.appendChild(h3);
-        if (hit.p.d) {
+        const excerpt = excerptFor(hit.p, tokens || []);
+        if (excerpt) {
           const p = document.createElement('p');
           p.className = 'news-excerpt';
-          p.textContent = hit.p.d;
+          p.textContent = excerpt;
           card.appendChild(p);
         }
         frag.appendChild(card);
@@ -5470,13 +5489,14 @@
           status.textContent = 'Search is not available right now — browse the sections below';
           return;
         }
+        const tokens = tokensOf(q);
         const hits = search(pages, q);
         if (!hits.length) {
           list.textContent = '';
           status.textContent = 'Nothing matched “' + q + '” — try a single word';
           return;
         }
-        render(hits);
+        render(hits, tokens);
         status.textContent = hits.length + (hits.length === 1 ? ' page matches' : ' pages match');
       });
     };
@@ -5484,6 +5504,15 @@
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 140); });
     input.addEventListener('focus', () => { load(); }, { once: true });
     form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); update(); });
+
+    /* a search box elsewhere on the site (the 404 page, a shared link) arrives
+       as /search.html?q=…: fill the field and run it straight away */
+    let fromUrl = '';
+    try { fromUrl = new URLSearchParams(location.search).get('q') || ''; } catch (e) { fromUrl = ''; }
+    if (fromUrl.trim().length >= 2) {
+      input.value = fromUrl.trim();
+      update();
+    }
   };
 
   /* ---------------- the web search page: search the public web ---------------- */
