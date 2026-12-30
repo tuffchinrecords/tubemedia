@@ -418,6 +418,82 @@
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ping(); });
   };
 
+  /* ---------------- your numbers, carried between the tools ----------------
+     what a creator types into one calculator — their name, a brand, a fee,
+     their rates, their channel size and niche — is offered to the next tool
+     on the same device. Nothing is sent anywhere and one tap forgets it */
+  const initCarry = () => {
+    if (/[?&]embed=1\b/.test(location.search)) return;
+    const PAGES = ['earnings', 'sponsorship', 'invoice', 'ratecard', 'mediakit', 'pitch', 'pitchtracker'];
+    const page = document.body.dataset.page || '';
+    if (!PAGES.includes(page)) return;
+    const form = $('.calc-form');
+    if (!form) return;
+    const KEY = 'tm_fields';
+    const PREFIX = /^(?:mk|rc|inv|pe|pt)-/;
+    const SYN = { subs: 'followers', creator: 'name' };
+    /* only fields whose meaning is the same on every page that has them */
+    const KEYS = ['followers', 'format', 'niche', 'region', 'name', 'brand', 'fee', 'yt-video', 'yt-integration', 'short', 'tiktok-video', 'ig-post', 'ig-reel'];
+    const keyOf = (id) => {
+      const bare = String(id || '').replace(PREFIX, '');
+      return SYN[bare] || bare;
+    };
+    const readAll = () => {
+      try {
+        const v = JSON.parse(localStorage.getItem(KEY) || '{}');
+        return v && typeof v === 'object' ? v : {};
+      } catch (e) { return {}; }
+    };
+    const fields = Array.from(form.querySelectorAll('input[id], select[id]'))
+      .filter((el) => KEYS.includes(keyOf(el.id)) && el.type !== 'hidden');
+    const saved = readAll();
+    const changed = [];
+    fields.forEach((el) => {
+      const want = saved[keyOf(el.id)];
+      if (want == null || want === '') return;
+      if (el.tagName === 'SELECT') {
+        const hit = Array.from(el.options).find((o) => o.value === String(want) || o.textContent.trim().toLowerCase() === String(want).toLowerCase());
+        if (!hit || hit.value === el.value) return;
+        el.value = hit.value;
+        changed.push(el);
+      } else {
+        if (String(el.value) === String(want)) return;
+        el.value = String(want);
+        changed.push(el);
+      }
+    });
+    if (changed.length) {
+      changed.forEach((el) => {
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      form.dispatchEvent(new Event('change', { bubbles: true }));
+      const note = document.createElement('p');
+      note.className = 'form-note carry-note';
+      const forgot = document.createElement('button');
+      forgot.type = 'button';
+      forgot.className = 'carry-forget';
+      forgot.textContent = 'Don\'t remember my numbers';
+      forgot.addEventListener('click', () => {
+        try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+        note.textContent = 'Cleared — nothing from this device will be filled into the tools.';
+      });
+      note.appendChild(document.createTextNode('Some figures were filled in from the other Tube Media tools you used on this device. Change them freely. '));
+      note.appendChild(forgot);
+      form.insertAdjacentElement('afterend', note);
+    }
+    const save = (el) => {
+      const k = keyOf(el.id);
+      if (!KEYS.includes(k)) return;
+      const v = String(el.value || '').trim();
+      const all = readAll();
+      if (v) all[k] = v; else delete all[k];
+      try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) { /* ignore */ }
+    };
+    form.addEventListener('input', (e) => { if (e.target && e.target.id) save(e.target); });
+    form.addEventListener('change', (e) => { if (e.target && e.target.id) save(e.target); });
+  };
+
   /* ---------------- a link that carries a calculator's numbers ---------------- */
   const initShareCalc = () => {
     const form = $('.calc-form');
@@ -2246,6 +2322,7 @@
   if (page === 'web') initWebSearch();
   if (page === 'dancehall') initVote();
   initSharePage();
+  initCarry();
   initShareCalc();
   /* the header is part of the first picture, so what draws it runs now: the
      name and menu, the bell and the translate button. Everything that sits
