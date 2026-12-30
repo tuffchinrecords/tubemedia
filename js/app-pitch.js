@@ -376,48 +376,6 @@
 
 
 
-  /* ---------------- how many visitors are on the site right now ---------------- */
-  const initPresence = () => {
-    const host = $('.footer-legal');
-    if (!host) return;
-    const line = document.createElement('p');
-    line.className = 'online-now';
-    line.hidden = true;
-    host.appendChild(line);
-    const stamp = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-    const id = () => {
-      try {
-        let v = localStorage.getItem('tm_vid') || '';
-        if (!/^[a-z0-9-]{8,64}$/.test(v)) {
-          v = String((window.crypto && crypto.randomUUID ? crypto.randomUUID() : stamp())).toLowerCase().replace(/[^a-z0-9-]/g, '');
-          if (v.length < 8) v = stamp();
-          localStorage.setItem('tm_vid', v);
-        }
-        return v;
-      } catch (e) { return stamp(); }
-    };
-    const ping = () => {
-      if (document.visibilityState !== 'visible') return;
-      fetch('/api/presence', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        credentials: 'same-origin',
-        body: JSON.stringify({ v: id() })
-      })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          if (!data || !data.ok) return;
-          const n = Number(data.now) || 0;
-          line.textContent = n + (n === 1 ? ' visitor' : ' visitors') + ' on Tube Media right now — browsers that loaded a page in the last five minutes.';
-          line.hidden = false;
-        })
-        .catch(() => { /* the site works fine without the count */ });
-    };
-    whenIdle(ping);
-    window.setInterval(ping, 60000);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ping(); });
-  };
-
   /* ---------------- your numbers, carried between the tools ----------------
      what a creator types into one calculator — their name, a brand, a fee,
      their rates, their channel size and niche — is offered to the next tool
@@ -2234,7 +2192,6 @@
     initChannel();
     /* the web search page loads no analytics: a search stays off the record */
     if (page !== 'web') initAnalytics();
-    initPresence();
     if (page === 'links' || page === 'dancehall') initLinks();
     if (page === 'dancehall') { initSlider(); initArtistChart(); }
     if (page === 'home') initHeroArt();
