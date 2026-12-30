@@ -463,7 +463,9 @@ td strong{color:var(--ink)}
    no empty gap at the top of the page or beside the text */
 .ad-slot.ad-slot--live,.ad-top.ad-slot--live,.post-side .ad-slot.ad-slot--live,.guide-layout>.post-side .ad-slot.ad-slot--live{min-height:0}
 .ad-slot--live .adsbygoogle[data-ad-status="unfilled"]{display:none}
-.ad-slot--live:has(.adsbygoogle[data-ad-status="unfilled"]){display:none}
+/* until an ad really fills it the live box is not there at all, so no reader
+   ever sees an empty black rectangle above the page or beside the text */
+.ad-slot--live:not(:has(.adsbygoogle[data-ad-status="filled"])){display:none}
 .note-box{background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--cyan);border-radius:0 14px 14px 0;padding:1rem 1.15rem;font-size:.95rem;color:var(--ink-2);margin-top:1.4rem}
 .two-col{display:grid;gap:1.4rem}
 @media (min-width:860px){.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}}
