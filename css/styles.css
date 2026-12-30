@@ -181,6 +181,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 @media (min-width:820px){.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:1.35rem;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
 .card:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:6px 6px 0 var(--black)}
+.card h3{font-size:1.45rem;line-height:1.05;margin:.85rem 0 .45rem}
+.card p{color:var(--ink-2);font-size:.97rem}
 .tool-card:nth-child(1){border-top:6px solid var(--lime)}
 .tool-card:nth-child(2){border-top:6px solid var(--pink)}
 .tool-card:nth-child(3){border-top:6px solid var(--cyan)}
