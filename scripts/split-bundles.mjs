@@ -213,8 +213,9 @@ for (const p of pages) {
   const bundle = bundleOf(p.page);
   const scriptRe = /<script src="([^"]*\/)?app(?:-[a-z0-9-]+)?(?:\.min)?\.js(?:\?[^"]*)?" defer><\/script>/;
   if (!scriptRe.test(html)) {
-    /* an old address that only redirects to the current one has no app script */
-    if (/http-equiv="refresh"/i.test(html)) continue;
+    /* an old address that only redirects, and the standalone embed table other
+       sites iframe, carry no app script of their own */
+    if (/http-equiv="refresh"/i.test(html) || !/<script\b/i.test(html)) continue;
     throw new Error('no app script in ' + p.rel);
   }
   html = html.replace(scriptRe, '<script src="' + prefix + 'js/' + bundle + '.js" defer></script>');
