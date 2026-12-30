@@ -1963,5 +1963,6 @@
   initAlerts();
   initWorkflow();
   initChannel();
-  initAnalytics();
+  /* the web search page loads no analytics: a search stays off the record */
+  if (page !== 'web') initAnalytics();
 })();
