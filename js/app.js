@@ -5678,6 +5678,9 @@
   const initShareCalc = () => {
     const form = $('.calc-form');
     if (!form) return;
+    /* the search boxes reuse the calculator form's look; they have no numbers to carry */
+    const page = document.body.dataset.page || '';
+    if (page === 'search' || page === 'ask') return;
     const fields = () => Array.from(form.querySelectorAll('input[id], select[id], textarea[id]'))
       .filter((el) => el.type !== 'hidden' && el.id);
     /* a link with numbers in it fills the form in, so the range is already worked out */
