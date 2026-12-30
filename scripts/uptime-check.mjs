@@ -23,7 +23,6 @@ const CHECKS = [
   { name: 'Earnings calculator', url: SITE + '/tools/earnings-calculator', ok: (res, body) => okPage(res, body) && /calculator/i.test(body) },
   { name: 'Search page', url: SITE + '/search.html', ok: (res, body) => okPage(res, body) && /search/i.test(body) },
   { name: 'Search index', url: SITE + '/search-index.json', json: true, ok: (res, body, data) => res.status === 200 && !!data && Array.isArray(data.pages) && data.pages.length > 50 },
-  { name: 'Presence API', url: SITE + '/api/presence', method: 'POST', body: { v: 'uptime-check' }, json: true, ok: okJson },
   { name: 'Artist poll API', url: SITE + '/api/vote', json: true, ok: okJson }
 ];
 

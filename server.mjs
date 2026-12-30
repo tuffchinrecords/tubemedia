@@ -1461,23 +1461,6 @@ async function websearchRoute(req, res) {
   sendJson(res, { ok: true, q: q, results: results, diag: diag.join(' ') });
 }
 
-/* ------------------------- who is on the site now -------------------------
-   The same count /api/presence keeps on the live site: distinct visitor ids
-   seen in the last five minutes, kept in memory for the life of this process. */
-const presence = new Map();
-
-async function presenceRoute(req, res) {
-  if (req.method !== 'POST') { sendJson(res, { error: 'Method not allowed' }, 405); return; }
-  const body = (await readJson(req)) || {};
-  const vid = String(body.v || '').toLowerCase();
-  if (!/^[a-z0-9-]{8,64}$/.test(vid)) { sendJson(res, { error: 'Send a visitor id as { v }' }, 400); return; }
-  const now = Date.now();
-  const cut = now - 300000;
-  presence.set(vid, now);
-  for (const [id, at] of presence) if (at < cut) presence.delete(id);
-  sendJson(res, { ok: true, now: presence.size, window: 300 });
-}
-
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST') {
     res.writeHead(405, { ...SECURITY, allow: 'GET, HEAD, POST', 'content-type': 'text/plain; charset=utf-8' });
@@ -1536,12 +1519,6 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/api/websearch') {
     websearchRoute(req, res).catch(() => {
       try { sendJson(res, { ok: false, error: 'The search failed to answer. Try again in a moment.' }, 500); } catch (e) { /* ignore */ }
-    });
-    return;
-  }
-  if (url.pathname === '/api/presence') {
-    presenceRoute(req, res).catch(() => {
-      try { sendJson(res, { error: 'The presence service failed.' }, 500); } catch (e) { /* ignore */ }
     });
     return;
   }
