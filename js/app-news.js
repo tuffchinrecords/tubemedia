@@ -364,6 +364,63 @@
      wheel is on it, and the arrows step it one card at a time. A static link
      stays in the row if the feed cannot be read. */
 
+
+
+
+  /* ---------------- a link that carries a calculator's numbers ---------------- */
+  const initShareCalc = () => {
+    const form = $('.calc-form');
+    if (!form) return;
+    const fields = () => Array.from(form.querySelectorAll('input[id], select[id], textarea[id]'))
+      .filter((el) => el.type !== 'hidden' && el.id);
+    /* a link with numbers in it fills the form in, so the range is already worked out */
+    try {
+      const params = new URLSearchParams(location.search);
+      let hit = false;
+      fields().forEach((el) => {
+        if (!params.has(el.id)) return;
+        const v = params.get(el.id);
+        if (el.tagName === 'SELECT') {
+          if (Array.from(el.options).some((o) => o.value === v)) { el.value = v; hit = true; }
+        } else {
+          el.value = v;
+          hit = true;
+        }
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      if (hit) form.dispatchEvent(new Event('change', { bubbles: true }));
+    } catch (e) { /* a link without numbers is fine */ }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn--ghost btn--sm calc-share';
+    btn.textContent = 'Copy a link to these numbers';
+    const note = document.createElement('span');
+    note.className = 'form-note calc-share-note';
+    note.setAttribute('aria-live', 'polite');
+    const bar = document.createElement('p');
+    bar.className = 'calc-share-bar';
+    bar.appendChild(btn);
+    bar.appendChild(note);
+    form.insertAdjacentElement('afterend', bar);
+    btn.addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.hash = '';
+      const p = new URLSearchParams();
+      fields().forEach((el) => { if (el.value !== '' && el.value != null) p.set(el.id, el.value); });
+      url.search = p.toString();
+      const text = url.toString();
+      const done = () => { note.textContent = 'Link copied — it opens this calculator with these numbers.'; };
+      const fail = () => { note.textContent = 'Copy the address bar to share: ' + text; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fail);
+      } else {
+        fail();
+      }
+    });
+  };
+
   const initNews = () => {
     const list = $('#news-list'), filters = $('#news-filters'), search = $('#news-search');
     if (!list) return;
@@ -628,6 +685,7 @@
         ['dancehall/itunes-top-100.html', 'iTunes chart', 'itunes-top-100'],
         ['dancehall/artist-100-history.html', 'Chart history', 'artist-100-history'],
         ['dancehall/charts-data.html', 'Streaming data', 'charts-data'],
+        ['dancehall/artists/index.html', 'Vote: favourite artist', 'vote'],
         ['dancehall/artist-100-movers.html', 'Chart movers', 'artist-100-movers']
       ]],
       ['Calculators', [
@@ -1750,10 +1808,11 @@
   if (page === 'checklist') initChecklist();
   if (page === 'speed') initSpeedTest();
   if (page === 'search') initSearch();
-  if (page === 'dancehall') { initSlider(); initArtistChart(); }
+  if (page === 'dancehall') { initSlider(); initArtistChart(); initVote(); }
   initVideoEmbed();
   initCopy();
   initMotion();
+  initShareCalc();
   initSiteLinks();
   initAds();
   initTranslate();
