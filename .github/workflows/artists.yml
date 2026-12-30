@@ -11,6 +11,7 @@ on:
       - 'scripts/build-itunes-top.mjs'
       - 'scripts/build-chart-recap.mjs'
       - 'scripts/build-charts-data.mjs'
+      - 'scripts/fetch-vote-winner.mjs'
       - '.github/workflows/artists.yml'
   workflow_dispatch:
 
@@ -39,6 +40,9 @@ jobs:
       - name: Rank the chart artists by iTunes and Apple Music chart points
         run: node scripts/build-itunes-top.mjs
 
+      - name: Read this week's reader poll winner
+        run: node scripts/fetch-vote-winner.mjs
+
       - name: Build an artist page for every artist on the chart
         run: node scripts/build-artists.mjs
 
@@ -55,7 +59,7 @@ jobs:
 
       - name: Commit the chart if it changed
         run: |
-          git add dancehall/artists.json dancehall/artist-history.json dancehall/spotify-history.json dancehall/itunes-history.json dancehall/index.html dancehall/artist-100.html dancehall/artist-100-history.html dancehall/artist-100-embed.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/charts-data.html dancehall/spotify-top-100.html dancehall/spotify-top-100.csv dancehall/spotify-top-100.json dancehall/spotify-top-20.html dancehall/itunes-top-100.html dancehall/itunes-top-100.csv dancehall/itunes-top-100.json dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
+          git add dancehall/artists.json dancehall/artist-history.json dancehall/vote-winner.json dancehall/spotify-history.json dancehall/itunes-history.json dancehall/index.html dancehall/artist-100.html dancehall/artist-100-history.html dancehall/artist-100-embed.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/charts-data.html dancehall/spotify-top-100.html dancehall/spotify-top-100.csv dancehall/spotify-top-100.json dancehall/spotify-top-20.html dancehall/itunes-top-100.html dancehall/itunes-top-100.csv dancehall/itunes-top-100.json dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
           git add dancehall/artists dancehall/posts 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "The chart is unchanged."

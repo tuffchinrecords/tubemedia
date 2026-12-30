@@ -4,6 +4,7 @@
    No dependencies. Runs from the GitHub Action, or by hand with
    `node scripts/build-artists.mjs`. */
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { weekStartOf, weekLabelOf } from '../functions/api/_lib/week.js';
 
 const SITE = 'https://youtubemedia.com';
 const ROOT = new URL('../', import.meta.url);
@@ -29,6 +30,23 @@ const headerRoot = (page.match(/<header class="site-header">[\s\S]*?<\/header>/)
 const footerRoot = (page.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
 const styleRoot = (page.match(/<link rel="stylesheet"[^>]*>/g) || []).join('\n');
 const scriptRoot = (page.match(/<script src="[^"]*app[^"]*" defer><\/script>/g) || []).join('\n');
+
+/* this week's reader poll winner, written by scripts/fetch-vote-winner.mjs:
+   only used when it belongs to the week we are building, so a stale file from
+   last week never crowns anyone */
+const voteWeek = weekStartOf(new Date());
+let voteWinner = null;
+try {
+  const w = JSON.parse(await readFile(new URL('dancehall/vote-winner.json', ROOT), 'utf8'));
+  if (w && w.slug && Number(w.n) > 0 && w.week === voteWeek) voteWinner = w;
+} catch (err) { /* no poll result yet */ }
+const voteWeekText = weekLabelOf(voteWeek);
+/* the winner's share card is drawn by scripts/build-artist-og.mjs in the SEO
+   run; the page points at it only when the file is really there */
+let winnerCard = false;
+if (voteWinner) {
+  try { await readFile(new URL('images/og/fans-favourite-' + voteWinner.week + '-' + slugOf(voteWinner.slug) + '.png', ROOT)); winnerCard = true; } catch (err) { winnerCard = false; }
+}
 
 const rows = (artists.rows || []).map((r) => ({
   rank: r[0], move: r[1], name: r[2], real: r[3] || '', town: r[4] || '',
@@ -165,6 +183,15 @@ for (const a of rows) {
       '\n        </tbody></table></div>\n'
     : '';
   const voteLine = '          <li><strong>Favourite artist?</strong> <button type="button" class="btn btn--sm vote-btn" data-vote="' + esc(a.slug) + '">Vote for ' + esc(a.name) + '</button> <span class="vote-status" data-vote-status></span></li>\n';
+  const winLine = voteWinner && voteWinner.slug === a.slug
+    ? '          <li><strong>Fans\' favourite:</strong> <span class="vote-winner">Voted the readers\' favourite for the week of ' + esc(voteWeekText) + ' — ' + esc(voteWinner.n) + ' vote' + (Number(voteWinner.n) === 1 ? '' : 's') + ' and counting</span></li>\n'
+    : '';
+  const ogImage = voteWinner && voteWinner.slug === a.slug && winnerCard
+    ? SITE + '/images/og/fans-favourite-' + voteWinner.week + '-' + slugOf(voteWinner.slug) + '.png'
+    : SITE + '/images/og/artist-' + a.slug + '.png';
+  const ogAlt = voteWinner && voteWinner.slug === a.slug && winnerCard
+    ? a.name + ', voted fans\' favourite of the week on Tube Media'
+    : a.name + ' on the Artist 100 dancehall and reggae chart';
   const aroundHtml = neighbours.length
     ? '        <h2>Around them on the chart</h2>\n        <ul class="link-grid">\n' +
       neighbours.map((o) => '          <li><a href="' + esc(o.slug) + '.html">' + esc(o.name) + ' — No. ' + o.rank + '</a></li>').join('\n') +
@@ -213,15 +240,15 @@ for (const a of rows) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Tube Media">
-<meta property="og:image" content="${SITE}/images/og/artist-${esc(a.slug)}.png">
+<meta property="og:image" content="${ogImage}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(a.name)} on the Artist 100 dancehall and reggae chart">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(a.name)} — Artist 100">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE}/images/og/artist-${esc(a.slug)}.png">
+<meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.json">
@@ -259,7 +286,7 @@ ${headerHtml}
           <li><strong>Weeks on chart:</strong> ${a.weeks}</li>
           ${a.real ? '<li><strong>Real name:</strong> ' + esc(a.real) + '</li>' : ''}
           ${a.town ? '<li><strong>From:</strong> ' + esc(a.town) + '</li>' : ''}
-${streamLines}${voteLine}        </ul>
+${streamLines}${winLine}${voteLine}        </ul>
       </div>
       <div class="article">
         <h2>Background</h2>
@@ -362,8 +389,8 @@ ${headerHtml}
       <div class="card vote-panel">
         <span class="guide-tag">Reader poll</span>
         <h2>Who is your favourite artist this week?</h2>
-        <p>Pick one name from the chart below. One vote per visitor a day, no sign-up, and the tally shows live.</p>
-        <div class="vote-tally" data-vote-tally>
+        <p>Pick one name from the chart below. One vote per visitor a day, no sign-up, and the tally shows live. Each week starts fresh on Monday, and the week's leader is named on their page and in the weekly recap.</p>
+${voteWinner ? '        <p class="vote-winner">This week\'s fans\' favourite so far: <a href="' + esc(voteWinner.slug) + '.html">' + esc(voteWinner.name) + '</a> — ' + esc(voteWinner.n) + ' vote' + (Number(voteWinner.n) === 1 ? '' : 's') + '.</p>\n' : ''}        <div class="vote-tally" data-vote-tally>
           <p class="form-note">Reading the votes…</p>
         </div>
       </div>

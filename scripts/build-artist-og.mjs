@@ -265,4 +265,27 @@ for (const [file, opts] of FIXED) {
 }
 
 await writeFile(manifestPath, JSON.stringify(nextManifest, null, 1) + '\n', 'utf8');
+
+/* the week's fans' favourite, from the reader poll: a card per winning week,
+   kept once drawn (the week's name is in the file, so it never goes stale) */
+try {
+  const w = JSON.parse(await readFile(path.join(ROOT, 'dancehall', 'vote-winner.json'), 'utf8'));
+  if (w && w.slug && w.week && Number(w.n) > 0) {
+    const file = 'fans-favourite-' + String(w.week).replace(/[^0-9-]/g, '') + '-' + String(w.slug).replace(/[^a-z0-9-]/gi, '').toLowerCase() + '.png';
+    try {
+      await readFile(path.join(outDir, file));
+      kept += 1;
+    } catch (err) {
+      const png = drawCard({
+        kicker: 'FANS FAVOURITE',
+        title: String(w.name || w.slug),
+        sub: 'VOTED BY TUBE MEDIA READERS - WEEK OF ' + String(w.week).toUpperCase(),
+        url: 'YOUTUBEMEDIA.COM/DANCEHALL/ARTISTS'
+      });
+      await writeFile(path.join(outDir, file), png);
+      drawn += 1;
+    }
+  }
+} catch (err) { /* no poll result yet */ }
+
 console.log('[artist-og] drew ' + drawn + ' card(s), kept ' + kept + ' (' + rows.length + ' artists)');

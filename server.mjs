@@ -11,6 +11,7 @@ import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:z
 import { ensureKeys, publicKeyOf, sendPush } from './functions/api/_lib/push.js';
 import { verifyActionToken } from './functions/api/_lib/ghoidc.js';
 import { webSearch } from './functions/api/_lib/websearch.js';
+import { weekStartOf } from './functions/api/_lib/week.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8080;
@@ -1368,19 +1369,26 @@ async function pushRoute(req, res, url) {
 }
 
 /* ------------------------- the reader poll (Artist 100) -------------------------
-   One vote per visitor per day for a favourite artist, kept in data/votes.json
-   as { counts: { slug: n }, log: { "day|ip": slug } }. The address is hashed
-   and never stored in the clear. */
+   One vote per visitor per day for a favourite artist, counted per week (the
+   week starts on Monday, UTC), kept in data/votes.json as
+   { weeks: { "YYYY-MM-DD": { slug: n } }, log: { "day|ip": slug } }. The address
+   is hashed and never stored in the clear. */
 const VOTE_FILE = path.join(DATA_DIR, 'votes.json');
-const voteStore = { counts: {}, log: {} };
+const voteStore = { weeks: {}, log: {} };
 let voteSaving = Promise.resolve();
 
 async function loadVotes() {
   try {
     const p = JSON.parse(await readFile(VOTE_FILE, 'utf8'));
     if (p && typeof p === 'object') {
-      voteStore.counts = p.counts && typeof p.counts === 'object' ? p.counts : {};
       voteStore.log = p.log && typeof p.log === 'object' ? p.log : {};
+      if (p.weeks && typeof p.weeks === 'object') {
+        voteStore.weeks = p.weeks;
+      } else if (p.counts && typeof p.counts === 'object') {
+        /* an older file kept one running total: it becomes this week's votes */
+        voteStore.weeks = {};
+        voteStore.weeks[weekStartOf(new Date())] = p.counts;
+      }
     }
   } catch (e) { /* first run */ }
 }
@@ -1397,7 +1405,8 @@ function saveVotes() {
   return voteSaving;
 }
 
-async function voteTally() {
+async function voteTally(week) {
+  const counts = voteStore.weeks[week] || {};
   const names = {};
   try {
     const chart = JSON.parse(await readFile(path.join(ROOT, 'dancehall', 'artists.json'), 'utf8'));
@@ -1406,18 +1415,19 @@ async function voteTally() {
       if (slug) names[slug] = String(r[2] || '');
     }
   } catch (e) { /* names optional */ }
-  const top = Object.entries(voteStore.counts)
+  const top = Object.entries(counts)
     .map(([slug, n]) => ({ slug, name: names[slug] || String(slug).replace(/-/g, ' '), n: Number(n) || 0 }))
     .filter((r) => r.n > 0)
     .sort((a, b) => b.n - a.n || a.slug.localeCompare(b.slug))
     .slice(0, 20);
-  const total = Object.values(voteStore.counts).reduce((s, n) => s + (Number(n) || 0), 0);
-  return { ok: true, total: total, top: top };
+  const total = Object.values(counts).reduce((s, n) => s + (Number(n) || 0), 0);
+  return { ok: true, week: week, total: total, top: top };
 }
 
 async function voteRoute(req, res) {
+  const week = weekStartOf(new Date());
   if (req.method === 'GET' || req.method === 'HEAD') {
-    sendJson(res, await voteTally());
+    sendJson(res, await voteTally(week));
     return;
   }
   if (req.method !== 'POST') { sendJson(res, { error: 'Method not allowed' }, 405); return; }
@@ -1430,11 +1440,12 @@ async function voteRoute(req, res) {
   let counted = false;
   if (!voteStore.log[key]) {
     voteStore.log[key] = slug;
-    voteStore.counts[slug] = (Number(voteStore.counts[slug]) || 0) + 1;
+    if (!voteStore.weeks[week]) voteStore.weeks[week] = {};
+    voteStore.weeks[week][slug] = (Number(voteStore.weeks[week][slug]) || 0) + 1;
     counted = true;
     await saveVotes();
   }
-  sendJson(res, Object.assign({ counted: counted }, await voteTally()));
+  sendJson(res, Object.assign({ counted: counted }, await voteTally(week)));
 }
 
 /* ------------------------- web search (/api/websearch) -------------------------

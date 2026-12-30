@@ -85,13 +85,27 @@ const itunesData = await readJson('dancehall/itunes-top-100.json', null);
 const itunesDays = (await readJson('dancehall/itunes-history.json', { days: [] })).days;
 const spotifyHtml = streamMovers(spotifyData, spotifyDays, 'listeners', 'On Spotify this week');
 const itunesHtml = streamMovers(itunesData, itunesDays, 'points', 'On the iTunes chart this week');
+/* the readers' favourite from the weekly poll, when the site has a result */
+const voteWinner = await readJson('dancehall/vote-winner.json', null);
+const voteHtml = (() => {
+  if (!voteWinner || !voteWinner.slug || !voteWinner.week) return '';
+  const start = new Date(String(voteWinner.week) + 'T00:00:00Z');
+  const sameWeek = Number.isFinite(start.getTime()) && Math.abs(Date.now() - start.getTime()) < 8 * 24 * 3600 * 1000;
+  if (!sameWeek) return '';
+  const who = '<a href="../artists/' + esc(voteWinner.slug) + '.html">' + esc(voteWinner.name) + '</a>';
+  const n = Number(voteWinner.n) || 0;
+  return '        <h2>Fans\' favourite of the week</h2>\n' +
+    '        <p>In the reader poll on the artist pages, ' + who + ' took the most votes this week — ' + esc(n) + ' vote' + (n === 1 ? '' : 's') + '. ' +
+    'The poll is open again: <a href="../artists/index.html#vote">vote for your favourite artist</a>.</p>\n';
+})();
 const listHtml = (list, render) => (list.length
   ? '        <ul class="link-grid">\n' + list.map((r) => '          <li>' + render(r) + '</li>').join('\n') + '\n        </ul>\n'
   : '');
 
 const headline = 'Artist 100 recap — week of ' + weekText;
 const summary = 'Who leads the Artist 100 dancehall and reggae chart for the week of ' + weekText +
-  ', who moved up, who is new and where the streaming numbers went.';
+  ', who moved up, who is new and where the streaming numbers went.' +
+  (voteHtml ? ' Plus the fans\' favourite from the reader poll.' : '');
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
@@ -179,7 +193,7 @@ ${headerHtml}
 ${topTen.map((r) => '          <li>' + link(r) + ' — No. ' + r.rank + (r.town ? ', ' + esc(r.town) : '') + '</li>').join('\n')}
         </ol>
         <p class="form-note">Positions are the Artist 100's own weekly scoring. <a href="../artist-100.html">The full chart</a> lists all 100 artists with their peak and weeks on the chart.</p>
-${risers.length ? '        <h2>Biggest risers</h2>\n' + listHtml(risers, (r) => link(r) + ' — up ' + r.move + ' to No. ' + r.rank) : ''}${newOnes.length ? '        <h2>New this week</h2>\n' + listHtml(newOnes, (r) => link(r) + ' — No. ' + r.rank) : ''}${drops.length ? '        <h2>Artists who slipped</h2>\n' + listHtml(drops, (r) => link(r) + ' — down ' + Math.abs(r.move) + ' to No. ' + r.rank) : ''}${spotifyHtml}${itunesHtml}        <h2>Where the numbers come from</h2>
+${risers.length ? '        <h2>Biggest risers</h2>\n' + listHtml(risers, (r) => link(r) + ' — up ' + r.move + ' to No. ' + r.rank) : ''}${newOnes.length ? '        <h2>New this week</h2>\n' + listHtml(newOnes, (r) => link(r) + ' — No. ' + r.rank) : ''}${drops.length ? '        <h2>Artists who slipped</h2>\n' + listHtml(drops, (r) => link(r) + ' — down ' + Math.abs(r.move) + ' to No. ' + r.rank) : ''}${voteHtml}${spotifyHtml}${itunesHtml}        <h2>Where the numbers come from</h2>
         <p>The chart positions are the Artist 100's own weekly scoring, the same figures on <a href="../artist-100.html">the Artist 100 page</a> and in <a href="../artist-100-data.html">the chart data</a>. The streaming lines compare this week's numbers with the figures this site recorded at least six days earlier, from Spotify's public monthly-listener counts and the Apple chart points that come with Kworb's global ranking — the same sources behind the <a href="../spotify-top-100.html">Spotify</a> and <a href="../itunes-top-100.html">iTunes</a> pages. Nothing on this page is estimated: where an artist has no figure published, they are left out.</p>
         <p class="form-note">Tube Media writes this recap every week from the chart and the rankings above. <a href="../index.html">The dancehall timeline</a> has the day's news, and <a href="../artist-100-movers.html">this week's movers</a> lists every rise and fall.</p>
       </div>
