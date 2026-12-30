@@ -1233,7 +1233,7 @@
     /* pages with no content of their own carry no ads: the legal pages, the
        404, the links list, an embed, the couples app screen and search (whose
        results can be empty) */
-    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'ask', 'love', 'offline'];
+    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'web', 'love', 'offline'];
     if (slotOk && mainEl && !SKIP_TOP.includes(page) && !document.body.classList.contains('is-embed')) {
       const top = document.createElement('aside');
       top.className = 'ad-slot ad-top';
@@ -5331,15 +5331,13 @@
     form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); update(); });
   };
 
-  /* ---------------- Tube Media Ask: an AI answer from the web ---------------- */
-  const initAsk = () => {
-    const form = $('#ask-form');
-    const input = $('#ask-q');
-    const status = $('#ask-status');
-    const answerBox = $('#ask-answer');
-    const sourcesBox = $('#ask-sources');
-    const resultsBox = $('#ask-results');
-    if (!form || !input || !status || !answerBox || !sourcesBox || !resultsBox) return;
+  /* ---------------- the web search page: search the public web ---------------- */
+  const initWebSearch = () => {
+    const form = $('#web-form');
+    const input = $('#web-q');
+    const status = $('#web-status');
+    const resultsBox = $('#web-results');
+    if (!form || !input || !status || !resultsBox) return;
     let busy = false;
 
     const elsewhere = (q) => {
@@ -5362,108 +5360,9 @@
       resultsBox.appendChild(p);
     };
 
-    /* the answer is plain text: paragraphs, bullets, **bold** and [n] citations */
-    const inline = (text, sources) => {
-      const frag = document.createDocumentFragment();
-      const re = /\[(\d{1,2})\]|\*\*([^*]+)\*\*/g;
-      let last = 0;
-      let m;
-      while ((m = re.exec(text))) {
-        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
-        if (m[1]) {
-          const src = (sources || []).find((s) => Number(s.n) === Number(m[1]));
-          if (src && src.url) {
-            const a = document.createElement('a');
-            a.className = 'ask-cite';
-            a.href = src.url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.textContent = m[1];
-            a.title = src.title || src.host || 'Source';
-            frag.appendChild(a);
-          } else {
-            frag.appendChild(document.createTextNode(m[0]));
-          }
-        } else if (m[2]) {
-          const b = document.createElement('strong');
-          b.textContent = m[2];
-          frag.appendChild(b);
-        }
-        last = re.lastIndex;
-      }
-      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
-      return frag;
-    };
-
-    const paintAnswer = (text, sources) => {
-      answerBox.textContent = '';
-      const lines = String(text || '').replace(/\r/g, '').split('\n');
-      let list = null;
-      lines.forEach((raw) => {
-        const line = raw.trim();
-        if (!line) { list = null; return; }
-        const bullet = line.match(/^[-*•]\s+(.*)$/);
-        if (bullet) {
-          if (!list) {
-            list = document.createElement('ul');
-            answerBox.appendChild(list);
-          }
-          const li = document.createElement('li');
-          li.appendChild(inline(bullet[1], sources));
-          list.appendChild(li);
-          return;
-        }
-        list = null;
-        const p = document.createElement('p');
-        const head = line.match(/^#{1,4}\s+(.*)$/);
-        if (head) {
-          const st = document.createElement('strong');
-          st.appendChild(inline(head[1], sources));
-          p.appendChild(st);
-        } else {
-          p.appendChild(inline(line.replace(/^>\s*/, ''), sources));
-        }
-        answerBox.appendChild(p);
-      });
-    };
-
-    const paintSources = (sources) => {
-      sourcesBox.textContent = '';
-      const list = Array.isArray(sources) ? sources : [];
-      if (!list.length) { sourcesBox.hidden = true; return; }
-      const h = document.createElement('h2');
-      h.className = 'ask-sub';
-      h.textContent = 'Sources';
-      const ol = document.createElement('ol');
-      ol.className = 'ask-sources';
-      list.forEach((s) => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = s.url || '#';
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = s.title || s.url || 'Source';
-        const host = document.createElement('span');
-        host.className = 'ask-host';
-        host.textContent = s.host || '';
-        li.appendChild(a);
-        li.appendChild(host);
-        ol.appendChild(li);
-      });
-      sourcesBox.appendChild(h);
-      sourcesBox.appendChild(ol);
-      sourcesBox.hidden = false;
-    };
-
     const paintResults = (results) => {
       resultsBox.textContent = '';
-      const list = Array.isArray(results) ? results : [];
-      if (!list.length) return;
-      const h = document.createElement('h2');
-      h.className = 'ask-sub';
-      h.textContent = 'Web results';
-      resultsBox.appendChild(h);
-      list.forEach((r) => {
+      results.forEach((r) => {
         const card = document.createElement('article');
         card.className = 'news-card';
         const meta = document.createElement('div');
@@ -5493,21 +5392,17 @@
 
     const run = (raw) => {
       const q = String(raw || '').trim();
-      if (q.length < 2) { status.textContent = 'Type a question first'; return; }
+      if (q.length < 2) { status.textContent = 'Type at least two letters'; return; }
       if (busy) return;
       busy = true;
-      answerBox.hidden = true;
-      answerBox.textContent = '';
-      sourcesBox.hidden = true;
-      sourcesBox.textContent = '';
       resultsBox.textContent = '';
-      status.textContent = 'Searching the web and writing an answer…';
+      status.textContent = 'Searching the web…';
       try {
         const u = new URL(location.href);
         u.search = '?q=' + encodeURIComponent(q);
         history.replaceState(null, '', u.toString());
       } catch (e) { /* the address bar is not essential */ }
-      fetch('/api/ask', {
+      fetch('/api/websearch', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         credentials: 'same-origin',
@@ -5521,21 +5416,18 @@
             elsewhere(q);
             return;
           }
-          const sources = Array.isArray(data.sources) ? data.sources : [];
-          if (data.ai && data.answer) {
-            paintAnswer(data.answer, sources);
-            answerBox.hidden = false;
-            paintSources(sources);
-            status.textContent = 'Answered from ' + sources.length + ' source' + (sources.length === 1 ? '' : 's') + ' below — check them before you rely on it.';
-          } else {
-            status.textContent = data.note || 'The web results are below.';
+          const results = Array.isArray(data.results) ? data.results : [];
+          if (!results.length) {
+            status.textContent = 'Nothing came back for “' + q + '” — try different words';
+            elsewhere(q);
+            return;
           }
-          paintResults(data.results);
-          if (!(data.results || []).length) elsewhere(q);
+          paintResults(results);
+          status.textContent = results.length + (results.length === 1 ? ' result' : ' results') + ' — each opens in a new tab';
         })
         .catch(() => {
           busy = false;
-          status.textContent = 'The AI search runs on the live site — this preview has no search service.';
+          status.textContent = 'The web search runs on the live site — this preview has no search service.';
           elsewhere(q);
         });
     };
@@ -5680,7 +5572,7 @@
     if (!form) return;
     /* the search boxes reuse the calculator form's look; they have no numbers to carry */
     const page = document.body.dataset.page || '';
-    if (page === 'search' || page === 'ask') return;
+    if (page === 'search' || page === 'web') return;
     const fields = () => Array.from(form.querySelectorAll('input[id], select[id], textarea[id]'))
       .filter((el) => el.type !== 'hidden' && el.id);
     /* a link with numbers in it fills the form in, so the range is already worked out */
@@ -5754,7 +5646,7 @@
   if (page === 'checklist') initChecklist();
   if (page === 'speed') initSpeedTest();
   if (page === 'search') initSearch();
-  if (page === 'ask') initAsk();
+  if (page === 'web') initWebSearch();
   if (page === 'dancehall') { initSlider(); initArtistChart(); initVote(); }
   initVideoEmbed();
   initCopy();

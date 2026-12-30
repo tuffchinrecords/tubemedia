@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 import { ensureKeys, publicKeyOf, sendPush } from './functions/api/_lib/push.js';
 import { verifyActionToken } from './functions/api/_lib/ghoidc.js';
-import { askQuestion } from './functions/api/_lib/ask.js';
+import { webSearch } from './functions/api/_lib/websearch.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8080;
@@ -1437,21 +1437,17 @@ async function voteRoute(req, res) {
   sendJson(res, Object.assign({ counted: counted }, await voteTally()));
 }
 
-/* ------------------------- AI web search (/api/ask) -------------------------
-   The same route the live site serves: web results, the top pages read, and an
-   AI answer written from them. The key comes from GROQ_API_KEY. */
-async function askRoute(req, res) {
+/* ------------------------- web search (/api/websearch) -------------------------
+   The same route the live site serves: the public search results read out as
+   plain links, with nothing stored. */
+async function websearchRoute(req, res) {
   if (req.method !== 'POST') { sendJson(res, { ok: false, error: 'Use POST with { q }' }, 405); return; }
   const body = (await readJson(req)) || {};
-  const q = String(body.q || '').trim().slice(0, 300);
-  if (!q) { sendJson(res, { ok: false, error: 'Ask a question first.' }, 400); return; }
-  const out = await askQuestion({
-    q: q,
-    key: process.env.GROQ_API_KEY || '',
-    model: process.env.ASK_MODEL || '',
-    base: process.env.ASK_BASE || ''
-  });
-  sendJson(res, out);
+  const q = String(body.q || '').trim().slice(0, 200);
+  if (!q) { sendJson(res, { ok: false, error: 'Type something to search for first.' }, 400); return; }
+  const diag = [];
+  const results = await webSearch(q, 12, diag);
+  sendJson(res, { ok: true, q: q, results: results, diag: diag.join(' ') });
 }
 
 /* ------------------------- who is on the site now -------------------------
@@ -1526,9 +1522,9 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
-  if (url.pathname === '/api/ask') {
-    askRoute(req, res).catch(() => {
-      try { sendJson(res, { ok: false, error: 'The AI search failed to answer. Try again in a moment.' }, 500); } catch (e) { /* ignore */ }
+  if (url.pathname === '/api/websearch') {
+    websearchRoute(req, res).catch(() => {
+      try { sendJson(res, { ok: false, error: 'The search failed to answer. Try again in a moment.' }, 500); } catch (e) { /* ignore */ }
     });
     return;
   }

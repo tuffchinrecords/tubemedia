@@ -1,4 +1,4 @@
-/* The web search behind /api/ask. No key and no dependency: the query goes to
+/* The web search behind /api/websearch. No key and no dependency: the query goes to
    DuckDuckGo's plain HTML pages and, when those do not answer (a datacenter
    address is sometimes refused), to DuckDuckGo's instant answers and
    Wikipedia's search API, so a question about a person, place or thing still

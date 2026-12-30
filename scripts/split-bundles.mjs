@@ -144,7 +144,7 @@ const jsPath = path.join(ROOT, 'js/app.js');
 const js = await readFile(jsPath, 'utf8');
 const jl = js.split('\n');
 
-const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initLinks', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initSpeedTest', 'initSearch', 'initAsk', 'initVote', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics'];
+const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initLinks', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initSpeedTest', 'initSearch', 'initWebSearch', 'initVote', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics'];
 const units = {};
 for (const name of INIT_NAMES) {
   const s = jl.findIndex((l) => l.startsWith('  const ' + name + ' = '));
@@ -190,7 +190,7 @@ const BUNDLES = [
   { file: 'app-downloader', pages: ['downloader'], inits: ['initDownloader'] },
   { file: 'app-speed', pages: ['speed'], inits: ['initSpeedTest'] },
   { file: 'app-search', pages: ['search'], inits: ['initSearch'] },
-  { file: 'app-ask', pages: ['ask'], inits: ['initAsk'] }
+  { file: 'app-web', pages: ['web'], inits: ['initWebSearch'] }
 ];
 
 const jsOut = new Map();
