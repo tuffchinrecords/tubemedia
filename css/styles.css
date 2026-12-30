@@ -523,6 +523,8 @@ td strong{color:var(--ink)}
 .footer-col a{color:var(--ink-2);text-decoration:none;font-size:.92rem}
 .footer-col a:hover{color:var(--link)}
 .footer-legal{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.online-now{margin-top:.6rem;font-size:.74rem;color:var(--ink-2)}
+.online-now::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.45rem;border-radius:50%;background:var(--lime);vertical-align:baseline}
 .lang{position:relative;margin-right:.4rem;flex:none}
 .lang-btn{display:inline-flex;align-items:center;gap:.35rem;font:inherit;font-size:.78rem;font-weight:700;line-height:1;color:var(--ink);background:var(--bg-2);border:2px solid var(--line-2);border-radius:999px;padding:.38rem .64rem;cursor:pointer;white-space:nowrap}
 .lang-btn svg{width:15px;height:15px;flex:none}

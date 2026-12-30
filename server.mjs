@@ -9,6 +9,7 @@ import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 import { ensureKeys, publicKeyOf, sendPush } from './functions/api/_lib/push.js';
+import { verifyActionToken } from './functions/api/_lib/ghoidc.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8080;
@@ -1331,8 +1332,13 @@ async function pushRoute(req, res, url) {
     return;
   }
   if (body.notify) {
+    /* a shared key when one is set, or a GitHub Actions ID token from a
+       workflow of this repository */
     const want = process.env.PUSH_SEND_KEY || '';
-    if (want && req.headers['x-push-key'] !== want) { sendJson(res, { error: 'Forbidden' }, 403); return; }
+    const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+    let allowed = !want || req.headers['x-push-key'] === want;
+    if (!allowed && bearer) allowed = await verifyActionToken(bearer);
+    if (!allowed) { sendJson(res, { error: 'Forbidden' }, 403); return; }
     /* a sender may name the alert (the weekly chart recap, say); without one
        the newest story on the wires is announced */
     const named = body.title && body.url
@@ -1430,6 +1436,23 @@ async function voteRoute(req, res) {
   sendJson(res, Object.assign({ counted: counted }, await voteTally()));
 }
 
+/* ------------------------- who is on the site now -------------------------
+   The same count /api/presence keeps on the live site: distinct visitor ids
+   seen in the last five minutes, kept in memory for the life of this process. */
+const presence = new Map();
+
+async function presenceRoute(req, res) {
+  if (req.method !== 'POST') { sendJson(res, { error: 'Method not allowed' }, 405); return; }
+  const body = (await readJson(req)) || {};
+  const vid = String(body.v || '').toLowerCase();
+  if (!/^[a-z0-9-]{8,64}$/.test(vid)) { sendJson(res, { error: 'Send a visitor id as { v }' }, 400); return; }
+  const now = Date.now();
+  const cut = now - 300000;
+  presence.set(vid, now);
+  for (const [id, at] of presence) if (at < cut) presence.delete(id);
+  sendJson(res, { ok: true, now: presence.size, window: 300 });
+}
+
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST') {
     res.writeHead(405, { ...SECURITY, allow: 'GET, HEAD, POST', 'content-type': 'text/plain; charset=utf-8' });
@@ -1482,6 +1505,12 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/api/push') {
     pushRoute(req, res, url).catch(() => {
       try { sendJson(res, { error: 'The push service failed.' }, 500); } catch (e) { /* ignore */ }
+    });
+    return;
+  }
+  if (url.pathname === '/api/presence') {
+    presenceRoute(req, res).catch(() => {
+      try { sendJson(res, { error: 'The presence service failed.' }, 500); } catch (e) { /* ignore */ }
     });
     return;
   }

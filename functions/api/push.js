@@ -3,13 +3,15 @@
    GET   /api/push             → { key }            the VAPID public key to subscribe with
    GET   /api/push?latest=1    → { title, body, url }  the newest story (read by the service worker)
    POST  /api/push  {subscription}   → { ok, count }   save a browser's push subscription
-   POST  /api/push  {notify:true} + x-push-key header → { ok, sent, gone }  send to every subscriber
+   POST  /api/push  {notify:true} + x-push-key header, or a GitHub Actions
+                     bearer token → { ok, sent, gone }  send to every subscriber
    DELETE /api/push {endpoint} → { ok, count }          forget a subscription
 
    Subscriptions live in the Cloudflare D1 database bound as DB (table
    push_subs, created on first use). With no DB bound the route answers 503
    and the page simply keeps its in-page alerts. */
 import { ensureKeys, publicKeyOf, sendPush } from './_lib/push.js';
+import { verifyActionToken } from './_lib/ghoidc.js';
 
 const json = (data, status) => new Response(JSON.stringify(data), {
   status: status || 200,
@@ -112,9 +114,17 @@ export async function onRequest(context) {
   }
 
   if (body.notify) {
+    /* a shared key when one is set, or a GitHub Actions ID token from a
+       workflow of this repository, so the scheduled jobs send without a secret */
     const want = env.PUSH_SEND_KEY || '';
-    if (!want) return json({ ok: false, error: 'PUSH_SEND_KEY is not set on this deployment' }, 503);
-    if (request.headers.get('x-push-key') !== want) return json({ error: 'Forbidden' }, 403);
+    const given = request.headers.get('x-push-key') || '';
+    const bearer = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').trim();
+    let allowed = !!(want && given && given === want);
+    if (!allowed && bearer) allowed = await verifyActionToken(bearer);
+    if (!allowed) {
+      if (!want && !bearer) return json({ ok: false, error: 'PUSH_SEND_KEY is not set on this deployment' }, 503);
+      return json({ error: 'Forbidden' }, 403);
+    }
     const store = metaStore(DB);
     /* a sender may name the alert (the weekly chart recap, say); without one
        the newest story on the wires is announced */

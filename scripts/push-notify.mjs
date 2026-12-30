@@ -1,13 +1,16 @@
 /* After a refresh wrote a new story, ask the live site to send a background
    alert to the devices that turned alerts on. The site does the sending (and
    skips when the same alert was already announced), so this script is only
-   the nudge. Skips quietly when PUSH_SEND_KEY is not set.
+   the nudge. Inside GitHub Actions it proves who it is with the job's ID token
+   (no secret needed); PUSH_SEND_KEY is still accepted when one is set.
 
    With --recap it announces the newest weekly chart recap instead of the
    newest wire story: `node scripts/push-notify.mjs --recap` */
 import { readdir, readFile } from 'node:fs/promises';
 
 const key = process.env.PUSH_SEND_KEY || '';
+const idUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL || '';
+const idToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN || '';
 const base = (process.env.SITE_URL || 'https://youtubemedia.com').replace(/\/+$/, '');
 const recap = process.argv.includes('--recap');
 
@@ -37,13 +40,27 @@ if (recap) {
   };
 }
 
-if (!key) {
-  console.log('[push] PUSH_SEND_KEY is not set — no background alert sent');
+/* the job's GitHub ID token, asked for with the audience the site expects */
+const actionToken = async () => {
+  const u = new URL(idUrl);
+  u.searchParams.set('audience', 'tubemedia-push');
+  const res = await fetch(u, { headers: { authorization: 'Bearer ' + idToken, accept: 'application/json' } });
+  if (!res.ok) throw new Error('ID token HTTP ' + res.status);
+  const data = await res.json();
+  if (!data || !data.value) throw new Error('no ID token in the answer');
+  return data.value;
+};
+
+if (!key && !(idUrl && idToken)) {
+  console.log('[push] no send key and no Actions ID token — no background alert sent');
 } else {
   try {
+    const headers = { 'content-type': 'application/json' };
+    if (key) headers['x-push-key'] = key;
+    else headers.authorization = 'Bearer ' + await actionToken();
     const res = await fetch(base + '/api/push', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-push-key': key },
+      headers,
       body: JSON.stringify(payload)
     });
     const text = await res.text();
