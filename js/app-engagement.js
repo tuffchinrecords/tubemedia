@@ -416,7 +416,7 @@
     if (!form) return;
     /* the search boxes reuse the calculator form's look; they have no numbers to carry */
     const page = document.body.dataset.page || '';
-    if (page === 'search' || page === 'ask') return;
+    if (page === 'search' || page === 'web') return;
     const fields = () => Array.from(form.querySelectorAll('input[id], select[id], textarea[id]'))
       .filter((el) => el.type !== 'hidden' && el.id);
     /* a link with numbers in it fills the form in, so the range is already worked out */
@@ -1018,7 +1018,7 @@
     /* pages with no content of their own carry no ads: the legal pages, the
        404, the links list, an embed, the couples app screen and search (whose
        results can be empty) */
-    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'ask', 'love', 'offline'];
+    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'web', 'love', 'offline'];
     if (slotOk && mainEl && !SKIP_TOP.includes(page) && !document.body.classList.contains('is-embed')) {
       const top = document.createElement('aside');
       top.className = 'ad-slot ad-top';
@@ -1876,7 +1876,7 @@
   if (page === 'checklist') initChecklist();
   if (page === 'speed') initSpeedTest();
   if (page === 'search') initSearch();
-  if (page === 'ask') initAsk();
+  if (page === 'web') initWebSearch();
   if (page === 'dancehall') { initSlider(); initArtistChart(); initVote(); }
   initVideoEmbed();
   initCopy();
