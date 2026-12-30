@@ -1233,7 +1233,7 @@
     /* pages with no content of their own carry no ads: the legal pages, the
        404, the links list, an embed, the couples app screen and search (whose
        results can be empty) */
-    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'love', 'offline'];
+    const SKIP_TOP = ['privacy', 'terms', 'contact', 'not-found', 'links', 'embed', 'search', 'ask', 'love', 'offline'];
     if (slotOk && mainEl && !SKIP_TOP.includes(page) && !document.body.classList.contains('is-embed')) {
       const top = document.createElement('aside');
       top.className = 'ad-slot ad-top';
@@ -5331,6 +5331,221 @@
     form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); update(); });
   };
 
+  /* ---------------- Tube Media Ask: an AI answer from the web ---------------- */
+  const initAsk = () => {
+    const form = $('#ask-form');
+    const input = $('#ask-q');
+    const status = $('#ask-status');
+    const answerBox = $('#ask-answer');
+    const sourcesBox = $('#ask-sources');
+    const resultsBox = $('#ask-results');
+    if (!form || !input || !status || !answerBox || !sourcesBox || !resultsBox) return;
+    let busy = false;
+
+    const elsewhere = (q) => {
+      const p = document.createElement('p');
+      p.className = 'form-note';
+      p.appendChild(document.createTextNode('Search this elsewhere: '));
+      const ddg = document.createElement('a');
+      ddg.href = 'https://duckduckgo.com/?q=' + encodeURIComponent(q);
+      ddg.target = '_blank';
+      ddg.rel = 'noopener noreferrer';
+      ddg.textContent = 'DuckDuckGo';
+      const g = document.createElement('a');
+      g.href = 'https://www.google.com/search?q=' + encodeURIComponent(q);
+      g.target = '_blank';
+      g.rel = 'noopener noreferrer';
+      g.textContent = 'Google';
+      p.appendChild(ddg);
+      p.appendChild(document.createTextNode(' · '));
+      p.appendChild(g);
+      resultsBox.appendChild(p);
+    };
+
+    /* the answer is plain text: paragraphs, bullets, **bold** and [n] citations */
+    const inline = (text, sources) => {
+      const frag = document.createDocumentFragment();
+      const re = /\[(\d{1,2})\]|\*\*([^*]+)\*\*/g;
+      let last = 0;
+      let m;
+      while ((m = re.exec(text))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        if (m[1]) {
+          const src = (sources || []).find((s) => Number(s.n) === Number(m[1]));
+          if (src && src.url) {
+            const a = document.createElement('a');
+            a.className = 'ask-cite';
+            a.href = src.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = m[1];
+            a.title = src.title || src.host || 'Source';
+            frag.appendChild(a);
+          } else {
+            frag.appendChild(document.createTextNode(m[0]));
+          }
+        } else if (m[2]) {
+          const b = document.createElement('strong');
+          b.textContent = m[2];
+          frag.appendChild(b);
+        }
+        last = re.lastIndex;
+      }
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      return frag;
+    };
+
+    const paintAnswer = (text, sources) => {
+      answerBox.textContent = '';
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      let list = null;
+      lines.forEach((raw) => {
+        const line = raw.trim();
+        if (!line) { list = null; return; }
+        const bullet = line.match(/^[-*•]\s+(.*)$/);
+        if (bullet) {
+          if (!list) {
+            list = document.createElement('ul');
+            answerBox.appendChild(list);
+          }
+          const li = document.createElement('li');
+          li.appendChild(inline(bullet[1], sources));
+          list.appendChild(li);
+          return;
+        }
+        list = null;
+        const p = document.createElement('p');
+        const head = line.match(/^#{1,4}\s+(.*)$/);
+        if (head) {
+          const st = document.createElement('strong');
+          st.appendChild(inline(head[1], sources));
+          p.appendChild(st);
+        } else {
+          p.appendChild(inline(line.replace(/^>\s*/, ''), sources));
+        }
+        answerBox.appendChild(p);
+      });
+    };
+
+    const paintSources = (sources) => {
+      sourcesBox.textContent = '';
+      const list = Array.isArray(sources) ? sources : [];
+      if (!list.length) { sourcesBox.hidden = true; return; }
+      const h = document.createElement('h2');
+      h.className = 'ask-sub';
+      h.textContent = 'Sources';
+      const ol = document.createElement('ol');
+      ol.className = 'ask-sources';
+      list.forEach((s) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = s.url || '#';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = s.title || s.url || 'Source';
+        const host = document.createElement('span');
+        host.className = 'ask-host';
+        host.textContent = s.host || '';
+        li.appendChild(a);
+        li.appendChild(host);
+        ol.appendChild(li);
+      });
+      sourcesBox.appendChild(h);
+      sourcesBox.appendChild(ol);
+      sourcesBox.hidden = false;
+    };
+
+    const paintResults = (results) => {
+      resultsBox.textContent = '';
+      const list = Array.isArray(results) ? results : [];
+      if (!list.length) return;
+      const h = document.createElement('h2');
+      h.className = 'ask-sub';
+      h.textContent = 'Web results';
+      resultsBox.appendChild(h);
+      list.forEach((r) => {
+        const card = document.createElement('article');
+        card.className = 'news-card';
+        const meta = document.createElement('div');
+        meta.className = 'news-meta';
+        const host = document.createElement('span');
+        host.className = 'news-source';
+        host.textContent = r.host || 'Web';
+        meta.appendChild(host);
+        const h3 = document.createElement('h3');
+        const a = document.createElement('a');
+        a.href = r.url || '#';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = r.title || r.url || 'Result';
+        h3.appendChild(a);
+        card.appendChild(meta);
+        card.appendChild(h3);
+        if (r.snippet) {
+          const p = document.createElement('p');
+          p.className = 'news-excerpt';
+          p.textContent = r.snippet;
+          card.appendChild(p);
+        }
+        resultsBox.appendChild(card);
+      });
+    };
+
+    const run = (raw) => {
+      const q = String(raw || '').trim();
+      if (q.length < 2) { status.textContent = 'Type a question first'; return; }
+      if (busy) return;
+      busy = true;
+      answerBox.hidden = true;
+      answerBox.textContent = '';
+      sourcesBox.hidden = true;
+      sourcesBox.textContent = '';
+      resultsBox.textContent = '';
+      status.textContent = 'Searching the web and writing an answer…';
+      try {
+        const u = new URL(location.href);
+        u.search = '?q=' + encodeURIComponent(q);
+        history.replaceState(null, '', u.toString());
+      } catch (e) { /* the address bar is not essential */ }
+      fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ q: q })
+      })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+        .then((data) => {
+          busy = false;
+          if (!data || !data.ok) {
+            status.textContent = (data && data.error) || 'The search failed — try again in a moment.';
+            elsewhere(q);
+            return;
+          }
+          const sources = Array.isArray(data.sources) ? data.sources : [];
+          if (data.ai && data.answer) {
+            paintAnswer(data.answer, sources);
+            answerBox.hidden = false;
+            paintSources(sources);
+            status.textContent = 'Answered from ' + sources.length + ' source' + (sources.length === 1 ? '' : 's') + ' below — check them before you rely on it.';
+          } else {
+            status.textContent = data.note || 'The web results are below.';
+          }
+          paintResults(data.results);
+          if (!(data.results || []).length) elsewhere(q);
+        })
+        .catch(() => {
+          busy = false;
+          status.textContent = 'The AI search runs on the live site — this preview has no search service.';
+          elsewhere(q);
+        });
+    };
+
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
+    let start = '';
+    try { start = new URLSearchParams(location.search).get('q') || ''; } catch (e) { start = ''; }
+    if (start) { input.value = start; run(start); }
+  };
+
   /* ---------------- the reader poll: a favourite artist ---------------- */
   const initVote = () => {
     const buttons = $$('[data-vote]');
@@ -5536,6 +5751,7 @@
   if (page === 'checklist') initChecklist();
   if (page === 'speed') initSpeedTest();
   if (page === 'search') initSearch();
+  if (page === 'ask') initAsk();
   if (page === 'dancehall') { initSlider(); initArtistChart(); initVote(); }
   initVideoEmbed();
   initCopy();

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI web search — ask a question, get an answer with sources</title>
+<meta name="description" content="Tube Media Ask searches the web, reads the top pages and writes a short answer with links to every source. Free, no sign-up, nothing stored.">
+<meta name="keywords" content="ai web search, ai answer engine, ask the web, sourced answers, ai search no sign up">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://youtubemedia.com/ask.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI web search — ask a question, get an answer with sources">
+<meta property="og:description" content="Search the web, read the top pages, and get one short AI answer with a link to every source.">
+<meta property="og:url" content="https://youtubemedia.com/ask.html">
+<meta property="og:site_name" content="Tube Media">
+<meta property="og:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI web search — ask a question, get an answer with sources">
+<meta name="twitter:description" content="Search the web, read the top pages, and get one short AI answer with a link to every source.">
+<meta name="twitter:image" content="https://youtubemedia.com/images/og/tube-media.png">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="google-adsense-account" content="ca-pub-4854876269185064">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script>(function(){var go=function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4854876269185064';s.crossOrigin='anonymous';document.head.appendChild(s);};if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);})();</script>
+<link rel="stylesheet" href="css/styles.min.css?v=51bf7859b7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tube Media">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Tube Media Ask — AI web search","url":"https://youtubemedia.com/ask.html","description":"Search the web, read the top pages, and get one short AI answer with a link to every source.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Tube Media","url":"https://youtubemedia.com/"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://youtubemedia.com/ask.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://youtubemedia.com/"},{"@type":"ListItem","position":2,"name":"AI search","item":"https://youtubemedia.com/ask.html"}]}</script>
+</head>
+<body data-page="ask">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">TM</span>
+      <span class="brand-text">Tube<em>Media</em></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="tools/earnings-calculator.html">Earnings</a>
+      <a href="tools/sponsorship-calculator.html">Brand deals</a>
+      <a href="guides.html">Guides</a>
+      <a href="news.html">News</a>
+      <a href="dancehall/index.html">Dancehall</a>
+      <a href="search.html">Search</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+      <span>YouTube ✦ TikTok ✦ Instagram ✦ Shorts ✦ Reels ✦ Creator Rewards ✦ Brand deals ✦ RPM ✦ CPM ✦</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="kicker">AI · New</span>
+      <h1>Ask the web, <span class="hl-lime">get an answer</span></h1>
+      <p class="lead">Type a question. Tube Media searches the web, reads the top pages and writes one short answer — with a numbered link to every page it used, so you can check it yourself.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:.6rem">
+    <div class="wrap wrap--narrow">
+      <form class="card calc-form" role="search" id="ask-form">
+        <div class="field">
+          <label for="ask-q">What do you want to know?</label>
+          <input id="ask-q" name="q" type="search" autocomplete="off" placeholder="e.g. how much does YouTube pay per 1,000 views in 2026" aria-describedby="ask-status">
+        </div>
+        <button class="btn" type="submit">Ask</button>
+      </form>
+      <p class="live-result" id="ask-status" aria-live="polite">Answers come back in a few seconds. Nothing you type is stored.</p>
+      <article class="card ask-answer" id="ask-answer" hidden></article>
+      <div id="ask-sources" hidden></div>
+      <div class="news-list" id="ask-results"></div>
+      <div class="article">
+        <h2>How this works</h2>
+        <p>Tube Media Ask runs on the site you are on, not in an app: it searches the public web, opens the top few pages it finds, reads their text and asks an AI model to answer your question from those pages only. Every point it makes carries a number in square brackets — tap it to open the page the point came from. Below the answer you get the ordinary web results, each opening in a new tab.</p>
+        <p>It is honest about what it is: an AI-written answer can be wrong or out of date, which is why the sources are always listed next to it. When the pages it found do not answer the question, it says so instead of guessing. The searches are not tied to an account and nothing you type is kept by Tube Media.</p>
+        <p>Looking for something inside Tube Media instead — a calculator, a guide, an artist page? That is what the <a href="search.html">site search</a> is for.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand--footer" href="index.html">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <span class="brand-text">Tube<em>Media</em></span>
+      </a>
+      <p class="footer-blurb">Free creator money tools and plain-English guides for YouTube, TikTok and Instagram.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tools">
+      <h2 class="footer-title">Tools</h2>
+      <a href="tools/earnings-calculator.html">Earnings calculator</a>
+      <a href="tools/sponsorship-calculator.html">Brand deal calculator</a>
+      <a href="tools/engagement-calculator.html">Engagement rate</a>
+      <a href="tools/forex-risk-calculator.html">Forex risk calculator</a>
+      <a href="tools/tax-set-aside-calculator.html">Tax set-aside calculator</a>
+      <a href="tools/brand-deal-invoice.html">Brand deal invoice generator</a>
+      <a href="tools/rate-card.html">Creator rate card generator</a>
+      <a href="tools/media-kit.html">Creator media kit generator</a>
+      <a href="tools/pitch-email.html">Creator pitch email generator</a>
+      <a href="tools/pitch-tracker.html">Creator pitch tracker</a>
+      <a href="tools/contract-checklist.html">Brand deal checklist</a>
+      <a href="tools/content-calendar.html">Creator content calendar</a>
+      <a href="tools/speed-test.html">Internet speed test</a>
+    </nav>
+    <nav class="footer-col" aria-label="Guides">
+      <h2 class="footer-title">Guides</h2>
+      <a href="guides/youtube-earnings-by-subscribers.html">Earnings by subscribers</a>
+      <a href="guides/youtube-rpm-by-niche.html">YouTube RPM by niche</a>
+      <a href="guides/tiktok-creator-rewards-payout.html">TikTok Creator Rewards</a>
+      <a href="guides/instagram-brand-deal-rates.html">Instagram brand deal rates</a>
+      <a href="guides/creator-money-guide.html">Complete creator money guide</a>
+      <a href="guides/youtube-earnings-by-country.html">YouTube earnings by country</a>
+      <a href="guides/finance-youtuber-earnings.html">Finance YouTube earnings</a>
+      <a href="guides/brand-deal-rates-by-niche.html">Brand deal rates by niche</a>
+      <a href="guides/creator-tax-deductions.html">Creator tax deductions</a>
+    </nav>
+    <nav class="footer-col" aria-label="Site">
+      <h2 class="footer-title">Site</h2>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="answers.html">Answers</a>
+      <a href="resources.html">Resources</a>
+      <a href="search.html">Search</a>
+      <a href="ask.html">AI search</a>
+      <a href="tools/media-downloader.html">Media downloader</a>
+      <a href="sky/index.html">Sky</a>
+      <a href="love/index.html">Love</a>
+      <a href="market/index.html">Market</a>
+      <a href="forex/index.html">Forex</a>
+      <a href="world-university/index.html">World University</a>
+      <a href="dancehall/index.html">Dancehall timeline</a>
+      <a href="editorial.html">Editorial standards</a>
+      <a href="embed.html">Embed a calculator</a>
+      <a href="links.html">Links page</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© <span data-year>2026</span> Tube Media. Estimates only, not financial advice. Tube Media is independent and is not affiliated with, endorsed by, or sponsored by YouTube, Google, TikTok or Instagram. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script src="js/app-ask.min.js?v=65c923ee54" defer></script>
+</body>
+</html>

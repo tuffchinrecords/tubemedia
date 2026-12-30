@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 import { ensureKeys, publicKeyOf, sendPush } from './functions/api/_lib/push.js';
 import { verifyActionToken } from './functions/api/_lib/ghoidc.js';
+import { askQuestion } from './functions/api/_lib/ask.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8080;
@@ -1436,6 +1437,23 @@ async function voteRoute(req, res) {
   sendJson(res, Object.assign({ counted: counted }, await voteTally()));
 }
 
+/* ------------------------- AI web search (/api/ask) -------------------------
+   The same route the live site serves: web results, the top pages read, and an
+   AI answer written from them. The key comes from GROQ_API_KEY. */
+async function askRoute(req, res) {
+  if (req.method !== 'POST') { sendJson(res, { ok: false, error: 'Use POST with { q }' }, 405); return; }
+  const body = (await readJson(req)) || {};
+  const q = String(body.q || '').trim().slice(0, 300);
+  if (!q) { sendJson(res, { ok: false, error: 'Ask a question first.' }, 400); return; }
+  const out = await askQuestion({
+    q: q,
+    key: process.env.GROQ_API_KEY || '',
+    model: process.env.ASK_MODEL || '',
+    base: process.env.ASK_BASE || ''
+  });
+  sendJson(res, out);
+}
+
 /* ------------------------- who is on the site now -------------------------
    The same count /api/presence keeps on the live site: distinct visitor ids
    seen in the last five minutes, kept in memory for the life of this process. */
@@ -1505,6 +1523,12 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/api/push') {
     pushRoute(req, res, url).catch(() => {
       try { sendJson(res, { error: 'The push service failed.' }, 500); } catch (e) { /* ignore */ }
+    });
+    return;
+  }
+  if (url.pathname === '/api/ask') {
+    askRoute(req, res).catch(() => {
+      try { sendJson(res, { ok: false, error: 'The AI search failed to answer. Try again in a moment.' }, 500); } catch (e) { /* ignore */ }
     });
     return;
   }
