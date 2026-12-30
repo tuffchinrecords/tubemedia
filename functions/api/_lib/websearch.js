@@ -4,7 +4,9 @@
    Wikipedia's search API, so a question about a person, place or thing still
    gets pages to read. The browser never talks to another site. */
 
-const UA = 'Mozilla/5.0 (compatible; TubeMediaAsk/1.0; +https://youtubemedia.com/ask.html)';
+/* a plain browser user agent: the search pages answer a bot-styled one with a
+   stripped layout (and Bing with a dictionary card for the first word) */
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
 const decode = (s) => String(s || '')
   .replace(/&nbsp;/g, ' ').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
