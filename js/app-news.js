@@ -1857,20 +1857,22 @@
   if (page === 'web') initWebSearch();
   if (page === 'dancehall') initVote();
   initShareCalc();
-  /* the chrome and the optional pieces wait for the first paint to finish, so
-     the text and the headline reach the screen as early as the browser can
-     put them there; the menu, footer links, ads and the rest arrive a beat
-     later, and nothing a reader taps in that beat is lost */
+  /* the header is part of the first picture, so what draws it runs now: the
+     name and menu, the bell and the translate button. Everything that sits
+     further down the page, or that only matters once a reader acts, waits for
+     the first paint to finish */
+  initSiteLinks();
+  initTranslate();
+  initAlerts();
+  initMotion();
+  /* the optional pieces wait for the first paint to finish, so the text and the
+     headline reach the screen as early as the browser can put them there */
   whenIdle(() => {
     initVideoEmbed();
     initCopy();
-    initMotion();
     initEmbed();
     initGuideShare();
-    initSiteLinks();
     initAds();
-    initTranslate();
-    initAlerts();
     initWorkflow();
     initChannel();
     /* the web search page loads no analytics: a search stays off the record */
