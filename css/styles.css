@@ -544,6 +544,17 @@ td strong{color:var(--ink)}
 .carry-forget{background:none;border:0;padding:0;margin-left:.2rem;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
 .carry-forget:hover{color:var(--link-2)}
 
+/* the small calculator a money guide carries */
+.inline-calc{margin:1.4rem 0;display:grid;gap:.55rem;border-left:6px solid var(--lime)}
+.inline-row{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.inline-field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.inline-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.inline-field input,.inline-field select{font:inherit;color:var(--ink);background:var(--bg-2);border:2px solid var(--line);border-radius:var(--r-sm);padding:.7rem .85rem;width:100%}
+.inline-out{font-family:var(--font-display);font-size:1.3rem;text-transform:uppercase;line-height:1.08;margin:.3rem 0 0;color:var(--lime)}
+.inline-note{margin:0}
+.inline-full-link{font-weight:700;color:var(--link);text-decoration:none;border-bottom:2px solid var(--link);justify-self:start}
+.inline-full-link:hover{color:var(--link-2);border-color:var(--link-2)}
+
 /* the one alerts card a return visitor sees on the home page */
 .nudge-card{margin:1.2rem 0 .4rem;gap:.4rem}
 .nudge-card h2{margin:0;font-size:1.35rem}

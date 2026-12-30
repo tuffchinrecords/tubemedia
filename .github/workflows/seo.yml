@@ -10,6 +10,7 @@ on:
       - 'scripts/build-artist-og.mjs'
       - 'scripts/build-editions.mjs'
       - 'scripts/build-search-index.mjs'
+      - 'scripts/build-inline-calcs.mjs'
       - '.github/workflows/seo.yml'
   # after the hourly news and timeline refreshes, so the tags they rewrite come
   # back and the audit report stays current
@@ -45,6 +46,9 @@ jobs:
 
       - name: Build the search index
         run: node scripts/build-search-index.mjs
+
+      - name: Put a small calculator in the money guides
+        run: node scripts/build-inline-calcs.mjs
 
       - name: Add footer links, share image tags and sitemap lastmod
         run: node scripts/seo.mjs
