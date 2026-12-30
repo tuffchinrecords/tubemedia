@@ -1,6 +1,44 @@
 {
-  "generatedAt": "2026-12-29T21:16:14.260Z",
+  "generatedAt": "2026-12-29T22:13:57.008Z",
   "items": [
+    {
+      "title": "Detty December: LivDot to stream BNXN, Ruger, Oxlade, Fola concerts, other events worldwide",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV3hsTXA3Z0tqRjJBdjNwTXBwczVaR1hlWEpfdUE2WVhMdzFQVmw3bHNKcTIxdlNvMU9YZjh6QWYxZmNUMTlWYXJpeXkwVGlXRTBSV2JLYkxRZTBBYXNQUlREQTMzQTNyZTFrZ0tORF9NanNNNWVnMUxmRHpsb0VvVXc0cEY5bDRlWTZTdjZ3eWpzMTFHY0NkM1RyUDJVYUt4ZWhVZWJfdUhrNUxac1E?oc=5",
+      "source": "LEADERSHIP Newspapers",
+      "category": "instagram",
+      "date": "Tue, 29 Dec 2026 21:34:14 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Google Confirms Gemini Code Theft And Anti-Distillation Sampling",
+      "link": "https://www.searchenginejournal.com/google-confirms-gemini-code-theft-and-anti-distillation-sampling/603156/",
+      "source": "Search Engine Journal",
+      "category": "creator",
+      "date": "Tue, 29 Dec 2026 21:25:48 +0000",
+      "excerpt": "Google confirms the theft of AI model code and describes measures it takes to prevent the unauthorized replication of its AI capabilities.",
+      "body": [
+        "Google confirms the theft of Gemini model code and acknowledges using anti-distillation sampling to defend its AI models.",
+        "Google has confirmed the details of a cyber intrusion into its AI testing environment. Unknown attackers exploited an employee&rsquo;s credentials to facilitate the theft of code from two publicly available Gemini models.",
+        "The announcement indicated that there is no evidence that models were tampered with or that attackers gained access to training or customer data nor that any unreleased AI models were accessed. A law enforcement investigation is under way.",
+        "&ldquo;On December 24 and 25, 2026, Google experienced a cyber intrusion into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models &mdash; Gemini 4 Hydrogen and Gemini 4 Carbon.",
+        "Our security teams blocked the attacker&rsquo;s access to the testing environment. There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.&rdquo;",
+        "The announcement offered the opportunity to better understand what goes on behind the scenes of Google Gemini in terms of protecting it from reverse engineering, a process called distillation.",
+        "Distillation is a process popularized and open-sourced by Google in 2015. Google developed an effective approach to knowledge distillation that transferred the knowledge of a larger, more capable AI model to a smaller, more computationally efficient model. A smaller model could learn more from the larger model&rsquo;s predictions if it was exposed to the correct answers and the relative probabilities of alternative answers.",
+        "It&rsquo;s well known that many major Chinese LLM companies do not develop their own LLMs but rather train them with advanced American models using distillation attacks.",
+        "Today&rsquo;s announcement may be the first time that Google has acknowledged using anti-distillation sampling to degrade the performance of models distilled from Google&rsquo;s LLMs.",
+        "&ldquo;More broadly, we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies. To counter these attack campaigns, we combine automated detection, anti-distillation sampling, and rapid account enforcement with the layered controls of Google&rsquo;s Secure AI Framework (SAIF).&rdquo;",
+        "Anti-distillation sampling is a technique that deliberately changes the probabilities of which tokens are selected when generating a response. The goal of this manipulation is to produce reasoning traces (the steps used to produce an answer) that remain useful for answering a user&rsquo;s question but are capable of sabotaging another AI model that trains on them."
+      ],
+      "post": "posts/searchenginejournal-google-confirms-gemini-code-theft-and-anti-2026-12-29.html"
+    },
+    {
+      "title": "ZenMux Adds Seedance 2.6 Video Generation Model to Its API Platform",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQU1owVVQ5dGhMWFhUQkRuWGlBT2hOcUNZOHMySTFfcEFtU1duNXZKUHNva2ZCTjRoaDBLZmc5R0NfM2dwTVk5UkJyZzJSVmR3YlpUbjh1Yk0zU3JwMTV5cUkzcmxHVGRuNy1tUVB6RVoxRW1ZRUxQTlhJeDhGOENheUsybWt5VHpXMGhFT29rNUxUMjNISHdEel9KRGVDYkpnV1RuM19VZ05LaWExR1otaEo3eHhLems1bzVjTXItd2dvZw?oc=5",
+      "source": "Florida Today",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 21:20:06 GMT",
+      "excerpt": ""
+    },
     {
       "title": "Cardboard – AI Video Editor, Prompt-Based Editing & Automatic Captions",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNa2FZbWp3bGdaWlhLeF9tek9qZnV2WDd1ZkhXd2VsaF9lcWduMGxPWWIxdUNWRkZjdFZsNjN0Yl9Uc2xuTEYtQUZDakZTV3pHTkM2ek5wV1lzMVNjZFBydDh6a2FXbE9iZnBXdUJMZnp0TVltTU9lampNQm53UG4zTTlLWFpSOXJ5Z1Zob0RSdUpqZw?oc=5",
@@ -19,7 +57,7 @@
     {
       "title": "VidRush – AI Video Production Platform, Automated Scripting & Video Editing",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOXy16TEdjSDk3bTZvRXdGWEN6QmUxd3NTa3lBZkZOaTRuWFVqcFVXYWluV2xHZ3pFTVAxRWp4eG1ITWhNVUk4MzRRRUlaSlVMemVUMHVvUk1Jb1VETlk3TVo2OGtSUjFtcGFTd2huSFU4QVZGUDlJVVVfcF9qMWJtcEQ5N2RacGFyMHYxY0wxWTh6Q3J0NUlrUg?oc=5",
-      "source": "quasa.io",
+      "source": "Quasa.io",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 20:40:11 GMT",
       "excerpt": "",
@@ -93,12 +131,27 @@
       "excerpt": ""
     },
     {
-      "title": "Detty December: LivDot to stream BNXN, Ruger, Oxlade, Fola concerts, other events worldwide",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPV3hsTXA3Z0tqRjJBdjNwTXBwczVaR1hlWEpfdUE2WVhMdzFQVmw3bHNKcTIxdlNvMU9YZjh6QWYxZmNUMTlWYXJpeXkwVGlXRTBSV2JLYkxRZTBBYXNQUlREQTMzQTNyZTFrZ0tORF9NanNNNWVnMUxmRHpsb0VvVXc0cEY5bDRlWTZTdjZ3eWpzMTFHY0NkM1RyUDJVYUt4ZWhVZWJfdUhrNUxac1E?oc=5",
-      "source": "LEADERSHIP Newspapers",
-      "category": "instagram",
-      "date": "Tue, 29 Dec 2026 19:34:55 GMT",
-      "excerpt": ""
+      "title": "Black AI Movies Are Pulling Millions of Views on YouTube",
+      "link": "https://www.thehypemagazine.com/2026/12/07/black-ai-movies-millions-youtube-views/",
+      "source": "The Hype Magazine",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 19:38:36 GMT",
+      "excerpt": "Black AI movies are gaining millions of YouTube views. Explore the creators, potential earnings and what this means for Black Hollywood.",
+      "body": [
+        "Black AI movies have officially sent me down a rabbit hole.",
+        "I was scrolling through YouTube when I came across a movie titled The Millionaire’s Grandma Chose the Delivery Girl . Admittedly, it sounded like something I would stumble across while looking for something to watch on Tubi.",
+        "Then I noticed two things underneath the video.",
+        "I looked at the running time. One hour, 51 minutes and 43 seconds.",
+        "Naturally, I wanted to see what else this channel had released.",
+        "Another movie had accumulated 4.5 million views in four weeks. A different production company had generated 2.5 million views on a movie about a billionaire giving a poor girl his unlimited black card.",
+        "Somewhere between clicking on these movies and reading their descriptions, I realized an entire entertainment ecosystem had developed right underneath our noses.",
+        "While Hollywood continues debating the future of artificial intelligence, independent creators are already using the technology to produce movies, build audiences and potentially generate substantial revenue.",
+        "And judging by these numbers, somebody has been busy.",
+        "Fate Comes Back is one of the channels benefiting from this growing appetite for online dramas.",
+        "Its movie The Millionaire’s Grandma Chose the Delivery Girl surpassed 10.1 million YouTube views by December 1, according to historical view data .",
+        "Between November 26 and December 1 alone, the movie added approximately 769,000 views. Think about that for a second."
+      ],
+      "post": "posts/thehypemagazine-black-ai-movies-are-pulling-millions-of-2026-12-29.html"
     },
     {
       "title": "AI Watermarks Explained: How to Check for Them and How to Remove Them",
@@ -126,8 +179,8 @@
     },
     {
       "title": "Fotor Introduces AI Video Clipper for Easier and Faster Long Video Repurposing",
-      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWkdEc0VkRjZ4V242VzZMemo3QVgyV1dhVTZyS2g0LWpWeFk1OU1xU3lkSFR5VEpTYXRnR3BXTG42enJTdmVxNGlQRlV3bUZsMlg2MGJiNlU2OEJ0dTExRzlfUW9OS0lSVmEySDQ1M3EycXBNMWNHV1FrMnRqZFJsbU9jTVFPTVV1cGVvdTJFaU45ZW5faXcweGRDZWtRbVdNcHB6X0RhcXN3bml6NEp3N2NPV05yV3pGV2tQUFFTM1FyWXM?oc=5",
-      "source": "EIN Presswire",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPOUtZMUN3RkJkNmRyM2RRV3pzNU1YbzZ5SFM3blZGd0VlYTd0RmtzWVRpd3BFc1BqeGFnOXVISGl5SDRPb0VHMjRvend5RWFybzRqNHhTUlkxbEpmWEEybm5jNWlPaE00b2tNc3Nnb1BfYjlhV1dhXzlCWjdDaWROWV85TGw0SHkwTGQ0SDNXMEhNT2ZsRzRMVVNyTU9FZTB1NE03YWlsLXNUUklfTXFHd0ZLOFR3d05mdC1BbQ?oc=5",
+      "source": "EIN News",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 18:15:00 GMT",
       "excerpt": "",
@@ -283,36 +336,6 @@
         "“If [AI becomes commoditized], the U.S. is in serious trouble, and we may see a massive bubble burst,” Notz said. “As a company, we’re also exploring open source, and we’re a small company. If I were CEO of a bigger company spending tens or hundreds of thousands on AI, I’d ask why I need to pay a private company when we can do it ourselves.”"
       ],
       "post": "posts/techcrunch-ai-will-get-cheaper-to-use-and-2026-12-29.html"
-    },
-    {
-      "title": "RoomGPT – AI Interior Design Tool, Photo-Based Redesign & Style Previews",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdGIta294ekJZNlVMY2RvSFRRREZRNnEzWDdaU0U0LTFNeWdHV1JCTlp5VVlvTVA3VFAtWENQVUFWcFRyQlBxa1psXzNmbWFkUk1hZUEydFFERUk0alUwRmNYZ0hGdmd1M05jQTlDSjlCWXJxeFhfMy1TWWpGQXNKQW5KVGJ6dGdxYnctM3JwUnM0YlAt?oc=5",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 15:41:54 GMT",
-      "excerpt": "",
-      "body": [
-        "RoomGPT is a browser-based AI interior design tool created by developer Hassan El Mghari. Users upload a photograph of an existing room, select the room type and choose a design style. The AI generates an alternative view of the space with changes to furniture, lighting, colors and finishes. Users can explore different decorating ideas using the same photograph before making physical changes. RoomGPT operates on a credit-based payment model without recurring subscriptions. Credits are deducted when a design is successfully generated, and unused credits remain valid indefinitely. Current pricing is listed on the official website. An earlier open-source version of the project remains available on GitHub.",
-        "RoomGPT suits homeowners, renters and interior designers exploring visual concepts before redecorating or renovating a space.",
-        "3.9/5 stars. RoomGPT is useful for exploring interior styles during the early stages of a renovation. Confirm current credit prices and verify measurements before implementing a design. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-roomgpt-ai-interior-design-tool-photo-based-2026-12-29.html"
-    },
-    {
-      "title": "Arcade – AI Video Generator, Scene Editing & Interactive Product Demos",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcmp1cFJ6NGlmTHFwekZwQk9GalFMMWVFdW1vNzgwZlZZQlppMnV4clUxTkNBS1lJUWtQbnhnS1BQT1BvZERNWXplc280VlR2TnYxUm9GOW8zVzhBZE9CTjhodUI4T3VsT3kzT3VlY3hJeGZCSkFFVUNjZ0ZnQTVsYU56TFE5TlBPWGRqQm9OZ2cxQQ?oc=5",
-      "source": "Quasa.io",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 15:34:29 GMT",
-      "excerpt": "",
-      "body": [
-        "Arcade is an AI video creation and interactive demo platform developed by Arcade Software, Inc. It helps marketing, sales and product teams create promotional videos, tutorials and product walkthroughs. Users can describe an idea, upload screen recordings and apply their brand colors, fonts and logos. AI generates editable scenes, scripts and voiceovers. Users can then request changes through chat or adjust individual scenes manually. The Free plan includes 250 one-time credits and 1080p exports. With annual billing, Lite costs $23 per month and Pro starts at $49 per month. Enterprise pricing is customized. AI generation and revisions consume credits, while manual edits and exports are free.",
-        "Arcade suits marketing and product teams that regularly create software demonstrations, launch videos and customer onboarding materials.",
-        "4.4/5 stars. Arcade is a practical choice for producing short branded videos and interactive product demonstrations. Confirm credit requirements, video length limits and commercial usage rights before selecting a plan. Earn a QUA reward by reviewing on Quasa.io too!",
-        "QUASA brings together technology media, digital-product discovery, rewards, work opportunities and selected uses of QUA in one connected ecosystem."
-      ],
-      "post": "posts/quasa-arcade-ai-video-generator-scene-editing-interactive-2026-12-29.html"
     },
     {
       "title": "Revid: Transform Your Creative Ideas into Engaging AI-Generated Videos",
@@ -914,26 +937,6 @@
       "category": "ai",
       "date": "Tue, 29 Dec 2026 03:47:44 GMT",
       "excerpt": ""
-    },
-    {
-      "title": "Sony slays viral AI Demon Slayer film after 17 million-view YouTube run",
-      "link": "https://indiantelevision.com/television/sony-slays-viral-ai-demon-slayer-film-after-17-million-view-youtube-run/",
-      "source": "Indian Television Dot Com",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 03:10:42 GMT",
-      "excerpt": "",
-      "body": [
-        "Fan-made 103-minute adaptation of the Sunrise Countdown finale is taken down after five days of AI production",
-        "MUMBAI : Sony has finally slain the synthetic beast. A 103-minute artificial intelligence fan film adapting the Sunrise Countdown arc of Demon Slayer has been wiped from YouTube and disabled on X after copyright complaints, with media reports noting Sony Music Entertainment Japan behind the YouTube action.",
-        "The creator, who posts on X as Ezjie (@Ezjie2), dropped the project on 26 December and watched it rocket past 17 million views and 21,000 likes. No studio committee, no voice-cast junket, no three-year production slog. Just one person, five nonstop days, 1,519 generated clips (before counting failed runs), full Japanese voice acting, English and Japanese subtitles, and roughly $2,000 in Kling AI credits alone.",
-        "Koyoharu Gotouge’s manga has already reached the Sunrise Countdown finale, yet the big-screen anime is still pacing its trilogy. Sony and Crunchyroll announced in July 2024 that the Infinity Castle arc would roll out across three films. The first instalment arrived in 2025 and grossed just under $800 million worldwide, leaving impatient fans starving for the next chapters.",
-        "For a weekend, Ezjie’s mashup of Kling 4.5, Antigravity, Claude and Suno music fed that hunger. It also lit a fuse across anime timelines. Purists fumed that synthetic frames mocked hand-drawn craft; others marvelled that a solo operator could sketch an entire feature before studio executives had even locked a sequel date.",
-        "When the takedown landed, Ezjie skipped the courtroom tantrum. “Not gonna lie, it stings a bit after 5 nonstop days and a decent chunk of my own money went into it,” the creator wrote, adding that borrowing another studio’s world was “completely on me.” Ezjie also praised ufotable, insisted no machine replaces real artists, and called the bill an “expensive lesson.”",
-        "Neither ufotable, Shueisha nor Aniplex has issued a public statement on the takedown. Next up for Ezjie is an original story built from scratch, proving that while algorithms can sprint, intellectual property still owns the finish line.",
-        "Your email address will not be published. Required fields are marked *",
-        "Save my name, email, and website in this browser for the next time I comment."
-      ],
-      "post": "posts/indiantelevision-sony-slays-viral-ai-demon-slayer-film-2026-12-29.html"
     }
   ]
 }

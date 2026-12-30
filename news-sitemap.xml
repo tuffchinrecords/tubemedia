@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://youtubemedia.com/news/posts/searchenginejournal-google-confirms-gemini-code-theft-and-anti-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T21:25:48.000Z</news:publication_date>
+      <news:title>Google Confirms Gemini Code Theft And Anti-Distillation Sampling</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/quasa-cardboard-ai-video-editor-prompt-based-editing-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -53,6 +64,17 @@
       </news:publication>
       <news:publication_date>2026-12-29T19:53:11.000Z</news:publication_date>
       <news:title>YouArt – AI Creative Studio, Image and Video Generation &amp; Workflow Automation</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/thehypemagazine-black-ai-movies-are-pulling-millions-of-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T19:38:36.000Z</news:publication_date>
+      <news:title>Black AI Movies Are Pulling Millions of Views on YouTube</news:title>
     </news:news>
   </url>
   <url>
@@ -174,28 +196,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T15:45:00.000Z</news:publication_date>
       <news:title>AI will get cheaper to use, and pricier to build, in 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/quasa-roomgpt-ai-interior-design-tool-photo-based-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T15:41:54.000Z</news:publication_date>
-      <news:title>RoomGPT – AI Interior Design Tool, Photo-Based Redesign &amp; Style Previews</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/quasa-arcade-ai-video-generator-scene-editing-interactive-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T15:34:29.000Z</news:publication_date>
-      <news:title>Arcade – AI Video Generator, Scene Editing &amp; Interactive Product Demos</news:title>
     </news:news>
   </url>
   <url>
@@ -592,17 +592,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T04:16:18.000Z</news:publication_date>
       <news:title>YouTube Tests Shorts Bonus Program Tied to Upload Streaks</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/indiantelevision-sony-slays-viral-ai-demon-slayer-film-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T03:10:42.000Z</news:publication_date>
-      <news:title>Sony slays viral AI Demon Slayer film after 17 million-view YouTube run</news:title>
     </news:news>
   </url>
   <url>
