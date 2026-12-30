@@ -134,6 +134,40 @@ const parseWiki = (data, max) => {
   })), max);
 };
 
+/* Bing's results page: <li class="b_algo">…<h2><a href="…">Title</a></h2>…<p>snippet</p> */
+const bingTarget = (href) => {
+  const h = decode(String(href || '').trim());
+  try {
+    const u = new URL(h, 'https://www.bing.com');
+    if (!/(^|\.)bing\.com$/i.test(u.hostname)) return u.href;
+    const enc = u.searchParams.get('u') || '';
+    if (!enc.startsWith('a1')) return '';
+    const b = enc.slice(2).replace(/-/g, '+').replace(/_/g, '/');
+    const pad = '='.repeat((4 - (b.length % 4)) % 4);
+    const raw = atob(b + pad);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  } catch (err) {
+    return '';
+  }
+};
+
+const parseBing = (html, max) => {
+  const rows = [];
+  const blocks = String(html || '').split(/<li\b[^>]*class=["'][^"']*\bb_algo\b[^"']*["'][^>]*>/i).slice(1);
+  for (const block of blocks) {
+    const a = block.match(/<h2\b[^>]*>[\s\S]*?<a\b([^>]*)>([\s\S]*?)<\/a>/i);
+    if (!a) continue;
+    const href = (a[1].match(/href=["']([^"']+)["']/i) || [])[1] || '';
+    const url = bingTarget(href);
+    if (!url) continue;
+    const para = block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
+    rows.push({ title: textOf(a[2]), url: url, snippet: para ? textOf(para[1]) : '' });
+  }
+  return tidy(rows, max);
+};
+
 export async function webSearch(q, limit, diag) {
   const term = String(q || '').trim().slice(0, 200);
   const max = Math.max(1, Number(limit) || 10);
@@ -148,8 +182,9 @@ export async function webSearch(q, limit, diag) {
   if (log) log.push('lite:' + (lite.status || 'err') + '/' + liteRows.length);
   if (liteRows.length) return liteRows;
 
-  const [html, instant, wiki] = await Promise.all([
+  const [html, bing, instant, wiki] = await Promise.all([
     get('https://html.duckduckgo.com/html/?q=' + enc, 4500),
+    get('https://www.bing.com/search?q=' + enc + '&setlang=en-us&cc=us', 4500),
     get('https://api.duckduckgo.com/?q=' + enc + '&format=json&no_html=1&skip_disambig=1', 4000, 'application/json'),
     get('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + enc + '&srlimit=8&format=json&origin=*', 4000, 'application/json')
   ]);
@@ -157,6 +192,10 @@ export async function webSearch(q, limit, diag) {
   const fromHtml = html.body ? parseHtml(html.body, max) : [];
   if (log) log.push('html:' + (html.status || 'err') + '/' + fromHtml.length);
   if (fromHtml.length) return fromHtml;
+
+  const fromBing = bing.body ? parseBing(bing.body, max) : [];
+  if (log) log.push('bing:' + (bing.status || 'err') + '/' + fromBing.length);
+  if (fromBing.length) return fromBing;
 
   let fromInstant = [];
   try { fromInstant = parseInstant(instant.body ? JSON.parse(instant.body) : null, max); } catch (err) { fromInstant = []; }

@@ -82,6 +82,7 @@ export async function askQuestion(opts) {
       answer: '',
       sources: briefSources(sources),
       results: results,
+      diag: diag.join(' '),
       note: 'The AI answer needs the site\'s AI key — the web results are below.'
     };
   }
@@ -131,6 +132,7 @@ export async function askQuestion(opts) {
         answer: '',
         sources: briefSources(sources),
         results: results,
+        diag: diag.join(' '),
         note: 'The AI answer could not be written this time — the web results are below.'
       };
     }
@@ -142,6 +144,7 @@ export async function askQuestion(opts) {
       answer: answer,
       sources: briefSources(sources),
       results: results,
+      diag: diag.join(' '),
       note: answer ? '' : 'The AI answer came back empty — the web results are below.'
     };
   } catch (err) {
@@ -153,6 +156,7 @@ export async function askQuestion(opts) {
       answer: '',
       sources: briefSources(sources),
       results: results,
+      diag: diag.join(' '),
       note: 'The AI answer could not be written this time — the web results are below.'
     };
   }
