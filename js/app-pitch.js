@@ -1956,9 +1956,10 @@
   const initSharePage = () => {
     if (document.body.classList.contains('is-embed')) return;
     const path = location.pathname;
-    const isStory = /\/posts\/[^/]+\.html$/.test(path);
-    const isArtist = /\/dancehall\/artists\/[^/]+\.html$/.test(path) && !/\/index\.html$/.test(path);
-    const isChart = /\/(artist-100|spotify-top-100|itunes-top-100|artist-100-history|artist-100-movers|charts-data|artist-100-embed)\.html$/.test(path);
+    /* the site answers at clean addresses too (no .html), so both forms count */
+    const isStory = /\/posts\/[^/]+\/?$/.test(path);
+    const isArtist = /\/dancehall\/artists\/[^/]+\/?$/.test(path) && !/\/artists\/?$/.test(path);
+    const isChart = /\/(artist-100|spotify-top-100|itunes-top-100|artist-100-history|artist-100-movers|charts-data|artist-100-embed)(\.html)?\/?$/.test(path);
     if (!isStory && !isArtist && !isChart) return;
     const h1 = $('.page-hero h1') || $('h1');
     if (!h1) return;
