@@ -10,18 +10,18 @@
    "artist": "Sean Paul",
    "slug": "sean-paul",
    "chartRank": 1,
-   "listeners": 56919196,
-   "daily": 64827,
+   "listeners": 57000726,
+   "daily": 81530,
    "peak": 64638835,
-   "kworbRank": 60
+   "kworbRank": 59
   },
   {
    "rank": 2,
    "artist": "Shaggy",
    "slug": "shaggy",
    "chartRank": 4,
-   "listeners": 24640726,
-   "daily": -13091,
+   "listeners": 24644291,
+   "daily": 3565,
    "peak": 26789080,
    "kworbRank": 372
   },
@@ -30,10 +30,10 @@
    "artist": "Bob Marley",
    "slug": "bob-marley",
    "chartRank": 2,
-   "listeners": 22013370,
-   "daily": 78787,
+   "listeners": 22091571,
+   "daily": 78201,
    "peak": 29094145,
-   "kworbRank": 439
+   "kworbRank": 438
   },
   {
    "rank": 4,
@@ -163,7 +163,7 @@
    "listeners": 4118221,
    "daily": -107,
    "peak": 4218856,
-   "kworbRank": 3933
+   "kworbRank": 3937
   },
   {
    "rank": 17,
@@ -173,7 +173,7 @@
    "listeners": 4047220,
    "daily": 4034,
    "peak": 7142645,
-   "kworbRank": 4017
+   "kworbRank": 4021
   },
   {
    "rank": 18,
@@ -183,7 +183,7 @@
    "listeners": 3939317,
    "daily": 938,
    "peak": 6352120,
-   "kworbRank": 4142
+   "kworbRank": 4146
   },
   {
    "rank": 19,
@@ -193,7 +193,7 @@
    "listeners": 3780940,
    "daily": 8286,
    "peak": 4685805,
-   "kworbRank": 4344
+   "kworbRank": 4348
   },
   {
    "rank": 20,
@@ -203,7 +203,7 @@
    "listeners": 3747072,
    "daily": 7680,
    "peak": 20937982,
-   "kworbRank": 4383
+   "kworbRank": 4387
   },
   {
    "rank": 21,
@@ -213,7 +213,7 @@
    "listeners": 3525174,
    "daily": -4602,
    "peak": 7189417,
-   "kworbRank": 4671
+   "kworbRank": 4675
   },
   {
    "rank": 22,
@@ -223,7 +223,7 @@
    "listeners": 2972174,
    "daily": -5949,
    "peak": 3790904,
-   "kworbRank": 5601
+   "kworbRank": 5605
   },
   {
    "rank": 23,
@@ -233,7 +233,7 @@
    "listeners": 2829462,
    "daily": -2037,
    "peak": 3675962,
-   "kworbRank": 5868
+   "kworbRank": 5872
   },
   {
    "rank": 24,
@@ -243,7 +243,7 @@
    "listeners": 2706072,
    "daily": 4152,
    "peak": 3361943,
-   "kworbRank": 6129
+   "kworbRank": 6133
   },
   {
    "rank": 25,
@@ -253,7 +253,7 @@
    "listeners": 2315791,
    "daily": 6197,
    "peak": 2761124,
-   "kworbRank": 7110
+   "kworbRank": 7114
   },
   {
    "rank": 26,
@@ -263,7 +263,7 @@
    "listeners": 2245712,
    "daily": 9154,
    "peak": 3631371,
-   "kworbRank": 7315
+   "kworbRank": 7319
   },
   {
    "rank": 27,
@@ -273,7 +273,7 @@
    "listeners": 2200806,
    "daily": 5225,
    "peak": 2619917,
-   "kworbRank": 7449
+   "kworbRank": 7453
   },
   {
    "rank": 28,
@@ -283,7 +283,7 @@
    "listeners": 2098361,
    "daily": -2969,
    "peak": 2722842,
-   "kworbRank": 7769
+   "kworbRank": 7773
   },
   {
    "rank": 29,
@@ -293,7 +293,7 @@
    "listeners": 2046705,
    "daily": 15094,
    "peak": 2304332,
-   "kworbRank": 7968
+   "kworbRank": 7972
   },
   {
    "rank": 30,
@@ -303,7 +303,7 @@
    "listeners": 2028259,
    "daily": 8197,
    "peak": 2328813,
-   "kworbRank": 8042
+   "kworbRank": 8046
   },
   {
    "rank": 31,
@@ -313,7 +313,7 @@
    "listeners": 1946671,
    "daily": -1642,
    "peak": 2425668,
-   "kworbRank": 8367
+   "kworbRank": 8371
   },
   {
    "rank": 32,
@@ -323,7 +323,7 @@
    "listeners": 1918492,
    "daily": 3185,
    "peak": 2198689,
-   "kworbRank": 8486
+   "kworbRank": 8490
   },
   {
    "rank": 33,
@@ -333,7 +333,7 @@
    "listeners": 1889781,
    "daily": 4429,
    "peak": 2416515,
-   "kworbRank": 8601
+   "kworbRank": 8605
   },
   {
    "rank": 34,
@@ -343,7 +343,7 @@
    "listeners": 1882808,
    "daily": 632,
    "peak": 2170050,
-   "kworbRank": 8626
+   "kworbRank": 8630
   },
   {
    "rank": 35,
@@ -353,7 +353,7 @@
    "listeners": 1848611,
    "daily": 2086,
    "peak": 3440023,
-   "kworbRank": 8790
+   "kworbRank": 8794
   },
   {
    "rank": 36,
@@ -363,7 +363,7 @@
    "listeners": 1755444,
    "daily": -7838,
    "peak": 1912023,
-   "kworbRank": 9205
+   "kworbRank": 9209
   },
   {
    "rank": 37,
@@ -373,7 +373,7 @@
    "listeners": 1717974,
    "daily": 2807,
    "peak": 2148600,
-   "kworbRank": 9395
+   "kworbRank": 9399
   },
   {
    "rank": 38,
@@ -383,7 +383,7 @@
    "listeners": 1684036,
    "daily": 2337,
    "peak": 1926226,
-   "kworbRank": 9558
+   "kworbRank": 9562
   },
   {
    "rank": 39,
@@ -393,7 +393,7 @@
    "listeners": 1637276,
    "daily": 1586,
    "peak": 2095205,
-   "kworbRank": 9792
+   "kworbRank": 9796
   },
   {
    "rank": 40,
@@ -403,7 +403,7 @@
    "listeners": 1621204,
    "daily": 2584,
    "peak": 2217603,
-   "kworbRank": 9859
+   "kworbRank": 9863
   },
   {
    "rank": 41,
@@ -413,7 +413,7 @@
    "listeners": 1577803,
    "daily": -1347,
    "peak": 1688536,
-   "kworbRank": 10115
+   "kworbRank": 10119
   },
   {
    "rank": 42,
@@ -423,7 +423,7 @@
    "listeners": 1416476,
    "daily": -3480,
    "peak": 1910025,
-   "kworbRank": 11093
+   "kworbRank": 11097
   },
   {
    "rank": 43,
@@ -433,7 +433,7 @@
    "listeners": 1410272,
    "daily": -395,
    "peak": 1681753,
-   "kworbRank": 11136
+   "kworbRank": 11140
   },
   {
    "rank": 44,
@@ -443,7 +443,7 @@
    "listeners": 1385783,
    "daily": -2019,
    "peak": 2173266,
-   "kworbRank": 11297
+   "kworbRank": 11301
   },
   {
    "rank": 45,
@@ -453,7 +453,7 @@
    "listeners": 1376988,
    "daily": 2889,
    "peak": 2397182,
-   "kworbRank": 11362
+   "kworbRank": 11366
   },
   {
    "rank": 46,
@@ -463,7 +463,7 @@
    "listeners": 1354084,
    "daily": 5388,
    "peak": 1555642,
-   "kworbRank": 11529
+   "kworbRank": 11533
   },
   {
    "rank": 47,
@@ -473,7 +473,7 @@
    "listeners": 1347284,
    "daily": 5114,
    "peak": 1848845,
-   "kworbRank": 11568
+   "kworbRank": 11572
   },
   {
    "rank": 48,
@@ -483,7 +483,7 @@
    "listeners": 1292216,
    "daily": -5808,
    "peak": 1826059,
-   "kworbRank": 11995
+   "kworbRank": 11999
   },
   {
    "rank": 49,
@@ -493,7 +493,7 @@
    "listeners": 1291330,
    "daily": 1418,
    "peak": 1381560,
-   "kworbRank": 12004
+   "kworbRank": 12008
   },
   {
    "rank": 50,
@@ -503,7 +503,7 @@
    "listeners": 1222497,
    "daily": 1870,
    "peak": 1280238,
-   "kworbRank": 12606
+   "kworbRank": 12610
   },
   {
    "rank": 51,
@@ -513,7 +513,7 @@
    "listeners": 1193183,
    "daily": 5301,
    "peak": 1480307,
-   "kworbRank": 12855
+   "kworbRank": 12859
   },
   {
    "rank": 52,
@@ -523,7 +523,7 @@
    "listeners": 1154774,
    "daily": -12690,
    "peak": 1239467,
-   "kworbRank": 13231
+   "kworbRank": 13235
   },
   {
    "rank": 53,
@@ -533,7 +533,7 @@
    "listeners": 1146074,
    "daily": -9,
    "peak": 1391427,
-   "kworbRank": 13319
+   "kworbRank": 13323
   },
   {
    "rank": 54,
@@ -543,7 +543,7 @@
    "listeners": 1124184,
    "daily": 4925,
    "peak": 1198186,
-   "kworbRank": 13547
+   "kworbRank": 13551
   },
   {
    "rank": 55,
@@ -553,7 +553,7 @@
    "listeners": 1109863,
    "daily": 232,
    "peak": 1237634,
-   "kworbRank": 13710
+   "kworbRank": 13714
   },
   {
    "rank": 56,
@@ -563,7 +563,7 @@
    "listeners": 1088233,
    "daily": 1058,
    "peak": 1174416,
-   "kworbRank": 13942
+   "kworbRank": 13946
   },
   {
    "rank": 57,
@@ -573,7 +573,7 @@
    "listeners": 1071027,
    "daily": -200,
    "peak": 1145812,
-   "kworbRank": 14141
+   "kworbRank": 14145
   },
   {
    "rank": 58,
@@ -583,7 +583,7 @@
    "listeners": 996543,
    "daily": -2369,
    "peak": 1240249,
-   "kworbRank": 14988
+   "kworbRank": 14992
   },
   {
    "rank": 59,
@@ -593,7 +593,7 @@
    "listeners": 952735,
    "daily": 4021,
    "peak": 952735,
-   "kworbRank": 15566
+   "kworbRank": 15570
   },
   {
    "rank": 60,
@@ -603,7 +603,7 @@
    "listeners": 918125,
    "daily": -4661,
    "peak": 1526497,
-   "kworbRank": 16080
+   "kworbRank": 16084
   },
   {
    "rank": 61,
@@ -613,7 +613,7 @@
    "listeners": 901026,
    "daily": -1603,
    "peak": 1215186,
-   "kworbRank": 16327
+   "kworbRank": 16331
   },
   {
    "rank": 62,
@@ -623,7 +623,7 @@
    "listeners": 885765,
    "daily": 6999,
    "peak": 885765,
-   "kworbRank": 16530
+   "kworbRank": 16534
   },
   {
    "rank": 63,
@@ -633,7 +633,7 @@
    "listeners": 825297,
    "daily": 1120,
    "peak": 867794,
-   "kworbRank": 17489
+   "kworbRank": 17493
   },
   {
    "rank": 64,
@@ -643,7 +643,7 @@
    "listeners": 805140,
    "daily": -2773,
    "peak": 1092955,
-   "kworbRank": 17863
+   "kworbRank": 17867
   },
   {
    "rank": 65,
@@ -653,7 +653,7 @@
    "listeners": 794149,
    "daily": 2058,
    "peak": 876553,
-   "kworbRank": 18062
+   "kworbRank": 18066
   },
   {
    "rank": 66,
@@ -663,7 +663,7 @@
    "listeners": 788440,
    "daily": 2702,
    "peak": 824140,
-   "kworbRank": 18178
+   "kworbRank": 18182
   },
   {
    "rank": 67,
@@ -673,7 +673,7 @@
    "listeners": 769776,
    "daily": 2963,
    "peak": 791744,
-   "kworbRank": 18546
+   "kworbRank": 18550
   },
   {
    "rank": 68,
@@ -683,7 +683,7 @@
    "listeners": 745018,
    "daily": -3350,
    "peak": 1789822,
-   "kworbRank": 19025
+   "kworbRank": 19029
   },
   {
    "rank": 69,
@@ -693,7 +693,7 @@
    "listeners": 740709,
    "daily": 1412,
    "peak": 2734142,
-   "kworbRank": 19099
+   "kworbRank": 19103
   },
   {
    "rank": 70,
@@ -703,7 +703,7 @@
    "listeners": 710872,
    "daily": -7544,
    "peak": 951458,
-   "kworbRank": 19689
+   "kworbRank": 19693
   },
   {
    "rank": 71,
@@ -713,7 +713,7 @@
    "listeners": 710526,
    "daily": 626,
    "peak": 837710,
-   "kworbRank": 19695
+   "kworbRank": 19699
   },
   {
    "rank": 72,
@@ -723,7 +723,7 @@
    "listeners": 687939,
    "daily": 80,
    "peak": 875540,
-   "kworbRank": 20198
+   "kworbRank": 20202
   },
   {
    "rank": 73,
@@ -733,7 +733,7 @@
    "listeners": 678201,
    "daily": -347,
    "peak": 684349,
-   "kworbRank": 20413
+   "kworbRank": 20417
   },
   {
    "rank": 74,
@@ -743,7 +743,7 @@
    "listeners": 672426,
    "daily": -2788,
    "peak": 964069,
-   "kworbRank": 20548
+   "kworbRank": 20552
   },
   {
    "rank": 75,
@@ -753,7 +753,7 @@
    "listeners": 660805,
    "daily": 469,
    "peak": 841999,
-   "kworbRank": 20819
+   "kworbRank": 20823
   },
   {
    "rank": 76,
@@ -763,7 +763,7 @@
    "listeners": 646814,
    "daily": 4554,
    "peak": 1245757,
-   "kworbRank": 21159
+   "kworbRank": 21163
   },
   {
    "rank": 77,
@@ -773,7 +773,7 @@
    "listeners": 635556,
    "daily": 11460,
    "peak": 783016,
-   "kworbRank": 21421
+   "kworbRank": 21425
   },
   {
    "rank": 78,
@@ -783,7 +783,7 @@
    "listeners": 530264,
    "daily": -371,
    "peak": 631140,
-   "kworbRank": 24320
+   "kworbRank": 24324
   },
   {
    "rank": 79,
@@ -793,7 +793,7 @@
    "listeners": 525981,
    "daily": -558,
    "peak": 701595,
-   "kworbRank": 24462
+   "kworbRank": 24466
   },
   {
    "rank": 80,
@@ -803,7 +803,7 @@
    "listeners": 501737,
    "daily": 1021,
    "peak": 576160,
-   "kworbRank": 25230
+   "kworbRank": 25234
   },
   {
    "rank": 81,
@@ -813,7 +813,7 @@
    "listeners": 500523,
    "daily": -574,
    "peak": 622680,
-   "kworbRank": 25284
+   "kworbRank": 25288
   }
  ]
 }
