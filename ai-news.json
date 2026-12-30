@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:26:58.068Z",
+  "generatedAt": "2026-12-30T07:23:44.426Z",
   "items": [
     {
       "title": "Best AI Video Generator for Long Videos: 9 Tools by Length",
@@ -11,11 +11,24 @@
     },
     {
       "title": "Sand AI Releases MAGI-2 Open Weights",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAtbDlyQVpaeVUyd01uSU9qa05LUDlTeG1CaUN0cWo1dnJzR1lCMmR3a3YzOEpOcUxfZ2lCdnF2bE1SeVhtV1VNaFFsaEdJekJEWnV3WjFwZUszM01FZko1dTZqTjhMTmlNd3puQ3VqS1pIalBX?oc=5",
+      "link": "https://www.remio.ai/articles/sand-ai-releases-magi-2-open-weights",
       "source": "remio",
       "category": "ai",
       "date": "Wed, 30 Dec 2026 03:34:24 GMT",
-      "excerpt": ""
+      "excerpt": "Sand AI MAGI-2 open weights bring a 482B audio-video model to researchers, while licensing restrictions and hardware demands shape its practical reach and adoption",
+      "body": [
+        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
+        "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
+        "Sand AI has released MAGI-2 open weights, giving researchers access to a 482-billion-parameter audio-video model while retaining restrictions on commercial use. Model weights, the learned numerical values that determine a system’s behavior, let eligible users run the model outside a hosted service. That expands technical access without granting unrestricted business use.",
+        "The company announced the base-model release on December 28, 2026. Its accompanying community license carries a December 29 release date. The development concerns downloadable model material, rather than another announcement of hosted generation features. It also needs to remain separate from MAGI-2 Preview and MAGI-2.5.",
+        "The central tension is straightforward: developers gain more control over execution, but Sand AI retains control over commercial authorization. Lightricks’ LTX-2 provides a useful reference for downloadable audiovisual generation, although availability alone says little about comparative quality or permissions. For researchers, infrastructure teams, and prospective buyers, the question is whether this release creates usable independence or another dependency requiring negotiation.",
+        "The release moves part of MAGI-2 from a service relationship into a downloadable research asset.",
+        "That changes what eligible users can inspect and control. They can examine the released implementation, preserve a particular version, and investigate behavior under their own experimental conditions. A hosted interface can expose useful settings, but it generally leaves execution under the provider’s control.",
+        "The distinction matters because output access and model access support different kinds of work. Generating a convincing clip establishes that a service can produce that example. Access to the underlying model creates opportunities to investigate why certain prompts succeed, where behavior fails, and how implementation choices affect results.",
+        "Sand AI’s model weights describe joint audio-video generation from text, a starting image, or audiovisual references. The company lists native output at 540p or 720p. These are specifications for the released model, rather than a guarantee about every task or deployment.",
+        "Those reference inputs broaden the questions researchers can ask. A text-only request tests interpretation of written instructions. A starting image adds a visual constraint. Reference material introduces further expectations about appearance, movement, or sound. Each setting creates a different evaluation problem, even when the resulting clips look superficially similar."
+      ],
+      "post": "posts/remio-sand-ai-releases-magi-2-open-weights-2026-12-30.html"
     },
     {
       "title": "Joseph Wang: Increasingly asks AI to summarize YouTube videos instead of watching them",
@@ -27,11 +40,11 @@
     },
     {
       "title": "AI:AM lines up Alex Volkov for 2026’s AI report card",
-      "link": "https://digg.com/ai/94bk1knj",
+      "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFA4ekQ2dDFfUzYxajQ3STZsZEpQSi1IMjZzT0pnWUJSNWNTaVRrRDZkbWdxbEpMV05VZHNIQVlGLWZ0Zw?oc=5",
       "source": "Digg",
       "category": "ai",
       "date": "Wed, 30 Dec 2026 01:50:59 GMT",
-      "excerpt": "AI:AM's @labenz announced a December 29 year-end discussion with the ThursdAI host, who confirmed plans to join.",
+      "excerpt": "",
       "body": [
         "AI:AM’s @labenz announced a December 29 year-end discussion with the ThursdAI host, who confirmed plans to join.",
         "AI:AM’s @labenz announced ThursdAI host Alex Volkov for an 11 a.m. PT segment on December 29 to grade 2026 and make predictions for 2027. Volkov confirmed plans to join. Labenz also said Volkov had opened a graveyard for retired AI models the previous night. The year-end housekeeping has taken a gothic turn."
@@ -223,12 +236,20 @@
       "post": "posts/quasa-youart-ai-creative-studio-image-and-video-2026-12-29.html"
     },
     {
+      "title": "Stewdio – AI Motion Graphics Editor, Prompt-Based Animation & Keyframe Control",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZUw5NFUtQjVGN1BMaklIR2cxMHhDOVI5S1VzV0xXX1NtR3pxMU8tNHE4TGIwcXFCMGRBY2YtZnZiUXBZQ09TTWtZNFJfSVRXTTdyYm5ZSGVNc19VVnpaemFSYS0zYmgzR3pXdTFNbEZtZE9MZTRJNDJJR09pWWVWanlMNmdVUmJLa1NiR3FjWnFwS0x4d3VTdE85S00?oc=5",
+      "source": "Quasa.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 19:47:48 GMT",
+      "excerpt": ""
+    },
+    {
       "title": "'I'll publish it once you approve'… People divide the work among AI agents, even when working alone",
-      "link": "https://www.mt.co.kr/en/tech/2026/12/30/2026122219003171242",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1NaS1CM2t1TXcyUTdENzExRjYtMTRQbFFxSldBOG9WTThCS1pkX0lhcDRtTF9jQzcwWjlfZnVfVm1haVM4a1JNTmF2WUZJYVRsUm80Nmcza3NGejQ2SVZXeHN3LUVoRGNaYV93?oc=5",
       "source": "머니투데이",
       "category": "ai",
       "date": "Tue, 29 Dec 2026 19:02:00 GMT",
-      "excerpt": "At 10 a.m., a video production company begins work inside the laptop of Kim Dong-woo (pseudonym), a director at a mid-sized accounting firm. The first task is writing the script for the…",
+      "excerpt": "",
       "body": [
         "\"If you approve, we will publish it\"… People who divide the labor even when working alone",
         "Updated Dec 30, 2026, 3:05 p.m. KST Published Dec 30, 2026, 4:02 a.m. KST",
@@ -300,6 +321,26 @@
       "category": "ai",
       "date": "Tue, 29 Dec 2026 16:55:08 GMT",
       "excerpt": ""
+    },
+    {
+      "title": "MAGI-2 Open Weights: 482B Video Model Needs 8 GPUs",
+      "link": "https://shattered.io/magi-2-open-weights-482b-video-model-8-gpus-dec-29/",
+      "source": "shattered.io",
+      "category": "ai",
+      "date": "Tue, 29 Dec 2026 16:50:39 GMT",
+      "excerpt": "MAGI-2 open weights bring a 482B audio-video model with 27B active parameters. The reference setup needs 8 GPUs at 240 GB each, and commercial use needs a license.",
+      "body": [
+        "Sand AI put the MAGI-2 open weights online on Dec. 28 and 29, 2026, and the headline numbers explain the attention. The model card on Hugging Face describes an audio-video generation model with 482B parameters, about 27B of them active per token, and a reference inference setup of 8 GPUs with roughly 240 GB of memory each. You can download it today. You cannot run it on a gaming PC.",
+        "That gap between open and usable defines this story. The weights come under the MAGI Model Community License Agreement v1.0, which frees non-commercial use but sends every for-profit user to Sand AI for a separate written license. The price of that license is not public. Neither is a release schedule for anything beyond this checkpoint. What is public is a lot of hard numbers, and this analysis walks through them, flags where outlets disagree, and sorts the confirmed from the unconfirmed.",
+        "The release lands in a year when AI video went from novelty to workflow, a shift we covered in how AI is changing the way people create videos . MAGI-2 pushes the open end of that market toward a scale that only well-funded labs and cloud providers can touch.",
+        "The week's biggest stories in tech, gaming and security, in one email.",
+        "Add Shattered once in the Google app and our stories show up in your news suggestions.",
+        "The release has three public pieces. The first is the diffusion transformer weights at sand-ai/MAGI-2 on Hugging Face. The second is the inference code in the SandAI-org/MAGI-2 GitHub repository, written in plain PyTorch with FlashAttention. The third is a small video decoder, MAGI-2-TurboVAED, that the model card lists at 0.4 GB.",
+        "The model generates video and sound together in one pass. According to the model card, it accepts a text prompt alone (text-to-video), a prompt plus a first-frame image (image-to-video), or a prompt plus reference images, videos and audio. Output comes directly at 540p or 720p, at 25 or 12.5 frames per second, with stereo audio at 44.1 kHz. The repository says there is no separate upscaling or frame-interpolation stage.",
+        "Release timing differs by outlet. AI.info reports the weights landed on Hugging Face on Dec. 28. Emergent dates the official release to Dec. 29. FramesField, a tracker that covers model licensing, puts the push on Dec. 28 to 29 and says the checkpoint collected 414 likes in under 24 hours. For readers who need a single date, the safe wording is late December 2026.",
+        "MAGI-2 is a mixture-of-experts diffusion transformer. The model card gives 40 layers with a hidden size of 6144. Layers 2 through 37 are mixture-of-experts layers with 256 experts per head, and 8 experts fire per token. The first two and last two layers are dense. Video, audio and text tokens share one sequence on a common time axis, which is how the model keeps sound and picture aligned without a second model."
+      ],
+      "post": "posts/shattered-magi-2-open-weights-482b-video-model-2026-12-29.html"
     },
     {
       "title": "Sony Takes Down AI-Generated ‘Demon Slayer’ Fan Movie Over Copyright Infringement",
@@ -402,29 +443,6 @@
         "“If [AI becomes commoditized], the U.S. is in serious trouble, and we may see a massive bubble burst,” Notz said. “As a company, we’re also exploring open source, and we’re a small company. If I were CEO of a bigger company spending tens or hundreds of thousands on AI, I’d ask why I need to pay a private company when we can do it ourselves.”"
       ],
       "post": "posts/techcrunch-ai-will-get-cheaper-to-use-and-2026-12-29.html"
-    },
-    {
-      "title": "From hacking scandals to death threats to mathocalypse: a look back at 2026 in AI – T J Thomson, Daniel Angus, Elif Buse Doyuran, Julian Thomas",
-      "link": "https://inforrm.org/2026/12/29/from-hacking-scandals-to-death-threats-to-mathocalypse-a-look-back-at-2026-in-ai-t-j-thomson-daniel-angus-elif-buse-doyuran-julian-thomas/",
-      "source": "Inforrm's Blog",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 15:41:04 GMT",
-      "excerpt": "",
-      "body": [
-        "2026 was a whirlwind year for generative artificial intelligence (AI). We saw increasing AI capabilities and a growing presence in life and work , but also increasing unease about the spread of this technology.",
-        "The reasons for this unease include anger around data centres and a lack of confidence in governments, businesses and big tech companies to use the technology safely and responsibly.",
-        "Here’s a recap of key events that happened this year – and a little bit of speculation on what’s to come in 2027.",
-        "February saw considerable excitement around OpenClaw and Moltbook . The former is a tool for creating personal AI agents. The latter is a social media platform designed for agents to interact with other agents. No humans allowed.",
-        "Much of the fascination centred on what AI might get up to if left on its own. This kind of experimentation isn’t new. In 1972, the world’s first chatbot, ELIZA, was paired with another chatbot, PARRY, for a simulated doctor–patient conversation .",
-        "Our fascination with bots often centres on how convincingly they can imitate human behaviour. But this narrow focus can overlook the many other creative ways we might design and implement these technologies.",
-        "What’s significant about OpenClaw and Moltbook was not the idea of machines talking to each other. It was about how widespread AI agents have become.",
-        "March: Sora falls victim to a volatile landscape",
-        "OpenAI, the company behind ChatGPT, announced its text-to-video product, Sora, would be discontinued by April.",
-        "In 2024, Sora made headlines around the world for its ability to generate realistic AI videos. The discontinuation was driven, in part, by misinformation concerns . But OpenAI also needed to concentrate resources on core model development.",
-        "The standalone Sora mobile app only lasted seven months, which underscores how volatile and fast-paced the generative AI landscape can be.",
-        "More and more AI companies are offering synthetic audiovisual media generation services. This is despite research showing audiences are unnerved by photorealistic AI ."
-      ],
-      "post": "posts/inforrm-from-hacking-scandals-to-death-threats-to-2026-12-29.html"
     },
     {
       "title": "Sony Yanks AI-Generated 'Demon Slayer' Movie Hours After YouTube Post Saw 1 Million Views",
@@ -546,27 +564,6 @@
       "post": "posts/ibtimes-for-fun-while-we-wait-demon-slayer-2026-12-29.html"
     },
     {
-      "title": "YouArt AI Video Speeds Up Blender Shot Previews",
-      "link": "https://www.remio.ai/articles/youart-ai-video-speeds-up-blender-shot-previews",
-      "source": "remio",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 13:38:17 GMT",
-      "excerpt": "YouArt AI video turns Blender frames into faster shot previews, according to a creator",
-      "body": [
-        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
-        "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
-        "YouArt AI video shortened a Blender door-shot test to under 4 minutes 42 seconds, according to creator @aiwarts, against an estimated 83-plus-minute rendering baseline. The comparison has an important limit: the generated video was 1080p, while the conventional estimate covered frame-by-frame 4K rendering. The creator also reported visual errors, including dark water becoming stone slabs.",
-        "In a December 28, 2026 post, the creator described keeping camera placement and movement in Blender, then using YouArt’s desktop application to generate intermediate images. The approaches were endpoint-frame interpolation, which generates footage between supplied opening and closing images, and preview-video repainting, which generates a revised appearance from existing footage.",
-        "The practical contest is between faster visual decisions and dependable scene fidelity, meaning preservation of the intended objects, materials, and spatial relationships. The author still returned to Blender for critical final shots. That makes this a report about accelerating previews, rather than evidence that AI has replaced conventional rendering.",
-        "The workflow changes which images need expensive rendering before a creator can judge a shot. Blender remains responsible for staging the scene and establishing camera movement. YouArt supplies generated intermediate footage, letting the author inspect an approximation without calculating every final-quality frame.",
-        "According to the creator’s Blender-to-YouArt test , the first approach starts with images representing the beginning and end of a shot. Those images give the video model visual boundaries. The model then generates what happens between them, rather than receiving a fully rendered sequence.",
-        "This preserves an important piece of authorship: the creator decides where the camera starts and finishes inside a controllable scene. However, the generated passage between those positions remains an interpretation. Matching the endpoints does not establish that every intervening object, reflection, or camera position matches Blender.",
-        "The second approach starts with a preview video, a cheaper visual representation of the planned shot. YouArt redraws that footage into a more finished-looking result. Compared with endpoints alone, a moving reference supplies information throughout the shot, including the intended progression of framing and movement.",
-        "These are related approaches, but they offer different constraints. Endpoint generation gives the model relatively sparse evidence about the middle of the sequence. Preview-video repainting supplies a continuous reference, although the generated appearance can still depart from the underlying scene."
-      ],
-      "post": "posts/remio-youart-ai-video-speeds-up-blender-shot-2026-12-29.html"
-    },
-    {
       "title": "How AI Is Changing the Way People Create Videos",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50aVpvcS1Ia1pWMkdSekNsQWEtbEhYUmVZbDlnbkdVRXZYRzlSWUtHVG9zQVZLZlpmeFhzZUNmZnhzZ1hJaHl2NmZlLWZ2b1loZkJBMVEyTjNoLWhWdXZfVjV2NXFack1Vc3c?oc=5",
       "source": "shattered.io",
@@ -670,14 +667,6 @@
         "Ezjie's film gave fans an unofficial animated interpretation of the manga's ending before the official adaptation reached that part of the story. However, there is no evidence that the production caused financial losses for Sony or the franchise."
       ],
       "post": "posts/techtimes-sony-takes-down-103-minute-demon-slayer-2026-12-29.html"
-    },
-    {
-      "title": "Google Genie 4: How Text Prompts Turn Into Navigable Virtual Worlds - Joy-Pup",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVUE4aHBfQm1PLUFGMGxPRVhveWxoaWpJR1ZwWnNoMW1xaEpzNWFlVWUxVXkwdm1UXzBUX1U0SkFUdmlsZThkRnppZEM5cV8xZXpXVnpGLVI1elNlZE1pLTJJSEp0a1BxcG9SZGM5ZVVkSDRUZ3Bfa3NLVjFObndYOWZuRkVfODdEb3lEdVBYRkNaZ25LOWtSVHBFM1NfalNDalE?oc=5",
-      "source": "Joy-Pup",
-      "category": "ai",
-      "date": "Tue, 29 Dec 2026 10:26:38 GMT",
-      "excerpt": "Google Genie 4: How Text Prompts Turn Into Navigable Virtual Worlds Joy-Pup"
     }
   ]
 }
