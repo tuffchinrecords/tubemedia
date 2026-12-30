@@ -7,8 +7,19 @@
         <news:name>Tube Media</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-30T05:32:25.000Z</news:publication_date>
+      <news:publication_date>2026-12-30T05:30:01.000Z</news:publication_date>
       <news:title>YouTube Shorts thumbnail: how to upload your own cover</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/remio-sand-ai-releases-magi-2-open-weights-2026-12-30.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T03:34:24.000Z</news:publication_date>
+      <news:title>Sand AI Releases MAGI-2 Open Weights</news:title>
     </news:news>
   </url>
   <url>
@@ -221,6 +232,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/shattered-magi-2-open-weights-482b-video-model-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T16:50:39.000Z</news:publication_date>
+      <news:title>MAGI-2 Open Weights: 482B Video Model Needs 8 GPUs</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/dancehall/posts/news-shatta-wale-says-las-las-we-all-go-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -284,17 +306,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T15:45:00.000Z</news:publication_date>
       <news:title>AI will get cheaper to use, and pricier to build, in 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/inforrm-from-hacking-scandals-to-death-threats-to-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T15:41:04.000Z</news:publication_date>
-      <news:title>From hacking scandals to death threats to mathocalypse: a look back at 2026 in AI – T J Thomson, Daniel Angus, Elif Buse Doyuran, Julian Thomas</news:title>
     </news:news>
   </url>
   <url>
@@ -449,17 +460,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T13:39:28.000Z</news:publication_date>
       <news:title>MrBeast’s Squid Game Video Made $3.70 per 1,000 Views. That Is Not a Creator Benchmark</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/remio-youart-ai-video-speeds-up-blender-shot-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T13:38:17.000Z</news:publication_date>
-      <news:title>YouArt AI Video Speeds Up Blender Shot Previews</news:title>
     </news:news>
   </url>
   <url>
