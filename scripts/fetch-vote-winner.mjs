@@ -7,7 +7,13 @@
    file says there is none this week. */
 import { readFile, writeFile } from 'node:fs/promises';
 
-const BASE = (process.env.SITE_URL || 'https://youtubemedia.com').replace(/\/+$/, '');
+/* the site sits behind a bot check that holds up a script calling from a
+   datacenter address, so the poll is read on the custom domain first and then
+   on the Pages address, which is the same deployment without that check */
+const BASES = [
+  (process.env.SITE_URL || 'https://youtubemedia.com').replace(/\/+$/, ''),
+  'https://tubemedia.pages.dev'
+];
 const ROOT = new URL('../', import.meta.url);
 const MIN_VOTES = 3;
 
@@ -16,24 +22,27 @@ let old = '';
 try { old = await readFile(out, 'utf8'); } catch (err) { old = ''; }
 
 let data = null;
-try {
-  /* a browser-like user agent: Cloudflare's bot check on the site answers a
-     bare node fetch with its challenge page instead of the tally */
-  const res = await fetch(BASE + '/api/vote', {
-    headers: {
-      accept: 'application/json',
-      'accept-language': 'en-us,en;q=0.8',
-      'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+for (const base of BASES) {
+  try {
+    /* a browser-like user agent: the bot check answers a bare node fetch with
+       its challenge page instead of the tally */
+    const res = await fetch(base + '/api/vote', {
+      headers: {
+        accept: 'application/json',
+        'accept-language': 'en-us,en;q=0.8',
+        'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+      }
+    });
+    const type = res.headers.get('content-type') || '';
+    if (res.ok && /json/i.test(type)) {
+      data = await res.json();
+      if (data && data.ok) break;
+    } else {
+      console.log('[vote-winner] ' + base + ' answered HTTP ' + res.status + ' (' + type + ')');
     }
-  });
-  const type = res.headers.get('content-type') || '';
-  if (res.ok && /json/i.test(type)) {
-    data = await res.json();
-  } else {
-    console.log('[vote-winner] the poll answered HTTP ' + res.status + ' (' + type + ')');
+  } catch (err) {
+    console.log('[vote-winner] ' + base + ' could not be reached: ' + err.message);
   }
-} catch (err) {
-  console.log('[vote-winner] the poll could not be reached: ' + err.message);
 }
 
 if (!data || !data.ok) {

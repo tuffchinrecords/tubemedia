@@ -215,7 +215,7 @@ for (const p of pages) {
   if (!scriptRe.test(html)) {
     /* an old address that only redirects, and the standalone embed table other
        sites iframe, carry no app script of their own */
-    if (/http-equiv="refresh"/i.test(html) || !/<script\b/i.test(html)) continue;
+    if (/http-equiv="refresh"/i.test(html) || p.rel === 'dancehall/artist-100-embed.html' || !/<script\b/i.test(html)) continue;
     throw new Error('no app script in ' + p.rel);
   }
   html = html.replace(scriptRe, '<script src="' + prefix + 'js/' + bundle + '.js" defer></script>');

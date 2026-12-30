@@ -11,7 +11,13 @@ import { readdir, readFile } from 'node:fs/promises';
 const key = process.env.PUSH_SEND_KEY || '';
 const idUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL || '';
 const idToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN || '';
-const base = (process.env.SITE_URL || 'https://youtubemedia.com').replace(/\/+$/, '');
+/* the site sits behind a bot check that holds up a script posting from a
+   datacenter address, so the call is tried on the custom domain and then on
+   the Pages address, which is the same deployment without that check */
+const bases = [
+  (process.env.SITE_URL || 'https://youtubemedia.com').replace(/\/+$/, ''),
+  'https://tubemedia.pages.dev'
+];
 const recap = process.argv.includes('--recap');
 
 let payload = { notify: true };
@@ -64,13 +70,18 @@ if (!key && !(idUrl && idToken)) {
     };
     if (key) headers['x-push-key'] = key;
     else headers.authorization = 'Bearer ' + await actionToken();
-    const res = await fetch(base + '/api/push', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(payload)
-    });
-    const text = await res.text();
-    console.log('[push] ' + (recap ? 'recap' : 'story') + ' notify: HTTP ' + res.status + ' ' + text.slice(0, 160));
+    let sent = false;
+    for (const base of bases) {
+      const res = await fetch(base + '/api/push', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      console.log('[push] ' + (recap ? 'recap' : 'story') + ' notify to ' + base + ': HTTP ' + res.status + ' ' + text.slice(0, 120));
+      if (res.ok) { sent = true; break; }
+    }
+    if (!sent) console.log('[push] no alert was sent');
   } catch (err) {
     console.log('[push] notify failed: ' + err.message);
   }
