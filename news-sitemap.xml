@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://youtubemedia.com/news/posts/ca-bbno-launches-petition-to-regulate-and-filter-2026-12-30.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T00:11:15.000Z</news:publication_date>
+      <news:title>bbno$ Launches Petition to Regulate and Filter AI Music on Streaming Services</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/techcrunch-meta-has-been-selling-a-sunny-story-2026-12-30.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T00:02:26.000Z</news:publication_date>
+      <news:title>Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/techcrunch-we-dug-we-pestered-we-published-our-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T23:23:56.000Z</news:publication_date>
+      <news:title>We dug, we pestered, we published: our favorite scoops of 2026</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/theverge-meta-s-ai-chief-called-humans-stupid-2026-12-29.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T23:02:50.000Z</news:publication_date>
+      <news:title>Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/searchenginejournal-google-confirms-gemini-code-theft-and-anti-2026-12-29.html</loc>
     <news:news>
       <news:publication>
@@ -540,58 +584,14 @@
     </news:news>
   </url>
   <url>
-    <loc>https://youtubemedia.com/news/posts/thehypemagazine-7-best-sites-to-buy-youtube-watch-2026-12-29.html</loc>
+    <loc>https://youtubemedia.com/news/posts/techjuice-meta-launches-updated-creator-dashboard-on-web-2026-12-29.html</loc>
     <news:news>
       <news:publication>
         <news:name>Tube Media</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-29T05:50:06.000Z</news:publication_date>
-      <news:title>7 Best Sites to Buy YouTube Watch Hours in 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/pw-ai-video-creator-course-fees-pw-skills-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T05:23:15.000Z</news:publication_date>
-      <news:title>AI Video Creator Course Fees: PW Skills Price, Inclusions and Tool Costs</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/tekedia-how-generative-ai-is-transforming-the-future-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T05:22:27.000Z</news:publication_date>
-      <news:title>How Generative AI Is Transforming the Future of Digital Content Creation</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/everything-pr-creator-product-failures-panels-cameo-and-rich-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T05:12:00.000Z</news:publication_date>
-      <news:title>Creator Product Failures: Panels, Cameo and Rich Sparkle - Everything-PR</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/techjuice-youtube-tests-shorts-bonus-program-tied-to-2026-12-25.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T04:16:18.000Z</news:publication_date>
-      <news:title>YouTube Tests Shorts Bonus Program Tied to Upload Streaks</news:title>
+      <news:publication_date>2026-12-29T06:56:55.000Z</news:publication_date>
+      <news:title>Meta Launches Updated Creator Dashboard on Web</news:title>
     </news:news>
   </url>
   <url>
@@ -757,50 +757,6 @@
       </news:publication>
       <news:publication_date>2026-12-28T01:35:11.000Z</news:publication_date>
       <news:title>Beenie Man Reveals His New Christmas Song: Dancehall Meets Soca!</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/voxtrendy-vybz-kartel-god-time-2026-album-mp3-download-2026-12-27.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T00:00:00.000Z</news:publication_date>
-      <news:title>Vybz Kartel - God &amp; Time | 2026 Album | MP3 Download</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/www2-hugel-solto-fr-jamaican-bam-bam-2026-12-24.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T00:00:00.000Z</news:publication_date>
-      <news:title>HUGEL &amp; SOLTO (FR) – Jamaican (Bam Bam)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/www2-hugel-jamaican-bam-bam-2026-12-27.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T00:00:00.000Z</news:publication_date>
-      <news:title>Hugel – Jamaican (Bam Bam)</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/www2-alkaline-nice-easy-2026-12-25.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T00:00:00.000Z</news:publication_date>
-      <news:title>ALKALINE – Nice &amp; Easy</news:title>
     </news:news>
   </url>
 </urlset>
