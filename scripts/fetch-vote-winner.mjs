@@ -17,9 +17,24 @@ try { old = await readFile(out, 'utf8'); } catch (err) { old = ''; }
 
 let data = null;
 try {
-  const res = await fetch(BASE + '/api/vote', { headers: { accept: 'application/json' } });
-  if (res.ok) data = await res.json();
-} catch (err) { data = null; }
+  /* a browser-like user agent: Cloudflare's bot check on the site answers a
+     bare node fetch with its challenge page instead of the tally */
+  const res = await fetch(BASE + '/api/vote', {
+    headers: {
+      accept: 'application/json',
+      'accept-language': 'en-us,en;q=0.8',
+      'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+    }
+  });
+  const type = res.headers.get('content-type') || '';
+  if (res.ok && /json/i.test(type)) {
+    data = await res.json();
+  } else {
+    console.log('[vote-winner] the poll answered HTTP ' + res.status + ' (' + type + ')');
+  }
+} catch (err) {
+  console.log('[vote-winner] the poll could not be reached: ' + err.message);
+}
 
 if (!data || !data.ok) {
   console.log('[vote-winner] the poll could not be read — no winner written');

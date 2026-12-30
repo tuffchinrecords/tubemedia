@@ -21,8 +21,9 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
         with:
-          # two commits, so the step below can see what this run changed
-          fetch-depth: 2
+          # full history: the step below reads the last two commits, and the
+          # commit step merges and pushes while other bots do the same
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4

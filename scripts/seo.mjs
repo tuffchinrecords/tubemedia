@@ -45,6 +45,7 @@ const GUIDES = [
 const SITE_LINKS = [
   ['dancehall/index.html', 'Dancehall timeline'],
   ['search.html', 'Search'],
+  ['web.html', 'Web search'],
   ['links.html', 'Links page'],
   ['answers.html', 'Answers'],
   ['editorial.html', 'Editorial standards'],
@@ -579,6 +580,9 @@ for (const rel of files) {
   /* an old address that only redirects to the current page stays bare: no
      script, no schema, nothing for a crawler to read on the way through */
   if (/http-equiv="refresh"/i.test(html)) continue;
+  /* the embeddable chart table is a standalone page with inline styles and no
+     script: other sites iframe it, so the SEO pass leaves it exactly as built */
+  if (rel === 'dancehall/artist-100-embed.html') continue;
   const notFound = /data-page="not-found"/.test(html);
   const prefix = notFound ? '/' : '../'.repeat(Math.max(0, rel.split('/').length - 1));
   html = addLinks(html, 'Tools', TOOLS, prefix, null);
@@ -598,7 +602,8 @@ for (const rel of files) {
   };
   html = ensureHead(html, rel);
   html = ensureSchema(html, rel);
-  html = ensureAdsense(html);
+  /* the web search page carries no ad code, so a search stays off the record */
+  if (rel !== 'web.html') html = ensureAdsense(html);
   html = ensureVerify(html);
   html = ensureByline(html, rel);
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;

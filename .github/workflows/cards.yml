@@ -17,6 +17,9 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
+        with:
+          # full history: the commit step merges and pushes while other bots do the same
+          fetch-depth: 0
 
       - name: Install rsvg-convert
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin

@@ -55,7 +55,13 @@ if (!key && !(idUrl && idToken)) {
   console.log('[push] no send key and no Actions ID token — no background alert sent');
 } else {
   try {
-    const headers = { 'content-type': 'application/json' };
+    /* the same browser-like agent the site's bot check expects from a script */
+    const headers = {
+      'content-type': 'application/json',
+      accept: 'application/json',
+      'accept-language': 'en-us,en;q=0.8',
+      'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+    };
     if (key) headers['x-push-key'] = key;
     else headers.authorization = 'Bearer ' + await actionToken();
     const res = await fetch(base + '/api/push', {

@@ -858,6 +858,24 @@ const main = async () => {
     pagesByHeadline.set(head, file);
   }
   let postCount = 0;
+  /* titles are cut to fit beside the site name; two stories that cut the same
+     way keep their last words, so no two pages end up with one title */
+  const usedTitles = new Set();
+  const titleKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const uniqueTitle = (title) => {
+    let pick = shorten(title, 46);
+    if (!usedTitles.has(titleKey(pick))) { usedTitles.add(titleKey(pick)); return pick; }
+    const words = String(title || '').replace(/\s+/g, ' ').trim().split(' ');
+    if (words.length > 2) {
+      const alt = (shorten(words.slice(0, -1).join(' '), 34) + ' ' + shorten(words.slice(-1).join(' '), 11)).trim();
+      if (!usedTitles.has(titleKey(alt))) { usedTitles.add(titleKey(alt)); return alt; }
+    }
+    for (let n = 2; n < 20; n += 1) {
+      const alt = shorten(title, 41) + ' ' + n;
+      if (!usedTitles.has(titleKey(alt))) { usedTitles.add(titleKey(alt)); return alt; }
+    }
+    return pick;
+  };
   for (const item of lineup) {
     const file = postFile.get(item);
     /* four more stories from the timeline, the publisher's own first */
@@ -998,7 +1016,7 @@ const main = async () => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(shorten(item.title, 46))} | Tube Media Dancehall</title>
+<title>${esc(uniqueTitle(item.title))} | Tube Media Dancehall</title>
 <meta name="description" content="${desc}">
 <meta name="keywords" content="${esc([item.title, item.source || 'dancehall', 'dancehall news', 'dancehall today', 'reggae news', 'tube media'].filter(Boolean).join(', ').toLowerCase().slice(0, 220))}">
 <link rel="canonical" href="${url}">
