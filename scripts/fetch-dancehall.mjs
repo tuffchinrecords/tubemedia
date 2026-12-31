@@ -69,18 +69,35 @@ const PROMO = {
 };
 const PROMO_EVERY = 6;
 
-const decode = (s) =>
-  String(s || '')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0*39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#x0*27;/gi, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, num) => String.fromCodePoint(parseInt(num, 10)))
-    .replace(/&amp;/g, '&');
+/* the named entities publishers write in their pages, so a headline or a
+   paragraph does not reach the page with "&rsquo;" spelled out in it */
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', sbquo: '‚', bdquo: '„',
+  mdash: '—', ndash: '–', hellip: '…', bull: '•', middot: '·',
+  copy: '©', reg: '®', trade: '™', deg: '°', euro: '€', pound: '£', yen: '¥', cent: '¢',
+  laquo: '«', raquo: '»', lsaquo: '‹', rsaquo: '›', times: '×', divide: '÷',
+  sect: '§', para: '¶', dagger: '†', Dagger: '‡', permil: '‰',
+  eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë',
+  aacute: 'á', agrave: 'à', acirc: 'â', auml: 'ä', aring: 'å', atilde: 'ã',
+  iacute: 'í', igrave: 'ì', icirc: 'î', iuml: 'ï',
+  oacute: 'ó', ograve: 'ò', ocirc: 'ô', ouml: 'ö', otilde: 'õ', oslash: 'ø',
+  uacute: 'ú', ugrave: 'ù', ucirc: 'û', uuml: 'ü',
+  ntilde: 'ñ', ccedil: 'ç', szlig: 'ß', aelig: 'æ'
+};
+const decodeOnce = (s) => String(s || '')
+  .replace(/&#x([0-9a-f]+);/gi, (m, hex) => { try { return String.fromCodePoint(parseInt(hex, 16)); } catch (err) { return m; } })
+  .replace(/&#(\d+);/g, (m, num) => { try { return String.fromCodePoint(parseInt(num, 10)); } catch (err) { return m; } })
+  .replace(/&([a-zA-Z][a-zA-Z0-9]{1,9});/g, (m, name) => (Object.prototype.hasOwnProperty.call(ENTITIES, name) ? ENTITIES[name] : m));
+const decode = (s) => {
+  let out = String(s || '');
+  for (let i = 0; i < 3; i += 1) {
+    const next = decodeOnce(out);
+    if (next === out) break;
+    out = next;
+  }
+  return out;
+};
 
 const stripHtml = (s) => {
   let out = String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
@@ -951,7 +968,7 @@ const main = async () => {
     const fallback = item.promo
       ? ('A release from our own label, ' + PROMO.name + ' — the video plays above.')
       : ((item.source || 'The publisher') + ' ran this story — the report is below.');
-    const teaser = fullText ? item.body : [taster || fallback];
+    const teaser = (fullText ? item.body : [taster || fallback]).map((p) => decode(String(p || '')));
     const url = 'https://youtubemedia.com/dancehall/posts/' + file;
     const title = esc(item.title || 'Story');
     const source = esc(item.source || 'Wire');
@@ -1409,6 +1426,13 @@ ${scriptRoot}
   }
 
   const out = { generatedAt: new Date().toISOString(), items: lineup };
+  /* the feed carries characters, not markup entities */
+  for (const it of out.items) {
+    if (it.title) it.title = decode(it.title);
+    if (it.excerpt) it.excerpt = decode(it.excerpt);
+    if (it.summary) it.summary = decode(it.summary);
+    if (Array.isArray(it.body)) it.body = it.body.map((p) => decode(p));
+  }
   await writeFile(new URL('../dancehall.json', import.meta.url), JSON.stringify(out, null, 2) + '\n', 'utf8');
   console.log(`[dancehall] wrote ${lineup.length} items to dancehall.json`);
 

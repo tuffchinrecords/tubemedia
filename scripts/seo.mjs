@@ -414,6 +414,25 @@ function addHeadTag(html, marker, tag) {
   return html.slice(0, at) + tag + '\n' + html.slice(at);
 }
 
+/* an entity left in a page's text — double-escaped by a wire ("&amp;rsquo;")
+   or written as it came (&rsquo;) — reads as markup in the paragraph or the
+   meta description: the character itself goes in its place */
+const PAGE_ENTITIES = { rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', sbquo: '‚', bdquo: '„', mdash: '—', ndash: '–', hellip: '…', nbsp: ' ', trade: '™', copy: '©', reg: '®', middot: '·', bull: '•' };
+function fixEntities(html) {
+  const named = (name) => (Object.prototype.hasOwnProperty.call(PAGE_ENTITIES, String(name).toLowerCase()) ? PAGE_ENTITIES[String(name).toLowerCase()] : null);
+  const numeric = (num) => {
+    try {
+      const code = /^#x/i.test(num) ? parseInt(num.slice(2), 16) : parseInt(num.slice(1), 10);
+      return String.fromCodePoint(code);
+    } catch (err) { return null; }
+  };
+  return html
+    .replace(/&amp;(#\d+|#x[0-9a-f]+);/gi, (m, num) => numeric(num) || m)
+    .replace(/&amp;([a-z]{2,12});/gi, (m, name) => { const ch = named(name); return ch === null ? m : ch; })
+    .replace(/&(#\d+|#x[0-9a-f]+);/gi, (m, num) => numeric(num) || m)
+    .replace(/&([a-z]{2,12});/gi, (m, name) => { const ch = named(name); return ch === null ? m : ch; });
+}
+
 function ensureHead(html, rel) {
   const notFound = /data-page="not-found"/.test(html);
   const url = pageUrlOf(rel);
@@ -704,6 +723,7 @@ for (const rel of files) {
   html = ensureVerify(html);
   html = ensureCritical(html);
   html = ensureByline(html, rel);
+  html = fixEntities(html);
   /* every address the page names for itself or the site uses the clean form */
   html = cleanPageUrls(html, rel);
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;

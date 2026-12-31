@@ -96,18 +96,35 @@ const FEEDS = [
 const MAX_ITEMS = 60;
 const EXCERPT_LENGTH = 190;
 
-const decode = (s) =>
-  String(s || '')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0*39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&#x0*27;/gi, "'")
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, num) => String.fromCodePoint(parseInt(num, 10)))
-    .replace(/&amp;/g, '&');
+/* the named entities publishers write in their pages, so a headline or a
+   paragraph does not reach the page with "&rsquo;" spelled out in it */
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', sbquo: '‚', bdquo: '„',
+  mdash: '—', ndash: '–', hellip: '…', bull: '•', middot: '·',
+  copy: '©', reg: '®', trade: '™', deg: '°', euro: '€', pound: '£', yen: '¥', cent: '¢',
+  laquo: '«', raquo: '»', lsaquo: '‹', rsaquo: '›', times: '×', divide: '÷',
+  sect: '§', para: '¶', dagger: '†', Dagger: '‡', permil: '‰',
+  eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë',
+  aacute: 'á', agrave: 'à', acirc: 'â', auml: 'ä', aring: 'å', atilde: 'ã',
+  iacute: 'í', igrave: 'ì', icirc: 'î', iuml: 'ï',
+  oacute: 'ó', ograve: 'ò', ocirc: 'ô', ouml: 'ö', otilde: 'õ', oslash: 'ø',
+  uacute: 'ú', ugrave: 'ù', ucirc: 'û', uuml: 'ü',
+  ntilde: 'ñ', ccedil: 'ç', szlig: 'ß', aelig: 'æ'
+};
+const decodeOnce = (s) => String(s || '')
+  .replace(/&#x([0-9a-f]+);/gi, (m, hex) => { try { return String.fromCodePoint(parseInt(hex, 16)); } catch (err) { return m; } })
+  .replace(/&#(\d+);/g, (m, num) => { try { return String.fromCodePoint(parseInt(num, 10)); } catch (err) { return m; } })
+  .replace(/&([a-zA-Z][a-zA-Z0-9]{1,9});/g, (m, name) => (Object.prototype.hasOwnProperty.call(ENTITIES, name) ? ENTITIES[name] : m));
+const decode = (s) => {
+  let out = String(s || '');
+  for (let i = 0; i < 3; i += 1) {
+    const next = decodeOnce(out);
+    if (next === out) break;
+    out = next;
+  }
+  return out;
+};
 
 const stripHtml = (s) => {
   let out = String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
@@ -552,6 +569,7 @@ const main = async () => {
       const tail = ' Reported by ' + (it.source || 'the wire') + ' — read the full story on Tube Media, with a link to the publisher.';
       summary = (summary.trim() + (extra && extra !== summary.trim() ? ' ' + extra : '') + tail).slice(0, 155).trim();
     }
+    summary = decode(summary).replace(/\s+/g, ' ').trim();
     const others = items.filter((o) => o !== it && o.post && o.post !== it.post
       && (o.category || 'creator') === (it.category || 'creator')).slice(0, 4);
     const picks = others.length ? others : items.filter((o) => o !== it && o.post && o.post !== it.post).slice(0, 4);
@@ -610,7 +628,7 @@ const main = async () => {
         }
       ]
     }).replace(/</g, '\\u003c');
-    const bodyHtml = it.body.map((p) => '        <p>' + escHtml(p) + '</p>').join('\n');
+    const bodyHtml = it.body.map((p) => '        <p>' + escHtml(decode(p)) + '</p>').join('\n');
     const pageHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -904,6 +922,12 @@ ${footerOne}
     generatedAt: new Date().toISOString(),
     items
   };
+  /* the feed carries characters, not markup entities */
+  for (const it of out.items) {
+    if (it.title) it.title = decode(it.title);
+    if (it.excerpt) it.excerpt = decode(it.excerpt);
+    if (Array.isArray(it.body)) it.body = it.body.map((p) => decode(p));
+  }
 
   await writeFile(new URL('../news.json', import.meta.url), JSON.stringify(out, null, 2) + '\n', 'utf8');
   console.log(`[news] wrote ${items.length} items to news.json`);
