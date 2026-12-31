@@ -60,8 +60,9 @@ const ask = async (url) => {
         signal: AbortSignal.timeout(TIMEOUT_MS)
       });
       try { if (res.body && res.body.cancel) await res.body.cancel(); } catch (e) { /* nothing to drain */ }
-      /* a site that refuses HEAD or bot-checks the request gets one plain GET */
-      if (method === 'HEAD' && [400, 401, 403, 405, 429, 501, 503].includes(res.status)) continue;
+      /* a site that refuses HEAD or bot-checks the request gets one plain GET;
+         a 404 on HEAD is asked again with GET before it is called gone */
+      if (method === 'HEAD' && [400, 401, 403, 404, 405, 410, 429, 501, 503].includes(res.status)) continue;
       return { status: res.status };
     } catch (err) {
       if (method === 'HEAD') continue;

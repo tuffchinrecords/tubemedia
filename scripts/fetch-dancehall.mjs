@@ -227,6 +227,44 @@ const fetchArticleBody = async (url) => {
   };
 };
 
+/* a link a reader can open. When the publisher's article address could not be
+   found, the story points at the publisher's own search for its headline, or
+   at their front page when the search cannot be asked — and an address that
+   does not answer at all is left out rather than shown broken */
+const linkOk = async (url) => {
+  const ask = async (method) => {
+    const res = await fetch(url, {
+      method,
+      redirect: 'follow',
+      headers: { 'user-agent': BROWSER_UA, accept: 'text/html,application/xhtml+xml,*/*;q=0.8' },
+      signal: AbortSignal.timeout(10000)
+    });
+    try { if (res.body && res.body.cancel) await res.body.cancel(); } catch (err) { /* nothing to drain */ }
+    return res.status;
+  };
+  for (const method of ['GET', 'HEAD']) {
+    try {
+      const status = await ask(method);
+      if (method === 'GET' && (status === 405 || status === 501)) continue;
+      return (status >= 200 && status < 400) || status === 401 || status === 403 || status === 429;
+    } catch (err) { /* try the other method, then say no */ }
+  }
+  return false;
+};
+const fallbackLinks = new Map();
+const fallbackFor = async (site, title) => {
+  const base = String(site || '').replace(/\/+$/, '');
+  if (!isHttp(base)) return null;
+  const key = base + '|' + String(title || '');
+  if (fallbackLinks.has(key)) return fallbackLinks.get(key);
+  let out = null;
+  const search = base + '/?s=' + encodeURIComponent(title || '');
+  if (await linkOk(search)) out = { url: search, search: true };
+  else if (await linkOk(base + '/')) out = { url: base + '/', search: false };
+  fallbackLinks.set(key, out);
+  return out;
+};
+
 /* a Google News link wraps the publisher's address: find it in the page, then
    read the story from the publisher so the card can show it and link there */
 const ASSET = /\.(?:jpe?g|png|gif|webp|svg|ico|css|js|json|xml|woff2?|ttf|mp4|webm)$/i;
@@ -292,15 +330,21 @@ const decodeGoogleId = async (id, html) => {
 };
 
 const resolveGoogleNews = async (url) => {
-  const res = await fetch(url, {
-    headers: {
-      'user-agent': BROWSER_UA,
-      accept: 'text/html,application/xhtml+xml'
-    },
-    redirect: 'follow',
-    signal: AbortSignal.timeout(12000)
-  });
-  if (!res.ok) return { link: url, body: [] };
+  let res = null;
+  for (let attempt = 0; attempt < 2 && !res; attempt += 1) {
+    try {
+      const got = await fetch(url, {
+        headers: {
+          'user-agent': BROWSER_UA,
+          accept: 'text/html,application/xhtml+xml'
+        },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(12000)
+      });
+      if (got.ok) res = got;
+    } catch (err) { res = null; }
+  }
+  if (!res) return { link: url, body: [] };
   const html = await res.text();
   let target = '';
   if (res.url && !/news\.google\.com/i.test(res.url)) target = res.url;
@@ -978,18 +1022,23 @@ const main = async () => {
        search for the headline instead of to a page Google may block */
     let readLink = item.link;
     let viaSearch = false;
+    let noLink = false;
     if (!item.promo && /news\.google\.com/i.test(item.link || '')) {
-      const site = String(item.site || '').replace(/\/+$/, '');
-      if (site) {
-        readLink = site + '/?s=' + encodeURIComponent(item.title || '');
-        viaSearch = true;
+      const picked = item.site ? await fallbackFor(item.site, item.title) : null;
+      if (picked) {
+        readLink = picked.url;
+        viaSearch = !!picked.search;
+      } else {
+        noLink = true;
       }
     }
     const credit = item.promo
       ? '<p class="dh-post-credit">Watch it on <a href="' + esc(item.link) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a></p>'
-      : viaSearch
-        ? '<p class="dh-post-credit">Find this story on <a href="' + esc(readLink) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>'
-        : '<p class="dh-post-credit">Read the full story at <a href="' + esc(readLink) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>';
+      : noLink
+        ? '<p class="dh-post-credit">This story is from ' + source + '.</p>'
+        : viaSearch
+          ? '<p class="dh-post-credit">Find this story on <a href="' + esc(readLink) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>'
+          : '<p class="dh-post-credit">Read the full story at <a href="' + esc(readLink) + '" target="_blank" rel="noopener noreferrer">' + source + ' ↗</a></p>';
     const social = item.image ? lightUrl(item.image, 1200, 630, 72)
       : video ? lightUrl(poster, 1200, 630, 72)
       : 'https://youtubemedia.com/images/og/tube-media.png';
