@@ -73,8 +73,11 @@ for (const rel of files) {
     if (one) paras.push(one);
   }
   const excerpt = paras.join(' ').slice(0, 420);
+  /* the clean address Cloudflare Pages serves the page at, so a click from
+     the search results lands on it without a redirect */
+  const clean = (p) => (/index\.html$/.test(p) ? '/' + p.replace(/index\.html$/, '') : '/' + p.replace(/\.html$/, ''));
   pages.push({
-    u: '/' + rel,
+    u: clean(rel),
     t: title,
     h: heading,
     d: description.slice(0, 190),
