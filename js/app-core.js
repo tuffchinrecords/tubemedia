@@ -332,6 +332,41 @@
 
 
 
+  /* the privacy page: the cookie choice can be changed as easily as it is
+     made — the same two answers the consent mode reads at load, and the page
+     reloads so ads and analytics start again from the new one */
+  const initConsentChoice = () => {
+    if (document.body.dataset.page !== 'privacy') return;
+    const host = document.getElementById('cookie-choice');
+    if (!host) return;
+    let current = '';
+    try { current = localStorage.getItem('tm_consent') || ''; } catch (e) { /* ignore */ }
+    const note = document.createElement('p');
+    note.className = 'form-note';
+    note.textContent = current === 'all'
+      ? 'Your choice right now: all cookies for ads and analytics.'
+      : current === 'essential'
+        ? 'Your choice right now: essential only — ads are shown, not personalised.'
+        : 'No choice saved yet: ads are shown without personalisation where a choice is asked for first, and analytics runs without cookies.';
+    host.appendChild(note);
+    const row = document.createElement('div');
+    row.className = 'link-grid';
+    const pick = (label, value) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn--sm';
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        try { localStorage.setItem('tm_consent', value); } catch (e) { return; }
+        try { location.reload(); } catch (e) { /* the choice is saved all the same */ }
+      });
+      return b;
+    };
+    row.appendChild(pick('Allow ads and analytics cookies', 'all'));
+    row.appendChild(pick('Essential only', 'essential'));
+    host.appendChild(row);
+  };
+
   /* ---------------- embed ----------------
      a tool in someone else's page opens at ?embed=1 with the header, footer
      and ads hidden; on the tool page itself an embed snippet is added to copy */
@@ -2523,6 +2558,7 @@
      further down the page, or that only matters once a reader acts, waits for
      the first paint to finish */
   initSiteLinks();
+  initConsentChoice();
   initTranslate();
   initAlerts();
   initMotion();
