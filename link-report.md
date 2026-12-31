@@ -1,6 +1,6 @@
 # Outbound link check — 2026-12-31
 
-Checked 362 external links across 533 pages: 325 answered, 30 refused an automated check (login wall or bot check) and 7 did not answer.
+Checked 362 external links across 533 pages: 325 answered, 31 refused an automated check (login wall or bot check) and 6 did not answer.
 
 ## Links that did not answer
 
@@ -12,6 +12,5 @@ Checked 362 external links across 533 pages: 325 answered, 30 refused an automat
 | fetch failed | <https://jamaica-star.com/?s=Queenie%20tips%20Nateesia%20to%20set%20dancehall%20ablaze> | dancehall/posts/news-queenie-tips-nateesia-to-set-dancehall-ablaze-2026-12-22.html |
 | fetch failed | <https://lovefm.com/?s=Shyne%20Returns%20to%20Brooklyn%20Stage%20Alongside%20Dancehall%20Superstar%20Popcaan> | dancehall/posts/news-shyne-returns-to-brooklyn-stage-alongside-dancehall-superstar-2026-12-30.html |
 | fetch failed | <https://www.radiojamaicanewsonline.com/?s=State%20Minister%20Criticises%20Dancehall%20Artiste%20Cham%20For%20Controversial%20Song> | dancehall/posts/news-state-minister-criticises-dancehall-artiste-cham-for-controversial-2026-12-21.html |
-| 400 | <https://www.facebook.com/tuffchinrecords> | links.html |
 
 Checked by `scripts/check-links.mjs` in the weekly Links workflow. Internal links are covered by `scripts/audit.mjs`.
