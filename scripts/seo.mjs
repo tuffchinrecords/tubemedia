@@ -143,6 +143,30 @@ function setMainMenu(html, prefix) {
   return next === html ? html : next;
 }
 
+/* Google Consent Mode: advertising and analytics storage start off for
+   readers the law asks about (the EEA, the UK and Switzerland, told by the
+   device's time zone) and on everywhere else. A choice stored as tm_consent
+   ("all" or "essential") — recorded by Google's consent message when it is
+   turned on in AdSense, or by the buttons on the privacy page — turns them on
+   or keeps them off, and ad units stay non-personalised while they are off. */
+const CONSENT_SCRIPT = '<script>(function(){window.dataLayer=window.dataLayer||[];' +
+  'window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};' +
+  'var zone="";try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}' +
+  'var eea=/^(Europe\\/|Atlantic\\/(Canary|Madeira|Faroe|Azores)|Africa\\/Ceuta|Arctic\\/Longyearbyen|Asia\\/Nicosia)/.test(zone);' +
+  'var p={ad_storage:eea?"denied":"granted",ad_user_data:eea?"denied":"granted",ad_personalization:eea?"denied":"granted",analytics_storage:eea?"denied":"granted"};' +
+  'try{window.gtag("consent","default",p);}catch(e){}' +
+  'var choice="";try{choice=localStorage.getItem("tm_consent")||"";}catch(e){}' +
+  'if(choice==="all"){try{window.gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"});}catch(e){}}' +
+  'else if(choice==="essential"||eea){window.adsbygoogle=window.adsbygoogle||[];window.adsbygoogle.requestNonPersonalizedAds=1;if(choice==="essential"){try{window.gtag("consent","update",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied"});}catch(e){}}}' +
+  '})();</script>';
+function ensureConsent(html) {
+  if (html.indexOf('tm_consent') > -1) return html;
+  if (html.indexOf('<meta charset="utf-8">') > -1) {
+    return html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + CONSENT_SCRIPT);
+  }
+  return html.replace('<head>', '<head>\n' + CONSENT_SCRIPT);
+}
+
 /* AdSense: the account meta tag, the preconnect and the loader that waits for
    the page to be idle. Every page carries them, so the site is verified by the
    ad code itself and ads can serve anywhere once the account is approved */
@@ -719,6 +743,7 @@ for (const rel of files) {
   html = ensureHead(html, rel);
   html = ensureSchema(html, rel);
   /* the web search page carries no ad code, so a search stays off the record */
+  html = ensureConsent(html);
   if (rel !== 'web.html') html = ensureAdsense(html);
   html = ensureVerify(html);
   html = ensureCritical(html);
