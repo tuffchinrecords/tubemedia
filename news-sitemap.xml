@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-masicka-s-def-jam-ties-remain-visible-amid-2026-12-31.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T13:47:04.000Z</news:publication_date>
+      <news:title>Masicka’s Def Jam ties remain visible amid label shake-up</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/kaboommag-you-have-to-sing-timeless-music-popcaan-offers-2026-12-31.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-31T06:56:10.000Z</news:publication_date>
+      <news:title>“You Have to Sing Timeless Music”: Popcaan Offers Advice to Young Artistes</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/contentgrip-creator-economy-funding-rises-37-led-by-2026-12-31.html</loc>
     <news:news>
       <news:publication>
@@ -614,83 +636,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T16:37:22.000Z</news:publication_date>
       <news:title>Shatta Wale Says ‘LAS LAS WE ALL GO SEE JOY’ on a 2:14 Dancehall Single</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/sflcn-inner-circle-opens-nominations-for-south-florida-s-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T15:20:36.000Z</news:publication_date>
-      <news:title>Inner Circle Opens Nominations for South Florida’s Reggae Month Awards</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-popcaan-brings-out-his-mother-and-salutes-vybz-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T14:58:03.000Z</news:publication_date>
-      <news:title>Popcaan Brings Out His Mother and Salutes Vybz Kartel at Sold-Out Barclays Center Show</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-popcaan-gets-the-key-to-brooklyn-on-opening-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T14:56:26.000Z</news:publication_date>
-      <news:title>Popcaan Gets the Key to Brooklyn on Opening Night of Sold Out Barclays Run</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/kaboommag-masicka-s-forever-reign-makes-it-three-consecutive-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T14:56:13.000Z</news:publication_date>
-      <news:title>Masicka’s Forever Reign Makes It Three Consecutive Weeks on Billboard</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-zj-chrome-recalls-how-vybz-kartel-and-a-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T14:31:45.000Z</news:publication_date>
-      <news:title>ZJ Chrome Recalls How Vybz Kartel and a Young Popcaan Delivered &quot;Clarks&quot; in a Day</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/shockya-now-on-filmon-popcaan-returns-to-antigua-for-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T14:04:55.000Z</news:publication_date>
-      <news:title>Now on FilmOn: Popcaan Returns to Antigua for One Nation Festival 2027</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/kaboommag-vybz-kartel-secures-second-billboard-charting-album-of-2026-12-29.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-29T12:30:51.000Z</news:publication_date>
-      <news:title>Vybz Kartel Secures Second Billboard-Charting Album of 2026 With The Sun</news:title>
     </news:news>
   </url>
 </urlset>
