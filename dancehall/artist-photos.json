@@ -1,0 +1,96 @@
+{
+ "built": "2026-12-31",
+ "source": "Wikimedia Commons",
+ "photos": {
+  "sean-paul": {
+   "name": "Sean Paul",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Sean_Paul_2024_%28cropped%29.jpg/330px-Sean_Paul_2024_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sean_Paul_2024_(cropped).jpg",
+   "file": "Sean_Paul_2024_(cropped).jpg",
+   "author": "BOSS TALK 101",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "checked": "2026-12-31"
+  },
+  "bob-marley": {
+   "name": "Bob Marley",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Bob_Marley_circa_1976_%28cropped%29.jpg/330px-Bob_Marley_circa_1976_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bob_Marley_circa_1976_(cropped).jpg",
+   "file": "Bob_Marley_circa_1976_(cropped).jpg",
+   "author": "Not credited",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "checked": "2026-12-31"
+  },
+  "vybz-kartel": {
+   "name": "Vybz Kartel",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/0/09/Vybz_Kartel_at_Freedom_Street_concert.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vybz_Kartel_at_Freedom_Street_concert.jpg",
+   "file": "Vybz_Kartel_at_Freedom_Street_concert.jpg",
+   "author": "Pelpa Time Production",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "checked": "2026-12-31"
+  },
+  "shaggy": {
+   "name": "Shaggy",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Shaggy_at_the_Capitals_All_Caps_playoff_Concert_2018.jpg/330px-Shaggy_at_the_Capitals_All_Caps_playoff_Concert_2018.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shaggy_at_the_Capitals_All_Caps_playoff_Concert_2018.jpg",
+   "file": "Shaggy_at_the_Capitals_All_Caps_playoff_Concert_2018.jpg",
+   "author": "S Pakhrin from DC, USA",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "checked": "2026-12-31"
+  },
+  "popcaan": {
+   "name": "Popcaan",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Summerjam_20130706_Popcaan_DSC_1648_by_Emha.jpg/330px-Summerjam_20130706_Popcaan_DSC_1648_by_Emha.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Summerjam_20130706_Popcaan_DSC_1648_by_Emha.jpg",
+   "file": "Summerjam_20130706_Popcaan_DSC_1648_by_Emha.jpg",
+   "author": "Emha",
+   "license": "CC BY-SA 3.0 de",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "checked": "2026-12-31"
+  },
+  "beenie-man": {
+   "name": "Beenie Man",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/BeenieMan2017_%28cropped%29.jpg/330px-BeenieMan2017_%28cropped%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BeenieMan2017_(cropped).jpg",
+   "file": "BeenieMan2017_(cropped).jpg",
+   "author": "Aaron J Douglas Williams",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "checked": "2026-12-31"
+  },
+  "damian-marley": {
+   "name": "Damian Marley",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Damian_Marley_Summerjam_20150704_IMG_0166_by_Emha.jpg/330px-Damian_Marley_Summerjam_20150704_IMG_0166_by_Emha.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Damian_Marley_Summerjam_20150704_IMG_0166_by_Emha.jpg",
+   "file": "Damian_Marley_Summerjam_20150704_IMG_0166_by_Emha.jpg",
+   "author": "Emha",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "checked": "2026-12-31"
+  },
+  "buju-banton": {
+   "name": "Buju Banton",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Buju_Banton_at_EssenceFest_2025.jpg/330px-Buju_Banton_at_EssenceFest_2025.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Buju_Banton_at_EssenceFest_2025.jpg",
+   "file": "Buju_Banton_at_EssenceFest_2025.jpg",
+   "author": "Danielle G. Campbell",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "checked": "2026-12-31"
+  },
+  "shenseea": {
+   "name": "Shenseea",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Shenseea_March_2023.jpg/330px-Shenseea_March_2023.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shenseea_March_2023.jpg",
+   "file": "Shenseea_March_2023.jpg",
+   "author": "Amy Lee",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "checked": "2026-12-31"
+  }
+ }
+}
