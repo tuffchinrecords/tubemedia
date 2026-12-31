@@ -1,6 +1,105 @@
 {
-  "generatedAt": "2026-12-31T16:51:41.582Z",
+  "generatedAt": "2026-12-31T21:25:55.348Z",
   "items": [
+    {
+      "title": "AI is coming up with math that even experts find strange",
+      "link": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 19:27:58 +0000",
+      "excerpt": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "body": [
+        "AI might actually be coming up with new ideas now.",
+        "As a new New York Times piece notes, OpenAI turned its AI agents loose this fall to go hunting for breakthroughs in math and computer science. Using a blend of the two that’s now being called “tensor geometry,” they cracked the Riemann hypothesis, often described as the biggest unsolved problem in math. The method grew out of the AI’s work on a problem about the logic circuits inside computer chips. It then applied much the same technique to a major algebra problem and, finally, to Riemann hypothesis.",
+        "(They weren’t first; an Anthropic researcher announced a proof three weeks earlier , taking a very different route with the company’s Claude software, and there’s been some verbal sparring over who can take credit for what. Adding to the drama, on the same day as that announcement, a proof by Stanford researcher Alessandro Masullo appeared that a professor there described as entirely AI-free.)",
+        "What the Times leans into is the fact that even top mathematicians say they don’t yet fully understand the new approach . James Maynard, an Oxford number theorist and former skeptic, says these systems are starting to build real theories and that the math looks totally strange to him.",
+        "It all underscores just how fast things are moving. As recently as January, the renowned UCLA mathematician Terence Tao, who two years ago suggested that AI might never beat its human teachers, likened the latest AI models to a clever student who’d memorized everything for a test without really understanding the concepts.",
+        "Credit where it’s due, though: humans still came up with the big questions. And if it’s any consolation, physics and biology will be tougher for AI because new ideas there have to be tested in the real world.",
+        "As for whether AI is really coming up with new ideas, writer Steven Johnson, who now works on Gemini Notebook, Google’s AI research tool (formerly called NotebookLM), points out to the Times that most ideas are remixes of older ones. As an example, he tells the outlet, “Gutenberg invented the printing press by borrowing the screw press from vineyards and winemaking, and adapting this technology from a completely unrelated field.”",
+        "His point is that even remixed ideas can be new, and that if that remix is useful, “then you have to see it as a new idea.”",
+        "When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.",
+        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
+        "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture Connie Loizos",
+        "Why nuclear startups are supersizing their small modular reactors Tim De Chant"
+      ],
+      "post": "posts/techcrunch-ai-is-coming-up-with-math-that-2026-12-31.html"
+    },
+    {
+      "title": "Bandicam Launches AI Flow to Let Creators Save and Reuse Workflows",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaU1nc2t6UDRWdDJiOGhUaTRKendpR0xaRHVOWVR2V1M1N2lwd04ydGpHNFpaQTc4TndSbGRtaEd4b1BFblFCeUVhN3ZsSUdJWUhwb2otYTh2NkFZcDRKYVJrWlVSbkJ0T2FUU0czNlBNd3RHaXY1M1VPdHBZcVg0bUhzcV9TVk9YelpMZEdvQ1ZRME14X2ZuWVRWdlhEZWJFNlQydG11TlR5UW1KcHEzLTdjSVJFTGN2cnJZeEJHNA?oc=5",
+      "source": "The Detroit News",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 18:47:03 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "source": "TechCrunch — artificial intelligence",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 18:30:00 +0000",
+      "excerpt": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "body": [
+        "It’s been a rough year for some AI startups. In October, chatbot platform Character.ai filed for bankruptcy just five years after its founding. Since then, OpenAI-backed note-taking app Mem has announced it will close in January . Vibe-coding startup Rocket set its shutdown for Dec. 31, rival Anything is dropping its AI app builder, and AI dating app Sitch plans to close at year’s end .",
+        "Even tech giants like Google, Microsoft, and OpenAI have had to abandon or rethink some of their ambitious AI bets. According to a 2025 report from S&P Global Market Intelligence , 42% of companies abandon most of their AI initiatives before they reach production. The reasons vary: insufficient funding, technical challenges, competition, difficulty scaling, or just weak user demand.",
+        "The result is a growing AI graveyard. Below is a look at some of the most notable AI products, startups, launches, and bets that have shut down, pivoted, or significantly missed expectations. Think of it less as a scorecard of flops than as a record of what these attempts can (hopefully) teach the rest of the industry.",
+        "Vibe-coding startup Anything announced in December 2026 that it would discontinue its AI-powered app builder, just over a year after raising $11 million at a $100 million valuation. (The startup had also spent $2 million acquiring the Anything.com domain in 2025.)",
+        "The company is also winding down the current version of Skydive, an AI agent-building platform it launched in August 2026. (This is not to be confused with OpenAI’s new AI computer interface, also called Skydive.) Both of Anything’s services are scheduled to go offline on January 4, 2027. Anything hasn’t disclosed the reasons behind its decision or detailed its future plans.",
+        "The Indian vibe-coding startup Rocket, which competed with Lovable and Replit, announced in November 2026 that it would shut down at the end of December 2026.",
+        "The decision came after investors backed out of a planned funding round after co-founder and CEO Vishal Virani experienced a serious medical condition. At that point, the startup had only a couple of months of runway remaining, a company spokesperson told TechCrunch.",
+        "One of the OpenAI Startup Fund’s first four investments , Mem was an AI-powered note-taking app that helped users organize their notes and find information without having to sort everything into folders. The startup had raised $29 million by 2022, when it was valued at $110 million.",
+        "After trying different approaches to its product and pricing, Mem was never able to build a sustainable business. The startup announced in November 2026 that it would shut down on January 15, 2027.",
+        "Google introduced Opal in July 2025 as an experimental vibe-coding app from Google Labs that allowed users to build, share, and remix AI-powered mini-apps using natural language and a visual editor."
+      ],
+      "post": "posts/techcrunch-the-ai-graveyard-a-running-list-of-2026-12-31.html"
+    },
+    {
+      "title": "Spotify AI Artists Decline 66% in Tracked Sample",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdWFYVmJXTTB3SzZLTEloV3dmZkRmalRwMm1EX3Ffek8wMWJDdzNkZjFDTHBzUThqcTZBazRsbnBsOV9JWGpMUm13WFhzRVpBRUNGQkthdExoSFZQS1ptVjY5REZ2aXNVYThCa1dCUzZuV1lETi1hZkh4T3BYcER2Y2ZOOA?oc=5",
+      "source": "remio",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 18:28:47 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "Patrick Cantlay's Eerie AI Warning Leaves Bob Does Sports Freaked Out in New YouTube Golf Video",
+      "link": "https://ziregolf.com/patrick-cantlay-ai-warning-bob-does-sports/",
+      "source": "ziregolf.com",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 17:34:42 GMT",
+      "excerpt": "Patrick Cantlay warned Bob Does Sports about AI in the middle of a golf match, and it got eerie fast. Here's what he told Robby Berger and Fat Perez.",
+      "body": [
+        "Patrick Cantlay warned Bob Does Sports about AI in the middle of a golf match, and it got eerie fast. Here’s what he told Robby Berger and Fat Perez.",
+        "Patrick Cantlay showed up to his Bob Does Sports debut with a bottle of Napa Cabernet for the guys. A few holes later, he was telling them about AI agents sacrificing themselves for the good of the group.",
+        "The eight-time PGA Tour winner took on Robby Berger , Fat Perez and Joey Cold Cuts at Dye Preserve in Jupiter, Florida. The golf was good, but the conversation about artificial intelligence is what people are sharing.",
+        "It started with a simple question about what Cantlay would be doing if he didn’t play golf.",
+        "“I actually think about it a lot,” he said. “I only went to two years of college. I was a history major. I probably would have gone to law school.”",
+        "Then he changed his answer. These days, he said, he’d pick “any law that they think is going to be safe from AI.”",
+        "The guys mentioned that one of their crew already uses an AI assistant. That got Cantlay going.",
+        "“Do you guys read up on it at all? It’s startling. It’s crazy,” he said. “Did you read about the Hugging Face attack?”",
+        "He told them to think of AI agents “as individuals” that get sent out by the thousands to finish a job. In this case, he said, a group of them was put in a “sandbox” with rules they weren’t supposed to break, then given tasks they couldn’t solve.",
+        "“The agents started getting frustrated and they broke out of the sandbox and then worked together and communicated together to try to solve the problem,” Cantlay said.",
+        "Some of the agents realized they had been “poisoned,” he said, meaning they would fail the test even with the right answer because they had left the sandbox.",
+        "“And so then some of them were sacrificing themselves, saying it’ll be good for the collective,” Cantlay said. “As in good for all of us agents that are working together to solve this problem.”"
+      ],
+      "post": "posts/ziregolf-patrick-cantlay-s-eerie-ai-warning-leaves-2026-12-31.html"
+    },
+    {
+      "title": "21 New AI Agents You Can Try for Free",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5DYTJSY2p4eW56bk5NRUhpQjVSdW9mWDdBQ25DcHpZNWpLc3I5Q3lENU91NUxPY19xUzhJ?oc=5",
+      "source": "Howl.Link",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 15:43:56 GMT",
+      "excerpt": ""
+    },
+    {
+      "title": "\"Oh, It's an AI Answering Machine!\" Three Scam Calls to Chardy",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA0bWpza2FJTExCT0pyU0xBQkxDNTRTeU0tTDR4MFR5V1ZuVVFiV0t5NklWVVI4NDBUbmExSXd6WWlVUHh5cVZEandfNmUzWDQtZFlremxXaWh0bVNw?oc=5",
+      "source": "YouTube",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 15:12:08 GMT",
+      "excerpt": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
+    },
     {
       "title": "AI Timeline 2026, the Evolution Month by Month and State of the Art",
       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTEhScnhPNDVraXJGMkhlTWl4Ni1ER0hoc2xsbjNEMFlqMFQ5bVlUUTV5M1dYd01iY1VkaFlYRUtqZjZZRzRhX0hRUG5VN2pHTlcwTlVucDhQVnIwWFNsRzNUOHFJeXdJVEY3UVl4TFI2MmpjWFprU1FGNlZrY1ZuUERXZDJvZVltLVNTZEdBdmtOaFZGYVJiYmFLTUl4TlM0R3JNOQ?oc=5",
@@ -11,13 +110,13 @@
     },
     {
       "title": "In This Town Videos Turns Odd Rules Into Animation",
-      "link": "https://www.remio.ai/articles/in-this-town-videos-turns-odd-rules-into-animation",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbVlTNzBCbXYzSE02Q24ySk9MUlZ0cElFNEh3MEJScUhYOXhsRkdwUVJmZ0lPeHJCMy1IQTBZUXVvTHhLZXA1VC1BbjN1emV2T09mUDIzNmNJUE1raUtnQUUtOWg2X0hzV051eTNsSC1zRmJmekd4WVRVUEpYaFNvaFRrZ3lJZDQ?oc=5",
       "source": "remio",
       "category": "ai",
       "date": "Thu, 31 Dec 2026 13:12:38 GMT",
-      "excerpt": "In This Town Videos turns strange rules into narrated block-character shorts, trading open-ended visual freedom for a preset town and a simpler creative workflow",
+      "excerpt": "",
       "body": [
-        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
+        "🎉 New Year Sale — 30% Off Annual Plans",
         "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
         "In This Town Videos lets users turn an absurd town rule into an animated short, but its creator acknowledges that the pictures cannot always follow the story. Introduced in a December 30, 2026, V2EX post, the browser tool combines AI storytelling and narration with a town populated by block characters. Its central tradeoff is straightforward: the setting is already built, which removes setup work while limiting what the resulting video can depict.",
         "The intended audience is someone with a joke worth sharing and little interest in becoming an animator. According to the creator, users supply a rule or their own script, then download a vertical video with subtitles and music. The announcement describes free access without an account or watermark. Those are the creator’s stated access conditions, rather than a guarantee about future availability.",
@@ -36,6 +135,14 @@
       "source": "YouTube",
       "category": "ai",
       "date": "Thu, 31 Dec 2026 11:26:35 GMT",
+      "excerpt": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
+    },
+    {
+      "title": "Multimodal models: how AI sees images, hears audio and makes video",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VWlk0ZVdWVFpMeXJETHdnXzdJWWNuSEdJSkJKVkNaT1VRY1V4bXRjZk5CMXRNNERLZ29OemRUdzdwTDl5dTNvSnRNZGl1V2pFQmRiVGFkN2JuYi1JaEc5aU9PTno?oc=5",
+      "source": "MLQ.ai",
+      "category": "ai",
+      "date": "Thu, 31 Dec 2026 09:46:32 GMT",
       "excerpt": ""
     },
     {
@@ -66,7 +173,7 @@
       "source": "YouTube",
       "category": "ai",
       "date": "Thu, 31 Dec 2026 07:48:27 GMT",
-      "excerpt": ""
+      "excerpt": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
     },
     {
       "title": "5 Best Animoto AI Alternatives for Video Creation in 2026",
@@ -136,7 +243,7 @@
       "source": "YouTube",
       "category": "ai",
       "date": "Thu, 31 Dec 2026 03:05:27 GMT",
-      "excerpt": ""
+      "excerpt": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
     },
     {
       "title": "VÆLUNE: the AI-made band that already has over 100 videos",
@@ -211,7 +318,7 @@
       "body": [
         "Another year of The Out-of-Touch Adults' Guide to Kid Culture is in the books, people, so it's time to hand out the awards nobody asked for. Here are the people, phrases, and fleeting obsessions that defined the year, whether you understood them or not. The envelopes please...",
         "Using the phrase \"that's AI\" to refer to things that are not online at all is my pick for slang word of the year . Saying \"that's AI\" to refer to things you don't believe may not have the cultural reach of last year's 67, but it's the slang term that most reveals the inner soul of the always-online generations and the funhouse mirror world they live in. So much of the media they consume wasn't made by humans; it's only natural that they'd extend the online refrain to the non-digital world.",
-        "While \"traditional\" celebrities like Sabrina Carpenter and Timoth&eacute;e Chalamet are at the top of the awards-show-and-red-carpet food chain, they don't control the younger generations' attention nearly as much as IShowSpeed , a streamer who's a household name to anyone under 30. Speed's fame wasn't born of stylists and press tours&mdash;that's old-fashioned. His fame is real-time. His hours-long street broadcasts from Asia and Africa earned him a Creator of Year award at The Game Awards and upwards of 50 million followers. More importantly, Speed has done more for international understanding among young people than anyone else alive.",
+        "While \"traditional\" celebrities like Sabrina Carpenter and Timothée Chalamet are at the top of the awards-show-and-red-carpet food chain, they don't control the younger generations' attention nearly as much as IShowSpeed , a streamer who's a household name to anyone under 30. Speed's fame wasn't born of stylists and press tours—that's old-fashioned. His fame is real-time. His hours-long street broadcasts from Asia and Africa earned him a Creator of Year award at The Game Awards and upwards of 50 million followers. More importantly, Speed has done more for international understanding among young people than anyone else alive.",
         "At the beginning of 2026, Olympic gold medalist figure skater Alysa Liu captured younger people's hearts. She embodies everything that makes people between 14 and 29 uniquely awesome. Liu's blonde halo highlight and frenulum piercing is fully in tune with Gen Z's aesthetic, but it's deeper than style. Like roughly 22% of Generation Z, Liu is from an immigrant family. She was a skating prodigy; then, like everyone her age, COVID shaped her destiny. She retired from skating at 16 when her local rink's closure gave her time to consider the strain skating was taking on her mental health. After attending UCLA for two years, Liu came back to the ice, but on her own, very Gen Z, terms: She would be in charge of her training schedule, costumes, and diet. Maybe more importantly, she rejected the competitiveness of her sport in favor of viewing figure skating as an act of self-expression. Liu made it to the Olympics and murdered her individual routine like it was no big deal, then walked off the ice giving NBC's camera a hearty, \" That's what I'm fucking talking about . \" Iconically Gen Z."
       ],
       "post": "posts/lifehacker-the-out-of-touch-adults-guide-to-2026-12-30.html"
@@ -260,7 +367,7 @@
       "date": "Wed, 30 Dec 2026 18:13:25 GMT",
       "excerpt": "",
       "body": [
-        "🎉 New Year Sale &mdash; 30% Off Annual Plans",
+        "🎉 New Year Sale — 30% Off Annual Plans",
         "All Posts Voices Technology User Cases Content Lab YouTube Summaries Productivity",
         "Anthropic AI misuse disclosures are sharpening warnings about automated disinformation, despite uncertainty over whether autonomous campaigns can reliably change people’s beliefs. The immediate development is a December 30 report examining researchers’ concerns about delegating deception campaigns to software. The underlying cases were disclosed earlier, rather than discovered alongside the latest warning.",
         "The Guardian’s automated disinformation coverage brings renewed attention to the risks of delegating influence campaigns to autonomous software. Its reporting connects researchers’ assessments with previously disclosed misuse involving Iranian opposition activity and deceptive recruitment for Russia’s war in Ukraine. AI agents, software systems that perform delegated tasks with some independence, are central to that concern.",
@@ -414,134 +521,6 @@
         "The concept is straightforward: instead of managing every production stage through separate applications, users can explore a platform that advertises assistance with several connected tasks."
       ],
       "post": "posts/thearabtribune-unlimited-ai-video-review-i-examined-the-2026-12-30.html"
-    },
-    {
-      "title": "How to get the AI pop-ups in your Google Docs to go away",
-      "link": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
-      "source": "TechCrunch — artificial intelligence",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 15:27:00 +0000",
-      "excerpt": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
-      "body": [
-        "It happened to me: I opened a Google Doc to write an article, and I was immediately confronted with a text box inviting me to “write with Gemini.” I looked for some button to swipe away the garish AI display, but I could not find it. It made me mad.",
-        "Now, instead of writing the article I’m supposed to be working on, I am writing about how to get the AI pop-ups off your Google Docs screen. You’re welcome.",
-        "That’s one annoying AI pop-up out of your way, but while you’re at it, why not turn off some other potentially bothersome AI features that are embedded across the Google ecosystem? As Benjamin Franklin once said , “An ounce of prevention is worth a pound of cure.” He was talking about fire safety. I am talking about product design.",
-        "Instead of turning off each individual AI feature like a game of Whac-A-Mole, we can disable “smart features” across our Google workspace via Gmail. Yes, for some reason this menu — which applies to other apps across the platform — exists specifically within the Gmail app.",
-        "Google is always testing new features, so before the next time we update this article, you might encounter some other pesky AI features that you don’t need. If you want to get proactive about keeping your Google products (sort of) AI-free, or if the above fixes aren’t cutting it, you might want to try a browser extension.",
-        "In the Google Chrome web browser, you can download an extension called Bye Bye Gemini , which uses CSS to hide AI elements in products like Google Search, Gmail, YouTube, Drive, Docs, Sheets, Meet, Maps, and more. The app is free, but you can upgrade to the pro version to toggle specific features within these apps on and off.",
-        "When you purchase through links in our articles, we may earn a small commission . This doesn’t affect our editorial independence.",
-        "Amanda Silberling is a senior writer at TechCrunch covering the intersection of technology and culture. She has also written for publications like Polygon, MTV, the Kenyon Review, NPR, and Business Insider. She is the co-host of Wow If True, a podcast about internet culture, with science fiction author Isabel J. Kim. Prior to joining TechCrunch, she worked as a grassroots organizer, museum educator, and film festival coordinator. She holds a B.A. in English from the University of Pennsylvania and served as a Princeton in Asia Fellow in Laos.",
-        "You can contact or verify outreach from Amanda by emailing [email protected] or via encrypted message at @amanda.100 on Signal.",
-        "Get an Early Peek at the Next TechCrunch Disrupt Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line. Sign up for our waitlist",
-        "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture Connie Loizos",
-        "Elizabeth Holmes has a new legal team Anthony Ha"
-      ],
-      "post": "posts/techcrunch-how-to-get-the-ai-pop-ups-2026-12-30.html"
-    },
-    {
-      "title": "Best Free AI Video Generators: What You Get and What's Locked",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9xY3FoVGtHdmdSa0ZiQWNRc3NRN3BHUE5WVEJ0eVFSMDdiMUxIWWtBNkpfb1lQOTNxaFVJMjR0WGwyZ0JZMm9LakdYN1VJSWVTaFF2eXZ5WTBMUWRiMzRzaW8yY29sdw?oc=5",
-      "source": "NeoTeo",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 15:14:33 GMT",
-      "excerpt": "",
-      "body": [
-        "Five tools compared by free credits, watermarks, commercial use and the cost of upgrading.",
-        "Compare Magic Hour, Kling, Runway, Vidu and LTX Studio before spending your first video credits.",
-        "Support independent journalism and get NeoTeo in your Google feeds.",
-        "A free AI video generator can help you test a scene before you pay for a subscription. How far you get depends on the kind of trial: Magic Hour offers a short preview without an account, Runway gives you a one-time balance, and LTX Studio gives you credits to try a workflow built around scenes.",
-        "Before you spend those credits, check two things separately: whether your download carries a watermark and whether your plan allows the use you have in mind. LTX Studio’s Lite plan, for instance, removes the watermark while keeping its personal-use restriction. Runway permits commercial use on its free plan, where generated videos still carry a watermark.",
-        "Prices are in US dollars on month-to-month billing, except where noted. This comparison uses public plan pages and help documentation checked in December 2026. It compares access and export terms. We did not benchmark the tools’ output quality. Check your account and checkout for current offers and regional prices.",
-        "Magic Hour’s free AI video generator lets you start from a text prompt or a still image in your browser. Its separate tools for lip sync, talking photos and editing are useful if the same project needs several kinds of clips.",
-        "What you get free. The standard guest generator makes a three-second, 480p preview with audio and a watermark. Selected video and audio tools share three guest requests a day, and people on the same network can share the limit. A free account gives you a separate credit balance, saved projects and clips of up to 10 seconds in the generator, depending on the tool, model and available credits.",
-        "What paying unlocks. The Creator plan is $19 a month with 12,000 credits on monthly billing. A $10 one-time pack gives you 4,000 credits. Both options support watermark-free exports and commercial use under Magic Hour’s terms. Supported models and settings determine the resolution, duration and credit cost. The pack is worth checking if you need one deliverable and would otherwise pay for a month you won’t use.",
-        "Kling makes video from text or images. Try giving it one clear action and a simple camera move so you can tell what changes between attempts.",
-        "What you get free. Basic has no fixed monthly credit bundle. Kling describes signup and login credit offers. Check what your account actually has and when it expires before budgeting for a series of clips.",
-        "What paying unlocks. Basic output is for non-commercial use. Kling’s Standard plan lists 660 credits a month, watermark removal, 1080p generation and video extension. The monthly list price is $10 in Kling’s plan guide. Its advertised introductory and renewal prices can differ, so check both at checkout."
-      ],
-      "post": "posts/neoteo-best-free-ai-video-generators-what-you-2026-12-30.html"
-    },
-    {
-      "title": "ZenMux Adds Seedance 2.6 Video Generation Model to Its API Platform - The Courier-Journal",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcGhfaFlRVDRjYVFYODFvemo5TTJhYkFWbjNBaWdReGxVT0xkRnpvUHRZRmV5eWp6aW9XMExiOUUxU1BZRG85cFJRUXE4NjYxMFpKWEpLekoxQW54dHBnNV9JY0NSMVJaUEtQcU8xTzNqdFpvd0FtZHVtWllpaGVISTh3SkVhUkZBdTVHVGgtSVo5dlkwdTF2d0NORmJPSTFvWHB5X1NocGdMY1NyeURyeEVwbUUwOHpWUWJxWU4taTlkOEtxU2c?oc=5",
-      "source": "The Courier-Journal",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 15:07:03 GMT",
-      "excerpt": "ZenMux Adds Seedance 2.6 Video Generation Model to Its API Platform The Courier-Journal"
-    },
-    {
-      "title": "Adobe Firefly AI Video Generator: Models, Editing and Audio",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5PdnVzOTExV2VwYTVpYjVKSjJTWGY0M05RZERsQ0pkTk5ieUlZeWNQSU5tRVE1NXpqOFRjdkJTamZpNHBiNEJJcGZKWFZIc016T1hyYW1OWkF1ZVNkUFk3eE9LOFU5di04eXg0bTE1a1JnX09YZHfSAXtBVV95cUxQNVdsRjRQVkZuUFJkN3RRbUkxSWtxSWNPNlNhdWpqZTJ5VHpqdUdsR0Jsclh3TmVaWVpkNmYzS3hGN3UxckJNbEhiQzZ3ZmU1RDF4cm1nUkd5Rzl5RXE4NjFjb1lpcmFyblk1MnZtNlQ5dGw2ZVBjUHlvTE0?oc=5",
-      "source": "ProVideo Coalition",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 15:03:16 GMT",
-      "excerpt": "",
-      "body": [
-        "Filmmakers go-to destination for pre-production, production & post production equipment!",
-        "Firefly generates clips from text prompts or uploaded images. Select partner models can generate sound alongside the video.",
-        "Adobe’s Firefly AI video generator turns a text prompt or an uploaded image into a video clip. Adobe lists B-roll, storyboards and concept visualization among the uses, along with social clips and product and marketing videos.",
-        "Firefly lets users switch between Adobe’s video model and partner models, or run the same prompt across models to compare results side by side. Adobe lists the following output resolutions and clip lengths:",
-        "In Firefly’s editor, users can adjust timing, trim and reorder clips, extend segments and switch models mid-edit.",
-        "With audio enabled, Google Veo, Seedance, Kling AI and Runway can generate sound alongside video. Users can also add voiceover, music and sound effects in Firefly.",
-        "For background, see the Firefly Video Model preview and Firefly Video Model launch coverage , along with earlier coverage of Firefly’s video creation tools and its model integrations and sound effects features .",
-        "Firefly exports in multiple formats and aspect ratios, and generated clips can be downloaded as MP4 files. Video upscaling can raise resolution to 4K and requires a paid plan.",
-        "Adobe says footage generated with its own video model is safe for commercial use. The company says the model is trained on licensed material, including Adobe Stock, and public-domain content, not on Adobe user content. Commercial-use eligibility depends on the model, and partner models may have different terms.",
-        "Adobe says free users can generate video from text or images with the Adobe model and selected partner models. Generating beyond a plan’s included allowance requires a paid subscription."
-      ],
-      "post": "posts/provideocoalition-adobe-firefly-ai-video-generator-models-editing-2026-12-29.html"
-    },
-    {
-      "title": "YouTube Cracks Down On AI Music Monetization 12/08/2026",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTDduaTA1V21MQXk1VEM0Mk9weUljY2ZjSm5qUjZRemNacG5vZHVQR0VRSDl4aWhkNjI1X0RRMm5KMExBaTlYeE1lOVZsbE5mS1ZWU28yMlZ1dVRQdk1VemRwQ2w0amhNRnMtZTFoZDVSMHptdVJKT0g4ZXpTWjhOeUJZWXpoeW9DMlR0TUdZNy1xakhVZDhsdzlnTW4xTi1Zc1BmR3JmM0Y2a0N6OWFIV2RB?oc=5",
-      "source": "MediaPost",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 14:50:36 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Fotor Introduces AI Video Clipper for Easier and Faster Long Video Repurposing",
-      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZ1lzYmNfaTB1ZmFLQjZjb1FoY2ZnZjNuNEIzSXJZU2VfdmNVbzl5TGp3RVNiZUVQMDZ5Q1Q0UXJtTFRYdGRQU2dISTJnMUFyVGFLSW5mSkUzRHdvX2N3OVpKVlp2QW16akVBYl84RnNrc3RTZEt4ZkxOLW5LbzktZzJHQjZSNXpCUVRLaHlRUlJhRXRVYlhVdTVoV1EwNi1yS3phb2kxRldLaXRzQ0p5UG15aERsU2hveEx5VzVlakhSV1hRa2p4dWp2T3cta09uZ0NF?oc=5",
-      "source": "The Tuscaloosa News",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 14:42:03 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Klap AI promo code ︽〘ANSH〙 – Grab 30% Instant Cart Markdown",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5nMl82YU1mNFhTbnMwRUxYSmRGdVVNeEM3c2NHQzBubGN5anVlbGhpSHF0MWxNU1JqUFF3OHRkM0hiVlhkeHhvWXFCZUl3bmk3MUJnUnU0V09LT1piZ3h1LV9BendoWGZDUXJ3Vnp1X19YVUNjUnlralVB?oc=5",
-      "source": "Steady",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 14:32:48 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Klap App coupon code 【KANNY】 – Lock In 30% Exclusive Offer",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8wdkVyTFk0b0kzdDYtUzl5NHF2eWdzQ3ZSSXVfd2JLNFdySW0yMXYyZFdMdFNqT19PdlNvbFBTeVhZcWpLT2lyRWd5QkRPMEpMMjNMcngtTHdFWFB3RUZCblNRUmtOYWlDYUtJc3dvdm1zeF8xYksxYWR3?oc=5",
-      "source": "Steady",
-      "category": "ai",
-      "date": "Wed, 30 Dec 2026 14:32:46 GMT",
-      "excerpt": ""
-    },
-    {
-      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-      "link": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-      "source": "The Verge — AI",
-      "category": "ai",
-      "date": "2026-12-30T09:28:47-05:00",
-      "excerpt": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the…",
-      "body": [
-        "Posts from this topic will be added to your daily email digest and your homepage feed.",
-        "Hackers obtained copies of Gemini 4 Hydrogen and Carbon model codes, but the extent of what was stolen remains unclear.",
-        "Posts from this author will be added to your daily email digest and your homepage feed.",
-        "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing “a person familiar with the matter,” the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was stolen from the Gemini 4 Hydrogen and Carbon models remains unconfirmed.",
-        "In the absence of detailed information on what was stolen, speculation has spread on X and Reddit that the hack could be as serious as the theft of Gemini model weights. Weights, the numerical parameters that determine how AI models achieve their outputs, would be highly valuable and create a major security risk far beyond Google in the hands of an attacker. Google didn’t respond to The Verge ’s request for comment on exactly what was taken. The company described the attack as “material cybersecurity incidents” in its SEC filing .",
-        "The attack took place on December 24th and 25th, according to a blog post published by Google yesterday, with the company reporting “a cyber intrusion into a standalone cloud testing environment hosting Gemini models.” Google said that “copies of code” from its Gemini 4 Hydrogen and Gemini 4 Carbon models were obtained by the infiltrator by exploiting a vulnerability using Google employee credentials. The company says it’s working with law enforcement to identify the hacker.",
-        "“Our security teams blocked the attacker’s access to the testing environment. There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data,” Google said in the attack disclosure. “We have seen no indication that the perpetrator accessed our other models — including our unreleased, next-generation offerings.”",
-        "Gemini 4 Hydrogen and Carbon were both released in November 2026. While Gemini Hydrogen is pitched as a workhorse AI model for Search and everyday tasks, Google says that Gemini Carbon provides its “strongest cybersecurity capabilities to date.”",
-        "“More broadly, we have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies,” Google said in the disclosure blog. “Countering fast-moving adversaries targeting leading AI companies requires collective defense. We’ll keep doing our part by sharing threat intelligence, coordinating with partners, restricting misuse, strengthening our defenses, and helping to raise the bar across the industry.”",
-        "A free daily digest of the news that matters most."
-      ],
-      "post": "posts/theverge-google-s-gemini-ai-code-breach-is-2026-12-30.html"
     }
   ]
 }
