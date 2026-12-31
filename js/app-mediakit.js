@@ -376,6 +376,38 @@
 
 
 
+  /* ---------------- accessibility: a link that opens a new tab says so ----------------
+     every target="_blank" link gets the same few words a screen reader reads after
+     the link text, and cards added later are marked as they arrive */
+  const initA11y = () => {
+    const tag = (a) => {
+      if (!a || a.dataset.newtab) return;
+      a.dataset.newtab = '1';
+      const s = document.createElement('span');
+      s.className = 'sr-only';
+      s.textContent = ' (opens in a new tab)';
+      a.appendChild(s);
+    };
+    const mark = (root) => {
+      if (!root) return;
+      if (root.nodeType === 1 && root.matches && root.matches('a[target="_blank"]')) tag(root);
+      if (!root.querySelectorAll) return;
+      root.querySelectorAll('a[target="_blank"]').forEach(tag);
+    };
+    mark(document);
+    if (typeof MutationObserver !== 'function') return;
+    const host = $('#main') || document.body;
+    if (!host) return;
+    const mo = new MutationObserver((list) => {
+      list.forEach((m) => {
+        m.addedNodes.forEach((n) => {
+          if (n && n.nodeType === 1) mark(n);
+        });
+      });
+    });
+    mo.observe(host, { childList: true, subtree: true });
+  };
+
   /* ---------------- your numbers, carried between the tools ----------------
      what a creator types into one calculator — their name, a brand, a fee,
      their rates, their channel size and niche — is offered to the next tool
@@ -2150,7 +2182,9 @@
     const isStory = /\/posts\/[^/]+\/?$/.test(path);
     const isArtist = /\/dancehall\/artists\/[^/]+\/?$/.test(path) && !/\/artists\/?$/.test(path);
     const isChart = /\/(artist-100|spotify-top-100|itunes-top-100|artist-100-history|artist-100-movers|charts-data|artist-100-embed)(\.html)?\/?$/.test(path);
-    if (!isStory && !isArtist && !isChart) return;
+    const isGuide = /\/guides\/[^/]+\/?$/.test(path);
+    const isWeekly = /\/this-week(\.html)?\/?$/.test(path);
+    if (!isStory && !isArtist && !isChart && !isGuide && !isWeekly) return;
     const h1 = $('.page-hero h1') || $('h1');
     if (!h1) return;
     const row = document.createElement('p');
@@ -2177,7 +2211,9 @@
     row.appendChild(btn);
     row.appendChild(note);
     const meta = $('.article-meta');
+    const lead = $('.page-hero .lead');
     if (meta && meta.parentNode) meta.insertAdjacentElement('afterend', row);
+    else if (lead && lead.parentNode) lead.insertAdjacentElement('afterend', row);
     else h1.insertAdjacentElement('afterend', row);
   };
 
@@ -2230,6 +2266,7 @@
     initChannel();
     /* the web search page loads no analytics: a search stays off the record */
     if (page !== 'web') initAnalytics();
+    initA11y();
     if (page === 'links' || page === 'dancehall') initLinks();
     if (page === 'dancehall') { initSlider(); initArtistChart(); }
     if (page === 'home') initHeroArt();
