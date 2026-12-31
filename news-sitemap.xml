@@ -78,17 +78,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://youtubemedia.com/news/posts/remio-in-this-town-videos-turns-odd-rules-2026-12-31</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T13:12:38.000Z</news:publication_date>
-      <news:title>In This Town Videos Turns Odd Rules Into Animation</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/news/posts/searchenginejournal-21-seo-articles-from-2026-worth-reading-2026-12-31</loc>
     <news:news>
       <news:publication>
@@ -628,17 +617,6 @@
     </news:news>
   </url>
   <url>
-    <loc>https://youtubemedia.com/news/posts/theverge-google-s-gemini-ai-code-breach-is-2026-12-30</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T14:28:47.000Z</news:publication_date>
-      <news:title>Google’s Gemini AI code breach is being investigated by the FBI</news:title>
-    </news:news>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/dancehall/posts/news-spice-presents-perpetual-vol-1-the-17-track-2026-12-30</loc>
     <news:news>
       <news:publication>
@@ -691,6 +669,17 @@
       </news:publication>
       <news:publication_date>2026-12-29T18:25:00.000Z</news:publication_date>
       <news:title>Bill Fuller: The Kerry dancehall owner who knew JFK and hosted Nina Simone</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/news-shatta-wale-says-las-las-we-all-go-2026-12-29</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T16:37:22.000Z</news:publication_date>
+      <news:title>Shatta Wale Says ‘LAS LAS WE ALL GO SEE JOY’ on a 2:14 Dancehall Single</news:title>
     </news:news>
   </url>
 </urlset>
