@@ -836,8 +836,13 @@ try {
   try { rtxt = await readFile(rPath, 'utf8'); } catch (err) { rtxt = ''; }
   const OPEN = '# pages that left the site — managed by scripts/seo.mjs';
   const CLOSE = '# end seo redirects';
+  const escReLine = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const blockRe = new RegExp('\\n?' + escReLine(OPEN) + '[\\s\\S]*?' + escReLine(CLOSE) + '\\n?');
+  /* this block is rebuilt from scratch each run, so its own lines do not count
+     as another block's rules */
+  const baseTxt = rtxt.replace(blockRe, '').replace(/\s+$/, '');
   const hasRule = new Set(
-    rtxt.split('\n').map((l) => l.trim())
+    baseTxt.split('\n').map((l) => l.trim())
       .filter((l) => l && !l.startsWith('#') && !/^https?:\/\//i.test(l))
       .map((l) => l.split(/\s+/)[0])
   );
@@ -878,9 +883,6 @@ try {
     }
   }
   while (lines.length > 300) lines.pop();
-  const escReLine = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const blockRe = new RegExp('\\n?' + escReLine(OPEN) + '[\\s\\S]*?' + escReLine(CLOSE) + '\\n?');
-  const baseTxt = rtxt.replace(blockRe, '').replace(/\s+$/, '');
   const nextTxt = lines.length ? baseTxt + '\n\n' + OPEN + '\n' + lines.join('\n') + '\n' + CLOSE + '\n' : baseTxt + '\n';
   if (nextTxt !== rtxt) {
     await writeFile(rPath, nextTxt, 'utf8');
