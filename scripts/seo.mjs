@@ -85,11 +85,12 @@ function addLinks(html, label, list, prefix, before) {
   const b = navBlock(html, label);
   if (!b) return html;
   let block = html.slice(b.start, b.end);
-  const missing = list.filter((row) => block.indexOf('href="' + prefix + row[0] + '"') < 0);
+  const missing = list.filter((row) => block.indexOf('href="' + cleanSitePath(row[0]) + '"') < 0
+    && block.indexOf('href="' + prefix + row[0] + '"') < 0);
   if (!missing.length) return html;
-  const added = missing.map((row) => '<a href="' + prefix + row[0] + '">' + row[1] + '</a>').join('\n      ');
+  const added = missing.map((row) => '<a href="' + cleanSitePath(row[0]) + '">' + row[1] + '</a>').join('\n      ');
   if (before) {
-    const anchor = 'href="' + prefix + before.href + '"';
+    const anchor = 'href="' + cleanSitePath(before.href) + '"';
     const at = block.indexOf(anchor);
     if (at > -1) {
       const ls = block.lastIndexOf('\n', at);
@@ -121,7 +122,7 @@ function setMainMenu(html, prefix) {
   if (s < 0) return html;
   const e = html.indexOf('</nav>', s);
   if (e < 0) return html;
-  const links = MAIN_MENU.map((row) => '      <a href="' + prefix + row[0] + '">' + row[1] + '</a>').join('\n');
+  const links = MAIN_MENU.map((row) => '      <a href="' + cleanSitePath(row[0]) + '">' + row[1] + '</a>').join('\n');
   const next = html.slice(0, s) + open + '\n' + links + '\n    ' + html.slice(e);
   return next === html ? html : next;
 }
@@ -200,8 +201,54 @@ const jsonLd = (obj) => '<script type="application/ld+json">' + JSON.stringify(o
 const pageUrlOf = (rel) => {
   if (rel.endsWith('/index.html')) return SITE + '/' + rel.replace(/index\.html$/, '');
   if (rel === 'index.html') return SITE + '/';
-  return SITE + '/' + rel;
+  return SITE + rel.replace(/\.html$/, '').replace(/^/, '/');
 };
+
+/* Cloudflare Pages answers every .html address with a redirect to the clean
+   one it serves the page at (/tools/earnings-calculator.html →
+   /tools/earnings-calculator). A canonical, sitemap entry or internal link
+   that names the .html address therefore points at a redirect, which Search
+   Console reports as "Page with redirect" and "Alternate page with proper
+   canonical tag". Everything the site writes for itself uses the clean
+   address. */
+const cleanSitePath = (p) => {
+  let s = String(p || '').replace(/^\/+/, '');
+  if (/(^|\/)index\.html$/.test(s)) s = s.replace(/index\.html$/, '');
+  else s = s.replace(/\.html$/, '');
+  return '/' + s;
+};
+const cleanAbs = (u) => {
+  const s = String(u);
+  if (!/^https?:\/\/(?:www\.)?youtubemedia\.com\//i.test(s)) return s;
+  return s.replace(/^([a-z]+:)?\/\/(?:www\.)?youtubemedia\.com(\/[^\s"'<>\\]*)/i, (m, proto, p) => {
+    const q = p.search(/[?#]/);
+    const pathPart = q > -1 ? p.slice(0, q) : p;
+    const rest = q > -1 ? p.slice(q) : '';
+    return SITE + cleanSitePath(pathPart) + rest;
+  });
+};
+function cleanPageUrls(html, rel) {
+  const notFound = /data-page="not-found"/.test(html);
+  const base = 'https://youtubemedia.com/' + (notFound ? '' : rel);
+  let out = html;
+  /* absolute addresses to this site: canonical, og:url, structured data */
+  out = out.replace(/https?:\/\/(?:www\.)?youtubemedia\.com(\/[^\s"'<>\\]*)/gi, (m, p) => {
+    const q = p.search(/[?#]/);
+    const pathPart = q > -1 ? p.slice(0, q) : p;
+    const rest = q > -1 ? p.slice(q) : '';
+    return SITE + cleanSitePath(pathPart) + rest;
+  });
+  /* internal links written with .html: the clean address, root-relative */
+  out = out.replace(/href="([^"#?]*\.html(?:[?#][^"]*)?)"/g, (m, href) => {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//')) return m;
+    try {
+      const u = new URL(href, base);
+      if (u.origin !== 'https://youtubemedia.com') return m;
+      return 'href="' + cleanSitePath(u.pathname) + u.search + u.hash + '"';
+    } catch (err) { return m; }
+  });
+  return out;
+}
 
 /* words for the keyword tag: the page's own title and heading, its section and
    the plainest phrases a reader would search for */
@@ -331,13 +378,13 @@ function ensureByline(html, rel) {
   const cover = /^(guides|tools|reports)\//.test(rel) || /^news\/posts\//.test(rel);
   if (!cover) return html;
   const up = '../'.repeat(rel.split('/').length - 1);
-  const author = '<a href="' + up + 'about.html#sean-c" rel="author">Sean C.</a>';
+  const author = '<a href="/about#sean-c" rel="author">Sean C.</a>';
   if (html.indexOf('rel="author"') > -1) {
     return html.replace(/<a href="[^"]*" rel="author">[^<]*<\/a>/, author);
   }
   const date = gitDate(rel) || today;
   const by = '<span class="byline">By ' + author
-    + ' · checked against <a href="' + up + 'methodology.html">the method</a>'
+    + ' · checked against <a href="/methodology">the method</a>'
     + ' · updated <time datetime="' + date + '">' + date + '</time></span>';
   const meta = html.match(/<div class="article-meta">[\s\S]*?<\/div>/);
   if (meta) return html.replace(meta[0], meta[0].replace(/<\/div>\s*$/, '<span>·</span>' + by + '</div>'));
@@ -641,6 +688,8 @@ for (const rel of files) {
   html = ensureVerify(html);
   html = ensureCritical(html);
   html = ensureByline(html, rel);
+  /* every address the page names for itself or the site uses the clean form */
+  html = cleanPageUrls(html, rel);
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;
   if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;
   if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;
@@ -656,7 +705,7 @@ console.log('[seo] footer links + share image: ' + changed + ' of ' + files.leng
 console.log('[seo] head tags added — robots: ' + added.robots + ', canonical: ' + added.canonical +
   ', keywords: ' + added.keywords + ', twitter card: ' + added.twitter + ', schema: ' + added.schema);
 
-/* sitemap lastmod from each file's last commit date */
+/* sitemap lastmod from each file's last commit date, locs in clean form */
 const smFile = path.join(ROOT, 'sitemap.xml');
 let sm = await readFile(smFile, 'utf8');
 const smBefore = sm;
@@ -665,13 +714,26 @@ sm = sm.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
   if (!loc) return block;
   let rel = loc.replace(/^https?:\/\/[^/]+\/?/, '');
   if (!rel || rel.endsWith('/')) rel += 'index.html';
+  else if (!/\.[a-z0-9]+$/i.test(rel)) rel += '.html';
   const date = gitDate(rel) || today;
-  const out = block.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, '');
+  let out = block.replace(/\s*<lastmod>[^<]*<\/lastmod>/g, '');
+  out = out.replace(/<loc>[^<]*<\/loc>/, '<loc>' + cleanAbs(loc) + '</loc>');
   return out.replace('</loc>', '</loc>\n    <lastmod>' + date + '</lastmod>');
 });
 if (sm !== smBefore) {
   await writeFile(smFile, sm, 'utf8');
-  console.log('[seo] updated sitemap lastmod');
+  console.log('[seo] updated sitemap');
 } else {
   console.log('[seo] sitemap already up to date');
 }
+
+/* the news sitemap's entries are clean addresses too */
+try {
+  const nsFile = path.join(ROOT, 'news-sitemap.xml');
+  const ns = await readFile(nsFile, 'utf8');
+  const cleaned = ns.replace(/(<loc>)(https?:\/\/[^<]+)(<\/loc>)/g, (m, a, u, b) => a + cleanAbs(u) + b);
+  if (cleaned !== ns) {
+    await writeFile(nsFile, cleaned, 'utf8');
+    console.log('[seo] updated news sitemap');
+  }
+} catch (err) { /* no news sitemap */ }

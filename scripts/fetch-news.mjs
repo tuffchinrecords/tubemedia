@@ -690,11 +690,13 @@ ${footerRoot}
   if (wrote) console.log(`[news] ${wrote} story page(s) on the wire`);
 
   /* one page per story: a spare file holding the same headline is the same
-     story under a second name, so it goes (the shorter name stays) */
+     story under a second name, so it goes (the shorter name stays); the removed
+     address is sent on to the page that was kept, so it is never a 404 */
   try {
     const names = (await readdir(postsDir)).filter((n) => /\.html$/.test(n))
       .sort((a, b) => a.length - b.length || a.localeCompare(b));
     const byHead2 = new Map();
+    const folded = [];
     for (const name of names) {
       let html = '';
       try { html = await readFile(new URL(name, postsDir), 'utf8'); } catch (err) { continue; }
@@ -704,6 +706,31 @@ ${footerRoot}
       const keep = byHead2.get(head);
       if (name === keep) continue;
       try { await unlink(new URL(name, postsDir)); } catch (err) { /* already gone */ }
+      folded.push([name.replace(/\.html$/, ''), keep.replace(/\.html$/, '')]);
+    }
+    if (folded.length) {
+      try {
+        const rPath = new URL('../_redirects', import.meta.url);
+        let txt = '';
+        try { txt = await readFile(rPath, 'utf8'); } catch (err) { txt = ''; }
+        const OPEN = '# duplicate story pages folded into one — managed by scripts/fetch-news.mjs';
+        const CLOSE = '# end news redirects';
+        const escRe2 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const blockRe2 = new RegExp('\\n?' + escRe2(OPEN) + '[\\s\\S]*?' + escRe2(CLOSE) + '\\n?');
+        const prev = (txt.match(new RegExp(escRe2(OPEN) + '([\\s\\S]*?)' + escRe2(CLOSE))) || [])[1] || '';
+        const lines = prev.split('\n').map((s) => s.trim()).filter(Boolean);
+        for (const [drop, keep] of folded) {
+          const from = '/news/posts/' + drop, to = '/news/posts/' + keep;
+          if (!lines.some((l) => l.startsWith(from + ' ') || l.startsWith(from + '.html '))) {
+            lines.push(from + '.html  ' + to + '  301');
+            lines.push(from + '  ' + to + '  301');
+          }
+        }
+        while (lines.length > 300) lines.shift();
+        const base = txt.replace(blockRe2, '').replace(/\s+$/, '');
+        const next = base + '\n\n' + OPEN + '\n' + lines.join('\n') + '\n' + CLOSE + '\n';
+        if (next !== txt) await writeFile(rPath, next, 'utf8');
+      } catch (err) { /* the redirects file stays as it was */ }
     }
   } catch (err) {
     console.warn('[news] duplicate pages not tidied: ' + err.message);

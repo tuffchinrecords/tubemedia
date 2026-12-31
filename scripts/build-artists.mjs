@@ -816,13 +816,45 @@ ${ten}
   console.warn('[artists] embed page not written: ' + err.message);
 }
 
-/* tidy away pages for artists who fell off the chart */
+/* pages for artists who fell off the chart are removed, and a redirect is left
+   in _redirects so an old link or a search result that still names the address
+   lands on the artists hub instead of a 404 */
+const removed = [];
 try {
   const existing = await readdir(dir);
   for (const name of existing) {
-    if (/\.html$/.test(name) && name !== 'index.html' && !written.has(name)) await unlink(new URL(name, dir));
+    if (/\.html$/.test(name) && name !== 'index.html' && !written.has(name)) {
+      await unlink(new URL(name, dir));
+      removed.push(name.replace(/\.html$/, ''));
+    }
   }
 } catch (err) { /* nothing to tidy */ }
+if (removed.length) {
+  try {
+    const rPath = new URL('_redirects', ROOT);
+    let txt = '';
+    try { txt = await readFile(rPath, 'utf8'); } catch (err) { txt = ''; }
+    const OPEN = '# artist pages that left the chart — managed by scripts/build-artists.mjs';
+    const CLOSE = '# end artist redirects';
+    const blockRe = new RegExp('\\n?' + escRe(OPEN) + '[\\s\\S]*?' + escRe(CLOSE) + '\\n?');
+    const prev = (txt.match(new RegExp(escRe(OPEN) + '([\\s\\S]*?)' + escRe(CLOSE))) || [])[1] || '';
+    const lines = prev.split('\n').map((s) => s.trim()).filter(Boolean);
+    for (const slug of removed) {
+      const plain = '/dancehall/artists/' + slug;
+      if (!lines.some((l) => l.startsWith(plain + ' ') || l.startsWith(plain + '.html '))) {
+        lines.push(plain + '.html  /dancehall/artists/  301');
+        lines.push(plain + '  /dancehall/artists/  301');
+      }
+    }
+    while (lines.length > 300) lines.shift();
+    const base = txt.replace(blockRe, '').replace(/\s+$/, '');
+    const next = base + '\n\n' + OPEN + '\n' + lines.join('\n') + '\n' + CLOSE + '\n';
+    if (next !== txt) await writeFile(rPath, next, 'utf8');
+    console.log('[artists] ' + removed.length + ' artist page(s) removed, redirects kept in _redirects');
+  } catch (err) {
+    console.warn('[artists] redirects not updated: ' + err.message);
+  }
+}
 
 /* the sitemap lists the hub and every artist page */
 try {
