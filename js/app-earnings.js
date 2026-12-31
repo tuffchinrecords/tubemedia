@@ -1305,9 +1305,11 @@
        one seven paragraphs later on a long piece, and an end unit on a page
        that carries no box at all. Four boxes is the ceiling on any page, so
        the ads never outnumber the content. No ads on privacy, terms, contact,
-       search, the couples app or the offline page. */
+       search, the couples app, the offline page, an error page, the links list
+       or an embed: pages with little of their own to put an ad beside. */
     const art = $('.article');
-    if (!art || ['privacy', 'terms', 'contact', 'search', 'love', 'offline'].includes(page)) return;
+    const NO_INARTICLE = ['privacy', 'terms', 'contact', 'search', 'love', 'offline', 'not-found', 'links', 'embed', 'web'];
+    if (!art || NO_INARTICLE.includes(page)) return;
     const paras = Array.from(art.children).filter((el) => el.tagName === 'P');
     const MAX_BOXES = 4;
     let boxes = $$('.ad-slot').length;
