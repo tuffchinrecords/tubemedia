@@ -72,9 +72,10 @@ const ask = async (url) => {
   return { status: 0, error: 'no answer' };
 };
 
-/* only 404, 410 and a dead host are reported as gone: 401, 403, 429 and 503
-   are login walls and bot checks as often as they are outages */
-const unfixable = [401, 403, 429, 503, 999];
+/* only 404, 410 and a dead host are reported as gone: 400, 401, 403, 429 and
+   503 are login walls and bot checks as often as they are outages (Facebook
+   answers a plain request with 400 and opens fine in a browser) */
+const unfixable = [400, 401, 403, 429, 503, 999];
 const results = [];
 const queue = Array.from(links.keys());
 let next = 0;
