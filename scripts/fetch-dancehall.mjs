@@ -1503,7 +1503,8 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
   if (openMark > -1 && closeMark > openMark) {
     const list = lineup.map((it, i) => itemHtml(it, i) +
       /* one paid placement between the stories: its empty box takes no room
-         and the script fills it only when an ad is really served */
+         and the script fills it only when an ad is really served; it sits
+         inside the list so it lines up with the cards on every screen */
       (i === 4 ? '\n<li class="dh-ad"><aside class="ad-slot" aria-label="Advertisement"></aside></li>' : '')).join('\n');
     let next = page.slice(0, openMark) + '<!-- dh:start -->\n' + list + '\n' + page.slice(closeMark);
     const ld = JSON.stringify({
