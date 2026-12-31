@@ -22,6 +22,37 @@ const TTL = 6 * 60 * 60;
 const keyOf = (q) => new Request('https://tubemedia.cache/websearch?q=' +
   encodeURIComponent(q.toLowerCase().replace(/\s+/g, ' ').trim()), { method: 'GET' });
 
+/* one address gets 20 searches a minute: the search pages behind this route
+   are free services with no key, and a loop of calls would use up what they
+   allow for everyone */
+const RL_MAX = 20;
+const RL_WINDOW = 60;
+const overLimit = async (cache, request) => {
+  if (!cache) return false;
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  if (!ip) return false;
+  const key = new Request('https://tubemedia.cache/websearch-limit?ip=' + encodeURIComponent(ip), { method: 'GET' });
+  const now = Date.now();
+  let n = 0;
+  let reset = now + RL_WINDOW * 1000;
+  try {
+    const hit = await cache.match(key);
+    if (hit) {
+      const parts = String(await hit.text()).split(':');
+      if (Number.isFinite(Number(parts[0]))) n = Number(parts[0]);
+      if (Number.isFinite(Number(parts[1]))) reset = Number(parts[1]);
+    }
+  } catch (err) { /* count from one */ }
+  if (now >= reset) { n = 0; reset = now + RL_WINDOW * 1000; }
+  if (n >= RL_MAX) return true;
+  try {
+    await cache.put(key, new Response((n + 1) + ':' + reset, {
+      headers: { 'content-type': 'text/plain', 'cache-control': 'public, max-age=' + RL_WINDOW }
+    }));
+  } catch (err) { /* the search still runs */ }
+  return false;
+};
+
 export async function onRequest(context) {
   const { request } = context;
   if (request.method !== 'POST') return json({ ok: false, error: 'Use POST with { q }' }, 405);
@@ -32,6 +63,9 @@ export async function onRequest(context) {
   if (!q) return json({ ok: false, error: 'Type something to search for first.' }, 400);
 
   const cache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
+  if (await overLimit(cache, request)) {
+    return json({ ok: false, error: 'That is a lot of searches in a minute — wait a moment and try again.' }, 429);
+  }
   const key = keyOf(q);
   if (cache) {
     try {
