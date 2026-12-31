@@ -862,6 +862,26 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 /* the dancehall banner: the Artist 100 names drifting behind the headline */
 .dh-hero{position:relative;overflow:hidden;isolation:isolate}
 .dh-hero>.wrap{position:relative;z-index:2}
+/* the faces of the Artist 100 under the headline: rank-ordered rings, a ring
+   in the site's lime or pink, each face linking to the artist's page, and the
+   photo credit in small print under the row */
+.dh-faces{margin-top:1.5rem}
+.dh-faces:not(:has(.dh-face)){display:none}
+.dh-faces-row{display:flex;flex-wrap:wrap;gap:.95rem}
+.dh-face{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:78px;text-decoration:none;color:inherit}
+.dh-face-ring{position:relative;display:block;width:74px;height:74px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--lime),var(--cyan))}
+.dh-face:nth-child(2n) .dh-face-ring{background:linear-gradient(135deg,var(--pink),var(--violet))}
+.dh-face-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--bg)}
+.dh-face-rk{position:absolute;left:-4px;top:-4px;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-family:var(--font-display);font-size:.64rem;line-height:1;display:grid;place-items:center}
+.dh-face-nm{font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;text-align:center;color:var(--ink-2);max-width:100%;overflow-wrap:break-word}
+.dh-face:hover .dh-face-nm,.dh-face:focus-visible .dh-face-nm{color:var(--ink)}
+.dh-face:hover .dh-face-ring{box-shadow:0 0 0 2px var(--lime)}
+.dh-faces-credit{margin:.7rem 0 0;font-size:.64rem;line-height:1.55;color:var(--muted);max-width:70ch}
+.dh-faces-credit a{color:var(--ink-2)}
+@media (max-width:639px){
+  .dh-faces-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .dh-faces-row::-webkit-scrollbar{display:none}
+}
 .dh-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(10,10,12,.55),rgba(10,10,12,.9) 78%)}
 .dh-banner{position:absolute;inset:-6% -8%;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:.15em;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .dh-banner-row{display:flex;gap:.55em;white-space:nowrap;font-family:var(--font-display);font-size:clamp(1.5rem,7.4vw,3.4rem);line-height:.94;letter-spacing:-.01em;text-transform:uppercase;color:rgba(246,243,236,.11);animation:dhbanner 46s ease-in-out infinite alternate}

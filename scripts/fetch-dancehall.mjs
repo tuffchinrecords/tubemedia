@@ -8,7 +8,7 @@
    No dependencies. Runs in GitHub Actions (.github/workflows/dancehall.yml).
    ============================================================ */
 
-import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises';
 
 const FEEDS = [
   {
@@ -861,6 +861,13 @@ const main = async () => {
   } catch (err) {
     console.warn('[dancehall] chart not read: ' + err.message);
   }
+  /* the faces of the chart's top names, from Wikimedia Commons with their
+     credits, saved by scripts/fetch-artist-photos.mjs */
+  let artistPhotos = {};
+  try {
+    const ph = JSON.parse(await readFile(new URL('../dancehall/artist-photos.json', import.meta.url), 'utf8'));
+    artistPhotos = (ph && ph.photos) || {};
+  } catch (err) { artistPhotos = {}; }
   const up = (s) => String(s || '').replace(/(href|src)="\.\.\//g, '$1="../../');
   const headerHtml = up((page.match(/<header class="site-header">[\s\S]*?<\/header>/) || [''])[0]);
   const footerHtml = up((page.match(/<footer[\s\S]*?<\/footer>/) || [''])[0]);
@@ -1543,6 +1550,32 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
       next = next.slice(0, slideStart) + '<!-- dh-slider:start -->\n' + slides + '\n' + next.slice(slideEnd);
     } else if (!slides) {
       console.warn('[dancehall] no promo videos — the slide left as it was');
+    }
+    /* the faces of the weekly chart, in rank order, each linking to the
+       artist's page and credited to the photographer and licence under the
+       row — the top eight who have a picture on Wikimedia Commons */
+    const faceStart = next.indexOf('<!-- dh-faces:start -->');
+    const faceEnd = next.indexOf('<!-- dh-faces:end -->');
+    if (faceStart > -1 && faceEnd > faceStart) {
+      const faces = [];
+      const credits = [];
+      for (const a of chartArtists) {
+        if (faces.length >= 8) break;
+        const ph = artistPhotos[a.slug];
+        if (!ph || !ph.thumb) continue;
+        try { await stat(new URL('../dancehall/artists/' + a.slug + '.html', import.meta.url)); } catch (err) { continue; }
+        faces.push('            <a class="dh-face" href="artists/' + esc(a.slug) + '.html">' +
+          '<span class="dh-face-ring"><img src="' + esc(ph.thumb) + '" alt="' + esc(a.name) + '" width="96" height="96" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+          '<span class="dh-face-rk">' + esc(String(a.rank)) + '</span></span>' +
+          '<span class="dh-face-nm">' + esc(a.name) + '</span></a>');
+        credits.push('<a href="' + esc(ph.page) + '" target="_blank" rel="noopener noreferrer">' + esc(a.name) + '</a> — ' +
+          esc(ph.author || 'Wikimedia Commons contributor') + ', ' + esc(ph.license || 'free licence'));
+      }
+      const block = faces.length
+        ? '\n          <div class="dh-faces-row" aria-label="The faces of this week\'s Artist 100">\n' + faces.join('\n') +
+          '\n          </div>\n          <p class="dh-faces-credit">Photos: Wikimedia Commons · ' + credits.join(' · ') + '</p>\n        '
+        : '';
+      next = next.slice(0, faceStart + '<!-- dh-faces:start -->'.length) + block + next.slice(faceEnd);
     }
     if (next !== page) {
       await writeFile(pagePath, next, 'utf8');

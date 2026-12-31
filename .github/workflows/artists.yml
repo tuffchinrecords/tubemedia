@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'scripts/fetch-artists.mjs'
+      - 'scripts/fetch-artist-photos.mjs'
       - 'scripts/build-artists.mjs'
       - 'scripts/build-spotify-top.mjs'
       - 'scripts/build-itunes-top.mjs'
@@ -37,6 +38,9 @@ jobs:
       - name: Pull the chart and rewrite the pages
         run: node scripts/fetch-artists.mjs
 
+      - name: Look up the faces of the chart on Wikimedia Commons, with credits
+        run: node scripts/fetch-artist-photos.mjs
+
       - name: Rank the chart artists by Spotify monthly listeners
         run: node scripts/build-spotify-top.mjs
 
@@ -62,7 +66,7 @@ jobs:
 
       - name: Commit the chart if it changed
         run: |
-          git add dancehall/artists.json dancehall/artist-history.json dancehall/vote-winner.json dancehall/spotify-history.json dancehall/itunes-history.json dancehall/index.html dancehall/artist-100.html dancehall/artist-100-history.html dancehall/artist-100-embed.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/charts-data.html dancehall/spotify-top-100.html dancehall/spotify-top-100.csv dancehall/spotify-top-100.json dancehall/spotify-top-20.html dancehall/itunes-top-100.html dancehall/itunes-top-100.csv dancehall/itunes-top-100.json dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
+          git add dancehall/artists.json dancehall/artist-history.json dancehall/artist-photos.json dancehall/vote-winner.json dancehall/spotify-history.json dancehall/itunes-history.json dancehall/index.html dancehall/artist-100.html dancehall/artist-100-history.html dancehall/artist-100-embed.html dancehall/tuffchin.html dancehall/artist-100-data.html dancehall/artist-100-movers.html dancehall/charts-data.html dancehall/spotify-top-100.html dancehall/spotify-top-100.csv dancehall/spotify-top-100.json dancehall/spotify-top-20.html dancehall/itunes-top-100.html dancehall/itunes-top-100.csv dancehall/itunes-top-100.json dancehall/artist-100.csv sitemap.xml 2>/dev/null || true
           git add dancehall/artists dancehall/posts 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "The chart is unchanged."
