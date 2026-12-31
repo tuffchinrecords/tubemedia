@@ -939,7 +939,7 @@ const main = async () => {
     const taster = snippetFor(item);
     const fallback = item.promo
       ? ('A release from our own label, ' + PROMO.name + ' — the video plays above.')
-      : ((item.source || 'The publisher') + ' ran this story — the full report is one tap away below.');
+      : ((item.source || 'The publisher') + ' ran this story — the report is below.');
     const teaser = fullText ? item.body : [taster || fallback];
     const url = 'https://youtubemedia.com/dancehall/posts/' + file;
     const title = esc(item.title || 'Story');
