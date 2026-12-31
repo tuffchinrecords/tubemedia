@@ -85,9 +85,25 @@ function addLinks(html, label, list, prefix, before) {
   const b = navBlock(html, label);
   if (!b) return html;
   let block = html.slice(b.start, b.end);
-  const missing = list.filter((row) => block.indexOf('href="' + cleanSitePath(row[0]) + '"') < 0
-    && block.indexOf('href="' + prefix + row[0] + '"') < 0);
-  if (!missing.length) return html;
+  /* a link the column already carries twice — or once in each address form —
+     is kept once, the first of them */
+  const seen = new Set();
+  block = block.replace(/[ \t]*<a href="([^"]*)"[^>]*>[^<]*<\/a>[ \t]*\n?/g, (m, href) => {
+    let key = href;
+    try {
+      const u = new URL(href, 'https://youtubemedia.com/');
+      if (u.origin === 'https://youtubemedia.com') key = cleanSitePath(u.pathname);
+    } catch (err) { /* keep the address as written */ }
+    if (seen.has(key)) return '';
+    seen.add(key);
+    return m;
+  });
+  const missing = list.filter((row) => !seen.has(cleanSitePath(row[0])));
+  if (!missing.length) {
+    return block === html.slice(b.start, b.end)
+      ? html
+      : html.slice(0, b.start) + block + html.slice(b.end);
+  }
   const added = missing.map((row) => '<a href="' + cleanSitePath(row[0]) + '">' + row[1] + '</a>').join('\n      ');
   if (before) {
     const anchor = 'href="' + cleanSitePath(before.href) + '"';
