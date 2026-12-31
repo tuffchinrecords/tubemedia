@@ -10,7 +10,7 @@ import zlib from 'node:zlib';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 1200;
 const H = 630;
-const buf = Buffer.alloc(W * H * 3);
+let buf = Buffer.alloc(W * H * 3);
 
 const hex = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
 const BG = hex('#0a0a0c');
@@ -149,29 +149,55 @@ const chunk = (type, data) => {
   return Buffer.concat([len, body, crc]);
 };
 
-const ihdr = Buffer.alloc(13);
-ihdr.writeUInt32BE(W, 0);
-ihdr.writeUInt32BE(H, 4);
-ihdr[8] = 8;   /* bit depth */
-ihdr[9] = 2;   /* colour type: truecolour RGB */
-ihdr[10] = 0;
-ihdr[11] = 0;
-ihdr[12] = 0;
+const writeCard = async (file) => {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(W, 0);
+  ihdr.writeUInt32BE(H, 4);
+  ihdr[8] = 8;   /* bit depth */
+  ihdr[9] = 2;   /* colour type: truecolour RGB */
+  ihdr[10] = 0;
+  ihdr[11] = 0;
+  ihdr[12] = 0;
 
-const raw = Buffer.alloc((W * 3 + 1) * H);
-for (let y = 0; y < H; y += 1) {
-  raw[y * (W * 3 + 1)] = 0;
-  buf.copy(raw, y * (W * 3 + 1) + 1, y * W * 3, (y + 1) * W * 3);
-}
+  const raw = Buffer.alloc((W * 3 + 1) * H);
+  for (let y = 0; y < H; y += 1) {
+    raw[y * (W * 3 + 1)] = 0;
+    buf.copy(raw, y * (W * 3 + 1) + 1, y * W * 3, (y + 1) * W * 3);
+  }
 
-const png = Buffer.concat([
-  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-  chunk('IHDR', ihdr),
-  chunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
-  chunk('IEND', Buffer.alloc(0))
-]);
+  const png = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('IDAT', zlib.deflateSync(raw, { level: 9 })),
+    chunk('IEND', Buffer.alloc(0))
+  ]);
+
+  await writeFile(file, png);
+  console.log('[og] wrote ' + path.basename(file) + ' (' + png.length + ' bytes, ' + W + 'x' + H + ')');
+};
 
 const outDir = path.join(ROOT, 'images', 'og');
 await mkdir(outDir, { recursive: true });
-await writeFile(path.join(outDir, 'tube-media.png'), png);
-console.log('[og] wrote images/og/tube-media.png (' + png.length + ' bytes, ' + W + 'x' + H + ')');
+await writeCard(path.join(outDir, 'tube-media.png'));
+
+/* ---- the weekly page's own card: "this week on Tube Media" ---- */
+buf = Buffer.alloc(W * H * 3);
+for (let i = 0; i < W * H; i += 1) {
+  buf[i * 3] = BG[0];
+  buf[i * 3 + 1] = BG[1];
+  buf[i * 3 + 2] = BG[2];
+}
+fillRound(64, 64, W - 128, H - 128, 28, PANEL);
+fillRound(64, 64, 18, H - 128, 9, LIME);
+fillRound(132, 126, 150, 54, 27, PINK);
+drawText('WEEKLY', 140, 139, 4, INK);
+drawText('THIS WEEK ON', 132, 210, 7, LIME);
+const big = 13;
+let wx = 132;
+wx = drawText('TUBE', wx, 296, big, INK);
+drawText('MEDIA', wx + 16, 296, big, PINK);
+fillRect(132, 412, 130, 8, PINK);
+drawText('NEW STORIES - THE CHART - THE POLL', 132, 452, 4, INK);
+const cta = 'YOUTUBEMEDIA.COM/THIS-WEEK';
+drawText(cta, W - 64 - 28 - textW(cta, 4), H - 64 - 28 - 7 * 4, 4, LIME);
+await writeCard(path.join(outDir, 'this-week.png'));

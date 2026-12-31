@@ -406,7 +406,7 @@ const wpStory = async (site, title) => {
      plain ?rest_route= address is tried too, for the hosts that close
      /wp-json/ at their firewall */
   const qs = (q) => 'search=' + encodeURIComponent(q) + '&per_page=6&_fields=link,title,content';
-  for (const n of [6, 4]) {
+  for (const n of [6, 8, 4]) {
     const q = words.slice(0, n).join(' ');
     if (!q) continue;
     for (const url of [base + '/wp-json/wp/v2/posts?' + qs(q), base + '/?rest_route=/wp/v2/posts&' + qs(q)]) {
@@ -431,10 +431,12 @@ const wpStory = async (site, title) => {
         if (!best || bestScore < 0.5) continue;
         const html = best.content && best.content.rendered ? best.content.rendered : '';
         const body = capParagraphs(paragraphsFromHtml(html));
-        if (!body.length) continue;
+        const link = isHttp(best.link) ? best.link : '';
+        /* the story's own address is worth having even when its text came back empty */
+        if (!body.length && !link) continue;
         const img = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-        wpHits += 1;
-        return { link: isHttp(best.link) ? best.link : '', body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
+        if (body.length) wpHits += 1;
+        return { link, body, image: img && isHttp(img[1]) ? decode(img[1]) : '' };
       } catch (err) {
         /* try the next address, then fewer words */
       }
@@ -745,14 +747,16 @@ const main = async () => {
       }
       if ((!item.body || !item.body.length) && item.site) {
         const wp = await wpStory(item.site, item.title);
-        if (wp && wp.body.length) {
-          item.body = wp.body;
+        if (wp) {
+          if (wp.body.length) {
+            item.body = wp.body;
+            if (wp.image && !item.image) item.image = wp.image;
+            read += 1;
+          }
           if (wp.link && wp.link !== item.link) {
             item.link = wp.link;
             links += 1;
           }
-          if (wp.image && !item.image) item.image = wp.image;
-          read += 1;
         }
       }
       if (item.reopen) item.deep = true;

@@ -90,6 +90,13 @@ const page = `<!doctype html>
 <meta property="og:title" content="This week on Tube Media">
 <meta property="og:description" content="The week on Tube Media in one page: creator news, dancehall stories, the chart and the calculators.">
 <meta property="og:url" content="${SITE}/this-week.html">
+<meta property="og:image" content="${SITE}/images/og/this-week.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="This week on Tube Media">
+<meta name="twitter:image" content="${SITE}/images/og/this-week.png">
+<meta name="twitter:image:alt" content="This week on Tube Media">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="This week on Tube Media">
 <meta name="twitter:description" content="The week on Tube Media in one page: creator news, dancehall stories, the chart and the calculators.">

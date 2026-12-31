@@ -60,8 +60,19 @@ for (const rel of files) {
   const heading = textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
   const description = textOf((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '');
   /* the opening of the page's own text, so a search finds a story that names
-     someone in its body and not only in the headline */
-  const excerpt = textOf((html.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '').slice(0, 220);
+     someone in its body and not only in the headline: the first few real
+     paragraphs together, up to 420 characters */
+  const paras = [];
+  for (const m of html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const t = textOf(m[1]);
+    if (t.length >= 60) paras.push(t);
+    if (paras.length >= 3) break;
+  }
+  if (!paras.length) {
+    const one = textOf((html.match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '');
+    if (one) paras.push(one);
+  }
+  const excerpt = paras.join(' ').slice(0, 420);
   pages.push({
     u: '/' + rel,
     t: title,
