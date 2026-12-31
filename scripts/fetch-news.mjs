@@ -597,7 +597,7 @@ const main = async () => {
           url,
           mainEntityOfPage: url,
           author: { '@type': 'Person', name: 'Sean C.', url: 'https://youtubemedia.com/about.html#sean-c' },
-          publisher: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/', sameAs: ['https://www.youtube.com/@TuffChinofficial', 'https://instagram.com/tuffchin_', 'https://facebook.com/tuffchinrecords', 'https://x.com/tuffchinrecords'] }
+          publisher: { '@type': 'Organization', name: 'Tube Media', url: 'https://youtubemedia.com/', sameAs: ['https://www.youtube.com/@TuffChinofficial', 'https://instagram.com/tuffchin_', 'https://www.facebook.com/DancehallWorld', 'https://x.com/tuffchinrecords'] }
         },
         {
           '@type': 'BreadcrumbList',
