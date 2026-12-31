@@ -2,7 +2,8 @@
    external addresses its links point at, asks each one once and writes
    link-report.md with the ones that no longer answer. Internal links are
    covered by scripts/audit.mjs. No dependencies. Runs weekly in the Links
-   workflow (links.yml), or by hand: `node scripts/check-links.mjs` */
+   workflow (links.yml), and whenever this file or that workflow changes:
+   `node scripts/check-links.mjs` by hand too. */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
