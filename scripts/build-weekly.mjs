@@ -25,6 +25,14 @@ try {
   CORE += '?v=' + createHash('sha256').update(buf).digest('hex').slice(0, 10);
 } catch (err) { /* the page still works without the version */ }
 
+/* the stylesheet is served immutable for a year too, so the page names the
+   build it wants: without the hash a returning reader kept the old sheet */
+let CSS = 'css/styles.min.css';
+try {
+  const buf = await readFile(path.join(ROOT, 'css', 'styles.min.css'));
+  CSS += '?v=' + createHash('sha256').update(buf).digest('hex').slice(0, 10);
+} catch (err) { /* the page still works without the version */ }
+
 const readJson = async (rel, fallback) => {
   try { return JSON.parse(await readFile(path.join(ROOT, rel), 'utf8')); } catch (err) { return fallback; }
 };
@@ -57,7 +65,7 @@ const header = (template.match(/<header class="site-header">[\s\S]*?<\/header>/)
 const footer = (template.match(/<footer[\s\S]*?<\/footer>/) || [''])[0];
 
 const card = (it, folder) => {
-  const href = it.post ? folder + '/' + String(it.post).replace(/^\/+/, '') : (it.link || '#');
+  const href = it.post ? folder + '/' + String(it.post).replace(/^\/+/, '').replace(/\.html$/, '') : (it.link || '#');
   const ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
   const ms = new Date(it.date).getTime();
   return '        <article class="news-card">\n' +
@@ -72,7 +80,7 @@ const cards = (items, folder, empty) => (items.length
   : '        <p class="form-note">' + empty + '</p>');
 
 const top5 = chart.slice(0, 5).map((r) =>
-  '          <li><a href="dancehall/artists/' + esc(r[7]) + '.html">' + esc(r[2]) + '</a> — No. ' + esc(r[0]) + '</li>').join('\n');
+  '          <li><a href="dancehall/artists/' + esc(r[7]) + '">' + esc(r[2]) + '</a> — No. ' + esc(r[0]) + '</li>').join('\n');
 const winner = vote && vote.slug && !vote.none && Number(vote.n) > 0 && vote.week === week ? vote : null;
 const minVotes = vote && Number(vote.min) ? Number(vote.min) : 3;
 
@@ -84,12 +92,12 @@ const page = `<!doctype html>
 <title>This Week on Tube Media — Creator News, Dancehall and the Chart</title>
 <meta name="description" content="The week on Tube Media in one page: the newest creator money news, dancehall stories, the Artist 100 top five and the calculators to go with them.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="${SITE}/this-week.html">
+<link rel="canonical" href="${SITE}/this-week">
 <meta name="theme-color" content="#0a0a0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="This week on Tube Media">
 <meta property="og:description" content="The week on Tube Media in one page: creator news, dancehall stories, the chart and the calculators.">
-<meta property="og:url" content="${SITE}/this-week.html">
+<meta property="og:url" content="${SITE}/this-week">
 <meta property="og:image" content="${SITE}/images/og/this-week.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -103,7 +111,7 @@ const page = `<!doctype html>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/styles.min.css">
+<link rel="stylesheet" href="${CSS}">
 </head>
 <body data-page="weekly">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -114,7 +122,7 @@ ${header}
   <section class="page-hero">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>This week</span>
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span>This week</span>
       </nav>
       <span class="kicker">Week of ${esc(weekLabelOf(week))}</span>
       <h1>This week on <span class="hl-lime">Tube Media</span></h1>
@@ -130,19 +138,19 @@ ${header}
         <p>Three calculators that answer most questions in under a minute. Each runs in your browser, asks for the smallest set of inputs and shows a realistic range.</p>
       </div>
       <div class="grid grid--3">
-        <a class="card guide-card" href="tools/earnings-calculator.html">
+        <a class="card guide-card" href="tools/earnings-calculator">
           <span class="guide-tag">YouTube · TikTok</span>
           <h3>Earnings calculator</h3>
           <p>What your views pay on YouTube long-form, Shorts and TikTok Creator Rewards, by niche and country.</p>
           <span class="card-link">Open calculator →</span>
         </a>
-        <a class="card guide-card" href="tools/sponsorship-calculator.html">
+        <a class="card guide-card" href="tools/sponsorship-calculator">
           <span class="guide-tag">Brand deals</span>
           <h3>Brand deal calculator</h3>
           <p>What to charge for a dedicated video, an integration, a Short, a TikTok or an Instagram post.</p>
           <span class="card-link">Open calculator →</span>
         </a>
-        <a class="card guide-card" href="tools/tax-set-aside-calculator.html">
+        <a class="card guide-card" href="tools/tax-set-aside-calculator">
           <span class="guide-tag">Tax</span>
           <h3>Tax set-aside calculator</h3>
           <p>How much of each payout to put aside for tax, by country and by how much you expect to earn this year.</p>
@@ -157,13 +165,13 @@ ${header}
       <div class="section-head">
         <span class="kicker">The wire</span>
         <h2>The week in <span class="hl-lime">creator news</span></h2>
-        <p>The newest creator economy stories on the <a href="news.html">news wire</a>, from the last seven days.</p>
+        <p>The newest creator economy stories on the <a href="news">news wire</a>, from the last seven days.</p>
       </div>
       <div class="news-list">
-${cards(news, 'news', 'Nothing has come over the wire in the last seven days — the feed is on the <a href="news.html">news page</a>.')}
+${cards(news, 'news', 'Nothing has come over the wire in the last seven days — the feed is on the <a href="news">news page</a>.')}
       </div>
       <div class="section-foot">
-        <a class="btn btn--ghost" href="news.html">All creator news</a>
+        <a class="btn btn--ghost" href="news">All creator news</a>
       </div>
     </div>
   </section>
@@ -173,7 +181,7 @@ ${cards(news, 'news', 'Nothing has come over the wire in the last seven days —
       <div class="section-head">
         <span class="kicker">Dancehall</span>
         <h2>The week in <span class="hl-lime">dancehall</span></h2>
-        <p>The Artist 100 top five, who readers are voting for, and the newest stories on the <a href="dancehall/index.html">dancehall timeline</a>.</p>
+        <p>The Artist 100 top five, who readers are voting for, and the newest stories on the <a href="dancehall/">dancehall timeline</a>.</p>
       </div>
       <div class="grid grid--2">
         <article class="card">
@@ -181,21 +189,21 @@ ${cards(news, 'news', 'Nothing has come over the wire in the last seven days —
           <ol class="link-grid">
 ${top5}
           </ol>
-          <p class="form-note">Chart positions are the Artist 100's own scoring. <a href="dancehall/artist-100.html">The full chart</a> · <a href="dancehall/artists/index.html">Every artist page</a></p>
+          <p class="form-note">Chart positions are the Artist 100's own scoring. <a href="dancehall/artist-100">The full chart</a> · <a href="dancehall/artists/">Every artist page</a></p>
         </article>
         <article class="card">
           <h3>Readers' favourite this week</h3>
 ${winner
-    ? '          <p class="vote-winner">This week\'s fans\' favourite so far: <a href="dancehall/artists/' + esc(winner.slug) + '.html">' + esc(winner.name) + '</a> — ' + esc(winner.n) + ' vote' + (Number(winner.n) === 1 ? '' : 's') + '.</p>\n'
+    ? '          <p class="vote-winner">This week\'s fans\' favourite so far: <a href="dancehall/artists/' + esc(winner.slug) + '">' + esc(winner.name) + '</a> — ' + esc(winner.n) + ' vote' + (Number(winner.n) === 1 ? '' : 's') + '.</p>\n'
     : '          <p>No winner yet this week: the poll names an artist once they reach ' + esc(minVotes) + ' votes.</p>\n'}
-          <p class="form-note"><a href="dancehall/artists/index.html">Vote for your favourite artist</a> — one vote a visitor a day, no sign-up, and each week starts fresh.</p>
+          <p class="form-note"><a href="dancehall/artists/">Vote for your favourite artist</a> — one vote a visitor a day, no sign-up, and each week starts fresh.</p>
         </article>
       </div>
       <div class="news-list" style="margin-top:1.6rem">
-${cards(dancehall, 'dancehall', 'No dancehall stories in the last seven days — the timeline is on the <a href="dancehall/index.html">dancehall page</a>.')}
+${cards(dancehall, 'dancehall', 'No dancehall stories in the last seven days — the timeline is on the <a href="dancehall/">dancehall page</a>.')}
       </div>
       <div class="section-foot">
-        <a class="btn btn--ghost" href="dancehall/index.html">The dancehall timeline</a>
+        <a class="btn btn--ghost" href="dancehall/">The dancehall timeline</a>
       </div>
     </div>
   </section>
@@ -206,10 +214,10 @@ ${cards(dancehall, 'dancehall', 'No dancehall stories in the last seven days —
         <h2>Find anything on the site</h2>
         <p>Every calculator, guide, answer and story is free, runs without an account and is listed in one search. If you came here from a link and want something specific, start with one of these.</p>
         <ul class="link-grid">
-          <li><a href="search.html">Search every page on Tube Media</a></li>
-          <li><a href="guides.html">Every creator money guide</a></li>
-          <li><a href="answers.html">Straight answers to common questions</a></li>
-          <li><a href="web.html">Search the web</a></li>
+          <li><a href="search">Search every page on Tube Media</a></li>
+          <li><a href="guides">Every creator money guide</a></li>
+          <li><a href="answers">Straight answers to common questions</a></li>
+          <li><a href="web">Search the web</a></li>
         </ul>
       </div>
     </div>
