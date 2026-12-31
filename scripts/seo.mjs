@@ -782,3 +782,19 @@ try {
     console.log('[seo] updated news sitemap');
   }
 } catch (err) { /* no news sitemap */ }
+
+/* the plain summary kept for answer engines names the same clean addresses */
+try {
+  const llmsFile = path.join(ROOT, 'llms.txt');
+  const llms = await readFile(llmsFile, 'utf8');
+  const cleaned = llms.replace(/https?:\/\/(?:www\.)?youtubemedia\.com(\/[^\s)"'<>]*)/gi, (m, p) => {
+    const q = p.search(/[?#]/);
+    const pathPart = q > -1 ? p.slice(0, q) : p;
+    const rest = q > -1 ? p.slice(q) : '';
+    return SITE + cleanSitePath(pathPart) + rest;
+  });
+  if (cleaned !== llms) {
+    await writeFile(llmsFile, cleaned, 'utf8');
+    console.log('[seo] updated llms.txt');
+  }
+} catch (err) { /* no llms file */ }

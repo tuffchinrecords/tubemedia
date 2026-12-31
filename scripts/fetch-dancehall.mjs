@@ -1580,7 +1580,7 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
        artist's page and credited to the photographer and licence under the
        row — the top eight who have a picture on Wikimedia Commons
        (scripts/fetch-artist-photos.mjs keeps dancehall/artist-photos.json,
-       refreshed by the daily artist job) */
+       refreshed by the daily artist job; this page is filled on each run) */
     const faceStart = next.indexOf('<!-- dh-faces:start -->');
     const faceEnd = next.indexOf('<!-- dh-faces:end -->');
     if (faceStart > -1 && faceEnd > faceStart) {
