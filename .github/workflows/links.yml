@@ -1,6 +1,11 @@
 name: Outbound link check — dead links in stories, guides and pages
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check-links.mjs'
+      - '.github/workflows/links.yml'
   schedule:
     - cron: '17 5 * * 1'
   workflow_dispatch:
