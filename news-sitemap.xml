@@ -89,6 +89,17 @@
     </news:news>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/ceoeconomy-spacex-accused-of-secretly-training-grok-on-2026-12-30.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tube Media</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T22:06:52.000Z</news:publication_date>
+      <news:title>SpaceX accused of secretly training Grok on Anthropic's AI, shares fall after report</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/lifehacker-the-out-of-touch-adults-guide-to-2026-12-30.html</loc>
     <news:news>
       <news:publication>
@@ -537,28 +548,6 @@
       </news:publication>
       <news:publication_date>2026-12-30T11:00:48.000Z</news:publication_date>
       <news:title>Google pulls yet another Pixel AI feature that it hyped at launch</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/ceoeconomy-treasury-yields-jump-to-one-month-high-2026-12-30.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T09:23:26.000Z</news:publication_date>
-      <news:title>Treasury yields jump to one-month high as weak bond auctions, AI worries rattle Wall Street</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/m-changing-creator-economy-in-2027-the-long-2026-12-30.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Tube Media</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T08:24:53.000Z</news:publication_date>
-      <news:title>Changing creator economy in 2027: The long and short of making views pay as the bar rises</news:title>
     </news:news>
   </url>
   <url>
