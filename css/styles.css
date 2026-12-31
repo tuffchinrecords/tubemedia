@@ -879,7 +879,10 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .dh-faces-credit{margin:.7rem 0 0;font-size:.64rem;line-height:1.55;color:var(--muted);max-width:70ch}
 .dh-faces-credit a{color:var(--ink-2)}
 @media (max-width:639px){
-  .dh-faces-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.35rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  /* the scroll box clips whatever sticks out of it, so it carries the 4px the
+     rank badge and the hover ring reach past the face, and gives it back in
+     the margin so the row still lines up with the text above */
+  .dh-faces-row{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:4px 4px .35rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .dh-faces-row::-webkit-scrollbar{display:none}
 }
 .dh-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(10,10,12,.55),rgba(10,10,12,.9) 78%)}
