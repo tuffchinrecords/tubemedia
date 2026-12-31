@@ -1501,7 +1501,10 @@ ${lineup.slice(0, 40).map(itemXml).join('\n')}
   const openMark = page.indexOf('<!-- dh:start -->');
   const closeMark = page.indexOf('<!-- dh:end -->');
   if (openMark > -1 && closeMark > openMark) {
-    const list = lineup.map((it, i) => itemHtml(it, i)).join('\n');
+    const list = lineup.map((it, i) => itemHtml(it, i) +
+      /* one paid placement between the stories: its empty box takes no room
+         and the script fills it only when an ad is really served */
+      (i === 4 ? '\n<li class="dh-ad"><aside class="ad-slot" aria-label="Advertisement"></aside></li>' : '')).join('\n');
     let next = page.slice(0, openMark) + '<!-- dh:start -->\n' + list + '\n' + page.slice(closeMark);
     const ld = JSON.stringify({
       '@context': 'https://schema.org',
