@@ -823,3 +823,66 @@ try {
     console.log('[seo] updated llms.txt');
   }
 } catch (err) { /* no llms file */ }
+
+/* ---- 404s Search Console still has on record ----
+   A story page that was once on disk and has since gone (a duplicate folded
+   into the kept copy, a post dropped by a cleanup) gets a 301 in _redirects,
+   to the kept copy when there is one and otherwise to its section. The block
+   between the markers is rebuilt each run; an address another block already
+   redirects is left to it. */
+try {
+  const rPath = path.join(ROOT, '_redirects');
+  let rtxt = '';
+  try { rtxt = await readFile(rPath, 'utf8'); } catch (err) { rtxt = ''; }
+  const OPEN = '# pages that left the site — managed by scripts/seo.mjs';
+  const CLOSE = '# end seo redirects';
+  const hasRule = new Set(
+    rtxt.split('\n').map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('#') && !/^https?:\/\//i.test(l))
+      .map((l) => l.split(/\s+/)[0])
+  );
+  let deleted = [];
+  try {
+    deleted = execFileSync('git', ['log', '--diff-filter=D', '--name-only', '--pretty=format:', '--', 'news/posts', 'dancehall/posts'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 16 * 1024 * 1024
+    }).split('\n').map((s) => s.trim()).filter(Boolean);
+  } catch (err) { deleted = []; }
+  const onDisk = new Map();
+  for (const folder of ['news/posts', 'dancehall/posts']) {
+    try {
+      onDisk.set(folder, (await readdir(path.join(ROOT, folder))).filter((n) => /\.html$/i.test(n)));
+    } catch (err) { onDisk.set(folder, []); }
+  }
+  const gone = Array.from(new Set(deleted)).filter((p) => /^(news|dancehall)\/posts\/[a-z0-9-]+\.html$/i.test(p));
+  const lines = [];
+  for (const rel of gone) {
+    const ix = rel.indexOf('/posts/');
+    const dir = rel.slice(0, ix);
+    const folder = dir + '/posts';
+    const file = rel.slice(ix + 7);
+    const here = onDisk.get(folder) || [];
+    if (here.includes(file)) continue;
+    const stem = file.replace(/\.html$/, '');
+    const base = stem.replace(/-\d+$/, '');
+    const kin = here.filter((n) => n !== file && n.replace(/\.html$/, '').replace(/-\d+$/, '') === base);
+    const target = kin.length === 1 ? '/' + folder + '/' + kin[0].replace(/\.html$/, '') : '/' + dir;
+    for (const from of ['/' + folder + '/' + stem + '.html', '/' + folder + '/' + stem]) {
+      if (hasRule.has(from) || lines.some((l) => l.startsWith(from + ' '))) continue;
+      lines.push(from + '  ' + target + '  301');
+    }
+  }
+  while (lines.length > 300) lines.pop();
+  const escReLine = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const blockRe = new RegExp('\\n?' + escReLine(OPEN) + '[\\s\\S]*?' + escReLine(CLOSE) + '\\n?');
+  const baseTxt = rtxt.replace(blockRe, '').replace(/\s+$/, '');
+  const nextTxt = lines.length ? baseTxt + '\n\n' + OPEN + '\n' + lines.join('\n') + '\n' + CLOSE + '\n' : baseTxt + '\n';
+  if (nextTxt !== rtxt) {
+    await writeFile(rPath, nextTxt, 'utf8');
+    console.log('[seo] redirects filed for ' + Math.round(lines.length / 2) + ' address(es) that left the site');
+  }
+} catch (err) {
+  console.warn('[seo] redirects not updated: ' + err.message);
+}

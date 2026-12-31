@@ -12,6 +12,7 @@ on:
       - 'scripts/build-search-index.mjs'
       - 'scripts/build-inline-calcs.mjs'
       - 'scripts/build-weekly.mjs'
+      - 'scripts/check-console.mjs'
       - '.github/workflows/seo.yml'
   # after the hourly news and timeline refreshes, so the tags they rewrite come
   # back and the audit report stays current
@@ -59,6 +60,9 @@ jobs:
 
       - name: Audit every page (titles, descriptions, links, orphans)
         run: node scripts/audit.mjs
+
+      - name: Check what Search Console looks at (sitemap, canonicals, links)
+        run: node scripts/check-console.mjs
 
       - name: Commit what changed
         run: |

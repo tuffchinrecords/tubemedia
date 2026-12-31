@@ -1,0 +1,125 @@
+/* Tube Media — Search Console check.
+   Search Console's page reports boil down to three faults: an address in the
+   sitemap that is not a live, indexable page of its own; a page whose
+   canonical points somewhere other than itself; and a link that lands on
+   nothing (a 404). This walks the site the way the crawler does and exits
+   non-zero with a list when any of the three is found. No dependencies,
+   read-only. Runs in the SEO workflow after the pages and the sitemap are
+   written, or by hand: `node scripts/check-console.mjs` */
+import { readFile, readdir, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://youtubemedia.com';
+const SKIP = new Set(['.git', 'node_modules', 'functions', 'd1', 'scripts', 'css', 'js', 'images', 'scratchpad']);
+
+async function htmlFiles(dir, out = []) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const e of entries) {
+    if (e.name.startsWith('.') || SKIP.has(e.name)) continue;
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) await htmlFiles(full, out);
+    else if (/\.html$/i.test(e.name)) out.push(path.relative(ROOT, full).split(path.sep).join('/'));
+  }
+  return out;
+}
+
+const errors = [];
+
+/* the redirects the site keeps (pages or _redirects) */
+let redirects = [];
+try {
+  redirects = (await readFile(path.join(ROOT, '_redirects'), 'utf8')).split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#') && !/^https?:\/\//i.test(l))
+    .map((l) => l.split(/\s+/))
+    .filter((r) => r.length >= 2)
+    .map((r) => ({ from: r[0], to: r[1] }));
+} catch (err) { redirects = []; }
+const redirected = (p) => redirects.some((r) => (r.from.slice(-1) === '*' ? p.startsWith(r.from.slice(0, -1)) : p === r.from));
+
+/* 1. the sitemap: every address is one live page at itself */
+let locs = [];
+try {
+  const sm = await readFile(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  locs = Array.from(sm.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => m[1].trim());
+} catch (err) {
+  errors.push('sitemap.xml cannot be read: ' + err.message);
+}
+const seenLoc = new Set();
+for (const loc of locs) {
+  if (seenLoc.has(loc)) errors.push('sitemap lists this address twice: ' + loc);
+  seenLoc.add(loc);
+  if (!loc.startsWith(SITE + '/')) { errors.push('sitemap address is not on ' + SITE + ': ' + loc); continue; }
+  const p = loc.slice(SITE.length);
+  let rel = p.slice(1);
+  if (p === '/') rel = 'index.html';
+  else if (p.endsWith('/')) rel = rel + 'index.html';
+  else if (!/\.[a-z0-9]{2,5}$/i.test(rel)) rel = rel + '.html';
+  let html = '';
+  try {
+    html = await readFile(path.join(ROOT, rel), 'utf8');
+  } catch (err) {
+    errors.push('sitemap address has no page: ' + loc);
+    continue;
+  }
+  if (!/\.html$/i.test(rel)) continue;
+  const robots = (html.match(/<meta name="robots" content="([^"]*)"/i) || [])[1] || '';
+  if (/noindex/i.test(robots)) errors.push('sitemap address is noindex: ' + loc);
+  if (/http-equiv="refresh"/i.test(html)) errors.push('sitemap address is a redirect stub: ' + loc);
+  const canon = (html.match(/<link rel="canonical" href="([^"]*)"/i) || [])[1] || '';
+  if (canon && canon !== loc) errors.push('sitemap address names another canonical (' + canon + '): ' + loc);
+}
+
+/* 2 and 3. each page's canonical is itself, and each internal link lands on a
+   page the site really serves (or an address _redirects sends on) */
+const files = await htmlFiles(ROOT);
+const set = new Set(files);
+const selfUrl = (rel) => {
+  if (rel === 'index.html') return SITE + '/';
+  if (rel.endsWith('/index.html')) return SITE + '/' + rel.replace(/index\.html$/, '');
+  return SITE + '/' + rel.replace(/\.html$/, '');
+};
+let checkedLinks = 0;
+for (const rel of files) {
+  let html = '';
+  try { html = await readFile(path.join(ROOT, rel), 'utf8'); } catch (err) { continue; }
+  const robots = (html.match(/<meta name="robots" content="([^"]*)"/i) || [])[1] || '';
+  const noindex = /noindex/i.test(robots) || rel === '404.html' || rel === 'offline.html';
+  const canon = (html.match(/<link rel="canonical" href="([^"]*)"/i) || [])[1] || '';
+  if (!noindex && canon && canon !== selfUrl(rel)) {
+    errors.push('canonical is not itself: ' + rel + ' → ' + canon);
+  }
+  for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+    const href = m[1];
+    if (!href || /^(https?:|mailto:|tel:|#|javascript:|data:|\/\/)/i.test(href)) continue;
+    const clean = href.split('#')[0].split('?')[0];
+    if (!clean) continue;
+    const p = clean.startsWith('/')
+      ? path.posix.normalize(clean)
+      : path.posix.normalize(path.posix.join(path.posix.dirname(rel), clean));
+    const base = p.replace(/^\/+/, '');
+    const candidates = base === ''
+      ? ['index.html']
+      : [base, base + '/index.html', base + '.html', base.replace(/\/$/, '') + '/index.html'];
+    checkedLinks += 1;
+    if (candidates.some((c) => set.has(c))) continue;
+    if (redirected(p)) continue;
+    /* a link to a file that is not a page (a PDF, an image, the manifest) */
+    if (/\.[a-z0-9]{2,5}$/i.test(base) && !/\.html?$/i.test(base)) {
+      try { await stat(path.join(ROOT, base)); continue; } catch (err) { /* missing */ }
+    }
+    errors.push('link lands on nothing: ' + rel + ' → ' + href);
+  }
+}
+
+console.log('[console] ' + locs.length + ' sitemap addresses, ' + files.length + ' pages, ' + checkedLinks + ' internal links checked');
+if (errors.length) {
+  console.log('[console] ' + errors.length + ' thing(s) Search Console would flag:');
+  for (const e of errors.slice(0, 80)) console.log('  ' + e);
+  if (errors.length > 80) console.log('  … and ' + (errors.length - 80) + ' more');
+  process.exitCode = 1;
+} else {
+  console.log('[console] every sitemap address is a live page at itself, every canonical is itself and every link lands on a page');
+}
