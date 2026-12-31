@@ -99,14 +99,15 @@ for (const rel of files) {
     const p = clean.startsWith('/')
       ? path.posix.normalize(clean)
       : path.posix.normalize(path.posix.join(path.posix.dirname(rel), clean));
-    const base = p.replace(/^\/+/, '');
-    const candidates = base === ''
+    const flat = path.posix.normalize(p).replace(/^\/+/, '').replace(/^\.\//, '').replace(/\/+$/, '');
+    const candidates = flat === '' || flat === '.'
       ? ['index.html']
-      : [base, base + '/index.html', base + '.html', base.replace(/\/$/, '') + '/index.html'];
+      : [flat, flat + '/index.html', flat + '.html'];
     checkedLinks += 1;
     if (candidates.some((c) => set.has(c))) continue;
     if (redirected(p)) continue;
     /* a link to a file that is not a page (a PDF, an image, the manifest) */
+    const base = flat === '.' ? '' : flat;
     if (/\.[a-z0-9]{2,5}$/i.test(base) && !/\.html?$/i.test(base)) {
       try { await stat(path.join(ROOT, base)); continue; } catch (err) { /* missing */ }
     }
