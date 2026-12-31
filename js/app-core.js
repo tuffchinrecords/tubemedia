@@ -518,7 +518,7 @@
       const format = box.dataset.format || 'long';
       const niche = box.dataset.niche || 'entertainment';
       const region = box.dataset.region || 'tier1';
-      const full = box.dataset.full || '../tools/earnings-calculator.html';
+      const full = (box.dataset.full || '../tools/earnings-calculator.html').replace(/\.html$/, '');
       box.textContent = '';
       box.appendChild(el('p', 'kicker', 'Quick estimate'));
       const out = el('p', 'inline-out', '');
@@ -851,6 +851,22 @@
       .filter(Boolean);
     const depth = location.pathname.endsWith('/') ? segs.length : Math.max(0, segs.length - 1);
     const up = at404 ? '/' : '../'.repeat(depth);
+    /* Cloudflare Pages answers the .html address of a page with a redirect to
+       the clean one it serves it at, so every link built here names the clean
+       address, and a link already in the page counts as the same page in
+       either form */
+    const cleanHref = (h) => {
+      let s = String(h);
+      if (/(^|\/)index\.html$/.test(s)) s = s.replace(/index\.html$/, '');
+      else s = s.replace(/\.html$/, '');
+      return s;
+    };
+    const samePage = (a, href) => {
+      const raw = String(a.getAttribute('href') || '').replace(/^(\.\.\/)+/, '').replace(/^\.?\//, '');
+      const q = raw.search(/[?#]/);
+      return cleanHref(q > -1 ? raw.slice(0, q) : raw) === href;
+    };
+    const hasPage = (col, href) => $$('a', col).some((a) => samePage(a, href));
     /* the full name in the header and the mark that keeps changing shape: the
        letters, an FX candle, a rocket, a microphone and a share sign, each
        slipping into the paint drop in turn */
@@ -926,7 +942,7 @@
     };
     const link = (row) => {
       const a = document.createElement('a');
-      a.href = up + row[0];
+      a.href = up + cleanHref(row[0]);
       a.textContent = row[1];
       if (here(row[2])) a.setAttribute('aria-current', 'page');
       a.addEventListener('click', closeMenu);
@@ -960,11 +976,12 @@
     });
     $$('.footer-col[aria-label="Site"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
-      const terms = col.querySelector('a[href$="terms.html"]');
+      const terms = $$('a', col).find((a) => samePage(a, 'terms'));
       const add = (href, label) => {
-        if (col.querySelector('a[href$="' + href + '"]')) return;
+        const clean = cleanHref(href);
+        if (hasPage(col, clean)) return;
         const a = document.createElement('a');
-        a.href = prefix + href;
+        a.href = prefix + clean;
         a.textContent = label;
         if (terms) col.insertBefore(a, terms); else col.appendChild(a);
       };
@@ -982,9 +999,9 @@
     $$('.footer-col[aria-label="Tools"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
       [['tools/forex-risk-calculator.html', 'Forex risk calculator'], ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'], ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'], ['tools/rate-card.html', 'Creator rate card generator'], ['tools/media-kit.html', 'Creator media kit generator'], ['tools/pitch-email.html', 'Creator pitch email generator'], ['tools/pitch-tracker.html', 'Creator pitch tracker'], ['tools/contract-checklist.html', 'Brand deal checklist'], ['tools/content-calendar.html', 'Creator content calendar'], ['tools/speed-test.html', 'Internet speed test']].forEach((row) => {
-        if (col.querySelector('a[href$="' + row[0].split('/').pop() + '"]')) return;
+        if (hasPage(col, cleanHref(row[0]))) return;
         const a = document.createElement('a');
-        a.href = prefix + row[0];
+        a.href = prefix + cleanHref(row[0]);
         a.textContent = row[1];
         col.appendChild(a);
       });
@@ -992,9 +1009,9 @@
     $$('.footer-col[aria-label="Guides"]').forEach((col) => {
       const prefix = document.body.dataset.page === 'not-found' ? '/' : up;
       const addTop = (href, label) => {
-        if (col.querySelector('a[href$="' + href + '"]')) return;
+        if (hasPage(col, cleanHref(href))) return;
         const a = document.createElement('a');
-        a.href = prefix + href;
+        a.href = prefix + cleanHref(href);
         a.textContent = label;
         col.insertBefore(a, col.firstChild);
       };
@@ -1520,7 +1537,8 @@
       : 'https://youtubemedia.com/images/og/tube-media.png';
     const first = document.querySelector('.article-foot a.btn');
     const href = first && first.getAttribute('href') ? first.getAttribute('href') : '';
-    const tool = (href.match(/([\w-]+)\.html/) || [])[1] || 'earnings-calculator';
+    const toolSeg = href.split(/[?#]/)[0].split('/').pop().replace(/\.html$/, '');
+    const tool = /^[a-z0-9-]+$/i.test(toolSeg) ? toolSeg : 'earnings-calculator';
     const toolName = tool.replace(/-/g, ' ');
     const pin = 'https://www.pinterest.com/pin/create/button/?url=' + encodeURIComponent(url)
       + '&media=' + encodeURIComponent(media) + '&description=' + encodeURIComponent(title);
@@ -1529,7 +1547,7 @@
     sec.innerHTML = '<div class="wrap"><div class="article">'
       + '<h2>Pin it, or embed the calculator</h2>'
       + '<p>Save this guide to a Pinterest board for the next time you price something, or put the '
-      + 'calculator it is built on — the <a href="../tools/' + tool + '.html">' + toolName + '</a> — on your own page '
+      + 'calculator it is built on — the <a href="../tools/' + tool + '">' + toolName + '</a> — on your own page '
       + 'or in a newsletter. The embed opens the calculator on its own, without the rest of Tube Media around it.</p>'
       + '<div class="sky-row"><a class="sky-btn" href="' + pin + '" target="_blank" rel="noopener">Pin this guide on Pinterest</a></div>'
       + '<div class="field"><label for="guide-embed-code">Embed code</label>'
@@ -1538,7 +1556,7 @@
       + '</div></div>';
     main.appendChild(sec);
     const ta = sec.querySelector('#guide-embed-code');
-    if (ta) ta.value = '<iframe src="https://youtubemedia.com/tools/' + tool + '.html?embed=1" title="Tube Media ' + toolName + '" width="100%" height="760" style="border:0" loading="lazy"></iframe>';
+    if (ta) ta.value = '<iframe src="https://youtubemedia.com/tools/' + tool + '?embed=1" title="Tube Media ' + toolName + '" width="100%" height="760" style="border:0" loading="lazy"></iframe>';
     const btn = sec.querySelector('#guide-embed-copy');
     if (btn && ta) {
       btn.addEventListener('click', () => {
@@ -1772,8 +1790,8 @@
     const KEY_ON = 'tm_alerts';
     const KEY_SEEN = 'tm_alerts_seen';
     const FEEDS = [
-      { file: 'dancehall.json', where: 'Dancehall', url: (it) => 'dancehall/' + (it.post || 'index.html') },
-      { file: 'news.json', where: 'Creator news', url: (it) => (it && it.post ? 'news/' + it.post : 'news.html') }
+      { file: 'dancehall.json', where: 'Dancehall', url: (it) => 'dancehall/' + (it.post || '').replace(/\.html$/, '') },
+      { file: 'news.json', where: 'Creator news', url: (it) => 'news/' + ((it && it.post) || '').replace(/\.html$/, '') }
     ];
     const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
@@ -2012,7 +2030,7 @@
         write(KEY_ON, '1');
         pollOn();
         render();
-        show('Story alerts are on', 'New dancehall stories and creator news pop up here while Tube Media is open.', 'dancehall/index.html');
+        show('Story alerts are on', 'New dancehall stories and creator news pop up here while Tube Media is open.', 'dancehall/');
         if (after) after(true);
       };
       if (Notification.permission === 'default') {
