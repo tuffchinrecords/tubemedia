@@ -861,15 +861,18 @@ try {
   const smPath = new URL('sitemap.xml', ROOT);
   let sm = await readFile(smPath, 'utf8');
   const today = new Date().toISOString().slice(0, 10);
-  const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artists\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '')
-    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-data\.html<\/loc>[\s\S]*?<\/url>/g, '')
-    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-movers\.html<\/loc>[\s\S]*?<\/url>/g, '')
-    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-history\.html<\/loc>[\s\S]*?<\/url>/g, '');
-  const urls = [hubUrl, SITE + '/dancehall/artist-100-data.html', moversUrl, histPageUrl].concat(Array.from(written).sort().map((f) => SITE + '/dancehall/artists/' + f));
+  const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artists\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '')
+    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-data(?:\.html)?<\/loc>[\s\S]*?<\/url>/g, '')
+    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-movers(?:\.html)?<\/loc>[\s\S]*?<\/url>/g, '')
+    .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/artist-100-history(?:\.html)?<\/loc>[\s\S]*?<\/url>/g, '');
+  /* the sitemap names the clean address of every page */
+  const cleanLoc = (u) => String(u).replace(/index\.html$/, '').replace(/\.html$/, '');
+  const urls = [cleanLoc(hubUrl), SITE + '/dancehall/artist-100-data', cleanLoc(moversUrl), cleanLoc(histPageUrl)]
+    .concat(Array.from(written).sort().map((f) => SITE + '/dancehall/artists/' + f.replace(/\.html$/, '')));
   const blocks = urls.map((u) =>
     '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
   ).join('\n');
-  const anchor = clean.indexOf('<loc>' + SITE + '/dancehall/artist-100.html</loc>');
+  const anchor = clean.indexOf('<loc>' + SITE + '/dancehall/artist-100</loc>');
   const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;
   let next = clean;
   if (anchorEnd > -1) next = clean.slice(0, anchorEnd + 6) + '\n' + blocks + clean.slice(anchorEnd + 6);

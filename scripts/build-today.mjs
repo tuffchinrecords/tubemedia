@@ -157,7 +157,9 @@ const touchSitemap = async (relPath) => {
   } catch (e) {
     return;
   }
-  const loc = '(<loc>https://youtubemedia\\.com/' + relPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc>\\s*<lastmod>)(\\d{4}-\\d{2}-\\d{2})(</lastmod>)';
+  /* the sitemap names the clean address Cloudflare Pages serves the page at */
+  const cleanPath = '/' + String(relPath).replace(/(^|\/)index\.html$/i, '$1').replace(/\.html$/i, '');
+  const loc = '(<loc>https://youtubemedia\\.com' + cleanPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</loc>\\s*<lastmod>)(\\d{4}-\\d{2}-\\d{2})(</lastmod>)';
   const day = new Date().toISOString().slice(0, 10);
   const next = xml.replace(new RegExp(loc), (m, a, d, b) => a + day + b);
   if (next !== xml) {

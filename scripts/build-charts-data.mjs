@@ -158,9 +158,9 @@ if (old !== html) await writeFile(out, html, 'utf8');
 try {
   const smPath = new URL('sitemap.xml', ROOT);
   let sm = await readFile(smPath, 'utf8');
-  const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/charts-data\.html<\/loc>[\s\S]*?<\/url>/g, '');
-  const block = '  <url>\n    <loc>' + url + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>';
-  const anchor = clean.indexOf('<loc>' + SITE + '/dancehall/artist-100-data.html</loc>');
+  const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/dancehall\/charts-data(?:\.html)?<\/loc>[\s\S]*?<\/url>/g, '');
+  const block = '  <url>\n    <loc>' + url.replace(/\.html$/, '') + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>';
+  const anchor = clean.indexOf('<loc>' + SITE + '/dancehall/artist-100-data</loc>');
   const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;
   const next = anchorEnd > -1 ? clean.slice(0, anchorEnd + 6) + '\n' + block + clean.slice(anchorEnd + 6)
     : clean.replace('</urlset>', block + '\n</urlset>');

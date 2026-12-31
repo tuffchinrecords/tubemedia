@@ -883,11 +883,12 @@ ${footerOne}
     let sm = await readFile(smPath, 'utf8');
     const today = new Date().toISOString().slice(0, 10);
     const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/posts\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '')
-      .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/archive\.html<\/loc>[\s\S]*?<\/url>/g, '');
-    const urls = ['https://youtubemedia.com/news/archive.html'].concat((await readdir(postsDir)).filter((n) => /\.html$/.test(n)).sort()
-      .map((f) => 'https://youtubemedia.com/news/posts/' + f));
+      .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/archive(?:\.html)?<\/loc>[\s\S]*?<\/url>/g, '');
+    /* the clean addresses Cloudflare Pages serves these pages at */
+    const urls = ['https://youtubemedia.com/news/archive'].concat((await readdir(postsDir)).filter((n) => /\.html$/.test(n)).sort()
+      .map((f) => 'https://youtubemedia.com/news/posts/' + f.replace(/\.html$/, '')));
     const blocks = urls.map((u) => '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.6</priority>\n  </url>').join('\n');
-    const anchor = clean.indexOf('<loc>https://youtubemedia.com/news.html</loc>');
+    const anchor = clean.indexOf('<loc>https://youtubemedia.com/news</loc>');
     const anchorEnd = anchor > -1 ? clean.indexOf('</url>', anchor) : -1;
     let next = clean;
     if (anchorEnd > -1 && blocks) next = clean.slice(0, anchorEnd + 6) + '\n' + blocks + clean.slice(anchorEnd + 6);

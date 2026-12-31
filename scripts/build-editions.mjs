@@ -362,19 +362,24 @@ console.log('[editions] ' + wrote + ' of ' + COURSES.length + ' course pages wri
 
 /* add the new URLs to the sitemap if they are missing */
 const smFile = path.join(ROOT, 'sitemap.xml');
-let sm = await readFile(smFile, 'utf8');
+const smBefore = await readFile(smFile, 'utf8');
+let sm = smBefore;
 const today = new Date().toISOString().slice(0, 10);
 let added = 0;
 for (const c of COURSES) {
-  const loc = SITE + '/world-university/' + c.slug + '.html';
-  if (sm.indexOf('<loc>' + loc + '</loc>') > -1) continue;
+  /* the clean address Cloudflare Pages serves the page at; any older entry in
+     the .html form, or a copy, goes so the course is listed once */
+  const loc = SITE + '/world-university/' + c.slug;
+  const re = new RegExp('\\s*<url>\\s*<loc>' + loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\.html)?</loc>[\\s\\S]*?</url>', 'g');
+  const had = sm.indexOf('<loc>' + loc + '</loc>') > -1;
+  sm = sm.replace(re, '');
   const block = '  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n';
   sm = sm.replace('</urlset>', block + '</urlset>');
-  added += 1;
+  if (!had) added += 1;
 }
-if (added) {
+if (sm !== smBefore) {
   await writeFile(smFile, sm, 'utf8');
-  console.log('[editions] added ' + added + ' course pages to the sitemap');
+  console.log('[editions] sitemap: ' + COURSES.length + ' course pages listed (' + added + ' new)');
 }
 
 /* link the course pages from the World University index (once) */

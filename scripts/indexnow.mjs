@@ -20,11 +20,11 @@ const pageOf = (file) => {
   if (/\.html$/.test(file)) {
     if (file === 'index.html') return 'https://' + HOST + '/';
     if (/\/index\.html$/.test(file)) return 'https://' + HOST + '/' + file.replace(/index\.html$/, '');
-    return 'https://' + HOST + '/' + file;
+    return 'https://' + HOST + '/' + file.replace(/\.html$/, '');
   }
   if (file === 'market/snapshot.json') return 'https://' + HOST + '/market/';
   if (file === 'forex/snapshot.json') return 'https://' + HOST + '/forex/';
-  if (/^(news\.json|feed\.xml|ai-news\.json|ai-feed\.xml)$/.test(file)) return 'https://' + HOST + '/news.html';
+  if (/^(news\.json|feed\.xml|ai-news\.json|ai-feed\.xml)$/.test(file)) return 'https://' + HOST + '/news';
   return '';
 };
 

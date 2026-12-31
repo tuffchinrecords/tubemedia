@@ -24,7 +24,8 @@ const collect = async (file, base) => {
     if (!Number.isFinite(when) || when < cutoff) continue;
     const post = String(it.post).replace(/^posts\//, '').replace(/^\/+/, '');
     if (!/^[a-z0-9-]+\.html$/i.test(post)) continue;
-    const url = SITE + base + post;
+    /* the clean address Cloudflare Pages serves the story page at */
+    const url = SITE + base + post.replace(/\.html$/i, '');
     if (!rows.has(url)) rows.set(url, { url, when, title: String(it.title).replace(/\s+/g, ' ').trim() });
   }
 };

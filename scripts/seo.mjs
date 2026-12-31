@@ -736,6 +736,15 @@ sm = sm.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
   out = out.replace(/<loc>[^<]*<\/loc>/, '<loc>' + cleanAbs(loc) + '</loc>');
   return out.replace('</loc>', '</loc>\n    <lastmod>' + date + '</lastmod>');
 });
+/* one entry per address: a script that added a page twice leaves one */
+const seenLoc = new Set();
+sm = sm.replace(/(\s*)<url>[\s\S]*?<\/url>/g, (block) => {
+  const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
+  if (!loc) return block;
+  if (seenLoc.has(loc)) return '';
+  seenLoc.add(loc);
+  return block;
+});
 if (sm !== smBefore) {
   await writeFile(smFile, sm, 'utf8');
   console.log('[seo] updated sitemap');

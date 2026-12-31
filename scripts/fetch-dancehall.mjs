@@ -1383,20 +1383,21 @@ ${scriptRoot}
     let allFiles = [];
     try { allFiles = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)); } catch (err) { /* none yet */ }
     const have = new Set(allFiles);
-    /* pages that are really there keep their entry; ones that are gone leave */
+    /* pages that are really there keep their entry; ones that are gone leave.
+       The sitemap names the clean address, without the .html */
     let nextSm = sm.replace(/\n  <url>\n    <loc>https:\/\/youtubemedia\.com\/dancehall\/posts\/([^<]+)<\/loc>[\s\S]*?<\/url>/g,
-      (block, name) => (have.has(name) ? block : ''));
-    const fresh = allFiles.filter((n) => nextSm.indexOf('/dancehall/posts/' + n + '<') < 0);
+      (block, name) => (have.has(name.endsWith('.html') ? name : name + '.html') ? block : ''));
+    const fresh = allFiles.filter((n) => nextSm.indexOf('/dancehall/posts/' + n.replace(/\.html$/, '') + '<') < 0);
     const blocks = fresh.map((file) =>
-      '  <url>\n    <loc>https://youtubemedia.com/dancehall/posts/' + file + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
+      '  <url>\n    <loc>https://youtubemedia.com/dancehall/posts/' + file.replace(/\.html$/, '') + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
     ).join('\n');
-    const anchor = nextSm.indexOf('<loc>https://youtubemedia.com/dancehall/index.html</loc>');
+    const anchor = nextSm.indexOf('<loc>https://youtubemedia.com/dancehall/</loc>');
     const anchorEnd = anchor > -1 ? nextSm.indexOf('</url>', anchor) : -1;
     if (anchorEnd > -1 && blocks) {
       nextSm = nextSm.slice(0, anchorEnd + 6) + '\n' + blocks + nextSm.slice(anchorEnd + 6);
     }
-    if (nextSm.indexOf('/dancehall/archive.html<') < 0 && anchorEnd > -1) {
-      const entry = '\n  <url>\n    <loc>https://youtubemedia.com/dancehall/archive.html</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>';
+    if (nextSm.indexOf('/dancehall/archive<') < 0 && anchorEnd > -1) {
+      const entry = '\n  <url>\n    <loc>https://youtubemedia.com/dancehall/archive</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>';
       nextSm = nextSm.slice(0, anchorEnd + 6) + entry + nextSm.slice(anchorEnd + 6);
     }
     if (nextSm !== sm) {
