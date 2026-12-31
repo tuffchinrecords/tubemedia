@@ -320,7 +320,7 @@ function dedupeHead(html) {
 const SAME_AS = [
   'https://www.youtube.com/@TuffChinofficial',
   'https://instagram.com/tuffchin_',
-  'https://www.facebook.com/tuffchinrecords',
+  'https://www.facebook.com/DancehallWorld',
   'https://x.com/tuffchinrecords'
 ];
 
@@ -614,9 +614,10 @@ for (const rel of files) {
      script: other sites iframe it, so the SEO pass leaves it exactly as built */
   if (rel === 'dancehall/artist-100-embed.html') continue;
   const notFound = /data-page="not-found"/.test(html);
-  /* the Facebook page carries one address everywhere: the bare host answers
-     400 to a plain request, so the www form is the one linked */
-  html = html.replace(/https:\/\/facebook\.com\/tuffchinrecords/g, 'https://www.facebook.com/tuffchinrecords');
+  /* the Facebook page carries one address everywhere: the www form of the page
+     the site links to now, with the older address rewritten where it remains */
+  html = html.replace(/https:\/\/(?:www\.)?facebook\.com\/(?:tuffchinrecords|DancehallWorld)\/?(?:#)?/g,
+    'https://www.facebook.com/DancehallWorld');
   const prefix = notFound ? '/' : '../'.repeat(Math.max(0, rel.split('/').length - 1));
   html = addLinks(html, 'Tools', TOOLS, prefix, null);
   html = addLinks(html, 'Guides', GUIDES, prefix, null);
