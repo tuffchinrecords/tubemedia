@@ -1271,7 +1271,17 @@
         ins.dataset.fullWidthResponsive = 'true';
       }
       host.appendChild(ins);
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      const ads = (window.adsbygoogle = window.adsbygoogle || []);
+      /* until the reader allows ad cookies — and always while they have not,
+         the consent mode in the page head having started them off in the EEA
+         and the UK — the unit asks for a non-personalised ad */
+      try {
+        const choice = localStorage.getItem('tm_consent') || '';
+        const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        const inEea = /^(Europe\/|Atlantic\/(Canary|Madeira|Faroe|Azores)|Africa\/Ceuta|Arctic\/Longyearbyen|Asia\/Nicosia)/.test(zone);
+        if (choice === 'essential' || (inEea && choice !== 'all')) ads.requestNonPersonalizedAds = 1;
+      } catch (err) { /* the consent mode default in the head still applies */ }
+      ads.push({});
     };
 
     const watch = (host, slot, inArticle, format) => {
