@@ -867,7 +867,10 @@ try {
     if (here.includes(file)) continue;
     const stem = file.replace(/\.html$/, '');
     const base = stem.replace(/-\d+$/, '');
-    const kin = here.filter((n) => n !== file && n.replace(/\.html$/, '').replace(/-\d+$/, '') === base);
+    const kin = here.filter((n) => {
+      const ns = n.replace(/\.html$/, '');
+      return ns === base || ns === stem || ns.replace(/-\d+$/, '') === stem || stem.replace(/-\d+$/, '') === ns;
+    });
     const target = kin.length === 1 ? '/' + folder + '/' + kin[0].replace(/\.html$/, '') : '/' + dir;
     for (const from of ['/' + folder + '/' + stem + '.html', '/' + folder + '/' + stem]) {
       if (hasRule.has(from) || lines.some((l) => l.startsWith(from + ' '))) continue;
