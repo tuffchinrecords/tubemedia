@@ -570,7 +570,6 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  
   <url>
     <loc>https://youtubemedia.com/news/posts/allhiphop-best-ai-song-generator-for-2027-makebestmusic-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -608,6 +607,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/briefia-webflow-offers-three-ai-tips-for-small-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/businessupturn-best-higgsfield-alternatives-for-cinematic-ai-videos-2026-12-31</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
@@ -620,6 +625,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/ceoeconomy-anthropic-s-economic-index-finds-ai-lifting-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/ceoeconomy-banks-across-europe-and-asia-tighten-cyber-2026-12-30</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
@@ -627,6 +638,12 @@
   </url>
   <url>
     <loc>https://youtubemedia.com/news/posts/ceoeconomy-google-discloses-cyber-intrusion-that-exposed-code-2026-12-30</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/ceoeconomy-grok-5-enters-limited-beta-with-a-2027-01-01</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
@@ -679,8 +696,6 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  
-  
   <url>
     <loc>https://youtubemedia.com/news/posts/dualshockers-sony-wipes-out-17m-view-ai-demon-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -789,7 +804,6 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  
   <url>
     <loc>https://youtubemedia.com/news/posts/everything-pr-jake-paul-business-empire-mvp-betr-w-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -916,7 +930,6 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  
   <url>
     <loc>https://youtubemedia.com/news/posts/markets-flova-launches-koda-an-ai-video-editor-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -1374,6 +1387,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/storyboard18-schneider-electric-plans-10-digital-ad-spend-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/storyboard18-youtube-s-big-2026-play-ai-powered-2026-12-29</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
@@ -1698,7 +1717,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/timesnownews-how-to-make-viral-faceless-reels-using-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/tradingview-liveone-nasdaq-lvo-reschedules-investor-livestream-from-2026-12-30</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/tradingview-travala-launches-2027-real-world-travel-sale-2027-01-01</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
