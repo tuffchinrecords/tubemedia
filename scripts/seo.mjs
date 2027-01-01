@@ -149,7 +149,8 @@ function setMainMenu(html, prefix) {
    readers the law asks about (the EEA, the UK and Switzerland, told by the
    device's time zone) and on everywhere else. A choice stored as tm_consent
    ("all" or "essential") — recorded by Google's consent message when it is
-   turned on in AdSense, or by the buttons on the privacy page — turns them on
+   turned on in AdSense, by the bar the site shows EEA readers, or by the
+   buttons on the privacy page — turns them on
    or keeps them off, and ad units stay non-personalised while they are off. */
 const CONSENT_SCRIPT = '<script>(function(){window.dataLayer=window.dataLayer||[];' +
   'window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};' +

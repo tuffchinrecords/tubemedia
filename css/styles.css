@@ -644,6 +644,17 @@ td strong{color:var(--ink)}
 .alerts--inline .alerts-btn:hover,.alerts--inline .alerts-btn:focus,.alerts--inline .alerts-btn[aria-expanded="true"]{border-color:#0a0a0c;color:var(--lime)}
 .alerts--inline .alerts-panel{left:0;right:auto;top:calc(100% + .5rem);width:min(320px,calc(100vw - 3.2rem))}
 
+/* the cookie prompt: asked once at the foot of the page where the law asks
+   first (the EEA, the UK and Switzerland) and no choice is saved yet */
+.consent-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--bg-2);border-top:2px solid var(--line);box-shadow:0 -12px 30px rgba(0,0,0,.5);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom))}
+.consent-bar-inner{width:min(100%,1140px);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
+.consent-bar p{flex:1 1 260px;margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-2)}
+.consent-bar p a{color:var(--link);font-weight:700}
+.consent-bar-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.consent-bar .btn{flex:none}
+body.has-consent-bar{padding-bottom:9rem}
+@media (min-width:760px){body.has-consent-bar{padding-bottom:6rem}}
+
 /* links page: the link-in-bio list (one column, cards and rails, nothing else) */
 .lk-body{background:#1d2027;color:var(--ink)}
 .lk{max-width:660px;margin:0 auto;padding:0 0 1rem}
