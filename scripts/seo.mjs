@@ -1,6 +1,6 @@
 /* Tube Media — small technical SEO pass, run in CI (.github/workflows/seo.yml) or
    by hand with `node scripts/seo.mjs`. No dependencies. It is idempotent:
-   1. the main menu and the static footer links (Tools, Guides, Site) on every
+   1. the main menu and the static footer links (Tools, Guides — the full list of guides — and Site) on every
       HTML page, so crawlers that skip JavaScript still see them (the browser
       script already skips a link that is present);
    2. one 1200×630 share card — og:image, og:image:width/height/alt and
