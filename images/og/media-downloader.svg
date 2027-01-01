@@ -15,6 +15,6 @@
 <text x="64" y="506" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" fill="#9c9cb0" textLength="370" lengthAdjust="spacingAndGlyphs">video · audio · images</text>
   <g transform="translate(700 150) scale(0.620)"><rect x="160" y="20" width="380" height="600" rx="48" fill="#0d151a" stroke="#19e7ff" stroke-width="6"/><rect x="240" y="50" width="220" height="12" rx="6" fill="#22333c"/><circle cx="350" cy="280" r="80" fill="#f6f3ec"/><path d="M326 242l64 38-64 38z" fill="#0d151a"/><rect x="216" y="460" width="268" height="16" rx="8" fill="#22333c"/><rect x="216" y="504" width="180" height="16" rx="8" fill="#22333c"/></g>
 <path d="M64 540H1136" stroke="#f6f3ec" stroke-opacity=".14" stroke-width="4"/>
-<text x="64" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#cfcdc4" textLength="581" lengthAdjust="spacingAndGlyphs">youtubemedia.com/tools/media-downloader.html</text>
+<text x="64" y="574" font-family="Helvetica Neue, Arial, sans-serif" font-size="22" fill="#cfcdc4" textLength="515" lengthAdjust="spacingAndGlyphs">youtubemedia.com/tools/media-downloader</text>
 <text x="64" y="604" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9c9cb0" textLength="605" lengthAdjust="spacingAndGlyphs">Free · no sign-up · 2026 estimates, not financial advice</text>
 </svg>
