@@ -1867,6 +1867,90 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-masicka-named-kaboom-s-dancehall-artiste-of-the-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-popcaan-sells-out-two-nights-in-new-york-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-popcaan-tells-young-dancehall-artistes-to-make-music-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-promoter-og-mateo-on-dancehall-s-growing-u-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-what-does-chaka-chaka-mean-jamaican-patois-explained-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-what-does-mash-up-mean-jamaican-patois-explained-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/dancehallmag-what-does-pree-mean-jamaican-patois-explained-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/jamaicans-a-jamaican-s-guide-to-the-best-things-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-jamaica-council-of-churches-condemns-ungodly-and-unjust-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-major-mackerel-seeks-new-leg-fresh-start-with-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-under-500-jamaica-s-murder-toll-drops-to-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/kaboommag-popcaan-ushers-in-2027-with-two-hours-of-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/news-guyanese-born-dancehall-artist-parodax-achieves-multi-chart-2026-12-29</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/posts/thelagosreview-love-nah-know-no-border-when-reggae-afrobeats-2027-01-01</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/dancehall/posts/artist-100-recap-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -2688,12 +2772,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://youtubemedia.com/dancehall/charts-data</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/dancehall/artist-100-movers</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -3304,6 +3382,12 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/dancehall/charts-data</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://youtubemedia.com/dancehall/itunes-top-100</loc>
