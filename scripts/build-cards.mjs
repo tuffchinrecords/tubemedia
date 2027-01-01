@@ -41,6 +41,8 @@ const CARDS = [
   { slug: 'tax-set-aside-by-country', dir: 'guides', accent: ORANGE, kicker: 'CREATOR TAX', lines: ['TAX SET-ASIDE', 'BY COUNTRY'], figure: '16.6% – 23.1%', note: 'at 60,000 net · 4 countries', motif: 'globe' },
   { slug: 'creator-payout-schedule', dir: 'guides', accent: CYAN, kicker: 'PAYOUTS', lines: ['WHEN CREATORS', 'GET PAID'], figure: '21st – 26th', note: 'AdSense · TikTok · Instagram', motif: 'coin' },
   { slug: 'brand-deal-contract-red-flags', dir: 'guides', accent: PINK, kicker: 'BRAND DEALS', lines: ['CONTRACT', 'RED FLAGS'], note: '12 clauses to check first', motif: 'check' },
+  { slug: 'youtube-revenue-share', dir: 'guides', accent: LIME, kicker: 'YOUTUBE SPLITS', lines: ['THE YOUTUBE', 'SPLIT'], figure: '55% / 45%', note: 'long-form ads · Shorts pool', motif: 'bars' },
+  { slug: 'budgeting-irregular-income', dir: 'guides', accent: CYAN, kicker: 'MONEY HABITS', lines: ['PAY YOURSELF', 'A SALARY'], note: 'baseline · tax · buffer', motif: 'book' },
 
   /* tools */
   { slug: 'earnings-calculator', dir: 'tools', accent: LIME, kicker: 'YOUTUBE · TIKTOK · INSTAGRAM', lines: ['EARNINGS', 'CALCULATOR'], figure: '$0.60 – $12', note: 'RPM by niche and country', motif: 'coin' },

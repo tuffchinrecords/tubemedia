@@ -42,7 +42,9 @@ const GUIDES = [
   ['guides/instagram-brand-deal-rates.html', 'Instagram brand deal rates'],
   ['guides/youtube-earnings-by-country.html', 'YouTube earnings by country'],
   ['guides/creator-payout-schedule.html', 'When creators get paid'],
-  ['guides/brand-deal-contract-red-flags.html', 'Brand deal contract red flags']
+  ['guides/brand-deal-contract-red-flags.html', 'Brand deal contract red flags'],
+  ['guides/youtube-revenue-share.html', "YouTube's revenue split"],
+  ['guides/budgeting-irregular-income.html', 'Budgeting irregular income']
 ];
 const SITE_LINKS = [
   ['this-week.html', 'This week'],
