@@ -571,12 +571,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://youtubemedia.com/news/posts/aiweekly-google-s-secret-ai-code-was-just-2026-12-31</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://youtubemedia.com/news/posts/allhiphop-best-ai-song-generator-for-2027-makebestmusic-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
@@ -602,6 +596,12 @@
   </url>
   <url>
     <loc>https://youtubemedia.com/news/posts/animecorner-sony-takes-down-103-minute-demon-slayer-2026-12-28</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/ascendants-youtube-monetisation-rules-2027-8-000-hours-2027-01-01</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
@@ -1820,6 +1820,12 @@
   </url>
   <url>
     <loc>https://youtubemedia.com/news/posts/wersm-mrbeast-s-squid-game-video-made-3-2026-12-29</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/wersm-why-brands-turned-to-branded-entertainment-in-2026-12-31</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
