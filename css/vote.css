@@ -1,0 +1,15 @@
+/* the reader poll: one vote a day for a favourite artist */
+.vote-btn,.vote-mini{font:inherit;cursor:pointer}
+.vote-winner{display:inline-block;margin-top:.6rem;padding:.35rem .7rem;border:2px solid var(--lime);border-radius:999px;background:rgba(200,255,46,.12);color:var(--lime);font-size:.82rem;font-weight:700}
+.vote-btn.is-voted,.vote-mini.is-voted{background:var(--lime);color:#000;border-color:var(--black)}
+.vote-btn:disabled,.vote-mini:disabled{opacity:.55;cursor:default}
+.vote-mini{margin-left:.4rem;padding:.15rem .6rem;border:2px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vote-status{font-size:.8rem;color:var(--lime);margin-left:.35rem}
+.vote-tally{margin-top:.8rem}
+.vote-rows{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.5rem}
+.vote-row{display:grid;grid-template-columns:minmax(0,8.5rem) 1fr auto;gap:.7rem;align-items:center;font-size:.88rem}
+.vote-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vote-bar{display:block;height:12px;border-radius:999px;background:var(--panel-2);overflow:hidden}
+.vote-bar i{display:block;height:100%;background:var(--link);border-radius:999px}
+.vote-row.is-mine .vote-name{color:var(--lime)}
+.vote-n{font-variant-numeric:tabular-nums;color:var(--muted)}
