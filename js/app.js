@@ -6170,7 +6170,7 @@
     const out = document.createElement('div');
     out.className = 'note-box';
     out.id = 'ai-draft-out';
-    out.hidden = true;
+    out.style.display = 'none';
     out.style.whiteSpace = 'pre-wrap';
     row.appendChild(btn);
     row.insertAdjacentElement('afterend', note);
@@ -6189,7 +6189,7 @@
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || 'The AI drafter did not answer.');
         out.textContent = data.text || '';
-        out.hidden = false;
+        out.style.display = '';
         note.textContent = 'Drafted by AI — check the facts and numbers before you use it.';
       } catch (err) {
         note.textContent = (err && err.message) || 'The AI drafter did not answer.';
@@ -6224,7 +6224,7 @@
     load.className = 'btn btn--sm btn--ghost';
     load.id = 'ws-load';
     load.textContent = 'Load my saved numbers';
-    load.hidden = true;
+    load.style.display = 'none';
     const note = document.createElement('span');
     note.className = 'form-note calc-share-note';
     note.id = 'ws-note';
@@ -6261,7 +6261,7 @@
     let signedIn = false;
     const refresh = (data) => {
       remote = data && typeof data === 'object' ? data : {};
-      load.hidden = !(remote[page] && Object.keys(remote[page]).length);
+      load.style.display = (remote[page] && Object.keys(remote[page]).length) ? '' : 'none';
     };
     fetch('/api/workspace', { credentials: 'same-origin', headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : r.status === 401 ? { signedOut: true } : Promise.reject(new Error('HTTP ' + r.status))))
@@ -6275,7 +6275,7 @@
         signedIn = true;
         refresh(d && d.data);
       })
-      .catch(() => { bar.hidden = true; });
+      .catch(() => { bar.style.display = 'none'; });
     save.addEventListener('click', () => {
       if (!signedIn) return;
       const next = Object.assign({}, remote);
