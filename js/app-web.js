@@ -793,6 +793,107 @@
     });
   };
 
+  /* ---------------- saved workspace ----------------
+     on the calculator pages a signed-in reader can keep the numbers they typed
+     under their account (POST /api/workspace) and load them on any device.
+     Signed out, the bar offers the sign-in page instead; without the route the
+     whole thing stays out of the way */
+  const WORKSPACE_PAGES = ['earnings', 'sponsorship', 'engagement', 'tiktokcr', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch'];
+  const initWorkspace = () => {
+    const page = document.body.dataset.page || '';
+    if (WORKSPACE_PAGES.indexOf(page) < 0) return;
+    const form = $('.calc-form');
+    if (!form) return;
+    if (/[?&]embed=1\b/.test(location.search)) return;
+    const bar = document.createElement('p');
+    bar.className = 'calc-share-bar';
+    bar.id = 'ws-bar';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'btn btn--sm';
+    save.id = 'ws-save';
+    save.textContent = 'Save to my workspace';
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.className = 'btn btn--sm btn--ghost';
+    load.id = 'ws-load';
+    load.textContent = 'Load my saved numbers';
+    load.hidden = true;
+    const note = document.createElement('span');
+    note.className = 'form-note calc-share-note';
+    note.id = 'ws-note';
+    note.setAttribute('aria-live', 'polite');
+    bar.appendChild(save);
+    bar.appendChild(load);
+    bar.appendChild(note);
+    form.insertAdjacentElement('afterend', bar);
+    const fields = () => Array.from(form.querySelectorAll('input[id], select[id], textarea[id]'))
+      .filter((el) => el.type !== 'hidden' && el.id);
+    const collect = () => {
+      const out = {};
+      fields().forEach((el) => { if (el.value !== '' && el.value != null) out[el.id] = el.value; });
+      return out;
+    };
+    const apply = (saved) => {
+      let hit = false;
+      fields().forEach((el) => {
+        if (!saved || !Object.prototype.hasOwnProperty.call(saved, el.id)) return;
+        const v = String(saved[el.id]);
+        if (el.tagName === 'SELECT') {
+          if (Array.from(el.options).some((o) => o.value === v)) { el.value = v; hit = true; }
+        } else {
+          el.value = v;
+          hit = true;
+        }
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      if (hit) form.dispatchEvent(new Event('change', { bubbles: true }));
+      return hit;
+    };
+    let remote = {};
+    let signedIn = false;
+    const refresh = (data) => {
+      remote = data && typeof data === 'object' ? data : {};
+      load.hidden = !(remote[page] && Object.keys(remote[page]).length);
+    };
+    fetch('/api/workspace', { credentials: 'same-origin', headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : r.status === 401 ? { signedOut: true } : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((d) => {
+        if (d && d.signedOut) {
+          note.textContent = '';
+          save.textContent = 'Sign in to save';
+          save.addEventListener('click', () => { location.href = '/love/'; });
+          return;
+        }
+        signedIn = true;
+        refresh(d && d.data);
+      })
+      .catch(() => { bar.hidden = true; });
+    save.addEventListener('click', () => {
+      if (!signedIn) return;
+      const next = Object.assign({}, remote);
+      next[page] = collect();
+      save.disabled = true;
+      note.textContent = 'Saving…';
+      fetch('/api/workspace', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ data: next })
+      }).then((r) => r.json().then((d) => ({ ok: r.ok, d: d })))
+        .then((res) => {
+          if (!res.ok || !res.d || !res.d.ok) throw new Error((res.d && res.d.error) || 'Could not save right now.');
+          refresh(next);
+          note.textContent = 'Saved to your workspace — load it on any device.';
+        })
+        .catch((err) => { note.textContent = (err && err.message) || 'Could not save right now.'; })
+        .finally(() => { save.disabled = false; });
+    });
+    load.addEventListener('click', () => {
+      if (apply(remote[page])) note.textContent = 'Loaded your saved numbers.';
+    });
+  };
+
   /* ---------------- YouTube channel embed (autoplay, muted) ---------------- */
   const initChannel = () => {
     const src = (() => {
@@ -2358,6 +2459,7 @@
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
   if (page === 'tiktokcr') initTikTokRewards();
+  initWorkspace();
   if (page === 'ai') { initAi(); initAiDraft(); }
   if (page === 'news') initNews();
   if (page === 'home') { initHomeNews(); initHot(); initSince(); }
