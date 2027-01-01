@@ -155,7 +155,7 @@ const card = (p) => {
     figure = text(p.figure, 64, 456, ffs, p.accent, { maxW: COL }) + '\n  ';
   }
   const note = p.note ? text(p.note, 64, 506, 28, MUTED, { body: true, maxW: COL }) + '\n  ' : '';
-  const url = 'youtubemedia.com/' + p.dir + '/' + p.slug + '.html';
+  const url = 'youtubemedia.com/' + p.dir + '/' + p.slug;
   const s = 0.62;
   const art = '<g transform="translate(700 150) scale(' + s.toFixed(3) + ')">' + motif(p.motif, p.accent) + '</g>';
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(p.lines.join(' ') + ' — Tube Media') + '">\n'
