@@ -857,7 +857,7 @@
       remote = data && typeof data === 'object' ? data : {};
       load.style.display = (remote[page] && Object.keys(remote[page]).length) ? '' : 'none';
     };
-    fetch('/api/workspace', { credentials: 'same-origin', headers: { accept: 'application/json' } })
+    fetch('/api/workspace', { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : r.status === 401 ? { signedOut: true } : Promise.reject(new Error('HTTP ' + r.status))))
       .then((d) => {
         if (d && d.signedOut) {
@@ -877,7 +877,7 @@
       save.disabled = true;
       note.textContent = 'Saving…';
       fetch('/api/workspace', {
-        method: 'POST', credentials: 'same-origin',
+        method: 'POST', credentials: 'same-origin', cache: 'no-store',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ data: next })
       }).then((r) => r.json().then((d) => ({ ok: r.ok, d: d })))
