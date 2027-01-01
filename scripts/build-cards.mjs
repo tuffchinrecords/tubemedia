@@ -43,6 +43,8 @@ const CARDS = [
   { slug: 'brand-deal-contract-red-flags', dir: 'guides', accent: PINK, kicker: 'BRAND DEALS', lines: ['CONTRACT', 'RED FLAGS'], note: '12 clauses to check first', motif: 'check' },
   { slug: 'youtube-revenue-share', dir: 'guides', accent: LIME, kicker: 'YOUTUBE SPLITS', lines: ['THE YOUTUBE', 'SPLIT'], figure: '55% / 45%', note: 'long-form ads · Shorts pool', motif: 'bars' },
   { slug: 'budgeting-irregular-income', dir: 'guides', accent: CYAN, kicker: 'MONEY HABITS', lines: ['PAY YOURSELF', 'A SALARY'], note: 'baseline · tax · buffer', motif: 'book' },
+  { slug: 'youtube-partner-program-requirements', dir: 'guides', accent: LIME, kicker: 'YOUTUBE PARTNER', lines: ['GET', 'MONETISED'], figure: '1K + 4K', note: 'subscribers · watch hours', motif: 'steps' },
+  { slug: 'raise-brand-deal-rates', dir: 'guides', accent: PINK, kicker: 'BRAND DEALS', lines: ['RAISE YOUR', 'RATES'], note: 'when · how much · what to say', motif: 'bars' },
 
   /* tools */
   { slug: 'earnings-calculator', dir: 'tools', accent: LIME, kicker: 'YOUTUBE · TIKTOK · INSTAGRAM', lines: ['EARNINGS', 'CALCULATOR'], figure: '$0.60 – $12', note: 'RPM by niche and country', motif: 'coin' },

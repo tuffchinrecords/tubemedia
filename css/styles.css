@@ -106,7 +106,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
   .lang-btn{padding:.4rem .48rem;font-size:0;gap:0}
   .lang-btn svg{width:16px;height:16px}
   .lang-btn span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .nav-toggle{width:42px;height:42px;flex:none}
+  .nav-toggle{width:44px;height:44px;flex:none}
+  /* the header icons keep a full 44 px target on a phone */
+  .lang-btn,.header-inner .alerts-btn{min-width:44px;min-height:44px;justify-content:center}
 }
 
 /* ticker */
@@ -206,7 +208,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .tool-card p{color:var(--ink-2);font-size:.97rem}
 .tool-card .card-link{margin-top:auto}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{display:inline-flex;align-items:center;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.26rem .58rem;border:2px solid var(--line);border-radius:999px;color:var(--ink-2);background:rgba(255,255,255,.03);cursor:pointer}
+.chip{display:inline-flex;align-items:center;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.42rem .66rem;border:2px solid var(--line);border-radius:999px;color:var(--ink-2);background:rgba(255,255,255,.03);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}
 .chip--yt{background:var(--pink);color:#fff;border-color:var(--black)}
 .chip--tt{background:var(--cyan);color:#000;border-color:var(--black)}

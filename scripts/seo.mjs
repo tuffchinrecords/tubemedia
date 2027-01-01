@@ -44,7 +44,9 @@ const GUIDES = [
   ['guides/creator-payout-schedule.html', 'When creators get paid'],
   ['guides/brand-deal-contract-red-flags.html', 'Brand deal contract red flags'],
   ['guides/youtube-revenue-share.html', "YouTube's revenue split"],
-  ['guides/budgeting-irregular-income.html', 'Budgeting irregular income']
+  ['guides/budgeting-irregular-income.html', 'Budgeting irregular income'],
+  ['guides/youtube-partner-program-requirements.html', 'YouTube Partner Program requirements'],
+  ['guides/raise-brand-deal-rates.html', 'Raise your brand deal rates']
 ];
 const SITE_LINKS = [
   ['this-week.html', 'This week'],
