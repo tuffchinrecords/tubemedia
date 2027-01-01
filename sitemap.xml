@@ -380,7 +380,7 @@
   </url>
   <url>
     <loc>https://youtubemedia.com/guides</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -570,12 +570,7 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/aiweekly-google-s-secret-ai-code-was-just-2026-12-31</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
-  </url>
+  
   <url>
     <loc>https://youtubemedia.com/news/posts/allhiphop-best-ai-song-generator-for-2027-makebestmusic-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -602,6 +597,12 @@
   </url>
   <url>
     <loc>https://youtubemedia.com/news/posts/animecorner-sony-takes-down-103-minute-demon-slayer-2026-12-28</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/news/posts/ascendants-youtube-monetisation-rules-2027-8-000-hours-2027-01-01</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
@@ -678,18 +679,8 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/digg-ai-am-lines-up-alex-volkov-for-2026-12-30</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/digg-demon-slayer-s-ai-fan-finale-skips-2026-12-28</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
-  </url>
+  
+  
   <url>
     <loc>https://youtubemedia.com/news/posts/dualshockers-sony-wipes-out-17m-view-ai-demon-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -798,12 +789,7 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/everything-pr-creator-product-failures-panels-cameo-and-rich-2026-12-29</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
-  </url>
+  
   <url>
     <loc>https://youtubemedia.com/news/posts/everything-pr-jake-paul-business-empire-mvp-betr-w-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -930,12 +916,7 @@
     <changefreq>hourly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/news/posts/m-changing-creator-economy-in-2027-the-long-2026-12-30</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.6</priority>
-  </url>
+  
   <url>
     <loc>https://youtubemedia.com/news/posts/markets-flova-launches-koda-an-ai-video-editor-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -1825,6 +1806,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/news/posts/wersm-why-brands-turned-to-branded-entertainment-in-2026-12-31</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/news/posts/wersm-youtube-creators-are-turning-no-ai-into-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>hourly</changefreq>
@@ -2322,12 +2309,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-jamaica-s-house-is-still-being-built-2026-12-27</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  
   <url>
     <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-jamaican-students-in-cuba-expected-to-return-home-2026-12-30-2</loc>
     <lastmod>2027-01-01</lastmod>
@@ -2376,12 +2358,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-staying-out-of-it-2026-12-30</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  
   <url>
     <loc>https://youtubemedia.com/dancehall/posts/jamaicaobserver-us-college-cap-demands-jamaica-act-now-2026-12-28</loc>
     <lastmod>2027-01-01</lastmod>
@@ -2466,186 +2443,46 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-alkaline-vs-tommy-lee-sparta-the-history-behind-2026-12-22</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-as-jamaica-rebuilds-masicka-is-betting-on-the-2026-12-27</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-beenie-man-beenie-christmas-official-video-dec-21-2026-12-26</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-beenie-man-delivers-christmas-joy-jamaican-style-2026-12-24</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-bounty-killer-names-malie-don-skippa-as-dancehall-2026-12-22</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-dancehall-heavyweights-for-boom-boom-s-birthday-bash-2026-12-30</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-eddy-kenzo-let-dem-talk-official-video-dec-2026-12-27</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  
+  
+  
+  
+  
+  
+  
   <url>
     <loc>https://youtubemedia.com/dancehall/posts/news-guyanese-born-dancehall-artist-parodax-achieves-multi-chart-2026-12-29</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-jahmiel-and-emudio-sneaky-link-lyric-video-dec-2026-12-27</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-jamaica-caribbean-island-british-colony-reggae-music-2026-12-24</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-jamaica-music-cuisine-religion-2026-12-24</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-jamaica-music-dance-art-2026-12-24</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-jamaican-dancehall-star-ce-cile-visits-the-duck-2026-12-28</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-montego-bay-jamaica-map-facts-2026-12-29</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-nigy-boy-and-track-starr-release-blessings-over-2026-12-28</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-nile-special-backs-a-night-of-dancehall-reunions-2026-12-21</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-nile-special-backs-safari-beats-concert-as-t-2026-12-22</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-qetsiyah-assin-fosu-introduces-a-new-female-force-2026-12-26</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-queenie-tips-nateesia-to-set-dancehall-ablaze-2026-12-22</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <url>
     <loc>https://youtubemedia.com/dancehall/posts/news-reading-the-culture-with-masicka-2026-12-27</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-reggae-on-the-river-announces-first-artist-drop-2026-12-24</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-shatta-wale-says-las-las-we-all-go-2026-12-29</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-shyne-returns-to-brooklyn-stage-alongside-dancehall-superstar-2026-12-30</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-skillibeng-prodigy-nonstop-full-album-stream-2026-12-23</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-skillibeng-xkappe-and-poppinz-she-like-killa-official-2026-12-23</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-spice-presents-perpetual-vol-1-the-17-track-2026-12-30</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-state-minister-criticises-dancehall-artiste-cham-for-controversial-2026-12-21</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-teejay-gratitude-full-ep-stream-2026-12-29</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-the-viral-dancehall-song-behind-a-reality-tv-2026-12-23</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/news-vybz-kartel-humiliated-his-bm-footahype-claim-masicka-2026-12-25</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <url>
     <loc>https://youtubemedia.com/dancehall/posts/newsbreak-matisyahu-julian-marley-fia-and-king-yellowman-to-2026-12-24</loc>
     <lastmod>2027-01-01</lastmod>
@@ -2754,12 +2591,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/web-hugel-jamaican-bam-bam-ft-solto-fr-six9ja-2026-12-28</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  
   <url>
     <loc>https://youtubemedia.com/dancehall/posts/www2-alkaline-nice-easy-2026-12-25</loc>
     <lastmod>2027-01-01</lastmod>
@@ -2790,66 +2622,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-1gx-coolie-tuffchin-records-2026-08-29</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-disturb-caution-tuffchin-records-2026-08-26</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-don-yute-skillibeng-money-tuffchin-records-2026-09-11</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-king-kai-western-tuffchin-records-2026-09-19</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-mog-man-of-god-tuff-chin-records-2026-08-26</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-prezzi-choppa-lifestyle-tuffchin-records-2026-08-25</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-sivv-my-life-tuff-chin-records-2026-08-27</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-sivv-real-opps-tuffchin-records-2026-08-27</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-tommy-lee-sparta-skirdle-sparta-ransom-tuffchin-records-2026-09-13</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/dancehall/posts/youtube-top-star-don-t-diss-tuffchin-records-2026-09-19</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <url>
     <loc>https://youtubemedia.com/dancehall/archive</loc>
     <lastmod>2027-01-01</lastmod>
@@ -3571,6 +3353,18 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://youtubemedia.com/guides/creator-payout-schedule</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://youtubemedia.com/guides/brand-deal-contract-red-flags</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://youtubemedia.com/world-university/physics-101</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -3662,18 +3456,6 @@
   </url>
   <url>
     <loc>https://youtubemedia.com/world-university/business-entrepreneurship-101</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/guides/creator-payout-schedule</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://youtubemedia.com/guides/brand-deal-contract-red-flags</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
