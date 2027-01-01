@@ -75,6 +75,51 @@ const fromOpenSky = (data) => {
   })).filter((a) => Number.isFinite(a.lat) && Number.isFinite(a.lon));
 };
 
+/* the same circle asked for in the same moment by two visitors costs one trip
+   to the public feeds: a fresh answer is kept at the edge for a few seconds */
+const keepJson = async (cacheApi, ekey, body) => {
+  if (cacheApi) {
+    try {
+      await cacheApi.put(ekey, new Response(JSON.stringify(body), {
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=' + CACHE_SECONDS }
+      }));
+    } catch (e) { /* the answer still goes back */ }
+  }
+  return json(body);
+};
+
+/* one address may make 300 trips to the feeds an hour, counted only when the
+   answer is not already cached: the page asks about every six seconds while
+   it is open and lives off the cached answers, so an open tab stays well under
+   it while a loop of calls cannot spend what the public ADS-B networks allow
+   for everyone. Counted per IP in Cloudflare's cache, like the media route. */
+const limited = async (request, max, windowSec) => {
+  const cache = (typeof caches !== 'undefined' && caches.default) ? caches.default : null;
+  if (!cache) return false;
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  if (!ip) return false;
+  const key = new Request('https://tubemedia.cache/flights-limit?ip=' + encodeURIComponent(ip), { method: 'GET' });
+  const now = Date.now();
+  let n = 0;
+  let reset = now + windowSec * 1000;
+  try {
+    const hit = await cache.match(key);
+    if (hit) {
+      const parts = String(await hit.text()).split(':');
+      if (Number.isFinite(Number(parts[0]))) n = Number(parts[0]);
+      if (Number.isFinite(Number(parts[1]))) reset = Number(parts[1]);
+    }
+  } catch (err) { /* count from one */ }
+  if (now >= reset) { n = 0; reset = now + windowSec * 1000; }
+  if (n >= max) return true;
+  try {
+    await cache.put(key, new Response((n + 1) + ':' + reset, {
+      headers: { 'content-type': 'text/plain', 'cache-control': 'public, max-age=' + windowSec }
+    }));
+  } catch (err) { /* the fetch still runs */ }
+  return false;
+};
+
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const lat = num(url.searchParams.get('lat'), NaN);
@@ -86,8 +131,21 @@ export async function onRequestGet(context) {
   const fix = (n) => Math.round(n * 100) / 100;
   const key = fix(lat) + ',' + fix(lon) + ',' + Math.round(dist);
   const now = Date.now();
+  const cacheApi = (typeof caches !== 'undefined' && caches.default) ? caches.default : null;
+  const ekey = new Request('https://flights.tubemedia.internal/' + encodeURIComponent(key), { method: 'GET' });
+  if (cacheApi) {
+    try {
+      const hitEdge = await cacheApi.match(ekey);
+      if (hitEdge) return json(await hitEdge.json());
+    } catch (e) { /* a miss is just a miss */ }
+  }
   const hit = cache.get(key);
   if (hit && now - hit.at < FRESH_MS) return json(hit.body);
+  /* counted only when this request has to ask the public feeds: a page left
+     open on the radar lives off the cached answers */
+  if (await limited(context.request, 300, 3600)) {
+    return json({ error: 'That is a lot of radar refreshes — try again in a little while.' }, 429, 0);
+  }
   const tried = [];
 
   /* 1-3. the public ADS-B networks: adsb.lol, airplanes.live, adsb.fi */
@@ -108,7 +166,7 @@ export async function onRequestGet(context) {
           cache.set(key, { at: now, body: body });
           if (lastGood.size > 60) lastGood.delete(lastGood.keys().next().value);
           lastGood.set(key, body);
-          return json(body);
+          return keepJson(cacheApi, ekey, body);
         }
         tried.push(feed[0] + ': no list in response');
       } else {
@@ -130,7 +188,7 @@ export async function onRequestGet(context) {
       const aircraft = fromOpenSky(data);
       const body = { source: 'opensky', sourceUrl: 'opensky-network.org', updated: now, count: aircraft.length, aircraft: aircraft };
       lastGood.set(key, body);
-      return json(body);
+      return keepJson(cacheApi, ekey, body);
     }
     tried.push('opensky: HTTP ' + r.status);
   } catch (e) {
