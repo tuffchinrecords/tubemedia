@@ -55,12 +55,18 @@
 .mk-widget--top .mk-widget-sub{margin:0;flex:1 1 140px}
 .mk-widget--top .kicker{font-size:.66rem}
 .mk-widget--top .btn--sm{padding:.42rem .8rem;font-size:.72rem}
-.mk-top-row{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch;min-height:72px}
-.mk-tick{display:inline-flex;flex-direction:column;gap:.08rem;flex:none;min-width:98px;background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.42rem .6rem;text-decoration:none;color:var(--ink)}
+.mk-top-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.5rem;min-height:0}
+.mk-tick{display:flex;flex-direction:column;gap:.06rem;min-width:0;width:100%;background:var(--bg-2);border:2px solid var(--line);border-radius:12px;padding:.42rem .5rem;text-decoration:none;color:var(--ink)}
 .mk-tick:hover,.mk-tick:focus{border-color:var(--lime)}
-.mk-tick b{font-family:var(--font-display);font-size:.74rem;letter-spacing:.06em;color:var(--ink-2)}
-.mk-tick strong{font-family:var(--font-display);font-size:.98rem;line-height:1.05}
-.mk-tick em{font-style:normal;font-size:.74rem;font-weight:700}
+.mk-tick b{font-family:var(--font-display);font-size:.72rem;letter-spacing:.06em;color:var(--ink-2)}
+.mk-tick strong{font-family:var(--font-display);font-size:clamp(.8rem,2.9vw,.98rem);line-height:1.05;white-space:nowrap}
+.mk-tick em{font-style:normal;font-size:.72rem;font-weight:700}
+/* the smallest phones: three tiles to a row, priced to fit them */
+@media (max-width:359px){
+  .mk-top-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+  .mk-tick{padding:.36rem .4rem}
+  .mk-tick strong{font-size:.76rem}
+}
 .mk-stage--heat{height:clamp(320px,92vw,620px);box-shadow:6px 6px 0 var(--pink);touch-action:pan-y}
 .mk-stage--bars{height:clamp(220px,60vw,420px);box-shadow:6px 6px 0 var(--cyan)}
 .mk-stage--heat canvas,.mk-stage--bars canvas{cursor:crosshair}

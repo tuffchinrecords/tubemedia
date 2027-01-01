@@ -31,7 +31,7 @@ html{-webkit-text-size-adjust:100%}
   .fxr-print{display:block!important;background:#fff!important;color:#000!important;padding:0!important}
   .fxr-print pre{margin:0;white-space:pre-wrap;font:0.8rem/1.45 var(--font-body);color:#000}
 }
-body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(1100px 560px at 88% -8%,rgba(123,92,255,.20),transparent 60%),radial-gradient(820px 480px at -12% 6%,rgba(255,46,136,.15),transparent 60%);font-family:var(--font-body);font-size:1.02rem;line-height:1.6;overflow-x:hidden}
+body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(1100px 560px at 88% -8%,rgba(123,92,255,.20),transparent 60%),radial-gradient(820px 480px at -12% 6%,rgba(255,46,136,.15),transparent 60%);font-family:var(--font-body);font-size:1.02rem;line-height:1.6;overflow-x:hidden;overflow-wrap:break-word}
 img,svg{max-width:100%;height:auto}
 a{color:var(--link);text-underline-offset:3px}
 ::selection{background:var(--lime);color:var(--black)}
@@ -50,7 +50,7 @@ a{color:var(--link);text-underline-offset:3px}
 .wrap--narrow{width:min(calc(100% - 2.5rem),780px)}
 p{margin:0 0 1rem}
 p:last-child{margin-bottom:0}
-h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;margin:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;margin:0;overflow-wrap:break-word}
 .kicker{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .75rem;border:1px solid rgba(255,46,136,.45);border-radius:999px;background:rgba(255,46,136,.1);font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--pink)}
 .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(200,255,46,.8)}
 .lead{font-size:1.13rem;color:var(--ink-2);max-width:58ch}
@@ -81,13 +81,15 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .site-nav .nav-links a{padding:.42rem .2rem;font-family:var(--font-body);font-size:.9rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);border-bottom:1px solid var(--line)}
 .site-nav .nav-links a:hover,.site-nav .nav-links a:focus{color:var(--link)}
 .site-nav .nav-links a[aria-current="page"]{color:var(--link)}
-@media (min-width:520px) and (max-width:1199px){
+@media (min-width:520px) and (max-width:959px){
   .site-nav.is-open{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
   .site-nav.is-open .nav-more{grid-column:1/-1}
 }
-@media (min-width:1200px){
+/* tablets held sideways and every laptop from here up carry the full row of
+   links inline: the row needs about 850px and the wrap has it from 960 */
+@media (min-width:960px){
   .nav-toggle{display:none}
-  .site-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:.75rem;max-height:none;overflow:visible;background:none;border:none;box-shadow:none;padding:0}
+  .site-nav{position:static;display:flex;flex-direction:row;align-items:center;gap:.65rem;max-height:none;overflow:visible;background:none;border:none;box-shadow:none;padding:0}
   .site-nav a{padding:.3rem 0;border-bottom:2px solid transparent;font-family:var(--font-body);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
   .site-nav a:hover,.site-nav a:focus{border-bottom-color:var(--link);color:var(--link)}
   .site-nav a[aria-current="page"]{color:var(--link);border-bottom-color:var(--link)}
@@ -878,11 +880,11 @@ h1,h2,.section-head h2,.hero-tagline,.lead{text-wrap:pretty}
 .dh-faces-credit{margin:.7rem 0 0;font-size:.64rem;line-height:1.55;color:var(--muted);max-width:70ch}
 .dh-faces-credit a{color:var(--ink-2)}
 @media (max-width:639px){
-  /* the scroll box clips whatever sticks out of it, so it carries the 4px the
-     rank badge and the hover ring reach past the face, and gives it back in
-     the margin so the row still lines up with the text above */
-  .dh-faces-row{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:4px 4px .35rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .dh-faces-row::-webkit-scrollbar{display:none}
+  /* on a phone the faces wrap into neat rows of four instead of a sideways
+     strip that hides half of them: every face and its rank badge is in view */
+  .dh-faces-row{gap:.7rem .5rem}
+  .dh-face{width:74px}
+  .dh-face-ring{width:70px;height:70px}
 }
 .dh-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(10,10,12,.55),rgba(10,10,12,.9) 78%)}
 .dh-banner{position:absolute;inset:-6% -8%;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:.15em;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
