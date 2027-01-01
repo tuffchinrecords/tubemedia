@@ -367,6 +367,56 @@
     host.appendChild(row);
   };
 
+  /* the cookie prompt everywhere else: where the law asks first (the EEA, the
+     UK and Switzerland, told by the time zone, as the page head does) and no
+     choice is saved, the reader is asked once in a bar at the foot of the
+     page. A choice already made in Google's own consent message counts as an
+     answer — its cookie or its script being in the page steps the bar aside */
+  const EEA_ZONE = /^(Europe\/|Atlantic\/(Canary|Madeira|Faroe|Azores)|Africa\/Ceuta|Arctic\/Longyearbyen|Asia\/Nicosia)/;
+  const initConsentBanner = () => {
+    if (document.body.dataset.page === 'privacy') return;
+    if (document.body.classList.contains('is-embed')) return;
+    if (/[?&]embed=1\b/.test(location.search)) return;
+    try { if (localStorage.getItem('tm_consent')) return; } catch (err) { /* ask anyway */ }
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) { /* ignore */ }
+    if (!EEA_ZONE.test(zone)) return;
+    if (window.googlefc || /(?:^|;\s*)(?:FCCDCF|__gpp)=/.test(document.cookie)) return;
+    const bar = document.createElement('aside');
+    bar.className = 'consent-bar';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Cookie choice');
+    const inner = document.createElement('div');
+    inner.className = 'consent-bar-inner';
+    const text = document.createElement('p');
+    text.textContent = 'We use cookies for ads and analytics. Choose whether we may use them — you can change this at any time. ';
+    const link = document.createElement('a');
+    link.href = '/privacy';
+    link.textContent = 'Privacy policy';
+    text.appendChild(link);
+    const actions = document.createElement('div');
+    actions.className = 'consent-bar-actions';
+    const pick = (label, value, ghost) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = ghost ? 'btn btn--sm btn--ghost' : 'btn btn--sm';
+      b.textContent = label;
+      b.addEventListener('click', () => {
+        try { localStorage.setItem('tm_consent', value); } catch (err) { /* the bar goes all the same */ }
+        bar.remove();
+        try { location.reload(); } catch (err) { /* the choice is saved all the same */ }
+      });
+      return b;
+    };
+    actions.appendChild(pick('Allow all', 'all', false));
+    actions.appendChild(pick('Essential only', 'essential', true));
+    inner.appendChild(text);
+    inner.appendChild(actions);
+    bar.appendChild(inner);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-consent-bar');
+  };
+
   /* ---------------- embed ----------------
      a tool in someone else's page opens at ?embed=1 with the header, footer
      and ads hidden; on the tool page itself an embed snippet is added to copy */
@@ -2320,6 +2370,7 @@
      the first paint to finish */
   initSiteLinks();
   initConsentChoice();
+  initConsentBanner();
   initTranslate();
   initAlerts();
   initMotion();
