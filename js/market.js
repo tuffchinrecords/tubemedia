@@ -129,13 +129,15 @@
       try {
         const data = await getMarket('');
         if (!data || !Array.isArray(data.items) || !data.items.length) throw new Error('The market feed did not answer right now.');
-        items = data.items;
+        /* three tiles as a preview of the market — the full list is one tap
+           away on the market page */
+        items = data.items.slice(0, 3);
         render();
         setStatus('Live · Yahoo Finance · updated ' + stamp(data.updated || Date.now()) + ' · refreshes every 60 seconds');
       } catch (e) {
         const snap = await getSnapshot('../market/snapshot.json');
         if (snap && Array.isArray(snap.items) && snap.items.length) {
-          items = snap.items;
+          items = snap.items.slice(0, 3);
           render();
           setStatus('Saved snapshot from ' + stamp(snap.saved || Date.now()) + ' — the live feed is not answering; retrying every 60 seconds');
         } else if (!items.length) setStatus('The market feed is not answering right now. Open the full market for the latest try.');
