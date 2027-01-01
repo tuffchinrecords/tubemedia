@@ -2,10 +2,14 @@
    Search Console's page reports boil down to three faults: an address in the
    sitemap that is not a live, indexable page of its own; a page whose
    canonical points somewhere other than itself; and a link that lands on
-   nothing (a 404). This walks the site the way the crawler does and exits
-   non-zero with a list when any of the three is found. No dependencies,
-   read-only. Runs in the SEO workflow after the pages and the sitemap are
-   written, or by hand: `node scripts/check-console.mjs` */
+   nothing (a 404). The same pass catches the faults that spoil a result or a
+   share card before Search Console sees them: structured data that does not
+   parse, a share image or an <img> that is not in the repository, a missing
+   title or description, a redirect that points at another redirect, and a
+   news sitemap entry with no page behind it. This walks the site the way the
+   crawler does and exits non-zero with a list when anything is found. No
+   dependencies, read-only. Runs in the SEO workflow after the pages and the
+   sitemap are written, or by hand: `node scripts/check-console.mjs` */
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +17,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://youtubemedia.com';
 const SKIP = new Set(['.git', 'node_modules', 'functions', 'd1', 'scripts', 'css', 'js', 'images', 'scratchpad']);
+
+const existsCache = new Map();
+const exists = async (rel) => {
+  if (existsCache.has(rel)) return existsCache.get(rel);
+  let ok = false;
+  try { ok = (await stat(path.join(ROOT, rel))).isFile(); } catch (err) { ok = false; }
+  existsCache.set(rel, ok);
+  return ok;
+};
 
 async function htmlFiles(dir, out = []) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -38,6 +51,9 @@ try {
     .map((r) => ({ from: r[0], to: r[1] }));
 } catch (err) { redirects = []; }
 const redirected = (p) => redirects.some((r) => (r.from.slice(-1) === '*' ? p.startsWith(r.from.slice(0, -1)) : p === r.from));
+for (const r of redirects) {
+  if (r.to.startsWith('/') && redirected(r.to)) errors.push('redirect points at another redirect: ' + r.from + ' → ' + r.to);
+}
 
 /* 1. the sitemap: every address is one live page at itself */
 let locs = [];
@@ -91,6 +107,34 @@ for (const rel of files) {
   if (!noindex && canon && canon !== selfUrl(rel)) {
     errors.push('canonical is not itself: ' + rel + ' → ' + canon);
   }
+  if (!noindex) {
+    const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
+    const desc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '';
+    if (!title.trim()) errors.push('page has no title: ' + rel);
+    if (!desc.trim()) errors.push('page has no meta description: ' + rel);
+  }
+  for (const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const data = JSON.parse(m[1].trim());
+      if (!data || typeof data !== 'object') errors.push('structured data is not an object: ' + rel);
+    } catch (err) {
+      errors.push('structured data does not parse: ' + rel + ' (' + String((err && err.message) || err).slice(0, 70) + ')');
+    }
+  }
+  for (const m of html.matchAll(/<meta\s+(?:property|name)="(?:og:image|twitter:image)"\s+content="([^"]+)"/gi)) {
+    const u = m[1].trim();
+    if (!u.startsWith(SITE + '/')) continue;
+    const assetRel = u.slice(SITE.length + 1).split('?')[0];
+    if (!(await exists(assetRel))) errors.push('share image is missing: ' + rel + ' → ' + u);
+  }
+  for (const m of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)) {
+    const src = m[1].trim();
+    if (!src || /^(https?:|data:|\/\/)/i.test(src)) continue;
+    const assetRel = src.startsWith('/')
+      ? src.slice(1).split('?')[0]
+      : path.posix.normalize(path.posix.join(path.posix.dirname(rel), src.split('?')[0]));
+    if (!(await exists(assetRel))) errors.push('image is missing: ' + rel + ' → ' + src);
+  }
   for (const m of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
     const href = m[1];
     if (!href || /^(https?:|mailto:|tel:|#|javascript:|data:|\/\/)/i.test(href)) continue;
@@ -115,12 +159,26 @@ for (const rel of files) {
   }
 }
 
-console.log('[console] ' + locs.length + ' sitemap addresses, ' + files.length + ' pages, ' + checkedLinks + ' internal links checked');
+/* 4. the news sitemap names only pages that are really there */
+let newsLocs = 0;
+try {
+  const ns = await readFile(path.join(ROOT, 'news-sitemap.xml'), 'utf8');
+  for (const m of ns.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const u = m[1].trim();
+    newsLocs += 1;
+    if (!u.startsWith(SITE + '/')) continue;
+    let nrel = u.slice(SITE.length + 1).split('?')[0];
+    if (!/\.[a-z0-9]{2,5}$/i.test(nrel)) nrel += '.html';
+    if (!(await exists(nrel))) errors.push('news sitemap address has no page: ' + u);
+  }
+} catch (err) { errors.push('news-sitemap.xml cannot be read: ' + err.message); }
+
+console.log('[console] ' + locs.length + ' sitemap addresses, ' + newsLocs + ' news sitemap addresses, ' + files.length + ' pages, ' + checkedLinks + ' internal links checked');
 if (errors.length) {
   console.log('[console] ' + errors.length + ' thing(s) Search Console would flag:');
   for (const e of errors.slice(0, 80)) console.log('  ' + e);
   if (errors.length > 80) console.log('  … and ' + (errors.length - 80) + ' more');
   process.exitCode = 1;
 } else {
-  console.log('[console] every sitemap address is a live page at itself, every canonical is itself and every link lands on a page');
+  console.log('[console] every sitemap address is a live page at itself, every canonical is itself, every link lands on a page, and every title, description, share image, image and structured data block is in place');
 }
