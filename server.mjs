@@ -1461,6 +1461,53 @@ async function websearchRoute(req, res) {
   sendJson(res, { ok: true, q: q, results: results, diag: diag.join(' ') });
 }
 
+/* ------------------------- AI draft (/api/ai) -------------------------
+   The same route the live site serves: the AI analyzer's prompt drafted with
+   an OpenAI-compatible chat API when AI_API_KEY is set. With no key it answers
+   503 and the page says so. */
+async function aiRoute(req, res) {
+  if (req.method !== 'POST') { sendJson(res, { ok: false, error: 'Use POST with { prompt }' }, 405); return; }
+  const body = (await readJson(req)) || {};
+  const prompt = String(body.prompt || '').trim().slice(0, 6000);
+  if (!prompt) { sendJson(res, { ok: false, error: 'Send the prompt to draft.' }, 400); return; }
+  const key = String(process.env.AI_API_KEY || '').trim();
+  if (!key) {
+    sendJson(res, { ok: false, error: 'The AI drafter is not switched on yet — the site owner has not entered an API key.' }, 503);
+    return;
+  }
+  const base = String(process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
+  const model = String(process.env.AI_MODEL || 'gpt-4o-mini');
+  try {
+    const r = await fetch(base + '/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
+      body: JSON.stringify({
+        model: model,
+        temperature: 0.6,
+        max_tokens: 520,
+        messages: [
+          { role: 'system', content: 'You are a plain-spoken creator-economy writing assistant for Tube Media. Be concrete and honest, never invent statistics, and keep the reply under 250 words.' },
+          { role: 'user', content: prompt }
+        ]
+      })
+    });
+    let data = null;
+    try { data = await r.json(); } catch (err) { data = null; }
+    if (!r.ok || !data) {
+      const msg = data && data.error && data.error.message ? data.error.message : 'The AI service did not answer right now.';
+      sendJson(res, { ok: false, error: msg }, 502);
+      return;
+    }
+    const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
+      ? String(data.choices[0].message.content).trim()
+      : '';
+    if (!text) { sendJson(res, { ok: false, error: 'The AI service sent an empty answer. Try again.' }, 502); return; }
+    sendJson(res, { ok: true, text: text });
+  } catch (err) {
+    sendJson(res, { ok: false, error: 'The AI service could not be reached. Try again in a moment.' }, 502);
+  }
+}
+
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'POST') {
     res.writeHead(405, { ...SECURITY, allow: 'GET, HEAD, POST', 'content-type': 'text/plain; charset=utf-8' });
@@ -1519,6 +1566,12 @@ const server = http.createServer((req, res) => {
   if (url.pathname === '/api/websearch') {
     websearchRoute(req, res).catch(() => {
       try { sendJson(res, { ok: false, error: 'The search failed to answer. Try again in a moment.' }, 500); } catch (e) { /* ignore */ }
+    });
+    return;
+  }
+  if (url.pathname === '/api/ai') {
+    aiRoute(req, res).catch(() => {
+      try { sendJson(res, { ok: false, error: 'The AI service failed.' }, 500); } catch (e) { /* ignore */ }
     });
     return;
   }

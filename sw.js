@@ -5,7 +5,7 @@
    page asks it to show. Feed JSON (news, dancehall, charts) is left to the
    network so it never reads as stale. Plain fetch and Cache API only — no
    libraries, nothing else. */
-const CACHE = 'tm-shell-v4';
+const CACHE = 'tm-shell-v5';
 const MAX_ENTRIES = 160;
 const ASSET = /\.(?:css|js|png|jpe?g|webp|avif|svg|ico|woff2?)$/i;
 /* a page kept on the device is shown at once for this long; after that the
@@ -27,7 +27,8 @@ const CORE = [
   '/tools/pitch-email.html',
   '/tools/contract-checklist.html',
   '/tools/content-calendar.html',
-  '/tools/pitch-tracker.html'
+  '/tools/pitch-tracker.html',
+  '/tools/tiktok-creator-rewards-calculator.html'
 ];
 
 /* a page kept here must not look like a redirect to the browser: Pages answers

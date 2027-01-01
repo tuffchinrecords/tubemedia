@@ -6151,6 +6151,54 @@
     });
   };
 
+  /* the AI analyzer's prompt box can be sent to the site's own /api/ai route
+     when the owner has switched it on: the draft appears in place, and the
+     copy-the-prompt path stays for anyone who prefers their own assistant */
+  const initAiDraft = () => {
+    const prompt = $('#ai-prompt');
+    if (!prompt) return;
+    const row = prompt.parentNode ? prompt.parentNode.querySelector('.copy-row') : null;
+    if (!row || row.querySelector('#ai-draft')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn--sm';
+    btn.id = 'ai-draft';
+    btn.textContent = 'Draft with AI';
+    const note = document.createElement('p');
+    note.className = 'form-note';
+    note.id = 'ai-draft-note';
+    const out = document.createElement('div');
+    out.className = 'note-box';
+    out.id = 'ai-draft-out';
+    out.hidden = true;
+    out.style.whiteSpace = 'pre-wrap';
+    row.appendChild(btn);
+    row.insertAdjacentElement('afterend', note);
+    note.insertAdjacentElement('afterend', out);
+    btn.addEventListener('click', async () => {
+      const text = String(prompt.value || '').trim();
+      if (!text) return;
+      btn.disabled = true;
+      note.textContent = 'Drafting…';
+      try {
+        const res = await fetch('/api/ai', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ prompt: text.slice(0, 6000) })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || 'The AI drafter did not answer.');
+        out.textContent = data.text || '';
+        out.hidden = false;
+        note.textContent = 'Drafted by AI — check the facts and numbers before you use it.';
+      } catch (err) {
+        note.textContent = (err && err.message) || 'The AI drafter did not answer.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  };
+
   /* ---------------- run ---------------- */
   const page = document.body.dataset.page || '';
   /* what a page is for runs at once: a calculator's form, the search boxes,
@@ -6160,7 +6208,7 @@
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
   if (page === 'tiktokcr') initTikTokRewards();
-  if (page === 'ai') initAi();
+  if (page === 'ai') { initAi(); initAiDraft(); }
   if (page === 'news') initNews();
   if (page === 'home') { initHomeNews(); initHot(); initSince(); }
   if (page === 'downloader') initDownloader();

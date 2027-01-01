@@ -796,6 +796,10 @@ main > section{content-visibility:auto;contain-intrinsic-size:720px;contain-intr
 .calc-share-bar .form-note{margin:0}
 /* small things that keep the page quiet under the finger and kind to keyboards */
 html{scroll-padding-top:86px}
+/* a soft cross-fade between pages where the browser supports view transitions,
+   nothing where it does not */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}}
 a,button,summary,input,select,textarea,[role="button"]{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .btn:focus-visible,.chip:focus-visible,.sky-loc:focus-visible,.sky-btn:focus-visible,.sky-check input:focus-visible{outline-offset:3px}
