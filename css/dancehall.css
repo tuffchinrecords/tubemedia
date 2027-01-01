@@ -1,0 +1,60 @@
+/* dancehall Artist 100 chart */
+.a100-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.6rem}
+.a100-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.85rem;align-items:start;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:.8rem .9rem;content-visibility:auto;contain-intrinsic-size:auto 92px}
+.a100-rank{font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--lime);min-width:2.2ch;text-align:right}
+.a100-body{min-width:0}
+.a100-name{margin:0;font-weight:800;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline}
+.a100-name a{color:var(--ink);text-decoration:none}
+.a100-name a:hover,.a100-name a:focus{color:var(--link-2);text-decoration:underline}
+.a100-move{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .42rem;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.a100-move--up{color:var(--lime);border-color:var(--lime)}
+.a100-move--down{color:var(--pink);border-color:var(--pink)}
+.a100-move--new{color:var(--cyan);border-color:var(--cyan)}
+.a100-meta{margin:.2rem 0 0;font-size:.78rem;color:var(--muted)}
+.a100-note{margin:.3rem 0 0;font-size:.86rem;color:var(--ink-2)}
+.a100-tuff{margin-top:1.6rem;background:var(--panel);border:2px solid var(--line);border-radius:var(--r);padding:1.15rem 1.2rem}
+.a100-tuff h3{margin:0 0 .5rem;font-size:1.25rem}
+.a100-tuff p{color:var(--ink-2);font-size:.95rem}
+/* the dancehall banner: the Artist 100 names drifting behind the headline */
+.dh-hero{position:relative;overflow:hidden;isolation:isolate}
+.dh-hero>.wrap{position:relative;z-index:2}
+/* the faces of the Artist 100 under the headline: rank-ordered rings, a ring
+   in the site's lime or pink, each face linking to the artist's page, and the
+   photo credit in small print under the row */
+.dh-faces{margin-top:1.5rem}
+.dh-faces:not(:has(.dh-face)){display:none}
+.dh-faces-row{display:flex;flex-wrap:wrap;gap:.95rem}
+.dh-face{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:78px;text-decoration:none;color:inherit}
+.dh-face-ring{position:relative;display:block;width:74px;height:74px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--lime),var(--cyan))}
+.dh-face:nth-child(2n) .dh-face-ring{background:linear-gradient(135deg,var(--pink),var(--violet))}
+.dh-face-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--bg)}
+.dh-face-rk{position:absolute;left:-4px;top:-4px;min-width:22px;height:22px;padding:0 4px;border-radius:999px;background:var(--bg);border:2px solid var(--ink);color:var(--ink);font-family:var(--font-display);font-size:.64rem;line-height:1;display:grid;place-items:center}
+.dh-face-nm{font-size:.6rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;text-align:center;color:var(--ink-2);max-width:100%;overflow-wrap:break-word}
+.dh-face:hover .dh-face-nm,.dh-face:focus-visible .dh-face-nm{color:var(--ink)}
+.dh-face:hover .dh-face-ring{box-shadow:0 0 0 2px var(--lime)}
+.dh-faces-credit{margin:.7rem 0 0;font-size:.64rem;line-height:1.55;color:var(--muted);max-width:70ch}
+.dh-faces-credit a{color:var(--ink-2)}
+@media (max-width:639px){
+  /* on a phone the faces wrap into neat rows of four instead of a sideways
+     strip that hides half of them: every face and its rank badge is in view */
+  .dh-faces-row{gap:.7rem .5rem}
+  .dh-face{width:74px}
+  .dh-face-ring{width:70px;height:70px}
+}
+.dh-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(10,10,12,.55),rgba(10,10,12,.9) 78%)}
+.dh-banner{position:absolute;inset:-6% -8%;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:.15em;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.dh-banner-row{display:flex;gap:.55em;white-space:nowrap;font-family:var(--font-display);font-size:clamp(1.5rem,7.4vw,3.4rem);line-height:.94;letter-spacing:-.01em;text-transform:uppercase;color:rgba(246,243,236,.11);animation:dhbanner 46s ease-in-out infinite alternate}
+.dh-banner-row:nth-child(2n){color:rgba(200,255,46,.1);animation-duration:58s;animation-direction:alternate-reverse}
+.dh-banner-row:nth-child(3n){color:rgba(255,46,136,.1);animation-duration:64s}
+.dh-banner-row:nth-child(n+3){transform:translateX(-8%)}
+.dh-banner-row:nth-child(2n+1){transform:translateX(4%)}
+.dh-banner-row span{flex:none}
+@keyframes dhbanner{from{translate:0 0}to{translate:-7% 0}}
+@media (prefers-reduced-motion:reduce){.dh-banner-row{animation:none}}
+/* TuffChin Records releases */
+.tc-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tc-item{display:flex;flex-direction:column;gap:.5rem;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:.75rem}
+.tc-thumb{display:block;border-radius:10px;overflow:hidden;border:2px solid var(--black);background:var(--black)}
+.tc-thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tc-title{color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;line-height:1.3}
+.tc-title:hover,.tc-title:focus{color:var(--link-2);text-decoration:underline}
