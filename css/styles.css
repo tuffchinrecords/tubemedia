@@ -633,7 +633,10 @@ td strong{color:var(--ink)}
   .header-inner .alerts-btn{padding:.4rem .48rem;font-size:0;gap:0}
   .header-inner .alerts-btn svg{width:16px;height:16px}
   .header-inner .alerts-btn span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  .alerts-panel{right:-.35rem;width:min(300px,calc(100vw - 1.2rem))}
+  /* the bell sits near the right edge, so on a narrow screen the panel is
+     pinned to the screen instead of to the button: it stays inside the view
+     and scrolls on a short screen */
+  .header-inner .alerts-panel{position:fixed;left:.7rem;right:.7rem;top:112px;width:auto;max-height:calc(100dvh - 132px);overflow-y:auto}
 }
 .alerts--inline{position:relative;margin:0 0 .8rem}
 .alerts--inline .alerts-btn{font-size:.95rem;line-height:1;padding:.7rem 1.1rem;border-radius:12px;background:#0a0a0c;border-color:#0a0a0c;color:#fff}
