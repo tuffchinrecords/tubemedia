@@ -1932,6 +1932,47 @@
     }
   };
 
+  /* ---------------- tool: TikTok Creator Rewards calculator ---------------- */
+  const initTikTokRewards = () => {
+    const form = $('#tcr-form');
+    if (!form) return;
+    const views = $('#tcr-views', form);
+    const rate = $('#tcr-rate', form);
+    const out = {
+      low: $('#res-low'), est: $('#res-est'), high: $('#res-high'), year: $('#res-year'), verdict: $('#res-verdict')
+    };
+    const numOf = (el, fb) => {
+      if (!el) return fb;
+      const v = parseFloat(String(el.value || '').replace(/[^0-9.]/g, ''));
+      return Number.isFinite(v) && v >= 0 ? v : fb;
+    };
+    const cash = (n) => {
+      if (!Number.isFinite(n)) return '—';
+      return n >= 1000 ? '$' + Math.round(n).toLocaleString('en-US') : '$' + n.toFixed(2);
+    };
+    const calc = () => {
+      const v = numOf(views, 0);
+      const r = numOf(rate, 0.5);
+      const est = (v / 1000) * r;
+      if (out.low) out.low.textContent = cash((v / 1000) * 0.30);
+      if (out.est) out.est.textContent = cash(est);
+      if (out.high) out.high.textContent = cash((v / 1000) * 0.80);
+      if (out.year) out.year.textContent = cash(est * 12);
+      if (out.verdict) {
+        out.verdict.textContent = !v ? 'Add your qualified views' : est < 10 ? 'Under the ~$10 minimum' : 'Above the ~$10 minimum';
+      }
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calc();
+      const panel = $('.results-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    form.addEventListener('input', calc);
+    form.addEventListener('change', calc);
+    calc();
+  };
+
   /* ---------------- tool: forex risk calculator ---------------- */
   const initForexRisk = () => {
     const form = $('#fxr-form');
@@ -4207,7 +4248,7 @@
   /* ---------------- embed ----------------
      a tool in someone else's page opens at ?embed=1 with the header, footer
      and ads hidden; on the tool page itself an embed snippet is added to copy */
-  const TOOLS = ['earnings', 'sponsorship', 'engagement', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch', 'pitchtracker', 'calendar', 'checklist', 'ai', 'downloader'];
+  const TOOLS = ['earnings', 'sponsorship', 'engagement', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch', 'pitchtracker', 'calendar', 'checklist', 'ai', 'downloader', 'tiktokcr'];
   const initEmbed = () => {
     const embedded = /[?&]embed=1\b/.test(location.search);
     if (embedded) document.body.classList.add('is-embed');
@@ -6118,6 +6159,7 @@
   if (page === 'earnings') initEarnings();
   if (page === 'sponsorship') initSponsorship();
   if (page === 'engagement') initEngagement();
+  if (page === 'tiktokcr') initTikTokRewards();
   if (page === 'ai') initAi();
   if (page === 'news') initNews();
   if (page === 'home') { initHomeNews(); initHot(); initSince(); }

@@ -50,6 +50,7 @@ const CARDS = [
   { slug: 'earnings-calculator', dir: 'tools', accent: LIME, kicker: 'YOUTUBE · TIKTOK · INSTAGRAM', lines: ['EARNINGS', 'CALCULATOR'], figure: '$0.60 – $12', note: 'RPM by niche and country', motif: 'coin' },
   { slug: 'sponsorship-calculator', dir: 'tools', accent: PINK, kicker: 'BRAND DEALS', lines: ['BRAND DEAL', 'CALCULATOR'], figure: '$20 – $50', note: 'per 1,000 views · dedicated', motif: 'bars' },
   { slug: 'engagement-calculator', dir: 'tools', accent: CYAN, kicker: 'ENGAGEMENT', lines: ['ENGAGEMENT', 'RATE'], note: 'benchmarks by platform and size', motif: 'ring' },
+  { slug: 'tiktok-creator-rewards-calculator', dir: 'tools', accent: CYAN, kicker: 'TIKTOK REWARDS', lines: ['REWARDS', 'CALCULATOR'], figure: '$0.30 – $0.80', note: 'per 1,000 qualified views', motif: 'coin' },
   { slug: 'forex-risk-calculator', dir: 'tools', accent: VIOLET, kicker: 'FOREX', lines: ['RISK', 'CALCULATOR'], note: 'lot size · stop distance · R:R', motif: 'bars' },
   { slug: 'tax-set-aside-calculator', dir: 'tools', accent: ORANGE, kicker: 'CREATOR TAX', lines: ['TAX SET-ASIDE', 'CALCULATOR'], figure: '16.6% – 23.1%', note: 'US · UK · CA · AU at 60,000', motif: 'globe' },
   { slug: 'brand-deal-invoice', dir: 'tools', accent: PINK, kicker: 'INVOICES', lines: ['BRAND DEAL', 'INVOICE'], note: 'tax · deposit · late fee', motif: 'check' },

@@ -20,6 +20,7 @@ const TOOLS = [
   ['tools/earnings-calculator.html', 'Earnings calculator'],
   ['tools/sponsorship-calculator.html', 'Brand deal calculator'],
   ['tools/engagement-calculator.html', 'Engagement rate'],
+  ['tools/tiktok-creator-rewards-calculator.html', 'TikTok Creator Rewards calculator'],
   ['tools/forex-risk-calculator.html', 'Forex risk calculator'],
   ['tools/tax-set-aside-calculator.html', 'Tax set-aside calculator'],
   ['tools/brand-deal-invoice.html', 'Brand deal invoice generator'],

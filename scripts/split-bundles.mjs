@@ -149,7 +149,7 @@ const jsPath = path.join(ROOT, 'js/app.js');
 const js = await readFile(jsPath, 'utf8');
 const jl = js.split('\n');
 
-const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initSince', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initLinks', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initSpeedTest', 'initSearch', 'initWebSearch', 'initVote', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics', 'initSharePage'];
+const INIT_NAMES = ['initEarnings', 'initSponsorship', 'initEngagement', 'initTikTokRewards', 'initAi', 'initAiNews', 'initNews', 'initHomeNews', 'initHot', 'initSince', 'initChannel', 'initCopy', 'initSiteLinks', 'initWorkflow', 'initAds', 'initTranslate', 'initAlerts', 'initLinks', 'initDownloader', 'initForexRisk', 'initTaxSetAside', 'initInvoice', 'initRateCard', 'initMediaKit', 'initPitch', 'initPitchTracker', 'initContentCalendar', 'initChecklist', 'initSpeedTest', 'initSearch', 'initWebSearch', 'initVote', 'initHeroArt', 'initSlider', 'initArtistChart', 'initVideoEmbed', 'initMotion', 'initEmbed', 'initGuideShare', 'initAnalytics', 'initSharePage'];
 const units = {};
 for (const name of INIT_NAMES) {
   const s = jl.findIndex((l) => l.startsWith('  const ' + name + ' = '));
@@ -183,6 +183,7 @@ const BUNDLES = [
   { file: 'app-earnings', pages: ['earnings'], inits: ['initEarnings'] },
   { file: 'app-sponsorship', pages: ['sponsorship'], inits: ['initSponsorship'] },
   { file: 'app-engagement', pages: ['engagement'], inits: ['initEngagement'] },
+  { file: 'app-tiktokcr', pages: ['tiktokcr'], inits: ['initTikTokRewards'] },
   { file: 'app-forexrisk', pages: ['forexrisk'], inits: ['initForexRisk'] },
   { file: 'app-tax', pages: ['tax'], inits: ['initTaxSetAside'] },
   { file: 'app-invoice', pages: ['invoice'], inits: ['initInvoice'] },
