@@ -113,6 +113,9 @@ h1,h2,h3{font-family:var(--font-display);font-weight:900;text-transform:uppercas
 .ticker{overflow:hidden;background:var(--link);color:#000;border-bottom:2px solid var(--black)}
 .ticker-track{display:flex;width:max-content;animation:ticker 34s linear infinite}
 .ticker-track span{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;white-space:nowrap;padding:.42rem 2.5rem .42rem 0}
+/* on a phone the strip is only decoration above the content: it gives the
+   space and the moving layer up so the first screen is the page itself */
+@media (max-width:560px){.ticker{display:none}}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 

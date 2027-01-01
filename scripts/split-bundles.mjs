@@ -79,6 +79,11 @@ const CSS_GROUPS = [
   { name: 'downloader', head: /^\/\* media downloader \*\// },
   { name: 'love', head: /^\/\* (love:|the cards:|the Discover card:|the avatar:|the score,|the tabs and the chips|the buttons:|the fields:|the chat:)/ },
   { name: 'market', head: /^\/\* market: / },
+  /* links and the dancehall-only blocks leave the shared sheet: only the
+     link-in-bio page and the chart pages that use them ever download them */
+  { name: 'links', head: /^\/\* links page: / },
+  { name: 'vote', head: /^\/\* the reader poll: / },
+  { name: 'dancehall', head: /^\/\* (dancehall Artist 100 chart|the dancehall banner:|the faces of the Artist 100|TuffChin Records releases)/ },
   { name: 'forex', head: /^\/\* (forex chart|forex indicators|forex trade setup|forex market sessions|forex session alerts|forex trade journal|trade journal results|forex pre-trade checklist|forex price alerts|forex currency converter|forex heat map|forex pinned pairs|forex compare view|short screens: the Trader view|chart markup toolbar|trader view:|on a phone the drawing tools)/ }
 ];
 

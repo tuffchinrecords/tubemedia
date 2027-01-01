@@ -517,11 +517,16 @@ function ensureHead(html, rel) {
   /* robots */
   const robots = notFound ? 'noindex,follow' : 'index,follow,max-image-preview:large';
   out = addHeadTag(out, 'name="robots"', '<meta name="robots" content="' + robots + '">');
-  /* the browser's own prefetch on a hover or a touch, so the next page is
-     already on its way before the tap lands (Chrome and Android browsers; a
-     browser without the rules simply ignores them) */
-  out = addHeadTag(out, 'type="speculationrules"',
-    '<script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>');
+  /* the browser's own prefetch when a tap or click starts, so the next page is
+     already on its way before the navigation commits, while a phone does not
+     download every page a hover or scroll merely passes over (Chrome and
+     Android browsers; a browser without the rules simply ignores them) */
+  const SPEC = '<script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"conservative"}]}</script>';
+  if (/<script[^>]*type="speculationrules"[^>]*>[\s\S]*?<\/script>/i.test(out)) {
+    out = out.replace(/<script[^>]*type="speculationrules"[^>]*>[\s\S]*?<\/script>/i, SPEC);
+  } else {
+    out = addHeadTag(out, 'type="speculationrules"', SPEC);
+  }
   /* canonical */
   if (!notFound && out.indexOf('rel="canonical"') < 0) {
     out = addHeadTag(out, 'rel="canonical"', '<link rel="canonical" href="' + url + '">');
