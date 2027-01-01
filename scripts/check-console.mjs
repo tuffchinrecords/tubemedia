@@ -6,8 +6,10 @@
    share card before Search Console sees them: structured data that does not
    parse, a share image or an <img> that is not in the repository, a missing
    title or description, a redirect that points at another redirect, and a
-   news sitemap entry with no page behind it. This walks the site the way the
-   crawler does and exits non-zero with a list when anything is found. No
+   news sitemap entry with no page behind it. Share images are drawn by the
+   cards workflow (scripts/build-cards.mjs), so a brand-new page's card image
+   arrives in that run, not this one. This walks the site the way the crawler
+   does and exits non-zero with a list when anything is found. No
    dependencies, read-only. Runs in the SEO workflow after the pages and the
    sitemap are written, or by hand: `node scripts/check-console.mjs` */
 import { readFile, readdir, stat } from 'node:fs/promises';
