@@ -629,6 +629,10 @@ const main = async () => {
       ]
     }).replace(/</g, '\\u003c');
     const bodyHtml = it.body.map((p) => '        <p>' + escHtml(decode(p)) + '</p>').join('\n');
+    /* a story with under 120 words of its own text is marked noindex, follow:
+       thin wire pages stay out of the index and out of the sitemap */
+    const storyWordCount = it.body.reduce((n, p) => n + String(p || '').split(/\s+/).filter(Boolean).length, 0);
+    const robotsMeta = storyWordCount < 120 ? 'noindex,follow' : 'index,follow,max-image-preview:large';
     const pageHtml = `<!doctype html>
 <html lang="en">
 <head>
@@ -636,7 +640,7 @@ const main = async () => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(title)} | Tube Media</title>
 <meta name="description" content="${escHtml(summary)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${robotsMeta}">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
 <link rel="canonical" href="${url}">
@@ -902,8 +906,17 @@ ${footerOne}
     const today = new Date().toISOString().slice(0, 10);
     const clean = sm.replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/posts\/[^<]+<\/loc>[\s\S]*?<\/url>/g, '')
       .replace(/\s*<url>\s*<loc>https:\/\/youtubemedia\.com\/news\/archive(?:\.html)?<\/loc>[\s\S]*?<\/url>/g, '');
-    /* the clean addresses Cloudflare Pages serves these pages at */
-    const urls = ['https://youtubemedia.com/news/archive'].concat((await readdir(postsDir)).filter((n) => /\.html$/.test(n)).sort()
+    /* the clean addresses Cloudflare Pages serves these pages at, leaving out
+       the thin stories that are marked noindex */
+    const allPostFiles = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)).sort();
+    const livePostFiles = [];
+    for (const f of allPostFiles) {
+      try {
+        const text = await readFile(new URL(f, postsDir), 'utf8');
+        if (!/<meta name="robots" content="[^"]*noindex/i.test(text)) livePostFiles.push(f);
+      } catch (err) { /* skip an unreadable page */ }
+    }
+    const urls = ['https://youtubemedia.com/news/archive'].concat(livePostFiles
       .map((f) => 'https://youtubemedia.com/news/posts/' + f.replace(/\.html$/, '')));
     const blocks = urls.map((u) => '  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>hourly</changefreq>\n    <priority>0.6</priority>\n  </url>').join('\n');
     const anchor = clean.indexOf('<loc>https://youtubemedia.com/news</loc>');

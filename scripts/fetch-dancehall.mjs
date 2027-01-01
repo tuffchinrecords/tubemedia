@@ -969,6 +969,10 @@ const main = async () => {
       ? ('A release from our own label, ' + PROMO.name + ' — the video plays above.')
       : ((item.source || 'The publisher') + ' ran this story — the report is below.');
     const teaser = (fullText ? item.body : [taster || fallback]).map((p) => decode(String(p || '')));
+    /* a story with under 120 words of its own text is marked noindex, follow:
+       teaser-only pages stay out of the index and out of the sitemap */
+    const storyWordCount = teaser.join(' ').split(/\s+/).filter(Boolean).length;
+    const robotsMeta = storyWordCount < 120 ? 'noindex,follow' : 'index,follow,max-image-preview:large';
     const url = 'https://youtubemedia.com/dancehall/posts/' + file;
     const title = esc(item.title || 'Story');
     const source = esc(item.source || 'Wire');
@@ -1107,7 +1111,7 @@ const main = async () => {
 <meta name="twitter:title" content="${esc(shorten(item.title, 60))}">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${social}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="${robotsMeta}">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="google-adsense-account" content="ca-pub-4854876269185064">
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -1399,12 +1403,20 @@ ${scriptRoot}
     const today = new Date().toISOString().slice(0, 10);
     let allFiles = [];
     try { allFiles = (await readdir(postsDir)).filter((n) => /\.html$/.test(n)); } catch (err) { /* none yet */ }
-    const have = new Set(allFiles);
+    /* a thin story marked noindex is not offered in the sitemap */
+    const sitemapFiles = [];
+    for (const f of allFiles) {
+      try {
+        const text = await readFile(new URL(f, postsDir), 'utf8');
+        if (!/<meta name="robots" content="[^"]*noindex/i.test(text)) sitemapFiles.push(f);
+      } catch (err) { /* skip an unreadable page */ }
+    }
+    const have = new Set(sitemapFiles);
     /* pages that are really there keep their entry; ones that are gone leave.
        The sitemap names the clean address, without the .html */
     let nextSm = sm.replace(/\n  <url>\n    <loc>https:\/\/youtubemedia\.com\/dancehall\/posts\/([^<]+)<\/loc>[\s\S]*?<\/url>/g,
       (block, name) => (have.has(name.endsWith('.html') ? name : name + '.html') ? block : ''));
-    const fresh = allFiles.filter((n) => nextSm.indexOf('/dancehall/posts/' + n.replace(/\.html$/, '') + '<') < 0);
+    const fresh = sitemapFiles.filter((n) => nextSm.indexOf('/dancehall/posts/' + n.replace(/\.html$/, '') + '<') < 0);
     const blocks = fresh.map((file) =>
       '  <url>\n    <loc>https://youtubemedia.com/dancehall/posts/' + file.replace(/\.html$/, '') + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>'
     ).join('\n');
@@ -1419,7 +1431,7 @@ ${scriptRoot}
     }
     if (nextSm !== sm) {
       await writeFile(smPath, nextSm, 'utf8');
-      console.log(`[dancehall] sitemap: ${allFiles.length} story pages listed`);
+      console.log(`[dancehall] sitemap: ${sitemapFiles.length} story pages listed`);
     }
   } catch (err) {
     console.warn('[dancehall] sitemap not updated: ' + err.message);

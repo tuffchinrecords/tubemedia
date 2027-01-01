@@ -166,6 +166,37 @@ function findVideos(html, pageUrl, selfHost) {
   return out;
 }
 
+/* One address may pull 40 files an hour and probe 120 pages an hour: the route
+   streams other people's bandwidth through this domain, so a loop of calls
+   should not become free hosting. Counted per IP in Cloudflare's cache, like
+   the web search route. */
+const limited = async (request, kind, max, windowSec) => {
+  const cache = (typeof caches !== 'undefined' && caches.default) ? caches.default : null;
+  if (!cache) return false;
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  if (!ip) return false;
+  const key = new Request('https://tubemedia.cache/media-limit?kind=' + kind + '&ip=' + encodeURIComponent(ip), { method: 'GET' });
+  const now = Date.now();
+  let n = 0;
+  let reset = now + windowSec * 1000;
+  try {
+    const hit = await cache.match(key);
+    if (hit) {
+      const parts = String(await hit.text()).split(':');
+      if (Number.isFinite(Number(parts[0]))) n = Number(parts[0]);
+      if (Number.isFinite(Number(parts[1]))) reset = Number(parts[1]);
+    }
+  } catch (err) { /* count from one */ }
+  if (now >= reset) { n = 0; reset = now + windowSec * 1000; }
+  if (n >= max) return true;
+  try {
+    await cache.put(key, new Response((n + 1) + ':' + reset, {
+      headers: { 'content-type': 'text/plain', 'cache-control': 'public, max-age=' + windowSec }
+    }));
+  } catch (err) { /* the fetch still runs */ }
+  return false;
+};
+
 export async function onRequestGet(context) {
   const selfHost = (() => {
     try { return new URL(context.request.url).hostname.toLowerCase(); } catch (e) { return ''; }
@@ -174,6 +205,11 @@ export async function onRequestGet(context) {
 
   /* probe: which video files does this page publish? */
   const probe = url.searchParams.get('probe');
+  if (await limited(context.request, probe ? 'probe' : 'file', probe ? 120 : 40, 3600)) {
+    return json({ error: probe
+      ? 'That is a lot of pages checked in an hour — try again in a little while.'
+      : 'That is a lot of files downloaded in an hour — try again in a little while.' }, 429);
+  }
   if (probe) {
     let pu;
     try { pu = new URL(probe); } catch (e) { return json({ error: 'Send a page link.' }, 400); }

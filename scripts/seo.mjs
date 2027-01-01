@@ -40,7 +40,9 @@ const GUIDES = [
   ['guides/creator-tax-deductions.html', 'Creator tax deductions'],
   ['guides/tiktok-creator-rewards-payout.html', 'TikTok Creator Rewards'],
   ['guides/instagram-brand-deal-rates.html', 'Instagram brand deal rates'],
-  ['guides/youtube-earnings-by-country.html', 'YouTube earnings by country']
+  ['guides/youtube-earnings-by-country.html', 'YouTube earnings by country'],
+  ['guides/creator-payout-schedule.html', 'When creators get paid'],
+  ['guides/brand-deal-contract-red-flags.html', 'Brand deal contract red flags']
 ];
 const SITE_LINKS = [
   ['this-week.html', 'This week'],
@@ -457,6 +459,32 @@ function fixEntities(html) {
     .replace(/&([a-z]{2,12});/gi, (m, name) => { const ch = named(name); return ch === null ? m : ch; });
 }
 
+/* A story page that carries only a line or two of the publisher's own text is
+   thin in front of a reader or a reviewer: wire stories under 120 words of
+   story text (not counting credits, key points or related links) are marked
+   noindex, follow and left out of the sitemap, so the index leans on the full
+   stories, the charts, the tools and the guides. */
+const THIN_WORDS = 120;
+function storyWords(html) {
+  const m = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+  if (!m) return null;
+  const text = m[1]
+    .replace(/<aside[\s\S]*?<\/aside>/gi, ' ')
+    .replace(/<p[^>]*\bclass="[^"]*"[^>]*>[\s\S]*?<\/p>/gi, ' ')
+    .replace(/<ul[\s\S]*?<\/ul>/gi, ' ')
+    .replace(/<h[1-6][\s\S]*?<\/h[1-6]>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text ? text.split(' ').filter(Boolean).length : 0;
+}
+function markThinStories(html) {
+  if (/<meta name="robots"[^>]*>/i.test(html)) {
+    return html.replace(/<meta name="robots" content="[^"]*"[^>]*>/i, '<meta name="robots" content="noindex,follow">');
+  }
+  return html.replace(/<\/head>/i, '<meta name="robots" content="noindex,follow">\n</head>');
+}
+
 function ensureHead(html, rel) {
   const notFound = /data-page="not-found"/.test(html);
   const url = pageUrlOf(rel);
@@ -751,6 +779,11 @@ for (const rel of files) {
   html = fixEntities(html);
   /* every address the page names for itself or the site uses the clean form */
   html = cleanPageUrls(html, rel);
+  /* a wire story with too little of its own text stays out of the index */
+  if (/^(news|dancehall)\/posts\//.test(rel)) {
+    const words = storyWords(html);
+    if (words !== null && words < THIN_WORDS) html = markThinStories(html);
+  }
   if (!flags.robots && /name="robots"/.test(html)) added.robots += 1;
   if (!flags.canonical && /rel="canonical"/.test(html)) added.canonical += 1;
   if (!flags.keywords && /name="keywords"/.test(html)) added.keywords += 1;
@@ -770,9 +803,19 @@ console.log('[seo] head tags added — robots: ' + added.robots + ', canonical: 
 const smFile = path.join(ROOT, 'sitemap.xml');
 let sm = await readFile(smFile, 'utf8');
 const smBefore = sm;
+/* an address whose page says noindex is not offered to the crawler */
+const noindexLocs = new Set();
+for (const rel of files) {
+  if (!/\.html$/i.test(rel)) continue;
+  let page = '';
+  try { page = await readFile(path.join(ROOT, rel), 'utf8'); } catch (err) { continue; }
+  const robots = (page.match(/<meta name="robots" content="([^"]*)"/i) || [])[1] || '';
+  if (/noindex/i.test(robots)) noindexLocs.add(pageUrlOf(rel));
+}
 sm = sm.replace(/<url>[\s\S]*?<\/url>/g, (block) => {
   const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1] || '';
   if (!loc) return block;
+  if (noindexLocs.has(cleanAbs(loc))) return '';
   let rel = loc.replace(/^https?:\/\/[^/]+\/?/, '');
   if (!rel || rel.endsWith('/')) rel += 'index.html';
   else if (!/\.[a-z0-9]+$/i.test(rel)) rel += '.html';
