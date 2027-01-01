@@ -1,4 +1,5 @@
 /* Tube Media — compact build. No external assets. */
+/* Ad slots stay 0 high until AdSense fills them; header nav goes inline from 960px. */
 :root{--bg:#0a0a0c;--bg-2:#0f0f14;--panel:#14141b;--panel-2:#1c1c26;--line:rgba(246,243,236,.16);--line-2:rgba(246,243,236,.34);--ink:#f6f3ec;--ink-2:#cfcdc4;--muted:#9c9cb0;--black:#000;--lime:#c8ff2e;--pink:#ff2e88;--violet:#7b5cff;--cyan:#19e7ff;--orange:#ff7a1a;--yellow:#ffe64d;--link:#4da6ff;--link-2:#8cc8ff;--font-display:"Arial Black",Impact,"Helvetica Neue",Arial,sans-serif;--font-body:-apple-system,BlinkMacSystemFont,ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--wrap:1140px;--r:18px;--r-sm:12px;--shadow:6px 6px 0 var(--black)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
