@@ -47,7 +47,8 @@ const GUIDES = [
   ['guides/youtube-revenue-share.html', "YouTube's revenue split"],
   ['guides/budgeting-irregular-income.html', 'Budgeting irregular income'],
   ['guides/youtube-partner-program-requirements.html', 'YouTube Partner Program requirements'],
-  ['guides/raise-brand-deal-rates.html', 'Raise your brand deal rates']
+  ['guides/raise-brand-deal-rates.html', 'Raise your brand deal rates'],
+  ['guides/youtube-monetisation-rules-2027.html', 'YouTube monetisation rules 2027']
 ];
 const SITE_LINKS = [
   ['this-week.html', 'This week'],
