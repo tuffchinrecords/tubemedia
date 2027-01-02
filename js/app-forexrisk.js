@@ -799,8 +799,87 @@
      Signed out, the bar offers the sign-in page instead; without the route the
      whole thing stays out of the way */
   const WORKSPACE_PAGES = ['earnings', 'sponsorship', 'engagement', 'tiktokcr', 'forexrisk', 'tax', 'invoice', 'ratecard', 'mediakit', 'pitch'];
+  /* the pitch tracker and the checklist keep their lists on the device; signed
+     in, the same save bar carries them to the account so another device has
+     them too */
+  const LOCAL_SYNC = { pitchtracker: 'tm_pt_v1', checklist: 'tm_ck_v1' };
+  const initLocalWorkspace = (page) => {
+    const key = LOCAL_SYNC[page];
+    const anchor = document.querySelector('#main .card') || document.querySelector('#main');
+    if (!key || !anchor) return;
+    const bar = document.createElement('p');
+    bar.className = 'calc-share-bar';
+    bar.id = 'ws-bar';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'btn btn--sm';
+    save.id = 'ws-save';
+    save.textContent = 'Save to my workspace';
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.className = 'btn btn--sm btn--ghost';
+    load.id = 'ws-load';
+    load.textContent = 'Load from my workspace';
+    load.style.display = 'none';
+    const note = document.createElement('span');
+    note.className = 'form-note calc-share-note';
+    note.id = 'ws-note';
+    note.setAttribute('aria-live', 'polite');
+    bar.appendChild(save);
+    bar.appendChild(load);
+    bar.appendChild(note);
+    anchor.insertAdjacentElement('afterend', bar);
+    const localList = () => {
+      try {
+        const v = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(v) ? v : [];
+      } catch (e) { return []; }
+    };
+    let remote = {};
+    let signedIn = false;
+    fetch('/api/workspace', { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : r.status === 401 ? { signedOut: true } : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((d) => {
+        if (d && d.signedOut) {
+          save.textContent = 'Sign in to save';
+          save.addEventListener('click', () => { location.href = '/love/'; });
+          return;
+        }
+        signedIn = true;
+        remote = d && d.data && typeof d.data === 'object' ? d.data : {};
+        load.style.display = Array.isArray(remote[page]) && remote[page].length ? '' : 'none';
+      })
+      .catch(() => { bar.style.display = 'none'; });
+    save.addEventListener('click', () => {
+      if (!signedIn) return;
+      const next = Object.assign({}, remote);
+      next[page] = localList();
+      save.disabled = true;
+      note.textContent = 'Saving…';
+      fetch('/api/workspace', {
+        method: 'POST', credentials: 'same-origin', cache: 'no-store',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ data: next })
+      }).then((r) => r.json().then((d) => ({ ok: r.ok, d: d })))
+        .then((res) => {
+          if (!res.ok || !res.d || !res.d.ok) throw new Error((res.d && res.d.error) || 'Could not save right now.');
+          remote = next;
+          load.style.display = localList().length ? '' : 'none';
+          note.textContent = 'Saved to your workspace.';
+        })
+        .catch((err) => { note.textContent = (err && err.message) || 'Could not save right now.'; })
+        .finally(() => { save.disabled = false; });
+    });
+    load.addEventListener('click', () => {
+      if (!Array.isArray(remote[page])) return;
+      try { localStorage.setItem(key, JSON.stringify(remote[page])); } catch (e) { /* storage off */ }
+      note.textContent = 'Loaded — reopening with your saved list.';
+      location.reload();
+    });
+  };
   const initWorkspace = () => {
     const page = document.body.dataset.page || '';
+    if (LOCAL_SYNC[page]) { initLocalWorkspace(page); return; }
     if (WORKSPACE_PAGES.indexOf(page) < 0) return;
     const form = $('.calc-form');
     if (!form) return;
@@ -892,6 +971,46 @@
     load.addEventListener('click', () => {
       if (apply(remote[page])) note.textContent = 'Loaded your saved numbers.';
     });
+  };
+
+  /* real-user Core Web Vitals (LCP, INP, CLS) sent to GA4 once the page is
+     hidden, so measuring never competes with the paint */
+  const initWebVitals = () => {
+    if (!('PerformanceObserver' in window)) return;
+    const m = { lcp: 0, inp: 0, cls: 0 };
+    try {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) m.lcp = Math.max(m.lcp, e.startTime);
+      }).observe({ type: 'largest-contentful-paint', buffered: true });
+    } catch (e) { /* older browser */ }
+    try {
+      let cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) if (!e.hadRecentInput) cls += e.value;
+        m.cls = cls;
+      }).observe({ type: 'layout-shift', buffered: true });
+    } catch (e) { /* older browser */ }
+    try {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) m.inp = Math.max(m.inp, e.duration);
+      }).observe({ type: 'event', buffered: true, durationThreshold: 40 });
+    } catch (e) { /* older browser */ }
+    let sent = false;
+    const send = () => {
+      if (sent || typeof window.gtag !== 'function') return;
+      sent = true;
+      try {
+        window.gtag('event', 'web_vitals', {
+          lcp_ms: Math.round(m.lcp),
+          inp_ms: Math.round(m.inp),
+          cls: Math.round(m.cls * 1000) / 1000,
+          page_path: location.pathname,
+          transport_type: 'beacon'
+        });
+      } catch (e) { /* analytics off */ }
+    };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) send(); });
+    window.addEventListener('pagehide', send);
   };
 
   /* ---------------- YouTube channel embed (autoplay, muted) ---------------- */
@@ -2935,6 +3054,7 @@
   if (page === 'engagement') initEngagement();
   if (page === 'tiktokcr') initTikTokRewards();
   initWorkspace();
+  initWebVitals();
   if (page === 'ai') { initAi(); initAiDraft(); }
   if (page === 'news') initNews();
   if (page === 'home') { initHomeNews(); initHot(); initSince(); }
