@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01",
+ "built": "2027-01-02",
  "source": "Wikimedia Commons",
  "photos": {
   "sean-paul": {
@@ -10,7 +10,7 @@
    "author": "BOSS TALK 101",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "bob-marley": {
    "name": "Bob Marley",
@@ -20,7 +20,7 @@
    "author": "Not credited",
    "license": "Public domain",
    "licenseUrl": "",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "vybz-kartel": {
    "name": "Vybz Kartel",
@@ -30,7 +30,7 @@
    "author": "Pelpa Time Production",
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "shaggy": {
    "name": "Shaggy",
@@ -40,7 +40,7 @@
    "author": "S Pakhrin from DC, USA",
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "popcaan": {
    "name": "Popcaan",
@@ -50,7 +50,7 @@
    "author": "Emha",
    "license": "CC BY-SA 3.0 de",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "beenie-man": {
    "name": "Beenie Man",
@@ -60,7 +60,7 @@
    "author": "Aaron J Douglas Williams",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "damian-marley": {
    "name": "Damian Marley",
@@ -70,7 +70,7 @@
    "author": "Emha",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "buju-banton": {
    "name": "Buju Banton",
@@ -80,7 +80,7 @@
    "author": "Danielle G. Campbell",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   },
   "shenseea": {
    "name": "Shenseea",
@@ -90,7 +90,7 @@
    "author": "Amy Lee",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "checked": "2027-01-01"
+   "checked": "2027-01-02"
   }
  }
 }
