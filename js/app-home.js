@@ -829,6 +829,9 @@
     bar.appendChild(load);
     bar.appendChild(note);
     anchor.insertAdjacentElement('afterend', bar);
+    if (bar.parentNode && bar.parentNode.classList && bar.parentNode.classList.contains('calc-grid')) {
+      bar.style.gridColumn = '1/-1';
+    }
     const localList = () => {
       try {
         const v = JSON.parse(localStorage.getItem(key) || '[]');

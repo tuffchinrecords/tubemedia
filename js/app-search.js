@@ -829,6 +829,9 @@
     bar.appendChild(load);
     bar.appendChild(note);
     anchor.insertAdjacentElement('afterend', bar);
+    if (bar.parentNode && bar.parentNode.classList && bar.parentNode.classList.contains('calc-grid')) {
+      bar.style.gridColumn = '1/-1';
+    }
     const localList = () => {
       try {
         const v = JSON.parse(localStorage.getItem(key) || '[]');
@@ -2492,7 +2495,7 @@
       pay: 'payout', pays: 'payout', paid: 'payout', payouts: 'payout',
       earn: 'earnings', earns: 'earnings', earning: 'earnings', make: 'earnings', money: 'earnings', income: 'earnings',
       short: 'shorts', reel: 'instagram', reels: 'instagram', ig: 'instagram', yt: 'youtube', tt: 'tiktok',
-      monetise: 'monetization', monetised: 'monetization', monetize: 'monetization', monetised: 'monetization',
+      monetise: 'monetization', monetised: 'monetization', monetize: 'monetization',
       sponsor: 'brand', sponsors: 'brand', sponsorship: 'brand', sponsored: 'brand', deal: 'brand', deals: 'brand',
       taxes: 'tax', rates: 'rate', calculators: 'calculator', view: 'views', subs: 'subscribers'
     };
